@@ -6,3 +6,4 @@ import SlabHeat3D.Generator
 import SlabHeat3D.Energy
 import SlabHeat3D.Trajectory
 import SlabHeat3D.TrajectoryGenerator
+import SlabHeat3D.PreparedMoment

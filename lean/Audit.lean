@@ -13,3 +13,5 @@ import SlabHeat3D
 
 #print axioms SlabHeat3D.generator_from_slabDrift
 #print axioms SlabHeat3D.generator_from_bath_amplitudes
+#print axioms SlabHeat3D.gibbs_exp_energy_integrable
+#print axioms SlabHeat3D.prepared_energy_tail
