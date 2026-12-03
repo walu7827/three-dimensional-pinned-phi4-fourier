@@ -119,3 +119,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.equilibrium_V_bounds
 #print axioms SlabHeat3D.equilibrium_endpoint_source_bound
 #print axioms SlabHeat3D.equilibrium_lag_pair
+#print axioms SlabHeat3D.equilibrium_source_square
+#print axioms SlabHeat3D.equilibrium_source_triangle
+#print axioms SlabHeat3D.equilibrium_V_correlation
+#print axioms SlabHeat3D.sourceCorrelation_transition
+#print axioms SlabHeat3D.equilibrium_V_transition

@@ -2,11 +2,11 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-**当前已验证的固定板结论。** 从真实 Gibbs 初态和两面原布朗驱动得到唯一未截断轨道。等温时，任意时刻的边缘律为 Gibbs，任意正时窗的完整连续记录在倒序并翻转动量后同分布。原物理热 $Q_T$ 与积分源 $S_T$ 均平方可积，$\mathbb E_0[Q_TS_T]=0$ 且 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2 T$。这给出 $0\le V_T\le 1/2$ 与真实终点条件源的均方界。001 仍需把源方差展开为带三角权的相关积分，接上终点条件源的伴随算子表示，并证明温差导数。固定板 DC 及穿越时间极限尚未取得。
+**当前已验证的固定板结论。** 从真实 Gibbs 初态和两面原布朗驱动得到唯一未截断轨道。等温时，任意时刻的边缘律为 Gibbs，任意正时窗的完整连续记录在倒序并翻转动量后同分布。原物理热 $Q_T$ 与积分源 $S_T$ 均平方可积，$\mathbb E_0[Q_TS_T]=0$ 且 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2 T$。这给出 $0\le V_T\le 1/2$ 与真实终点条件源的均方界。原过程的转移期望给出带三角权的完整涨落公式。001 的终点条件源还须识别为伴随算子积分，并须独立证明温差响应。固定板 DC 及穿越时间极限尚未取得。
 
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。同浴时，`prepared_splitCell_balance` 给出完整一步的反演密度，[完整路径反演](SlabHeat3D/PathReversal.lean) 和[热流涨落](SlabHeat3D/HeatFluctuation.lean) 已在原轨道上证明二阶矩分解与终点条件界。完整 (1) 的带权相关积分与温差导数尚待接合。 |
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。同浴时，`prepared_splitCell_balance` 给出完整一步的反演密度，[完整路径反演](SlabHeat3D/PathReversal.lean) 和[热流涨落](SlabHeat3D/HeatFluctuation.lean) 已在原轨道上证明二阶矩分解与终点条件界。[原过程相关函数](SlabHeat3D/SourceCorrelation.lean) 已给出涨落一侧的带权积分。完整 (1) 仍缺温差导数。 |
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
@@ -31,7 +31,7 @@
 | 论文里的推理 | Lean 已有输入 | 接回这一行还差什么 |
 |---|---|---|
 | 响应一侧（论文第 16–29 行）。对温差求导，用 $\mathcal V^*1=\sigma$ 和净热漂移 $Dd/2-\sigma$ 得到带三角权重的相关积分。 | [静态弱源](SlabHeat3D/Generator.lean)已对光滑紧支撑测试证明，原漂移已有逐点公式。 | 对原过程的期望求温差导数。论文在固定时间先作能量截断，再用能量尾和流的变分估计撤掉截断，使公式适用于所需多项式测试。 |
-| 涨落一侧（论文第 31–37 行）。物理热 $Q_T$ 反演变号，积分源 $S_T$ 反演不变。 | [未截断等距式](SlabHeat3D/EquilibriumHeat.lean) 给 $\mathbb E_0(Q_T+S_T)^2=M^2T$。[整段路径律](SlabHeat3D/PathReversal.lean) 和[原浴热读数](SlabHeat3D/HeatFluctuation.lean) 给出交叉矩为零、$V_T\in[0,1/2]$ 及 $\mathbb E_0[(\mathbb E_0[S_T\mid X_T])^2]\le M^2T$。两时刻的联合分布仅依赖时间差。 | 将 $\mathbb E_0 S_T^2$ 写成 $2\int_0^T(T-u)\mathbb E_0[\sigma(X_0)\sigma(X_u)]\,du$。第 37 行还须将终点条件源识别为 Gibbs 空间上的伴随半群积分。 |
+| 涨落一侧（论文第 31–37 行）。物理热 $Q_T$ 反演变号，积分源 $S_T$ 反演不变。 | [未截断等距式](SlabHeat3D/EquilibriumHeat.lean) 给 $\mathbb E_0(Q_T+S_T)^2=M^2T$。[整段路径律](SlabHeat3D/PathReversal.lean) 和[原浴热读数](SlabHeat3D/HeatFluctuation.lean) 给出交叉矩为零、$V_T\in[0,1/2]$ 及 $\mathbb E_0[(\mathbb E_0[S_T\mid X_T])^2]\le M^2T$。两时刻的联合分布仅依赖时间差。[相关函数的展开](SlabHeat3D/SourceCorrelation.lean) 给出实际转移期望下的三角权公式。 | 第 37 行还须将终点条件源识别为 Gibbs 空间上的伴随算子积分。 |
 
 两边得到同一相关积分即得卡上的等式。第 37 行的终点条件界已在样本空间上证明。写成论文的算子命题还须接合上表所列的伴随表示。
 
@@ -220,3 +220,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 对窗长 $s+u$ 和 $u$ 分别使用原路径反演，若 $u=0$ 则用 Gibbs 边缘律，得任意 $s,u\ge0$ 时 $(X_s,X_{s+u})$ 与 $(X_0,X_u)$ 同分布。接下来应在这个实际联合律上展开源方差并核验三角权，再处理响应侧的温差微分和终点条件源的算子表示。阶段①的穿越时间极限及之后的各阶段仍未据此得到。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 118 个声明的公理审计。45 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `efec67cc14098a7fd6cfefa2d77c12e95db04b9549819bb56edcd34a1acc6587`。公理输出逐字一致，SHA-256 为 `878b1e207e0cb62f6c1e0753473d371fc30b626b60454315025eb4fd13ece4ca`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 原微观涨落的时间相关公式
+
+- 目标是论文有限记录引理中 $V_T$ 的完整右端，固定 $n,M>0$，使用原端面面积 $D=M^2$、真实 Gibbs 测度及两个等温热浴。
+- 前一轮已证明 $V_T=1/2-\mathbb E_0 S_T^2/(2DT)$。此处需把同一个源方差化为真实转移期望的积分。
+- [SourceCorrelation.lean](SlabHeat3D/SourceCorrelation.lean) 从 Gibbs 动量的高斯边缘四阶矩推出 $\sigma\in L^2(\mu)$。任意两时刻的源乘积在准备空间上的绝对积分，都由 $\int\sigma^2\,d\mu$ 控制。这给出交换两重时间积分和概率积分所需的可积性。
+- 两时刻的平移律将自相关写成 $\rho(|t-s|)$。积分正方形在对角线上分为两半，每个非负时差 $u$ 的可用起点区间长为 $T-u$，得到 $\mathbb E_0 S_T^2=2\int_0^T(T-u)\rho(u)\,du$。该式也允许 $T=0$。
+- 对固定初始相态 $x$，令 $P_u f(x)$ 为原轨道 $f(X_u)$ 对原热浴噪声的期望。准备测度的乘积分解与 $X_0=x$ 给出 $\rho(u)=\langle\sigma,P_u\sigma\rangle_\mu$。这一步不需假定向后方程或将指数生成元作用在无界多项式上。
+- 对任意 $T>0$，已验证 $V_T=\tfrac12-D^{-1}\int_0^T(1-u/T)\langle\sigma,P_u\sigma\rangle_\mu\,du$，以及前一轮的 $V_T\in[0,1/2]$。有限窗的温差响应 $J_T(Q)=V_T$ 仍需在偏置热浴下微分，终点条件源的伴随表示及跨尺度极限尚未从该公式得到。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 123 个声明的公理审计。46 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `b22550ba60a27aeebd7bb84e75e0df4bc1f6b4e3faf18a6b87054fd1ea089fd7`。公理输出逐字一致，SHA-256 为 `45ca47cc000e501794c58625fa9c1efb92612167d18ebd959a7211abea5ed1c3`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

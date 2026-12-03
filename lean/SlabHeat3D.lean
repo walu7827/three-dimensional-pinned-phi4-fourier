@@ -30,3 +30,4 @@ import SlabHeat3D.EquilibriumHeat
 import SlabHeat3D.SplitRecords
 import SlabHeat3D.PathReversal
 import SlabHeat3D.HeatFluctuation
+import SlabHeat3D.SourceCorrelation
