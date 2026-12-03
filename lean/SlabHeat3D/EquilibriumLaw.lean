@@ -7,13 +7,13 @@ open scoped ENNReal NNReal BigOperators Topology
 noncomputable section
 variable {n M : ℕ} [NeZero M]
 
-private theorem split_meas (ν g ε : ℝ) (h : ℝ≥0) :
+theorem splitCell_measurable (ν g ε : ℝ) (h : ℝ≥0) :
     Measurable (splitCell (n:=n) (M:=M) ν g ε h) := by
   have hV := (verletStep_continuous (n:=n) (M:=M) ν g ε ((h:ℝ)/2)).measurable
   exact measurable_fst.prodMk (hV.comp ((reservoirMidpoint_measurable h).comp
     ((hV.comp measurable_fst).prodMk measurable_snd)))
 
-private theorem defect_cont (ν g ε a : ℝ) :
+theorem endpointEnergyDefect_continuous (ν g ε a : ℝ) :
     Continuous (endpointEnergyDefect (n:=n) (M:=M) ν g ε a) := by
   have hJ : Continuous (momentumReverse (n:=n) (M:=M)) := continuous_fst.prodMk continuous_snd.neg
   have hV := verletStep_continuous (n:=n) (M:=M) ν g ε a
@@ -24,12 +24,12 @@ private theorem defect_cont (ν g ε a : ℝ) :
 
 def expWeight (r : ℝ) : ℝ≥0∞ := ENNReal.ofReal (Real.exp r)
 
-private theorem expWeight_cont : Continuous expWeight := ENNReal.continuous_ofReal.comp Real.continuous_exp
+theorem expWeight_continuous : Continuous expWeight := ENNReal.continuous_ofReal.comp Real.continuous_exp
 
-private theorem expWeight_add (x y : ℝ) : expWeight (x+y) = expWeight x * expWeight y := by
+theorem expWeight_add (x y : ℝ) : expWeight (x+y) = expWeight x * expWeight y := by
   simp [expWeight,Real.exp_add,ENNReal.ofReal_mul (Real.exp_nonneg _)]
 
-private theorem expWeight_cancel (x : ℝ) : expWeight x * expWeight (-x) = 1 := by
+theorem expWeight_cancel (x : ℝ) : expWeight x * expWeight (-x) = 1 := by
   rw [← expWeight_add]; simp [expWeight]
 
 /-- In a full split step, weighting by the reciprocal of the forward/reversed
@@ -45,23 +45,23 @@ theorem splitCell_tilted_marginal (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 
   let Γ := reservoirNormals M
   letI : IsProbabilityMeasure Γ := by dsimp [Γ,reservoirNormals]; infer_instance
   let P := μ.prod Γ
-  have hS := split_meas (n:=n) (M:=M) ν g ε h
-  have hd := (defect_cont (n:=n) (M:=M) ν g ε ((h:ℝ)/2))
+  have hS := splitCell_measurable (n:=n) (M:=M) ν g ε h
+  have hd := (endpointEnergyDefect_continuous (n:=n) (M:=M) ν g ε ((h:ℝ)/2))
   have hJ := (momentumReverse_gibbs (n:=n) (M:=M) ν g ε)
   have hR : Measurable (reversePair (n:=n) (M:=M)) := (hJ.measurable.comp measurable_snd).prodMk
     (hJ.measurable.comp measurable_fst)
   let G := fun xy : Phase n M × Phase n M => expWeight (-D xy)*f xy.2
-  have hG : Measurable G := (expWeight_cont.comp hd.neg).measurable.mul (hf.comp measurable_snd)
+  have hG : Measurable G := (expWeight_continuous.comp hd.neg).measurable.mul (hf.comp measurable_snd)
   have H := splitCell_balance_density (M:=M) hn hν hg hε h
   change P.map S = (P.map (reversePair ∘ S)).withDensity (fun xy => expWeight (D xy)) at H
   change (∫⁻ z, G (S z) ∂P) = ∫⁻ x, f x ∂μ
-  rw [← lintegral_map hG hS,H,lintegral_withDensity_eq_lintegral_mul _ (f:=fun xy => expWeight (D xy)) (expWeight_cont.comp hd).measurable hG]
+  rw [← lintegral_map hG hS,H,lintegral_withDensity_eq_lintegral_mul _ (f:=fun xy => expWeight (D xy)) (expWeight_continuous.comp hd).measurable hG]
   simp only [Pi.mul_apply,G,← mul_assoc,expWeight_cancel,one_mul]
   rw [lintegral_map (f:=fun xy : Phase n M × Phase n M => f xy.2) (g:=reversePair ∘ S) (hf.comp measurable_snd) (hR.comp hS)]
   change (∫⁻ z, f (momentumReverse z.1) ∂μ.prod Γ) = ∫⁻ x, f x ∂μ
   exact ((hJ.comp (measurePreserving_fst (μ:=μ) (ν:=Γ))).lintegral_comp hf)
 
-private theorem fresh_integral {A : Type*} [MeasurableSpace A] {ν g ε : ℝ}
+theorem prepared_fresh_integral {A : Type*} [MeasurableSpace A] {ν g ε : ℝ}
     (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (t : ℝ≥0) {h : ℝ≥0} (hh : 0<h)
     {X : PreparedSample n M → A} (hX : Measurable[bathFiltration n M t] X)
     {F : A × (BathPort M → ℝ) → ℝ≥0∞} (hF : Measurable F) :
@@ -102,14 +102,14 @@ theorem splitMesh_adapted (ν g ε : ℝ) (h : ℝ≥0) (k : ℕ) :
     exact H _
   | succ k ih =>
     rw [Nat.cast_succ,add_one_mul]
-    exact (measurable_snd.comp (split_meas ν g ε h)).comp
+    exact (measurable_snd.comp (splitCell_measurable ν g ε h)).comp
       ((ih.mono ((bathFiltration n M).mono le_self_add) le_rfl).prodMk (noise_at _ _))
 
 def meshDefect (ν g ε : ℝ) (h : ℝ≥0) (k : ℕ) (z : PreparedSample n M) : ℝ :=
   let A := splitMeshState ν g ε z h
   ∑ j ∈ Finset.range k, endpointEnergyDefect ν g ε ((h:ℝ)/2) (A j,A (j+1))
 
-private theorem meshDefect_adapted (ν g ε : ℝ) (h : ℝ≥0) (k : ℕ) :
+theorem meshDefect_adapted (ν g ε : ℝ) (h : ℝ≥0) (k : ℕ) :
     Measurable[bathFiltration n M ((k:ℝ≥0)*h)] (fun z => meshDefect ν g ε h k z) := by
   induction k with
   | zero =>
@@ -118,7 +118,7 @@ private theorem meshDefect_adapted (ν g ε : ℝ) (h : ℝ≥0) (k : ℕ) :
   | succ k ih =>
     have hle : (k:ℝ≥0)*h ≤ ((k+1:ℕ):ℝ≥0)*h := mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.le_succ k) (zero_le _)
     have hle' := (bathFiltration n M).mono hle
-    have H := (ih.mono hle' le_rfl).add ((defect_cont ν g ε ((h:ℝ)/2)).measurable.comp
+    have H := (ih.mono hle' le_rfl).add ((endpointEnergyDefect_continuous ν g ε ((h:ℝ)/2)).measurable.comp
       (((splitMesh_adapted ν g ε h k).mono hle' le_rfl).prodMk (splitMesh_adapted ν g ε h (k+1))))
     simpa only [meshDefect,Finset.sum_range_succ] using H
 /-- On every finite grid of the original prepared Brownian sample, the
@@ -146,15 +146,15 @@ theorem splitMesh_tilted_marginal (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 
     let S := splitCell (n:=n) (M:=M) ν g ε h
     let D := endpointEnergyDefect (n:=n) (M:=M) ν g ε ((h:ℝ)/2)
     let F := fun p : Phase n M × (BathPort M → ℝ) => expWeight (-D (S p)) * f (S p).2
-    have hs := split_meas (n:=n) (M:=M) ν g ε h
-    have hd := defect_cont (n:=n) (M:=M) ν g ε ((h:ℝ)/2)
-    have hF : Measurable F := ((expWeight_cont.comp hd.neg).measurable.comp hs).mul
+    have hs := splitCell_measurable (n:=n) (M:=M) ν g ε h
+    have hd := endpointEnergyDefect_continuous (n:=n) (M:=M) ν g ε ((h:ℝ)/2)
+    have hF : Measurable F := ((expWeight_continuous.comp hd.neg).measurable.comp hs).mul
       (hf.comp (measurable_snd.comp hs))
     let B := fun p : (ℝ≥0∞ × Phase n M) × (BathPort M → ℝ) => p.1.1 * F (p.1.2,p.2)
     have hB : Measurable B := (measurable_fst.comp measurable_fst).mul (hF.comp
       ((measurable_snd.comp measurable_fst).prodMk measurable_snd))
     have hpast : Measurable[bathFiltration n M t] (fun z => (W z,X z)) :=
-      (expWeight_cont.measurable.comp (meshDefect_adapted ν g ε h k).neg).prodMk (splitMesh_adapted ν g ε h k)
+      (expWeight_continuous.measurable.comp (meshDefect_adapted ν g ε h k).neg).prodMk (splitMesh_adapted ν g ε h k)
     have hnext (z : PreparedSample n M) :
         expWeight (-meshDefect ν g ε h (k+1) z) * f (splitMeshState ν g ε z h (k+1)) =
         B ((W z,X z),U z) := by
@@ -163,7 +163,7 @@ theorem splitMesh_tilted_marginal (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 
     simp_rw [hnext]
     calc
       (∫⁻ z, B ((W z,X z),U z) ∂P) = ∫⁻ z, ∫⁻ u, B ((W z,X z),u) ∂Γ ∂P :=
-        fresh_integral hν hg hε t hh hpast hB
+        prepared_fresh_integral hν hg hε t hh hpast hB
       _ = ∫⁻ z, W z * (∫⁻ u, F (X z,u) ∂Γ) ∂P := by
         apply lintegral_congr; intro z
         exact lintegral_const_mul _ (hF.comp (measurable_const.prodMk measurable_id))
@@ -188,7 +188,7 @@ theorem preparedState_equilibrium_law (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (h
     ((bathFiltration n M).le T) le_rfl
   have hA (N : ℕ) : Measurable (A N) := (splitMesh_adapted ν g ε (T/N) N).mono
     ((bathFiltration n M).le _) le_rfl
-  have hW (N : ℕ) : Measurable (W N) := expWeight_cont.measurable.comp
+  have hW (N : ℕ) : Measurable (W N) := expWeight_continuous.measurable.comp
     ((meshDefect_adapted ν g ε (T/N) N).mono ((bathFiltration n M).le _) le_rfl).neg
   have hAX (z) : Tendsto (fun N => A N z) atTop (𝓝 (X z)) := by
     apply Metric.tendsto_nhds.mpr
@@ -205,7 +205,7 @@ theorem preparedState_equilibrium_law (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (h
     have hd' : Tendsto (fun N : ℕ => meshDefect ν g ε (T/N) N z) atTop (𝓝 0) := by
       simpa only [meshDefect,NNReal.coe_div,NNReal.coe_natCast,he] using hd
     simpa only [W,neg_zero,expWeight,Real.exp_zero,ENNReal.ofReal_one] using
-      (expWeight_cont.continuousAt.tendsto.comp hd'.neg)
+      (expWeight_continuous.continuousAt.tendsto.comp hd'.neg)
   have hopen (O : Set (Phase n M)) (hO : IsOpen O) : P.map X O ≤ μ O := by
     let f : Phase n M → ℝ≥0∞ := O.indicator 1
     have hf : Measurable f := measurable_const.indicator hO.measurableSet

@@ -110,3 +110,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.equilibrium_heat_L2_limit
 #print axioms SlabHeat3D.equilibrium_physical_heat_isometry
 #print axioms SlabHeat3D.equilibrium_physical_heat_mean
+#print axioms SlabHeat3D.prepared_fresh_integral
+#print axioms SlabHeat3D.splitRecord_reversal
+#print axioms SlabHeat3D.splitRecord_measure_reversal
