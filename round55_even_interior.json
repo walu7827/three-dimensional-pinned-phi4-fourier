@@ -1,0 +1,286 @@
+{
+  "ranks": [
+    {
+      "sites": 2,
+      "degree": 1,
+      "split": false,
+      "T_rank_mod": 5,
+      "added_rank_mod": 1,
+      "survivors": 1
+    },
+    {
+      "sites": 2,
+      "degree": 1,
+      "split": true,
+      "T_rank_mod": 5,
+      "added_rank_mod": 0,
+      "survivors": 2
+    },
+    {
+      "sites": 2,
+      "degree": 2,
+      "split": false,
+      "T_rank_mod": 30,
+      "added_rank_mod": 2,
+      "survivors": 1
+    },
+    {
+      "sites": 2,
+      "degree": 2,
+      "split": true,
+      "T_rank_mod": 30,
+      "added_rank_mod": 0,
+      "survivors": 3
+    },
+    {
+      "sites": 2,
+      "degree": 3,
+      "split": false,
+      "T_rank_mod": 91,
+      "added_rank_mod": 3,
+      "survivors": 1
+    },
+    {
+      "sites": 2,
+      "degree": 3,
+      "split": true,
+      "T_rank_mod": 91,
+      "added_rank_mod": 0,
+      "survivors": 4
+    },
+    {
+      "sites": 2,
+      "degree": 4,
+      "split": false,
+      "T_rank_mod": 204,
+      "added_rank_mod": 4,
+      "survivors": 1
+    },
+    {
+      "sites": 2,
+      "degree": 4,
+      "split": true,
+      "T_rank_mod": 204,
+      "added_rank_mod": 0,
+      "survivors": 5
+    },
+    {
+      "sites": 2,
+      "degree": 5,
+      "split": false,
+      "T_rank_mod": 385,
+      "added_rank_mod": 5,
+      "survivors": 1
+    },
+    {
+      "sites": 2,
+      "degree": 5,
+      "split": true,
+      "T_rank_mod": 385,
+      "added_rank_mod": 0,
+      "survivors": 6
+    },
+    {
+      "sites": 2,
+      "degree": 6,
+      "split": false,
+      "T_rank_mod": 650,
+      "added_rank_mod": 6,
+      "survivors": 1
+    },
+    {
+      "sites": 2,
+      "degree": 6,
+      "split": true,
+      "T_rank_mod": 650,
+      "added_rank_mod": 0,
+      "survivors": 7
+    },
+    {
+      "sites": 3,
+      "degree": 1,
+      "split": false,
+      "T_rank_mod": 9,
+      "added_rank_mod": 2,
+      "survivors": 1
+    },
+    {
+      "sites": 3,
+      "degree": 1,
+      "split": true,
+      "T_rank_mod": 9,
+      "added_rank_mod": 1,
+      "survivors": 2
+    },
+    {
+      "sites": 3,
+      "degree": 2,
+      "split": false,
+      "T_rank_mod": 119,
+      "added_rank_mod": 5,
+      "survivors": 1
+    },
+    {
+      "sites": 3,
+      "degree": 2,
+      "split": true,
+      "T_rank_mod": 119,
+      "added_rank_mod": 3,
+      "survivors": 3
+    },
+    {
+      "sites": 3,
+      "degree": 3,
+      "split": false,
+      "T_rank_mod": 630,
+      "added_rank_mod": 9,
+      "survivors": 1
+    },
+    {
+      "sites": 3,
+      "degree": 3,
+      "split": true,
+      "T_rank_mod": 630,
+      "added_rank_mod": 6,
+      "survivors": 4
+    }
+  ],
+  "slabs": [
+    {
+      "n": 17,
+      "d": 2,
+      "energy": 0,
+      "marked": 0,
+      "weight": 4,
+      "terms": 4,
+      "removed": [
+        0,
+        1,
+        0
+      ],
+      "paired_remainder": 8,
+      "near_remainder": 6
+    },
+    {
+      "n": 21,
+      "d": 2,
+      "energy": 0,
+      "marked": 1,
+      "weight": 6,
+      "terms": 6,
+      "removed": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "paired_remainder": 11,
+      "near_remainder": 8
+    },
+    {
+      "n": 21,
+      "d": 4,
+      "energy": 0,
+      "marked": 0,
+      "weight": 6,
+      "terms": 4,
+      "removed": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "paired_remainder": 14,
+      "near_remainder": 10
+    },
+    {
+      "n": 25,
+      "d": 4,
+      "energy": 0,
+      "marked": 1,
+      "weight": 8,
+      "terms": 6,
+      "removed": [
+        0,
+        0,
+        2,
+        3,
+        0
+      ],
+      "paired_remainder": 19,
+      "near_remainder": 12
+    },
+    {
+      "n": 25,
+      "d": 2,
+      "energy": 1,
+      "marked": 0,
+      "weight": 8,
+      "terms": 408,
+      "removed": [
+        0,
+        103,
+        0,
+        0,
+        0
+      ],
+      "paired_remainder": 385,
+      "near_remainder": 292
+    },
+    {
+      "n": 29,
+      "d": 2,
+      "energy": 1,
+      "marked": 1,
+      "weight": 10,
+      "terms": 590,
+      "removed": [
+        0,
+        0,
+        353,
+        119,
+        1,
+        1
+      ],
+      "paired_remainder": 609,
+      "near_remainder": 449
+    },
+    {
+      "n": 29,
+      "d": 4,
+      "energy": 1,
+      "marked": 0,
+      "weight": 10,
+      "terms": 472,
+      "removed": [
+        0,
+        0,
+        352,
+        119,
+        0,
+        1
+      ],
+      "paired_remainder": 768,
+      "near_remainder": 555
+    },
+    {
+      "n": 33,
+      "d": 4,
+      "energy": 1,
+      "marked": 1,
+      "weight": 12,
+      "terms": 671,
+      "removed": [
+        0,
+        0,
+        135,
+        532,
+        135,
+        2,
+        1
+      ],
+      "paired_remainder": 1064,
+      "near_remainder": 698
+    }
+  ]
+}
