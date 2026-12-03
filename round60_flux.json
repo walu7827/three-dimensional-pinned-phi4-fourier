@@ -1,0 +1,142 @@
+[
+  {
+    "N": 2,
+    "top": 8,
+    "eps": 0.2,
+    "order": 96,
+    "eta": 0.04,
+    "rank": 4,
+    "G": 0.1510872121408286,
+    "GD": 0.15486625496266393,
+    "correction": 0.003779042821835102,
+    "missed_without_second_edge": 0.0008941468524652265,
+    "max_error": 4.801444797848549e-13,
+    "pairs": [
+      {
+        "source_orders": [
+          4,
+          8
+        ],
+        "g": 0.14948723024115046,
+        "signed": -6.266737975611354e-06,
+        "missed_without_parity": 1.6589887706509303e-05,
+        "missed_without_corrections": 6.284838297518027e-06
+      },
+      {
+        "source_orders": [
+          8,
+          4
+        ],
+        "g": 0.1504017001355621,
+        "signed": -6.266737975611351e-06,
+        "missed_without_parity": 2.0762467660476796e-06,
+        "missed_without_corrections": 6.284838297518028e-06
+      }
+    ]
+  },
+  {
+    "N": 2,
+    "top": 8,
+    "eps": 0.2,
+    "order": 128,
+    "eta": 0.04,
+    "rank": 4,
+    "G": 0.15108721214082865,
+    "GD": 0.15486625496266387,
+    "correction": 0.0037790428218350404,
+    "missed_without_second_edge": 0.0008941468524651551,
+    "max_error": 5.028994605390177e-13,
+    "pairs": [
+      {
+        "source_orders": [
+          4,
+          8
+        ],
+        "g": 0.14948723024115051,
+        "signed": -6.266737975611351e-06,
+        "missed_without_parity": 1.6589887706509307e-05,
+        "missed_without_corrections": 6.284838297518023e-06
+      },
+      {
+        "source_orders": [
+          8,
+          4
+        ],
+        "g": 0.15040170013556214,
+        "signed": -6.2667379756113425e-06,
+        "missed_without_parity": 2.0762467660476915e-06,
+        "missed_without_corrections": 6.284838297518019e-06
+      }
+    ]
+  },
+  {
+    "N": 3,
+    "top": 6,
+    "eps": 0.12,
+    "order": 96,
+    "eta": 0.04,
+    "rank": 4,
+    "G": 0.12871912218557957,
+    "GD": 0.13070615750931291,
+    "correction": 0.0019870353237331877,
+    "missed_without_second_edge": 0.0004077317066473143,
+    "max_error": 4.596793585205769e-13,
+    "pairs": [
+      {
+        "source_orders": [
+          4,
+          6
+        ],
+        "g": 0.12551882785853619,
+        "signed": 5.816522662676644e-06,
+        "missed_without_parity": 2.4513686397071757e-05,
+        "missed_without_corrections": 6.110849706024493e-06
+      },
+      {
+        "source_orders": [
+          6,
+          4
+        ],
+        "g": 0.12593262875019,
+        "signed": 5.816522662676672e-06,
+        "missed_without_parity": 2.5554381090209134e-06,
+        "missed_without_corrections": 6.110849706024485e-06
+      }
+    ]
+  },
+  {
+    "N": 3,
+    "top": 6,
+    "eps": 0.12,
+    "order": 128,
+    "eta": 0.04,
+    "rank": 4,
+    "G": 0.12871912218557957,
+    "GD": 0.13070615750931347,
+    "correction": 0.0019870353237337137,
+    "missed_without_second_edge": 0.0004077317066473693,
+    "max_error": 4.1844564303325195e-13,
+    "pairs": [
+      {
+        "source_orders": [
+          4,
+          6
+        ],
+        "g": 0.12551882785853619,
+        "signed": 5.816522662676795e-06,
+        "missed_without_parity": 2.451368639707146e-05,
+        "missed_without_corrections": 6.110849706024575e-06
+      },
+      {
+        "source_orders": [
+          6,
+          4
+        ],
+        "g": 0.12593262875019,
+        "signed": 5.816522662676834e-06,
+        "missed_without_parity": 2.555438109020699e-06,
+        "missed_without_corrections": 6.110849706024593e-06
+      }
+    ]
+  }
+]
