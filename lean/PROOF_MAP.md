@@ -24,6 +24,17 @@
 
 一张卡的原模型结论在 Lean 中达到同样的假设、归一化与极限次序，并且该公开声明通过聚合构建和公理审计，才能把本列更新为已验证。部分输入写出对应的 Lean 声明和仍缺的接合。③与⑥.1、④与⑥.2可共引同一证明。
 
+### ① · 按论文证明读 001
+
+对照[论文的有限记录引理与证明](../papers/three_dimensional_fourier/sections/response.tex#L7-L38)、[R1 式 (1)](../ROUND1_CROSSING.md#L18-L30)及[武器库 001][arc001]。固定一块板与一个 $t>0$，从同一 Gibbs 初态准备。论文从两边算同一个数。下表标出截至 `3209321` 各行可直接调用的内容。
+
+| 论文里的推理 | Lean 已有输入 | 接回这一行还差什么 |
+|---|---|---|
+| 响应一侧（论文第 16–29 行）。对温差求导，用 $\mathcal V^*1=\sigma$ 和净热漂移 $Dd/2-\sigma$ 得到带三角权重的相关积分。 | [静态弱源](SlabHeat3D/Generator.lean)已对光滑紧支撑测试证明，原漂移已有逐点公式。 | 对原过程的期望求温差导数。论文在固定时间先作能量截断，再用能量尾和流的变分估计撤掉截断，使公式适用于所需多项式测试。 |
+| 涨落一侧（第 31–36 行）。令 $S_t=\int_0^t\sigma(X_u)\,du$。同浴平衡反演使 $Q_t$ 变号、$S_t$ 不变，从而 $\mathbb E_0 Q_t S_t=0$。再用 $\mathbb E_0(Q_t+S_t)^2=Dt$ 展开平方。 | [固定终点等距式](SlabHeat3D/HeatIsometry.lean)给带截断权重的随机项二阶矩，[Gibbs 初态功率](SlabHeat3D/InitialHeat.lean)给 $D=M^2$。 | 在原路径上识别未截断的 $Q_t+S_t$，用同浴平稳性得到整段二阶矩 $Dt$，并把路径反演用于这两个观测量。初态的等式单独只给时间零。 |
+
+两边得到同一相关积分即得卡上的等式。论文第 37 行再对 $X_t$ 取条件期望，得到下一个储能命题要用的范数界。若固定终点的现有定理已足以证明某行，就直接使用。只有在该行实际需要时才补更一般的随机过程结论。一维对应卡及代码可复用同假设的步骤，三维双浴的路径律仍需对应到本包的原过程。
+
 **① 的首个完整目标为 001 的有限时净热涨落–响应等式。** 在提交 `e5d3c31`，已构建的输入包括 [Gibbs 准备态](SlabHeat3D/Preparation.lean)、[真实生成元的静态弱温差源](SlabHeat3D/Generator.lean)、[两浴的独立 Brownian 驱动](SlabHeat3D/BathNoise.lean)和[首次出界前的原方程](SlabHeat3D/ExitTime.lean)。具体声明包括 `gibbs_probability`、`gibbs_generator_bias_derivative`、`prepared_ports_independent`、`cutoffExit_stopping` 和 `prepared_original_before_exit`，均收录在[公理审计](Audit.lean)。在该提交仍需证明有限时不爆炸，接上热鞅、平衡反演与温差导数，才能得到 001 的整条等式。独立检出该提交、复用锁定的第三方依赖缓存并从头编译三维包后，`lake build` 通过。`Audit.lean` 中 30 条声明均通过公理审计，合计仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 首个验证提交为 [`97062ca`](https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/commit/97062ca5ac1177d560dc6bb89c48b20c340e1627)。在干净三维检出，九个锁定依赖各自还原 Git 源码并解压 mathlib 的标准缓存后，`lake build` 和 `lake env lean Audit.lean` 均成功。五个被审计的声明只使用 `propext`、`Classical.choice`、`Quot.sound` 中的公理。该提交覆盖初态、点态热漂移和点态源。
