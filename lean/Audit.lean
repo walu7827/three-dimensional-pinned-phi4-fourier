@@ -38,3 +38,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.preparedState_unique
 #print axioms SlabHeat3D.preparedState_continuous
 #print axioms SlabHeat3D.preparedState_progMeasurable
+#print axioms SlabHeat3D.futureBath_hasLaw
+#print axioms SlabHeat3D.futureBath_indep_filtration
+#print axioms SlabHeat3D.portBrownian_filtered
+#print axioms SlabHeat3D.portBrownian_martingale
+#print axioms SlabHeat3D.bathIncrement_law
+#print axioms SlabHeat3D.condExp_bathIncrement
+#print axioms SlabHeat3D.condExp_bathIncrement_cross

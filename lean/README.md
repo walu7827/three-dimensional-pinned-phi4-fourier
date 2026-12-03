@@ -14,3 +14,5 @@ lake env lean Audit.lean
 证明范围和原文见[逐项对照](PROOF_MAP.md)。逐板 DC、逐时穿越响应及随后厚板极限是不同的命题。
 
 当前有限板结果包括两个热浴的独立布朗驱动、真实 Gibbs 准备以及全时原积分方程的连续、适应、逐路径唯一解。定理入口是 [GlobalTrajectory.lean](SlabHeat3D/GlobalTrajectory.lean)。阶段①的穿越时间响应与有限板 DC 仍待证明。
+
+[端口增量定理](SlabHeat3D/BathIncrements.lean) 给出相对于 Gibbs 初态和全部过去端口读数的条件均值与交叉矩。

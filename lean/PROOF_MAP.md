@@ -2,7 +2,7 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-**当前已构造的过程。** 固定板上的真实 Gibbs 初态及两面布朗驱动确定了全时唯一原轨道。R1 (1) 仍需浴热鞅、平衡反演和温差响应。固定板 DC 和穿越时间极限均未由此得到。
+**当前已构造的过程。** 固定板上的真实 Gibbs 初态及两面布朗驱动确定了全时唯一原轨道。对原准备过滤族，已求出每对端口驱动增量的条件二阶矩。R1 (1) 仍需用真实动量构造连续时间浴热鞅，并证明平衡反演和温差响应。固定板 DC 和穿越时间极限均未由此得到。
 
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
@@ -90,3 +90,5 @@ $D V(q)[w]\le4(V(q)+V(w))$。对连续累积动量驱动减去初值后得到 $w
 [GlobalTrajectory.lean](SlabHeat3D/GlobalTrajectory.lean) 将内半径递增的解拼接。对每个样本和每个有限时窗，半径足够大后，整段轨道完全一致。`preparedState_record` 给出原未截断积分方程，`preparedState_unique` 给出逐路径唯一性，`preparedState_continuous` 与 `preparedState_progMeasurable` 给出连续性和对初态及布朗端口读数所生成过滤族的渐进可测性，`preparedState_initial_law` 识别其真实 Gibbs 初始分布。模型物理温区内两端振幅分别为 $\sqrt{2(1+d/2)}$ 与 $\sqrt{2(1-d/2)}$。这个构造消除了 R1 的有限板轨道存在和非爆炸前提，尚未得到平衡 Gibbs 的时间不变性、浴热二次变差或式 (1) 的温差导数。
 
 上述全时轨道里程碑在两个本地检出上分别运行 `lake build` 和 `lake env lean Audit.lean`，两处对 37 个声明的公理输出逐字一致，只含 `propext`、`Classical.choice` 与 `Quot.sound`。发布前比对了两个检出的全部项目 Lean 源码与锁文件，并核对发布检出中的 13 个依赖提交。此次未运行托管 CI。
+
+**R1 式 (1) 的端口噪声。** [FilteredBath.lean](SlabHeat3D/FilteredBath.lean) 在同一个 Gibbs 准备空间把所有端口的未来增量路径与初态、截至 $s$ 的全部端口记录作乘积分解。由此得到每个端口相对于实际观测过滤族的鞅性。[BathIncrements.lean](SlabHeat3D/BathIncrements.lean) 给出任意确定时刻 $s$ 和时长 $h\ge0$ 的条件增量均值零，条件交叉矩为 $h\,\mathbf 1_{i=j}$；异面、同面不同格点以及零时长均包括在内。这里只使用 Gibbs 的概率归一化和初态与热浴驱动的独立性，未使用 Gibbs 随时间不变。代回原式后，剩余的是沿真实轨道的随机积分、平衡下的期望二次变差、反演和温差导数。

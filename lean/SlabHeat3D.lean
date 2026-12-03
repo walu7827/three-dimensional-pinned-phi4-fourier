@@ -15,3 +15,4 @@ import SlabHeat3D.ExitTime
 import SlabHeat3D.PotentialWork
 import SlabHeat3D.Nonexplosion
 import SlabHeat3D.GlobalTrajectory
+import SlabHeat3D.BathIncrements
