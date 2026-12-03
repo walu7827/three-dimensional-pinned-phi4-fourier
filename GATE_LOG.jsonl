@@ -42,3 +42,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND21_MACRO_DENSITY.md", "claim": "式 (185) 控制随尺寸增长的连续升阶末端。式 (188)–(190) 排除真实六阶读数在任意总长度 o(n) 的时间集合上集中，剩余宏观密度的带号积分尚待识别。", "evidence": ["ROUND21_MACRO_DENSITY.md (181)-(190)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND22_LOCAL_CONTACTS.md","claim":"在 (186) 保留的每个固定层直接估计真实生成元的对角和下降分量，区分最新三腿的共同返回、跨代返回及真实二点修正。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND22_LOCAL_CONTACTS.md", "claim": "式 (192)–(200) 消去不同次升阶的混合下降和一阶同阶作用，保留各层平均、静态一体修正、同组三腿返回及初始四阶修正。", "evidence": ["ROUND22_LOCAL_CONTACTS.md (191)-(200)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND23_ONE_LEG.md","claim":"在 (199) 的实际输入上检验短时共同传播的近似不变性，消去同组返回的其余腿传播，合并初始与各层静态修正，并判断所得一体项的耗散符号。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND23_ONE_LEG.md", "claim": "式 (204) 排除实际各层输入在固定宽度端面带内集中。式 (206)–(210) 将静态项、初始项与同组三腿返回合成单腿乘子。衰减率有严格正下界，恰为预定 A₃ 对角损失率的一半。", "evidence": ["ROUND23_ONE_LEG.md (201)-(210)"]}
