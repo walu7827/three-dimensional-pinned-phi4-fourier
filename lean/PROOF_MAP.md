@@ -4,7 +4,7 @@
 
 | 项目 | 原证明与所需接合 | Lean 声明与范围 |
 |---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。完整 (1) 还需平衡过程、反演、热鞅和温差响应。 |
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。完整 (1) 还需平衡过程、反演、热鞅和温差响应。 |
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | 尚未形式化。 |
@@ -19,3 +19,7 @@
 | ⑥.7 开放入口 | R100 (2502)、(2507) 的匹配项在允许尺寸序列上的累计漂移须趋零。单项界不足以控制累加。后续纸面归约由推导分支维护。 | 不列为已证，不作为前六阶段的输入。 |
 
 上表定位主要命题。各行下尚未移植的纸面证明及递归依赖均未获 Lean 验证。未从一维仓复制任何项目定理。武器库对照为 ARC-3D-001（有限记录净热）及 ARC-3D-003（截面储能），不作为逻辑输入。
+
+首个验证提交为 [`97062ca`](https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/commit/97062ca5ac1177d560dc6bb89c48b20c340e1627)。在干净三维检出，九个锁定依赖各自还原 Git 源码并解压 mathlib 的标准缓存后，`lake build` 和 `lake env lean Audit.lean` 均成功。五个被审计的声明只使用 `propext`、`Classical.choice`、`Quot.sound` 中的公理。该提交覆盖初态、点态热漂移和点态源。
+
+弱源的下一层是归一 Gibbs 下的两次分部积分。`gibbs_bathPerturbation` 同时求和左、右两面，`generator_bias` 保留体内确定性 Hamilton 漂移。测试类为整个相空间上的光滑紧支撑函数，未包含沿真实随机半群传播后可能失去紧支撑的测试。
