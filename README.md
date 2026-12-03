@@ -2,9 +2,9 @@
 
 研究对象是有正 pinning 的确定性三维最近邻立方晶格，格点势含 εq⁴/4，两个自由端面接 Langevin 浴，横向周期，截面积 M²，M 与法向键数 n 同阶。目标是对真实 Gibbs 准备的单位面积净热，证明有限晶格先取温差导数和 DC、再取 ε²n→ℓ 的响应 G₃(ℓ) 存在，接合真实 NESS，并证明 ℓG₃(ℓ)→K₃,₁₁∈(0,∞)。K 由预定的三维四声子算子 A₃ 和真实法向电流给定。目标处于开放状态。
 
-**最新进展。** [第七十轮](ROUND70_INTERFACE.md) 缩短了每层须控制的时间范围。若该层离最近端面有 $s$ 个键，满足 $\log b_j\ge 4s\log(1+s/\log n)+C_*(s+1)$ 的全部项，绝对值总和趋零。剩余直流差可在每个尺度任选一个满足条件的切口，比较两个时长下的位置梯度和动量一次矩。内部返回仍在这两个量中。
+**最新进展。** [第七十一轮](ROUND71_DELAY.md) 给出真实直流解在固定外层上的多项式梯度界。由此把跨尺寸直流差分成两段长迟延。最晚一段每步都可按真实 Gibbs 条件律重抽两端整带的位置和动量，只保留内部状态。较早一段还须保留对内部变化很快的混合项。两段都可排除在原演化或比较演化中变化太快的方向。
 
-**当前关口是跨尺寸零频差。** [式 (1524)–(1525)](ROUND70_INTERFACE.md) 须证明相邻层的跨时反对称配对在全部倍增尺度的带号和趋零。
+**当前关口是跨尺寸零频差。** 须对每个固定 ℓ 证明[式 (1531)、(1566)](ROUND71_DELAY.md) 中两段反演奇偶平方差的总和趋零。
 
 ## 三块工作及其依赖
 
@@ -15,7 +15,11 @@ flowchart TD
     fixed --> gap["固定 ℓ 比较两种响应 · 当前待证"]
     kinetic --> gap
     gap --> late["已排除逐层晚时贡献 · 式 (1487)"]
-    late --> pair["待证跨时配对的带号和趋零 · 式 (1524) 至 (1525)"]
+    late --> grad["固定外层的零点梯度界 · 式 (1527)"]
+    grad --> early["较早一段 · 保留内部与细尺度混合项"]
+    grad --> last["最晚一段 · 每步可重抽两端整带"]
+    early --> pair["两段中仍变化缓慢的状态 · 待证带号和趋零"]
+    last --> pair
     pair -. 待接合 .-> equal["每个固定 ℓ 的微观直流极限"]
     coeff["预定 A₃ 的厚板系数 · 已有纸面证明"] --> goal["原三维法向 Fourier 系数 · 尚未闭合"]
     equal -. 再取厚板极限 .-> goal
@@ -26,7 +30,7 @@ flowchart TD
 | 分块 | 可核对的结果 | 适用边界 |
 |---|---|---|
 | 1. 固定板 | [稳态唯一性和直流导数](ROUND50_RESONANT_ACTIONS.md) | 逐板成立，常数可随尺寸改变。 |
-| 2. 跨尺寸 | [逐层时间界和相邻层公式](ROUND70_INTERFACE.md) | 对每个固定 ℓ 仍须消去跨时差。小板实验不能替代这个极限。 |
+| 2. 跨尺寸 | [两段长迟延和共同慢空间](ROUND71_DELAY.md) | 对每个固定 ℓ 仍须证明两段的带号和趋零。 |
 | 3. 厚板 | [预定碰撞算子的有限正系数](ROUND27_KINETIC_DC.md) | 等第 2 块接合后，才能用于真实微观直流。 |
 
 [完整依赖图](#证明路线图) · [当前任务](GOAL_STATUS.json) · [推导索引](#推导与核对记录)
@@ -35,6 +39,8 @@ flowchart TD
 
 <details>
 <summary>此前进展和各轮当时的待证项</summary>
+
+[第七十轮](ROUND70_INTERFACE.md) 缩短了每层须控制的时间范围。若该层离最近端面有 $s$ 个键，满足 $\log b_j\ge 4s\log(1+s/\log n)+C_*(s+1)$ 的全部项，绝对值总和趋零。剩余直流差可在每个尺度任选一个满足条件的切口，比较两个时长下的位置梯度和动量一次矩。内部返回仍在这两个量中。
 
 [第六十九轮](ROUND69_INTERIOR.md) 直接在原动力学中处理相邻两段。式 (1453) 同时控制两端各一段增长层带内全部位置和动量的任意联合预测。式 (1483) 按离端面层距 $s$ 和物理时长 $b_j$ 分解直流差，已证明 $\log b_j\ge s^5$ 区域的绝对贡献总和趋零。其余区域仍须比较反演奇偶两部分，包含内外变量的混合及再次返回。式 (1482) 也可用外层相同、内部独立的两份初态读取剩余差。
 
@@ -272,7 +278,13 @@ flowchart TD
     layer69 --> leak70["截断变分并保留相邻层漏项 · 式 (1493)、(1507)"]
     leak70 --> time70["逐层时间上限和整板三角响应 · 式 (1487)、(1488)"]
     time70 --> face70["任选合格切口，读取位置梯度与新动量一次项 · 式 (1524)、(1525)"]
-    face70 -. 两种时长的反对称配对仍待控制 .-> dc
+    face70 --> pulse71["用端点矩控制固定层的直流导数 · 式 (1527)"]
+    pulse71 --> powers71["消去短迟延 · 式 (1530) 至 (1531)"]
+    powers71 --> inside71["最晚一段的纯内部转移 · 式 (1558)"]
+    powers71 --> fine71["较早一段还保留细尺度混合项 · 式 (1528)"]
+    inside71 --> slow71["每段只保留两种演化下都慢的方向 · 式 (1566)"]
+    fine71 --> slow71
+    slow71 -. 两段反演奇偶平方差之和待证趋零 .-> dc
     loss57 --> thick57["厚板阶数还需控制动量奇力的响应平方 · 式 (1079)"]
     longtime --> dc
     signedlate -. 同一待证差额 .-> dc
@@ -349,6 +361,7 @@ flowchart TD
 | 穿越窗的带号差 | [式 (119)](ROUND13_WEAK_TRANSPORT.md) 消去二次响应，[式 (128)](ROUND14_FOURTH_RETURN.md) 处理四阶。[式 (210)](ROUND23_ONE_LEG.md) 识别单腿损失，随后 [式 (211)–(227)](ROUND24_DRESSED.md) 控制真实高阶返回。 | 固定窗匹配已有纸面证明。 |
 | 完整正宽度响应 | [式 (1)](ROUND1_CROSSING.md) 给出单位面积净热及外窗费用。 | [式 (233)–(235)](ROUND25_POSITIVE_WIDTH.md) 已识别谐基准并撤去两端时间截断。 |
 | 有限样品与直流 | [式 (247)–(249)](ROUND26_FINITE_DC.md) 给出严格正准备直流和截面等值。[式 (830)](ROUND50_RESONANT_ACTIONS.md) 已识别每块有限板的真实稳态导数。 | 固定板纸面接合完成。增长尺寸时须消去[式 (868)](ROUND50_RESONANT_ACTIONS.md) 的带号差。 |
+| 外层导数和长迟延 | [式 (1527)、(1531)、(1558)](ROUND71_DELAY.md) 给固定外层的多项式梯度界，消去短迟延，最晚一段可直接用纯内部转移读到零点。 | [式 (1566)](ROUND71_DELAY.md) 两段共同慢空间中的反演奇偶平方差仍须合计消去。 |
 | 相邻层的跨时响应 | [式 (1487)、(1488)、(1514)](ROUND70_INTERFACE.md) 缩短逐层和整板的充分时长，并排除部分对内部依赖光滑的混合项。 | [式 (1524)–(1525)](ROUND70_INTERFACE.md) 仍须控制保留内部返回的跨时配对之和。 |
 | 两端整带与内部返回 | [式 (1453)、(1478)、(1483)](ROUND69_INTERIOR.md) 控制任意联合外层预测及条件反演平方差，并给出逐层的晚时截断。 | [式 (1482)–(1483)](ROUND69_INTERIOR.md) 仍须消去含内部信息的带号和。短窗口中内部分量可反号。 |
 | 全部时间格的端面动量与板内返回 | [式 (1432)、(1434)、(1439)](ROUND68_COUPLED.md) 一致控制反复删除旧面动量的费用，可用等能量双轨读出差值。 | [式 (1448)–(1450)](ROUND68_COUPLED.md) 尚须控制保留状态慢部分的反演奇偶平方差之和。 |
@@ -386,6 +399,6 @@ flowchart TD
 
 ## 推导与核对记录
 
-[当前关口](GOAL_STATUS.json) · [首轮原式与证明](ROUND1_CROSSING.md) · [第二轮端面投影与曲率估计](ROUND2_PORT_CURVATURE.md) · [第三轮共同端面与四顶点图](ROUND3_RECEIVER_PAIR.md) · [第四轮反射传播及全中窗交叉图](ROUND4_REFLECTED_PROPAGATION.md) · [第五轮双力谐主项](ROUND5_SIGNED_PAIR.md) · [第六轮单碰撞识别](ROUND6_FIRST_COLLISION.md) · [第七轮静态 Gibbs 差](ROUND7_STATIC_GIBBS.md) · [第八轮真实双力返回](ROUND8_TRUE_RETURN.md) · [第九轮第二次碰撞](ROUND9_SECOND_COLLISION.md) · [第十轮长时静态双力差](ROUND10_LONG_STATIC.md) · [第十一轮两时间积分](ROUND11_TWO_TIMES.md) · [第十二轮真实二次返回](ROUND12_TRUE_QUADRATIC.md) · [第十三轮弱输运与合并返回](ROUND13_WEAK_TRANSPORT.md) · [第十四轮四阶投影消失](ROUND14_FOURTH_RETURN.md) · [第十五轮六阶短段](ROUND15_SIXTH_WINDOW.md) · [第十六轮真实源时间](ROUND16_SOURCE_TIME.md) · [第十七轮右槽谐源与真实中心化](ROUND17_RIGHT_SOURCE.md) · [第十八轮双时间增益](ROUND18_TWO_SIDED.md) · [第十九轮全窗首个新增力](ROUND19_FIRST_FULL_RETURN.md) · [第二十轮真实正交分阶](ROUND20_TRUE_ENDPOINT.md) · [第二十一轮宏观时差密度](ROUND21_MACRO_DENSITY.md) · [第二十二轮混合收缩与三腿返回](ROUND22_LOCAL_CONTACTS.md) · [第二十三轮单腿衰减、频移与预定碰撞损失率](ROUND23_ONE_LEG.md) · [第二十四轮相邻层能量与中窗匹配](ROUND24_DRESSED.md) · [第二十五轮原净热与完整正宽度](ROUND25_POSITIVE_WIDTH.md) · [第二十六轮有限板准备直流](ROUND26_FINITE_DC.md) · [第二十七轮碰撞谱隙、输运直流与厚板系数](ROUND27_KINETIC_DC.md) · [第二十八轮异温占用概率、面耗散与逃逸质量](ROUND28_RESPONSE.md) · [第二十九轮任意固定幂时长的真实异温响应](ROUND29_LONG_RECORDS.md) · [第三十轮高能占用与深层端面信号](ROUND30_HIGH_ENERGY.md) · [第三十一轮低频时间区间与高能轨道截断](ROUND31_LOW_FREQUENCY.md) · [第三十二轮双端储能与跨截面慢热流](ROUND32_ENDPOINTS.md) · [第三十三轮整段带号估计与两侧变分界](ROUND33_SIGNED_TAIL.md) · [第三十四轮真实穿板试探与固定板静态逼近](ROUND34_THROUGH_CURRENT.md) · [第三十五轮逐层修正与端面谱通量](ROUND35_LAYER_REPAIR.md) · [第三十六轮直流方向迹与全板四次力](ROUND36_DC_TRACES.md) · [第三十七轮真实四次正交修正与正谱缩窗](ROUND37_GIBBS_RETURN.md) · [第三十八轮二次消元与窄频误差](ROUND38_ZERO_WIDTH.md) · [第三十九轮窄频积分与多阶静态消元](ROUND39_SIGNED_RESPONSE.md) · [第四十轮穿板前单碰撞值与真实负相关](ROUND40_RESONANT_SOURCE.md) · [第四十一轮穿板相关与增长时长的原浴净热](ROUND41_CROSSING_TAIL.md) · [第四十二轮全部二次宽度消元与极窄高阶返回](ROUND42_SLOW_RESPONSE.md) · [第四十三轮高阶三腿读取与剩余内部方向](ROUND43_HIGH_RETURN.md) · [第四十四轮增长时间窗与零点返回](ROUND44_RETURN_FLUX.md) · [第四十五轮面耗散与内部返回](ROUND45_FACE_RETURN.md) · [第四十六轮逐腿边界修正与内部返回](ROUND46_INTERIOR_TRANSFER.md) · [第四十七轮真实跨阶功与单方向返回](ROUND47_GRADE_FLUX.md) · [第四十八轮异温能量壳与首次回落](ROUND48_EXCURSIONS.md) · [第四十九轮深层单点净泄能与多点分离](ROUND49_HOT_ACTION.md) · [第五十轮共振作用量与固定板稳态](ROUND50_RESONANT_ACTIONS.md) · [第五十一轮原直流的时间和次数上界](ROUND51_STATIC_CUTOFF.md) · [第五十二轮最高阶奇偶夹逼和全部被动返回](ROUND52_PASSIVE_BOUNDS.md) · [第五十三轮首次穿板的次数和热读数](ROUND53_TRANSMISSION.md) · [第五十四轮高权项降回中央键的费用](ROUND54_HIGHER_WEIGHTS.md) · [第五十五轮零频上界与体碰撞深度](ROUND55_UPPER.md) · [第五十六轮长记录与原直流的交叉](ROUND56_CROSS.md) · [第五十七轮同一体力的奇偶返回](ROUND57_PAIRED.md) · [第五十八轮边界与体碰撞的端面读数](ROUND58_ODD.md) · [第五十九轮真实零点混合项的次数](ROUND59_MIXED.md) · [第六十轮相邻阶净功与分离次数相关](ROUND60_FLUX.md) · [第六十一轮转移谱与面动量配对](ROUND61_OVERLAP.md) · [第六十二轮板内热流与四次力](ROUND62_CURRENT.md) · [第六十三轮四声子共振](ROUND63_RESONANCE.md) · [第六十四轮入射迹与单切口](ROUND64_INCOMING.md) · [第六十五轮近面协方差与晚时返回](ROUND65_LOCAL.md) · [第六十六轮中间时刻与短段噪声](ROUND66_MIDDLE.md) · [第六十七轮正反向噪声与跨板返回](ROUND67_REVERSE.md) · [第六十八轮端面动量重抽与板内返回](ROUND68_COUPLED.md) · [第六十九轮两端整带与内部返回](ROUND69_INTERIOR.md) · [第七十轮相邻层变分与跨时响应](ROUND70_INTERFACE.md) · [轮次记录](GATE_LOG.jsonl)
+[当前关口](GOAL_STATUS.json) · [首轮原式与证明](ROUND1_CROSSING.md) · [第二轮端面投影与曲率估计](ROUND2_PORT_CURVATURE.md) · [第三轮共同端面与四顶点图](ROUND3_RECEIVER_PAIR.md) · [第四轮反射传播及全中窗交叉图](ROUND4_REFLECTED_PROPAGATION.md) · [第五轮双力谐主项](ROUND5_SIGNED_PAIR.md) · [第六轮单碰撞识别](ROUND6_FIRST_COLLISION.md) · [第七轮静态 Gibbs 差](ROUND7_STATIC_GIBBS.md) · [第八轮真实双力返回](ROUND8_TRUE_RETURN.md) · [第九轮第二次碰撞](ROUND9_SECOND_COLLISION.md) · [第十轮长时静态双力差](ROUND10_LONG_STATIC.md) · [第十一轮两时间积分](ROUND11_TWO_TIMES.md) · [第十二轮真实二次返回](ROUND12_TRUE_QUADRATIC.md) · [第十三轮弱输运与合并返回](ROUND13_WEAK_TRANSPORT.md) · [第十四轮四阶投影消失](ROUND14_FOURTH_RETURN.md) · [第十五轮六阶短段](ROUND15_SIXTH_WINDOW.md) · [第十六轮真实源时间](ROUND16_SOURCE_TIME.md) · [第十七轮右槽谐源与真实中心化](ROUND17_RIGHT_SOURCE.md) · [第十八轮双时间增益](ROUND18_TWO_SIDED.md) · [第十九轮全窗首个新增力](ROUND19_FIRST_FULL_RETURN.md) · [第二十轮真实正交分阶](ROUND20_TRUE_ENDPOINT.md) · [第二十一轮宏观时差密度](ROUND21_MACRO_DENSITY.md) · [第二十二轮混合收缩与三腿返回](ROUND22_LOCAL_CONTACTS.md) · [第二十三轮单腿衰减、频移与预定碰撞损失率](ROUND23_ONE_LEG.md) · [第二十四轮相邻层能量与中窗匹配](ROUND24_DRESSED.md) · [第二十五轮原净热与完整正宽度](ROUND25_POSITIVE_WIDTH.md) · [第二十六轮有限板准备直流](ROUND26_FINITE_DC.md) · [第二十七轮碰撞谱隙、输运直流与厚板系数](ROUND27_KINETIC_DC.md) · [第二十八轮异温占用概率、面耗散与逃逸质量](ROUND28_RESPONSE.md) · [第二十九轮任意固定幂时长的真实异温响应](ROUND29_LONG_RECORDS.md) · [第三十轮高能占用与深层端面信号](ROUND30_HIGH_ENERGY.md) · [第三十一轮低频时间区间与高能轨道截断](ROUND31_LOW_FREQUENCY.md) · [第三十二轮双端储能与跨截面慢热流](ROUND32_ENDPOINTS.md) · [第三十三轮整段带号估计与两侧变分界](ROUND33_SIGNED_TAIL.md) · [第三十四轮真实穿板试探与固定板静态逼近](ROUND34_THROUGH_CURRENT.md) · [第三十五轮逐层修正与端面谱通量](ROUND35_LAYER_REPAIR.md) · [第三十六轮直流方向迹与全板四次力](ROUND36_DC_TRACES.md) · [第三十七轮真实四次正交修正与正谱缩窗](ROUND37_GIBBS_RETURN.md) · [第三十八轮二次消元与窄频误差](ROUND38_ZERO_WIDTH.md) · [第三十九轮窄频积分与多阶静态消元](ROUND39_SIGNED_RESPONSE.md) · [第四十轮穿板前单碰撞值与真实负相关](ROUND40_RESONANT_SOURCE.md) · [第四十一轮穿板相关与增长时长的原浴净热](ROUND41_CROSSING_TAIL.md) · [第四十二轮全部二次宽度消元与极窄高阶返回](ROUND42_SLOW_RESPONSE.md) · [第四十三轮高阶三腿读取与剩余内部方向](ROUND43_HIGH_RETURN.md) · [第四十四轮增长时间窗与零点返回](ROUND44_RETURN_FLUX.md) · [第四十五轮面耗散与内部返回](ROUND45_FACE_RETURN.md) · [第四十六轮逐腿边界修正与内部返回](ROUND46_INTERIOR_TRANSFER.md) · [第四十七轮真实跨阶功与单方向返回](ROUND47_GRADE_FLUX.md) · [第四十八轮异温能量壳与首次回落](ROUND48_EXCURSIONS.md) · [第四十九轮深层单点净泄能与多点分离](ROUND49_HOT_ACTION.md) · [第五十轮共振作用量与固定板稳态](ROUND50_RESONANT_ACTIONS.md) · [第五十一轮原直流的时间和次数上界](ROUND51_STATIC_CUTOFF.md) · [第五十二轮最高阶奇偶夹逼和全部被动返回](ROUND52_PASSIVE_BOUNDS.md) · [第五十三轮首次穿板的次数和热读数](ROUND53_TRANSMISSION.md) · [第五十四轮高权项降回中央键的费用](ROUND54_HIGHER_WEIGHTS.md) · [第五十五轮零频上界与体碰撞深度](ROUND55_UPPER.md) · [第五十六轮长记录与原直流的交叉](ROUND56_CROSS.md) · [第五十七轮同一体力的奇偶返回](ROUND57_PAIRED.md) · [第五十八轮边界与体碰撞的端面读数](ROUND58_ODD.md) · [第五十九轮真实零点混合项的次数](ROUND59_MIXED.md) · [第六十轮相邻阶净功与分离次数相关](ROUND60_FLUX.md) · [第六十一轮转移谱与面动量配对](ROUND61_OVERLAP.md) · [第六十二轮板内热流与四次力](ROUND62_CURRENT.md) · [第六十三轮四声子共振](ROUND63_RESONANCE.md) · [第六十四轮入射迹与单切口](ROUND64_INCOMING.md) · [第六十五轮近面协方差与晚时返回](ROUND65_LOCAL.md) · [第六十六轮中间时刻与短段噪声](ROUND66_MIDDLE.md) · [第六十七轮正反向噪声与跨板返回](ROUND67_REVERSE.md) · [第六十八轮端面动量重抽与板内返回](ROUND68_COUPLED.md) · [第六十九轮两端整带与内部返回](ROUND69_INTERIOR.md) · [第七十轮相邻层变分与跨时响应](ROUND70_INTERFACE.md) · [第七十一轮外层导数与两段迟延](ROUND71_DELAY.md) · [轮次记录](GATE_LOG.jsonl)
 
 本仓库的 Git 历史只跟踪三维研究。初始一维资料取自 [hilbert-sixth-fourier 的固定提交 f0f6a712](https://github.com/walu7827/hilbert-sixth-fourier/tree/f0f6a712b53cfe6211fbde6b127e217097a61c76)，R404 的只读路径见推导记录。工作块共用同一关口和同一套模型参数。
