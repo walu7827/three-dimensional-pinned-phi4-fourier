@@ -24,3 +24,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND12_TRUE_QUADRATIC.md", "claim": "式 (109) 识别未截时间、真实传播下的一侧完整二次投影，得到预定 A3 作用于原温差响应 h_n 的读数，加上四、六阶返回。式 (107) 给尺寸一致的时间连续性。", "evidence": ["ROUND12_TRUE_QUADRATIC.md (98)-(109)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND13_WEAK_TRANSPORT.md","claim":"对式 (106) 的真实响应从原半群推出含显式高阶返回的反射输运方程，并用预定算子消去 (109) 中未知二次响应的独立识别义务。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND13_WEAK_TRANSPORT.md", "claim": "式 (116) 从原链得到带显式高次返回的反射弱输运方程。式 (119) 用预定伴随测试消去独立的二次响应偏差，中窗只需证明合并后的四、六阶配对消失。", "evidence": ["ROUND13_WEAK_TRANSPORT.md (110)-(119)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND14_FOURTH_RETURN.md","claim":"在 (119) 中估计完整四次投影，用短时平均检验局域腿，长外段另付真实静态内部收缩。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND14_FOURTH_RETURN.md", "claim": "式 (128) 消去完整四阶投影，包括长外段的真实静态内部收缩。中窗仅余六阶无收缩项。", "evidence": ["ROUND14_FOURTH_RETURN.md (120)-(128)"]}
