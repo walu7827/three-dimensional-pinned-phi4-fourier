@@ -33,3 +33,4 @@ import SlabHeat3D.HeatFluctuation
 import SlabHeat3D.SourceCorrelation
 import SlabHeat3D.EndpointAdjoint
 import SlabHeat3D.BiasedHeat
+import SlabHeat3D.TemperatureSource

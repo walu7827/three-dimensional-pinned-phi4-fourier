@@ -33,3 +33,5 @@ lake env lean Audit.lean
 - [网格误差](SlabHeat3D/HeatMesh.lean)、[均方极限](SlabHeat3D/HeatRefinement.lean) 和[固定终点等距式](SlabHeat3D/HeatIsometry.lean) 构造每个 $R,T$ 下的局部化随机热，并算出均值与二阶矩。半径 $R$ 只限制积分权重，轨道始终遵守原动力学。
 
 [物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 已将终点条件期望识别为 Gibbs 空间中的唯一弱伴随积分，范数至多为 $\sqrt{M^2T}$。真实温差响应、固定板 DC 与阶段①的穿越时间极限仍待接合。
+
+[非零温差的平均浴热](SlabHeat3D/BiasedHeat.lean)满足 $\mathbb E_d Q_T=M^2dT/2-\mathbb E_d S_T$。[轨道温差导数](SlabHeat3D/TemperatureFlow.lean)在固定板、固定时窗上一致成立。[积分热源的导数](SlabHeat3D/TemperatureSource.lean)等于两端面动量乘以动量变分的左右差在时间上的积分。要得到平均净热的线性响应，尚须处理概率期望与温差求导的接合。

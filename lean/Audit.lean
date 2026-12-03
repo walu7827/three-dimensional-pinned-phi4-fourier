@@ -138,3 +138,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.biased_boundedHeatIntegral_eventually_eq_record
 #print axioms SlabHeat3D.biased_heat_L2_limit
 #print axioms SlabHeat3D.biased_physical_heat_mean
+#print axioms SlabHeat3D.slabDrift_tangent
+#print axioms SlabHeat3D.slabDrift_fderiv_le
+#print axioms SlabHeat3D.slabDrift_second_tangent
+#print axioms SlabHeat3D.slabDrift_add_tangent
+#print axioms SlabHeat3D.linear_record_variation
+#print axioms SlabHeat3D.bathRecord_hasDerivAt
+#print axioms SlabHeat3D.physical_linearized_temperature
+#print axioms SlabHeat3D.physicalRecord_hasDerivAt
+#print axioms SlabHeat3D.physical_recordS_hasDerivAt

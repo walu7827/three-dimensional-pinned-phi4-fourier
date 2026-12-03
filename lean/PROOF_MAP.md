@@ -253,3 +253,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 代回原式得 $\mathbb E_d Q_T=DdT/2-\int_0^T\mathbb E_d\sigma(X_u)\,du$。所有结果限固定板与有限时间，不排除零温端面或 $T=0$。求零温差导数的核心仍是源期望的 Duhamel 公式及多项式测试的撤限，当前未据此声称可交换微分和期望。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 137 个声明的公理审计。49 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `f1daf923ce02201cae3deae532a44ddb937b3b6998520e3fa381923707308006`。公理输出逐字一致，SHA-256 为 `e54c93e7c461e3832bc42a1213afc8152a8b34aa0330159c3e15bd5b6154c235`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 有限时窗内原轨道和积分热源的温差导数
+
+- 本轮推进 ARC-3D-001 原文第 22–27 行。前一项已给出非零温差下净浴热的期望，现在需要对其中的原轨道热源求导，并判断导数能否移入期望。
+- [QuarticHessian.lean](SlabHeat3D/QuarticHessian.lean) 把原漂移写成完整谐性漂移减去逐格点的四次势梯度。法向自由边和双周期边均保留。其一阶导数满足 $\|Db(x)\|\le\|B\|+6\sqrt\epsilon\sqrt{H(x)}$，其中 $B$ 是原板的谐性漂移。沿任意相空间直线的二次、三次余项都有精确系数。
+- [TemperatureTangent.lean](SlabHeat3D/TemperatureTangent.lean) 在连续路径的一致范数中对两面实际驱动的增量求导。左右面振幅的导数分别为 $1/(2\sqrt 2)$ 和 $-1/(2\sqrt 2)$。将这个驱动导数 $w$ 代入原轨道的线性化方程，得到 $Y_t=w_t+\int_0^t Db(X_s)Y_s\,ds$ 及显式界。
+- [TemperatureFlow.lean](SlabHeat3D/TemperatureFlow.lean) 比较原偏置轨道与候选 $X_0+dY$。在覆盖该样本基准轨道的固定球内，积分漂移的精确余项从二次开始。局部解对驱动记录的 Lipschitz 界与原方程的唯一性给出两条轨道之差为 $o(|d|)$，误差对 $[0,T]$ 一致。截断半径允许依赖样本，结论适用于原轨道。
+- [TemperatureSource.lean](SlabHeat3D/TemperatureSource.lean) 将这个导数代回 $S_T$。两端面动量与其变分的乘积按左右差求和后积分，得到原多项式积分热源的逐样本导数。这里交换的是温差导数与有限时间积分。
+- 尚需证明温差差商在 Gibbs 初态与布朗浴的联合测度下可控，或直接用可积的弱演化证明 Duhamel 配对。现有增长界含整段能量上确界的平方根；单时刻 Gibbs 尾界或生成元不等式本身均未给出所需的轨道尾界。本轮没有把逐样本求导移入期望，也没有断言已证明轨道的二阶温差变分、固定板 DC 或任何跨尺度极限。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 146 个声明的公理审计。54 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `9c9acab5859d578b37eeaba7de5b37a504a15d97e88b654247bcbbf936495f32`。公理输出逐字一致，SHA-256 为 `3fa5422dec2343f728b2823460d08aee3e01b50dcd4ab82f553923740f699d7d`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
