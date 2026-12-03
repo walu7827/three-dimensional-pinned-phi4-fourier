@@ -1,0 +1,82 @@
+{
+  "model": "Auxiliary Hartree n=M=2, n eps^2=1, unit constants",
+  "times": "Gauss-Legendre on [0,n]^2, h=h'=0, factor 1/n",
+  "crosses": [
+    {
+      "nodes": 10,
+      "shared_sum_error_below_5e_12": true,
+      "shared_opposite_op": 0.1463171903,
+      "shared_same_op": 0.247375402,
+      "disjoint_rank_rel_1e_8": 13,
+      "disjoint_op": 0.4150747822,
+      "disjoint_hs_sq": 0.3033132201,
+      "disjoint_nuclear": 1.0281905161,
+      "disjoint_nuclear_triangle": 1.0281905161
+    },
+    {
+      "nodes": 20,
+      "shared_sum_error_below_5e_12": true,
+      "shared_opposite_op": 0.1463171788,
+      "shared_same_op": 0.2473754734,
+      "disjoint_rank_rel_1e_8": 13,
+      "disjoint_op": 0.4150747536,
+      "disjoint_hs_sq": 0.3033132112,
+      "disjoint_nuclear": 1.028190515,
+      "disjoint_nuclear_triangle": 1.028190515
+    },
+    {
+      "nodes": 32,
+      "shared_sum_error_below_5e_12": true,
+      "shared_opposite_op": 0.1463171788,
+      "shared_same_op": 0.2473754734,
+      "disjoint_rank_rel_1e_8": 13,
+      "disjoint_op": 0.4150747536,
+      "disjoint_hs_sq": 0.3033132112,
+      "disjoint_nuclear": 1.028190515,
+      "disjoint_nuclear_triangle": 1.028190515
+    }
+  ],
+  "edge_model": "Bulk D0=7, M=n, ++ only, width 1/n, V'=2n^3",
+  "corner": [
+    {
+      "n": 4,
+      "count": 46,
+      "total": 48,
+      "scaled_fraction": 1.9166666667,
+      "scaled_op": 0.174077656,
+      "scaled_hs": 0.1276019257
+    },
+    {
+      "n": 16,
+      "count": 2332,
+      "total": 3840,
+      "scaled_fraction": 2.4291666667,
+      "scaled_op": 0.1498528028,
+      "scaled_hs": 0.1548304377
+    },
+    {
+      "n": 32,
+      "count": 13806,
+      "total": 31744,
+      "scaled_fraction": 2.4602611444,
+      "scaled_op": 0.1462902122,
+      "scaled_hs": 0.1571911342
+    },
+    {
+      "n": 64,
+      "count": 79186,
+      "total": 258048,
+      "scaled_fraction": 2.4549231151,
+      "scaled_op": 0.1445615722,
+      "scaled_hs": 0.1576511801
+    },
+    {
+      "n": 128,
+      "count": 451690,
+      "total": 2080768,
+      "scaled_fraction": 2.4559628906,
+      "scaled_op": 0.1437051336,
+      "scaled_hs": 0.1579975426
+    }
+  ]
+}
