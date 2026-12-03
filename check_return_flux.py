@@ -9,7 +9,7 @@ import numpy as np
 from check_crossing_tail import exponential
 
 
-def slab(N, top, order, eps=.2, *, exponent=0.):
+def slab_matrices(N, top, order, eps=.2, *, assemble=None):
     n=N-1
     I=np.eye(N)
     K=I+np.diff(I,axis=0).T@np.diff(I,axis=0)
@@ -93,15 +93,29 @@ def slab(N, top, order, eps=.2, *, exponent=0.):
     aug[:-k,:-k]=C4
     aug[:-k,-k:]=R2
     D=np.linalg.solve(metric(2),R2.T@metric(4)@exponential(n*aug)[:-k,-k:])
+    theta=np.array([(-1)**sum(i>=N for i in f[0][1]) for f in basis_all])
+    grades=np.array([j for j in bdeg for _ in bdeg[j]])
+    if assemble is not None:
+        T,b,O=assemble(N,top,order,eps,K,basis_all,k)
+        Ke=n*(T[:k,:k]+eps**2*O@D@np.linalg.inv(O))
+        return T,b,theta,Ke,grades
     chol=np.linalg.cholesky(gram(basis_all,basis_all))
     U=np.linalg.inv(chol)
     T=U@gram(basis_all,[op(f,'T') for f in basis_all])@U.T
     b=(U@gram(basis_all,[[(.5,(N,N)),(-.5,(2*N-1,2*N-1))]]))[:,0]
     assert np.linalg.norm(b[k:])<1e-10
     b[k:]=0
-    theta=np.array([(-1)**sum(i>=N for i in f[0][1]) for f in basis_all])
     O=chol[:k,:k].T
     Ke=n*(T[:k,:k]+eps**2*O@D@np.linalg.inv(O))
+    return T,b,theta,Ke,grades
+
+
+def slab(N, top, order, eps=.2, *, exponent=0.):
+    T,b,theta,Ke,grades=slab_matrices(N,top,order,eps)
+    def size(j):
+        return int(np.count_nonzero(grades<=j))
+    n=N-1
+    k=size(2)
     src=np.sqrt(n)*b[:k]
     # The full reference solve below does not enter Ke, f, p or the residual w.
     r=np.linalg.solve(T,b)
@@ -115,7 +129,7 @@ def slab(N, top, order, eps=.2, *, exponent=0.):
         # (704): the quadratic block keeps weight one. At exponent zero
         # this is exactly the original unweighted projection (638).
         weight=np.array([np.exp(exponent*j/2) if j>2 else 1.
-                         for j in bdeg if j<=d for _ in bdeg[j]])
+                         for j in grades[:h]])
         WM=weight[:,None]*M
         correct=np.linalg.lstsq(WM,-weight[:,None]*E,rcond=1e-12)[0] if M.size else np.zeros((0,k))
         defect=E+M@correct
