@@ -2,23 +2,27 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-| 项目 | 原证明与所需接合 | Lean 声明与范围 |
-|---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。完整 (1) 还需平衡过程、反演、热鞅和温差响应。 |
-| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
-| ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | 尚未形式化。 |
-| ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | 尚未形式化。 |
-| ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落，还需储能误差。 | 尚未形式化。 |
-| ⑤ 动理学厚板系数 | [R27 (251)–(262)](../ROUND27_KINETIC_DC.md) 与[论文接触修正](../papers/three_dimensional_fourier/sections/contact.tex)。依赖三维碰撞不变量、奇部逆矩、边界变分式与两端接触费用。 | 尚未形式化。 |
-| ⑥.1 固定尺寸稳态导数 | R50 (867)。真实稳态的截面热流导数等于同一固定板的准备 DC。 | 依赖③，尚未形式化。 |
-| ⑥.2 增长观测窗 | R56、R99 (2463)。将比较的早端与指定动力学厚度的读数接合。 | 依赖①④，尚未形式化。 |
-| ⑥.3 极晚时间端 | [R94 (2360)、(2386)](../ROUND94_RETURN.md)。将极晚端与固定板 DC 比较，只能排除指定的慢谱区间。 | 尚未形式化。 |
-| ⑥.4 高刚度轨迹 | [R95](../ROUND95_COLUMNS.md)、[R96 (2412)](../ROUND96_MIDPOINT.md)。保留源、时钟、出入状态和首出前跨阶读数。 | 尚未形式化。 |
-| ⑥.5 同面与储能消去 | [R97 (2430)–(2436)](../ROUND97_PASSAGES.md)、[R98 (2439)–(2440)、(2456)–(2457)](../ROUND98_FACE_RETURN.md)、R99 §4.1。需真实总能量守恒及跨面浴热协方差。 | 尚未形式化。 |
-| ⑥.6 时间与频率匹配 | R99 (2468)、(2470)，[R100 (2502)、(2507)](../ROUND100_COMMON_SCALES.md)。控制不匹配时段的总误差，保留匹配时段的带号和。 | 尚未形式化。 |
-| ⑥.7 开放入口 | R100 (2502)、(2507) 的匹配项在允许尺寸序列上的累计漂移须趋零。单项界不足以控制累加。后续纸面归约由推导分支维护。 | 不列为已证，不作为前六阶段的输入。 |
+| 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
+|---|---|---|---|
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。完整 (1) 还需平衡过程、反演、热鞅和温差响应。 |
+| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
+| ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
+| ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
+| ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落，还需储能误差。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | 尚未形式化。 |
+| ⑤ 动理学厚板系数 | [R27 (251)–(262)](../ROUND27_KINETIC_DC.md) 与[论文接触修正](../papers/three_dimensional_fourier/sections/contact.tex)。依赖三维碰撞不变量、奇部逆矩、边界变分式与两端接触费用。 | [016][arc016]（碰撞核与逆矩），[017][arc017]（边界变分式），[018][arc018]（厚板首项及有界接触费用）。论文定理 2.2 的两守恒流接触展开另见本行所引论文原文 | 尚未形式化。 |
+| ⑥.1 固定尺寸稳态导数 | R50 (867)。真实稳态的截面热流导数等于同一固定板的准备 DC。 | [015][arc015]（准备直流），[022][arc022]（固定板导数，同③） | 依赖③，尚未形式化。 |
+| ⑥.2 增长观测窗 | R56、R99 (2463)。将比较的早端与指定动力学厚度的读数接合。 | [027][arc027]（增长时窗），[071][arc071]（扩展上限，同④） | 依赖①④，尚未形式化。 |
+| ⑥.3 极晚时间端 | [R94 (2360)、(2386)](../ROUND94_RETURN.md)。将极晚端与固定板 DC 比较，只能排除指定的慢谱区间。 | [063][arc063]（指定净热与逐板 DC） | 尚未形式化。 |
+| ⑥.4 高刚度轨迹 | [R95](../ROUND95_COLUMNS.md)、[R96 (2412)](../ROUND96_MIDPOINT.md)。保留源、时钟、出入状态和首出前跨阶读数。 | [065][arc065]（稀有时段的时钟误差），[066][arc066]（返入夹逼），[067][arc067]（首出前的分离源） | 尚未形式化。 |
+| ⑥.5 同面与储能消去 | [R97 (2430)–(2436)](../ROUND97_PASSAGES.md)、[R98 (2439)–(2440)、(2456)–(2457)](../ROUND98_FACE_RETURN.md)、R99 §4.1。需真实总能量守恒及跨面浴热协方差。 | [068][arc068]（直接浴面项），[069][arc069]（浴面局部源），[070][arc070]（跨面相关与储能） | 尚未形式化。 |
+| ⑥.6 时间与频率匹配 | R99 (2468)、(2470)，[R100 (2502)、(2507)](../ROUND100_COMMON_SCALES.md)。控制不匹配时段的总误差，保留匹配时段的带号和。 | [072][arc072]（分离时段），[073][arc073]（正弦响应），[074][arc074]（频率与等待匹配） | 尚未形式化。 |
+| ⑥.7 开放入口 | R100 (2502)、(2507) 的匹配项在允许尺寸序列上的累计漂移须趋零。单项界不足以控制累加。后续纸面归约由推导分支维护。 | [019][arc019]（充要比较），[075][arc075]（局部平坦度的边界），[084][arc084]（远隔双块），[096][arc096]（内点速度的等价读数） | 仍待证明。①–⑤及⑥.1–⑥.6均不以它为输入。 |
 
-上表定位主要命题。各行下尚未移植的纸面证明及递归依赖均未获 Lean 验证。未从一维仓复制任何项目定理。武器库对照为 ARC-3D-001（有限记录净热）及 ARC-3D-003（截面储能），不作为逻辑输入。
+表中卡号链接到武器库的固定版本。按本表的⑥.1–⑥.7读子项。根 README 的简表把⑥.2与⑥.3合在“固定比较的两端”，把⑥.4、⑥.5分别称为“轨迹部分”和“可测的热源”，把⑥.6及⑥.7放在“很晚的热流总量”中。⑥.1复用③的固定板导数。两表以命题及极限次序对应。⑥.7行的卡只定位已知归约和证明边界。
+
+一张卡的原模型结论在 Lean 中达到同样的假设、归一化与极限次序，并且该公开声明通过聚合构建和公理审计，才能把本列更新为已验证。部分输入写出对应的 Lean 声明和仍缺的接合。③与⑥.1、④与⑥.2可共引同一证明。
+
+**① 的首个完整目标为 001 的有限时净热涨落–响应等式。** 在提交 `e5d3c31`，已构建的输入包括 [Gibbs 准备态](SlabHeat3D/Preparation.lean)、[真实生成元的静态弱温差源](SlabHeat3D/Generator.lean)、[两浴的独立 Brownian 驱动](SlabHeat3D/BathNoise.lean)和[首次出界前的原方程](SlabHeat3D/ExitTime.lean)。具体声明包括 `gibbs_probability`、`gibbs_generator_bias_derivative`、`prepared_ports_independent`、`cutoffExit_stopping` 和 `prepared_original_before_exit`，均收录在[公理审计](Audit.lean)。在该提交仍需证明有限时不爆炸，接上热鞅、平衡反演与温差导数，才能得到 001 的整条等式。独立检出该提交、复用锁定的第三方依赖缓存并从头编译三维包后，`lake build` 通过。`Audit.lean` 中 30 条声明均通过公理审计，合计仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 首个验证提交为 [`97062ca`](https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/commit/97062ca5ac1177d560dc6bb89c48b20c340e1627)。在干净三维检出，九个锁定依赖各自还原 Git 源码并解压 mathlib 的标准缓存后，`lake build` 和 `lake env lean Audit.lean` 均成功。五个被审计的声明只使用 `propext`、`Classical.choice`、`Quot.sound` 中的公理。该提交覆盖初态、点态热漂移和点态源。
 
@@ -41,3 +45,37 @@
 **截断解的可测性与适应性。** [CutoffFlow.lean](SlabHeat3D/CutoffFlow.lean) 用 Grönwall 不等式证明给定时窗内，截断轨道关于初态与驱动在一致距离下 Lipschitz 连续。[AdaptedCutoff.lean](SlabHeat3D/AdaptedCutoff.lean) 把这条路径映射用于原 Gibbs 初态和两面布朗驱动。过滤族在每个时刻由初态和截至该时刻的全部端口读数生成。`preparedCutoff_record` 在每个有限窗逐样本满足截断积分方程；`preparedCutoff_progMeasurable` 证明同一个连续过程渐进可测。常数依赖截断半径、板尺寸和时窗。尚未给出原过程去截断的长时间控制。
 
 **首次到达内球边界。** [ExitTime.lean](SlabHeat3D/ExitTime.lean) 将首次达到或超过截断内半径定义为连续时间的首达时刻；永不到达时取无穷。`cutoffExit_le_iff_prefix` 给出精确事件等价：截至 $T$ 已到达，当且仅当截至 $T$ 的连续轨道上确界范数至少等于该半径。由轨道前缀可测性得到 `cutoffExit_stopping`。每个严格早于该停时的有限窗上，`prepared_original_before_exit` 验证同一适应过程满足未经截断的原积分方程。初态已在球外时停时为零。尚未证明退出半径趋于无穷时有限时间逃逸概率消失。
+
+[arc001]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-001.md
+[arc003]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-003.md
+[arc004]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-004.md
+[arc008]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-008.md
+[arc010]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-010.md
+[arc011]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-011.md
+[arc012]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-012.md
+[arc013]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-013.md
+[arc014]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-014.md
+[arc015]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-015.md
+[arc016]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-016.md
+[arc017]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-017.md
+[arc018]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-018.md
+[arc019]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-019.md
+[arc021]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-021.md
+[arc022]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-022.md
+[arc026]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-026.md
+[arc027]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-027.md
+[arc028]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-028.md
+[arc063]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-063.md
+[arc065]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-065.md
+[arc066]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-066.md
+[arc067]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-067.md
+[arc068]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-068.md
+[arc069]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-069.md
+[arc070]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-070.md
+[arc071]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-071.md
+[arc072]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-072.md
+[arc073]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-073.md
+[arc074]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-074.md
+[arc075]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-075.md
+[arc084]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-084.md
+[arc096]: https://github.com/walu7827/hilbert-sixth-fourier/blob/3dfbc4bd429c1d3c6936414eebe773cb6e9b563e/harnessing_framework/archive/lemmas/ARC-3D-096.md
