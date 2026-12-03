@@ -2,11 +2,11 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-**当前已验证的固定板结论。** 从真实 Gibbs 初态和两面原布朗驱动得到唯一未截断轨道。等温时，任意时刻的边缘律为 Gibbs，任意正时窗的完整连续记录在倒序并翻转动量后同分布。原物理热 $Q_T$ 与积分源 $S_T$ 均平方可积，$\mathbb E_0[Q_TS_T]=0$ 且 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2 T$。这给出 $0\le V_T\le 1/2$ 与真实终点条件源的均方界。原过程的转移期望给出带三角权的完整涨落公式。终点条件源在 Gibbs 空间中唯一表示弱伴随积分，其范数至多为 $\sqrt{M^2 T}$。001 的温差响应仍须独立证明。固定板 DC 及穿越时间极限尚未取得。
+**当前已验证的固定板结论。** 从真实 Gibbs 初态和两面原布朗驱动得到唯一未截断轨道。等温时，任意时刻的边缘律为 Gibbs，任意正时窗的完整连续记录在倒序并翻转动量后同分布。原物理热 $Q_T$ 与积分源 $S_T$ 均平方可积，$\mathbb E_0[Q_TS_T]=0$ 且 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2 T$。这给出 $0\le V_T\le 1/2$ 与真实终点条件源的均方界。原过程的转移期望给出带三角权的完整涨落公式。终点条件源在 Gibbs 空间中唯一表示弱伴随积分，其范数至多为 $\sqrt{M^2 T}$。在两端温度非负的偏置原过程中也已证明热流期望等于原 Itô 漂移的时间积分。001 现在缺的是对积分源期望在零温差求导。固定板 DC 及穿越时间极限尚未取得。
 
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。同浴时，`prepared_splitCell_balance` 给出完整一步的反演密度，[完整路径反演](SlabHeat3D/PathReversal.lean) 和[热流涨落](SlabHeat3D/HeatFluctuation.lean) 已在原轨道上证明二阶矩分解与终点条件界。[原过程相关函数](SlabHeat3D/SourceCorrelation.lean) 已给出涨落一侧的带权积分。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 给出弱积分在 Gibbs 空间中的唯一代表与论文范数界。完整 (1) 仍缺温差导数。 |
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。同浴时，`prepared_splitCell_balance` 给出完整一步的反演密度，[完整路径反演](SlabHeat3D/PathReversal.lean) 和[热流涨落](SlabHeat3D/HeatFluctuation.lean) 已在原轨道上证明二阶矩分解与终点条件界。[原过程相关函数](SlabHeat3D/SourceCorrelation.lean) 已给出涨落一侧的带权积分。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 给出弱积分在 Gibbs 空间中的唯一代表与论文范数界。[偏置热流](SlabHeat3D/BiasedHeat.lean) 已给出任意物理温差下的精确平均漂移；完整 (1) 仍缺源期望的温差导数。 |
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
@@ -30,7 +30,7 @@
 
 | 论文里的推理 | Lean 已有输入 | 接回这一行还差什么 |
 |---|---|---|
-| 响应一侧（论文第 16–29 行）。对温差求导，用 $\mathcal V^*1=\sigma$ 和净热漂移 $Dd/2-\sigma$ 得到带三角权重的相关积分。 | [静态弱源](SlabHeat3D/Generator.lean)已对光滑紧支撑测试证明，原漂移已有逐点公式。 | 对原过程的期望求温差导数。论文在固定时间先作能量截断，再用能量尾和流的变分估计撤掉截断，使公式适用于所需多项式测试。 |
+| 响应一侧（论文第 16–29 行）。对温差求导，用 $\mathcal V^*1=\sigma$ 和净热漂移 $Dd/2-\sigma$ 得到带三角权重的相关积分。 | [静态弱源](SlabHeat3D/Generator.lean)已对光滑紧支撑测试证明。[偏置原浴的平均漂移](SlabHeat3D/BiasedHeat.lean) 已在全部物理温差下验证，源在时间与样本的乘积测度上可积。 | 对原过程的期望求温差导数。论文在固定时间先作能量截断，再用能量尾和流的变分估计撤掉截断，使公式适用于所需多项式测试。 |
 | 涨落一侧（论文第 31–37 行）。物理热 $Q_T$ 反演变号，积分源 $S_T$ 反演不变。 | [未截断等距式](SlabHeat3D/EquilibriumHeat.lean) 给 $\mathbb E_0(Q_T+S_T)^2=M^2T$。[整段路径律](SlabHeat3D/PathReversal.lean) 和[原浴热读数](SlabHeat3D/HeatFluctuation.lean) 给出交叉矩为零、$V_T\in[0,1/2]$ 及 $\mathbb E_0[(\mathbb E_0[S_T\mid X_T])^2]\le M^2T$。两时刻的联合分布仅依赖时间差。[相关函数的展开](SlabHeat3D/SourceCorrelation.lean) 给出实际转移期望下的三角权公式。 | [终点配对与范数](SlabHeat3D/EndpointAdjoint.lean) 已对所有 Gibbs $L^2$ 测试验证，给出了第 37 行的弱伴随积分。这一侧无需对温差求导。 |
 
 两边得到同一相关积分即得卡上的等式。第 37 行的终点条件界已提升到真实 Gibbs 空间，伴随积分按它对所有 $L^2$ 测试的作用唯一确定。
@@ -242,3 +242,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 这样，涨落的带权相关公式以及第 37 行的范数界都已回到原有限板。下一项是第 16–29 行对真实温差的求导，尤其是多项式测试的局部化及撤限。现有静态生成元公式只是其中一项输入。未运行任何跨尺寸数值实验，本轮给出固定板恒等式的形式证明。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 128 个声明的公理审计。47 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `6ce475a30d7cce926d72e77ae7c227b34763dc4847971cce6a2c90a5d4e3dee1`。公理输出逐字一致，SHA-256 为 `a99dc42237c52ddf01758c840890f6f48c915c06ddd3ea221015ded3b70094c5`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 非零温差下的物理浴热平均漂移
+
+- 目标是有限记录引理响应侧第 28–29 行。需要对原热流求温差导数，先将其期望在温差 $d$ 下准确写成积分源的期望。此前已证明零温差的涨落侧。
+- [BiasedMoments.lean](SlabHeat3D/BiasedMoments.lean) 对原轨道减去连续动量驱动增量 $Z_t$。所得能量 $F(t)=H(X_t-(0,Z_t))$ 满足 $F'\le4F+K(t)$，其中 $K=|\mathrm{driveEnergyCost}(Z)|$。对 $F(t)+\int_t^T K(s)\,ds$ 使用 Grönwall 不等式，得到每个原动量平方均受 $4e^{4T}(H(X_0)+\int_0^T K)+2 Z_{t,i}^2$ 控制。
+- 四次成本的时空可积性来自真实高斯浴增量的四阶矩 $3t^2$，初始能量的可积性来自相互作用 Gibbs 指数矩。于是每个动量平方及带号源在 $[0,T]\times\Omega$ 上可积，可以在非平衡原轨道上交换时间积分与期望。此处没有使用偏置状态的平稳性，也未估计整段轨道最大能量的指数矩。
+- [PhysicalHeat.lean](SlabHeat3D/PhysicalHeat.lean) 从两面的实际二次变差计算不同噪声振幅的 Itô 修正。对 $1\pm d/2\ge0$，左端点和的逐样本极限为 $Q_T+S_T-DdT/2$。保留了原端面面积 $D=M^2$ 与净热中左右差的一半。
+- [BiasedHeat.lean](SlabHeat3D/BiasedHeat.lean) 用可积的原端口功率控制截断功率，将加权布朗和的收敛提升为 $L^2$ 收敛。其极限均值为零，二阶矩是该偏置下实际端口功率的时间积分，无需将它取为平衡值 $DT$。
+- 代回原式得 $\mathbb E_d Q_T=DdT/2-\int_0^T\mathbb E_d\sigma(X_u)\,du$。所有结果限固定板与有限时间，不排除零温端面或 $T=0$。求零温差导数的核心仍是源期望的 Duhamel 公式及多项式测试的撤限，当前未据此声称可交换微分和期望。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 137 个声明的公理审计。49 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `f1daf923ce02201cae3deae532a44ddb937b3b6998520e3fa381923707308006`。公理输出逐字一致，SHA-256 为 `e54c93e7c461e3832bc42a1213afc8152a8b34aa0330159c3e15bd5b6154c235`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

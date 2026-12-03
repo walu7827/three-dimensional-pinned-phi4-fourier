@@ -36,6 +36,13 @@ private theorem cut_difference {r s : ℝ≥0} (hrs : r≤s) (p c : ℝ) :
         (sub_nonpos.mpr (max_le_max_right _ (neg_le_neg (show (r:ℝ) ≤ s from hrs))))
   nlinarith [mul_nonneg (sq_nonneg c) h]
 
+/-- Clipping can only decrease the squared signed port power, at any temperature difference. -/
+theorem boundedHeatWeight_sq_le (ν g ε d : ℝ) (r t : ℝ≥0) (i : BathPort M) (z : PreparedSample n M) :
+    (boundedHeatWeight r ν g ε d t i z)^2 ≤ (heatWeight ν g ε d t i z)^2 := by
+  change (signedHeatFactor d i * cut r _)^2 ≤ (signedHeatFactor d i * _)^2
+  rw [mul_pow,mul_pow]
+  exact mul_le_mul_of_nonneg_left (cut_sq ..) (sq_nonneg _)
+
 variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
 local notation "P" => preparedLaw n M ν g ε
 include hν hg hε
@@ -97,15 +104,15 @@ private theorem clipped_norm_limit (hn : 0<n) (T : ℝ≥0) :
   simp_rw [clipped_power_const hν hg hε hn (r:ℝ≥0)]
   simp [intervalIntegral.integral_const,smul_eq_mul]
 
-private theorem grid_radius_bound {r s : ℝ≥0} (hrs : r≤s) (T : ℝ≥0) (N : ℕ) :
-    dist (uniformHeatL2 (n:=n) (M:=M) hν hg hε s T 0 N)
-      (uniformHeatL2 (n:=n) (M:=M) hν hg hε r T 0 N)^2 + ‖uniformHeatL2 (n:=n) (M:=M) hν hg hε r T 0 N‖^2 ≤
-      ‖uniformHeatL2 (n:=n) (M:=M) hν hg hε s T 0 N‖^2 := by
+private theorem grid_radius_bound {r s : ℝ≥0} (hrs : r≤s) (T : ℝ≥0) (d : ℝ) (N : ℕ) :
+    dist (uniformHeatL2 (n:=n) (M:=M) hν hg hε s T d N)
+      (uniformHeatL2 (n:=n) (M:=M) hν hg hε r T d N)^2 + ‖uniformHeatL2 (n:=n) (M:=M) hν hg hε r T d N‖^2 ≤
+      ‖uniformHeatL2 (n:=n) (M:=M) hν hg hε s T d N‖^2 := by
   let t := uniformHeatGrid T N
-  let H := fun a : ℝ≥0 => uniformHeatL2 (n:=n) (M:=M) hν hg hε a T 0 N
-  let A := fun a : ℝ≥0 => fun k : ℕ => boundedHeatWeight (n:=n) (M:=M) a ν g ε 0 (t k)
+  let H := fun a : ℝ≥0 => uniformHeatL2 (n:=n) (M:=M) hν hg hε a T d N
+  let A := fun a : ℝ≥0 => fun k : ℕ => boundedHeatWeight (n:=n) (M:=M) a ν g ε d (t k)
   let C := fun k i => A s k i-A r k i
-  have he (a : ℝ≥0) : ⇑(H a) =ᵐ[P] gridHeat t (A a) N := (uniformHeatSum_L2 hν hg hε a T 0 N).coeFn_toLp
+  have he (a : ℝ≥0) : ⇑(H a) =ᵐ[P] gridHeat t (A a) N := (uniformHeatSum_L2 hν hg hε a T d N).coeFn_toLp
   have hnrm (a : ℝ≥0) : ‖H a‖^2 = ∫ z, (gridHeat t (A a) N z)^2 ∂P :=
     (lp_square _).trans (integral_congr_ae ((he a).pow_const 2))
   have hdist : dist (H s) (H r)^2 = ∫ z, (gridHeat t C N z)^2 ∂P := by
@@ -113,9 +120,9 @@ private theorem grid_radius_bound {r s : ℝ≥0} (hrs : r≤s) (T : ℝ≥0) (N
     apply integral_congr_ae
     filter_upwards [Lp.coeFn_sub (H s) (H r),he r,he s] with z hz h₁ h₂
     simp only [hz,Pi.sub_apply,h₁,h₂]
-  have hL (a : ℝ≥0) (k : ℕ) (i : BathPort M) : MemLp (A a k i) 2 P := boundedHeatWeight_L2 hν hg hε a 0 (t k) i
+  have hL (a : ℝ≥0) (k : ℕ) (i : BathPort M) : MemLp (A a k i) 2 P := boundedHeatWeight_L2 hν hg hε a d (t k) i
   have hm (a : ℝ≥0) (k : ℕ) (i : BathPort M) : Measurable[bathFiltration n M (t k)] (A a k i) :=
-    boundedHeatWeight_measurable hν hg hε a 0 (t k) i
+    boundedHeatWeight_measurable hν hg hε a d (t k) i
   change dist (H s) (H r)^2 + ‖H r‖^2 ≤ ‖H s‖^2
   rw [hdist,hnrm r,hnrm s,gridHeat_isometry hν hg hε t (A:=C) (fun k i => (hm s k i).sub (hm r k i))
     (fun k i => (hL s k i).sub (hL r k i)),gridHeat_isometry hν hg hε t (hm r) (hL r),
@@ -134,31 +141,31 @@ private theorem grid_radius_bound {r s : ℝ≥0} (hrs : r≤s) (T : ℝ≥0) (N
   intro z
   simp only [Pi.add_apply]
   rw [← Finset.sum_add_distrib]
-  exact Finset.sum_le_sum fun i _ => cut_difference hrs (faceMomentum ν g ε 0 (t k) i z) (signedHeatFactor 0 i)
+  exact Finset.sum_le_sum fun i _ => cut_difference hrs (faceMomentum ν g ε d (t k) i z) (signedHeatFactor d i)
 
-private theorem radius_bound {r s : ℝ≥0} (hrs : r≤s) (T : ℝ≥0) :
-    dist (boundedHeatIntegral (n:=n) (M:=M) hν hg hε s T 0)
-      (boundedHeatIntegral (n:=n) (M:=M) hν hg hε r T 0)^2 + ‖boundedHeatIntegral (n:=n) (M:=M) hν hg hε r T 0‖^2 ≤
-      ‖boundedHeatIntegral (n:=n) (M:=M) hν hg hε s T 0‖^2 := by
-  have ht (a : ℝ≥0) := uniformHeatL2_tendsto (n:=n) (M:=M) hν hg hε a T 0
+private theorem radius_bound {r s : ℝ≥0} (hrs : r≤s) (T : ℝ≥0) (d : ℝ) :
+    dist (boundedHeatIntegral (n:=n) (M:=M) hν hg hε s T d)
+      (boundedHeatIntegral (n:=n) (M:=M) hν hg hε r T d)^2 + ‖boundedHeatIntegral (n:=n) (M:=M) hν hg hε r T d‖^2 ≤
+      ‖boundedHeatIntegral (n:=n) (M:=M) hν hg hε s T d‖^2 := by
+  have ht (a : ℝ≥0) := uniformHeatL2_tendsto (n:=n) (M:=M) hν hg hε a T d
   exact le_of_tendsto_of_tendsto' ((((ht s).dist (ht r)).pow 2).add ((ht r).norm.pow 2)) ((ht s).norm.pow 2)
-    (fun N => grid_radius_bound hν hg hε hrs T N)
+    (fun N => grid_radius_bound hν hg hε hrs T d N)
 
-/-- Localization in the original face momenta can be removed in L². -/
-theorem equilibrium_heat_L2_limit (hn : 0<n) (T : ℝ≥0) :
-    ∃ Y : Lp ℝ 2 P,
-      Tendsto (fun r : ℕ => boundedHeatIntegral (n:=n) (M:=M) hν hg hε (r:ℝ≥0) T 0) atTop (𝓝 Y) ∧
-      (⇑Y =ᵐ[P] fun z => recordQ ν g ε T (microPath ν g ε 0 z) + recordS T (microPath ν g ε 0 z)) ∧
-      ‖Y‖^2=(T:ℝ)*area M := by
-  let H := fun r : ℕ => boundedHeatIntegral (n:=n) (M:=M) hν hg hε (r:ℝ≥0) T 0
-  have hpow := clipped_norm_limit (M:=M) hν hg hε hn T
+/-- The square-norm comparison between radii upgrades convergence of the physical
+powers to convergence of the stochastic integrals. Applied below at zero and nonzero bias. -/
+theorem heat_limit_of_clipped_power (T : ℝ≥0) (d C : ℝ) (V : PreparedSample n M → ℝ)
+    (hpow : Tendsto (fun r : ℕ => ‖boundedHeatIntegral (n:=n) (M:=M) hν hg hε (r:ℝ≥0) T d‖^2) atTop (𝓝 C))
+    (hrec : ∀ᵐ z ∂P, ∀ᶠ r : ℕ in atTop, boundedHeatIntegral (n:=n) (M:=M) hν hg hε (r:ℝ≥0) T d z = V z) :
+    ∃ Y : Lp ℝ 2 P, Tendsto (fun r : ℕ => boundedHeatIntegral (n:=n) (M:=M) hν hg hε (r:ℝ≥0) T d) atTop (𝓝 Y) ∧
+      ⇑Y =ᵐ[P] V ∧ ‖Y‖^2=C := by
+  let H := fun r : ℕ => boundedHeatIntegral (n:=n) (M:=M) hν hg hε (r:ℝ≥0) T d
   have hC : CauchySeq H := by
     apply Metric.cauchySeq_iff.mpr
     intro e he
     obtain ⟨K,hK⟩ := Metric.cauchySeq_iff.mp hpow.cauchySeq (e^2) (sq_pos_of_pos he)
     refine ⟨K,fun i hi j hj => ?_⟩
     have ha (u v : ℕ) (h : u≤v) (hu : K≤u) (hv : K≤v) : dist (H v) (H u) < e := by
-      have hh := radius_bound (n:=n) (M:=M) hν hg hε (show (u:ℝ≥0) ≤ v by exact_mod_cast h) T
+      have hh := radius_bound (n:=n) (M:=M) hν hg hε (show (u:ℝ≥0) ≤ v by exact_mod_cast h) T d
       have hd := hK v hv u hu
       change dist (‖H v‖^2) (‖H u‖^2) < e^2 at hd
       rw [Real.dist_eq] at hd
@@ -172,8 +179,17 @@ theorem equilibrium_heat_L2_limit (hn : 0<n) (T : ℝ≥0) :
   obtain ⟨Y,hY⟩ := cauchySeq_tendsto_of_complete hC
   refine ⟨Y,hY,?_,tendsto_nhds_unique (hY.norm.pow 2) hpow⟩
   obtain ⟨j,hj,hae⟩ := (tendstoInMeasure_of_tendsto_Lp hY).exists_seq_tendsto_ae
-  filter_upwards [hae,boundedHeatIntegral_eventually_eq_record (M:=M) hn hν hg hε T] with z hz hrec
+  filter_upwards [hae,hrec] with z hz hrec
   exact tendsto_nhds_unique hz (tendsto_const_nhds.congr' ((hj.tendsto_atTop.eventually hrec).mono fun k hk => hk.symm))
+
+/-- Localization in the original face momenta can be removed in L². -/
+theorem equilibrium_heat_L2_limit (hn : 0<n) (T : ℝ≥0) :
+    ∃ Y : Lp ℝ 2 P,
+      Tendsto (fun r : ℕ => boundedHeatIntegral (n:=n) (M:=M) hν hg hε (r:ℝ≥0) T 0) atTop (𝓝 Y) ∧
+      (⇑Y =ᵐ[P] fun z => recordQ ν g ε T (microPath ν g ε 0 z) + recordS T (microPath ν g ε 0 z)) ∧
+      ‖Y‖^2=(T:ℝ)*area M := by
+  exact heat_limit_of_clipped_power hν hg hε T 0 _ _ (clipped_norm_limit hν hg hε hn T)
+    (boundedHeatIntegral_eventually_eq_record hn hν hg hε T)
 
 /-- The untruncated signed bath heat plus its integrated source has the exact
 second moment T M² on the original three-dimensional equilibrium trajectory. -/
@@ -183,8 +199,10 @@ theorem equilibrium_physical_heat_isometry (hn : 0<n) (T : ℝ≥0) :
   obtain ⟨Y,_,he,hv⟩ := equilibrium_heat_L2_limit (M:=M) hν hg hε hn T
   exact (integral_congr_ae (he.pow_const 2)).symm.trans ((lp_square Y).symm.trans hv)
 
-theorem equilibrium_physical_heat_mean (hn : 0<n) (T : ℝ≥0) :
-    (∫ z, recordQ ν g ε T (microPath ν g ε 0 z) + recordS T (microPath ν g ε 0 z) ∂P) = 0 := by
+/-- Every mean-square limit of these zero-mean original Brownian heat sums also has zero mean. -/
+theorem mean_of_heat_limit (T : ℝ≥0) (d : ℝ) {Y : Lp ℝ 2 P} {V : PreparedSample n M → ℝ}
+    (hy : Tendsto (fun r : ℕ => boundedHeatIntegral hν hg hε (r:ℝ≥0) T d) atTop (𝓝 Y))
+    (he : ⇑Y =ᵐ[P] V) : (∫ z, V z ∂P)=0 := by
   letI := prepared_probability (n:=n) (M:=M) hν hg hε
   let c : Lp ℝ 2 P := (memLp_const (1:ℝ)).toLp _
   have hc : ⇑c =ᵐ[P] fun _ => (1:ℝ) := (memLp_const (p:=2) (1:ℝ)).coeFn_toLp
@@ -192,11 +210,15 @@ theorem equilibrium_physical_heat_mean (hn : 0<n) (T : ℝ≥0) :
     rw [L2.inner_def]; apply integral_congr_ae
     filter_upwards [hc] with z hz
     rw [hz]; exact mul_one _
-  obtain ⟨Y,hy,he,_⟩ := equilibrium_heat_L2_limit (M:=M) hν hg hε hn T
   rw [← integral_congr_ae he,← hi]
   apply tendsto_nhds_unique ((continuous_const.inner continuous_id : Continuous
     (fun H : Lp ℝ 2 P => inner ℝ c H)).continuousAt.tendsto.comp hy)
-  exact tendsto_const_nhds.congr fun r => ((hi _).trans (boundedHeatIntegral_mean hν hg hε (r:ℝ≥0) T 0)).symm
+  exact tendsto_const_nhds.congr fun r => ((hi _).trans (boundedHeatIntegral_mean hν hg hε (r:ℝ≥0) T d)).symm
+
+theorem equilibrium_physical_heat_mean (hn : 0<n) (T : ℝ≥0) :
+    (∫ z, recordQ ν g ε T (microPath ν g ε 0 z) + recordS T (microPath ν g ε 0 z) ∂P) = 0 := by
+  obtain ⟨Y,hy,he,_⟩ := equilibrium_heat_L2_limit (M:=M) hν hg hε hn T
+  exact mean_of_heat_limit hν hg hε T 0 hy he
 
 
 end

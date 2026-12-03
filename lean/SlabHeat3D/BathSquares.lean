@@ -11,7 +11,8 @@ variable (hν : 0 < ν) (hg : 0 ≤ g) (hε : 0 ≤ ε)
 local notation "P" => preparedLaw n M ν g ε
 include hν hg hε
 
-private theorem incr_four (i : BathPort M) (s h : ℝ≥0) :
+/-- Fourth moment on an original prepared Brownian port, including zero duration. -/
+theorem bathIncrement_fourth_moment (i : BathPort M) (s h : ℝ≥0) :
     (∫ z, (bathIncrement i s h z)^4 ∂P) = 3*(h:ℝ)^2 := by
   have hl := (bathIncrement_law (n:=n) hν hg hε i s h).integral_comp
     (f:=fun x : ℝ => x^4) (by fun_prop)
@@ -23,14 +24,15 @@ private theorem incr_four (i : BathPort M) (s h : ℝ≥0) :
   rw [show Real.sqrt (h:ℝ)^4 = (Real.sqrt (h:ℝ)^2)^2 by ring,Real.sq_sqrt h.coe_nonneg]
   ring
 
-private theorem sq_L2 (i : BathPort M) (s h : ℝ≥0) :
+/-- The squared Brownian increment has a finite second moment. -/
+theorem bathIncrement_sq_memLp (i : BathPort M) (s h : ℝ≥0) :
     MemLp (fun z => (bathIncrement i s h z)^2) 2 P := by
   by_cases hh : h=0
   · subst h; simp [bathIncrement]
   apply (memLp_two_iff_integrable_sq ((bathIncrement_measurable i s h).pow_const 2).aestronglyMeasurable).mpr
   apply Integrable.of_integral_ne_zero
   simp_rw [← pow_mul]
-  rw [show 2*2=4 by decide,incr_four hν hg hε]
+  rw [show 2*2=4 by decide,bathIncrement_fourth_moment hν hg hε]
   positivity
 
 def bathSquares (i : BathPort M) (h : ℝ≥0) (N : ℕ) (z : PreparedSample n M) : ℝ :=
@@ -43,14 +45,14 @@ theorem bathSquares_mse (i : BathPort M) (h : ℝ≥0) (N : ℕ) :
   let t := fun k : ℕ => (k:ℝ≥0)*h
   let X := fun k z => (bathIncrement (n:=n) i (t k) h z)^2
   have hs (k) : t k+h = t (k+1) := by simp [t,add_mul]
-  have hL (k) : MemLp (X k) 2 P := sq_L2 hν hg hε i (t k) h
+  have hL (k) : MemLp (X k) 2 P := bathIncrement_sq_memLp hν hg hε i (t k) h
   have he (k) : (∫ z, X k z ∂P) = (h:ℝ) := by
     simpa only [X,sq,if_pos rfl] using increment_cross_moment (n:=n) hν hg hε (t k) h i i
   have hv (k) : variance (X k) P = 2*(h:ℝ)^2 := by
     rw [variance_eq_sub (hL k),he]
     change (∫ z, ((bathIncrement i (t k) h z)^2)^2 ∂P) - _ = _
     simp_rw [← pow_mul]
-    rw [show 2*2=4 by decide,incr_four hν hg hε]; ring
+    rw [show 2*2=4 by decide,bathIncrement_fourth_moment hν hg hε]; ring
   have hp (k l : ℕ) (hkl : k<l) : IndepFun (X k) (X l) P := by
     have hm := (portBrownian_filtered (n:=n) hν hg hε i).stronglyAdapted.adapted
     have hmono : Monotone t := fun a b hab => mul_le_mul_of_nonneg_right (by exact_mod_cast hab) (zero_le _)
@@ -99,7 +101,7 @@ theorem portQuadraticSum_dyadic_ae (i : BathPort M) (T : ℝ≥0) :
   have hi (k) : Integrable (D k) P := by
     have hL : MemLp (portQuadraticSum i T (2^k)) 2 P := by
       unfold portQuadraticSum bathSquares
-      exact memLp_finset_sum _ (fun j _ => sq_L2 hν hg hε i _ _)
+      exact memLp_finset_sum _ (fun j _ => bathIncrement_sq_memLp hν hg hε i _ _)
     exact (hL.sub (memLp_const (T:ℝ))).integrable_sq
   let G := fun k z => ENNReal.ofReal (D k z)
   have he (k) : (∫⁻ z, G k z ∂P) = ENNReal.ofReal (2*(T:ℝ)^2 / 2^k) := by

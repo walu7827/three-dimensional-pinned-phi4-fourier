@@ -129,3 +129,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.equilibrium_terminal_pairing
 #print axioms SlabHeat3D.equilibrium_integrated_adjoint_source
 #print axioms SlabHeat3D.equilibrium_adjoint_norm
+#print axioms SlabHeat3D.biased_momentum_sq_le
+#print axioms SlabHeat3D.driveBudget_integrable
+#print axioms SlabHeat3D.biased_momentum_square_integrable
+#print axioms SlabHeat3D.biased_source_time_integrable
+#print axioms SlabHeat3D.biased_integrated_source_mean
+#print axioms SlabHeat3D.biased_forwardHeat_dyadic
+#print axioms SlabHeat3D.biased_boundedHeatIntegral_eventually_eq_record
+#print axioms SlabHeat3D.biased_heat_L2_limit
+#print axioms SlabHeat3D.biased_physical_heat_mean
