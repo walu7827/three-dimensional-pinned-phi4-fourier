@@ -3,3 +3,4 @@ import SlabHeat3D.GibbsSource
 import SlabHeat3D.Preparation
 import SlabHeat3D.WeakSource
 import SlabHeat3D.Generator
+import SlabHeat3D.Energy

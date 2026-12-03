@@ -4,7 +4,7 @@
 
 | 项目 | 原证明与所需接合 | Lean 声明与范围 |
 |---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。完整 (1) 还需平衡过程、反演、热鞅和温差响应。 |
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。完整 (1) 还需平衡过程、反演、热鞅和温差响应。 |
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | 尚未形式化。 |
@@ -23,3 +23,7 @@
 首个验证提交为 [`97062ca`](https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/commit/97062ca5ac1177d560dc6bb89c48b20c340e1627)。在干净三维检出，九个锁定依赖各自还原 Git 源码并解压 mathlib 的标准缓存后，`lake build` 和 `lake env lean Audit.lean` 均成功。五个被审计的声明只使用 `propext`、`Classical.choice`、`Quot.sound` 中的公理。该提交覆盖初态、点态热漂移和点态源。
 
 弱源的下一层是归一 Gibbs 下的两次分部积分。`gibbs_bathPerturbation` 同时求和左、右两面，`generator_bias` 保留体内确定性 Hamilton 漂移。测试类为整个相空间上的光滑紧支撑函数，未包含沿真实随机半群传播后可能失去紧支撑的测试。
+
+第二个验证提交为 [`e65be19`](https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/commit/e65be1990174207b4caf9d97065039c60625cdd1)。从独立远端拉取该提交后，在上述干净检出重新构建并核查七个声明通过。精确强度是紧支撑光滑测试上的静态弱源。
+
+**有限时间局部化。** 对两浴温度分别满足 $\theta T_L,\theta T_R\le 1$ 的 $\theta\ge 0$，[能量估计](SlabHeat3D/Energy.lean)给出 $L_d e^{\theta H}\le 2M^2\theta e^{\theta H}$，并验证 $L_dH=2M^2-\sum_{i\in F}p_i^2$（两面分开求和）。它给 R1 (1)、(5) 的有限板局部化提供确定的生成元一侧。下一项是在真实两面 Brownian 驱动下构造停时解，结合初始 Gibbs 指数矩，将此不等式接到停时 Itô 公式和能量上确界尾界，再处理温差导数。这一步仍没有穿越时间的一致常数。

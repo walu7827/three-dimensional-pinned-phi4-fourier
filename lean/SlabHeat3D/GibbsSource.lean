@@ -30,22 +30,27 @@ private theorem gaussianSlice (c x : ℝ) :
 def momentumHessianDiag (f : Field n M → ℝ) (p : Field n M) (s : Site n M) : ℝ :=
   deriv (deriv (fun u => f (Function.update p s u))) (p s)
 
+theorem hamiltonian_update (ν g ε : ℝ) (q p : Field n M) (s : Site n M) (u : ℝ) :
+    hamiltonian ν g ε q (Function.update p s u) =
+      u^2 / 2 + ((∑ i ∈ Finset.univ.erase s, p i ^ 2 / 2) + potential ν g ε q) := by
+  classical
+  unfold hamiltonian
+  rw [← Finset.sum_erase_add _ _ (Finset.mem_univ s)]
+  simp only [Function.update_self]
+  have he : (∑ i ∈ Finset.univ.erase s, Function.update p s u i ^ 2 / 2) =
+      ∑ i ∈ Finset.univ.erase s, p i ^ 2 / 2 := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Function.update_of_ne (Finset.mem_erase.mp hi).1]
+  rw [he]
+  ring
+
 theorem weight_hessian (ν g ε : ℝ) (q p : Field n M) (s : Site n M) :
     momentumHessianDiag (weight ν g ε q) p s = (p s ^ 2 - 1) * weight ν g ε q p := by
   classical
   let c := (∑ i ∈ Finset.univ.erase s, p i ^ 2 / 2) + potential ν g ε q
-  have split (u : ℝ) : hamiltonian ν g ε q (Function.update p s u) = u^2/2 + c := by
-    unfold hamiltonian
-    rw [← Finset.sum_erase_add _ _ (Finset.mem_univ s)]
-    simp only [Function.update_self]
-    have he : (∑ i ∈ Finset.univ.erase s, Function.update p s u i ^ 2 / 2) =
-        ∑ i ∈ Finset.univ.erase s, p i ^ 2 / 2 := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [Function.update_of_ne (Finset.mem_erase.mp hi).1]
-    rw [he]
-    dsimp [c]
-    ring
+  have split (u : ℝ) : hamiltonian ν g ε q (Function.update p s u) = u^2/2 + c :=
+    hamiltonian_update ν g ε q p s u
   have e : (fun u => weight ν g ε q (Function.update p s u)) =
       fun u : ℝ => Real.exp (-(u^2/2 + c)) := by
     funext u

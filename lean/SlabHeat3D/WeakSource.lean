@@ -22,7 +22,7 @@ omit [NeZero M] in
 private theorem compactD {f : Phase n M → ℝ} (h : HasCompactSupport f) (s : Site n M) :
     HasCompactSupport (momentumD s f) := h.fderiv_apply ℝ _
 
-private theorem deriv_slice {f : Phase n M → ℝ} (hf : ContDiff ℝ ∞ f)
+theorem deriv_momentum_slice {f : Phase n M → ℝ} (hf : ContDiff ℝ ∞ f)
     (q p : Field n M) (s : Site n M) (u : ℝ) :
     deriv (fun t => f (q, Function.update p s t)) u =
       momentumD s f (q, Function.update p s u) := by
@@ -39,7 +39,7 @@ private theorem secondD_weight (ν g ε : ℝ) (s : Site n M) (x : Phase n M) :
   change deriv (deriv (fun u => w (x.1,Function.update x.2 s u))) (x.2 s) = _ at h
   rw [show deriv (fun u => w (x.1,Function.update x.2 s u)) =
        fun u => momentumD s w (x.1,Function.update x.2 s u) from
-         funext (deriv_slice hw x.1 x.2 s), deriv_slice (smoothD hw s),
+         funext (deriv_momentum_slice hw x.1 x.2 s), deriv_momentum_slice (smoothD hw s),
       Function.update_eq_self] at h
   exact h
 
