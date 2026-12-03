@@ -183,3 +183,5 @@
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND92_BALANCE.md","claim":"直接比较 (2289) 中正负谱两侧的逆权积分，利用面耗散的反对易形式，保留近相反谱值与跨尺度交叉。"}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND92_BALANCE.md","claim":"近相反实谱处的反对易式没有给出所需小量。仍攻 (2289)，从真实四次振子切向方程缩短两侧都须保留的最慢区，连绝对逆权也估计。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND92_BALANCE.md", "claim": "(2309) 在真实耦合轨道上消去最高振动频率对切向传播指数的影响。(2295) 将三角响应所需物理时间缩至 (C√n(log n)^(2/3))^n，时间对数首项系数从 10/19 降至 1/2。(2318) 在新下端以下控制正负两侧的绝对逆权。(2319) 仍须估计剩余窗口的带号积分。", "evidence": ["ROUND92_BALANCE.md (2293)–(2319)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND93_WEIGHTS.md","claim":"在 (2319) 中继续删除最慢端。将恒定层块并入两面带权控制，联合处理变化刚度的时间与层费用，检查切向增长和路径截断的实际代价。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND93_WEIGHTS.md", "claim": "(2328) 利用两维横向色散控制块内移动读点，(2336) 通过分开的真实平衡轨道比较控制不同块的能量峰值。(2354)–(2355) 将指定响应的时间主指数从 1/2 降至 4/11，新删谱段连绝对逆权都趋零。(2322) 把逐项绝对尾主指数降至 1/2，全板梯度范数主指数降至 1/4。", "evidence": ["ROUND93_WEIGHTS.md (2320)–(2359)"]}
