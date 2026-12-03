@@ -2,11 +2,11 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-**当前已构造的过程。** 固定板上的真实 Gibbs 初态及两面布朗驱动确定了全时唯一原轨道。对原准备过滤族，已在任意确定时间网格上构造两端净浴热的局部化随机项，证明其为平方可积鞅并给出精确二阶矩。R1 (1) 仍需用真实动量构造连续时间浴热鞅，并证明平衡反演和温差响应。固定板 DC 和穿越时间极限均未由此得到。
+**当前已构造的过程。** 固定板的真实 Gibbs 初态和两面布朗驱动确定全时唯一原轨道。对每个有限终点 $T$，已构造局部化两端净浴热随机项的均方极限，证明其均值为零、二阶矩等于实际端口权重平方和的期望时间积分。未经截断的等温初态功率为 $M^2$。R1 式 (1) 尚需不同终点的鞅接合、撤截断、平稳与反演以及温差响应。逐板 DC 和穿越时间极限均未由此得到。
 
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。完整 (1) 还需证明同温 Gibbs 平稳性、路径反演、浴热鞅及温差响应。 |
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。完整 (1) 尚需未经截断的浴热鞅、平稳性、反演和温差导数。 |
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
@@ -100,3 +100,13 @@ $D V(q)[w]\le4(V(q)+V(w))$。对连续累积动量驱动减去初值后得到 $w
 **Gibbs 初态的面积系数。** [InitialHeat.lean](SlabHeat3D/InitialHeat.lean) 从归一化相空间密度分离出高斯动量因子，证明任意格点的原初始动量服从标准正态。平衡准备时每个带号热权重的平方期望为 $1/2$，共有 $2M^2$ 个独立噪声端口。因此将真实初始动量固定一个时步 $h$，所得未截断热随机项的二阶矩恰为 $hM^2$。这一步没有使用 Gibbs 平稳性；时变动量下整段期望二次变差为 $tM^2$ 仍待证明。
 
 **同一网格上改变取值时刻。** [HeatMesh.lean](SlabHeat3D/HeatMesh.lean) 对固定板、有限时窗 $[0,T]$ 和局部化半径 $R$，由逐路径连续性与有界性证明，所有端口权重的均方差在时间对角线附近一致趋零。任给 $b>0$，取得 $\delta>0$ 后，在同一布朗增量网格上采用两组确定的过去取值时刻，每对相差小于 $\delta$，则截止 $t_m\le T$ 的两条累积热和满足 $\mathbb E|H_m-H'_m|^2\le t_m b$。现阶段尚未据此宣称整个未截断积分、平衡反演或温差响应。
+
+**固定终点的随机积分。** [HeatRefinement.lean](SlabHeat3D/HeatRefinement.lean) 证明左端权重保持不变时布朗增量细分后逐样本严格相加。分别含 $N$、$K$ 个时段的等距分割可在 $NK$ 个时段上直接比较。结合前述均方误差界，证明任给 $R,T$，全部等距分割的局部化带号浴热随机和在原准备空间上有唯一 $L^2$ 极限 $H_T^{(R)}$，其期望为零。取值使用原动力学上的动量，左右两端各保留带号的半热系数。
+
+[HeatIsometry.lean](SlabHeat3D/HeatIsometry.lean) 证明实际有限板上局部化功率随时间连续。由网格等距式及 Riemann 和收敛，得到
+$$
+\mathbb E (H_T^{(R)})^2=\int_0^T \mathbb E\sum_i |a_i^{(R)}(s)|^2\,ds.
+$$
+这直接识别 R1 (1) 中随机项在有限半径的二阶矩，并包括 $T=0$。未假设 Gibbs 驱动后的分布保持不变。尚须接合不同终点、撤去 $R$、将所得量与原浴热及其漂移识别，再支付平衡反演和温差导数。尤其不能用初态功率 $M^2$ 直接代替全时窗积分。
+
+本轮两份本地检出均完成 `lake build` 与 `lake env lean Audit.lean`。65 个被审计声明的结果逐字一致，仅含 `propext`、`Classical.choice`、`Quot.sound`。两个检出的 30 个项目输入文件逐字节一致；按包内路径排序，依次拼接 UTF-8 路径、空字节与原始内容 SHA-256 后所得总摘要为 `5168a97db5806bdab180a4e33270e7b8aa8a00ff1cf41305082a236ed826a059`，公理审计输出的 SHA-256 为 `b0d877a412a8841409b556a650692cc82a8c3464b65c2d0423d68b27aa6d3328`。发布检出中 13 个依赖的实际提交均与锁文件吻合。未运行托管 CI。

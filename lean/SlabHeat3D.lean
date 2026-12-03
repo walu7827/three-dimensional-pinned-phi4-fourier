@@ -19,3 +19,4 @@ import SlabHeat3D.BathIncrements
 import SlabHeat3D.GridHeat
 import SlabHeat3D.InitialHeat
 import SlabHeat3D.HeatMesh
+import SlabHeat3D.HeatIsometry

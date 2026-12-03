@@ -13,10 +13,11 @@ lake env lean Audit.lean
 
 证明范围和原文见[逐项对照](PROOF_MAP.md)。逐板 DC、逐时穿越响应及随后厚板极限是不同的命题。
 
-当前有限板结果包括两个热浴的独立布朗驱动、真实 Gibbs 准备以及全时原积分方程的连续、适应、逐路径唯一解。定理入口是 [GlobalTrajectory.lean](SlabHeat3D/GlobalTrajectory.lean)。阶段①的穿越时间响应与有限板 DC 仍待证明。
+**固定板上的现有定理**
 
-[端口增量定理](SlabHeat3D/BathIncrements.lean) 给出相对于 Gibbs 初态和全部过去端口读数的条件均值与交叉矩。
+- [原轨道](SlabHeat3D/GlobalTrajectory.lean) 从真实 Gibbs 初态和两面独立布朗驱动构造全时连续、渐进可测、逐路径唯一的原积分方程解。
+- [条件增量](SlabHeat3D/BathIncrements.lean) 和[网格热和](SlabHeat3D/GridHeat.lean) 给出全部端口对的条件矩，以及任意确定网格上局部化净浴热随机项的鞅性与等距式。
+- [初态归一化](SlabHeat3D/InitialHeat.lean) 给出等温准备时，使用未经截断的初始动量保持一个时步 $h$ 所得随机项的二阶矩 $hM^2$。
+- [网格误差](SlabHeat3D/HeatMesh.lean)、[均方极限](SlabHeat3D/HeatRefinement.lean) 和[固定终点等距式](SlabHeat3D/HeatIsometry.lean) 构造每个 $R,T$ 下的局部化随机热，并算出均值与二阶矩。半径 $R$ 只限制积分权重，轨道始终遵守原动力学。
 
-[网格浴热定理](SlabHeat3D/GridHeat.lean) 在任意确定网格上给出局部化净浴热随机项的鞅性及精确等距式。
-
-[初态归一化](SlabHeat3D/InitialHeat.lean) 给出等温准备时未经截断的一步二阶矩 $hM^2$。[网格误差](SlabHeat3D/HeatMesh.lean) 控制局部化原动量取值时刻的改变。
+不同终点的连续时间鞅接合、撤去热权重截断、平衡反演和温差响应尚未完成。固定板 DC 及阶段①的穿越时间极限仍待证明。

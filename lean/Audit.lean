@@ -59,3 +59,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.initial_heat_step_variance
 #print axioms SlabHeat3D.heatWeightError_uniform
 #print axioms SlabHeat3D.gridHeat_tags_error
+#print axioms SlabHeat3D.gridHeat_subdivision
+#print axioms SlabHeat3D.uniformHeat_refinement_error
+#print axioms SlabHeat3D.uniformHeatL2_cauchy
+#print axioms SlabHeat3D.boundedHeatIntegral_exists
+#print axioms SlabHeat3D.uniformHeatL2_tendsto
+#print axioms SlabHeat3D.boundedHeatIntegral_mean
+#print axioms SlabHeat3D.boundedHeatIntegral_isometry
