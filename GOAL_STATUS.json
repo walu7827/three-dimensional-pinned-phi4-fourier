@@ -9,7 +9,7 @@
         "plan_steps": [
           {
             "id": "S1",
-            "missing": "式 (87) 的 J_n 与 M_{n,L} 之和须匹配三次及以上散射，含真实中间传播差。"
+            "missing": "式 (97) 的 M_{n,L} 须匹配三次及以上散射，含真实中间传播差。"
           },
           {
             "id": "S2",
@@ -32,8 +32,8 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND10_LONG_STATIC.md",
-  "current_result": "式 (82) 控制穿越尺度全窗中的真实静态双力差。由 (87)，中窗还剩带相位的两项 J_n 与 M_{n,L} 需匹配三次及以上散射总量。",
-  "next_action": "处理 J_n 中两段谐传播的共同时间积分，核查低次响应是否须与 M_{n,L} 合并。",
-  "validation": "式 (82)–(87) 为纸面估计，使用局部累积量、Hartree 自洽及开板位置传播。未运行 Lean 或 CI。"
+  "record": "ROUND11_TWO_TIMES.md",
+  "current_result": "式 (97) 证明 J_n 整体消失，中窗只剩 M_{n,L} 与三次及以上散射的匹配。",
+  "next_action": "处理 M_{n,L} 中未截外侧时间的同浴谐传播，检查短段以外是否有同阶返回。",
+  "validation": "纸面证明 (88)–(97)。逐标签核对 3936 项连通展开的分类与可用矩阵界。未运行 Lean 或 CI。"
 }

@@ -18,3 +18,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND9_SECOND_COLLISION.md", "claim": "式 (73) 在真实初态下识别两侧短力之间的完整同浴谐返回，得到预定二碰撞项。式 (81) 保留真实中间传播差和其他时间区域。", "evidence": ["ROUND9_SECOND_COLLISION.md (72)-(81), round9_second_collision_check.json"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND10_LONG_STATIC.md","claim":"在 (69) 第一项中，对真实 Gibbs 与谐传播的完整长段配对作静态累积量展开，估计跨时三条位置线和低次投影。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND10_LONG_STATIC.md", "claim": "式 (82) 控制穿越尺度全窗中的真实静态双力差。由 (87)，中窗还剩带相位的两项 J_n 与 M_{n,L} 需匹配三次及以上散射总量。", "evidence": ["ROUND10_LONG_STATIC.md (82)-(87)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND11_TWO_TIMES.md","claim":"在式 (87) 的 J_n 中展开真实静态收缩，保留两时间的共同端面相位，估计完整一次传播插入。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND11_TWO_TIMES.md", "claim": "式 (97) 证明 J_n 整体消失，中窗只剩 M_{n,L} 与三次及以上散射的匹配。", "evidence": ["ROUND11_TWO_TIMES.md (88)-(97), round11_two_times_check.json"]}

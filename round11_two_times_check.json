@@ -1,0 +1,35 @@
+{
+  "connected_labelled": 3936,
+  "counts": {
+    "disconnected": 90,
+    "order_at_least_four": 2182
+  },
+  "before_split_unit": "disconnected counts are before expanding cross covariances",
+  "low_order": {
+    "0 44 C22 11H,11H both": 144,
+    "1 44 C11 11H,11H,11H sum": 96,
+    "1 44 C13 31 both": 16,
+    "1 44 C22 22 both": 72,
+    "1 44 C31 13 both": 48,
+    "1 44 C33 11H both": 48,
+    "2 24 C13 11H one": 8,
+    "2 42 C31 11H one": 24,
+    "2 44 C11 11H,22 both": 144,
+    "2 44 C13 11H,20D one": 48,
+    "2 44 C20 11H,13 one": 96,
+    "2 44 C22 11D,11H both": 288,
+    "2 44 C31 02D,11H one": 144,
+    "2 44 C44 both": 4,
+    "3 24 C24 one": 2,
+    "3 42 C20 11H,11H opposite_packets": 24,
+    "3 42 C42 one": 4,
+    "3 44 C11 11D,11H,11H four_parallel": 36,
+    "3 44 C11 11D,11H,11H sum": 252,
+    "3 44 C11 33 both": 16,
+    "3 44 C20 02D,11H,11H opposite_packets": 144,
+    "3 44 C20 24 one": 12,
+    "3 44 C24 20D one": 12,
+    "3 44 C33 11D both": 48,
+    "3 44 C42 02D one": 24
+  }
+}
