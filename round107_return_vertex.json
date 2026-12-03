@@ -1,0 +1,192 @@
+{
+  "linear_slab": [
+    {
+      "n": 3,
+      "M": 3,
+      "drift_identity": 7.771561172376096e-16,
+      "resolvent_identity": 3.819493964224113e-15,
+      "paired_derivative": 4.0029660424867215e-16
+    },
+    {
+      "n": 5,
+      "M": 3,
+      "drift_identity": 6.661338147750939e-16,
+      "resolvent_identity": 4.0567980767069685e-14,
+      "paired_derivative": 9.952454341106685e-15
+    }
+  ],
+  "transverse": [
+    {
+      "M": 12,
+      "rows": [
+        {
+          "total": [
+            0,
+            0
+          ],
+          "eta": 0.12,
+          "unweighted_norm": 0.9999999999999992,
+          "force_weighted_norm": 0.0
+        },
+        {
+          "total": [
+            0,
+            0
+          ],
+          "eta": 0.04,
+          "unweighted_norm": 0.9999999999999992,
+          "force_weighted_norm": 0.0
+        },
+        {
+          "total": [
+            0,
+            0
+          ],
+          "eta": 0.012,
+          "unweighted_norm": 0.9999999999999992,
+          "force_weighted_norm": 0.0
+        },
+        {
+          "total": [
+            1,
+            0
+          ],
+          "eta": 0.12,
+          "unweighted_norm": 0.3881100715274177,
+          "force_weighted_norm": 0.06562950041318692
+        },
+        {
+          "total": [
+            1,
+            0
+          ],
+          "eta": 0.04,
+          "unweighted_norm": 0.16373424525094077,
+          "force_weighted_norm": 0.03119670861333087
+        },
+        {
+          "total": [
+            1,
+            0
+          ],
+          "eta": 0.012,
+          "unweighted_norm": 0.09070311731804497,
+          "force_weighted_norm": 0.012557367330289728
+        },
+        {
+          "total": [
+            4,
+            3
+          ],
+          "eta": 0.12,
+          "unweighted_norm": 0.13924314318529463,
+          "force_weighted_norm": 0.06198776880698731
+        },
+        {
+          "total": [
+            4,
+            3
+          ],
+          "eta": 0.04,
+          "unweighted_norm": 0.07085762860378904,
+          "force_weighted_norm": 0.029925055928295675
+        },
+        {
+          "total": [
+            4,
+            3
+          ],
+          "eta": 0.012,
+          "unweighted_norm": 0.04696074504173411,
+          "force_weighted_norm": 0.029925055928295675
+        }
+      ]
+    },
+    {
+      "M": 17,
+      "rows": [
+        {
+          "total": [
+            0,
+            0
+          ],
+          "eta": 0.12,
+          "unweighted_norm": 1.0,
+          "force_weighted_norm": 0.0
+        },
+        {
+          "total": [
+            0,
+            0
+          ],
+          "eta": 0.04,
+          "unweighted_norm": 1.0,
+          "force_weighted_norm": 0.0
+        },
+        {
+          "total": [
+            0,
+            0
+          ],
+          "eta": 0.012,
+          "unweighted_norm": 1.0,
+          "force_weighted_norm": 0.0
+        },
+        {
+          "total": [
+            1,
+            0
+          ],
+          "eta": 0.12,
+          "unweighted_norm": 0.5024232650404211,
+          "force_weighted_norm": 0.05504195732422153
+        },
+        {
+          "total": [
+            1,
+            0
+          ],
+          "eta": 0.04,
+          "unweighted_norm": 0.21910869236318326,
+          "force_weighted_norm": 0.030074280740834434
+        },
+        {
+          "total": [
+            1,
+            0
+          ],
+          "eta": 0.012,
+          "unweighted_norm": 0.08329323991691066,
+          "force_weighted_norm": 0.011889247555007584
+        },
+        {
+          "total": [
+            5,
+            4
+          ],
+          "eta": 0.12,
+          "unweighted_norm": 0.1413389775892627,
+          "force_weighted_norm": 0.059472132945786946
+        },
+        {
+          "total": [
+            5,
+            4
+          ],
+          "eta": 0.04,
+          "unweighted_norm": 0.05171239895255155,
+          "force_weighted_norm": 0.026548211581651607
+        },
+        {
+          "total": [
+            5,
+            4
+          ],
+          "eta": 0.012,
+          "unweighted_norm": 0.0197474079591653,
+          "force_weighted_norm": 0.0143852535850019
+        }
+      ]
+    }
+  ]
+}
