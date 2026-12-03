@@ -32,8 +32,8 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND2_PORT_CURVATURE.md",
-  "current_result": "完整热响应的坏接收带费用 O(sqrt(w+1/M))。余下三条保守极点的固定法向模估计为 O_w(beta^(-4/5) log^5)，全图仍开放。",
-  "next_action": "在相同接收端将 (7) 的两条末段一起保留，利用耗散和共同频率估计带权图。",
-  "validation": "check_transverse_graph.py 检查横向 Fourier 归一化与临界平直线。"
+  "record": "ROUND3_RECEIVER_PAIR.md",
+  "current_result": "对式 (7) 的整张图，两端按共同频率积分并由耗散控制。两条内泡时差均不超过 n^(2/5) 的原中窗贡献为 O(n^(-2/5))；全时区上界式 (22) 尚不能证为 o(1)。",
+  "next_action": "在 n^(2/5) 至 Bn 的时差内估计端面阻尼传播的横向扩散或保留式 (20) 的带号收缩，处理至少一条长泡的余部。",
+  "validation": "check_transverse_graph.py 核对原图动量路由；check_crossed_clock.py 与 round3_hartree_clock.json 记录实际有限 Hartree 协方差和求积细化。"
 }
