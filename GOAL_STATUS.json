@@ -32,8 +32,8 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND6_FIRST_COLLISION.md",
-  "current_result": "式 (43) 识别完整双力谐项的中窗极限为预定 A3 单碰撞读数，含实际端面权和 9π/16。原量剩余为式 (56)。",
-  "next_action": "估计 (56) 的静态 Gibbs 差，保留端面长时间矩阵的乘积。",
-  "validation": "纸面证明见第六轮式 (43)-(56)。check_first_collision.py 及 round6_first_collision_check.json 核对 Wick 系数与单通道 Lyapunov 作用。"
+  "record": "ROUND7_STATIC_GIBBS.md",
+  "current_result": "式 (62) 在原中窗中消去完整单次力插入，双力谐项等于预定 A3 单碰撞读数加 o(1)。式 (63) 仍需识别真实双力返回中的多次碰撞。",
+  "next_action": "在式 (63) 保留两个端面矩阵，对固定及增长内部时差直接比较真实双力传播与同浴谐传播，定位多次碰撞主量。",
+  "validation": "式 (57)-(62) 为纸面静态累积量与联合反演证明。四、六轮的有限矩阵核对见各自记录。"
 }

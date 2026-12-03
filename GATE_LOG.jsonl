@@ -10,3 +10,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND5_SIGNED_PAIR.md", "claim": "完整双力谐项的二次 Wick 部分在中窗为 O(n^-1)。四次得失组合可只保留内部短时差和两个真实同浴长时间端面矩阵，见式 (42)。", "evidence": ["ROUND5_SIGNED_PAIR.md (37)-(42)"]}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "started", "record": "ROUND6_FIRST_COLLISION.md", "claim": "构造实际同浴端面矩阵的吸收历史符号并代回式 (42)，检验完整谐双力项能否给出预定单碰撞读数。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND6_FIRST_COLLISION.md", "claim": "式 (43) 识别完整双力谐项的中窗极限为预定 A3 单碰撞读数，含实际端面权和 9π/16。原量剩余为式 (56)。", "evidence": ["ROUND6_FIRST_COLLISION.md (43)-(56)", "round6_first_collision_check.json"]}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "started", "record": "ROUND7_STATIC_GIBBS.md", "claim": "估计式 (56) 中真实平衡与同浴 Hartree 的静态差，检验空间和动量联合反演的体内抵消。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND7_STATIC_GIBBS.md", "claim": "式 (62) 在原中窗中消去完整单次力插入，双力谐项等于预定 A3 单碰撞读数加 o(1)。式 (63) 仍需识别真实双力返回中的多次碰撞。", "evidence": ["ROUND7_STATIC_GIBBS.md (57)-(63)"]}
