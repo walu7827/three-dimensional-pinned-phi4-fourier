@@ -1,0 +1,165 @@
+{
+  "source": "(A_L-A_R)/2; stats are mean and between-record SE",
+  "chain": [
+    {
+      "exterior_speed": 0.2,
+      "retained_mass": 0.23076923076923078,
+      "masked_physical_dc": 0.051335282905738425,
+      "trace_dc": 0.22245289259153317,
+      "rejected_exit_dc": 0.3192204301075269,
+      "error": 0.0,
+      "return_law": [
+        [
+          0.5346938775510203,
+          0.15510204081632653,
+          0.31020408163265306
+        ],
+        [
+          0.20408163265306117,
+          0.2653061224489796,
+          0.5306122448979592
+        ]
+      ]
+    },
+    {
+      "exterior_speed": 1.0,
+      "retained_mass": 0.6000000000000001,
+      "masked_physical_dc": 0.1334717355549199,
+      "trace_dc": 0.2224528925915332,
+      "rejected_exit_dc": 0.3192204301075269,
+      "error": 5.551115123125783e-17,
+      "return_law": [
+        [
+          0.5346938775510204,
+          0.15510204081632653,
+          0.31020408163265306
+        ],
+        [
+          0.20408163265306123,
+          0.2653061224489796,
+          0.5306122448979592
+        ]
+      ]
+    },
+    {
+      "exterior_speed": 7.0,
+      "retained_mass": 0.9130434782608696,
+      "masked_physical_dc": 0.2031091628009651,
+      "trace_dc": 0.2224528925915332,
+      "rejected_exit_dc": 0.3192204301075269,
+      "error": 0.0,
+      "return_law": [
+        [
+          0.5346938775510204,
+          0.15510204081632653,
+          0.31020408163265306
+        ],
+        [
+          0.2040816326530612,
+          0.2653061224489796,
+          0.5306122448979592
+        ]
+      ]
+    }
+  ],
+  "slab": [
+    {
+      "n": 3,
+      "M": 3,
+      "epsilon": 0.5773502691896257,
+      "r": 1.15,
+      "seed": 9501,
+      "count": 96,
+      "proposals": 192,
+      "estimates": [
+        {
+          "dt": 0.03125,
+          "observation": 2.0,
+          "recorded_until": 16,
+          "eligible": 74,
+          "censored": 0,
+          "fraction_outside": [
+            0.20566813151041666,
+            0.008960390751549908
+          ],
+          "sampled_exits": 804,
+          "retained_heat_identity_max": 2.220446049250313e-16,
+          "trace_minus_physical_with_conditioned_start": [
+            0.02497703686556271,
+            0.04648787616503818
+          ]
+        },
+        {
+          "dt": 0.015625,
+          "observation": 2.0,
+          "recorded_until": 16,
+          "eligible": 74,
+          "censored": 0,
+          "fraction_outside": [
+            0.20500691731770834,
+            0.009005101704243667
+          ],
+          "sampled_exits": 813,
+          "retained_heat_identity_max": 4.440892098500626e-16,
+          "trace_minus_physical_with_conditioned_start": [
+            0.02334580405467138,
+            0.04551790602674332
+          ]
+        }
+      ],
+      "paired_step_change": [
+        -0.001631232810891319,
+        0.001553742549343425
+      ]
+    },
+    {
+      "n": 4,
+      "M": 4,
+      "epsilon": 0.5,
+      "r": 1.25,
+      "seed": 9507,
+      "count": 96,
+      "proposals": 288,
+      "estimates": [
+        {
+          "dt": 0.03125,
+          "observation": 2.0,
+          "recorded_until": 16,
+          "eligible": 77,
+          "censored": 0,
+          "fraction_outside": [
+            0.16949462890625,
+            0.00784931293473866
+          ],
+          "sampled_exits": 777,
+          "retained_heat_identity_max": 8.881784197001252e-16,
+          "trace_minus_physical_with_conditioned_start": [
+            0.016509733991969002,
+            0.023074722652719228
+          ]
+        },
+        {
+          "dt": 0.015625,
+          "observation": 2.0,
+          "recorded_until": 16,
+          "eligible": 77,
+          "censored": 0,
+          "fraction_outside": [
+            0.16881306966145834,
+            0.0077824549558314525
+          ],
+          "sampled_exits": 780,
+          "retained_heat_identity_max": 4.440892098500626e-16,
+          "trace_minus_physical_with_conditioned_start": [
+            0.01478852788445021,
+            0.02256380338894569
+          ]
+        }
+      ],
+      "paired_step_change": [
+        -0.0017212061075187904,
+        0.002114948458897694
+      ]
+    }
+  ]
+}
