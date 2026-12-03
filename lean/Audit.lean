@@ -1,0 +1,7 @@
+import SlabHeat3D
+
+#print axioms SlabHeat3D.faces_disjoint
+#print axioms SlabHeat3D.netDrift_per_area
+#print axioms SlabHeat3D.weight_hessian
+#print axioms SlabHeat3D.signedBathHessian_weight
+#print axioms SlabHeat3D.gibbs_probability
