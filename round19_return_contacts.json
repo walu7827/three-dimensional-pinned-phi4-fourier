@@ -1,0 +1,110 @@
+{
+  "equilibrium": [
+    {
+      "order": 12,
+      "epsilon": 0.25,
+      "covariance_symmetry": 2.7755575615628914e-17,
+      "covariance_diagonal": [
+        0.2459455458331156,
+        0.20793596934017108
+      ],
+      "fourth_cumulant_diagonal": [
+        -0.0052937898933458905,
+        -0.0027945990153374622
+      ],
+      "max_residual": 1.2696082930373914e-07,
+      "max_residual_omitting_last_term": 1.0234108301998904e-06
+    },
+    {
+      "order": 18,
+      "epsilon": 0.25,
+      "covariance_symmetry": 6.938893903907228e-18,
+      "covariance_diagonal": [
+        0.24594554215678152,
+        0.2079359748859559
+      ],
+      "fourth_cumulant_diagonal": [
+        -0.00529362820599813,
+        -0.002794724459749237
+      ],
+      "max_residual": 2.7817352501319226e-10,
+      "max_residual_omitting_last_term": 8.96716116646247e-07
+    },
+    {
+      "order": 24,
+      "epsilon": 0.25,
+      "covariance_symmetry": 6.938893903907228e-18,
+      "covariance_diagonal": [
+        0.24594554216352496,
+        0.2079359748971559
+      ],
+      "fourth_cumulant_diagonal": [
+        -0.005293628008912421,
+        -0.0027947245675195576
+      ],
+      "max_residual": 6.137841970788038e-13,
+      "max_residual_omitting_last_term": 8.964385790222879e-07
+    },
+    {
+      "order": 30,
+      "epsilon": 0.25,
+      "covariance_symmetry": 6.938893903907228e-18,
+      "covariance_diagonal": [
+        0.24594554216353837,
+        0.2079359748971835
+      ],
+      "fourth_cumulant_diagonal": [
+        -0.005293628008464085,
+        -0.0027947245676080423
+      ],
+      "max_residual": 6.2515097265514186e-15,
+      "max_residual_omitting_last_term": 8.96437971281e-07
+    }
+  ],
+  "moving": [
+    {
+      "n": 3,
+      "M": 3,
+      "dt": 0.25,
+      "steps": 37,
+      "distinct_sites": 12,
+      "displacement_square_sum": 0.1779675665741998,
+      "projected_top": 0.2317088663964918,
+      "path_schur": 0.4547305533494065,
+      "min_noise_gram": 0.0
+    },
+    {
+      "n": 3,
+      "M": 3,
+      "dt": 0.125,
+      "steps": 73,
+      "distinct_sites": 9,
+      "displacement_square_sum": 0.17587171929197162,
+      "projected_top": 0.23791600474236163,
+      "path_schur": 0.4586807837660379,
+      "min_noise_gram": 0.0
+    },
+    {
+      "n": 4,
+      "M": 4,
+      "dt": 0.25,
+      "steps": 49,
+      "distinct_sites": 8,
+      "displacement_square_sum": 0.28928310483375375,
+      "projected_top": 0.38314153937559714,
+      "path_schur": 0.6734435166294559,
+      "min_noise_gram": 0.0
+    },
+    {
+      "n": 4,
+      "M": 4,
+      "dt": 0.125,
+      "steps": 97,
+      "distinct_sites": 8,
+      "displacement_square_sum": 0.28730611789564997,
+      "projected_top": 0.38053050938996813,
+      "path_schur": 0.6894799390766055,
+      "min_noise_gram": 0.0
+    }
+  ]
+}

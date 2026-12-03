@@ -34,3 +34,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND17_RIGHT_SOURCE.md", "claim": "式 (153)–(155) 在真实初态下消去六阶测试的低次修正与右槽谐端面源，余下真实中心化六阶与力传播的配对。", "evidence": ["ROUND17_RIGHT_SOURCE.md (146)-(155)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND18_TWO_SIDED.md","claim":"在 (155) 中消去全窗直接谐力，检验从两侧相向传播时能否提取两个独立时间，控制右槽增长内部时间及首个全窗谐态再返回。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND18_TWO_SIDED.md", "claim": "式 (156)–(163) 消去全窗直接谐力、增长的右内部短段及首个新增力的谐态主项。相向传播使四度图可同时抽取两条普通边。", "evidence": ["ROUND18_TWO_SIDED.md (156)-(163)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND19_FIRST_FULL_RETURN.md","claim":"用真实 Appell 分拆、同点两腿限制和沿任意格点选择的时间平方界，支付式 (162) 以外的首个新增力全窗静态差。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND19_FIRST_FULL_RETURN.md", "claim": "式 (164) 支付整个穿越窗内右槽新增一次力的全部真实静态差。式 (172) 中尚有两次显式力和未展开的真实半群。", "evidence": ["ROUND19_FIRST_FULL_RETURN.md (164)-(172), round19_return_contacts.json"]}
