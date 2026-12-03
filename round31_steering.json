@@ -1,0 +1,158 @@
+[
+  {
+    "n": 1,
+    "M": 3,
+    "seed": 3101,
+    "center": [
+      0,
+      1
+    ],
+    "sites": 18,
+    "checked_initial_derivatives": 36,
+    "max_initial_force": 62,
+    "max_final_force": 0
+  },
+  {
+    "n": 2,
+    "M": 3,
+    "seed": 3102,
+    "center": [
+      0,
+      1
+    ],
+    "sites": 27,
+    "checked_initial_derivatives": 72,
+    "max_initial_force": 948,
+    "max_final_force": 0
+  },
+  {
+    "n": 3,
+    "M": 3,
+    "seed": 3103,
+    "center": [
+      1,
+      2
+    ],
+    "sites": 36,
+    "checked_initial_derivatives": 108,
+    "max_initial_force": 4241,
+    "max_final_force": 0
+  },
+  {
+    "n": 4,
+    "M": 3,
+    "seed": 3104,
+    "center": [
+      1,
+      2
+    ],
+    "sites": 45,
+    "checked_initial_derivatives": 162,
+    "max_initial_force": 963086,
+    "max_final_force": 0
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "seed": 3105,
+    "center": [
+      2,
+      3
+    ],
+    "sites": 54,
+    "checked_initial_derivatives": 216,
+    "max_initial_force": 769317,
+    "max_final_force": 0
+  },
+  {
+    "n": 6,
+    "M": 3,
+    "seed": 3106,
+    "center": [
+      2,
+      3
+    ],
+    "sites": 63,
+    "checked_initial_derivatives": 288,
+    "max_initial_force": 238186970,
+    "max_final_force": 0
+  },
+  {
+    "n": 7,
+    "M": 3,
+    "seed": 3107,
+    "center": [
+      3,
+      4
+    ],
+    "sites": 72,
+    "checked_initial_derivatives": 360,
+    "max_initial_force": 291865516,
+    "max_final_force": 0
+  },
+  {
+    "n": 8,
+    "M": 3,
+    "seed": 3108,
+    "center": [
+      3,
+      4
+    ],
+    "sites": 81,
+    "checked_initial_derivatives": 450,
+    "max_initial_force": 59507690439,
+    "max_final_force": 0
+  },
+  {
+    "n": 9,
+    "M": 3,
+    "seed": 3109,
+    "center": [
+      4,
+      5
+    ],
+    "sites": 90,
+    "checked_initial_derivatives": 540,
+    "max_initial_force": 131186412377,
+    "max_final_force": 0
+  },
+  {
+    "n": 10,
+    "M": 3,
+    "seed": 3110,
+    "center": [
+      4,
+      5
+    ],
+    "sites": 99,
+    "checked_initial_derivatives": 648,
+    "max_initial_force": 42436053720513,
+    "max_final_force": 0
+  },
+  {
+    "n": 11,
+    "M": 3,
+    "seed": 3111,
+    "center": [
+      5,
+      6
+    ],
+    "sites": 108,
+    "checked_initial_derivatives": 756,
+    "max_initial_force": 55221677624272,
+    "max_final_force": 0
+  },
+  {
+    "n": 12,
+    "M": 3,
+    "seed": 3112,
+    "center": [
+      5,
+      6
+    ],
+    "sites": 117,
+    "checked_initial_derivatives": 882,
+    "max_initial_force": 14971415568698458,
+    "max_final_force": 0
+  }
+]
