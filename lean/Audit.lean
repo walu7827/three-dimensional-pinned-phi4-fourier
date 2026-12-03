@@ -8,3 +8,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gibbs_bathPerturbation
 #print axioms SlabHeat3D.gibbs_generator_bias_derivative
 #print axioms SlabHeat3D.generator_exp_energy_le
+#print axioms SlabHeat3D.slab_local_record
+#print axioms SlabHeat3D.slab_record_unique

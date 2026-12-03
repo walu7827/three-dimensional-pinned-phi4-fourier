@@ -27,3 +27,5 @@
 第二个验证提交为 [`e65be19`](https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/commit/e65be1990174207b4caf9d97065039c60625cdd1)。从独立远端拉取该提交后，在上述干净检出重新构建并核查七个声明通过。精确强度是紧支撑光滑测试上的静态弱源。
 
 **有限时间局部化。** 对两浴温度分别满足 $\theta T_L,\theta T_R\le 1$ 的 $\theta\ge 0$，[能量估计](SlabHeat3D/Energy.lean)给出 $L_d e^{\theta H}\le 2M^2\theta e^{\theta H}$，并验证 $L_dH=2M^2-\sum_{i\in F}p_i^2$（两面分开求和）。它给 R1 (1)、(5) 的有限板局部化提供确定的生成元一侧。下一项是在真实两面 Brownian 驱动下构造停时解，结合初始 Gibbs 指数矩，将此不等式接到停时 Itô 公式和能量上确界尾界，再处理温差导数。这一步仍没有穿越时间的一致常数。
+
+**双浴轨道的局部构造。** [Trajectory.lean](SlabHeat3D/Trajectory.lean) 的 `slab_local_record` 对每个初始状态、每对连续端面驱动记录构造某个正时长上的原积分方程解。`slab_record_unique` 证明在同一观测区间、同一初态与驱动下唯一。证明只对扣除加性驱动的轨道用 Picard–Lindelöf；输入驱动无须可微。两面噪声振幅为各自温度的两倍的平方根。时间下界可以依赖初态及驱动路径。尚未由此构造全时段的适应随机过程，也没有用路径唯一性推出 NESS 唯一性。
