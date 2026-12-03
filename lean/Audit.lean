@@ -113,3 +113,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.prepared_fresh_integral
 #print axioms SlabHeat3D.splitRecord_reversal
 #print axioms SlabHeat3D.splitRecord_measure_reversal
+#print axioms SlabHeat3D.equilibrium_path_reversal
+#print axioms SlabHeat3D.equilibrium_heat_reflection
+#print axioms SlabHeat3D.equilibrium_heat_fluctuation
+#print axioms SlabHeat3D.equilibrium_V_bounds
+#print axioms SlabHeat3D.equilibrium_endpoint_source_bound
+#print axioms SlabHeat3D.equilibrium_lag_pair

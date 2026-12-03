@@ -2,11 +2,11 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-**当前已构造的过程。** 固定板的真实 Gibbs 初态和两面布朗驱动确定全时唯一原轨道。对每个有限终点 $T$，已构造局部化两端净浴热随机项的均方极限，证明其均值为零、二阶矩等于实际端口权重平方和的期望时间积分。未经截断的等温初态功率为 $M^2$。在每个固定终点已从原浴冲量的对称和识别未经截断的物理热，证明 $Q$ 的反演奇性、$S$ 的偶性。等温时，原左端点随机和沿二分网格几乎处处收敛到 $Q_T+S_T$，整数截断半径充分大时，固定终点局部化积分也逐样本几乎处处等于它。等温分步轨道使用同一准备样本的布朗增量，在固定时间窗全部网格点上一致逼近原轨道。每条样本上的累计 Gibbs 对数密度误差趋零，并已算出所有离散端点同时反演的联合密度。现已在原双浴轨道上证明任意固定时刻的分布都等于原 Gibbs 测度。原物理热与积分源之和已在均方意义下撤掉截断，均值为零，二阶矩恰为 $M^2 T$。R1 式 (1) 的交叉矩和温差导数仍待证明。逐板 DC 和穿越时间极限均未由此得到。
+**当前已验证的固定板结论。** 从真实 Gibbs 初态和两面原布朗驱动得到唯一未截断轨道。等温时，任意时刻的边缘律为 Gibbs，任意正时窗的完整连续记录在倒序并翻转动量后同分布。原物理热 $Q_T$ 与积分源 $S_T$ 均平方可积，$\mathbb E_0[Q_TS_T]=0$ 且 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2 T$。这给出 $0\le V_T\le 1/2$ 与真实终点条件源的均方界。001 仍需把源方差展开为带三角权的相关积分，接上终点条件源的伴随算子表示，并证明温差导数。固定板 DC 及穿越时间极限尚未取得。
 
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。同浴时，`prepared_splitCell_balance` 给出完整一步的反演密度，`splitMesh_converges` 和 `splitMesh_defect_tendsto_zero` 将完整网格轨道和累计密度误差接回同一原布朗路径。`equilibrium_physical_heat_isometry` 已给真实物理热加积分源的未截断二阶矩。完整 (1) 尚需完整记录反演、交叉矩和温差导数。任意固定时刻的等温 Gibbs 律见 `preparedState_equilibrium_law`。 |
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。同浴时，`prepared_splitCell_balance` 给出完整一步的反演密度，[完整路径反演](SlabHeat3D/PathReversal.lean) 和[热流涨落](SlabHeat3D/HeatFluctuation.lean) 已在原轨道上证明二阶矩分解与终点条件界。完整 (1) 的带权相关积分与温差导数尚待接合。 |
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
@@ -31,9 +31,9 @@
 | 论文里的推理 | Lean 已有输入 | 接回这一行还差什么 |
 |---|---|---|
 | 响应一侧（论文第 16–29 行）。对温差求导，用 $\mathcal V^*1=\sigma$ 和净热漂移 $Dd/2-\sigma$ 得到带三角权重的相关积分。 | [静态弱源](SlabHeat3D/Generator.lean)已对光滑紧支撑测试证明，原漂移已有逐点公式。 | 对原过程的期望求温差导数。论文在固定时间先作能量截断，再用能量尾和流的变分估计撤掉截断，使公式适用于所需多项式测试。 |
-| 涨落一侧（第 31–36 行）。令 $S_t=\int_0^t\sigma(X_u)\,du$。同浴平衡反演使 $Q_t$ 变号、$S_t$ 不变，从而 $\mathbb E_0 Q_t S_t=0$。再用 $\mathbb E_0(Q_t+S_t)^2=Dt$ 展开平方。 | [固定终点等距式](SlabHeat3D/HeatIsometry.lean)给带截断权重的随机项二阶矩，[Gibbs 初态功率](SlabHeat3D/InitialHeat.lean)给 $D=M^2$。[物理热](SlabHeat3D/PhysicalHeat.lean)已把其局部化积分识别到未截断的 $Q_t+S_t$，见下文的几乎处处量词。[路径反演](SlabHeat3D/FaceHeat.lean)已给出两种读数的奇偶性。[分步轨道](SlabHeat3D/SplitMesh.lean) 已证明固定窗内网格轨道收敛到原轨道，累计对数密度误差逐样本趋零。 | [SplitRecords.lean](SlabHeat3D/SplitRecords.lean) 已验证全部离散端点的联合反演公式。还须把该测度等式传到真实同浴过程，以得到整条记录的反演不变性。固定时刻的 Gibbs 律已由 [EquilibriumLaw.lean](SlabHeat3D/EquilibriumLaw.lean) 证明。[EquilibriumHeat.lean](SlabHeat3D/EquilibriumHeat.lean) 已从局部化积分得到未经截断的二阶矩 $M^2t$。本行还须证明交叉矩消失。 |
+| 涨落一侧（论文第 31–37 行）。物理热 $Q_T$ 反演变号，积分源 $S_T$ 反演不变。 | [未截断等距式](SlabHeat3D/EquilibriumHeat.lean) 给 $\mathbb E_0(Q_T+S_T)^2=M^2T$。[整段路径律](SlabHeat3D/PathReversal.lean) 和[原浴热读数](SlabHeat3D/HeatFluctuation.lean) 给出交叉矩为零、$V_T\in[0,1/2]$ 及 $\mathbb E_0[(\mathbb E_0[S_T\mid X_T])^2]\le M^2T$。两时刻的联合分布仅依赖时间差。 | 将 $\mathbb E_0 S_T^2$ 写成 $2\int_0^T(T-u)\mathbb E_0[\sigma(X_0)\sigma(X_u)]\,du$。第 37 行还须将终点条件源识别为 Gibbs 空间上的伴随半群积分。 |
 
-两边得到同一相关积分即得卡上的等式。论文第 37 行再对 $X_t$ 取条件期望，得到下一个储能命题要用的范数界。若固定终点的现有定理已足以证明某行，就直接使用。只有在该行实际需要时才补更一般的随机过程结论。一维对应卡及代码可复用同假设的步骤，三维双浴的路径律仍需对应到本包的原过程。
+两边得到同一相关积分即得卡上的等式。第 37 行的终点条件界已在样本空间上证明。写成论文的算子命题还须接合上表所列的伴随表示。
 
 **① 的首个完整目标为 001 的有限时净热涨落–响应等式。** 在提交 `e5d3c31`，已构建的输入包括 [Gibbs 准备态](SlabHeat3D/Preparation.lean)、[真实生成元的静态弱温差源](SlabHeat3D/Generator.lean)、[两浴的独立 Brownian 驱动](SlabHeat3D/BathNoise.lean)和[首次出界前的原方程](SlabHeat3D/ExitTime.lean)。具体声明包括 `gibbs_probability`、`gibbs_generator_bias_derivative`、`prepared_ports_independent`、`cutoffExit_stopping` 和 `prepared_original_before_exit`，均收录在[公理审计](Audit.lean)。在该提交仍需证明有限时不爆炸，接上热鞅、平衡反演与温差导数，才能得到 001 的整条等式。独立检出该提交、复用锁定的第三方依赖缓存并从头编译三维包后，`lake build` 通过。`Audit.lean` 中 30 条声明均通过公理审计，合计仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。
 
@@ -209,3 +209,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 先利用原布朗滤过在每条边上积分，再将单步伴随关系按相反次序迭代。所有边上任意非负可测测试的乘积都满足换元。可测矩形生成有限乘积的 σ 代数，因此结论对整份记录的任意可测事件成立。证明不假定中间状态保持 Gibbs。连续轨道、无截断热的交叉矩及温差导数尚未由这条离散定理直接给出。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 112 个声明的公理审计。43 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `1918e2f7db05db9bca580d4bc1b2fe8237b920aa46f012b62a1613de65ea3a4d`。公理输出逐字一致，SHA-256 为 `bb48d04b5c7e5b88a86635f8a38b6e9c8b3aae54ff7a7018bdebeb6db37cfa22`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 连续路径反演、物理交叉矩与终点条件界
+
+- 原目标为 ARC-3D-001 第 31–37 行的同浴涨落侧。所有结论使用真实原轨道、同一对物理热与积分源及论文的面积 $D=M^2$。
+- 所需反演是对整份记录的 Borel 分布等式。单时刻的 Gibbs 律已具备，单步或离散记录的反演都不能独自给出物理交叉矩。
+- [PathReversal.lean](SlabHeat3D/PathReversal.lean) 在 $C([0,1],\mathrm{Phase})$ 上验证 $u\mapsto X_{Tu}$ 与 $u\mapsto J X_{T(1-u)}$ 同分布，其中 $J(q,p)=(q,-p)$。在可数稠密时刻读网格记录，正反方向的取样均逐点收敛。对有界连续测试，两次换元与 Fatou 引理给出两个方向的不等式。连续路径由这些取样唯一决定，取样映射是可测嵌入，因而结论覆盖完整 Borel 路径律。没有将可能无界的密度当作被积控制函数。
+- [HeatFluctuation.lean](SlabHeat3D/HeatFluctuation.lean) 将原有路径热与源写为该记录的可测函数，验证 $Q_T+S_T$ 与 $S_T-Q_T$ 同分布。前者的均方等距式同时控制后者。取和差得到 $Q_T,S_T\in L^2$，故 $Q_TS_T$ 可积，比较两个平方的期望得到 $\mathbb E_0[Q_TS_T]=0$。
+- 对任意 $T>0$，$V_T=\mathbb E_0 Q_T^2/(2M^2T)=\tfrac12-\mathbb E_0 S_T^2/(2M^2T)\in[0,1/2]$。对终点原相态生成的 σ 代数作条件期望，得 $\mathbb E_0[(\mathbb E_0[S_T\mid X_T])^2]\le M^2T$。这些结论没有使用温差导数。
+- 对窗长 $s+u$ 和 $u$ 分别使用原路径反演，若 $u=0$ 则用 Gibbs 边缘律，得任意 $s,u\ge0$ 时 $(X_s,X_{s+u})$ 与 $(X_0,X_u)$ 同分布。接下来应在这个实际联合律上展开源方差并核验三角权，再处理响应侧的温差微分和终点条件源的算子表示。阶段①的穿越时间极限及之后的各阶段仍未据此得到。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 118 个声明的公理审计。45 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `efec67cc14098a7fd6cfefa2d77c12e95db04b9549819bb56edcd34a1acc6587`。公理输出逐字一致，SHA-256 为 `878b1e207e0cb62f6c1e0753473d371fc30b626b60454315025eb4fd13ece4ca`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

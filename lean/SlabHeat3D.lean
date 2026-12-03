@@ -28,3 +28,5 @@ import SlabHeat3D.SplitMesh
 import SlabHeat3D.EquilibriumLaw
 import SlabHeat3D.EquilibriumHeat
 import SlabHeat3D.SplitRecords
+import SlabHeat3D.PathReversal
+import SlabHeat3D.HeatFluctuation
