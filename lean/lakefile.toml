@@ -4,8 +4,13 @@ defaultTargets = ["SlabHeat3D"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "8e096f85f9401f2c359b6708199c0402a980d921"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "8a178386ffc0f5fef0b77738bb5449d50efeea95"
 
 [[lean_lib]]
 name = "SlabHeat3D"
+
+[[require]]
+name = "BrownianMotion"
+git = "https://github.com/RemyDegenne/brownian-motion"
+rev = "d21d932245fb2fd561057709afe7bc1513fd98aa"

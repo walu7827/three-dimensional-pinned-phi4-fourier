@@ -15,3 +15,13 @@ import SlabHeat3D
 #print axioms SlabHeat3D.generator_from_bath_amplitudes
 #print axioms SlabHeat3D.gibbs_exp_energy_integrable
 #print axioms SlabHeat3D.prepared_energy_tail
+#print axioms SlabHeat3D.prepared_probability
+#print axioms SlabHeat3D.prepared_initial_law
+#print axioms SlabHeat3D.prepared_noise_law
+#print axioms SlabHeat3D.prepared_bathPath_isBrownian
+#print axioms SlabHeat3D.prepared_ports_independent
+#print axioms SlabHeat3D.prepared_initial_indep
+#print axioms SlabHeat3D.prepared_sample_local_record
+#print axioms SlabHeat3D.cutoff_original_on_prefix
+#print axioms SlabHeat3D.cutoff_consistent
+#print axioms SlabHeat3D.prepared_sample_cutoff_record
