@@ -9,7 +9,7 @@ import numpy as np
 from check_crossing_tail import exponential
 
 
-def slab(N, top, order, eps=.2):
+def slab(N, top, order, eps=.2, *, exponent=0.):
     n=N-1
     I=np.eye(N)
     K=I+np.diff(I,axis=0).T@np.diff(I,axis=0)
@@ -112,7 +112,12 @@ def slab(N, top, order, eps=.2):
         M=n*T[:h,k:size(d-2)]
         E=n*T[:h,:k].copy()
         E[:k]-=Ke
-        correct=np.linalg.lstsq(M,-E,rcond=1e-12)[0] if M.size else np.zeros((0,k))
+        # (704): the quadratic block keeps weight one. At exponent zero
+        # this is exactly the original unweighted projection (638).
+        weight=np.array([np.exp(exponent*j/2) if j>2 else 1.
+                         for j in bdeg if j<=d for _ in bdeg[j]])
+        WM=weight[:,None]*M
+        correct=np.linalg.lstsq(WM,-weight[:,None]*E,rcond=1e-12)[0] if M.size else np.zeros((0,k))
         defect=E+M@correct
         f=np.linalg.solve(Ke+defect[:k],src)
         p=correct@f
@@ -122,11 +127,15 @@ def slab(N, top, order, eps=.2):
         reading=.5-src@f
         ret=(theta[k:h]*r[k:h])@w/np.sqrt(n)
         errors=[np.linalg.norm(n*T@trial-res),abs(G-reading-ret),
-                np.linalg.norm(M.T@defect)/(1+np.linalg.norm(M))]
+                np.linalg.norm(WM.T@(weight[:,None]*defect))/(1+np.linalg.norm(WM))]
         assert max(errors)<2e-8
         rows.append(dict(d=d,correction_dimension=len(p),readout=float(reading),
                          residual_norm=float(np.linalg.norm(w)),returned=float(ret),
                          errors=list(map(float,errors))))
+        if exponent:
+            rows[-1]['weighted_norm']=float(np.linalg.norm(weight[k:]*w))
+            rows[-1]['dual_norm']=float(np.linalg.norm(r[k:h]/weight[k:]))
+            assert abs(ret)*np.sqrt(n)<=rows[-1]['weighted_norm']*rows[-1]['dual_norm']+1.e-12
     return dict(N=N,M=1,top=top,eps=eps,order=order,dimension=len(T),galerkin=float(G),rows=rows)
 
 
