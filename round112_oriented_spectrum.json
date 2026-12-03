@@ -1,0 +1,360 @@
+{
+  "plates": [
+    {
+      "N": 4,
+      "M": 1,
+      "epsilon": 0.2,
+      "order": 96,
+      "dc_trial_difference": -0.0008400305483775032,
+      "rows": [
+        {
+          "l": 1.5,
+          "tilt_times_l": 0.0,
+          "directed": 0.009716371738276003,
+          "even": 0.010020100670312468,
+          "odd": 0.00032015154200332825,
+          "cross": 1.642260996685819e-05,
+          "positive_inverse_mass": 0.010110761497835737,
+          "negative_inverse_mass": 0.00039438975955973876,
+          "error": 1.2078105176397984e-13,
+          "segment_quadrature_error": 1.627362590348706e-14
+        },
+        {
+          "l": 1.5,
+          "tilt_times_l": 0.03,
+          "directed": 0.009500319076699345,
+          "even": 0.009798614682736238,
+          "odd": 0.0003129477136590673,
+          "cross": 1.4652107622151326e-05,
+          "positive_inverse_mass": 0.009879652413889783,
+          "negative_inverse_mass": 0.00037933333719043284,
+          "error": 1.1806076506295972e-13,
+          "segment_quadrature_error": 1.627362590348706e-14
+        },
+        {
+          "l": 3,
+          "tilt_times_l": 0.0,
+          "directed": 0.009423476436684336,
+          "even": 0.009729967292959194,
+          "odd": 0.0003183392695806443,
+          "cross": 1.1848413305781088e-05,
+          "positive_inverse_mass": 0.00973966070674258,
+          "negative_inverse_mass": 0.00031618427005825094,
+          "error": 4.0276061261674997e-14,
+          "segment_quadrature_error": 1.5204591627672093e-14
+        },
+        {
+          "l": 3,
+          "tilt_times_l": 0.03,
+          "directed": 0.009218122114527275,
+          "even": 0.009518368536804146,
+          "odd": 0.00031132036075941905,
+          "cross": 1.107393848254842e-05,
+          "positive_inverse_mass": 0.009527280618342498,
+          "negative_inverse_mass": 0.00030915850381522985,
+          "error": 3.936934184011486e-14,
+          "segment_quadrature_error": 1.5204591627672093e-14
+        },
+        {
+          "l": 6,
+          "tilt_times_l": 0.0,
+          "directed": 0.009481264522923978,
+          "even": 0.009799332627110977,
+          "odd": 0.00031821512557569925,
+          "cross": 1.4702138869514925e-07,
+          "positive_inverse_mass": 0.00979945061682677,
+          "negative_inverse_mass": 0.00031818609390278716,
+          "error": 4.947186551279979e-15,
+          "segment_quadrature_error": 4.947186551279979e-15
+        },
+        {
+          "l": 6,
+          "tilt_times_l": 0.03,
+          "directed": 0.009272380303548135,
+          "even": 0.009583447386656249,
+          "odd": 0.00031120442070205353,
+          "cross": 1.3733759393551474e-07,
+          "positive_inverse_mass": 0.009583555883032412,
+          "negative_inverse_mass": 0.00031117557948427644,
+          "error": 4.947186551279979e-15,
+          "segment_quadrature_error": 4.947186551279979e-15
+        }
+      ]
+    },
+    {
+      "N": 4,
+      "M": 1,
+      "epsilon": 0.2,
+      "order": 128,
+      "dc_trial_difference": -0.0008400305483775613,
+      "rows": [
+        {
+          "l": 1.5,
+          "tilt_times_l": 0.0,
+          "directed": 0.009716371738275976,
+          "even": 0.010020100670312452,
+          "odd": 0.00032015154200335156,
+          "cross": 1.6422609966877117e-05,
+          "positive_inverse_mass": 0.010110761497835746,
+          "negative_inverse_mass": 0.00039438975955975394,
+          "error": 1.6706550438659235e-14,
+          "segment_quadrature_error": 1.6706550438659235e-14
+        },
+        {
+          "l": 1.5,
+          "tilt_times_l": 0.03,
+          "directed": 0.009500319076699319,
+          "even": 0.009798614682736238,
+          "odd": 0.00031294771365908934,
+          "cross": 1.4652107622168767e-05,
+          "positive_inverse_mass": 0.00987965241388977,
+          "negative_inverse_mass": 0.00037933333719044975,
+          "error": 1.6706550438659235e-14,
+          "segment_quadrature_error": 1.6706550438659235e-14
+        },
+        {
+          "l": 3,
+          "tilt_times_l": 0.0,
+          "directed": 0.00942347643668431,
+          "even": 0.009729967292959194,
+          "odd": 0.0003183392695806678,
+          "cross": 1.18484133057831e-05,
+          "positive_inverse_mass": 0.009739660706742587,
+          "negative_inverse_mass": 0.0003161842700582744,
+          "error": 1.6076788090796732e-14,
+          "segment_quadrature_error": 1.6076788090796732e-14
+        },
+        {
+          "l": 3,
+          "tilt_times_l": 0.03,
+          "directed": 0.009218122114527251,
+          "even": 0.009518368536804149,
+          "odd": 0.00031132036075944344,
+          "cross": 1.1073938482550323e-05,
+          "positive_inverse_mass": 0.009527280618342505,
+          "negative_inverse_mass": 0.00030915850381525137,
+          "error": 1.6076788090796732e-14,
+          "segment_quadrature_error": 1.6076788090796732e-14
+        },
+        {
+          "l": 6,
+          "tilt_times_l": 0.0,
+          "directed": 0.009481264522923962,
+          "even": 0.009799332627110996,
+          "odd": 0.0003182151255757229,
+          "cross": 1.4702138869515767e-07,
+          "positive_inverse_mass": 0.009799450616826784,
+          "negative_inverse_mass": 0.00031818609390281107,
+          "error": 3.9572525594211596e-15,
+          "segment_quadrature_error": 3.9572525594211596e-15
+        },
+        {
+          "l": 6,
+          "tilt_times_l": 0.03,
+          "directed": 0.00927238030354812,
+          "even": 0.009583447386656258,
+          "odd": 0.00031120442070207657,
+          "cross": 1.3733759393551866e-07,
+          "positive_inverse_mass": 0.009583555883032424,
+          "negative_inverse_mass": 0.00031117557948429975,
+          "error": 3.9572525594211596e-15,
+          "segment_quadrature_error": 3.9572525594211596e-15
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "M": 1,
+      "epsilon": 0.2,
+      "order": 96,
+      "dc_trial_difference": -0.0010573085580101744,
+      "rows": [
+        {
+          "l": 2.0,
+          "tilt_times_l": 0.0,
+          "directed": 0.01620345416897399,
+          "even": 0.01680600317670317,
+          "odd": 0.000570315615184142,
+          "cross": -3.2233392545047026e-05,
+          "positive_inverse_mass": 0.01699190192970649,
+          "negative_inverse_mass": 0.0007884477607325349,
+          "error": 1.1428544958648023e-13,
+          "segment_quadrature_error": 5.882594635699366e-14
+        },
+        {
+          "l": 2.0,
+          "tilt_times_l": 0.03,
+          "directed": 0.015873513711360726,
+          "even": 0.016461717880395126,
+          "odd": 0.0005578662399869142,
+          "cross": -3.033792904750513e-05,
+          "positive_inverse_mass": 0.016626696453145153,
+          "negative_inverse_mass": 0.0007531827417844479,
+          "error": 1.1171337941500513e-13,
+          "segment_quadrature_error": 5.882594635699366e-14
+        },
+        {
+          "l": 4,
+          "tilt_times_l": 0.0,
+          "directed": 0.016390974276457054,
+          "even": 0.016961232481999496,
+          "odd": 0.000572044484112035,
+          "cross": 1.7862785696045476e-06,
+          "positive_inverse_mass": 0.01697258653560497,
+          "negative_inverse_mass": 0.000581612259147919,
+          "error": 5.1777566820013096e-14,
+          "segment_quadrature_error": 5.1777566820013096e-14
+        },
+        {
+          "l": 4,
+          "tilt_times_l": 0.03,
+          "directed": 0.016035343018108498,
+          "even": 0.016593116656408294,
+          "odd": 0.0005594544557647655,
+          "cross": 1.6808174649883476e-06,
+          "positive_inverse_mass": 0.01660332327458225,
+          "negative_inverse_mass": 0.0005679802564737563,
+          "error": 5.1777566820013096e-14,
+          "segment_quadrature_error": 5.1777566820013096e-14
+        },
+        {
+          "l": 8,
+          "tilt_times_l": 0.0,
+          "directed": 0.016503668924328786,
+          "even": 0.017076504846089354,
+          "odd": 0.0005721738327538596,
+          "cross": -6.620890067141573e-07,
+          "positive_inverse_mass": 0.017076330760554426,
+          "negative_inverse_mass": 0.0005726618362256386,
+          "error": 1.5560041906682967e-13,
+          "segment_quadrature_error": 1.5560041906682967e-13
+        },
+        {
+          "l": 8,
+          "tilt_times_l": 0.03,
+          "directed": 0.016140451385020706,
+          "even": 0.016700645155616096,
+          "odd": 0.0005595750251104158,
+          "cross": -6.187454849746604e-07,
+          "positive_inverse_mass": 0.016700476625652213,
+          "negative_inverse_mass": 0.0005600252406315026,
+          "error": 1.5560041906682967e-13,
+          "segment_quadrature_error": 1.5560041906682967e-13
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "M": 1,
+      "epsilon": 0.2,
+      "order": 128,
+      "dc_trial_difference": -0.00105730855801012,
+      "rows": [
+        {
+          "l": 2.0,
+          "tilt_times_l": 0.0,
+          "directed": 0.016203454168973695,
+          "even": 0.016806003176702857,
+          "odd": 0.0005703156151841303,
+          "cross": -3.223339254503208e-05,
+          "positive_inverse_mass": 0.016991901929706198,
+          "negative_inverse_mass": 0.0007884477607325144,
+          "error": 5.624433835953155e-14,
+          "segment_quadrature_error": 5.624433835953155e-14
+        },
+        {
+          "l": 2.0,
+          "tilt_times_l": 0.03,
+          "directed": 0.015873513711360428,
+          "even": 0.016461717880394834,
+          "odd": 0.0005578662399869031,
+          "cross": -3.0337929047492418e-05,
+          "positive_inverse_mass": 0.016626696453144848,
+          "negative_inverse_mass": 0.0007531827417844275,
+          "error": 5.624433835953155e-14,
+          "segment_quadrature_error": 5.624433835953155e-14
+        },
+        {
+          "l": 4,
+          "tilt_times_l": 0.0,
+          "directed": 0.01639097427645682,
+          "even": 0.016961232481999242,
+          "odd": 0.0005720444841120246,
+          "cross": 1.7862785696079298e-06,
+          "positive_inverse_mass": 0.016972586535604715,
+          "negative_inverse_mass": 0.000581612259147907,
+          "error": 6.326797836875533e-14,
+          "segment_quadrature_error": 6.326797836875533e-14
+        },
+        {
+          "l": 4,
+          "tilt_times_l": 0.03,
+          "directed": 0.01603534301810826,
+          "even": 0.016593116656408037,
+          "odd": 0.0005594544557647563,
+          "cross": 1.6808174649911818e-06,
+          "positive_inverse_mass": 0.016603323274582023,
+          "negative_inverse_mass": 0.000567980256473746,
+          "error": 6.326797836875533e-14,
+          "segment_quadrature_error": 6.326797836875533e-14
+        },
+        {
+          "l": 8,
+          "tilt_times_l": 0.0,
+          "directed": 0.01650366892432854,
+          "even": 0.0170765048460891,
+          "odd": 0.0005721738327538503,
+          "cross": -6.620890067144356e-07,
+          "positive_inverse_mass": 0.017076330760554176,
+          "negative_inverse_mass": 0.0005726618362256289,
+          "error": 1.5585828532719426e-13,
+          "segment_quadrature_error": 1.5585828532719426e-13
+        },
+        {
+          "l": 8,
+          "tilt_times_l": 0.03,
+          "directed": 0.016140451385020467,
+          "even": 0.016700645155615857,
+          "odd": 0.0005595750251104056,
+          "cross": -6.187454849749568e-07,
+          "positive_inverse_mass": 0.016700476625651973,
+          "negative_inverse_mass": 0.0005600252406314938,
+          "error": 1.5585828532719426e-13,
+          "segment_quadrature_error": 1.5585828532719426e-13
+        }
+      ]
+    }
+  ],
+  "rotations": [
+    {
+      "theta": 0.2,
+      "reversible_inverse": 2.161931130860127,
+      "oriented_inverse": -0.23353560366448767
+    },
+    {
+      "theta": 0.1,
+      "reversible_inverse": 2.1476079244544426,
+      "oriented_inverse": -0.12530389031612468
+    },
+    {
+      "theta": 0.05,
+      "reversible_inverse": 2.1440437348231964,
+      "oriented_inverse": -0.06469080681145736
+    },
+    {
+      "theta": 0.025,
+      "reversible_inverse": 2.1431537219428125,
+      "oriented_inverse": -0.0328432976886943
+    },
+    {
+      "theta": 0.0125,
+      "reversible_inverse": 2.142931283320982,
+      "oriented_inverse": -0.016544648463097767
+    },
+    {
+      "theta": 0.00625,
+      "reversible_inverse": 2.1428756777024227,
+      "oriented_inverse": -0.008302890094201732
+    }
+  ]
+}
