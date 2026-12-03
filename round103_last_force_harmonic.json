@@ -1,0 +1,130 @@
+[
+  {
+    "M": 3,
+    "b": 8,
+    "kappa": 0.1,
+    "n": 3,
+    "results": [
+      {
+        "V_after_endpoint_and_frequency_filters": 0.013465560467733464,
+        "V_free_cyclic_before_endpoint_projection": 0.07734397782210961,
+        "V_full": 0.09148128077105751,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          6.037617084130343,
+          1.1947714598505716,
+          0.08423114888920222
+        ],
+        "intermediate_rank_bound": 8,
+        "removed_directions_per_transverse_mode": 16.0,
+        "steps": 77,
+        "tau_over_n": 3
+      },
+      {
+        "V_after_endpoint_and_frequency_filters": 0.030648039487116727,
+        "V_free_cyclic_before_endpoint_projection": 0.07120434402649675,
+        "V_full": 0.0705689554090927,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          7.828861894901976,
+          0.15874794758693314,
+          8.019752591511553e-05
+        ],
+        "intermediate_rank_bound": 8,
+        "removed_directions_per_transverse_mode": 16.0,
+        "steps": 301,
+        "tau_over_n": 12
+      },
+      {
+        "V_after_endpoint_and_frequency_filters": 0.054227207430258155,
+        "V_free_cyclic_before_endpoint_projection": 0.06315308685171528,
+        "V_full": 0.06532511794913444,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          7.999911819723909,
+          8.817424154408725e-05,
+          3.4020208323883706e-17
+        ],
+        "intermediate_rank_bound": 8,
+        "removed_directions_per_transverse_mode": 16.0,
+        "steps": 1201,
+        "tau_over_n": 48
+      },
+      {
+        "V_after_endpoint_and_frequency_filters": 0.05881730613783979,
+        "V_free_cyclic_before_endpoint_projection": 0.06317844315504986,
+        "V_full": 0.0644504967392161,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          7.999999993962106,
+          6.037894012013758e-09,
+          1.115259071368736e-33
+        ],
+        "intermediate_rank_bound": 8,
+        "removed_directions_per_transverse_mode": 16.0,
+        "steps": 2401,
+        "tau_over_n": 96
+      }
+    ]
+  },
+  {
+    "M": 4,
+    "b": 8,
+    "kappa": 0.1,
+    "n": 5,
+    "results": [
+      {
+        "V_after_endpoint_and_frequency_filters": 0.009536089792896956,
+        "V_free_cyclic_before_endpoint_projection": 0.06516767196364405,
+        "V_full": 0.0717545899488656,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          7.939804009747422,
+          1.9421195086465664,
+          0.25663730004665647
+        ],
+        "intermediate_rank_bound": 12,
+        "removed_directions_per_transverse_mode": 24.0,
+        "steps": 125,
+        "tau_over_n": 3
+      },
+      {
+        "V_after_endpoint_and_frequency_filters": 0.02706958130676832,
+        "V_free_cyclic_before_endpoint_projection": 0.05932792569725101,
+        "V_full": 0.06488188561679414,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          11.149606582648266,
+          0.618401528923005,
+          0.01645100153804742
+        ],
+        "intermediate_rank_bound": 12,
+        "removed_directions_per_transverse_mode": 24.0,
+        "steps": 501,
+        "tau_over_n": 12
+      },
+      {
+        "V_after_endpoint_and_frequency_filters": 0.051620069594450216,
+        "V_free_cyclic_before_endpoint_projection": 0.06255172637800298,
+        "V_full": 0.06293245029072408,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          11.974811870586493,
+          0.024784861729541228,
+          1.7240790122861938e-07
+        ],
+        "intermediate_rank_bound": 12,
+        "removed_directions_per_transverse_mode": 24.0,
+        "steps": 2001,
+        "tau_over_n": 48
+      },
+      {
+        "V_after_endpoint_and_frequency_filters": 0.05688397044082806,
+        "V_free_cyclic_before_endpoint_projection": 0.06217909938708883,
+        "V_full": 0.06260510911899915,
+        "all_future_linear_transfer_HS_squared_after_0_1_4_blocks": [
+          11.999596673597914,
+          0.00040314961825055286,
+          8.554298041419615e-14
+        ],
+        "intermediate_rank_bound": 12,
+        "removed_directions_per_transverse_mode": 24.0,
+        "steps": 4001,
+        "tau_over_n": 96
+      }
+    ]
+  }
+]
