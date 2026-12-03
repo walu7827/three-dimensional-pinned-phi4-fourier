@@ -106,3 +106,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.splitMesh_adapted
 #print axioms SlabHeat3D.splitMesh_tilted_marginal
 #print axioms SlabHeat3D.preparedState_equilibrium_law
+#print axioms SlabHeat3D.equilibrium_heat_power
+#print axioms SlabHeat3D.equilibrium_heat_L2_limit
+#print axioms SlabHeat3D.equilibrium_physical_heat_isometry
+#print axioms SlabHeat3D.equilibrium_physical_heat_mean

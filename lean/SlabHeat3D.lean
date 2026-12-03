@@ -26,3 +26,4 @@ import SlabHeat3D.FullBathBalance
 import SlabHeat3D.SplitBalance
 import SlabHeat3D.SplitMesh
 import SlabHeat3D.EquilibriumLaw
+import SlabHeat3D.EquilibriumHeat
