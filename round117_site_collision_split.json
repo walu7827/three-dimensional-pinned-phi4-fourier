@@ -1,0 +1,272 @@
+[
+  {
+    "n": 1,
+    "M": 2,
+    "seed": 1171,
+    "explicit_full_tensor": true,
+    "rows": [
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 0.31,
+        "direct": 0.01909546367079886,
+        "exchange": 0.043305306772128335
+      },
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 1.0,
+        "direct": 0.004118930460288324,
+        "exchange": 0.005741921269952961
+      },
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 1.9,
+        "direct": 0.00019581567701165164,
+        "exchange": 0.00024032621518887295
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 0.31,
+        "direct": 1.5075391384104333e-19,
+        "exchange": -0.033378660815717706
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 1.0,
+        "direct": 1.887405993118231e-21,
+        "exchange": -0.0007411562483441073
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 1.9,
+        "direct": -2.9574704964774855e-22,
+        "exchange": -0.00037741083630128214
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 0.31,
+        "direct": -0.008619932446535663,
+        "exchange": -0.0036038706303523826
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 1.0,
+        "direct": 0.00011545129573956705,
+        "exchange": -6.794062279955827e-06
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 1.9,
+        "direct": 1.7014665758523397e-05,
+        "exchange": 1.310058755174544e-05
+      }
+    ],
+    "max_error": 2.706168622523819e-16
+  },
+  {
+    "n": 2,
+    "M": 2,
+    "seed": 1172,
+    "explicit_full_tensor": true,
+    "rows": [
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 0.62,
+        "direct": 0.003394277552821751,
+        "exchange": -0.006109276913929399
+      },
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 2.0,
+        "direct": 0.00015400096247587003,
+        "exchange": -0.00041968742849470464
+      },
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 3.8,
+        "direct": 0.0008124731069963084,
+        "exchange": 0.00015646273801690525
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 0.62,
+        "direct": 5.28988233949981e-21,
+        "exchange": 0.0035974699839394957
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 2.0,
+        "direct": -1.7384570886298053e-21,
+        "exchange": -0.00010730188191620777
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 3.8,
+        "direct": -2.8712835591515284e-21,
+        "exchange": 0.0003678499487980077
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 0.62,
+        "direct": 0.00095474934878864,
+        "exchange": 0.0002123416147023512
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 2.0,
+        "direct": 0.0005126358529373774,
+        "exchange": 0.0005149851166301548
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 3.8,
+        "direct": 0.00014541793416016834,
+        "exchange": -2.279181080769588e-05
+      }
+    ],
+    "max_error": 4.336808689942018e-17
+  },
+  {
+    "n": 5,
+    "M": 4,
+    "seed": 1173,
+    "explicit_full_tensor": false,
+    "rows": [
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 1.55,
+        "direct": -0.0003260562300962943,
+        "exchange": 1.701246068837364e-05
+      },
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 5.0,
+        "direct": 6.317433942892849e-06,
+        "exchange": -2.1961540861328294e-05
+      },
+      {
+        "labels": [
+          0,
+          0
+        ],
+        "physical_time": 9.5,
+        "direct": 7.896616581871008e-06,
+        "exchange": -1.6896628356190287e-06
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 1.55,
+        "direct": 1.748823341149341e-22,
+        "exchange": -0.00017503413025565952
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 5.0,
+        "direct": 3.245126720834778e-23,
+        "exchange": 8.525711996839584e-06
+      },
+      {
+        "labels": [
+          0,
+          1
+        ],
+        "physical_time": 9.5,
+        "direct": -2.334809208628933e-23,
+        "exchange": -1.9125531178415584e-05
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 1.55,
+        "direct": 0.00010186838714493819,
+        "exchange": 3.942445232386432e-05
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 5.0,
+        "direct": -4.32202704821451e-05,
+        "exchange": -2.08870543239963e-05
+      },
+      {
+        "labels": [
+          1,
+          1
+        ],
+        "physical_time": 9.5,
+        "direct": 1.006038807472264e-05,
+        "exchange": 4.233353691778973e-06
+      }
+    ],
+    "max_error": 1.748823341149341e-22
+  }
+]

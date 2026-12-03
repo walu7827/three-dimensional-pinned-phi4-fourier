@@ -5,7 +5,7 @@ symmetrised with their actual multiplicity. No time grid is used.
 import itertools,math,json,functools
 import numpy as np
 
-def board(n,m,rate,triangle=False):
+def board(n,m,rate,triangle=False,analyze=None):
     N=n+1;D=m*m;L=2*N;eps=n**-.5;alpha=rate/n
     I=np.eye(N);Z=0*I;eye=np.eye(L);ix=np.arange(D)
     neg=((- (ix//m))%m)*m+(-(ix%m))%m
@@ -79,6 +79,8 @@ def board(n,m,rate,triangle=False):
             for j,k in enumerate(active):
                 x=mat[:,dim*j:dim*(j+1)];out[where[h],:,where[k],:]+=x
                 if len(active)==4:generic[where[h],:,where[k],:]+=x
+    if analyze is not None:
+        return analyze(out,RR,gener,charges,labels,alpha,err)
     if triangle:
         from check_first_covariance import expm
         t=2.2*n;t2=.23*n;T0=t-.62*n-t2
