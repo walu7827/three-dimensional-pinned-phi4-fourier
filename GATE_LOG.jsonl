@@ -46,3 +46,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND23_ONE_LEG.md", "claim": "式 (204) 排除实际各层输入在固定宽度端面带内集中。式 (206)–(210) 将静态项、初始项与同组三腿返回合成单腿乘子。衰减率有严格正下界，恰为预定 A₃ 对角损失率的一半。", "evidence": ["ROUND23_ONE_LEG.md (201)-(210)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND24_DRESSED.md","claim":"把式 (206) 的单腿乘子直接并入实际各层测试，检验时间平方界、局部读取、真实源端点和相邻层返回是否仍成立，进而控制 (210) 的平均与单腿项。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND24_DRESSED.md", "claim": "式 (223) 的相邻层能量传递恰等于单腿损失。式 (211) 消去真实源配对，式 (227) 给出原热相对谐基准的固定穿越窗全阶匹配。", "evidence": ["ROUND24_DRESSED.md (211)-(227)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND25_POSITIVE_WIDTH.md","claim":"以逐层能量守恒和谐二次响应识别原净热的谐基准，撤去两端时间窗，检验能否得到穿越尺度逐时原响应和全正宽度极限。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND25_POSITIVE_WIDTH.md", "claim": "式 (233) 在紧正动力学时间上一致识别原净热的记录平均响应。式 (235) 完成固定正宽度极限。式 (236) 在每块有限板内证明 Abel 极限与准备 DC 极限等价。", "evidence": ["ROUND25_POSITIVE_WIDTH.md (228)-(237)"]}

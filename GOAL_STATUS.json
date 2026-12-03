@@ -9,11 +9,13 @@
         "plan_steps": [
           {
             "id": "S1",
-            "missing": "固定穿越窗的带号损失匹配已有纸面证明，见式 (227)。"
+            "missing": "",
+            "status": "paper_proof",
+            "evidence": "ROUND24_DRESSED.md (227)"
           },
           {
             "id": "S2",
-            "missing": "有限 DC 与准备响应/NESS 接合，穿越窗外和掠射尾。"
+            "missing": "有限板 DC 存在、真实 NESS 与导数接合、输运零宽度及式 (237) 的低频差。"
           },
           {
             "id": "S3",
@@ -32,8 +34,9 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND24_DRESSED.md",
-  "current_result": "式 (223) 的相邻层能量传递恰等于单腿损失。式 (211) 消去真实源配对，式 (227) 给出原热相对谐基准的固定穿越窗全阶匹配。",
-  "next_action": "接合谐基准与完整正宽度响应，继续有限板先取 DC、真实 NESS 和低频控制。",
-  "validation": "纸面推导 (211)–(227)，核对增长阶粗界与固定层精确能量的极限顺序。未运行 Lean 或 CI。"
+  "record": "ROUND25_POSITIVE_WIDTH.md",
+  "current_result": "式 (233) 在紧正动力学时间上一致识别原净热的记录平均响应。式 (235) 完成固定正宽度极限。式 (236) 在每块有限板内证明 Abel 极限与准备 DC 极限等价。",
+  "next_action": "证明有限板零频极限存在，控制式 (237) 的带号低频差，并将准备 DC 接到真实 NESS 导数。",
+  "validation": "式 (228)–(237) 纸面推导。六组有限三维 Hartree 板核对浴端、储能和电流平衡，未据此验证非线性极限。未运行 Lean 或 CI。",
+  "active_step": "S2"
 }
