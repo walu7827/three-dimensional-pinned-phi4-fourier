@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc" lang="zh">
 <title id="title">三维 Fourier 定律，第六阶段的四块工作</title>
-<desc id="desc">固定厚度后比较逐板稳态与穿板时间的电导。前三块选定热源、按正向拼接原板轨道，并从两个截面分别提取四次输入。已在指定时段排除波数重合的返回，其余长期带号积分仍待估计。</desc>
+<desc id="desc">固定厚度后比较逐板稳态与穿板时间的电导。前三块选定热源、按正向拼接原板轨道，并从两个截面分别提取四次输入。已确定经二次空间直接传递须共享的横波数，并排除穿板时间的一批换模回路。一般散射和更晚的返回仍开放。</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5-7 3.5z" fill="#648079"/></marker></defs>
 <style>
 text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17322e}
@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R115 已排除指定时段内横向波数重合的一类返回</text>
-<text x="57" y="380" font-size="21" font-weight="600">还要控制不同横波数的散射和更晚的返回，证明两端四次输入的带号积分趋零。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R115–R116 已控制波数重合及部分换出后回到原模的路径</text>
+<text x="57" y="380" font-size="21" font-weight="600">还要控制共用波数的连续传递和高阶长期响应，证明剩余带号积分趋零。</text>
 </svg>

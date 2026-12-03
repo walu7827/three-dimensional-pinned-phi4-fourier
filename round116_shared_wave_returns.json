@@ -1,0 +1,106 @@
+[
+  {
+    "n": 1,
+    "M": 3,
+    "epsilon": 1.0,
+    "alpha_n": 1.0,
+    "number_of_unordered_tuples": 55,
+    "channels": [
+      "stay_twice",
+      "one_change",
+      "two_changes_new_wave",
+      "two_changes_back"
+    ],
+    "fourth_coefficient_for_two_four_line_intervals": [
+      -1.0676942864816494e-06,
+      -2.412214600278303e-06,
+      -1.3684417583460455e-06,
+      -4.982305261329048e-07
+    ],
+    "distinct_waves_inside_both_quartets": [
+      -3.985507969464029e-08,
+      -1.2692542226113915e-07,
+      -2.7970895403342246e-07,
+      -9.455964834594043e-08
+    ],
+    "max_residual": 2.949029909160572e-17
+  },
+  {
+    "n": 2,
+    "M": 3,
+    "epsilon": 0.7071067811865476,
+    "alpha_n": 0.5,
+    "number_of_unordered_tuples": 55,
+    "channels": [
+      "stay_twice",
+      "one_change",
+      "two_changes_new_wave",
+      "two_changes_back"
+    ],
+    "fourth_coefficient_for_two_four_line_intervals": [
+      -7.005636229563377e-07,
+      -1.0458399935537985e-07,
+      -3.9043755466440244e-07,
+      -1.457382563971211e-07
+    ],
+    "distinct_waves_inside_both_quartets": [
+      -6.82022823578834e-08,
+      5.462680856368307e-08,
+      -7.982002118922788e-08,
+      -2.73889699444099e-08
+    ],
+    "max_residual": 8.673617379884035e-18
+  },
+  {
+    "n": 2,
+    "M": 3,
+    "epsilon": 0.7071067811865476,
+    "alpha_n": 1.5,
+    "number_of_unordered_tuples": 55,
+    "channels": [
+      "stay_twice",
+      "one_change",
+      "two_changes_new_wave",
+      "two_changes_back"
+    ],
+    "fourth_coefficient_for_two_four_line_intervals": [
+      -5.929661053887041e-07,
+      -8.227441068614404e-07,
+      -5.307294808798743e-07,
+      -1.9929482196695735e-07
+    ],
+    "distinct_waves_inside_both_quartets": [
+      -3.255230618383306e-08,
+      -2.3721760324400892e-08,
+      -1.074665038766005e-07,
+      -3.6789147606811746e-08
+    ],
+    "max_residual": 2.3852447794681098e-17
+  },
+  {
+    "n": 2,
+    "M": 4,
+    "epsilon": 0.7071067811865476,
+    "alpha_n": 1.0,
+    "number_of_unordered_tuples": 252,
+    "channels": [
+      "stay_twice",
+      "one_change",
+      "two_changes_new_wave",
+      "two_changes_back"
+    ],
+    "fourth_coefficient_for_two_four_line_intervals": [
+      -4.2229216030659613e-07,
+      -8.09733001951994e-08,
+      -6.745468080964358e-07,
+      -1.0915976473951335e-07
+    ],
+    "distinct_waves_inside_both_quartets": [
+      -1.2483115117977555e-07,
+      9.35950503315646e-08,
+      -2.7084937863609394e-07,
+      -4.111025716940657e-08
+    ],
+    "max_residual": 5.936006894358137e-18
+  }
+]
