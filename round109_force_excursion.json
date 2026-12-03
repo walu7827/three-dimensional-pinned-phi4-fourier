@@ -1,0 +1,166 @@
+[
+  {
+    "n": 3,
+    "M": 3,
+    "epsilon": 0.5773502691896257,
+    "independent_contraction_defect": 3.6637359812630166e-15,
+    "normalized_pp_storage": 0.15648961900838457,
+    "rows": [
+      {
+        "first_segment": 0.0,
+        "quadratic_in_norm": 0.045251418891696954,
+        "integrated_fourth_out_norm": 0.005506445540032857,
+        "reversal_readout": -0.00017064722038531027,
+        "free_only_reversal": -0.00018535393969867684,
+        "integrated_equation_defect": 3.391491693763851e-16
+      },
+      {
+        "first_segment": 1.5,
+        "quadratic_in_norm": 0.0009285872264758913,
+        "integrated_fourth_out_norm": 0.00022806878672938,
+        "reversal_readout": -2.2608678626140954e-06,
+        "free_only_reversal": -2.257486468213519e-06,
+        "integrated_equation_defect": 7.538308719417658e-17
+      },
+      {
+        "first_segment": 3,
+        "quadratic_in_norm": 0.00014715549582962134,
+        "integrated_fourth_out_norm": 2.6185528659611717e-05,
+        "reversal_readout": -8.182517973487485e-08,
+        "free_only_reversal": -9.942826539410325e-08,
+        "integrated_equation_defect": 3.248037877901496e-18
+      },
+      {
+        "first_segment": 6,
+        "quadratic_in_norm": 5.9796541645723487e-05,
+        "integrated_fourth_out_norm": 9.981166212094316e-06,
+        "reversal_readout": 2.620525607777109e-07,
+        "free_only_reversal": 2.6178150811616154e-07,
+        "integrated_equation_defect": 1.4988290288906634e-18
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "epsilon": 0.4472135954999579,
+    "independent_contraction_defect": 2.5673907444456745e-16,
+    "normalized_pp_storage": 0.12781658851284045,
+    "rows": [
+      {
+        "first_segment": 0.0,
+        "quadratic_in_norm": 0.029065637811625904,
+        "integrated_fourth_out_norm": 0.0030125966815566702,
+        "reversal_readout": -5.928745565628545e-05,
+        "free_only_reversal": -6.306323737447609e-05,
+        "integrated_equation_defect": 2.8940008718535303e-16
+      },
+      {
+        "first_segment": 2.5,
+        "quadratic_in_norm": 0.00011865122057092256,
+        "integrated_fourth_out_norm": 3.591427751653018e-05,
+        "reversal_readout": 6.368060255123315e-07,
+        "free_only_reversal": 6.313445111542436e-07,
+        "integrated_equation_defect": 2.7018076104276456e-17
+      },
+      {
+        "first_segment": 5,
+        "quadratic_in_norm": 0.00020524789315959084,
+        "integrated_fourth_out_norm": 4.194520467296123e-05,
+        "reversal_readout": -3.8250715846458446e-07,
+        "free_only_reversal": -3.747137512420172e-07,
+        "integrated_equation_defect": 1.472098216046687e-17
+      },
+      {
+        "first_segment": 10,
+        "quadratic_in_norm": 0.00017495974369228048,
+        "integrated_fourth_out_norm": 4.389482255860213e-05,
+        "reversal_readout": 7.907350990393424e-08,
+        "free_only_reversal": 9.518026038733207e-08,
+        "integrated_equation_defect": 3.232995334909328e-17
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "M": 3,
+    "epsilon": 0.3535533905932738,
+    "independent_contraction_defect": 5.190292640122607e-15,
+    "normalized_pp_storage": 0.10432157508231446,
+    "rows": [
+      {
+        "first_segment": 0.0,
+        "quadratic_in_norm": 0.01913690384079617,
+        "integrated_fourth_out_norm": 0.0017080617731312976,
+        "reversal_readout": -1.751334000746682e-05,
+        "free_only_reversal": -1.8125623147135733e-05,
+        "integrated_equation_defect": 3.934558358207272e-16
+      },
+      {
+        "first_segment": 4.0,
+        "quadratic_in_norm": 0.00021272759352728067,
+        "integrated_fourth_out_norm": 6.841559949537495e-05,
+        "reversal_readout": 1.938946123007188e-07,
+        "free_only_reversal": 1.9430693728847444e-07,
+        "integrated_equation_defect": 4.440951770673674e-17
+      },
+      {
+        "first_segment": 8,
+        "quadratic_in_norm": 0.00010028889328172985,
+        "integrated_fourth_out_norm": 6.211991097233091e-05,
+        "reversal_readout": 2.0422756030958343e-07,
+        "free_only_reversal": 1.982306244319968e-07,
+        "integrated_equation_defect": 3.484352213076861e-16
+      },
+      {
+        "first_segment": 16,
+        "quadratic_in_norm": 4.616724950986791e-05,
+        "integrated_fourth_out_norm": 1.3378968303176381e-05,
+        "reversal_readout": -2.9053739231451464e-08,
+        "free_only_reversal": -2.5707644346434063e-08,
+        "integrated_equation_defect": 1.7720536283116264e-17
+      }
+    ]
+  },
+  {
+    "n": 12,
+    "M": 3,
+    "epsilon": 0.28867513459481287,
+    "independent_contraction_defect": 9.194034422677078e-16,
+    "normalized_pp_storage": 0.08677325643721882,
+    "rows": [
+      {
+        "first_segment": 0.0,
+        "quadratic_in_norm": 0.013253428041320217,
+        "integrated_fourth_out_norm": 0.0010460886814671626,
+        "reversal_readout": -3.1065243193349008e-06,
+        "free_only_reversal": -2.94778259814767e-06,
+        "integrated_equation_defect": 5.368668160588643e-16
+      },
+      {
+        "first_segment": 6.0,
+        "quadratic_in_norm": 5.551578267494245e-05,
+        "integrated_fourth_out_norm": 3.1151824501081e-05,
+        "reversal_readout": 3.0365683006553854e-07,
+        "free_only_reversal": 3.0020548920768455e-07,
+        "integrated_equation_defect": 1.4792497536035077e-15
+      },
+      {
+        "first_segment": 12,
+        "quadratic_in_norm": 0.000248947035444769,
+        "integrated_fourth_out_norm": 0.0001613113201223869,
+        "reversal_readout": 6.487429438137668e-07,
+        "free_only_reversal": 6.155043580714926e-07,
+        "integrated_equation_defect": 7.934526964212509e-15
+      },
+      {
+        "first_segment": 24,
+        "quadratic_in_norm": 3.764370595535366e-05,
+        "integrated_fourth_out_norm": 1.357844518005311e-05,
+        "reversal_readout": -1.4313129433384538e-07,
+        "free_only_reversal": -1.4624459714426519e-07,
+        "integrated_equation_defect": 6.290918137349637e-16
+      }
+    ]
+  }
+]

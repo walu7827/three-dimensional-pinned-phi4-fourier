@@ -1,0 +1,88 @@
+[
+  {
+    "n": 3,
+    "M": 3,
+    "states": 12288,
+    "seed": 10913,
+    "quadratic_test_count": 6,
+    "quartic_test_count": 10,
+    "projection_rate": 1.3333333333333333,
+    "xi": 2.0,
+    "time": 3,
+    "auxiliary_integral": 0.004639551890226224,
+    "unmodified_integral": 0.06488756590520414,
+    "rows": [
+      {
+        "steps": 24,
+        "unrestricted": -0.5131032513476848,
+        "smooth_duration_filtered": -0.5271124231509117,
+        "complex_transform_error": 6.651545106727204e-05,
+        "total_variation": 0.5551946353045059
+      },
+      {
+        "steps": 48,
+        "unrestricted": -0.5131032513477023,
+        "smooth_duration_filtered": -0.5271042397712755,
+        "complex_transform_error": 1.650371471188498e-05,
+        "total_variation": 0.5570137115006166
+      },
+      {
+        "steps": 96,
+        "unrestricted": -0.5131032513476735,
+        "smooth_duration_filtered": -0.5270949574240814,
+        "complex_transform_error": 4.119636017429341e-06,
+        "total_variation": 0.5580441087284908
+      },
+      {
+        "steps": 192,
+        "unrestricted": -0.5131032513476315,
+        "smooth_duration_filtered": -0.5270926601137866,
+        "complex_transform_error": 1.0295350435354133e-06,
+        "total_variation": 0.5585855725633622
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "states": 12288,
+    "seed": 10915,
+    "quadratic_test_count": 6,
+    "quartic_test_count": 10,
+    "projection_rate": 0.8,
+    "xi": 2.0,
+    "time": 5,
+    "auxiliary_integral": 0.0013940210125395532,
+    "unmodified_integral": 0.02378453532847964,
+    "rows": [
+      {
+        "steps": 24,
+        "unrestricted": 0.14274233825896956,
+        "smooth_duration_filtered": 0.14715724762568883,
+        "complex_transform_error": 2.103462001249154e-05,
+        "total_variation": 0.1568885940222429
+      },
+      {
+        "steps": 48,
+        "unrestricted": 0.14274233825896931,
+        "smooth_duration_filtered": 0.14715605496461526,
+        "complex_transform_error": 5.355792804209034e-06,
+        "total_variation": 0.15737011065293915
+      },
+      {
+        "steps": 96,
+        "unrestricted": 0.1427423382589548,
+        "smooth_duration_filtered": 0.1471582808568246,
+        "complex_transform_error": 1.34294791942145e-06,
+        "total_variation": 0.15763855472750218
+      },
+      {
+        "steps": 192,
+        "unrestricted": 0.14274233825888558,
+        "smooth_duration_filtered": 0.14715884254468525,
+        "complex_transform_error": 3.3596346011290605e-07,
+        "total_variation": 0.15778290979249385
+      }
+    ]
+  }
+]
