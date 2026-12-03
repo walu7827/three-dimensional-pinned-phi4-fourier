@@ -1,0 +1,32 @@
+[
+  {
+    "bare_variance": 0.1705238069485317,
+    "grid": 32,
+    "kernel8_mass": 0.004826161115483902,
+    "normal_layers": 12,
+    "normal_row_error": 5.551115123125783e-17,
+    "normal_tail_bound": 1.2999043793776679e-09,
+    "squared_kernel_sum": 0.019527358399818784,
+    "static_mass": 0.00495734328032337
+  },
+  {
+    "bare_variance": 0.1705238069485313,
+    "grid": 64,
+    "kernel8_mass": 0.004826161115483886,
+    "normal_layers": 24,
+    "normal_row_error": 1.3877787807814457e-17,
+    "normal_tail_bound": 7.748033877478016e-17,
+    "squared_kernel_sum": 0.019527358448046102,
+    "static_mass": 0.0049573432929446975
+  },
+  {
+    "bare_variance": 0.1705238069485313,
+    "grid": 96,
+    "kernel8_mass": 0.004826161115483886,
+    "normal_layers": 36,
+    "normal_row_error": 5.551115123125783e-17,
+    "normal_tail_bound": 4.618188069747696e-24,
+    "squared_kernel_sum": 0.01952735844804611,
+    "static_mass": 0.0049573432929446975
+  }
+]
