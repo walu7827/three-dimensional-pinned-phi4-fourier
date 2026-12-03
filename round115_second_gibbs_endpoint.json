@@ -1,0 +1,173 @@
+[
+  {
+    "N": 2,
+    "M": 1,
+    "order": 80,
+    "epsilon": 0.2,
+    "max_error": 4.440892098500626e-16,
+    "rows": [
+      {
+        "rate_times_n": 0.5,
+        "directions": [
+          1,
+          -1
+        ],
+        "true": -4.805902482698298e-05,
+        "gaussian_harmonic": -5.2857822883090456e-05,
+        "one_covariance_difference": -2.6959363948436033e-06,
+        "two_covariance_differences": -2.4594273054960172e-08,
+        "true_fourth_cumulant": 7.519328724006016e-06
+      },
+      {
+        "rate_times_n": 0.5,
+        "directions": [
+          -1,
+          1
+        ],
+        "true": 4.805902482698298e-05,
+        "gaussian_harmonic": 5.2857822883090456e-05,
+        "one_covariance_difference": 2.6959363948436033e-06,
+        "two_covariance_differences": 2.4594273054960172e-08,
+        "true_fourth_cumulant": -7.519328724006016e-06
+      },
+      {
+        "rate_times_n": 2.0,
+        "directions": [
+          1,
+          -1
+        ],
+        "true": 1.9785015381469103e-05,
+        "gaussian_harmonic": 1.5146254823819598e-05,
+        "one_covariance_difference": -1.237877681934622e-06,
+        "two_covariance_differences": -1.9872981870667343e-08,
+        "true_fourth_cumulant": 5.896511221454795e-06
+      },
+      {
+        "rate_times_n": 2.0,
+        "directions": [
+          -1,
+          1
+        ],
+        "true": -1.9785015381469103e-05,
+        "gaussian_harmonic": -1.5146254823819598e-05,
+        "one_covariance_difference": 1.237877681934622e-06,
+        "two_covariance_differences": 1.9872981870667343e-08,
+        "true_fourth_cumulant": -5.896511221454795e-06
+      }
+    ]
+  },
+  {
+    "N": 3,
+    "M": 1,
+    "order": 80,
+    "epsilon": 0.2,
+    "max_error": 7.105427357601002e-15,
+    "rows": [
+      {
+        "rate_times_n": 0.5,
+        "directions": [
+          1,
+          -1
+        ],
+        "true": -4.2926439055443324e-05,
+        "gaussian_harmonic": -4.574459769899562e-05,
+        "one_covariance_difference": -1.8035391853930715e-06,
+        "two_covariance_differences": -1.0841476928092325e-08,
+        "true_fourth_cumulant": 4.6325393058734924e-06
+      },
+      {
+        "rate_times_n": 0.5,
+        "directions": [
+          -1,
+          1
+        ],
+        "true": 4.2926439055443324e-05,
+        "gaussian_harmonic": 4.574459769899562e-05,
+        "one_covariance_difference": 1.8035391853930715e-06,
+        "two_covariance_differences": 1.0841476928092325e-08,
+        "true_fourth_cumulant": -4.6325393058734924e-06
+      },
+      {
+        "rate_times_n": 2.0,
+        "directions": [
+          1,
+          -1
+        ],
+        "true": -0.00010552524588380235,
+        "gaussian_harmonic": -0.00011538583489192547,
+        "one_covariance_difference": -4.293690977626804e-06,
+        "two_covariance_differences": -3.13317066779394e-08,
+        "true_fourth_cumulant": 1.4185611692427908e-05
+      },
+      {
+        "rate_times_n": 2.0,
+        "directions": [
+          -1,
+          1
+        ],
+        "true": 0.00010552524588380235,
+        "gaussian_harmonic": 0.00011538583489192547,
+        "one_covariance_difference": 4.293690977626804e-06,
+        "two_covariance_differences": 3.13317066779394e-08,
+        "true_fourth_cumulant": -1.4185611692427908e-05
+      }
+    ]
+  },
+  {
+    "N": 3,
+    "M": 1,
+    "order": 104,
+    "epsilon": 0.2,
+    "max_error": 1.4210854715202004e-14,
+    "rows": [
+      {
+        "rate_times_n": 0.5,
+        "directions": [
+          1,
+          -1
+        ],
+        "true": -4.292643905542974e-05,
+        "gaussian_harmonic": -4.574459769899562e-05,
+        "one_covariance_difference": -1.8035391853931464e-06,
+        "two_covariance_differences": -1.084147692810066e-08,
+        "true_fourth_cumulant": 4.632539305887143e-06
+      },
+      {
+        "rate_times_n": 0.5,
+        "directions": [
+          -1,
+          1
+        ],
+        "true": 4.292643905542974e-05,
+        "gaussian_harmonic": 4.574459769899562e-05,
+        "one_covariance_difference": 1.8035391853931464e-06,
+        "two_covariance_differences": 1.084147692810066e-08,
+        "true_fourth_cumulant": -4.632539305887143e-06
+      },
+      {
+        "rate_times_n": 2.0,
+        "directions": [
+          1,
+          -1
+        ],
+        "true": -0.0001055252458837637,
+        "gaussian_harmonic": -0.00011538583489192547,
+        "one_covariance_difference": -4.293690977627893e-06,
+        "two_covariance_differences": -3.1331706677966334e-08,
+        "true_fourth_cumulant": 1.4185611692467656e-05
+      },
+      {
+        "rate_times_n": 2.0,
+        "directions": [
+          -1,
+          1
+        ],
+        "true": 0.0001055252458837637,
+        "gaussian_harmonic": 0.00011538583489192547,
+        "one_covariance_difference": 4.293690977627893e-06,
+        "two_covariance_differences": 3.1331706677966334e-08,
+        "true_fourth_cumulant": -1.4185611692467656e-05
+      }
+    ]
+  }
+]
