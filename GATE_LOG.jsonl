@@ -52,3 +52,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND26_FINITE_DC.md", "claim": "由短时端面传播、局部重叠与 Gibbs 尾界证明每块有限板平衡混合。真实准备 DC 存在且严格正，各截面读数相同。式 (250) 给出精确低频差。", "evidence": ["ROUND26_FINITE_DC.md (238)-(250)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND27_KINETIC_DC.md","claim":"直接识别预定 A₃ 的交叉核与零空间，建立输运端零宽度的变分式，并用同一端面费用检验 S3 所需的有限正逆矩及厚板系数。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND27_KINETIC_DC.md", "claim": "预定 A₃ 的核恰为两个偶不变量，在正交补有谱隙。式 (259)–(262) 识别输运零宽度并给出电阻双边界及有限正的厚板系数。", "evidence": ["ROUND27_KINETIC_DC.md (251)-(263)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND28_RESPONSE.md","claim":"直接处理异温端面生成元，检验有限板平衡混合能否给出带增长控制的真实响应解、异温平稳概率的唯一性及其导数，并追查构造稳态所需的尾界。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND28_RESPONSE.md", "claim": "异温不变概率至多一个。式 (270)–(275) 识别带逃逸质量的局部面响应，紧的不变概率族足以识别浴端导数。式 (276) 覆盖宽度至少与温差平方同阶的联合极限。", "evidence": ["ROUND28_RESPONSE.md (264)-(277)"]}
