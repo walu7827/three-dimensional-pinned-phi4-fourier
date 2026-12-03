@@ -1,0 +1,146 @@
+\section{The collision operator and the two faces}\label{sec:kin}
+
+Use normalized Haar measure on $\T^3=(-\pi,\pi]^3$. Write
+$\Omega(k)^2=7-2\sum_{r=1}^3\cos k_r$, $V=\nabla\Omega$,
+$v=V_1$. Reflection changes only $k_1$. Subscripts $+$ and $-$ on
+operators denote restriction to the even and odd spaces for this reflection.
+
+\subsection{Gain, loss and the two invariants}
+For four wave vectors $k^{(i)}$ with
+$k^{(3)}=k^{(0)}+k^{(1)}-k^{(2)}$, put
+$\eta=(1,1,-1,-1)$, $\Omega_i=\Omega(k^{(i)})$ and
+$\Phi=\sum_i\eta_i\Omega_i$. In energy variables the form is
+\begin{equation}\label{eq:form}
+ \ip{f}{\A f}=\frac{9\pi}{16}\int
+ \frac{\left|\sum_i\eta_i\Omega_i f(k^{(i)})\right|^2}
+      {\prod_i\Omega_i^2}\,
+ \delta_{\rm reg}(\Phi)\,dk^{(0)}dk^{(1)}dk^{(2)} .
+\end{equation}
+The delta denotes coarea on the regular surface. Momentum addition is
+on the torus. A single frequency cannot equal the sum of three at
+conserved momentum. Indeed the norm of the vector of lattice differences
+$(e^{ik_r}-1)_r$ is subadditive, and including the positive mass makes
+the corresponding inequality for $\Omega$ strict. The factor in
+\eqref{eq:form} uses the force $-\eps q^3$ and the time $\eps^2t$.
+
+\begin{proposition}\label{pr:gap}
+The form defines a bounded positive semidefinite operator commuting with
+normal reflection. Its null space is
+$\mathcal N=\Span\{\chi_1,\chi_2\}$ with $\chi_1=1$,
+$\chi_2=\Omega^{-1}$. On $\mathcal N^\perp$ it has a positive lower bound.
+\end{proposition}
+\begin{proof}
+We give the details because the odd inverse and the inverse on the even
+complement enter different parts of the contact calculation.
+For smooth $a$ the infinite lattice estimate of Cuenin and Ikromov
+\cite{CI}, with smooth multipliers by Fourier convolution, gives
+\[
+ \sup_{m\in\mathbb Z^3}\left|\int a(k)e^{i(m\cdot k\pm t\Omega(k))}\,dk\right|
+ \le C_a(1+|t|)^{-7/6}.
+\]
+Regularize the delta by the Poisson kernel of width $u$. Fix one leg.
+The three other factors in the time representation give a sum of products
+of three Fourier coefficients. One supremum and two Parseval estimates
+give an integrable bound uniform in the fixed leg and $u$. Each one-leg
+marginal therefore has a bounded continuous limiting density for smooth
+product weights.
+
+No singular mass remains. In any weak limit the set
+$\det\nabla^2\Omega(k^{(3)})=0$ is null by the marginal bound and
+analyticity, since the Hessian is nonsingular at zero. Elsewhere the mixed
+Hessian between two free legs has rank three. Near a critical point the
+Morse lemma with parameters gives three quadratic coordinates and a
+remainder depending only on the other coordinates. Two squares have the
+same sign. Polar integration in these two variables bounds their Poisson
+integral uniformly, so the mass in a ball of radius $r$ in the three
+coordinates is $O(r)$. This excludes critical mass locally. A countable
+cover and ordinary coarea elsewhere prove the assertion.
+
+The diagonal terms now give a continuous multiplier $m$. It is strictly
+positive. For each first leg $k$ take a second leg $p$ with
+$V(p)\ne V(k)$. The exchange point $(k,p,k,p)$ lies on a regular patch
+with positive marginal near $k$. Compactness gives $\inf m>0$.
+For each cross term at fixed time, integration of the two unused legs
+gives a convolution in a signed sum of the two tested wave vectors.
+Up to bounded multipliers and reflections its operator norm is bounded by
+the product of two Fourier suprema, hence by $C(1+|t|)^{-7/3}$.
+The fixed-time kernel is smooth. Integration and removal of the Poisson
+width in norm give a compact operator. Thus $\A=m+\text{compact}$.
+
+If the form vanishes, $f_0^\sharp+f_1^\sharp=f_2^\sharp+f_3^\sharp$
+almost everywhere on the regular surface, where $f^\sharp=\Omega f$.
+This identity gives a smooth representative. Indeed choose $p$ near zero
+with invertible velocity derivative and $V(p)\ne V(k)$. Move the last
+two legs slightly on the local resonance surface, keeping the first two
+fixed. The last three velocities can then be made pairwise distinct.
+On a small patch each projection to the first and one other leg is a
+submersion. Multiply the identity by a smooth nonnegative cutoff there,
+project to the first leg and divide by its positive marginal. Each term
+on the right is a smooth integral of one copy of $f^\sharp$. Such patches
+cover the first-leg torus.
+
+Differentiate along the exchange surface at $(k,p,k,p)$. It follows that
+$\nabla f^\sharp(k)-\nabla f^\sharp(p)$ is parallel to $V(k)-V(p)$
+whenever the latter is nonzero. On a noncollinear triangle of velocities
+the three proportionality factors agree by addition. Comparing any
+other velocity with two vertices gives $\nabla f^\sharp=cV+b$.
+Periodicity forces $b=0$. Conversely both stated invariants annul the form.
+The compact perturbation description gives the gap. Reflection symmetry
+follows directly from the dispersion.
+\end{proof}
+
+\subsection{From the Langevin face to a quadratic minimum}
+For $\theta=|k_1|$, put $a=1-\cos\theta$. A time-harmonic incoming wave
+and its reflected wave satisfy the free-end equation with the friction
+term $-i\Omega$ in the boundary impedance. More explicitly, after removing
+the transverse phase, the left endpoint obeys
+$q_1=(2\cos\theta-1-i\Omega)q_0$ in complex amplitudes.
+Substitute $q_j=e^{-ij\theta}+r e^{ij\theta}$ and take $|r|^2$.
+The energy reflectivity and the weight of a face are
+\begin{equation}\label{eq:wall}
+ \mathcal R=\frac{a^2+(\Omega-\sin\theta)^2}{a^2+(\Omega+\sin\theta)^2},
+ \qquad w=|v|\frac{1-\mathcal R}{1+\mathcal R}
+ =v^2\frac{2\Omega^2}{a^2+\Omega^2+\sin^2\theta}.
+\end{equation}
+In particular $w/v^2$ extends between positive constants. Equilibrium
+fixes the complementary emission factor. For outward normals
+$n_L=-1,n_R=1$ the slab problem at width $\alpha\ge0$ is
+\begin{equation}\label{eq:incoming}
+ (v\partial_x+\A+\alpha)H=0,\quad 0<x<\ell,\qquad
+ H_{\rm in}=\mathcal R H_{\rm out}+(1-\mathcal R)t_b,\quad t_b=-n_b/2 .
+\end{equation}
+The two traces use reflected velocities. The harmonic computation fixes
+the candidate boundary law. Its use in the anharmonic \emph{scalar}
+measurement is part of the lattice identification.
+
+For an even $E$ require $E,vE'\in L^2(dx\,dk)$. Its traces belong to
+$L^2(|v|\,dk)$ by integrating the one-dimensional trace inequality
+$|E_b|^2\le\ell^{-1}\int E^2+2\int|EE'|$.
+Set $B_\alpha=(\A_-+\alpha)^{-1}$. Then
+\begin{equation}\label{eq:primal}
+ \begin{split}
+ G_\ell(\alpha)=\min_E\ \bigg\{&
+ \int_0^\ell\big(\ip{E}{(\A_++\alpha)E}
+          +\ip{vE'}{B_\alpha vE'}\big)\,dx\\
+ &+\sum_b\int w(E_b-t_b)^2\,dk\bigg\},\qquad \G=G_\ell(0).
+ \end{split}
+\end{equation}
+To verify this representation let $\Pi$ project onto $\mathcal N$.
+The homogeneous form controls $(1-\Pi)E$, $vE'$ and one trace of $vE$,
+hence $vE$ in the slab. Multiplication by $v$ is bounded below on
+the finite-dimensional $\mathcal N$, so this controls $E$ as well.
+Coercivity holds uniformly for $0\le\alpha\le1$ at fixed $\ell$.
+The unique minimizer depends continuously on $\alpha$ there, by subtraction
+of the variational equations.
+
+Put $O=-B_\alpha vE'$. Interior variation gives
+$vO'=-(\A_++\alpha)E$. Integration by parts then gives
+$n_b vO_b=w(E_b-t_b)$. These equations are equivalent to
+\eqref{eq:incoming} for $H=E+O$. Testing with $E$ gives
+\[
+ G_\ell(\alpha)=\sum_b t_b\int w(t_b-E_b)\,dk
+ =\sum_b t_b\int_{\rm out}|v|(1-\mathcal R)(t_b-H_{\rm out})\,dk .
+\]
+At zero width $\ip{v}{O}$ is constant by the first invariant and equals
+$\G$ by the face identity. The minimum is positive, since zero would
+force a constant-in-space $E$ equal to both face values.

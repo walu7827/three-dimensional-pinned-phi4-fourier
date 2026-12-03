@@ -1,0 +1,118 @@
+\section{The experiment and the main results}\label{sec:model}
+
+Let $\Lambda=\{0,\ldots,n\}\times(\mathbb Z/M\mathbb Z)^2$, $D=M^2$.
+The normal ends are free. Sum each nearest-neighbour bond once, with
+periodic multiplicity in the transverse directions. In units of mass,
+pinning, spring stiffness, friction and reference temperature all equal to
+one, the Hamiltonian is
+\begin{equation}\label{eq:H}
+ H=\sum_{i\in\Lambda}\left(\frac{p_i^2+q_i^2}{2}
+            +\frac{\eps q_i^4}{4}\right)
+       +\frac12\sum_{\{i,j\}}(q_i-q_j)^2 .
+\end{equation}
+Write $F$ for the union of the two end faces, with $\eta_i=1$ on the left
+and $-1$ on the right. Their temperatures are $T_i=1+d\eta_i/2$.
+With independent standard Brownian motions on $F$, the equations are
+\[
+ dq_i=p_i\,dt,\qquad
+ dp_i=-\partial_{q_i}H\,dt+
+ {\bf1}_{i\in F}\big(-p_i\,dt+\sqrt{2T_i}\,dW_i\big).
+\]
+Write $X_u=(q(u),p(u))$ for the microscopic state. The initial distribution $\mu=Z^{-1}e^{-H}\,dq\,dp$ stays fixed when
+we differentiate in $d$. At reference temperature $T_0$ the rescaling
+of $p,q$ by $\sqrt{T_0}$ gives $\eps$ equal to the physical quartic
+coupling times $T_0$. The rescaling cancels in current divided by bias.
+
+\subsection{Three ways to read the heat}
+Let $Q_L,Q_R$ denote inward heats, each defined by summing
+$\int p_i\circ(-p_i\,dt+\sqrt{2T_i}\,dW_i)$ over its face.
+The oriented bath heat is $Q=(Q_L-Q_R)/2$. With $e_1$ the normal lattice
+vector, the instantaneous current across section $j$ is
+\[
+ I_j=-\frac12\sum_{i_1=j}(p_i+p_{i+e_1})(q_{i+e_1}-q_i),
+ \qquad Y_j(t)=\int_0^t I_j(X_u)\,du,\quad 0\le j<n.
+\]
+Positive current goes to the right. For a heat record $Y$ set
+\begin{equation}\label{eq:read}
+ J_t(Y)=\frac{\partial_d\E_d Y(t)|_{d=0}}{Dt},
+ \qquad F_t(Y)=\frac{\E_0 Y(t)^2}{2Dt},\qquad V_t=F_t(Q).
+\end{equation}
+There is one factor of face area. All the equilibrium heats have zero mean.
+The three readings of interest are bath response, section response and
+equilibrium fluctuations of either heat.
+
+\subsection{Order of limits}
+Write $\limn$ for the limit along any sequence with
+\[
+ n\to\infty,\qquad 0<c\le M/n\le C<\infty,\qquad
+ \eps>0,\qquad n\eps^2\to\ell\in(0,\infty).
+\]
+In all formulas below $n$ in a microscopic subscript includes $M,\eps$.
+A transit is a time of order $n$ in lattice units. Different velocities
+give different crossing times, including arbitrarily slow grazing rays.
+
+\begin{theorem}[Microscopic Fourier law on growing records]\label{th:main}
+Fix $\ell$ and $0<\beta<1/100$. For $t=ns$ with
+$s\to\infty$ and $s\le\exp((\log n)^\beta)$,
+\begin{equation}\label{eq:main}
+ \limn\ \max_{Y\in\{Q,Y_0,\ldots,Y_{n-1}\}}
+ \big(|J_t(Y)-\G|+|F_t(Y)-\G|\big)=0.
+\end{equation}
+Here $\G$ is the unique slab conductance given by
+\eqref{eq:form}, \eqref{eq:wall} and \eqref{eq:primal} below. It is
+strictly positive. The convergence holds uniformly over such intervals
+of $s$ whose lower endpoint tends to infinity. For any choice of section
+$j=j(n)$,
+\[
+ \lim_{\ell\to\infty}\limn\eps^2 n J_t(Y_j)
+   =K=\ip{v}{\A_-^{-1}v}\in(0,\infty).
+\]
+The same statement holds for all the readings in \eqref{eq:main}.
+\end{theorem}
+
+Here $v$ is the normal group velocity and $\A_-$ is the odd part of the
+four-phonon collision operator under normal reflection. In physical terms,
+$nJ_t$ is the conductivity inferred from the imposed temperature difference
+over the full sample. Its leading weak-coupling scale is $\eps^{-2}$.
+The exponent in the admissible time interval is a sufficient choice.
+
+\begin{theorem}[Resistance and the second current]\label{th:contact}
+Let $C_f=\half\int w\,dk$ with $w$ the face weight in \eqref{eq:wall}.
+The excess $R(\ell)=\G^{-1}-\ell/K$ is nondecreasing and satisfies
+\[
+ 0<C_f^{-1}\le R(\ell)\le
+ \frac{2}{K^2}\int\frac{(v\A_-^{-1}v)^2}{w}\,dk<\infty .
+\]
+It tends to $C_f^{-1}$ at zero thickness. There are explicit variational
+constants $R_\infty>0$ and $\Xi\ge0$ such that
+\begin{align}
+ R(\ell)&=R_\infty-\Xi/\ell+O(\ell^{-2}),\label{eq:Rexp}\\
+ \G&=\frac K\ell-\frac{K^2R_\infty}{\ell^2}
+       +\frac{K^3R_\infty^2+K^2\Xi}{\ell^3}
+       +O(\ell^{-4}).\label{eq:Gexp}
+\end{align}
+Equation~\eqref{eq:schur} gives a formula with exponentially small
+remainder before expansion. It decides whether $\Xi$ vanishes from one
+off-diagonal contact pairing.
+\end{theorem}
+
+Thus $L_\infty=KR_\infty$ is an extrapolation length for the \emph{pair}
+of faces. In particular,
+$\lim_{\ell\to\infty}\ell^2(K/\ell-\limn J_t(Y_j))=K L_\infty$.
+This is an iterated measurement. Resolving this correction along a single
+joint sequence would require errors $o(\ell^{-2})$ in conductance.
+
+\begin{theorem}[Stationary order of limits]\label{th:dc}
+For each fixed finite sample with $\eps>0$ the derivative of the stationary
+section current per area equals $G_n^{\dc}=\lim_{t\to\infty}V_t$ and is
+strictly between zero and $1/2$. For a given $\ell$, the identity
+$\limn G_n^{\dc}=\G$ holds if and only if the signed return in
+\eqref{eq:return} tends to zero along every admissible sequence.
+If this holds at every $\ell$, both \eqref{eq:intercept} and
+\eqref{eq:Gexp} apply to the stationary order as well.
+\end{theorem}
+
+The first assertion of Theorem~\ref{th:dc} uses a separate finite-system
+estimate. The vanishing in its second assertion is open. Matching the
+whole curve at every thickness is stronger than matching its leading
+thick-sample slope.

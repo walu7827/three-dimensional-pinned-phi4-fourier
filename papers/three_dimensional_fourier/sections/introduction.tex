@@ -1,0 +1,113 @@
+\section{From a heat measurement to a constitutive law}
+
+Suppose the temperatures of two opposite faces of a crystal are separated
+by a small amount. A calorimeter counts what leaves one reservoir and enters
+the other. An observer inside the crystal counts the energy crossing a plane.
+At short times these experiments can disagree because the intervening
+material stores heat. At long times a different question arises. How long
+must one wait before the reciprocal of the measured conductance grows
+linearly with the thickness, and what fixes its intercept?
+
+We address this question for a three-dimensional crystal in which each site
+has one scalar displacement. Pinning prevents acoustic singularities.
+A weak quartic force scatters the harmonic waves. Randomness enters through
+the initial Gibbs law and the two reservoirs. All forces in the interior
+are Hamiltonian. Length in units of the scattering scale is
+$\ell\simeq n\eps^2$, where $n$ counts bonds between the faces.
+We first increase the sample size at fixed $\ell$ and then study thick
+samples. The measuring time grows with the sample in the first limit.
+
+\paragraph{What the measurement determines.}
+The first result identifies the limiting conductance at every fixed
+kinetic thickness. For example, one can measure for $n\log n$ units of
+lattice time on an $n$-bond sample. One may put the measuring plane next to a reservoir,
+at the centre, or at a location that changes with the size of the sample.
+One may also leave the temperatures equal and measure fluctuations. The
+second result gives two observable consequences of the curve,
+\begin{equation}\label{eq:intercept}
+ \lim_{\ell\to\infty}\ell\G=K,\qquad
+ \lim_{\ell\to\infty}\big(\G^{-1}-\ell/K\big)=R_\infty>0 .
+\end{equation}
+The slope measures scattering in the bulk. The intercept measures both
+contacts together. The same microscopic conventions fix both numbers.
+In particular, a fit of a collision time or a boundary accommodation
+parameter plays no role.
+
+\paragraph{Why two currents matter.}
+A four-phonon collision in this model has two incoming and two outgoing
+waves. In addition to energy it conserves phonon number. Both fluxes are
+therefore constant through a stationary kinetic slab. The reservoirs
+prescribe a temperature bias and leave the number flux free to adjust.
+If both fluxes were held fixed, the two contacts would decouple exponentially
+fast with distance. Allowing the second flux to adjust produces a term
+of order $1/\ell$ in the resistance when the contact couples the two
+currents. We give its coefficient as a nonnegative quadratic expression. This distinguishes two
+physical causes of finite-size corrections without having to resolve a
+boundary temperature jump.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+ box/.style={draw=deep!65,rounded corners=2pt,fill=deep!4,align=center,
+ text width=4.95cm,minimum height=1.38cm,font=\small},
+ arr/.style={->,thick,deep}, lab/.style={fill=white,align=center,font=\footnotesize}]
+\node[box] (a) at (0,0) {Quartic crystal, two heat baths\\Gibbs initial state, small bias};
+\node[box] (b) at (7.2,0) {Fixed sample, infinite time\\stationary response $G_n^{\dc}$};
+\node[box] (c) at (0,-2.65) {Many transits, growing sample\\same response at every section};
+\node[box] (d) at (7.2,-2.65) {Four-phonon slab of thickness $\ell$\\conductance $\G$};
+\node[box,draw=sea,fill=sea!6,text width=9.6cm] (e) at (3.6,-5.17)
+ {Thick slab \quad $\G^{-1}=\ell/K+R_\infty-\Xi/\ell+O(\ell^{-2})$\\
+ Bulk slope, contact intercept and adjustment of the second flux};
+\draw[arr] (a)--node[lab,above]{wait} (b);
+\draw[arr] (a)--node[lab]{controlled times\\$t/n\to\infty$} (c);
+\draw[arr] (c)--node[lab]{$n\eps^2$\\$\to\ell$} (d);
+\draw[->,thick,dashed,rust] (b)--node[lab,text=rust,left=4pt,align=right]{same limit?\\open signed return} (d);
+\draw[arr] (d.south)--++(0,-.33)-| (e.north);
+\end{tikzpicture}
+\caption{Two experiments with different orders of limits. Solid arrows
+use the microscopic estimates specified in the text. The dashed arrow asks
+whether waiting indefinitely on each sample changes the answer.}
+\label{fig:routes}
+\end{figure}
+
+\paragraph{Relation to earlier work.}
+The passage from particle dynamics through a kinetic equation to a
+macroscopic law is one concrete aspect of Hilbert's sixth problem
+\cite{Hilbert1902}. The phonon collision formalism and its connection to
+conductivity have a long history. Spohn \cite{Spohn2006} develops the
+weakly anharmonic kinetic theory. Aoki, Lukkarinen and Spohn
+\cite{AokiLukkarinenSpohn2006} compare a kinetic conductivity with
+simulations of quartic chains. Bricmont and Kupiainen
+\cite{BKclosure,BricmontKupiainen2008} study closure equations for
+boundary-driven oscillators and relaxation in phonon kinetics. These works
+motivate the candidate operator and its inverse moment.
+
+Rigorous kinetic limits for weak waves include the equilibrium lattice
+analysis of Lukkarinen and Spohn \cite{LukkarinenSpohn2011} and the
+wave kinetic derivation of Deng and Hani \cite{DengHani2023}.
+Canestrari, Liverani and Olla \cite{CLO} obtain a diffusive heat
+equation for deterministic dynamics with external chaotic forcing.
+The scattering studied here comes from the quartic interaction itself.
+Our observable is a single boundary response in a finite, open slab.
+The faces affect both the forcing and the propagator. Related microscopic
+scattering at a Langevin thermostat is studied in
+\cite{KomorowskiOllaRyzhikSpohn2020}. For the contact problem we build on the
+resistance viewpoint of the one-dimensional companion
+\cite{LuContacts2026}. There the one-dimensional contact length saturates with an
+$O(1/\ell)$ bound. The two-current formula below identifies the
+coefficient of this order and gives a way of measuring it with three
+thicknesses. In the one-dimensional microscopic study \cite{LuBridge},
+matching conductance at fixed kinetic thickness is a hypothesis.
+In three dimensions a summable dispersive bound
+\cite{CI} also enters the passage from the crystal to the slab.
+
+\paragraph{Where the proof lies.}
+The notation S$j$ refers to derivation $j$ in the accompanying supplement. The microscopic work is concentrated in the approximation of one Poisson
+equation in the Gibbs space. Section~\ref{sec:micro} states the precise
+estimate, explains its construction and proves how it controls growing
+records. The long lattice estimates are supplied separately in the
+technical derivations indexed in Appendix~\ref{app:sources}. The transfer
+to all sections and the two-current analysis are proved here.
+Section~\ref{sec:dc} treats the other order of limits. No convergence of
+the full time-dependent phonon field is required. No assertion about
+arbitrary fixed anharmonicity as $n\to\infty$ is made.

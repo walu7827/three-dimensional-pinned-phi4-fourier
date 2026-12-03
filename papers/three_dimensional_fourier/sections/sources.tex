@@ -1,0 +1,68 @@
+\section{Guide to the technical derivations}\label{app:sources}
+
+The companion archive \texttt{Slab\_Technical\_Derivations.zip} contains
+the original mathematical derivations, in Chinese with numbered formulas.
+The identifier S$j$ means the file beginning with \texttt{ROUND}$j$
+followed by an underscore. Equation numbers in the table refer to that
+archive. Its index fixes the source revision and file hashes. Earlier
+intermediate targets in those files retain their historical wording.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+\toprule
+Use in this paper & Derivation and equation numbers\\
+\midrule
+Transit response, \eqref{eq:cross} &
+S4 (26)--(27), S6 (53), S20 (173)--(175), S23 (208)--(209),
+S24 (223)--(227), S25 (228)--(235).\\[4pt]
+Stability and construction, Appendix~\ref{app:construction} &
+S38 (433)--(434), S42 (542)--(556), S44 (615)--(635),
+S46--S47 (685)--(717), S56 (1022)--(1037).
+The resulting estimate is S56 (1019).\\[4pt]
+Slab normalization &
+S1 (11), S27 (251)--(262). Sections~\ref{sec:kin} and
+\ref{sec:contacts} give the kinetic proofs used here.\\[4pt]
+Fixed-sample steady derivative &
+S26 (238)--(249), S28 (275), S31 (309), S50 (828)--(830)
+and (862)--(867).\\[4pt]
+Optional localization of the return &
+S91 (2263), (2276), (2284)--(2287), S93 (2354)--(2355),
+S94 (2360), (2386).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only the first two rows supply the extended lattice arguments for the
+growing-record limit. In particular the contact theorem has a separate
+proof from the specified collision form and wall law. The results on
+stationarity and the spectral endpoints can be read independently of the
+contact expansion. No molecular dynamics data enter the identification.
+The accompanying finite-matrix check tests the variational identities on
+a surrogate space.
+
+\subsection*{Reproducing the contact calculation}
+For the check, choose a finite even space with two independent null
+vectors and a positive odd collision matrix. Give the velocities nonzero
+magnitudes and use the same wall on both faces. Solve the even problem on
+a half interval with zero midpoint value by symmetry. In a scalar mode
+with bulk cost $\int_0^h[(y')^2+\lambda y^2]\,dx$ the minimum at unit
+left trace is $\sqrt\lambda\coth(h\sqrt\lambda)$, interpreted as $1/h$
+at zero. Independently solve the odd problem at prescribed currents on
+the flux-free complement. Its midpoint is free, so the scalar cost is
+$\sqrt\lambda\tanh(h\sqrt\lambda)$. In both cases the reduction to scalar
+modes is by conjugation with the inverse square root of the derivative
+matrix followed by orthogonal diagonalization.
+
+The script \texttt{check\_contact.py} compares these constructions at
+39 thicknesses in each of six examples. Three examples have $b=0$ by
+construction. The two excess resistances agree to within $3\times10^{-12}$
+in absolute units in the reference run. The script also checks the
+three-thickness combination against the half-line pairing. These examples
+check normalization and elimination of the second current. The value
+of that pairing for the infinite crystal remains to be computed.
+
+\section*{Acknowledgements}
+GPT 6 Astra and Opus 5.5 assisted with the research and preparation of the
+manuscript. Responsibility for the arguments and conclusions rests with
+the author.

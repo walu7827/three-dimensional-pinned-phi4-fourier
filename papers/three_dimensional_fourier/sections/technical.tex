@@ -1,0 +1,176 @@
+\section{Construction of the microscopic polynomial}\label{app:construction}
+
+We give the construction behind \eqref{eq:p}, and a way to deduce
+\eqref{eq:gn} directly from the positive-width measurement. This separates
+three substantial lattice estimates supplied in the technical derivations.
+They are the crossing limit \eqref{eq:cross}, stability of a quadratic
+matrix, and a weak estimate on a growing space of polynomials. In particular
+none of these inputs asks for an inverse estimate on all functions at
+zero frequency.
+
+\subsection{The quadratic matrix}
+Work in the symmetry sector of $B$, even under simultaneous sign change
+of all coordinates, odd under normal mirror exchange, invariant under
+transverse translations and coordinate reflections. Constants drop out.
+In the exact Gibbs inner product, the generator connects degree $j$ only
+to $j-2,j,j+2$. Indeed it raises ordinary degree by at most two, as
+does its adjoint, and it preserves parity. This observation allows a finite
+test with an error measured in the full Hilbert space.
+
+For precision we describe the coefficient convention of S20 and S42.
+Take the harmonic reference stiffness
+$H_*=I-\Delta_{\rm lat}+3\eps\,\mathrm{diag}((H_*^{-1})_{ii})$
+with the same free and periodic boundaries. The fixed point is unique
+near the unperturbed matrix for small $\eps$ by the resolvent identity.
+In the energy coordinates $(H_*^{1/2}q,p)$ use symmetric tensors with
+the $j!$ inner product. Write $O_j$ for realization of a homogeneous
+tensor as a polynomial followed by orthogonal projection to degree $j$
+in $\mu$. Let $C_4$ be the induced degree-four harmonic generator, with
+the same face friction. Define $R_2$ by
+$\Pi_4\K O_2=-n\eps O_4 R_2$. This fixes all signs. The return matrix is
+\[
+ D_n=\int_0^n R_2^*e^{u C_4}R_2\,du,\qquad
+ K_e=\Pi_2\K|_{\Pi_2}+n\eps^2 O_2D_n O_2^{-1}.
+\]
+The star inside $D_n$ is the tensor adjoint. The projection in the first
+term of $K_e$ and the adjoint of $K_e$ itself use $\mu$.
+This keeps the exact interacting covariance in the term multiplied by
+$n$. The Gram estimates are on specified polynomial degrees. No
+volume-independent bound on the ratio of the full Gibbs densities is used.
+
+The stability input (S42, (542)--(556), with momentum reversal) is
+\begin{equation}\label{eq:stable}
+ \|K_e^{-1}\|+\|K_e^{-1}B\|\le C_\ell .
+\end{equation}
+For the second estimate use the face gradient bound for the adjoint
+inverse against $h$. The microscopic argument first controls the
+orthogonal complement of the collision invariants. The two invariant
+directions are then fixed by propagation and the faces in the mirror-odd
+sector. A bulk gap by itself would leave these directions uncontrolled.
+
+\subsection{Where scattering enters}
+The coefficient in \eqref{eq:form} comes from the first ascent to four
+legs and the full descent to two. For orientation, writing
+$q=(a+\bar a)/\sqrt{2\Omega}$ in Fourier variables gives a resonant cubic
+force in the equation for $a$ with coefficient $3/4$ times the four
+inverse square roots. In the creation terms the conjugate wave vector
+is reversed. Equivalently, in the symmetrized force covariance of S6
+the squared vertex weight is $3/32$ per resonant sign assignment,
+including the Gaussian permutations and symmetrization over tested legs.
+The six assignments and the real half-line time integral
+$\pi\delta(\Phi)$ give $6\pi(3/32)=9\pi/16$.
+The equilibrium occupations $1/\Omega_i$ give the second set of inverse
+frequencies in the denominator. The
+distributional calculation explains the normalization. Controlling its
+use at finite size and summing the returns requires more work.
+
+In S4--S6 the reflected propagator is estimated on a fixed multiple of
+the crossing time. An integrable maximum entry paired with two square
+sums gives a tail of order $T^{-1/6}$ after cutting a return at microscopic
+time $T$. Reflection retains the transverse wave vector. For a short
+return far from the face the interior contraction gives the full
+four-leg form. The separate permutations produce both the squares
+and the cross terms. Subsequent single-leg terms govern propagation in
+higher degrees. Dropping the cross terms at the first descent would
+destroy the two invariants.
+
+One way to read the summed result (S24, (227)) is to compare the measured
+heat with a harmonic reference with the same face damping. If $H^0(u)$
+is the transport solution without collisions and $H^1(u)$ the full
+solution, the limiting difference of the averaged readings, free minus
+interacting, is
+\[
+ -\frac1\tau\int_0^\tau
+  \ip{\vartheta H^0(\tau-u)}{\A H^1(u)}_{x,k}\,du ,
+\]
+where $\vartheta$ reverses normal velocity. On the kinetic side this
+identity follows by inserting $-\A H^1$ in free transport and integrating
+the outgoing trace against the reversed free solution. The microscopic
+identification in S24 sums the successive degree transfers with their
+signs. S25 evaluates the free heat including stored energy. Together
+these give \eqref{eq:cross}. This use of three-dimensional dispersion
+is the reason one cannot infer the same microscopic estimate by simply
+replacing the torus by its one-dimensional counterpart.
+
+\subsection{A growing-degree test and a finite minimization}
+Take
+\[
+ k=\lceil(\log n)^{1/100}\rceil,\qquad
+ d_*=2\lceil10k+1000\log(2+\log n)\rceil,\qquad
+ W=\bigoplus_{4\le j\le d_*-2}\Ran\Pi_j .
+\]
+Only even degrees in the specified sector are used. On degrees through
+$d_*$ put $\|x\|_\pm^2=\sum_j e^{\pm cj}\|\Pi_j x\|^2$ for small fixed
+$c>0$. For a quadratic $F$, put $D_F=(\K-K_e)F$. The growing-degree
+estimate needed for the construction is S56, (1036),
+\begin{equation}\label{eq:weak}
+ |\ip{x}{D_F}|\le C_\ell\|F\|
+   \left(\delta_n\|x\|_-+\|\Pi_W\K^*x\|_-\right).
+\end{equation}
+The test $x$ is arbitrary through degree $d_*$. It includes the last
+degree reached from $W$. This last allowance is essential for the
+unprojected residual.
+
+We summarize the estimates behind \eqref{eq:weak} to make clear the
+required uniformity. S44--S47 construct forced tensor evolutions in
+successive degrees, integrated against a smooth time envelope. Testing
+against $x$ transfers the interior evolution to $\Pi_W\K^*x$.
+What remains is the first return, the final time value, and errors at
+the last degree and at the artificial damping used to truncate the
+hierarchy. S56 uses microscopic cutoff $T=\exp(k^2)$ and at most
+$\lceil k^{12}\rceil$ insertions in total. On the dispersion surface
+the normal cosine is determined by the frequency and the transverse
+wave vector. Fourier approximation in these variables represents the
+truncated single-leg multiplier by common time shifts and transverse
+translations to precision $T^{-2}$ with cost polynomial in $T$.
+This avoids an exponential in $T$.
+
+The bounds in S56, (1032)--(1035), play distinct roles. The last insertion
+has an exponentially small tail in $k^{12}$. The last degree has squared
+integrated cost bounded by a polynomial factor times $e^{-k^8}$. A
+direction-dependent tensor weight gives exponential decay in $k$ of
+the final time energy after the forcing stops, and summable weighted
+damping costs. These bounds are applied to the summed fields. The crude
+enumeration factor $\exp(Ck^{24})=n^{o(1)}$ can multiply a negative power
+of $n$, but would destroy the final time estimate if applied there a
+second time. The weak pairing and the exact first descent then give
+\eqref{eq:weak}. The detailed reflected kernel, Gibbs Gram and weighted
+evolution estimates are in the supplement.
+
+Here is the finite construction from that estimate. Minimize over $q\in W$
+\[
+ \|q\|_+^2+\delta_n^{-2}\|D_F+\K q\|_+^2 .
+\]
+The square root of the minimum is
+\[
+ \sup_{x\ne0}
+ \frac{|\ip{x}{D_F}|}
+ {(\delta_n^2\|x\|_-^2+\|\Pi_W\K^*x\|_-^2)^{1/2}} .
+\]
+Indeed this is the quotient norm for the map $(q,r)\mapsto r-\K q$
+from the weighted product space. Its dual follows by taking the adjoint
+in the unweighted pairing. For the unique minimizer $q_F$ set
+$D_cF=D_F+\K q_F$. Both depend linearly on $F$. Equation~\eqref{eq:weak}
+gives $\|q_F\|_++\delta_n^{-1}\|D_cF\|_+\le C_\ell\|F\|$.
+Now take
+\[
+ F=(K_e+\Pi_2 D_c)^{-1}B,\qquad p_n=F+q_F,\qquad
+ z_n=-(1-\Pi_2)D_cF .
+\]
+By \eqref{eq:stable} and a Neumann series $\|F\|\le C_\ell$ even though
+$\|B\|$ grows. Substitution gives \eqref{eq:p}, including the face bound
+by $\|Xp_n\|^2=\ip{h}{Xp_n}-\ip{p_n}{z_n}$.
+
+\subsection{Identifying the number without a zero-frequency estimate}
+For $\lambda>0$, taking the real energy of the resolvent gives
+$\|X(\K+\lambda)^{-1}\|\le\lambda^{-1/2}$. Hence
+\[
+ |G_n(\lambda/n)-g_n|
+ \le C_\ell(\sqrt\lambda+\delta_n/\sqrt\lambda).
+\]
+Take $\lambda=n\eps^2\alpha$ for fixed $\alpha>0$. By \eqref{eq:cross}
+the admittance tends to $G_\ell(\alpha)$. Let $\alpha\downarrow0$
+after taking the size limit. Continuity of \eqref{eq:primal} proves
+\eqref{eq:gn}. In particular the polynomial construction and the
+positive-width passage suffice. An exchange of the two limits here
+would assume precisely the control still needed in Section~\ref{sec:dc}.
