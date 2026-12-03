@@ -32,8 +32,8 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND5_SIGNED_PAIR.md",
-  "current_result": "完整双力谐项的二次 Wick 部分在中窗为 O(n^-1)。四次得失组合可只保留内部短时差和两个真实同浴长时间端面矩阵，见式 (42)。",
-  "next_action": "非掠射波包上识别式 (39) 的带号吸收历史，用归一化 HS 代回 (42) 两种四次收缩，核对 A3 单插入的符号和 9π/16。",
-  "validation": "第四轮的解析递推、移线和一致色散证明见式 (26)-(36)。check_reflected_propagation.py 与 round4_reflection_check.json 记录有限矩阵复核。"
+  "record": "ROUND6_FIRST_COLLISION.md",
+  "current_result": "式 (43) 识别完整双力谐项的中窗极限为预定 A3 单碰撞读数，含实际端面权和 9π/16。原量剩余为式 (56)。",
+  "next_action": "估计 (56) 的静态 Gibbs 差，保留端面长时间矩阵的乘积。",
+  "validation": "纸面证明见第六轮式 (43)-(56)。check_first_collision.py 及 round6_first_collision_check.json 核对 Wick 系数与单通道 Lyapunov 作用。"
 }
