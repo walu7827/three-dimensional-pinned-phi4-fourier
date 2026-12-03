@@ -102,3 +102,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.splitMesh_converges
 #print axioms SlabHeat3D.splitMesh_realized_defect
 #print axioms SlabHeat3D.splitMesh_defect_tendsto_zero
+#print axioms SlabHeat3D.splitCell_tilted_marginal
+#print axioms SlabHeat3D.splitMesh_adapted
+#print axioms SlabHeat3D.splitMesh_tilted_marginal
+#print axioms SlabHeat3D.preparedState_equilibrium_law
