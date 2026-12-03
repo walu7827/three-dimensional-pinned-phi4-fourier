@@ -1,0 +1,134 @@
+[
+  {
+    "n": 8,
+    "M": 8,
+    "hartree_defect": 1.5765166949677223e-14,
+    "axial_opposite_parity_pairs": 20,
+    "inside_epsilon_band": 3,
+    "samples": [
+      {
+        "k": [
+          0,
+          0
+        ],
+        "gap_times_N3": 2.625810004490293,
+        "resolvent_at_slow_frequency_over_N3": 0.5168076498982221
+      },
+      {
+        "k": [
+          2,
+          2
+        ],
+        "gap_times_N3": 1.8944712274088316,
+        "resolvent_at_slow_frequency_over_N3": 0.888788243730878
+      },
+      {
+        "k": [
+          4,
+          4
+        ],
+        "gap_times_N3": 1.479265370571979,
+        "resolvent_at_slow_frequency_over_N3": 1.324151493078289
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "M": 16,
+    "hartree_defect": 2.2370993946196904e-14,
+    "axial_opposite_parity_pairs": 72,
+    "inside_epsilon_band": 7,
+    "samples": [
+      {
+        "k": [
+          0,
+          0
+        ],
+        "gap_times_N3": 2.414616995576095,
+        "resolvent_at_slow_frequency_over_N3": 0.5601041713766592
+      },
+      {
+        "k": [
+          4,
+          5
+        ],
+        "gap_times_N3": 1.6207411738082729,
+        "resolvent_at_slow_frequency_over_N3": 1.0687285401818296
+      },
+      {
+        "k": [
+          8,
+          8
+        ],
+        "gap_times_N3": 1.3246918044491613,
+        "resolvent_at_slow_frequency_over_N3": 1.4723701436871204
+      }
+    ]
+  },
+  {
+    "n": 32,
+    "M": 32,
+    "hartree_defect": 2.867150961094467e-14,
+    "axial_opposite_parity_pairs": 272,
+    "inside_epsilon_band": 28,
+    "samples": [
+      {
+        "k": [
+          0,
+          0
+        ],
+        "gap_times_N3": 2.305248484189719,
+        "resolvent_at_slow_frequency_over_N3": 0.5853774857513985
+      },
+      {
+        "k": [
+          8,
+          10
+        ],
+        "gap_times_N3": 1.5287697712159651,
+        "resolvent_at_slow_frequency_over_N3": 1.1309494403525315
+      },
+      {
+        "k": [
+          16,
+          16
+        ],
+        "gap_times_N3": 1.2442139741338378,
+        "resolvent_at_slow_frequency_over_N3": 1.5650922532819875
+      }
+    ]
+  },
+  {
+    "n": 64,
+    "M": 64,
+    "hartree_defect": 1.7041923427996153e-14,
+    "axial_opposite_parity_pairs": 1056,
+    "inside_epsilon_band": 85,
+    "samples": [
+      {
+        "k": [
+          0,
+          0
+        ],
+        "gap_times_N3": 2.249613001824296,
+        "resolvent_at_slow_frequency_over_N3": 0.5988753425798722
+      },
+      {
+        "k": [
+          16,
+          21
+        ],
+        "gap_times_N3": 1.4632914902158483,
+        "resolvent_at_slow_frequency_over_N3": 1.188890099211316
+      },
+      {
+        "k": [
+          32,
+          32
+        ],
+        "gap_times_N3": 1.2031575623843902,
+        "resolvent_at_slow_frequency_over_N3": 1.6170129914963396
+      }
+    ]
+  }
+]
