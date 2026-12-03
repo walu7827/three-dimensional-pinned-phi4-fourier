@@ -1,0 +1,112 @@
+{
+  "finite": [
+    {
+      "layers": 2,
+      "top": 8,
+      "eps": 0.2,
+      "order": 96,
+      "projected": -0.040920122897305025,
+      "unprojected": -6.111916085886828e-16,
+      "max_error": 6.293844767700441e-14
+    },
+    {
+      "layers": 2,
+      "top": 8,
+      "eps": 0.2,
+      "order": 128,
+      "projected": -0.04092012289730462,
+      "unprojected": 4.493837635122013e-17,
+      "max_error": 1.2055829190901778e-13
+    },
+    {
+      "layers": 3,
+      "top": 6,
+      "eps": 0.12,
+      "order": 96,
+      "projected": -0.03372801781071506,
+      "unprojected": 1.3325452269524026e-16,
+      "max_error": 4.950105224942069e-14
+    },
+    {
+      "layers": 3,
+      "top": 6,
+      "eps": 0.12,
+      "order": 128,
+      "projected": -0.033728017810715064,
+      "unprojected": -3.332814238828173e-16,
+      "max_error": 4.807199349669158e-14
+    }
+  ],
+  "green": [
+    {
+      "h": 8,
+      "seed": 5908,
+      "green_error": 0.0,
+      "slack_error": 1.8218984927925325e-16,
+      "missed_without_derivative": 9.458245971963414
+    },
+    {
+      "h": 23,
+      "seed": 5923,
+      "green_error": 7.177433003828565e-15,
+      "slack_error": 1.4381538568990107e-16,
+      "missed_without_derivative": 4.183996461817083
+    },
+    {
+      "h": 64,
+      "seed": 5964,
+      "green_error": 0.0,
+      "slack_error": 2.0807865812332852e-16,
+      "missed_without_derivative": 15.972412784816237
+    },
+    {
+      "h": 97,
+      "seed": 5997,
+      "green_error": 1.399679811671721e-13,
+      "slack_error": 1.6991668970871983e-16,
+      "missed_without_derivative": 7.914231192415048
+    }
+  ],
+  "auxiliary": [
+    {
+      "max_order": 4,
+      "integral": [
+        0.25,
+        0.25
+      ],
+      "harmonic": 0.25
+    },
+    {
+      "max_order": 32,
+      "integral": [
+        1.1903644966144964,
+        1.1903644966144968
+      ],
+      "harmonic": 1.190364496614497
+    },
+    {
+      "max_order": 512,
+      "integral": [
+        2.56217248140864,
+        2.56217248140864
+      ],
+      "harmonic": 2.5621724814086404
+    },
+    {
+      "max_order": 8192,
+      "integral": [
+        3.947551948483162,
+        3.9475519484831616
+      ],
+      "harmonic": 3.9475519484831616
+    },
+    {
+      "max_order": 131072,
+      "integral": [
+        5.333789091617894,
+        5.333789091617893
+      ],
+      "harmonic": 5.333789091617893
+    }
+  ]
+}
