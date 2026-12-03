@@ -16,3 +16,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND8_TRUE_RETURN.md", "claim": "式 (71) 消去增长至 o(n^(1/3)) 的真实双力短段与同浴谐短段之差，并消去谐长段。", "evidence": ["ROUND8_TRUE_RETURN.md (64)-(71)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND9_SECOND_COLLISION.md","claim":"在 (69) 两侧短时的完整同浴谐返回中处理所有 Wick 阶和反射，检验能否得到预定第二次碰撞。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND9_SECOND_COLLISION.md", "claim": "式 (73) 在真实初态下识别两侧短力之间的完整同浴谐返回，得到预定二碰撞项。式 (81) 保留真实中间传播差和其他时间区域。", "evidence": ["ROUND9_SECOND_COLLISION.md (72)-(81), round9_second_collision_check.json"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND10_LONG_STATIC.md","claim":"在 (69) 第一项中，对真实 Gibbs 与谐传播的完整长段配对作静态累积量展开，估计跨时三条位置线和低次投影。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND10_LONG_STATIC.md", "claim": "式 (82) 控制穿越尺度全窗中的真实静态双力差。由 (87)，中窗还剩带相位的两项 J_n 与 M_{n,L} 需匹配三次及以上散射总量。", "evidence": ["ROUND10_LONG_STATIC.md (82)-(87)"]}
