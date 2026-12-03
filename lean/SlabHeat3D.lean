@@ -16,3 +16,4 @@ import SlabHeat3D.PotentialWork
 import SlabHeat3D.Nonexplosion
 import SlabHeat3D.GlobalTrajectory
 import SlabHeat3D.BathIncrements
+import SlabHeat3D.GridHeat

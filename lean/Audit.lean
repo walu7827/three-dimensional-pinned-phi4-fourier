@@ -45,3 +45,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.bathIncrement_law
 #print axioms SlabHeat3D.condExp_bathIncrement
 #print axioms SlabHeat3D.condExp_bathIncrement_cross
+#print axioms SlabHeat3D.weightedBathStep_L2
+#print axioms SlabHeat3D.weightedBathStep_condMean
+#print axioms SlabHeat3D.weightedBathStep_condSquare
+#print axioms SlabHeat3D.boundedHeatWeight_on_record
+#print axioms SlabHeat3D.gridHeat_martingale
+#print axioms SlabHeat3D.gridHeat_isometry
+#print axioms SlabHeat3D.boundedGridHeat_martingale
+#print axioms SlabHeat3D.boundedGridHeat_isometry
