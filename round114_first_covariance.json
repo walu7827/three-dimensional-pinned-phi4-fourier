@@ -1,0 +1,134 @@
+[
+  {
+    "N": 3,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 80,
+    "physical_durations": [
+      1.26,
+      2.34
+    ],
+    "covariance_op_difference": 0.011351556038574396,
+    "results": [
+      {
+        "directions": [
+          1,
+          -1
+        ],
+        "polynomial": -0.0005957738678881827,
+        "covariance": -0.00059577386788818,
+        "harmonic_covariance_only": -0.0005954608322779182,
+        "absolute_error": 2.710505431213761e-18
+      },
+      {
+        "directions": [
+          -1,
+          1
+        ],
+        "polynomial": 0.0005957738678881827,
+        "covariance": 0.00059577386788818,
+        "harmonic_covariance_only": 0.0005954608322779182,
+        "absolute_error": 2.710505431213761e-18
+      }
+    ]
+  },
+  {
+    "N": 3,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 96,
+    "physical_durations": [
+      1.26,
+      2.34
+    ],
+    "covariance_op_difference": 0.01135155603857426,
+    "results": [
+      {
+        "directions": [
+          1,
+          -1
+        ],
+        "polynomial": -0.0005957738678882016,
+        "covariance": -0.0005957738678882048,
+        "harmonic_covariance_only": -0.0005954608322779182,
+        "absolute_error": 3.2526065174565133e-18
+      },
+      {
+        "directions": [
+          -1,
+          1
+        ],
+        "polynomial": 0.0005957738678882016,
+        "covariance": 0.0005957738678882048,
+        "harmonic_covariance_only": 0.0005954608322779182,
+        "absolute_error": 3.2526065174565133e-18
+      }
+    ]
+  },
+  {
+    "N": 4,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 104,
+    "physical_durations": [
+      1.8900000000000001,
+      3.51
+    ],
+    "covariance_op_difference": 0.010449078075103252,
+    "results": [
+      {
+        "directions": [
+          1,
+          -1
+        ],
+        "polynomial": -0.001518151413583114,
+        "covariance": -0.0015181514135831219,
+        "harmonic_covariance_only": -0.0015229527577268133,
+        "absolute_error": 7.806255641895632e-18
+      },
+      {
+        "directions": [
+          -1,
+          1
+        ],
+        "polynomial": 0.001518151413583114,
+        "covariance": 0.0015181514135831219,
+        "harmonic_covariance_only": 0.0015229527577268133,
+        "absolute_error": 7.806255641895632e-18
+      }
+    ]
+  },
+  {
+    "N": 4,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 128,
+    "physical_durations": [
+      1.8900000000000001,
+      3.51
+    ],
+    "covariance_op_difference": 0.010449078075103639,
+    "results": [
+      {
+        "directions": [
+          1,
+          -1
+        ],
+        "polynomial": -0.001518151413583146,
+        "covariance": -0.001518151413583122,
+        "harmonic_covariance_only": -0.0015229527577268133,
+        "absolute_error": 2.3852447794681098e-17
+      },
+      {
+        "directions": [
+          -1,
+          1
+        ],
+        "polynomial": 0.001518151413583146,
+        "covariance": 0.001518151413583122,
+        "harmonic_covariance_only": 0.0015229527577268133,
+        "absolute_error": 2.3852447794681098e-17
+      }
+    ]
+  }
+]

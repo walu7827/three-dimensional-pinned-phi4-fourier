@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc" lang="zh">
 <title id="title">三维 Fourier 定律，第六阶段的四块工作</title>
-<desc id="desc">固定厚度后比较逐板稳态与穿板时间的电导。前三块选定热源、按正向拼接原板轨道，并用两个截面排除纯谐传递。仍待控制含四次输入的长期带号相关。</desc>
+<desc id="desc">固定厚度后比较逐板稳态与穿板时间的电导。前三块选定热源、按正向拼接原板轨道，并从两个截面分别提取四次输入。仍待证明两者经过真实传播后的带号积分趋零。</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5-7 3.5z" fill="#648079"/></marker></defs>
 <style>
 text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17322e}
@@ -21,11 +21,11 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="400" y="260" class="ref">R112 §1–3　·　拼接误差有界</text></g>
 <path d="M690 210h31" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <g><rect class="box" x="728" y="143" width="313" height="137" rx="12"/>
-<text x="747" y="170" class="label">03　两个板内截面</text><text x="747" y="202" class="head">扣除纯谐传播</text>
-<text x="747" y="231" class="note">计算两处截面对同一浴面的响应。</text>
-<text x="747" y="260" class="ref">R113 §2–4　·　全时段误差有界</text></g>
+<text x="747" y="170" class="label">03　两个板内截面</text><text x="747" y="202" class="head">两端都提取四次输入</text>
+<text x="747" y="231" class="note">交换正反传播次序可检验偏差。</text>
+<text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
 <text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　第六阶段的验收条件</text>
-<text x="57" y="380" font-size="21" font-weight="600">证明含四次输入的长期贡献之和趋零，再接到预定的厚板 Fourier 系数。</text>
+<text x="57" y="380" font-size="21" font-weight="600">证明两端四次输入的长期带号积分趋零，再接到预定的厚板 Fourier 系数。</text>
 </svg>
