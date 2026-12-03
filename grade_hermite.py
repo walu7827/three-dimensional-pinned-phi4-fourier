@@ -4,7 +4,7 @@ from math import factorial, prod, sqrt
 import numpy as np
 
 
-def assemble(N,top,order,eps,K,basis,k):
+def assemble(N,top,order,eps,K,basis,k, *, with_factor=False):
     scale=.65
     x,w=np.polynomial.hermite.hermgauss(order)
     x*=np.sqrt(2.)
@@ -70,4 +70,5 @@ def assemble(N,top,order,eps,K,basis,k):
     b[k:]=0.
     leading=[scale**sum(t[:N])*sqrt(prod(factorial(v) for v in t))
              for f in rows[:k] for _,t in f[:1]]
-    return T,b,chol[:k,:k].T@np.diag(leading)
+    result = T,b,chol[:k,:k].T@np.diag(leading)
+    return (*result, chol) if with_factor else result
