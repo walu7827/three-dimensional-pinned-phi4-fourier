@@ -56,3 +56,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND28_RESPONSE.md", "claim": "异温不变概率至多一个。式 (270)–(275) 识别带逃逸质量的局部面响应，紧的不变概率族足以识别浴端导数。式 (276) 覆盖宽度至少与温差平方同阶的联合极限。", "evidence": ["ROUND28_RESPONSE.md (264)-(277)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND29_LONG_RECORDS.md","claim":"直接估计式 (277) 中原异温占用概率的能量矩，检验在温差倒数任意固定次幂的记录时长内是否存在质量逃逸。用末段高斯分部控制真实过程的响应展开余项。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND29_LONG_RECORDS.md", "claim": "式 (287) 在温差倒数任意固定次幂的时长上控制真实异温过程的全部固定能量矩。式 (288) 接合实际浴热、截面电流与准备直流。固定非零温差的无限时间仍开放。", "evidence": ["ROUND29_LONG_RECORDS.md (278)-(288)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND30_HIGH_ENERGY.md","claim":"直接分析固定驱动的高能占用与端面传递。区分热浴相邻层和更深层的高能振动，检验面动量耗散能排除哪些逃逸构型，并用微观板核对尺度。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND30_HIGH_ENERGY.md", "claim": "式 (298) 在任意正小宽度统一地将全板能量矩控制降至距浴至少两层的核心。至多四层的板已证明小温差真实稳态存在和热流导数接合。式 (301) 给出单点快振动的端面尺度。", "evidence": ["ROUND30_HIGH_ENERGY.md (289)-(301)"]}
