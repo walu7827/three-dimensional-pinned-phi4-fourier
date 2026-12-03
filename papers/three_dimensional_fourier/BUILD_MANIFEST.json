@@ -1,0 +1,20 @@
+{
+  "engine": "tectonic 0.15.0Tectonic 0.15.0",
+  "citations": 13,
+  "sha256": {
+    "main.tex": "23d406d358002ac065726bf15141e38a042cd1a5c54485f0a10191ddf6dbd60b",
+    "preamble.tex": "d8113cfa0346f8b77f946ebb3e483d1638c4f0b81543fb8faf942f673be17591",
+    "references.bib": "8b8ef0aad7b4232112788c9fc3a1e0a29dc227d80af31c86140166289a443c64",
+    "sections/collision.tex": "cccdd7cbed43e4152ba4d4e2fa91e1940346194efcb54c4ae63e4e85c96a874f",
+    "sections/contact.tex": "bec292f4697c88da086ed64f3f61e8ce7f09aad1e4ca119b98475df45762a44a",
+    "sections/introduction.tex": "8b5137330d6833920000360dbd0a881f69d7f9eccc566ac54910f1e7ed4a44ee",
+    "sections/microscopic.tex": "7205233fa154bd8457c5aa833496ea697a67229411b70990b4fd5bf63e9e03a7",
+    "sections/model.tex": "ccc3b8069ecd5f0b1654df0de04be11d412b15c599b2cbf8838b66c9d8f661ad",
+    "sections/response.tex": "acf0cccebf199523fbd0548ff50deb6709b58ab85f29c16850a8cdeb86487ff3",
+    "sections/sources.tex": "c165417d4ee70bcfa8cae89d4c35a74652e9b47452aded799a0f8a8135412b51",
+    "sections/steady.tex": "51f9b15f7d11f071f5bab7fb5f05a3a767b86862b64599855e1d1e39c5753d6b",
+    "sections/technical.tex": "3a9ce13f479215406d39ff921817e464da425af8c4b1eecbc1046d1e0a32b9b8",
+    "Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf": "64acbee699da9b709bd1b928771bc7388c8a6c35136f3e08d186029e1a1f8b42",
+    "build.py": "f4ca94165c14799079d689d22627a01f418e8e64c989ce115662e27834c68a6e"
+  }
+}

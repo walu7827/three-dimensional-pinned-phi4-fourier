@@ -1,0 +1,77 @@
+\section{What the two reservoirs measure}\label{sec:heat}
+Write $L$ for the equilibrium generator, $P_u=e^{uL}$ and
+$\Theta f(q,p)=f(q,-p)$. The Hamiltonian part is skew in $L^2(\mu)$
+and the face thermostats are symmetric. Thus $P_u^*=\Theta P_u\Theta$.
+All microscopic norms and pairings below use the interacting measure $\mu$.
+
+\begin{lemma}[Finite-record identity]\label{le:heat}
+With $\sigma=\half\sum_{i\in F}\eta_i(p_i^2-1)$,
+\begin{equation}\label{eq:V}
+ J_t(Q)=V_t=\half-\frac1D\int_0^t(1-u/t)\ip{\sigma}{P_u\sigma}\,du
+ \ \in[0,1/2].
+\end{equation}
+Moreover $\|\int_0^tP_u^*\sigma\,du\|\le\sqrt{Dt}$.
+\end{lemma}
+\begin{proof}
+Differentiation of the generator gives
+$\mathcal V=\half\sum_F\eta_i\partial_{p_i}^2$.
+Gaussian integration in momenta gives $\mathcal V^*1=\sigma$. Thus
+\begin{equation}\label{eq:duhamel}
+ \partial_d\E_d f(X_t)|_0=\int_0^t\ip{\sigma}{P_u f}\,du .
+\end{equation}
+For polynomial tests, one may first stop on energy sublevels. On fixed
+time intervals a sufficiently small, time-decreasing exponential weight
+on $H$ bounds the stopped energy tails by It\^o's formula. The first two
+variations of the flow have polynomial factors times
+$\exp(C_t(1+\sup_{u\le t}H_u^{1/2}))$, by the quartic Hessian bound
+and Gronwall, at fixed $\eps>0$. These bounds allow removal of localization
+in the finite-time Duhamel formula. The It\^o drift of $Q$ is
+$Dd/2-\sigma$. Integration gives the response in \eqref{eq:V}.
+
+At equilibrium $Q(t)+S_t$ is a martingale of second moment $Dt$,
+where $S_t=\int_0^t\sigma(X_u)\,du$. The Stratonovich heat changes sign
+under trajectory reversal with momentum reversal. Indeed on a face one
+can write it using $p_i\circ(dp_i+\partial_{q_i}H\,du)$.
+The integral $S_t$ is even, hence $\E_0 Q(t)S_t=0$.
+Expanding $\E_0 S_t^2$ proves the fluctuation identity and the bounds.
+Conditioning $S_t$ on $X_t$ proves the norm estimate.
+\end{proof}
+
+\begin{proposition}[Storage at any measuring plane]\label{pr:store}
+Uniformly for $0<\eps\le1$, $n,M,j$ and $t>0$,
+\[
+ |J_t(Y_j)-V_t|+
+ \left|\sqrt{F_t(Y_j)}-\sqrt{V_t}\right|
+ \le C\sqrt{(n+1)/t}.
+\]
+\end{proposition}
+\begin{proof}
+Assign half of every bond energy to each endpoint. Let $E_{\le j}$ be
+the energy through layer $j$ inclusive and put $W_j=E_{\le j}-H/2$.
+The continuity equation and cancellation of transverse flux give the path
+identity
+\begin{equation}\label{eq:storage}
+ Q(t)-Y_j(t)=W_j(X_t)-W_j(X_0).
+\end{equation}
+Strong convexity, $\nabla^2 H\ge I$, gives the Poincar\'e bound
+$\Var_\mu W_j\le\E_\mu|\nabla W_j|^2$ \cite{BrascampLieb1976}.
+Each gradient component is bounded by a fixed sum of nearby momenta,
+displacements and cubic displacements in absolute value. Their squared
+moments are bounded uniformly. For example, tilt $\mu$ by $e^{a q_i}$.
+The same variance inequality bounds the second derivative of the log
+moment generating function by one for every $a$. Symmetry at zero gives
+a Gaussian tail bound. Thus $\Var_\mu W_j\le C(n+1)D$, independently
+of the cut.
+
+Use \eqref{eq:duhamel} on the final storage term with its mean removed.
+Lemma~\ref{le:heat} bounds its derivative by
+$\sqrt{Dt\,\Var_\mu W_j}$. Divide by $Dt$. For fluctuations apply the
+reverse triangle inequality to \eqref{eq:storage} and stationarity to the
+centred storage terms. Neither argument requires a union bound over cuts.
+\end{proof}
+
+At $t$ comparable to $n$ this estimate allows an order-one discrepancy.
+Its usefulness is precisely that the microscopic calculation below
+permits $t/n$ to grow. The uniformity concerns the deterministic response
+and second moment at each section. It does not assert a pathwise maximum
+over sections.

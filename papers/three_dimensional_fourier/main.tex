@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{deep}{HTML}{143955}
+\definecolor{sea}{HTML}{006862}
+\definecolor{rust}{HTML}{994517}
+\hypersetup{linkcolor=deep,citecolor=sea,urlcolor=sea,
+ pdftitle={Fourier's law and contact resistance in a three-dimensional anharmonic crystal over many transit times},
+ pdfauthor={Wenyi Lu}}
+\theoremstyle{plain}
+\newtheorem{estimate}[theorem]{Microscopic estimate}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{G_\ell}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\A}{\mathsf A}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Cmat}{\mathsf C}
+\newcommand{\dc}{\mathrm{dc}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\limn}{\lim_{n\to\infty}^{(\ell)}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\noteq}[2]{S#1, (#2)}
+\title{Fourier's law and contact resistance in a three-dimensional anharmonic crystal over many transit times}
+\author{Wenyi Lu\\[2pt]{\small Brown University (wenyi\_lu@alumni.brown.edu)}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a Fourier law for heat measured over many transit times in a
+pinned cubic crystal. The interior evolves by Hamilton's equations with
+a weak quartic force. Only the two end faces are coupled to Langevin baths.
+Start the crystal in Gibbs equilibrium and measure the linear response
+of the heat crossing any section. For a sample of $n$ bonds one may, for
+example, observe for $n\log n$ units of lattice time. As $n\eps^2\to\ell$,
+where $\eps$ is the quartic coupling, every section gives the same
+conductance per unit area $\G$. We identify it with the conductance of
+a reflecting four-phonon slab using a microscopic polynomial estimate
+developed in the accompanying technical derivations.
+
+Increasing the kinetic thickness $\ell$ then gives
+\[
+ \G^{-1}=\ell/K+R_\infty-\Xi/\ell+O(\ell^{-2}),
+ \qquad 0<K,R_\infty<\infty,\quad \Xi\ge0 .
+\]
+The slope measures bulk scattering and the intercept measures the two
+contacts. At prescribed energy and phonon number currents the two
+boundary layers decouple exponentially. Allowing the number current to
+adjust produces the coefficient $\Xi$, which can be isolated by combining
+heat measurements at three thicknesses. The same law holds for equilibrium
+heat fluctuations. For the experiment that waits for stationarity on each
+finite crystal first, we isolate one remaining signed correlation whose
+vanishing would give the same conductance curve.
+\end{abstract}
+\noindent\textbf{Keywords.} Fourier's law, anharmonic crystals, linear response,
+phonon transport, contact resistance, observation time.
+\clearpage
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/response}
+\input{sections/microscopic}
+\input{sections/collision}
+\input{sections/contact}
+\input{sections/steady}
+\clearpage
+\appendix
+\input{sections/technical}
+\clearpage
+\input{sections/sources}
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,143 @@
+\section{What changes if each crystal reaches stationarity first?}\label{sec:dc}
+
+\subsection{Existence on a fixed sample}
+We specify the second, independent microscopic input. The fixed sample
+estimates in S26, S28, S31 and S50 give the following facts.
+Equilibrium time integrals of the centred polynomial tests used below
+exist in $L^2(\mu)$. For $|d|\le1/2$ the process has a unique stationary
+law $\pi_d$ with a locally uniform exponential energy moment. At $d=0$,
+for the current tests, the first variation pairs against $\Theta u$ in
+$\mu$, where $u=\int_0^\infty P_t\sigma\,dt$. The constants can depend on
+the sample.
+
+On compact energy sets the face noise reaches successive layers. At layer
+distance $j$ the leading short-time momentum and position terms involve
+integrated noise kernels of orders $2j$ and $2j+1$. Their independence as
+polynomials of the integration variable gives local overlap. At high energy
+the quartic oscillators can retain energy for a long time. The construction
+in S50 keeps resonant combinations of their fast angles together. It gives
+a corrected energy $Z_d\sim E=1+H$ with, for $m=\lfloor n/2\rfloor$,
+\[
+ -L_dZ_d\ge c E^{1-\max(1,m)},\qquad
+ \sum_{i\in F}T_i|\partial_{p_i}Z_d|^2\le C(-L_dZ_d)
+\]
+outside a compact set. Hence $e^{\lambda Z_d}$ has negative drift there
+for small positive $\lambda$. Steady differentiation uses the moment and
+local response estimates in S28 and S50. The power of $E$ in the drift
+depends on the depth and supplies no uniform relaxation time.
+
+At stationarity every section has the same mean heat current by
+\eqref{eq:storage}. Differentiating the bath drift gives
+\begin{equation}\label{eq:finite}
+ D^{-1}\partial_d\pi_d(I_j)|_0
+ =\half-D^{-1}\ip{\sigma}{u}
+ =\lim_{t\to\infty}V_t=G_n^{\dc}.
+\end{equation}
+Strict positivity has a short proof. Put $h_i^0=\eta_i p_i/2$ on $F$.
+From $-Lu=\sigma$ and integration by parts,
+\[
+ D G_n^{\dc}=\|h^0-\nabla_{p_F}u\|^2,\qquad
+ D(1/2-G_n^{\dc})=\|\nabla_{p_F}u\|^2 .
+\]
+If the second square vanished, $Lu$ would be at most affine in the face
+momenta, impossible. If the first vanished the Hamiltonian vector field
+$A_H$ would annihilate $u$. It would also annihilate $u-H/2$, whose left
+face momentum derivatives would vanish. The commutators
+\[
+ [\partial_{p_i},A_H]=\partial_{q_i},\qquad
+ [\partial_{q_i},A_H]=-\sum_j H_{q_iq_j}\partial_{p_j}
+\]
+propagate vanishing across a whole layer at a time, in distributions.
+The next layer enters with coefficient one. On the right face the same
+derivatives equal $-p_i$, a contradiction.
+
+\subsection{One signed return of a specified microscopic polynomial}
+Let $R_n^0$ denote the integrated equilibrium semigroup in transit units
+on the centred polynomial inputs in question. In particular
+$R_n^0 B=\K^{-1}B$. The notation refers only to these inputs.
+The residual $z_n$ is the explicit polynomial of \eqref{eq:p}. Define
+\begin{equation}\label{eq:return}
+ \mathcal I_n=\ip{\Theta z_n}{R_n^0 z_n}
+       =\int_0^\infty\E_\mu[(\Theta z_n)(X_0)\,z_n(X_{nr})]\,dr .
+\end{equation}
+At every finite size, using $\K^*=\Theta\K\Theta$ and $\Theta B=B$ gives
+\begin{align*}
+ G_n^{\dc}-g_n
+   &=-\ip{B}{R_n^0 z_n}\\
+   &=-\ip{\Theta p_n}{z_n}-\ip{\Theta z_n}{R_n^0 z_n}.
+\end{align*}
+The first pairing is $O_\ell(\delta_n)$. Thus
+\begin{equation}\label{eq:gap}
+ G_n^{\dc}-\G=-\mathcal I_n+o(1).
+\end{equation}
+This proves the remaining assertion of Theorem~\ref{th:dc}. The test in
+\eqref{eq:return} depends only on finite matrix calculations and an
+equilibrium trajectory. Its integrand is at most $C_\ell\delta_n^2$ in
+absolute value by contraction. Every interval of length $o(\delta_n^{-2})$
+therefore contributes $o(1)$. The issue is the integrated signed weight
+over much longer times.
+
+A version with disjoint polynomial degrees clarifies what returns.
+S91 constructs a polynomial $p^\sharp$ matching $B$ exactly
+through a degree $J\to\infty$ sufficiently slowly, with
+$\half-\ip{B}{p^\sharp}\to\G$. Put $p_l=\Pi_{\le l}p^\sharp$,
+$z_l^\sharp=B-\K p_l$ for even $2\le l<J$. Since $\K$ changes degree
+by at most two and preserves parity, $z_l^\sharp$ lives only at $l,l+2$.
+For even $l<m<J$ the preceding identity applied on opposite sides yields
+exactly
+\[
+ G_n^{\dc}-\big(\half-\ip{B}{p^\sharp}\big)
+       =-\ip{\Theta z_m^\sharp}{R_n^0 z_l^\sharp}.
+\]
+Indeed $\ip{\Theta p_m}{z_l^\sharp}=\ip{\Theta z_m^\sharp}{p_l}$
+by adjoint symmetry and the common quadratic pairing, and the latter
+vanishes. Taking $m>l+2$ measures communication between separated
+degrees under the original dynamics.
+
+\subsection{Where a discrepancy could still occur}
+For completeness we give the spectral localization, using one additional
+large-time estimate from S94. Put $\Hh=\Theta\K$. This operator is
+self-adjoint by \eqref{eq:energy}. Its real spectral parameter $s$
+labels signed singular values of $\K$ since $\Hh^2=\K^*\K$.
+It differs from the Fourier frequency conjugate to physical time.
+Let $\mu_B$ be the spectral measure of $B$ for $\Hh$ on the centred
+symmetry space. For any $q_+\to0$ with $\delta_n^2/q_+\to0$, set
+\[
+ T_n=[C n^{1/3}(\log n)^{2/3}]^n,\qquad q_-=n/T_n .
+\]
+With $C$ sufficiently large, the remaining discrepancy is
+\begin{equation}\label{eq:band}
+ G_n^{\dc}-\G=-\int_{q_-<|s|\le q_+}\frac{d\mu_B(s)}s+o(1).
+\end{equation}
+
+On the spectral subspace $|s|\le q$, a unit vector $f$ satisfies
+$\|Xf\|^2\le q$ by \eqref{eq:energy}. Thus
+$\|{\bf1}_{|\Hh|\le q}B\|\le\sqrt{q/2}$.
+On the complementary subspace write $B=\Hh p_n+\Theta z_n$ in both
+slots. This gives
+\[
+ \left|\int_{|s|>q}s^{-1}d\mu_B-\ip{B}{p_n}\right|
+ \le C_\ell(\sqrt q+\delta_n+\delta_n^2/q).
+\]
+At the other end the additional estimate is
+$\int_0^{1/T_n}\|(z-L)^{-1}\sigma/\sqrt D\|^2dz=o(1)$.
+For $\lambda>0$ the spectral theorem and a dual norm comparison give
+\[
+ \int\frac{d\mu_B(s)}{s^2+\lambda^2}
+       \le2\|(\K+\lambda)^{-1}B\|^2 .
+\]
+Indeed in the dual supremum for the right-hand norm take test vectors
+$\Theta f$. The squared denominator is
+$\|(\K+\lambda)f\|^2\le2(\|\Hh f\|^2+\lambda^2\|f\|^2)$.
+Integrate from zero to $q_-$. The left integral weights $0<|s|\le q_-$
+by at least $\pi/(4|s|)$, and the right one tends to zero by changing
+back to physical time. Finally $\Hh^{-1}B=R_n^0 B$, so subtraction gives
+\eqref{eq:band}. The very large $T_n$ is a sufficient endpoint bound.
+
+\paragraph{Physical conclusion.}
+In the growing observation regime the bulk coefficient and the two-face
+correction both follow from the microscopic measurement. A discrepancy
+after infinite waiting would have to survive the subtraction of positive
+and negative spectral contributions in \eqref{eq:band}. Proving that
+cancellation would transfer the same results to the stationary order.
+The estimates above leave its value open.

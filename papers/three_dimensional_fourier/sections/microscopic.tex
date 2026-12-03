@@ -1,0 +1,117 @@
+\section{Why the crystal can be observed for many transits}\label{sec:micro}
+
+Measure time in units of $n$ and put
+\[
+ \K=-nL,\quad X=\sqrt n\,\nabla_{p_F},\quad
+ h_i=\eta_i p_i/(2\sqrt D),\quad B=X^*h=\sqrt{n/D}\,\sigma .
+\]
+Then $\|h\|^2=1/2$, $\Theta B=B$ and
+\begin{equation}\label{eq:energy}
+ \K^*=\Theta\K\Theta,\qquad \ip{f}{\K f}=\|Xf\|^2 .
+\end{equation}
+Integration by parts gives the latter equality first on smooth tests.
+Localization by $\chi(H/R)$ commutes with the Hamiltonian drift.
+Local mollification followed by $R\to\infty$ extends the identity to the
+generator domain, since derivatives of the cutoff in face momenta are
+$O(R^{-1/2})$. All quantities are real. Let $\Pi_j$ denote orthogonal
+polynomial degree $j$ in $\mu$.
+
+\subsection{The lattice estimate used in the proof}
+
+\begin{estimate}[Polynomial approximation of the boundary source,
+technical derivations S42--S47 and S56]\label{est:p}
+At fixed kinetic thickness put $k=\lceil(\log n)^{1/100}\rceil$.
+For some $b>0$ write $\delta_n=e^{-bk}$. There are centred polynomials
+$p_n,z_n$, constructed by finite matrix operations, such that
+\begin{align}
+ B-\K p_n=z_n,\qquad &\Pi_2 z_n=0,\qquad
+ \|p_n\|+\|Xp_n\|+\delta_n^{-1}\|z_n\|\le C_\ell,\label{eq:p}\\
+ g_n:=\half-\ip{B}{p_n}&\longrightarrow\G .\label{eq:gn}
+\end{align}
+The constants can depend on bounds for the aspect ratio. The error in
+\eqref{eq:gn} is qualitative.
+\end{estimate}
+
+The distinction between the two lines matters. The limit in
+\eqref{eq:gn} is obtained in the effective quadratic matrix, with the bath
+source acting on both sides. The estimate in \eqref{eq:p} makes that matrix
+useful for the actual dynamics. Replacing the anharmonic force by a change
+of spring constant would miss the four-leg contribution to the matrix.
+Appendix~\ref{app:construction} gives the construction and identifies
+the separate long estimates on which it rests. The proof of the
+observation law uses no bound on the inverse of the full $\K$.
+
+\subsection{Turning a static approximation into a measured current}
+For $s>0$ set $U_r=e^{-r\K}$ and
+$\mathcal T_s=\int_0^s(1-r/s)U_r\,dr$. By \eqref{eq:V},
+\[
+ V_{ns}=\half-\ip{B}{\mathcal T_s B}.
+\]
+The triangle weight is fixed by the experiment. Integration by parts gives
+\[
+ \mathcal T_s B-p_n=-s^{-1}\int_0^s U_r p_n\,dr+\mathcal T_s z_n .
+\]
+For any $f$ the contraction and \eqref{eq:energy} give
+$\int_0^s\|XU_r f\|^2dr\le\|f\|^2/2$ by density.
+Consequently
+\begin{equation}\label{eq:record}
+ |V_{ns}-g_n|
+ \le\|h\|\|X(\mathcal T_s B-p_n)\|
+ \le C_\ell(s^{-1/2}+\delta_n\sqrt s).
+\end{equation}
+The first error is the cost of preparation. The second is the accumulated
+cost of the residual force. Using the face dissipation changes the time
+factor in that cost from $s$ to $\sqrt s$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} given the lattice estimate]
+For $s\ge1$, Proposition~\ref{pr:store} and $V_{ns}\le1/2$ allow the
+same error bound for $J_{ns}(Y_j)$ and $F_{ns}(Y_j)$. In particular
+\begin{equation}\label{eq:budget}
+ \sup_{a\le s\le b'}\max_Y |J_{ns}(Y)-\G|
+ \le C_\ell(a^{-1/2}+\delta_n\sqrt{b'})+|g_n-\G|,
+ \qquad 1\le a\le b' .
+\end{equation}
+The same bound holds for fluctuations. In the stated interval
+$\delta_n^2 b'\to0$. This proves \eqref{eq:main}. The kinetic analysis
+below proves \eqref{eq:intercept}. Multiplying the first limit by
+$n\eps^2\to\ell$ and then increasing $\ell$ gives the conductivity.
+\end{proof}
+
+\paragraph{How the time restriction enters.}
+Any diverging lower endpoint and upper endpoint $o(\delta_n^{-2})$
+work in \eqref{eq:budget}. For example, the choice $s\asymp\delta_n^{-1}$
+balances the two explicit errors. It gives no rate for $|g_n-\G|$.
+Taking $s\to\infty$ with $n$ fixed would lose the second bound in
+\eqref{eq:record}. This is the precise place where a question about
+stationary transport survives.
+
+\subsection{The transient measured on the crossing scale}
+There is a complementary identification for $t=\tau/\eps^2$ with
+$\tau$ fixed. We state it to specify the kinetic interpretation of
+\eqref{eq:gn}. The technical derivations S24--S25 give, locally uniformly
+for $\tau>0$,
+\begin{equation}\label{eq:cross}
+ \limn V_{\tau/\eps^2}=\frac1\tau\int_0^\tau
+  \sum_b t_b\int_{\rm out}|v|(1-\mathcal R)(t_b-H_b(u,k))\,dk\,du .
+\end{equation}
+Here $t_L=1/2$, $t_R=-1/2$, and $H$ starts at zero and solves
+$(\partial_u+v\partial_x+\A)H=0$ with the incoming condition
+\eqref{eq:incoming} below. This statement refers to bath heat.
+The possible storage error explains why it is useful to prove the
+growing-time estimate separately.
+
+For $z>0$ define the physical admittance
+\[
+ G_n(z)=\half-D^{-1}\ip{\sigma}{(z-L)^{-1}\sigma}
+       =\int_0^\infty y e^{-y}V_{y/z}\,dy .
+\]
+The identity follows by Fubini in \eqref{eq:V}. Dominated convergence in
+\eqref{eq:cross} gives $G_n(\alpha\eps^2)\to G_\ell(\alpha)$ at every
+fixed $\alpha>0$. Here the stationary equation for the normalized Laplace
+transform has $\A+\alpha$ in place of $\A$. To see this first take
+$\alpha>\|\A\|$ and integrate the characteristic expansion term by term.
+The identity extends to all positive $\alpha$ by real analyticity.
+On the measured side the limiting record in \eqref{eq:cross} is bounded,
+and on the slab side the coercive form below has a locally analytic inverse.
+In particular $G_\ell(\alpha)\to\G$ as $\alpha\downarrow0$. This agrees
+with the growing-time experiment.

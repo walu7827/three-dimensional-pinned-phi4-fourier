@@ -1,0 +1,158 @@
+\section{Contact resistance with two conserved currents}\label{sec:contacts}
+
+This section proves Theorem~\ref{th:contact}. The key is to prescribe
+both currents temporarily. The two faces then contribute independent
+quadratic costs up to an exponentially small error. The physical choice of
+number current is made only after those costs have been calculated.
+
+\subsection{A minimum principle at unit heat flux}
+Let $\A_+^\dagger$ invert $\A_+$ on $\mathcal N^\perp$ and vanish on
+$\mathcal N$. Define, for odd $f$,
+\[
+ Pf=\begin{pmatrix}\ip{v\chi_1}{f}\\\ip{v\chi_2}{f}\end{pmatrix},
+ \qquad \|f\|_b^2=\int\frac{v^2}{w}f^2\,dk,\qquad
+ \|f\|_A^2=\ip{f}{\A_-f}.
+\]
+Both norms are equivalent to $L^2$ on odd functions. Use fields $f,vf'$
+in $L^2$ with finite face norms. Impose $Pf=(1,r)\tr$ independent of
+$x$, where $r$ is free. In particular $vf'\perp\mathcal N$.
+
+\begin{lemma}[Dual resistance]\label{le:dual}
+The resistance equals
+\begin{equation}\label{eq:dual}
+ \G^{-1}=\min_{r,f}\left\{\int_0^\ell
+  \big(\|f\|_A^2+\ip{vf'}{\A_+^\dagger vf'}\big)\,dx
+   +\|f_L\|_b^2+\|f_R\|_b^2\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every admissible $E$ and $f$, integration by parts gives
+\[
+ 1=\sum_b n_b\ip{vf_b}{E_b-t_b}
+       -\int_0^\ell\big(\ip{f}{vE'}+\ip{vf'}{E}\big)\,dx .
+\]
+One may first exclude $|v|<a$ in the integration by parts and then use
+the trace bounds to pass to the limit. Cauchy--Schwarz bounds the square
+by the product of the two trial energies in \eqref{eq:primal} at zero
+width and \eqref{eq:dual}. Equality holds for the primal solution and
+$f=O/\G$. Both components of $PO$ are constant by the two invariants.
+The face identity ensures finite face norms even at grazing incidence.
+The three equality relations follow respectively from the face equation,
+$vE'=-\A_- O$ and $vO'=-\A_+ E$.
+\end{proof}
+
+\subsection{Subtracting the bulk cost exactly}
+The positive definite matrix and the least costly field at current $a$
+are
+\[
+ \M=P\A_-^{-1}P^*,\qquad U_a=\A_-^{-1}P^*\M^{-1}a.
+\]
+Indeed $PU_a=a$, and $U_a$ is orthogonal to $\ker P$ in the $A$ norm.
+Here $K=\M_{11}$ and the physical bulk optimum at unit heat current is
+\begin{equation}\label{eq:astar}
+ a_*=(1,\M_{21}/K)\tr,\qquad U_{a_*}=\A_-^{-1}v/K .
+\end{equation}
+For $a=a_*+z e_2$, $e_2=(0,1)\tr$, one has
+$a\tr\M^{-1}a=1/K+m z^2$ with $m=(\M^{-1})_{22}>0$.
+
+Write $f=U_a+u$. Define the cost at a single face, with distance $h$ to
+a free endpoint, by
+\begin{align}
+ a\tr\Cmat_h a
+ &=\inf_{Pu=0}\left\{\|U_a+u(0)\|_b^2+\int_0^h e(u)\,dx\right\},
+ \label{eq:half}\\
+ e(u)&=\|u\|_A^2+\ip{vu'}{\A_+^\dagger vu'} .\nonumber
+\end{align}
+The admissible odd fields have finite integral and a finite face norm at
+zero. The same definition on the half-line gives $\Cmat_\infty$.
+On $Pu=0$, $e(u)$ is equivalent to $\|u\|^2+\|vu'\|^2$.
+The graph space with the additional face norm is complete, since its
+ordinary weighted trace identifies every limit of the stronger face traces.
+Projection in this Hilbert space gives a unique minimizer linear in $a$.
+In particular the costs are quadratic forms, including on the half-line.
+
+At prescribed $a$ each half of a slab of length $2h$ costs at least
+\eqref{eq:half} beyond its bulk contribution. Conversely reflect a
+minimizer about the midpoint, keeping the sign of the flux. The traces
+match there and the reflected field is admissible. Thus
+\begin{equation}\label{eq:exact}
+ R(\ell)=\min_{z\in\R}\left\{\ell m z^2+
+       2(a_*+ze_2)\tr\Cmat_{\ell/2}(a_*+ze_2)\right\}.
+\end{equation}
+Restriction shows that $\Cmat_h$ increases in quadratic form order.
+Every trial cost in \eqref{eq:exact} is therefore nondecreasing in $\ell$,
+as is its infimum.
+
+Each unit-flux trace costs at least $1/\int w$ by Cauchy--Schwarz.
+This proves the lower bound on $R$. The constant field $U_{a_*}$ gives
+the upper bound. At small thickness use instead the constant field
+$f=w/(v\int w)$, defined almost everywhere. Its two trace costs sum
+to $C_f^{-1}$ and its bulk cost is $O(\ell)$. This proves the short-slab
+limit. For comparison, setting the collision operator to zero and summing
+successive reflections gives exactly $C_f$ for the ballistic conductance.
+In particular $\G\le(C_f^{-1}+\ell/K)^{-1}$ at every thickness.
+
+\paragraph{Why prescribe both currents first.}
+For a fixed pair of currents the deviation $u$ has zero flux against
+\emph{both} invariants at every depth. Cutting it off in space preserves
+that condition. Cutting off a deviation carrying number current would
+create a source of phonon number. This explains why the following
+localization argument is made before minimization over $z$.
+
+\subsection{Boundary separation and relaxation of the number flux}
+\begin{lemma}\label{le:exp}
+There are $c,C>0$ such that
+$0\le\Cmat_\infty-\Cmat_h\le Ce^{-ch}I$ for $h\ge1$.
+\end{lemma}
+\begin{proof}
+For a finite-interval minimizer put $F(s)=\int_s^h e(u)\,dx$.
+Comparison with zero gives $F(0)\le C|a|^2$. For $s+1\le h$ multiply
+the field by a cutoff equal to one through $s$, decreasing linearly to
+zero by $s+1$ and remaining zero. This preserves $Pu=0$ and the left
+trace. Boundedness of $v$ and equivalence of the energy norms bound the
+replacement cost after $s$ by $C[F(s)-F(s+1)]$ with $C>1$.
+Minimality therefore gives $F(s+1)\le(1-C^{-1})F(s)$.
+Iterate and cut off on the last unit interval. Zero extension gives
+a half-line competitor at extra cost at most $Ce^{-ch}|a|^2$.
+Restriction gives the other inequality.
+\end{proof}
+
+Write
+\[
+ b=e_2\tr\Cmat_\infty a_*,\qquad d_c=e_2\tr\Cmat_\infty e_2,\qquad
+ R_\infty=2a_*\tr\Cmat_\infty a_* .
+\]
+Minimizing the scalar quadratic in \eqref{eq:exact} first gives the
+following identities exactly with $\Cmat_{\ell/2}$ in place of
+$\Cmat_\infty$ in all three coefficients and with zero remainders.
+Lemma~\ref{le:exp} then gives, for some $c>0$,
+\begin{equation}\label{eq:schur}
+ \boxed{\displaystyle
+ R(\ell)=R_\infty-\frac{4b^2}{\ell m+2d_c}+O(e^{-c\ell})},
+ \qquad
+ z_{\rm opt}=-\frac{2b}{\ell m+2d_c}+O(e^{-c\ell}).
+\end{equation}
+Thus $\Xi=4b^2/m$. Expansion and reciprocation prove
+\eqref{eq:Rexp}--\eqref{eq:Gexp} and complete the proof of
+Theorem~\ref{th:contact}.
+
+\paragraph{A test using only thickness and heat.}
+The two limits
+\[
+ \lim_{\ell\to\infty}\ell[R_\infty-R(\ell)]=\Xi,\qquad
+ \lim_{\ell\to\infty}2\ell[R(2\ell)-R(\ell)]=\Xi
+\]
+coincide. The second removes the unknown intercept. Even the bulk slope
+can be eliminated by writing $S(\ell)=1/\G$ and forming
+\begin{equation}\label{eq:three}
+ \lim_{\ell\to\infty}\frac{4\ell}{3}
+ \big[3S(2\ell)-2S(\ell)-S(4\ell)\big]=\Xi .
+\end{equation}
+The three measurements use the same material and baths. A nonzero limit
+would detect coupling of the free number flux to the contacts within
+this model. Heat alone determines $b^2/m$, leaving the sign of $b$
+undetermined. If $b=0$ the residual approach of the resistance is
+exponential. We have not evaluated $b$ for the specified dispersion.
+The subtraction in \eqref{eq:three} requires absolute resistance errors
+$o(1/\ell)$, or conductance errors $o(\ell^{-3})$. This is a stringent
+requirement for a finite experiment.
