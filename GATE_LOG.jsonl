@@ -1,0 +1,2 @@
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "started", "record": "ROUND1_CROSSING.md"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND1_CROSSING.md", "claim": "完整中窗的一次谐插入为 O(ε)。窄带入射对原净热的带号影响至多 sqrt(m/D)。余图和全阶主项仍开放。", "evidence": ["ROUND1_CROSSING.md (2)-(14)", "check_transverse_graph.py"]}

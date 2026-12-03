@@ -1,0 +1,39 @@
+{
+  "current_gate": {
+    "ranked": [
+      {
+        "rank": 1,
+        "id": "3D-HEAT",
+        "name": "带号穿越时间净热与真实直流 Fourier 系数",
+        "done_when": "在指定次序证明原热流极限与预定 A3 的有限正法向电导相等",
+        "plan_steps": [
+          {
+            "id": "S1",
+            "missing": "同浴 Hartree 减原净热的中窗带号碰撞项、端面投影后的相交项和完整余项。"
+          },
+          {
+            "id": "S2",
+            "missing": "有限 DC 与准备响应/NESS 接合，穿越窗外和掠射尾。"
+          },
+          {
+            "id": "S3",
+            "missing": "三维碰撞不变量、有限正逆矩、端面输运和 Milne 匹配，再取大厚度极限。"
+          }
+        ]
+      }
+    ],
+    "log_start_round": 1,
+    "do_not_do": [
+      {
+        "id": "1D",
+        "source": "本窗口用户指定一维材料只读，不操作 PR #300。"
+      }
+    ]
+  },
+  "status": "active",
+  "base": "f0f6a712",
+  "record": "ROUND1_CROSSING.md",
+  "current_result": "式 (3) 与 (14) 在完整原量中分别支付一次谐插入和窄带入射项；标准参数的有效单碰撞窗系数非零。",
+  "next_action": "固定坏带宽 w>0，保留真实端面外腿，在补集内估计式 (7) 的三条能层与泡权重，最后令 w 下降。",
+  "validation": "check_transverse_graph.py 检查横向 Fourier 归一化与临界平直线。"
+}
