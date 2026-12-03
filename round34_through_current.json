@@ -1,0 +1,92 @@
+[
+  {
+    "n": 1,
+    "M": 3,
+    "epsilon": 0,
+    "variables": 36,
+    "F_terms": 108,
+    "matched_A_F_terms": 18,
+    "left_top_coefficient": 0
+  },
+  {
+    "n": 1,
+    "M": 3,
+    "epsilon": 1,
+    "variables": 36,
+    "F_terms": 126,
+    "matched_A_F_terms": 36,
+    "left_top_coefficient": 3
+  },
+  {
+    "n": 2,
+    "M": 3,
+    "epsilon": 0,
+    "variables": 54,
+    "F_terms": 216,
+    "matched_A_F_terms": 36,
+    "left_top_coefficient": 0
+  },
+  {
+    "n": 2,
+    "M": 3,
+    "epsilon": 1,
+    "variables": 54,
+    "F_terms": 279,
+    "matched_A_F_terms": 369,
+    "left_top_coefficient": 3
+  },
+  {
+    "n": 3,
+    "M": 3,
+    "epsilon": 0,
+    "variables": 72,
+    "F_terms": 324,
+    "matched_A_F_terms": 36,
+    "left_top_coefficient": 0
+  },
+  {
+    "n": 3,
+    "M": 3,
+    "epsilon": 1,
+    "variables": 72,
+    "F_terms": 675,
+    "matched_A_F_terms": 783,
+    "left_top_coefficient": -27
+  },
+  {
+    "n": 4,
+    "M": 3,
+    "epsilon": 0,
+    "variables": 90,
+    "F_terms": 432,
+    "matched_A_F_terms": 36,
+    "left_top_coefficient": 0
+  },
+  {
+    "n": 4,
+    "M": 3,
+    "epsilon": 1,
+    "variables": 90,
+    "F_terms": 5148,
+    "matched_A_F_terms": 5337,
+    "left_top_coefficient": -27
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "epsilon": 0,
+    "variables": 108,
+    "F_terms": 540,
+    "matched_A_F_terms": 36,
+    "left_top_coefficient": 0
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "epsilon": 1,
+    "variables": 108,
+    "F_terms": 10224,
+    "matched_A_F_terms": 10836,
+    "left_top_coefficient": 441
+  }
+]
