@@ -175,11 +175,17 @@ private theorem faces_measure (hn : 0<n) (ν g ε : ℝ) {c s : ℝ} (hu : c^2+s
 
 def reservoirMidpoint (h : ℝ≥0) (x : Phase n M) (u : BathPort M → ℝ) : Phase n M :=
   (mixFaces (midC h) (midS h) (x,u)).1
+
+theorem reservoirMidpoint_measurable (h : ℝ≥0) : Measurable
+    (fun z : Phase n M × (BathPort M → ℝ) => reservoirMidpoint h z.1 z.2) :=
+  measurable_fst.comp (mixFacesLinear (n:=n) (M:=M) (midC h) (midS h)).continuous_of_finiteDimensional.measurable
+
 omit [NeZero M] in
 theorem reservoirMidpoint_interior (h : ℝ≥0) (x : Phase n M) (u : BathPort M → ℝ)
     (j : Site n M) (hl : j.1 ≠ 0) (hr : j.1 ≠ Fin.last n) :
     (reservoirMidpoint h x u).2 j = x.2 j := by simp [reservoirMidpoint,mixFaces,faceAt,hl,hr]
 
+omit [NeZero M] in
 theorem reservoirMidpoint_original_increment (hn : 0<n) (x : Phase n M) (z : PreparedSample n M)
     (i : BathPort M) (t : ℝ≥0) {h : ℝ≥0} (hh : 0<h) :
     let y := reservoirMidpoint h x (fun j => standardizedBath j t h z)

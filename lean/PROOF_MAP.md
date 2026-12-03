@@ -148,3 +148,16 @@ $$p'_i-p_i=-h(p_i+p'_i)/2+\sqrt{2}\,[W_i(t+h)-W_i(t)].$$
 对接原证明时，这一结果提供两面同时作用的等温浴步平稳性和反演。还须把包含 Hamilton 演化的有限记录传至同一原连续轨道，才能推出第 35 行对完整物理热的交叉矩为零。一维 `B1/VolumeInvariant` 处理光滑紧支撑无散场的确定性流，单独不能给出此处双浴路径律。数值采样无法判定路径律严格相等，本步采用精确换元。
 
 双检出均完成固定工具链的聚合构建和 84 个声明的公理审计。36 个包输入的摘要为 `1684c4360c21d4caa872743611bb412ea66b738a37781b5b24142f74e6e0b310`，两个公理输出的 SHA-256 同为 `ca855bd1304a7f357c1a010eeac451ec04211f274731e336e7c0d078762ac632`。13 个依赖与锁文件对应。未运行托管 CI。
+
+**完整一步的 Gibbs 权重差。** 原文第 35 行需要完整同浴轨道的反演。为将已证的浴步接到体内 Hamilton 演化，[HamiltonStep.lean](SlabHeat3D/HamiltonStep.lean) 用原板势力构造速度 Verlet 步 $V_a$。两次力更新和中间的位置更新均保持 Lebesgue 体积，且 $V_a J V_a=J$。在 $a=0$ 求导，得到原 Hamilton 速度 $(p,-\nabla V(q))$。对每个有限 $R$，在 $\|x\|\le R$、$0\le a\le1$ 上有
+$$|H(V_a x)-H(x)|\le C_R a^2.$$
+常数可依赖板、势参数与半径。本证明利用原能量沿该速度的一阶导数为零，再在紧集上控制二阶导数。
+
+[SplitBalance.lean](SlabHeat3D/SplitBalance.lean) 将两个 $a=h/2$ 的 Hamilton 半步夹在一个长度 $h$ 的双浴步两侧。设 $P_h$ 为所得起止状态 $(x,y)$ 的联合律，$P_h^{\rm rev}$ 为 $(Jy,Jx)$ 的律。`prepared_splitCell_balance` 在原 Gibbs 准备空间、原两面布朗增量上给出精确等式
+$$dP_h(x,y)=e^{\delta_h(x,y)}\,dP_h^{\rm rev}(x,y),\qquad
+\delta_h=H(V_a x)-H(x)+H(y)-H(V_a^{-1}y).$$
+因此有限网格上没有假定完整一步已经 Gibbs 平稳或反演不变。浴步的势能、热浴权重和噪声都已配平，余项可以直接从原 Hamilton 能量读出。
+
+`splitRecord_defect_sum` 对 $N>0$、$a=T/(2N)\le1$，在每个 Hamilton 半步的输入均位于同一半径 $R$ 的记录上给出 $|\sum_{k<N}\delta_{T/N,k}|\le C_R T^2/(2N)$。这一估计直接对各格能量差求和。它尚未给出多格**联合路径测度**的换元式，也没有证明离散轨道在原布朗路径下趋于 `preparedState`。两点仍须支付，随后才可用第 32–35 行已证的物理热奇偶性。第 20 行的温差导数仍独立开放。
+
+本次两个检出的全包构建均通过。95 个被审计的公开声明均只依赖 Lean 的 `propext`、`Classical.choice`、`Quot.sound`，两个输出的 SHA-256 为 `475ef65b16777e6e523a729171b1903f3e7b32be1675c25ff977c82e6eeaf0b1`。本轮只作本地验证。

@@ -85,3 +85,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.standardizedBath_vector_law
 #print axioms SlabHeat3D.prepared_reservoir_cell_law
 #print axioms SlabHeat3D.initial_reservoir_reversal
+#print axioms SlabHeat3D.verletStep_volume
+#print axioms SlabHeat3D.verletStep_reversed
+#print axioms SlabHeat3D.verletStep_deriv_zero
+#print axioms SlabHeat3D.verletStep_energy_error
+#print axioms SlabHeat3D.verletStep_gibbs_map
+#print axioms SlabHeat3D.splitCell_forward_reverse
+#print axioms SlabHeat3D.cellWeight_ratio
+#print axioms SlabHeat3D.cellEnergyDefect_bound
+#print axioms SlabHeat3D.splitRecord_defect_sum
+#print axioms SlabHeat3D.splitCell_balance_density
+#print axioms SlabHeat3D.prepared_splitCell_balance
