@@ -18,3 +18,5 @@ lake env lean Audit.lean
 [端口增量定理](SlabHeat3D/BathIncrements.lean) 给出相对于 Gibbs 初态和全部过去端口读数的条件均值与交叉矩。
 
 [网格浴热定理](SlabHeat3D/GridHeat.lean) 在任意确定网格上给出局部化净浴热随机项的鞅性及精确等距式。
+
+[初态归一化](SlabHeat3D/InitialHeat.lean) 给出等温准备时未经截断的一步二阶矩 $hM^2$。[网格误差](SlabHeat3D/HeatMesh.lean) 控制局部化原动量取值时刻的改变。

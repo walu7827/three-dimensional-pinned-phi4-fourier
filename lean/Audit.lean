@@ -53,3 +53,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gridHeat_isometry
 #print axioms SlabHeat3D.boundedGridHeat_martingale
 #print axioms SlabHeat3D.boundedGridHeat_isometry
+#print axioms SlabHeat3D.gibbs_momentum_law
+#print axioms SlabHeat3D.gibbs_momentum_unit
+#print axioms SlabHeat3D.initial_heat_power
+#print axioms SlabHeat3D.initial_heat_step_variance
+#print axioms SlabHeat3D.heatWeightError_uniform
+#print axioms SlabHeat3D.gridHeat_tags_error
