@@ -1,0 +1,113 @@
+{
+  "model": "finite rational identity check",
+  "cases": [
+    {
+      "exit": "1/40",
+      "return_rate": "1/2",
+      "alpha": "1/8",
+      "inside_mass": "167200/181267",
+      "first_exit": "166/687",
+      "first_remote": "787/44668",
+      "expected_remote_visits": "787/20900"
+    },
+    {
+      "exit": "1/40",
+      "return_rate": "1/2",
+      "alpha": "1/3",
+      "inside_mass": "167200/181267",
+      "first_exit": "249/2333",
+      "first_remote": "787/117803",
+      "expected_remote_visits": "2361/167200"
+    },
+    {
+      "exit": "1/40",
+      "return_rate": "1/1600",
+      "alpha": "1/8",
+      "inside_mass": "1045/5063",
+      "first_exit": "166/687",
+      "first_remote": "787/44668",
+      "expected_remote_visits": "6296/209"
+    },
+    {
+      "exit": "1/40",
+      "return_rate": "1/1600",
+      "alpha": "1/3",
+      "inside_mass": "1045/5063",
+      "first_exit": "249/2333",
+      "first_remote": "787/117803",
+      "expected_remote_visits": "2361/209"
+    },
+    {
+      "exit": "1/40",
+      "return_rate": "1/102400000",
+      "alpha": "1/8",
+      "inside_mass": "95/22894648",
+      "first_exit": "166/687",
+      "first_remote": "787/44668",
+      "expected_remote_visits": "402944000/209"
+    },
+    {
+      "exit": "1/40",
+      "return_rate": "1/102400000",
+      "alpha": "1/3",
+      "inside_mass": "95/22894648",
+      "first_exit": "249/2333",
+      "first_remote": "787/117803",
+      "expected_remote_visits": "151104000/209"
+    },
+    {
+      "exit": "1/10000",
+      "return_rate": "1/2",
+      "alpha": "1/8",
+      "inside_mass": "2500450000000/2501250310027",
+      "first_exit": "20003/15647628",
+      "first_remote": "190027/625237710277",
+      "expected_remote_visits": "190027/312556250000"
+    },
+    {
+      "exit": "1/10000",
+      "return_rate": "1/2",
+      "alpha": "1/3",
+      "inside_mass": "2500450000000/2501250310027",
+      "first_exit": "60009/125081009",
+      "first_remote": "190027/1667300244027",
+      "expected_remote_visits": "570081/2500450000000"
+    },
+    {
+      "exit": "1/10000",
+      "return_rate": "1/100000000",
+      "alpha": "1/8",
+      "inside_mass": "62511250/300065003",
+      "first_exit": "20003/15647628",
+      "first_remote": "190027/625237710277",
+      "expected_remote_visits": "1520216/50009"
+    },
+    {
+      "exit": "1/10000",
+      "return_rate": "1/100000000",
+      "alpha": "1/3",
+      "inside_mass": "62511250/300065003",
+      "first_exit": "60009/125081009",
+      "first_remote": "190027/1667300244027",
+      "expected_remote_visits": "570081/50009"
+    },
+    {
+      "exit": "1/10000",
+      "return_rate": "1/100000000000000000000",
+      "alpha": "1/8",
+      "inside_mass": "62511250/237533750000062531253",
+      "first_exit": "20003/15647628",
+      "first_remote": "190027/625237710277",
+      "expected_remote_visits": "1520216000000000000/50009"
+    },
+    {
+      "exit": "1/10000",
+      "return_rate": "1/100000000000000000000",
+      "alpha": "1/3",
+      "inside_mass": "62511250/237533750000062531253",
+      "first_exit": "60009/125081009",
+      "first_remote": "190027/1667300244027",
+      "expected_remote_visits": "570081000000000000/50009"
+    }
+  ]
+}
