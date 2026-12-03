@@ -1,0 +1,209 @@
+{
+  "description": "Finite original-slab diagnostic. Independent midpoint records, shared noise only across step sizes. Standard errors are across midpoint states, conditional on the independent static Gram estimate.",
+  "slabs": [
+    {
+      "n": 3,
+      "M": 3,
+      "epsilon": 0.5773502691896257,
+      "seed": 10403,
+      "independent_midpoints": 192,
+      "independent_static_gram": 4096,
+      "fine_step": 0.046875,
+      "coarse_step": 0.09375,
+      "features": [
+        "half_slab_energy",
+        "half_kinetic",
+        "angular_dense",
+        "position_dense"
+      ],
+      "gram_eigenvalues": [
+        0.13778566414418394,
+        0.41793620824682387,
+        5.655634458659815,
+        45.31018641878417
+      ],
+      "kernel_B2": 5.1468243345455855,
+      "kernel_C2": 5.146824334545586,
+      "matrix_and_generator_errors": [
+        8.881784197001252e-16,
+        1.7763568394002505e-15,
+        6.661338147750939e-16,
+        3.552713678800501e-15
+      ],
+      "maximum_first_law_error": 3.892886013545649e-12,
+      "results": [
+        {
+          "time": 3,
+          "midpoint_signed_half": [
+            -0.05763923279076658,
+            0.01068905697972279
+          ],
+          "midpoint_norm_square": [
+            0.16382581445837527,
+            0.0230716000067012
+          ],
+          "normalized_virial_heat": [
+            0.013444724975738486,
+            0.042838665455726996
+          ],
+          "feature_projection_square": [
+            0.12423288916099966,
+            0.03181869103221469
+          ],
+          "signed_fine_minus_coarse": [
+            -0.0002641205908155293,
+            0.0006714066427586418
+          ]
+        },
+        {
+          "time": 6,
+          "midpoint_signed_half": [
+            -0.022890087462905672,
+            0.00588721317848199
+          ],
+          "midpoint_norm_square": [
+            0.09009713479152337,
+            0.014786069515972422
+          ],
+          "normalized_virial_heat": [
+            0.0015873786370050856,
+            0.03384654695744317
+          ],
+          "feature_projection_square": [
+            0.0654683632423309,
+            0.017741275936390372
+          ],
+          "signed_fine_minus_coarse": [
+            -8.67052697558775e-05,
+            0.0004324123109051637
+          ]
+        },
+        {
+          "time": 12,
+          "midpoint_signed_half": [
+            -0.009511220059492008,
+            0.003915023631302004
+          ],
+          "midpoint_norm_square": [
+            0.03864600469901702,
+            0.009981364602281736
+          ],
+          "normalized_virial_heat": [
+            -0.0020820798592160275,
+            0.022949575085335173
+          ],
+          "feature_projection_square": [
+            0.02104398108169089,
+            0.007229505558680211
+          ],
+          "signed_fine_minus_coarse": [
+            -0.0001578567138319178,
+            0.0003405435811272195
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "M": 4,
+      "epsilon": 0.4472135954999579,
+      "seed": 10405,
+      "independent_midpoints": 192,
+      "independent_static_gram": 4096,
+      "fine_step": 0.078125,
+      "coarse_step": 0.15625,
+      "features": [
+        "half_slab_energy",
+        "half_kinetic",
+        "angular_dense",
+        "position_dense"
+      ],
+      "gram_eigenvalues": [
+        1.024511433825386,
+        2.7170998680578595,
+        16.62236933110698,
+        124.01328435435666
+      ],
+      "kernel_B2": 55.43710736242063,
+      "kernel_C2": 27.305751523148576,
+      "matrix_and_generator_errors": [
+        7.105427357601002e-15,
+        7.105427357601002e-15,
+        9.992007221626409e-16,
+        5.329070518200751e-15
+      ],
+      "maximum_first_law_error": 1.390532133882516e-11,
+      "results": [
+        {
+          "time": 5,
+          "midpoint_signed_half": [
+            -0.032897648592718425,
+            0.005872824277399866
+          ],
+          "midpoint_norm_square": [
+            0.1015165137249176,
+            0.012229099620411774
+          ],
+          "normalized_virial_heat": [
+            -0.042659057858932904,
+            0.027832481367685787
+          ],
+          "feature_projection_square": [
+            0.038205278443241515,
+            0.010244136322409732
+          ],
+          "signed_fine_minus_coarse": [
+            -0.0012836531747300601,
+            0.0007641298776011559
+          ]
+        },
+        {
+          "time": 10,
+          "midpoint_signed_half": [
+            -0.013488093720605583,
+            0.004720845075993131
+          ],
+          "midpoint_norm_square": [
+            0.07314889012634511,
+            0.010915138477605078
+          ],
+          "normalized_virial_heat": [
+            -0.01991721309672949,
+            0.022082319223038157
+          ],
+          "feature_projection_square": [
+            0.030229438309231783,
+            0.007781578196845328
+          ],
+          "signed_fine_minus_coarse": [
+            0.0003406053102509452,
+            0.0006702006601656026
+          ]
+        },
+        {
+          "time": 20,
+          "midpoint_signed_half": [
+            -0.0004822439646334743,
+            0.002503692530420493
+          ],
+          "midpoint_norm_square": [
+            0.035684216553972865,
+            0.006529231756791609
+          ],
+          "normalized_virial_heat": [
+            -0.007589500147171094,
+            0.01644722068507338
+          ],
+          "feature_projection_square": [
+            0.0043996140783367785,
+            0.0019593531357255667
+          ],
+          "signed_fine_minus_coarse": [
+            4.5932420262284005e-05,
+            0.0007302620114112828
+          ]
+        }
+      ]
+    }
+  ]
+}
