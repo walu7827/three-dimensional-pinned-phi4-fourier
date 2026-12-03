@@ -36,3 +36,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND18_TWO_SIDED.md", "claim": "式 (156)–(163) 消去全窗直接谐力、增长的右内部短段及首个新增力的谐态主项。相向传播使四度图可同时抽取两条普通边。", "evidence": ["ROUND18_TWO_SIDED.md (156)-(163)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND19_FIRST_FULL_RETURN.md","claim":"用真实 Appell 分拆、同点两腿限制和沿任意格点选择的时间平方界，支付式 (162) 以外的首个新增力全窗静态差。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND19_FIRST_FULL_RETURN.md", "claim": "式 (164) 支付整个穿越窗内右槽新增一次力的全部真实静态差。式 (172) 中尚有两次显式力和未展开的真实半群。", "evidence": ["ROUND19_FIRST_FULL_RETURN.md (164)-(172), round19_return_contacts.json"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND20_TRUE_ENDPOINT.md","claim":"直接在 (172) 保留任意长的真实传播，检验能否用端面源的能量界及谐时间平方估计控制未展开末端，避免仅截去又一固定阶。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND20_TRUE_ENDPOINT.md", "claim": "式 (176) 在真实 Gibbs 正交阶次上只迭代升阶。式 (179) 将 (172) 左时间的可消去范围从平方根以下推进到任意固定幂 n^(1−δ)，保留完整真实响应。", "evidence": ["ROUND20_TRUE_ENDPOINT.md (173)-(180)"]}
