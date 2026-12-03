@@ -7,23 +7,26 @@ open scoped ENNReal NNReal BigOperators Topology
 noncomputable section
 variable {n M : ℕ} [NeZero M]
 
-private def sourceAt (ν g ε : ℝ) (t : ℝ) (z : PreparedSample n M) := sigma (microPath ν g ε 0 z t).2
+/-- The microscopic source evaluated on the equilibrium trajectory. -/
+def equilibriumSourceAt (ν g ε : ℝ) (t : ℝ) (z : PreparedSample n M) := sigma (microPath ν g ε 0 z t).2
 
 /-- The actual source correlation in the Gibbs-prepared equilibrium dynamics. -/
 def sourceCorrelation (n M : ℕ) [NeZero M] (ν g ε : ℝ) (t : ℝ) :=
-  ∫ z, sourceAt ν g ε 0 z * sourceAt ν g ε t z ∂preparedLaw n M ν g ε
+  ∫ z, equilibriumSourceAt ν g ε 0 z * equilibriumSourceAt ν g ε t z ∂preparedLaw n M ν g ε
 
-private theorem sigma_cont : Continuous (fun x : Phase n M => sigma x.2) := by
+/-- Continuity of the physical source on slab phase space. -/
+theorem sigma_phase_continuous : Continuous (fun x : Phase n M => sigma x.2) := by
   unfold sigma; fun_prop
 
 variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
 local notation "P" => preparedLaw n M ν g ε
 include hν hg hε
 
-private theorem source_meas : Measurable (uncurry (sourceAt (n:=n) (M:=M) ν g ε)) := by
+/-- Joint time and sample measurability of the physical equilibrium source. -/
+theorem equilibriumSourceAt_measurable : Measurable (uncurry (equilibriumSourceAt (n:=n) (M:=M) ν g ε)) := by
   apply measurable_uncurry_of_continuous_of_measurable
-  · intro z; exact sigma_cont.comp ((preparedState_continuous hν hg hε 0 z).comp continuous_real_toNNReal)
-  · intro t; exact sigma_cont.measurable.comp (((preparedState_progMeasurable hν hg hε 0).stronglyAdapted.adapted t.toNNReal).mono
+  · intro z; exact sigma_phase_continuous.comp ((preparedState_continuous hν hg hε 0 z).comp continuous_real_toNNReal)
+  · intro t; exact sigma_phase_continuous.measurable.comp (((preparedState_progMeasurable hν hg hε 0).stronglyAdapted.adapted t.toNNReal).mono
       ((bathFiltration n M).le _) le_rfl)
 
 private theorem gibbs_source_L2 : MemLp (fun x : Phase n M => sigma x.2) 2 (gibbs n M ν g ε) := by
@@ -44,44 +47,49 @@ private theorem gibbs_source_L2 : MemLp (fun x : Phase n M => sigma x.2) 2 (gibb
   refine (memLp_congr_ae (ae_of_all _ fun x => ?_)).mp ((hl.sub hr).const_smul (2:ℝ)⁻¹)
   simp [sigma,div_eq_inv_mul,Finset.sum_apply]
 
-private theorem source_L2 (hn : 0<n) (t : ℝ) : MemLp (sourceAt ν g ε t) 2 P := by
-  have hx := preparedState_equilibrium_law (M:=M) hn hν hg hε t.toNNReal
-  have mp : MeasurePreserving (preparedState ν g ε 0 t.toNNReal) P (gibbs n M ν g ε) :=
-    ⟨((preparedState_progMeasurable hν hg hε 0).stronglyAdapted.adapted t.toNNReal).mono ((bathFiltration n M).le _) le_rfl,hx.map_eq⟩
-  exact (gibbs_source_L2 hν hg hε).comp_measurePreserving mp
+/-- Each fixed-time equilibrium state pushes the prepared probability onto the Gibbs probability. -/
+theorem equilibrium_state_measurePreserving (hn : 0<n) (t : ℝ≥0) :
+    MeasurePreserving (preparedState ν g ε 0 t) P (gibbs n M ν g ε) :=
+  ⟨((preparedState_progMeasurable hν hg hε 0).stronglyAdapted.adapted t).mono
+    ((bathFiltration n M).le t) le_rfl,(preparedState_equilibrium_law (M:=M) hn hν hg hε t).map_eq⟩
 
-private theorem common_power (hn : 0<n) (t : ℝ) :
-    (∫ z, (sourceAt ν g ε t z)^2 ∂P) = ∫ x : Phase n M, (sigma x.2)^2 ∂gibbs n M ν g ε :=
-  (preparedState_equilibrium_law (M:=M) hn hν hg hε t.toNNReal).integral_comp (sigma_cont.pow 2).aestronglyMeasurable
+/-- Square integrability of the actual source at every fixed time. -/
+theorem equilibrium_source_memLp (hn : 0<n) (t : ℝ) : MemLp (equilibriumSourceAt ν g ε t) 2 P := by
+  exact (gibbs_source_L2 hν hg hε).comp_measurePreserving (equilibrium_state_measurePreserving hν hg hε hn t.toNNReal)
+
+/-- The source second moment at every time is its static Gibbs second moment. -/
+theorem equilibrium_source_power (hn : 0<n) (t : ℝ) :
+    (∫ z, (equilibriumSourceAt ν g ε t z)^2 ∂P) = ∫ x : Phase n M, (sigma x.2)^2 ∂gibbs n M ν g ε :=
+  (preparedState_equilibrium_law (M:=M) hn hν hg hε t.toNNReal).integral_comp (sigma_phase_continuous.pow 2).aestronglyMeasurable
 
 private theorem product_bound (hn : 0<n) (s t : ℝ) :
-    (∫ z, ‖sourceAt ν g ε s z * sourceAt ν g ε t z‖ ∂P) ≤
+    (∫ z, ‖equilibriumSourceAt ν g ε s z * equilibriumSourceAt ν g ε t z‖ ∂P) ≤
       ∫ x : Phase n M, (sigma x.2)^2 ∂gibbs n M ν g ε := by
-  let A := sourceAt (n:=n) (M:=M) ν g ε s
-  let B := sourceAt (n:=n) (M:=M) ν g ε t
-  have hA := source_L2 (M:=M) hν hg hε hn s
-  have hB := source_L2 (M:=M) hν hg hε hn t
+  let A := equilibriumSourceAt (n:=n) (M:=M) ν g ε s
+  let B := equilibriumSourceAt (n:=n) (M:=M) ν g ε t
+  have hA := equilibrium_source_memLp (M:=M) hν hg hε hn s
+  have hB := equilibrium_source_memLp (M:=M) hν hg hε hn t
   have hp : Integrable (A*B) P := hA.integrable_mul hB
   have h := integral_mono hp.norm ((hA.integrable_sq.add hB.integrable_sq).div_const 2)
     (fun z => show ‖A z*B z‖ ≤ (A z^2+B z^2)/2 by
       rw [Real.norm_eq_abs,abs_mul]; nlinarith [sq_nonneg (|A z|-|B z|),sq_abs (A z),sq_abs (B z)])
   simpa only [Pi.mul_apply,Pi.add_apply,integral_div,integral_add hA.integrable_sq hB.integrable_sq,A,B,
-    common_power hν hg hε hn,add_self_div_two] using h
+    equilibrium_source_power hν hg hε hn,add_self_div_two] using h
 
 private theorem lag_covariance (hn : 0<n) {s t : ℝ} (hs : 0≤s) (ht : 0≤t) :
-    (∫ z, sourceAt ν g ε s z * sourceAt ν g ε t z ∂P) =
+    (∫ z, equilibriumSourceAt ν g ε s z * equilibriumSourceAt ν g ε t z ∂P) =
       sourceCorrelation n M ν g ε |t-s| := by
   have one {a b : ℝ} (ha : 0≤a) (hab : a≤b) :
-      (∫ z, sourceAt ν g ε a z * sourceAt ν g ε b z ∂P) = sourceCorrelation n M ν g ε (b-a) := by
+      (∫ z, equilibriumSourceAt ν g ε a z * equilibriumSourceAt ν g ε b z ∂P) = sourceCorrelation n M ν g ε (b-a) := by
     have he := equilibrium_lag_pair (M:=M) hν hg hε hn a.toNNReal (b-a).toNNReal
     let f := fun v : Phase n M × Phase n M => sigma v.1.2*sigma v.2.2
-    have hf : Measurable f := (sigma_cont.measurable.comp measurable_fst).mul (sigma_cont.measurable.comp measurable_snd)
+    have hf : Measurable f := (sigma_phase_continuous.measurable.comp measurable_fst).mul (sigma_phase_continuous.measurable.comp measurable_snd)
     have hh := (he.comp hf).integral_eq
     have hab' : a.toNNReal + (b-a).toNNReal = b.toNNReal := by
       apply NNReal.eq
       simp [Real.toNNReal_of_nonneg ha,Real.toNNReal_of_nonneg (sub_nonneg.mpr hab),Real.toNNReal_of_nonneg (ha.trans hab)]
     change (∫ z, sigma (preparedState ν g ε 0 a.toNNReal z).2 * sigma (preparedState ν g ε 0 (a.toNNReal+(b-a).toNNReal) z).2 ∂P) = _ at hh
-    rw [hab'] at hh; simpa only [sourceCorrelation,sourceAt,microPath,Real.toNNReal_zero] using hh
+    rw [hab'] at hh; simpa only [sourceCorrelation,equilibriumSourceAt,microPath,Real.toNNReal_zero] using hh
   rcases le_total s t with h|h
   · rw [abs_of_nonneg (sub_nonneg.mpr h)]; exact one hs h
   · rw [abs_sub_comm,abs_of_nonneg (sub_nonneg.mpr h)]
@@ -89,7 +97,7 @@ private theorem lag_covariance (hn : 0<n) {s t : ℝ} (hs : 0≤s) (ht : 0≤t) 
 
 private theorem correlation_meas : Measurable (sourceCorrelation n M ν g ε) := by
   letI : IsProbabilityMeasure P := prepared_probability hν hg hε
-  have hm := source_meas (n:=n) (M:=M) hν hg hε
+  have hm := equilibriumSourceAt_measurable (n:=n) (M:=M) hν hg hε
   exact ((hm.comp (measurable_const.prodMk measurable_snd)).mul hm).stronglyMeasurable.integral_prod_right'.measurable
 
 omit hν hg hε in
@@ -109,10 +117,10 @@ theorem equilibrium_source_square (hn : 0<n) (T : ℝ≥0) :
   letI : IsProbabilityMeasure P := prepared_probability hν hg hε
   let L := (volume : Measure ℝ).restrict (Ioc 0 (T:ℝ))
   letI : IsFiniteMeasure L := by dsimp [L]; infer_instance
-  let K := fun p : ℝ × ℝ => fun z : PreparedSample n M => sourceAt ν g ε p.1 z * sourceAt ν g ε p.2 z
-  have hm := source_meas (n:=n) (M:=M) hν hg hε
-  have hk : Measurable (uncurry K) := source_pair_meas (sourceAt ν g ε) hm
-  have hp (s t : ℝ) : Integrable (fun z => K (s,t) z) P := (source_L2 (n:=n) (M:=M) hν hg hε hn s).integrable_mul (source_L2 (n:=n) (M:=M) hν hg hε hn t)
+  let K := fun p : ℝ × ℝ => fun z : PreparedSample n M => equilibriumSourceAt ν g ε p.1 z * equilibriumSourceAt ν g ε p.2 z
+  have hm := equilibriumSourceAt_measurable (n:=n) (M:=M) hν hg hε
+  have hk : Measurable (uncurry K) := source_pair_meas (equilibriumSourceAt ν g ε) hm
+  have hp (s t : ℝ) : Integrable (fun z => K (s,t) z) P := (equilibrium_source_memLp (n:=n) (M:=M) hν hg hε hn s).integrable_mul (equilibrium_source_memLp (n:=n) (M:=M) hν hg hε hn t)
   have hi : Integrable (uncurry K) ((L.prod L).prod P) := by
     apply (integrable_prod_iff hk.aestronglyMeasurable).mpr
     refine ⟨ae_of_all _ (fun p => hp p.1 p.2),?_⟩
@@ -125,7 +133,7 @@ theorem equilibrium_source_square (hn : 0<n) (T : ℝ≥0) :
       ∫ p, K p z ∂L.prod L := by
     unfold recordS
     rw [intervalIntegral.integral_of_le T.coe_nonneg,sq]
-    exact (integral_prod_mul (μ:=L) (ν:=L) (fun s => sourceAt ν g ε s z) (fun s => sourceAt ν g ε s z)).symm
+    exact (integral_prod_mul (μ:=L) (ν:=L) (fun s => equilibriumSourceAt ν g ε s z) (fun s => equilibriumSourceAt ν g ε s z)).symm
   calc
     _ = ∫ z, ∫ p, K p z ∂L.prod L ∂P := integral_congr_ae (ae_of_all _ hS)
     _ = ∫ p, ∫ z, K p z ∂P ∂L.prod L := (integral_integral_swap (f:=K) hi).symm
@@ -229,20 +237,25 @@ theorem equilibrium_V_correlation (hn : 0<n) {T : ℝ≥0} (hT : 0<T) :
 def equilibriumTransition (ν g ε : ℝ) (u : ℝ) (f : Phase n M → ℝ) (x : Phase n M) :=
   ∫ ω, f (microPath ν g ε 0 (x,ω) u) ∂bathLaw M
 
-/-- The microscopic correlation equals the Gibbs pairing with the actual transition expectation. -/
-theorem sourceCorrelation_transition (hn : 0<n) (u : ℝ) :
-    sourceCorrelation n M ν g ε u =
-      ∫ x, sigma x.2 * equilibriumTransition ν g ε u (fun y => sigma y.2) x ∂gibbs n M ν g ε := by
+/-- The Gibbs transition pairing with an arbitrary square-integrable observable. -/
+theorem equilibrium_source_transition_pairing (hn : 0<n) (t : ℝ) (f : Phase n M → ℝ) (h2 : MemLp f 2 (gibbs n M ν g ε)) :
+    (∫ z, equilibriumSourceAt ν g ε 0 z * f (microPath ν g ε 0 z t) ∂P) =
+    ∫ x, sigma x.2 * equilibriumTransition ν g ε t f x ∂(gibbs n M ν g ε) := by
   letI : IsProbabilityMeasure (gibbs n M ν g ε) := gibbs_probability hν hg hε
-  have hi := (source_L2 (M:=M) hν hg hε hn 0).integrable_mul (source_L2 (M:=M) hν hg hε hn u)
-  let F := fun z : PreparedSample n M => sourceAt ν g ε 0 z * sourceAt ν g ε u z
+  have hb := h2.comp_measurePreserving (equilibrium_state_measurePreserving hν hg hε hn t.toNNReal)
+  have hi := (equilibrium_source_memLp (M:=M) hν hg hε hn 0).integrable_mul hb
+  let F := fun z : PreparedSample n M => equilibriumSourceAt ν g ε 0 z * f (microPath ν g ε 0 z t)
   change Integrable F ((gibbs n M ν g ε).prod (bathLaw M)) at hi
   change (∫ z, F z ∂(gibbs n M ν g ε).prod (bathLaw M)) = _
   rw [integral_prod F hi]
   apply integral_congr_ae; filter_upwards with x
-  simp only [F,sourceAt,microPath,Real.toNNReal_zero,preparedState_zero hν hg hε,integral_const_mul]
-  rfl
+  simp only [F,equilibriumSourceAt,microPath,Real.toNNReal_zero,preparedState_zero hν hg hε,integral_const_mul]; rfl
 
+/-- The microscopic correlation equals the Gibbs pairing with the actual transition expectation. -/
+theorem sourceCorrelation_transition (hn : 0<n) (u : ℝ) :
+    sourceCorrelation n M ν g ε u =
+      ∫ x, sigma x.2 * equilibriumTransition ν g ε u (fun y => sigma y.2) x ∂gibbs n M ν g ε :=
+  equilibrium_source_transition_pairing hν hg hε hn u (fun x => sigma x.2) (gibbs_source_L2 hν hg hε)
 
 /-- Exact finite-record fluctuation formula for the original transition expectation. -/
 theorem equilibrium_V_transition (hn : 0<n) {T : ℝ≥0} (hT : 0<T) :

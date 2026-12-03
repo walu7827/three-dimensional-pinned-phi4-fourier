@@ -124,3 +124,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.equilibrium_V_correlation
 #print axioms SlabHeat3D.sourceCorrelation_transition
 #print axioms SlabHeat3D.equilibrium_V_transition
+#print axioms SlabHeat3D.equilibrium_source_memLp
+#print axioms SlabHeat3D.equilibrium_source_transition_pairing
+#print axioms SlabHeat3D.equilibrium_terminal_pairing
+#print axioms SlabHeat3D.equilibrium_integrated_adjoint_source
+#print axioms SlabHeat3D.equilibrium_adjoint_norm

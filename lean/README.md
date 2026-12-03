@@ -32,4 +32,4 @@ lake env lean Audit.lean
 - [初态归一化](SlabHeat3D/InitialHeat.lean) 给出等温准备时，使用未经截断的初始动量保持一个时步 $h$ 所得随机项的二阶矩 $hM^2$。
 - [网格误差](SlabHeat3D/HeatMesh.lean)、[均方极限](SlabHeat3D/HeatRefinement.lean) 和[固定终点等距式](SlabHeat3D/HeatIsometry.lean) 构造每个 $R,T$ 下的局部化随机热，并算出均值与二阶矩。半径 $R$ 只限制积分权重，轨道始终遵守原动力学。
 
-[物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。真实温差响应、伴随算子积分的识别、固定板 DC 与阶段①的穿越时间极限仍待接合。
+[物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 已将终点条件期望识别为 Gibbs 空间中的唯一弱伴随积分，范数至多为 $\sqrt{M^2T}$。真实温差响应、固定板 DC 与阶段①的穿越时间极限仍待接合。
