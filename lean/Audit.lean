@@ -78,3 +78,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.forwardHeat_dyadic
 #print axioms SlabHeat3D.uniformHeatSum_eq_forward_of_record
 #print axioms SlabHeat3D.boundedHeatIntegral_eventually_eq_record
+#print axioms SlabHeat3D.momentumReverse_gibbs
+#print axioms SlabHeat3D.reservoirMidpoint_original_increment
+#print axioms SlabHeat3D.reservoirMidpoint_reversal
+#print axioms SlabHeat3D.reservoirMidpoint_stationary
+#print axioms SlabHeat3D.standardizedBath_vector_law
+#print axioms SlabHeat3D.prepared_reservoir_cell_law
+#print axioms SlabHeat3D.initial_reservoir_reversal
