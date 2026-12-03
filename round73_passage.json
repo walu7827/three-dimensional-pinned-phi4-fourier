@@ -1,0 +1,42 @@
+{
+  "scope": "exact algebra only",
+  "split": [
+    {
+      "n": 6,
+      "sigma": "1/7",
+      "lengths": [
+        2,
+        3
+      ],
+      "spatial": "31242658112/3378375",
+      "temporal": "-1204370586112/4545993375",
+      "residual": "0",
+      "restored_center_ratio": "1"
+    },
+    {
+      "n": 7,
+      "sigma": "2/3",
+      "lengths": [
+        3,
+        3
+      ],
+      "spatial": "32301920384/2027025",
+      "temporal": "-8135809020928/4652022375",
+      "residual": "0",
+      "restored_center_ratio": "1"
+    }
+  ],
+  "shared_center": {
+    "with_cross_term": -14,
+    "ignoring_cross_term": 18
+  },
+  "divergence": {
+    "duality": [
+      2,
+      2
+    ],
+    "variance": 2,
+    "adapted_formula": 1,
+    "derivative_correction": 1
+  }
+}
