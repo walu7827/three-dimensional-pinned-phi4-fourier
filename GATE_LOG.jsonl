@@ -44,3 +44,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND22_LOCAL_CONTACTS.md", "claim": "式 (192)–(200) 消去不同次升阶的混合下降和一阶同阶作用，保留各层平均、静态一体修正、同组三腿返回及初始四阶修正。", "evidence": ["ROUND22_LOCAL_CONTACTS.md (191)-(200)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND23_ONE_LEG.md","claim":"在 (199) 的实际输入上检验短时共同传播的近似不变性，消去同组返回的其余腿传播，合并初始与各层静态修正，并判断所得一体项的耗散符号。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND23_ONE_LEG.md", "claim": "式 (204) 排除实际各层输入在固定宽度端面带内集中。式 (206)–(210) 将静态项、初始项与同组三腿返回合成单腿乘子。衰减率有严格正下界，恰为预定 A₃ 对角损失率的一半。", "evidence": ["ROUND23_ONE_LEG.md (201)-(210)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND24_DRESSED.md","claim":"把式 (206) 的单腿乘子直接并入实际各层测试，检验时间平方界、局部读取、真实源端点和相邻层返回是否仍成立，进而控制 (210) 的平均与单腿项。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND24_DRESSED.md", "claim": "式 (223) 的相邻层能量传递恰等于单腿损失。式 (211) 消去真实源配对，式 (227) 给出原热相对谐基准的固定穿越窗全阶匹配。", "evidence": ["ROUND24_DRESSED.md (211)-(227)"]}
