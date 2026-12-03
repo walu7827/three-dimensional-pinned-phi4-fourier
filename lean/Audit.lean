@@ -72,3 +72,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.recordQ_reversed
 #print axioms SlabHeat3D.recordS_reversed
 #print axioms SlabHeat3D.integral_netDrift_record
+#print axioms SlabHeat3D.portQuadraticSum_mse
+#print axioms SlabHeat3D.portQuadraticSum_dyadic_ae
+#print axioms SlabHeat3D.forwardPortHeat_dyadic
+#print axioms SlabHeat3D.forwardHeat_dyadic
+#print axioms SlabHeat3D.uniformHeatSum_eq_forward_of_record
+#print axioms SlabHeat3D.boundedHeatIntegral_eventually_eq_record

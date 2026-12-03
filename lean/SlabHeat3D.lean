@@ -21,3 +21,4 @@ import SlabHeat3D.InitialHeat
 import SlabHeat3D.HeatMesh
 import SlabHeat3D.HeatIsometry
 import SlabHeat3D.SymmetricHeat
+import SlabHeat3D.PhysicalHeat
