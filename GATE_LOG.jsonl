@@ -60,3 +60,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND30_HIGH_ENERGY.md", "claim": "式 (298) 在任意正小宽度统一地将全板能量矩控制降至距浴至少两层的核心。至多四层的板已证明小温差真实稳态存在和热流导数接合。式 (301) 给出单点快振动的端面尺度。", "evidence": ["ROUND30_HIGH_ENERGY.md (289)-(301)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND31_LOW_FREQUENCY.md","claim":"直接检验式 (263) 的微观零频差，分离由正宽度极限确定的频带与仍可能携带额外带号质量的尺度。保留原板源、真实耗散及先取有限板 DC 的次序。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND31_LOW_FREQUENCY.md", "claim": "式 (309) 量化同浴混合。式 (310)–(312) 对所有非负宽度排除极晚时间和极高能轨道，式 (314) 将未付低频差限制在穿越时间和显式上界之间。", "evidence": ["ROUND31_LOW_FREQUENCY.md (302)-(314)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND32_ENDPOINTS.md","claim":"直接夹住式 (314) 的两种符号，检验有限时间的双端投影能排除哪些返回，保留真实有限板先取 DC。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND32_ENDPOINTS.md", "claim": "式 (319) 排除非慢谱与极小谱，式 (323)–(325) 一致支付双端储能和截面不一致部分。式 (326)–(327) 把原低频差缩至多数截面共有的慢热流正负谱权之差，保留完整非线性演化。", "evidence": ["ROUND32_ENDPOINTS.md (315)–(328)"]}
