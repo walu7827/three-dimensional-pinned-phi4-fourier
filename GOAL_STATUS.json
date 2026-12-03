@@ -32,8 +32,8 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND3_RECEIVER_PAIR.md",
-  "current_result": "对式 (7) 的整张图，两端按共同频率积分并由耗散控制。两条内泡时差均不超过 n^(2/5) 的原中窗贡献为 O(n^(-2/5))；全时区上界式 (22) 尚不能证为 o(1)。",
-  "next_action": "在 n^(2/5) 至 Bn 的时差内估计端面阻尼传播的横向扩散或保留式 (20) 的带号收缩，处理至少一条长泡的余部。",
-  "validation": "check_transverse_graph.py 核对原图动量路由；check_crossed_clock.py 与 round3_hartree_clock.json 记录实际有限 Hartree 协方差和求积细化。"
+  "record": "ROUND4_REFLECTED_PROPAGATION.md",
+  "current_result": "单位参数真实开板的同浴 Hartree 协方差在 0 至 Bn 上有一致 7/6 衰减。第一轮式 (7) 指定交叉配对的全中窗贡献为 O(n^(-1/6))。",
+  "next_action": "直接在首轮式 (4) 中保留带号端面外腿，检验双力谐项的中间时差，识别预定单碰撞项。",
+  "validation": "第四轮的解析递推、移线和一致色散证明见式 (26)-(36)。check_reflected_propagation.py 与 round4_reflection_check.json 记录有限矩阵复核。"
 }
