@@ -28,3 +28,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND14_FOURTH_RETURN.md", "claim": "式 (128) 消去完整四阶投影，包括长外段的真实静态内部收缩。中窗仅余六阶无收缩项。", "evidence": ["ROUND14_FOURTH_RETURN.md (120)-(128)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND15_SIXTH_WINDOW.md","claim":"对六阶无收缩项同时做两次时间平均，利用三条同点腿的正交投影估计，处理降阶到二次的全收缩和真实 Gibbs 内部累积量，确定可消去的增长窗口。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND15_SIXTH_WINDOW.md", "claim": "式 (136) 在完整真实源上消去 U=o(√n) 的六阶短段，中窗只余式 (137) 的长段。", "evidence": ["ROUND15_SIXTH_WINDOW.md (129)-(137)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND16_SOURCE_TIME.md","claim":"在 (137) 整个长外段上估计与端面源直接相接的静态项，并用端面秩和有限次 Duhamel 控制真实源时间的增长短段。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND16_SOURCE_TIME.md", "claim": "式 (145) 消去整个直接谐项和真实源时间至 n^(1/2−γ) 的短段，任意固定 0<γ<1/2。原中窗只余两段均长时的非线性传播差。", "evidence": ["ROUND16_SOURCE_TIME.md (138)-(145), round16_source_time_check.json"]}
