@@ -15,11 +15,13 @@
           },
           {
             "id": "S2",
-            "missing": "真实 NESS 与导数接合、输运零宽度及式 (250) 的尺寸一致低频差。"
+            "missing": "有限板真实异温 NESS 及其温差导数与准备直流接合，原尺寸序列上式 (263) 的低频差消失。"
           },
           {
             "id": "S3",
-            "missing": "三维碰撞不变量、有限正逆矩、端面输运和 Milne 匹配，再取大厚度极限。"
+            "missing": "",
+            "status": "paper_proof",
+            "evidence": "ROUND27_KINETIC_DC.md (251)–(262), including both face costs for the leading coefficient"
           }
         ]
       }
@@ -34,9 +36,9 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND26_FINITE_DC.md",
-  "current_result": "由短时端面传播、局部重叠与 Gibbs 尾界证明每块有限板平衡混合。真实准备 DC 存在且严格正，各截面读数相同。式 (250) 给出精确低频差。",
-  "next_action": "处理输运零宽度及厚板所需的法向逆矩，并继续真实 NESS 与有限板撤宽接合。",
-  "validation": "纸面推导 (238)–(250)，混合率依赖板尺寸。未运行 Lean 或 CI。",
+  "record": "ROUND27_KINETIC_DC.md",
+  "current_result": "预定 A₃ 的核恰为两个偶不变量，在正交补有谱隙。式 (259)–(262) 识别输运零宽度并给出电阻双边界及有限正的厚板系数。",
+  "next_action": "直接处理实际板的异温稳态和线性响应，并控制式 (263) 的真实带号低频差。",
+  "validation": "纸面推导 (251)–(263)，核对正则面、两端权重和零宽度读数。未运行 Lean 或 CI。",
   "active_step": "S2"
 }
