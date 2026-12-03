@@ -40,3 +40,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND20_TRUE_ENDPOINT.md", "claim": "式 (176) 在真实 Gibbs 正交阶次上只迭代升阶。式 (179) 将 (172) 左时间的可消去范围从平方根以下推进到任意固定幂 n^(1−δ)，保留完整真实响应。", "evidence": ["ROUND20_TRUE_ENDPOINT.md (173)-(180)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND21_MACRO_DENSITY.md","claim":"量化真实正交阶次的常数，使用随层缩短的时间平均求出全阶返回在宏观时差上的集中界，检验任意 o(n) 外段及真实末端。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND21_MACRO_DENSITY.md", "claim": "式 (185) 控制随尺寸增长的连续升阶末端。式 (188)–(190) 排除真实六阶读数在任意总长度 o(n) 的时间集合上集中，剩余宏观密度的带号积分尚待识别。", "evidence": ["ROUND21_MACRO_DENSITY.md (181)-(190)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND22_LOCAL_CONTACTS.md","claim":"在 (186) 保留的每个固定层直接估计真实生成元的对角和下降分量，区分最新三腿的共同返回、跨代返回及真实二点修正。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND22_LOCAL_CONTACTS.md", "claim": "式 (192)–(200) 消去不同次升阶的混合下降和一阶同阶作用，保留各层平均、静态一体修正、同组三腿返回及初始四阶修正。", "evidence": ["ROUND22_LOCAL_CONTACTS.md (191)-(200)"]}

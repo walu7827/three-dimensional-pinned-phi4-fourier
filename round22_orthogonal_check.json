@@ -1,0 +1,56 @@
+[
+  {
+    "epsilon": 0.03125,
+    "position_order": 14,
+    "momentum_order": 8,
+    "diagonal": 0.1257077244287161,
+    "lowering": 0.13558696005735665,
+    "appell_to_four": 0.1266716165746676,
+    "projected_gram_defect": 2.7755575615628914e-17
+  },
+  {
+    "epsilon": 0.0078125,
+    "position_order": 14,
+    "momentum_order": 8,
+    "diagonal": 0.039817318657380765,
+    "lowering": 0.04292248360826048,
+    "appell_to_four": 0.039706837179968604,
+    "projected_gram_defect": 6.938893903907228e-18
+  },
+  {
+    "epsilon": 0.001953125,
+    "position_order": 14,
+    "momentum_order": 8,
+    "diagonal": 0.01070454080515854,
+    "lowering": 0.011535530694493984,
+    "appell_to_four": 0.010633349832523871,
+    "projected_gram_defect": 3.469446951953614e-18
+  },
+  {
+    "epsilon": 0.03125,
+    "position_order": 20,
+    "momentum_order": 8,
+    "diagonal": 0.12571544734624288,
+    "lowering": 0.135596010384744,
+    "appell_to_four": 0.12667660189674249,
+    "projected_gram_defect": 5.551115123125783e-17
+  },
+  {
+    "epsilon": 0.0078125,
+    "position_order": 20,
+    "momentum_order": 8,
+    "diagonal": 0.039817268853700065,
+    "lowering": 0.04292238774440462,
+    "appell_to_four": 0.03970678446453926,
+    "projected_gram_defect": 6.938893903907228e-18
+  },
+  {
+    "epsilon": 0.001953125,
+    "position_order": 20,
+    "momentum_order": 8,
+    "diagonal": 0.010704539857711507,
+    "lowering": 0.011535529490484229,
+    "appell_to_four": 0.010633349157165116,
+    "projected_gram_defect": 3.469446951953614e-18
+  }
+]
