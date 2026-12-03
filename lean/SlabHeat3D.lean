@@ -12,3 +12,6 @@ import SlabHeat3D.Localization
 import SlabHeat3D.CutoffFlow
 import SlabHeat3D.AdaptedCutoff
 import SlabHeat3D.ExitTime
+import SlabHeat3D.PotentialWork
+import SlabHeat3D.Nonexplosion
+import SlabHeat3D.GlobalTrajectory

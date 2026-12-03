@@ -12,3 +12,5 @@ lake env lean Audit.lean
 `lake build` 编译统一入口 `SlabHeat3D.lean`。首条 Lake 命令用于获取第三方的已编译缓存，可以跳过并从源码编译依赖。这个包不导入一维项目。公理审计逐个打印主要定理的传递依赖。
 
 证明范围和原文见[逐项对照](PROOF_MAP.md)。逐板 DC、逐时穿越响应及随后厚板极限是不同的命题。
+
+当前有限板结果包括两个热浴的独立布朗驱动、真实 Gibbs 准备以及全时原积分方程的连续、适应、逐路径唯一解。定理入口是 [GlobalTrajectory.lean](SlabHeat3D/GlobalTrajectory.lean)。阶段①的穿越时间响应与有限板 DC 仍待证明。

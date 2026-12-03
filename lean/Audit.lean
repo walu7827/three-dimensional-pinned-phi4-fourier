@@ -31,3 +31,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.preparedCutoff_progMeasurable
 #print axioms SlabHeat3D.cutoffExit_stopping
 #print axioms SlabHeat3D.prepared_original_before_exit
+#print axioms SlabHeat3D.shifted_energy_drift_le
+#print axioms SlabHeat3D.cutoff_uniform_bound
+#print axioms SlabHeat3D.preparedState_initial_law
+#print axioms SlabHeat3D.preparedState_record
+#print axioms SlabHeat3D.preparedState_unique
+#print axioms SlabHeat3D.preparedState_continuous
+#print axioms SlabHeat3D.preparedState_progMeasurable
