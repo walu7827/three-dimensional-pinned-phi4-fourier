@@ -1,0 +1,74 @@
+{
+  "scope": "finite algebra only",
+  "exact_moments": 555,
+  "variable_stiffness": [
+    {
+      "bonds": 6,
+      "central": [
+        2,
+        3
+      ],
+      "endpoint_errors": 0,
+      "interior_polynomial_errors": 0
+    },
+    {
+      "bonds": 7,
+      "central": [
+        3,
+        4
+      ],
+      "endpoint_errors": 0,
+      "interior_polynomial_errors": 0
+    }
+  ],
+  "columns": [
+    "norm(w1)/N^2",
+    "norm(sqrt(t)*w1)/N^2"
+  ],
+  "kernels": [
+    {
+      "N": 8,
+      "tapered": [
+        527.10833,
+        25.96196
+      ],
+      "sharp": [
+        323.8935,
+        68.03124
+      ]
+    },
+    {
+      "N": 32,
+      "tapered": [
+        2049.24887,
+        25.3833
+      ],
+      "sharp": [
+        1210.2705,
+        130.00391
+      ]
+    },
+    {
+      "N": 128,
+      "tapered": [
+        8138.66528,
+        25.23644
+      ],
+      "sharp": [
+        4757.4023,
+        257.00049
+      ]
+    },
+    {
+      "N": 512,
+      "tapered": [
+        32496.54065,
+        25.19959
+      ],
+      "sharp": [
+        18946.33545,
+        512.50006
+      ]
+    }
+  ]
+}
