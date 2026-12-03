@@ -8,6 +8,8 @@
 
 例如 [001 的有限记录等式](../papers/three_dimensional_fourier/sections/response.tex#L15-L37) 对每个固定终点成立。可直接沿温差导数与平衡涨落两侧推导它。若采用更强的跨时刻鞅或整段时窗估计，说明它给原文哪一步提供了固定终点结论尚未提供的输入。
 
+本会话在应用内保留原 active Goal。以上工作要求和[逐行对照](PROOF_MAP.md)是该 Goal 的持久执行补充。已复查固定终点等距式的依赖：原文第 31–36 行的二阶矩计算可以直接使用它；本轮不把任意两个时刻的鞅接合列为前置条件。当前直接核对原浴热的路径表示、反演及同浴平均，同时保留温差导数一侧的实际前提。
+
 ## 构建与验证
 
 从三维仓库根目录运行以下命令。需要 Elan 或与 `lean-toolchain` 相同的 Lean 安装。当前工具链为 Lean 4.29.0。两个直接依赖是 mathlib 和 [BrownianMotion](https://github.com/RemyDegenne/brownian-motion/tree/d21d932245fb2fd561057709afe7bc1513fd98aa)，全部 Git 依赖均由 `lake-manifest.json` 固定。后者构造具有连续版本的标准布朗运动，在本项目中用于每个端面噪声端口。
@@ -30,4 +32,4 @@ lake env lean Audit.lean
 - [初态归一化](SlabHeat3D/InitialHeat.lean) 给出等温准备时，使用未经截断的初始动量保持一个时步 $h$ 所得随机项的二阶矩 $hM^2$。
 - [网格误差](SlabHeat3D/HeatMesh.lean)、[均方极限](SlabHeat3D/HeatRefinement.lean) 和[固定终点等距式](SlabHeat3D/HeatIsometry.lean) 构造每个 $R,T$ 下的局部化随机热，并算出均值与二阶矩。半径 $R$ 只限制积分权重，轨道始终遵守原动力学。
 
-不同终点的连续时间鞅接合、撤去热权重截断、平衡反演和温差响应尚未完成。固定板 DC 及阶段①的穿越时间极限仍待证明。
+[物理浴热](SlabHeat3D/SymmetricHeat.lean) 已由实际冲量的对称和在固定终点识别。[记录反演](SlabHeat3D/FaceHeat.lean) 证实 $Q$ 奇、$S$ 偶。未截断二阶矩、平衡路径律及温差响应尚未完成。固定板 DC 及阶段①的穿越时间极限仍待证明。

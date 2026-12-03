@@ -66,3 +66,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.uniformHeatL2_tendsto
 #print axioms SlabHeat3D.boundedHeatIntegral_mean
 #print axioms SlabHeat3D.boundedHeatIntegral_isometry
+#print axioms SlabHeat3D.prepared_bathImpulse
+#print axioms SlabHeat3D.symmetricPortHeat_approximates
+#print axioms SlabHeat3D.symmetricNetHeat_tendsto
+#print axioms SlabHeat3D.recordQ_reversed
+#print axioms SlabHeat3D.recordS_reversed
+#print axioms SlabHeat3D.integral_netDrift_record
