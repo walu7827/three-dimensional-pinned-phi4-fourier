@@ -24,3 +24,4 @@ import SlabHeat3D.SymmetricHeat
 import SlabHeat3D.PhysicalHeat
 import SlabHeat3D.FullBathBalance
 import SlabHeat3D.SplitBalance
+import SlabHeat3D.SplitMesh

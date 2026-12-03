@@ -96,3 +96,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.splitRecord_defect_sum
 #print axioms SlabHeat3D.splitCell_balance_density
 #print axioms SlabHeat3D.prepared_splitCell_balance
+#print axioms SlabHeat3D.splitCell_original_increment
+#print axioms SlabHeat3D.cellVelocity_zero
+#print axioms SlabHeat3D.cellVelocity_consistent
+#print axioms SlabHeat3D.splitMesh_converges
+#print axioms SlabHeat3D.splitMesh_realized_defect
+#print axioms SlabHeat3D.splitMesh_defect_tendsto_zero

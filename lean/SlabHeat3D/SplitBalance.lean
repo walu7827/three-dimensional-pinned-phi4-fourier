@@ -20,13 +20,13 @@ private theorem density_map {A B : Type*} [MeasurableSpace A] [MeasurableSpace B
 
 def verletBack (ν g ε a : ℝ) (x : Phase n M) := momentumReverse (verletStep ν g ε a (momentumReverse x))
 
-private theorem back_forward (ν g ε a : ℝ) (x : Phase n M) :
+theorem verletBack_apply_step (ν g ε a : ℝ) (x : Phase n M) :
     verletBack ν g ε a (verletStep ν g ε a x) = x := by
   unfold verletBack
   rw [verletStep_reversed]
   simp [momentumReverse]
 
-private theorem forward_back (ν g ε a : ℝ) (x : Phase n M) :
+theorem verletStep_apply_back (ν g ε a : ℝ) (x : Phase n M) :
     verletStep ν g ε a (verletBack ν g ε a x) = x := by
   unfold verletBack
   rw [verletStep_reversed]
@@ -61,7 +61,7 @@ theorem verletStep_gibbs_map (ν g ε a : ℝ) :
     rw [div_mul_eq_mul_div,← Real.exp_add]; congr 2; ring
   have H := density_map (verletStep_volume (n:=n) (M:=M) ν g ε a) (fun x => ρ (v x)) (hρ.comp (back_cont ν g ε a).measurable)
   change MeasurePreserving V (volume.withDensity (fun x => ρ (v (V x)))) (volume.withDensity (fun x => ρ (v x))) at H
-  have hi (x) : v (V x) = x := back_forward .. 
+  have hi (x) : v (V x) = x := verletBack_apply_step ..
   simp_rw [hi] at H
   rw [he,withDensity_mul _ hρ (kw_meas ν g ε a)] at H
   exact H
@@ -126,7 +126,7 @@ theorem splitCell_forward_reverse (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 
   have hW := density_map hG (fun z => w z.1) ((kw_meas ν g ε a).comp measurable_fst)
   have hD' : MeasurePreserving (G ∘ D) μ (B.withDensity (fun z => w z.1)) := hW.comp hD
   have hS (z) : (L ∘ G ∘ D) z = S z := by
-    change (v (V z.1),_) = _; rw [show v (V z.1)=z.1 from back_forward ..]; rfl
+    change (v (V z.1),_) = _; rw [show v (V z.1)=z.1 from verletBack_apply_step ..]; rfl
   have hS' : Measure.map S μ = Measure.map L (B.withDensity (fun z => w z.1)) := by
     rw [← hD'.map_eq,Measure.map_map hL hD'.measurable,show L ∘ G ∘ D = S from funext hS]
   refine ⟨hS',?_⟩
@@ -166,7 +166,7 @@ theorem cellEnergyDefect_bound (ν g ε R : ℝ) :
   refine ⟨C,hC,?_⟩
   intro a ha ab hA hB
   have h₁ := h _ hA a ha
-  rw [forward_back] at h₁
+  rw [verletStep_apply_back] at h₁
   exact (abs_add_le ..).trans ((add_le_add h₁ (h _ hB a ha)).trans_eq (by ring))
 
 /-- On any bounded run of N complete split cells the product of the local
@@ -211,7 +211,7 @@ theorem splitCell_balance_density (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 
     exact (((hE.comp ((verletStep_continuous ν g ε a).comp continuous_fst)).sub (hE.comp continuous_fst)).add
       ((hE.comp continuous_snd).sub (hE.comp ((back_cont ν g ε a).comp continuous_snd)))).rexp.measurable.ennreal_ofReal
   have hv (ab : Phase n M × Phase n M) : endpointEnergyDefect ν g ε a (L ab) = cellEnergyDefect ν g ε a ab := by
-    simp only [L,splitEndpoints,endpointEnergyDefect,cellEnergyDefect,forward_back,back_forward]
+    simp only [L,splitEndpoints,endpointEnergyDefect,cellEnergyDefect,verletStep_apply_back,verletBack_apply_step]
   have H := splitCell_forward_reverse (M:=M) hn hν hg hε h
   dsimp only at H ⊢
   rw [H.1,H.2]

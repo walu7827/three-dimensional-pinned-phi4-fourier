@@ -2,11 +2,11 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-**当前已构造的过程。** 固定板的真实 Gibbs 初态和两面布朗驱动确定全时唯一原轨道。对每个有限终点 $T$，已构造局部化两端净浴热随机项的均方极限，证明其均值为零、二阶矩等于实际端口权重平方和的期望时间积分。未经截断的等温初态功率为 $M^2$。在每个固定终点已从原浴冲量的对称和识别未经截断的物理热，证明 $Q$ 的反演奇性、$S$ 的偶性。等温时，原左端点随机和沿二分网格几乎处处收敛到 $Q_T+S_T$，整数截断半径充分大时，固定终点局部化积分也逐样本几乎处处等于它。R1 式 (1) 尚需同浴路径律的反演不变性、未截断二阶矩和温差导数。逐板 DC 和穿越时间极限均未由此得到。
+**当前已构造的过程。** 固定板的真实 Gibbs 初态和两面布朗驱动确定全时唯一原轨道。对每个有限终点 $T$，已构造局部化两端净浴热随机项的均方极限，证明其均值为零、二阶矩等于实际端口权重平方和的期望时间积分。未经截断的等温初态功率为 $M^2$。在每个固定终点已从原浴冲量的对称和识别未经截断的物理热，证明 $Q$ 的反演奇性、$S$ 的偶性。等温时，原左端点随机和沿二分网格几乎处处收敛到 $Q_T+S_T$，整数截断半径充分大时，固定终点局部化积分也逐样本几乎处处等于它。等温分步轨道使用同一准备样本的布朗增量，在固定时间窗全部网格点上一致逼近原轨道。每条样本上的累计 Gibbs 对数密度误差趋零。R1 式 (1) 尚需同浴路径律的反演不变性、未截断二阶矩和温差导数。逐板 DC 和穿越时间极限均未由此得到。
 
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
-| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。完整 (1) 尚需未经截断的浴热鞅、平稳性、反演和温差导数。 |
+| 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（整条有限记录公式，当前只覆盖部分输入） | `Site`、`potential`、`hamiltonian`、`sectionCurrent` 和 `weight` 定义有限板及其未归一 Gibbs 权重。`netDrift_per_area` 给原态逐点漂移，`signedBathHessian_weight` 给温差扩散对权重的逐点作用。`weight_integrable`、`partition_pos` 和 `gibbs_probability` 证明在正钉扎、非负弹簧和四次耦合下该测度可归一且总质量为一。`gibbs_generator_bias_derivative` 从含两面摩擦与扩散的完整微分生成元得出对所有光滑紧支撑测试的弱源公式。`generator_energy` 与 `generator_exp_energy_le` 给撤能量截断所需的生成元估计。`preparedState_record`、`preparedState_unique` 和 `preparedState_progMeasurable` 构造同一准备空间上的全时唯一原积分轨道。`boundedHeatIntegral_isometry` 给出局部化随机热的固定终点等距式。同浴时，`prepared_splitCell_balance` 给出完整一步的反演密度，`splitMesh_converges` 和 `splitMesh_defect_tendsto_zero` 将完整网格轨道和累计密度误差接回同一原布朗路径。完整 (1) 尚需未经截断的浴热鞅、平稳性、反演和温差导数。 |
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
@@ -31,7 +31,7 @@
 | 论文里的推理 | Lean 已有输入 | 接回这一行还差什么 |
 |---|---|---|
 | 响应一侧（论文第 16–29 行）。对温差求导，用 $\mathcal V^*1=\sigma$ 和净热漂移 $Dd/2-\sigma$ 得到带三角权重的相关积分。 | [静态弱源](SlabHeat3D/Generator.lean)已对光滑紧支撑测试证明，原漂移已有逐点公式。 | 对原过程的期望求温差导数。论文在固定时间先作能量截断，再用能量尾和流的变分估计撤掉截断，使公式适用于所需多项式测试。 |
-| 涨落一侧（第 31–36 行）。令 $S_t=\int_0^t\sigma(X_u)\,du$。同浴平衡反演使 $Q_t$ 变号、$S_t$ 不变，从而 $\mathbb E_0 Q_t S_t=0$。再用 $\mathbb E_0(Q_t+S_t)^2=Dt$ 展开平方。 | [固定终点等距式](SlabHeat3D/HeatIsometry.lean)给带截断权重的随机项二阶矩，[Gibbs 初态功率](SlabHeat3D/InitialHeat.lean)给 $D=M^2$。[物理热](SlabHeat3D/PhysicalHeat.lean)已把其局部化积分识别到未截断的 $Q_t+S_t$，见下文的几乎处处量词。[路径反演](SlabHeat3D/FaceHeat.lean)已给出两种读数的奇偶性。 | 证明真实同浴过程的平稳性和反演不变性，将局部化积分的二阶矩传到 $Q_t+S_t$，并证明交叉矩消失。初态的功率等式单独只给时间零。 |
+| 涨落一侧（第 31–36 行）。令 $S_t=\int_0^t\sigma(X_u)\,du$。同浴平衡反演使 $Q_t$ 变号、$S_t$ 不变，从而 $\mathbb E_0 Q_t S_t=0$。再用 $\mathbb E_0(Q_t+S_t)^2=Dt$ 展开平方。 | [固定终点等距式](SlabHeat3D/HeatIsometry.lean)给带截断权重的随机项二阶矩，[Gibbs 初态功率](SlabHeat3D/InitialHeat.lean)给 $D=M^2$。[物理热](SlabHeat3D/PhysicalHeat.lean)已把其局部化积分识别到未截断的 $Q_t+S_t$，见下文的几乎处处量词。[路径反演](SlabHeat3D/FaceHeat.lean)已给出两种读数的奇偶性。[分步轨道](SlabHeat3D/SplitMesh.lean) 已证明固定窗内网格轨道收敛到原轨道，累计对数密度误差逐样本趋零。 | 将单步反演密度沿完整离散记录迭代，并把记录的积分等式传到真实同浴过程，以得到平稳性和反演不变性，将局部化积分的二阶矩传到 $Q_t+S_t$，并证明交叉矩消失。初态的功率等式单独只给时间零。 |
 
 两边得到同一相关积分即得卡上的等式。论文第 37 行再对 $X_t$ 取条件期望，得到下一个储能命题要用的范数界。若固定终点的现有定理已足以证明某行，就直接使用。只有在该行实际需要时才补更一般的随机过程结论。一维对应卡及代码可复用同假设的步骤，三维双浴的路径律仍需对应到本包的原过程。
 
@@ -161,3 +161,18 @@ $$dP_h(x,y)=e^{\delta_h(x,y)}\,dP_h^{\rm rev}(x,y),\qquad
 `splitRecord_defect_sum` 对 $N>0$、$a=T/(2N)\le1$，在每个 Hamilton 半步的输入均位于同一半径 $R$ 的记录上给出 $|\sum_{k<N}\delta_{T/N,k}|\le C_R T^2/(2N)$。这一估计直接对各格能量差求和。它尚未给出多格**联合路径测度**的换元式，也没有证明离散轨道在原布朗路径下趋于 `preparedState`。两点仍须支付，随后才可用第 32–35 行已证的物理热奇偶性。第 20 行的温差导数仍独立开放。
 
 本次两个检出的全包构建均通过。95 个被审计的公开声明均只依赖 Lean 的 `propext`、`Classical.choice`、`Quot.sound`，两个输出的 SHA-256 为 `475ef65b16777e6e523a729171b1903f3e7b32be1675c25ff977c82e6eeaf0b1`。本轮只作本地验证。
+
+**离散完整记录回到原布朗轨道。** [SplitConsistency.lean](SlabHeat3D/SplitConsistency.lean) 将完整一步逐坐标写成“旧状态 + 原布朗冲量 + 步长乘剩余速度”。摩擦和真实势力都进入速度项。在步长和冲量趋零时，它在每个给定的有界状态集上一致趋于原漂移 `slabDrift`。
+
+[SplitMesh.lean](SlabHeat3D/SplitMesh.lean) 固定原 Gibbs 准备空间的任意样本和任意 $T>0$，每格使用这条布朗记录本身的增量。`splitMesh_converges` 证明
+$$\max_{0\le k\le N}\left\|X^{(N)}_k-X_{kT/N}\right\|\longrightarrow0,$$
+其中 $X$ 是此前已验证的唯一未截断三维双浴轨道 `preparedState`。证明使用原路径在有限时窗上的界，离散 Gronwall 估计同时保证近似轨道没有提前离开所用有界区域。阈值允许依赖该样本。此处没有要求 Brownian 路径有界变差，也没有重新选择或独立重采样数值噪声。
+
+由此消除了上次累计误差界的有界记录前提。`splitMesh_realized_defect` 对每个原样本给出有限常数 $C(z,T)$，使充分大 $N$ 满足
+$$\left|\sum_{k<N}\delta_{T/N}(X^{(N)}_k,X^{(N)}_{k+1})\right|
+\le C(z,T)T^2/(2N).$$
+`splitMesh_defect_tendsto_zero` 给出相应的零极限。第 35 行尚须把单步的测度换元沿整条离散记录迭代，再把该等式传至原过程的路径律。逐样本的指数权重趋于一单独不能把极限移入期望。第 31 行的未截断二阶矩、第 35 行的交叉矩和第 20 行的温差导数仍分别核验。
+
+沿论文第 35 行继续时，可对有界非负连续的有限时刻测试先使用离散多时刻换元。一旦该等式对真实布朗增量的联合律成立，网格收敛和 Fatou 引理给出正反期望的一侧不等式，再将同一不等式用于反演后的测试即可得到另一侧。这条候选推导尚未计入证明，有限步的中间状态也未被假定为 Gibbs 分布。
+
+两份本地检出均完成 Lean 4.29.0 聚合构建及 101 个声明的公理审计。40 个包输入的综合 SHA-256 为 `9e46a63a33aef05031f39e804a9d86feac4c06adb65d8eceefaa0a50792bbaa1`，采用上文所记的路径拼接方法。公理审计输出逐字一致，SHA-256 为 `a7cb56b6849e65979e698b026d815375ffae7e997900493b8d8b7e2fc2f5c64f`，仅列出 `propext`、`Classical.choice` 和 `Quot.sound`。发布检出的 13 个依赖提交与锁文件一致。本次未运行托管 CI。

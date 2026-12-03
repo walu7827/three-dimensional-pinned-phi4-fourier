@@ -118,6 +118,12 @@ theorem verletStep_energy_error (ν g ε R : ℝ) :
     (fun u hu => (hb u ⟨hu.1,hu.2.le⟩).trans (mul_le_mul_of_nonneg_left hu.2.le (le_max_right B 0))) a ⟨ha.1,le_rfl⟩
   simpa only [E,hz,sub_zero,Real.norm_eq_abs,sq,mul_assoc] using H
 
+theorem slabForce_continuous (ν g ε : ℝ) : Continuous (slabForce (n:=n) (M:=M) ν g ε) :=
+  (force_smooth ν g ε).continuous
+
+theorem verletStep_joint_continuous (ν g ε : ℝ) :
+    Continuous (fun y : ℝ × Phase n M => verletStep ν g ε y.1 y.2) := (verlet_smooth ν g ε).continuous
+
 theorem verletStep_continuous (ν g ε a : ℝ) : Continuous (verletStep (n:=n) (M:=M) ν g ε a) :=
   (verlet_smooth ν g ε).continuous.comp (continuous_const.prodMk continuous_id)
 
