@@ -32,8 +32,8 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND1_CROSSING.md",
-  "current_result": "式 (3) 与 (14) 在完整原量中分别支付一次谐插入和窄带入射项；标准参数的有效单碰撞窗系数非零。",
-  "next_action": "固定坏带宽 w>0，保留真实端面外腿，在补集内估计式 (7) 的三条能层与泡权重，最后令 w 下降。",
+  "record": "ROUND2_PORT_CURVATURE.md",
+  "current_result": "完整热响应的坏接收带费用 O(sqrt(w+1/M))。余下三条保守极点的固定法向模估计为 O_w(beta^(-4/5) log^5)，全图仍开放。",
+  "next_action": "在相同接收端将 (7) 的两条末段一起保留，利用耗散和共同频率估计带权图。",
   "validation": "check_transverse_graph.py 检查横向 Fourier 归一化与临界平直线。"
 }
