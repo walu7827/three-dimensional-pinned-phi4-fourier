@@ -1,0 +1,167 @@
+{
+  "method": "ordered j=4, d=0, zz, transverse sum zero; trapezoid on [0,n] divided by n; M=n, g=nu=1, n epsilon^2=1, free Hartree slab",
+  "results": [
+    {
+      "n": 2,
+      "h": 0.0,
+      "dt": 0.25,
+      "nV_initial": 0.032178743224693725,
+      "nV_stationary": 0.10581035552074528,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 2,
+      "h": 0.0,
+      "dt": 0.125,
+      "nV_initial": 0.03285492679110861,
+      "nV_stationary": 0.10613278894359932,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 2,
+      "h": 0.0,
+      "dt": 0.0625,
+      "nV_initial": 0.0330374055735608,
+      "nV_stationary": 0.10627538684527468,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 2,
+      "h": 1.0,
+      "dt": 0.25,
+      "nV_initial": 0.016978272282500793,
+      "nV_stationary": 0.04498438804981102,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 2,
+      "h": 1.0,
+      "dt": 0.125,
+      "nV_initial": 0.017223777741027194,
+      "nV_stationary": 0.0449129733540093,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 2,
+      "h": 1.0,
+      "dt": 0.0625,
+      "nV_initial": 0.01729206339779049,
+      "nV_stationary": 0.04492319982155889,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 4,
+      "h": 0.0,
+      "dt": 0.25,
+      "nV_initial": 0.058390341977221594,
+      "nV_stationary": 0.14567242146268775,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 4,
+      "h": 0.0,
+      "dt": 0.125,
+      "nV_initial": 0.05880972762461956,
+      "nV_stationary": 0.1456879616483534,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 4,
+      "h": 0.0,
+      "dt": 0.0625,
+      "nV_initial": 0.058921747577202754,
+      "nV_stationary": 0.1457271511174782,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 4,
+      "h": 2.0,
+      "dt": 0.25,
+      "nV_initial": 0.04357220593940194,
+      "nV_stationary": 0.09114711312202889,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 4,
+      "h": 2.0,
+      "dt": 0.125,
+      "nV_initial": 0.04380453845061996,
+      "nV_stationary": 0.09109615670402617,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 4,
+      "h": 2.0,
+      "dt": 0.0625,
+      "nV_initial": 0.04386731047724905,
+      "nV_stationary": 0.09110355199339884,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": 0.0
+    },
+    {
+      "n": 6,
+      "h": 0.0,
+      "dt": 0.25,
+      "nV_initial": 0.0795533090981989,
+      "nV_stationary": 0.1683860902478875,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": -3.9109440253065574e-07
+    },
+    {
+      "n": 6,
+      "h": 0.0,
+      "dt": 0.125,
+      "nV_initial": 0.07986941446666697,
+      "nV_stationary": 0.16835264934667085,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": -6.278885592837065e-07
+    },
+    {
+      "n": 6,
+      "h": 0.0,
+      "dt": 0.0625,
+      "nV_initial": 0.07995357083161737,
+      "nV_stationary": 0.16836922149755562,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": -6.791344903794112e-07
+    },
+    {
+      "n": 6,
+      "h": 3.0,
+      "dt": 0.25,
+      "nV_initial": 0.06248875033958996,
+      "nV_stationary": 0.11849551862535379,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": -1.5405203770801285e-08
+    },
+    {
+      "n": 6,
+      "h": 3.0,
+      "dt": 0.125,
+      "nV_initial": 0.06269190371843181,
+      "nV_stationary": 0.11843216906125306,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": -1.604540524191062e-08
+    },
+    {
+      "n": 6,
+      "h": 3.0,
+      "dt": 0.0625,
+      "nV_initial": 0.0627463876996147,
+      "nV_stationary": 0.11843229923271531,
+      "min_eigenvalue_V_gap": 0.0,
+      "min_entry_V_gap": -1.74911418856333e-08
+    }
+  ]
+}
