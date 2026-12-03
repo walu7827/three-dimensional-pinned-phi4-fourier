@@ -2,7 +2,7 @@
 
 研究对象是有正 pinning 的确定性三维最近邻立方晶格，格点势含 εq⁴/4，两个自由端面接 Langevin 浴，横向周期，截面积 M²，M 与法向键数 n 同阶。目标是对真实 Gibbs 准备的单位面积净热，证明有限晶格先取温差导数和 DC、再取 ε²n→ℓ 的响应 G₃(ℓ) 存在，接合真实 NESS，并证明 ℓG₃(ℓ)→K₃,₁₁∈(0,∞)。K 由预定的三维四声子算子 A₃ 和真实法向电流给定。目标处于开放状态。
 
-**当前优先处理穿越窗。** [式 (106)–(109)](ROUND12_TRUE_QUADRATIC.md) 将全部二次返回接到真实链的温差响应 $h_n$。下一步要识别 $h_n$ 的输运极限，并控制四、六阶返回。中窗只要求两种误差之和消失。
+**当前优先处理穿越窗。** [式 (116)–(119)](ROUND13_WEAK_TRANSPORT.md) 已将真实二次响应的偏差并入一个具体的四、六阶配对。测试由预定碰撞算子和端面反射确定。下一步须证明该配对在原面积归一化下趋零。
 
 ## 证明路线图
 
@@ -14,9 +14,8 @@ flowchart TD
     col["三维色散、预定 A₃ 与端面反射率"]
     obs --> two["已识别单碰撞与二碰撞子项 · 式 (43)、(73)"]
     col --> two
-    obs --> resp["真实二次响应的输运极限 · 式 (106)"]
-    obs --> rem["四、六阶返回 · 式 (109)"]
-    resp --> win
+    obs --> resp["带余项的真实弱输运方程 · 式 (116)"]
+    resp --> rem["待证四、六阶配对消失 · 式 (119)"]
     col --> rem
     two --> win["固定穿越窗的完整带号匹配"]
     rem --> win
@@ -28,13 +27,12 @@ flowchart TD
     inv --> slab
     match --> law["ℓ G₃(ℓ) → K₃,₁₁ ∈ (0,∞)"]
     slab --> law
-    style resp fill:#ffedba,stroke:#966400,color:#17202a
     style rem fill:#ffedba,stroke:#966400,color:#17202a
 ```
 
 | 工作块 | 已有依据 | 本块完成条件 |
 |---|---|---|
-| 穿越窗的散射 | [单碰撞](ROUND6_FIRST_COLLISION.md)和[两次散射间的谐传播](ROUND9_SECOND_COLLISION.md)已给出预定系数。[式 (108)](ROUND12_TRUE_QUADRATIC.md)进一步保留真实传播，识别全部二次投影。 | 对每个固定穿越窗，证明[式 (109)](ROUND12_TRUE_QUADRATIC.md)中四、六阶返回与二次响应偏差之和消失。 |
+| 穿越窗的散射 | [单碰撞](ROUND6_FIRST_COLLISION.md)和[两次散射间的谐传播](ROUND9_SECOND_COLLISION.md)已给出预定系数。[式 (108)](ROUND12_TRUE_QUADRATIC.md)进一步保留真实传播，识别全部二次投影。 | 对每个固定穿越窗，证明[式 (119)](ROUND13_WEAK_TRANSPORT.md)中合并后的四、六阶配对消失。 |
 | 穿越窗的误差 | [式 (27)](ROUND4_REFLECTED_PROPAGATION.md)已消去指定交叉配对。[式 (71)](ROUND8_TRUE_RETURN.md)控制增长短段，[式 (82)](ROUND10_LONG_STATIC.md)控制全窗静态双力差。[两时间估计](ROUND11_TWO_TIMES.md)再消去整个一次传播插入。 | 在同一时间核下计入其余配对、各时间区域和真实返回。允许联合抵消。 |
 | 有限样品与直流 | [式 (1)](ROUND1_CROSSING.md)给出按面积归一的有限时间响应。 | 证明有限 DC 存在并等于真实 NESS 导数，控制储能和低频尾，使有限样品先取 DC 的顺序成立。 |
 | 碰撞算子与电导 | [预定正则面形式](ROUND1_CROSSING.md)有界，存在散射法向流的正测度共振片。 | 处理碰撞不变量，证明实际法向电流的逆矩有限且严格为正。 |
@@ -42,6 +40,6 @@ flowchart TD
 
 ## 推导与核对记录
 
-[当前关口](GOAL_STATUS.json) · [首轮原式与证明](ROUND1_CROSSING.md) · [第二轮端面投影与曲率估计](ROUND2_PORT_CURVATURE.md) · [第三轮共同端面与四顶点图](ROUND3_RECEIVER_PAIR.md) · [第四轮反射传播及全中窗交叉图](ROUND4_REFLECTED_PROPAGATION.md) · [第五轮双力谐主项](ROUND5_SIGNED_PAIR.md) · [第六轮单碰撞识别](ROUND6_FIRST_COLLISION.md) · [第七轮静态 Gibbs 差](ROUND7_STATIC_GIBBS.md) · [第八轮真实双力返回](ROUND8_TRUE_RETURN.md) · [第九轮第二次碰撞](ROUND9_SECOND_COLLISION.md) · [第十轮长时静态双力差](ROUND10_LONG_STATIC.md) · [第十一轮两时间积分](ROUND11_TWO_TIMES.md) · [第十二轮真实二次返回](ROUND12_TRUE_QUADRATIC.md) · [轮次记录](GATE_LOG.jsonl)
+[当前关口](GOAL_STATUS.json) · [首轮原式与证明](ROUND1_CROSSING.md) · [第二轮端面投影与曲率估计](ROUND2_PORT_CURVATURE.md) · [第三轮共同端面与四顶点图](ROUND3_RECEIVER_PAIR.md) · [第四轮反射传播及全中窗交叉图](ROUND4_REFLECTED_PROPAGATION.md) · [第五轮双力谐主项](ROUND5_SIGNED_PAIR.md) · [第六轮单碰撞识别](ROUND6_FIRST_COLLISION.md) · [第七轮静态 Gibbs 差](ROUND7_STATIC_GIBBS.md) · [第八轮真实双力返回](ROUND8_TRUE_RETURN.md) · [第九轮第二次碰撞](ROUND9_SECOND_COLLISION.md) · [第十轮长时静态双力差](ROUND10_LONG_STATIC.md) · [第十一轮两时间积分](ROUND11_TWO_TIMES.md) · [第十二轮真实二次返回](ROUND12_TRUE_QUADRATIC.md) · [第十三轮弱输运与合并返回](ROUND13_WEAK_TRANSPORT.md) · [轮次记录](GATE_LOG.jsonl)
 
 本仓库的 Git 历史只跟踪三维研究。初始一维资料取自 [hilbert-sixth-fourier 的固定提交 f0f6a712](https://github.com/walu7827/hilbert-sixth-fourier/tree/f0f6a712b53cfe6211fbde6b127e217097a61c76)，R404 的只读路径见推导记录。工作块共用同一关口和同一套模型参数。

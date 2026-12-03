@@ -22,3 +22,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND11_TWO_TIMES.md", "claim": "式 (97) 证明 J_n 整体消失，中窗只剩 M_{n,L} 与三次及以上散射的匹配。", "evidence": ["ROUND11_TWO_TIMES.md (88)-(97), round11_two_times_check.json"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND12_TRUE_QUADRATIC.md","claim":"在 (97) 未截的真实返回中，利用原浴鞅控制时间积分，处理全部二次投影的长外段与非对角极化，识别其与真实响应的接合。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND12_TRUE_QUADRATIC.md", "claim": "式 (109) 识别未截时间、真实传播下的一侧完整二次投影，得到预定 A3 作用于原温差响应 h_n 的读数，加上四、六阶返回。式 (107) 给尺寸一致的时间连续性。", "evidence": ["ROUND12_TRUE_QUADRATIC.md (98)-(109)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S1","phase":"started","record":"ROUND13_WEAK_TRANSPORT.md","claim":"对式 (106) 的真实响应从原半群推出含显式高阶返回的反射输运方程，并用预定算子消去 (109) 中未知二次响应的独立识别义务。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND13_WEAK_TRANSPORT.md", "claim": "式 (116) 从原链得到带显式高次返回的反射弱输运方程。式 (119) 用预定伴随测试消去独立的二次响应偏差，中窗只需证明合并后的四、六阶配对消失。", "evidence": ["ROUND13_WEAK_TRANSPORT.md (110)-(119)"]}
