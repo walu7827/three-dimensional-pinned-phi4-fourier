@@ -1,0 +1,246 @@
+[
+  {
+    "n": 8,
+    "M": 8,
+    "k": [
+      2,
+      2
+    ],
+    "max_eigenvector_condition": 3.9164106917184216,
+    "positive_matrix_min": -6.445056431145644e-17,
+    "quadrature_crosscheck": 6.160358334561522e-11,
+    "rows": [
+      {
+        "edge": 0,
+        "width": 0.04,
+        "max_layer_mass": 0.016314865149094516,
+        "max_bond_difference_mass": 0.00219305035415184,
+        "axial_pair_norm": 0.000874322524259061,
+        "axial_force_pair_norm": 1.4510481786563093e-05
+      },
+      {
+        "edge": 0,
+        "width": 0.01,
+        "max_layer_mass": 0.0012190995718599775,
+        "max_bond_difference_mass": 4.405512246339108e-05,
+        "axial_pair_norm": 4.39743711869293e-06,
+        "axial_force_pair_norm": 3.5494782412468085e-08
+      },
+      {
+        "edge": 0,
+        "width": 0.0025,
+        "max_layer_mass": 0.0003052292840506378,
+        "max_bond_difference_mass": 9.61038302717577e-06,
+        "axial_pair_norm": 2.532773159837911e-07,
+        "axial_force_pair_norm": 5.166916358229793e-10
+      },
+      {
+        "edge": 1,
+        "width": 0.04,
+        "max_layer_mass": 0.012377485779915655,
+        "max_bond_difference_mass": 0.0017211557950240046,
+        "axial_pair_norm": 0.00048199048164702224,
+        "axial_force_pair_norm": 4.844631193462584e-06
+      },
+      {
+        "edge": 1,
+        "width": 0.01,
+        "max_layer_mass": 0.00047209914486117695,
+        "max_bond_difference_mass": 1.9085275092559095e-05,
+        "axial_pair_norm": 7.960785771762535e-07,
+        "axial_force_pair_norm": 6.281861437753881e-09
+      },
+      {
+        "edge": 1,
+        "width": 0.0025,
+        "max_layer_mass": 0.00011745966640707422,
+        "max_bond_difference_mass": 3.563570134098494e-06,
+        "axial_pair_norm": 3.963898423623993e-08,
+        "axial_force_pair_norm": 8.079281489733054e-11
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "M": 16,
+    "k": [
+      4,
+      5
+    ],
+    "max_eigenvector_condition": 4.008977538801598,
+    "positive_matrix_min": -1.6648392352436417e-16,
+    "quadrature_crosscheck": null,
+    "rows": [
+      {
+        "edge": 0,
+        "width": 0.04,
+        "max_layer_mass": 0.014750862933826589,
+        "max_bond_difference_mass": 0.0017654286977152158,
+        "axial_pair_norm": 0.0009610490717342573,
+        "axial_force_pair_norm": 1.7865578655796866e-05
+      },
+      {
+        "edge": 0,
+        "width": 0.01,
+        "max_layer_mass": 0.00894531961876248,
+        "max_bond_difference_mass": 0.00033241394826508813,
+        "axial_pair_norm": 0.0004952441336218391,
+        "axial_force_pair_norm": 1.4011526159400736e-06
+      },
+      {
+        "edge": 0,
+        "width": 0.0025,
+        "max_layer_mass": 0.00026961807258778,
+        "max_bond_difference_mass": 2.575146478964749e-06,
+        "axial_pair_norm": 4.029111996040578e-07,
+        "axial_force_pair_norm": 8.097623322885632e-10
+      },
+      {
+        "edge": 1,
+        "width": 0.04,
+        "max_layer_mass": 0.009483171501316686,
+        "max_bond_difference_mass": 0.0011408125767583118,
+        "axial_pair_norm": 0.00038630043883047213,
+        "axial_force_pair_norm": 5.743617325317412e-06
+      },
+      {
+        "edge": 1,
+        "width": 0.01,
+        "max_layer_mass": 0.005998421812801171,
+        "max_bond_difference_mass": 0.00022416307785852197,
+        "axial_pair_norm": 0.00022071322904865847,
+        "axial_force_pair_norm": 4.028034985245141e-07
+      },
+      {
+        "edge": 1,
+        "width": 0.0025,
+        "max_layer_mass": 0.00011356806283001573,
+        "max_bond_difference_mass": 1.2273222193169499e-06,
+        "axial_pair_norm": 8.377338404964096e-08,
+        "axial_force_pair_norm": 1.650825939600003e-10
+      }
+    ]
+  },
+  {
+    "n": 32,
+    "M": 32,
+    "k": [
+      8,
+      10
+    ],
+    "max_eigenvector_condition": 5.790714592091379,
+    "positive_matrix_min": -6.136734272608516e-16,
+    "quadrature_crosscheck": null,
+    "rows": [
+      {
+        "edge": 0,
+        "width": 0.04,
+        "max_layer_mass": 0.013811553675448812,
+        "max_bond_difference_mass": 0.0014673074710755988,
+        "axial_pair_norm": 0.0009676022072837248,
+        "axial_force_pair_norm": 1.553511473283753e-05
+      },
+      {
+        "edge": 0,
+        "width": 0.01,
+        "max_layer_mass": 0.007829125272951144,
+        "max_bond_difference_mass": 0.00024028955995340382,
+        "axial_pair_norm": 0.0005219643243980917,
+        "axial_force_pair_norm": 2.485428211726627e-06
+      },
+      {
+        "edge": 0,
+        "width": 0.0025,
+        "max_layer_mass": 0.004888483714198323,
+        "max_bond_difference_mass": 4.6444072950106545e-05,
+        "axial_pair_norm": 0.0002907915245155304,
+        "axial_force_pair_norm": 1.4773624002332198e-07
+      },
+      {
+        "edge": 1,
+        "width": 0.04,
+        "max_layer_mass": 0.010058012192718034,
+        "max_bond_difference_mass": 0.0014344335012337873,
+        "axial_pair_norm": 0.0004231595949138926,
+        "axial_force_pair_norm": 7.220224145810843e-06
+      },
+      {
+        "edge": 1,
+        "width": 0.01,
+        "max_layer_mass": 0.004854189166005554,
+        "max_bond_difference_mass": 0.00014960197687047852,
+        "axial_pair_norm": 0.00019633944116678018,
+        "axial_force_pair_norm": 7.292144462186525e-07
+      },
+      {
+        "edge": 1,
+        "width": 0.0025,
+        "max_layer_mass": 0.003083440595208559,
+        "max_bond_difference_mass": 2.939038988728633e-05,
+        "axial_pair_norm": 0.00011535743032754164,
+        "axial_force_pair_norm": 3.808561349598298e-08
+      }
+    ]
+  },
+  {
+    "n": 64,
+    "M": 64,
+    "k": [
+      16,
+      21
+    ],
+    "max_eigenvector_condition": 4.111939604984823,
+    "positive_matrix_min": -1.3118573759217856e-15,
+    "quadrature_crosscheck": null,
+    "rows": [
+      {
+        "edge": 0,
+        "width": 0.04,
+        "max_layer_mass": 0.01365456831233454,
+        "max_bond_difference_mass": 0.0015523251695899179,
+        "axial_pair_norm": 0.0009549016273724982,
+        "axial_force_pair_norm": 1.4753032733559662e-05
+      },
+      {
+        "edge": 0,
+        "width": 0.01,
+        "max_layer_mass": 0.006958668733555606,
+        "max_bond_difference_mass": 0.0001860442105425309,
+        "axial_pair_norm": 0.0004740969844423386,
+        "axial_force_pair_norm": 1.9233100854945244e-06
+      },
+      {
+        "edge": 0,
+        "width": 0.0025,
+        "max_layer_mass": 0.003950410700728877,
+        "max_bond_difference_mass": 3.0480679632035484e-05,
+        "axial_pair_norm": 0.00025959186537657236,
+        "axial_force_pair_norm": 3.072100741579311e-07
+      },
+      {
+        "edge": 1,
+        "width": 0.04,
+        "max_layer_mass": 0.00959940982640777,
+        "max_bond_difference_mass": 0.0013122904112077818,
+        "axial_pair_norm": 0.0004080294541883028,
+        "axial_force_pair_norm": 6.327848096912735e-06
+      },
+      {
+        "edge": 1,
+        "width": 0.01,
+        "max_layer_mass": 0.005053225204807168,
+        "max_bond_difference_mass": 0.0001934609018452402,
+        "axial_pair_norm": 0.0002073361442935991,
+        "axial_force_pair_norm": 9.150895668229309e-07
+      },
+      {
+        "edge": 1,
+        "width": 0.0025,
+        "max_layer_mass": 0.0024125411754527325,
+        "max_bond_difference_mass": 1.8701694833965615e-05,
+        "axial_pair_norm": 9.622381325744764e-05,
+        "axial_force_pair_norm": 8.84270867776393e-08
+      }
+    ]
+  }
+]
