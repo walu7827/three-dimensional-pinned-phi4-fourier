@@ -25,3 +25,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cutoff_original_on_prefix
 #print axioms SlabHeat3D.cutoff_consistent
 #print axioms SlabHeat3D.prepared_sample_cutoff_record
+#print axioms SlabHeat3D.cutoffFlow_lipschitz
+#print axioms SlabHeat3D.preparedPrefix_measurable
+#print axioms SlabHeat3D.preparedCutoff_record
+#print axioms SlabHeat3D.preparedCutoff_progMeasurable
+#print axioms SlabHeat3D.cutoffExit_stopping
+#print axioms SlabHeat3D.prepared_original_before_exit

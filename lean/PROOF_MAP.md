@@ -37,3 +37,7 @@
 **两个热浴的独立布朗噪声。** [BathNoise.lean](SlabHeat3D/BathNoise.lean) 对 $2M^2$ 个端口取独立标准布朗路径，在同一概率空间上以真实 Gibbs 分布独立抽取初态。`prepared_bathPath_isBrownian` 验证各端口过程的布朗性质，`prepared_ports_independent` 给出整条路径族的独立性，`prepared_initial_indep` 给出初态与整个路径族的独立性。`prepared_sample_local_record` 对该空间中的每个样本构造一个正时间局部原轨道。此存在量词还没有选出可测、适应的全时过程。上游依赖为 [Rémy Degenne 等的布朗运动构造](https://github.com/RemyDegenne/brownian-motion/blob/d21d932245fb2fd561057709afe7bc1513fd98aa/BrownianMotion/Gaussian/BrownianMotion.lean) 和该版本锁定的 Kolmogorov 扩张定理。为复用上游原生锁定组合，三维包改用 Lean 4.29.0 正式版，所有此前的三维证明也在该版本下重编。旧 rc3 与相邻版本上游代码的直接组合曾因缺少 Gaussian/连续性 API 而失败。
 
 **任意有限时窗上的局部化。** [Localization.lean](SlabHeat3D/Localization.lean) 为每个准备样本、每个光滑截断和任意给定的 $T\ge0$ 构造整段截断解。截断只作用于漂移，两个热浴的原始振幅保持不变。`cutoff_original_on_prefix` 证明只要整段前缀停留在内球，其上就满足原方程。`cutoff_consistent` 证明在小截断首次离开内球之前，大截断与它一致，无须另假设大截断轨道的范围。此结果可用于按半径拼接，未排除原方程在有限时间逃出所有内球。
+
+**截断解的可测性与适应性。** [CutoffFlow.lean](SlabHeat3D/CutoffFlow.lean) 用 Grönwall 不等式证明给定时窗内，截断轨道关于初态与驱动在一致距离下 Lipschitz 连续。[AdaptedCutoff.lean](SlabHeat3D/AdaptedCutoff.lean) 把这条路径映射用于原 Gibbs 初态和两面布朗驱动。过滤族在每个时刻由初态和截至该时刻的全部端口读数生成。`preparedCutoff_record` 在每个有限窗逐样本满足截断积分方程；`preparedCutoff_progMeasurable` 证明同一个连续过程渐进可测。常数依赖截断半径、板尺寸和时窗。尚未给出原过程去截断的长时间控制。
+
+**首次到达内球边界。** [ExitTime.lean](SlabHeat3D/ExitTime.lean) 将首次达到或超过截断内半径定义为连续时间的首达时刻；永不到达时取无穷。`cutoffExit_le_iff_prefix` 给出精确事件等价：截至 $T$ 已到达，当且仅当截至 $T$ 的连续轨道上确界范数至少等于该半径。由轨道前缀可测性得到 `cutoffExit_stopping`。每个严格早于该停时的有限窗上，`prepared_original_before_exit` 验证同一适应过程满足未经截断的原积分方程。初态已在球外时停时为零。尚未证明退出半径趋于无穷时有限时间逃逸概率消失。

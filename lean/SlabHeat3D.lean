@@ -9,3 +9,6 @@ import SlabHeat3D.TrajectoryGenerator
 import SlabHeat3D.PreparedMoment
 import SlabHeat3D.BathNoise
 import SlabHeat3D.Localization
+import SlabHeat3D.CutoffFlow
+import SlabHeat3D.AdaptedCutoff
+import SlabHeat3D.ExitTime

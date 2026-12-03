@@ -108,7 +108,7 @@ section Uniqueness
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {b : E → E} {w : ℝ → E} {x₀ : E} {T : ℝ} {X Y : ℝ → E}
 
-private theorem IsRecord.deriv_sub_drive (hX : IsRecord b w x₀ T X) (hb : Continuous b)
+theorem IsRecord.deriv_sub_drive (hX : IsRecord b w x₀ T X) (hb : Continuous b)
     {t : ℝ} (ht : t ∈ Ico 0 T) :
     HasDerivWithinAt (fun u => X u - (w u - w 0)) (b (X t)) (Ici t) t := by
   have hT := ht.1.trans ht.2.le

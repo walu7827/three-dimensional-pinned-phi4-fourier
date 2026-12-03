@@ -11,7 +11,7 @@ noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [FiniteDimensional ℝ E]
 
-private theorem boundedRecord {b : E → E} (hb : ContDiff ℝ 1 b)
+theorem boundedRecord {b : E → E} (hb : ContDiff ℝ 1 b)
     (hB : ∃ C : ℝ, ∀ y, ‖b y‖ ≤ C) {w : ℝ → E} (hw : Continuous w)
     (x₀ : E) {T : ℝ} (hT : 0 ≤ T) : ∃ X, IsRecord b w x₀ T X := by
   obtain ⟨C,hC⟩ := hB
