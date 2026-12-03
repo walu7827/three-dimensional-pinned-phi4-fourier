@@ -1,0 +1,14 @@
+[
+  {
+    "samples": 128,
+    "radius": 24,
+    "max_ode": "5.55034E-31",
+    "max_interpolation_component": "1.63470E-20"
+  },
+  {
+    "samples": 256,
+    "radius": 40,
+    "max_ode": "8.43023E-53",
+    "max_interpolation_component": "2.52107E-42"
+  }
+]
