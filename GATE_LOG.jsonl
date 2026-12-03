@@ -12,3 +12,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND6_FIRST_COLLISION.md", "claim": "式 (43) 识别完整双力谐项的中窗极限为预定 A3 单碰撞读数，含实际端面权和 9π/16。原量剩余为式 (56)。", "evidence": ["ROUND6_FIRST_COLLISION.md (43)-(56)", "round6_first_collision_check.json"]}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "started", "record": "ROUND7_STATIC_GIBBS.md", "claim": "估计式 (56) 中真实平衡与同浴 Hartree 的静态差，检验空间和动量联合反演的体内抵消。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND7_STATIC_GIBBS.md", "claim": "式 (62) 在原中窗中消去完整单次力插入，双力谐项等于预定 A3 单碰撞读数加 o(1)。式 (63) 仍需识别真实双力返回中的多次碰撞。", "evidence": ["ROUND7_STATIC_GIBBS.md (57)-(63)"]}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "started", "record": "ROUND8_TRUE_RETURN.md", "claim": "在式 (63) 内用真实 Gibbs 下的双力 Duhamel 估计和时间积分，求出可以一致消去的增长时差范围与尚余的带号量。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S1", "phase": "completed", "record": "ROUND8_TRUE_RETURN.md", "claim": "式 (71) 消去增长至 o(n^(1/3)) 的真实双力短段与同浴谐短段之差，并消去谐长段。", "evidence": ["ROUND8_TRUE_RETURN.md (64)-(71)"]}
