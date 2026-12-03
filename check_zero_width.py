@@ -5,7 +5,7 @@ from itertools import combinations_with_replacement
 import numpy as np
 
 
-def plate(order, N=3, eps=0.3):
+def gibbs_matrix(order, N, eps):
     # One transverse site. Integrate positions by transfer, momenta exactly.
     x, w = np.polynomial.hermite.hermgauss(order)
     x *= np.sqrt(2.)
@@ -78,6 +78,13 @@ def plate(order, N=3, eps=0.3):
 
     gram = mat(all_b,all_b)
     T = mat(all_b,[op(a,True) for a in all_b])
+    return K, H, Sigma, all_b, k, gram, T, op, mat
+
+
+def plate(order, N=3, eps=0.3):
+    _, _, Sigma, all_b, k, gram, T, op, mat = gibbs_matrix(order, N, eps)
+    low = all_b[:k]
+    I = np.eye(N)
     # Evaluate the auxiliary form independently by Gaussian pairing.
     cov = np.block([[Sigma,np.zeros_like(I)],[np.zeros_like(I),I]])
 
