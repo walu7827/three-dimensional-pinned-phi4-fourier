@@ -70,4 +70,6 @@
 
 ### 机器验证范围
 
-原板单格点矩、适用于任意输入的势能梯度不等式、真实动力学储能恒等式及保留真实方差的涨落比较均已有 Lean 声明。上文 (1) 的完整 Lean 定理尚未交付，特别是需要在实际双样本 Gibbs 积分中落实 (2)–(4) 并接入 (5)。此处没有取动力学或体积极限。
+[ReplicaSlab.lean](SlabHeat3D/ReplicaSlab.lean) 验证原势能的两样本展开及所有实际键的符号和。[ReplicaIntegration.lean](SlabHeat3D/ReplicaIntegration.lean) 在定中点的真实权重下证明所有坐标单项式可积、任意奇次幂的两点积分非负。[ReplicaWard.lean](SlabHeat3D/ReplicaWard.lean) 和 [ReplicaRow.lean](SlabHeat3D/ReplicaRow.lean) 在未归一化的积分中验证 (3)、(4)，右边保留定中点配分函数。[ReplicaPlane.lean](SlabHeat3D/ReplicaPlane.lean) 验证 (5) 以及定中点下真实截面势能差的平方积分界。[ReplicaMidpoint.lean](SlabHeat3D/ReplicaMidpoint.lean) 在原来两份独立、已归一化的完整 Gibbs 样本上验证系数平方和的期望界。
+
+完整方差命题 (1) 尚未在 Lean 中接合。两类积分需要通过真实双样本测度的线性换元与 Fubini 相连，随后需计入独立动量项并代回方差恒等式。已形式化的条件积分明确带有它自己的配分函数，没有将其视为一。不涉及动力学或体积极限。

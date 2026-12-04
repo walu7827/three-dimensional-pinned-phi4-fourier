@@ -369,3 +369,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 回到原误差式，仍需证明 $\mathrm{Var}_\mu(W_j)\le C(n+1)M^2$，并核对温差导数对终点 $W_j$ 的作用。已核对一维仓库的 [scaledPoincareProperty](https://github.com/walu7827/pinned-phi4-kinetic-bridge/blob/2bcd9573ad9d561f328a2455b5e086e1d9a25063/lean/PinnedPhi4/B1/GibbsWeakCaccioppoli.lean#L1300) 与其定义。该证明使用一维周期链的位置边缘律。若复用它，需将生成元的紧支撑光滑函数稠密性及相应 Bochner 估计落实到三维板的 Gibbs 律，并包含动量贡献。这里的位移偶矩与梯度界直接来自原 Gibbs 律，没有调用这个一维结论。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 244 个声明的公理审计。85 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `4b0668bdba5360bdda43a85e53753041aba77741077e474d31cc10290d717971`。公理输出逐字一致，SHA-256 为 `0c4a70e40f99636befaa70d1119606779c0c82dadf9e76c9f3650abccdcd0566`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 两份原 Gibbs 样本的截面储能比较
+
+- 当前目标是 $\operatorname{Var}_\mu W_j\le C(\nu,g)(n+1)M^2$。本轮从两个独立样本的原势能出发，[纸面证明及常数](PLANE_STORAGE_VARIANCE.md)保留了实际截面、面积和全部键。
+- 原关口是对所有其他格点求和仍不损失体积因子。对两个位移场的中点 $s$ 与半差 $r$，[ReplicaSlab.lean](SlabHeat3D/ReplicaSlab.lean) 化简真实 Gibbs 权重，按原板键重数接入[有限符号求和](SlabHeat3D/ReplicaSigns.lean)。
+- [ReplicaIntegration.lean](SlabHeat3D/ReplicaIntegration.lean)在定中点密度下证明所有坐标单项式可积，并由保持 Lebesgue 测度的逐坐标符号翻转证明奇次幂两点积分非负。[ReplicaWard.lean](SlabHeat3D/ReplicaWard.lean) 在所有差值坐标同时平移的方向严格分部积分，键力在该方向消失。
+- [ReplicaRow.lean](SlabHeat3D/ReplicaRow.lean) 证明 $D_i=\nu^2r_i+\epsilon r_i^3$ 的正相关矩阵行和至多 $K$ 乘以定中点配分函数，其中 $K=(\nu^2+3/(2\nu^2))/2$。[ReplicaQuadratic.lean](SlabHeat3D/ReplicaQuadratic.lean) 以该界控制带任意实系数的线性、三次位移之和。
+- [ReplicaPlane.lean](SlabHeat3D/ReplicaPlane.lean) 将此结果代入真实带号截面势能的两样本差。[ReplicaMidpoint.lean](SlabHeat3D/ReplicaMidpoint.lean) 在两份原 Gibbs 律的乘积上证明中点各格点的偶矩界及截面系数平方和的线性体积界。两步均对所有截面、$0\le\epsilon\le1$ 成立。
+- 还需用原乘积测度的线性换元及 Fubini 将上述两个实际积分接合，并计入独立动量的方差。完整储能方差的 Lean 定理、终点储能响应及增长时窗结论均未由上述定理单独给出。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 263 个声明的公理审计。93 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `6d8dfe35afb1548aef64d354c49903968e2afab33644296a449e9da165933e53`。公理输出逐字一致，SHA-256 为 `d2fa649031a66e63c0c4f6f1b4ba946fdf78c23770aca403f9e6d95dfebbc948`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

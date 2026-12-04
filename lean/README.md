@@ -55,3 +55,5 @@ lake env lean Audit.lean
 [截面储能恒等式](SlabHeat3D/PlaneHeatBalance.lean)在原轨道上逐条成立。[所有实际截面的平均](SlabHeat3D/MeanSectionCurrent.lean)恢复 R25 式 (228) 的线性层权重和完整法向体流。[平衡涨落比较](SlabHeat3D/PlaneFluctuation.lean)保留真实储能方差，尺寸一致的方差估计仍须证明。
 
 [单格点位移尾界](SlabHeat3D/SiteDisplacementTail.lean)对真实三维 Gibbs 板的内点和端面均成立。[截面储能梯度](SlabHeat3D/StorageGradient.lean)满足 $\mathbb E_\mu|\nabla W_j|^2\le C(\nu,g)(n+1)M^2$，适用于 $0\le\epsilon\le1$，常数与截面无关。[双样本直接证明](PLANE_STORAGE_VARIANCE.md)给出截面储能方差的线性体积界。完整方差定理尚未在 Lean 中接合，终点储能的温差导数也仍待证明。
+
+[定中点的截面势能差](SlabHeat3D/ReplicaPlane.lean)和[原双样本的中点平均](SlabHeat3D/ReplicaMidpoint.lean)已分别形式化。两类积分之间的换元以及动量方差项仍需接合。
