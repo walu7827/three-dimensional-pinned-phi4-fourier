@@ -1,0 +1,74 @@
+[
+  {
+    "n": 8,
+    "hartree_mass_shift": 0.16,
+    "unweighted": 0.0001373291015625,
+    "squared_vertex": 5.165463408536022e-05,
+    "scaled_weight": 55463.74102086725,
+    "max_identity_error": 0.0,
+    "exact_return_max": 8.419646461248493e-16
+  },
+  {
+    "n": 12,
+    "hartree_mass_shift": 0.16,
+    "unweighted": 1.2056327160493826e-05,
+    "squared_vertex": 9.761359728618288e-07,
+    "scaled_weight": 60439.76656383443,
+    "max_identity_error": 0.0,
+    "exact_return_max": 8.881784197001252e-16
+  },
+  {
+    "n": 16,
+    "hartree_mass_shift": 0.16,
+    "unweighted": 2.1457672119140625e-06,
+    "squared_vertex": 5.668940827076433e-08,
+    "scaled_weight": 62330.663565446324,
+    "max_identity_error": 0.0,
+    "exact_return_max": 2.220446049250313e-16
+  },
+  {
+    "n": 24,
+    "hartree_mass_shift": 0.16,
+    "unweighted": 1.8838011188271604e-07,
+    "squared_vertex": 1.0051949287538815e-09,
+    "scaled_weight": 63732.75701224634,
+    "max_identity_error": 0.0,
+    "exact_return_max": 0.0
+  },
+  {
+    "n": 32,
+    "hartree_mass_shift": 0.16,
+    "unweighted": 3.3527612686157227e-08,
+    "squared_vertex": 5.7051240714694174e-11,
+    "scaled_weight": 64233.98660593029,
+    "max_identity_error": 0.0,
+    "exact_return_max": 0.0
+  },
+  {
+    "n": 64,
+    "hartree_mass_shift": 0.16,
+    "unweighted": 5.238689482212067e-10,
+    "squared_vertex": 5.6137892891937796e-14,
+    "scaled_weight": 64722.583938430944,
+    "max_identity_error": 0.0,
+    "exact_return_max": 0.0
+  },
+  {
+    "n": 128,
+    "hartree_mass_shift": 0.16,
+    "unweighted": 8.185452315956354e-12,
+    "squared_vertex": 5.492631707815685e-17,
+    "scaled_weight": 64845.54969933962,
+    "max_identity_error": 0.0,
+    "exact_return_max": 0.0
+  },
+  {
+    "n": 24,
+    "hartree_mass_shift": 0.31,
+    "unweighted": 1.8838011188271604e-07,
+    "squared_vertex": 1.0315687465662906e-09,
+    "scaled_weight": 65404.946230517926,
+    "max_identity_error": 0.0,
+    "exact_return_max": 0.0
+  }
+]
