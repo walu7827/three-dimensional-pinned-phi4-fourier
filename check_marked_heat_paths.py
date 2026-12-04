@@ -6,7 +6,7 @@ import itertools,json
 import numpy as np
 from check_reverse import stiffness,draw
 
-def run(n,M,seed,S=384,train=4096):
+def run(n,M,seed,S=384,train=4096,*,by_mass=False):
     D=M*M;N=n+1;e=n**-.5;K=stiffness(n,M);ch=np.linalg.cholesky(np.linalg.inv(K))
     rng=np.random.default_rng(seed)
     sg=np.zeros(N);sg[0]=1.;sg[-1]=-1.;P=np.diag(abs(sg));I=np.eye(N);Z=I*0
@@ -17,10 +17,16 @@ def run(n,M,seed,S=384,train=4096):
     def four(q):
         return np.fft.fft2(q.reshape(-1,N,M,M),axes=(-2,-1),norm='ortho').reshape(-1,N,D)
     def qs(s):return np.concatenate([draw(rng,128,ch,e)[0][::2] for _ in range(s//128)])
+    if by_mass:
+        from check_face_band_edges import mass_groups
+        labels_by_mass=mass_groups(M)
+        unique=list(dict.fromkeys(labels_by_mass))
+        masks=np.array([[v==w for v in labels_by_mass] for w in unique])
     triples=[]; tot=0
     for i,j,k in itertools.combinations_with_replacement(range(D),3):
         l=code(-(i//M+j//M+k//M),-(i%M+j%M+k%M))
         labels=[min(v,neg[v]) for v in [i,j,k,l]]
+        if by_mass:labels=[labels_by_mass[z] for z in [i,j,k,l]]
         mult=len(set(itertools.permutations([i,j,k])));tot+=mult
         if len(set(labels))<4:triples.append((i,j,k,l,mult))
     assert tot==D**3
@@ -32,10 +38,21 @@ def run(n,M,seed,S=384,train=4096):
         return (a-b).reshape(len(Q),-1)
     def cubic(q,Q,L):
         Y=np.einsum('xyk,syk->sxk',L,Q,optimize=True)
-        mark=(Q[:,:,i]*Q[:,:,j]*Q[:,:,k]*Y[:,:,l]).real
-        raw_mark=e*np.einsum('sxt,t->s',mark,wt)/D
         yr=np.fft.ifft2(Y.reshape(-1,N,M,M),axes=(-2,-1),norm='ortho').real.reshape(q.shape)
         full=e*np.sum(q**3*yr,axis=1)
+        if by_mass:
+            def filtered(X):
+                return np.fft.ifft2((X[None,:,:,:]*masks[:,None,None,:]).reshape(len(masks),-1,N,M,M),
+                                    axes=(-2,-1),norm='ortho').real.reshape(len(masks),len(q),-1)
+            qr,ys=filtered(Q),filtered(Y)
+            distinct=np.zeros(len(q))
+            for a in range(len(qr)):
+                for b,c,d in itertools.combinations([u for u in range(len(qr)) if u!=a],3):
+                    distinct+=np.einsum('ij,ij,ij,ij->i',ys[a],qr[b],qr[c],qr[d])
+            raw_mark=full-6*e*distinct
+        else:
+            mark=(Q[:,:,i]*Q[:,:,j]*Q[:,:,k]*Y[:,:,l]).real
+            raw_mark=e*np.einsum('sxt,t->s',mark,wt)/D
         return np.column_stack((full,raw_mark)),Y
     def fit():
         Q=four(qs(train)); Ls=[]

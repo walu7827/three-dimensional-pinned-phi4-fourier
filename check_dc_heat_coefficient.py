@@ -6,7 +6,7 @@ import numpy as np
 from check_section_response import layer
 from check_first_covariance import expm
 
-def calc(n,M,*,bare=False,ages=(1.,)):
+def calc(n,M,*,bare=False,ages=(1.,),channels=False):
     K,e,_,H=layer(n,M);D=M*M;N=n+1
     if bare:H=K
     C=np.linalg.inv(H);i=np.eye(N);z=i*0
@@ -32,11 +32,18 @@ def calc(n,M,*,bare=False,ages=(1.,)):
                 slots.append((left@L,late[N:]@R))
             inside=np.arange(1,N-1)
             sym=max(sym,np.max(abs((X[N:,:N]+X[N:,:N].T)[np.ix_(inside,inside)]),initial=0))
-            cache[key]=dict(lam=lam,L=L[:N],R=R[:N],slots=slots,Gterm=np.sum(sg*np.diag(X[N:,N:]))/(2*M),
+            cache[key]=dict(lam=lam,L=L[:N],R=R[:N],common=(L[N:]/M,R[N:]/M),slots=slots,Gterm=np.sum(sg*np.diag(X[N:,N:]))/(2*M),
                             stat=-np.sum(sg*np.diag(X1[N:,N:]))/(2*M))
         obj=cache[key];labels.append(obj);G0-=obj['Gterm'];static+=obj['stat']
     # B and Wick tensors are bilinear in these complex coordinates (no conjugation).
     group=np.zeros((len(ages)+1,2));imag=0.;modes=0
+    if channels:
+        orbit = [min(j, int((-a%M)*M+(-b%M))) for j,(a,b) in enumerate(coords)]
+        names = sorted(set(orbit))
+        orb = [names.index(x) for x in orbit]
+        sums = np.zeros((2,len(names),len(names)))
+        from check_face_band_edges import mass_groups
+        axial_groups=mass_groups(M);same_mass=np.zeros(2);mass_count=0
     for ks in itertools.combinations_with_replacement(range(D),4):
         k=coords[np.array(ks)]
         if np.any(k.sum(axis=0)%M):continue
@@ -54,8 +61,43 @@ def calc(n,M,*,bare=False,ages=(1.,)):
         for s in range(len(ages)+1):
             v=24*mult*np.sum(tensor('L',s)*inv*tensor('R',s))
             group[s,int(marked)]+=v.real;imag=max(imag,abs(v.imag))
+        if channels:
+            repeat_mass=len({axial_groups[k] for k in ks})<4
+            if repeat_mass:mass_count+=mult
+            ids = sorted(set(orb[k] for k in ks))
+            for case in [0,1]:
+                # Net source includes momentum reversal in its left slot.
+                # Common source is the ordinary autocorrelation of the cubic force times p.
+                left,right=[],[]
+                for side,bag in [('L',left),('R',right)]:
+                    parts = {i:0 for i in ids}
+                    for j,kj in enumerate(ks):
+                        vals = [v[side] if j!=h else (v['common'] if case else v['slots'][0])[side=='R']
+                                for h,v in enumerate(d)]
+                        parts[orb[kj]] += np.einsum('xi,xj,xk,xl->ijkl',*vals,optimize=True)/(4*D)
+                    bag.extend(parts[i].reshape(-1) for i in ids)
+                val=(np.asarray(left)*inv.reshape(-1)) @ np.asarray(right).T
+                assert abs(val.imag).max()<1e-8
+                piece=(1 if case else -1)*24*mult*e*e*val.real
+                sums[case][np.ix_(ids,ids)] += piece
+                if repeat_mass:same_mass[case]+=piece.sum()
     assert modes==D**3 and lyap<1.e-9 and imag<1e-9 and sym<1e-9
     full=group.sum(axis=1)
+    if channels:
+        stat=np.zeros(len(names))
+        for k,x in enumerate(labels):stat[orb[k]]+=e**2*x['stat']
+        net=sums[0]+np.diag(stat);common=sums[1];cross=net-common/4
+        assert np.max(abs(common.sum(0)))<1e-9 and np.min(np.linalg.eigvalsh(common))>-1e-9
+        assert max(np.max(abs(a-a.T)) for a in [net,common])<1e-9
+        assert abs(cross.sum()-e**2*(static-full[0]))<1e-10
+        return dict(n=n,M=M,representatives=names,multiplicity=[orb.count(i) for i in range(len(names))],
+                    net=net.tolist(),common=common.tolist(),opposite=cross.tolist(),
+                    same_mass_quartet_fraction=mass_count/modes,same_mass_quartic_net=float(same_mass[0]),
+                    distinct_mass_quartic_net=float(sums[0].sum()-same_mass[0]),
+                    common_row_error=float(abs(common.sum(0)).max()),
+                    common_eigenvalues=np.linalg.eigvalsh(common).tolist(),
+                    all_channel_total=float(cross.sum()),old_total=float(e**2*(static-full[0])),
+                    off_diagonal_total=float(cross.sum()-cross.trace()))
     return dict(n=n,M=M,coupling_base=e,stiffness='bare' if bare else 'Hartree',G_harmonic=float(G0),
         static=float(static),quartic=-float(full[0]),total_per_h2=float(static-full[0]),
         age_cut=list(ages),quartic_both_arms_later=(-full[1:]).tolist(),includes_short=(-(full[0]-full[1:])).tolist(),

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc" lang="zh">
 <title id="title">三维 Fourier 定律，第六阶段的四块工作</title>
-<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。原板逐横模可测跨面热。谐板的三角尾有逐板界，真实非线性板仍有高阶两点传递与连通四点项。逐板电导匹配仍开放。</desc>
+<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。原参数下，相同刚度的整个四次输入可从增长穿板窗删除。首个直流散射系数中的同类也消失。全耦合的跨面晚时差仍开放。逐板电导匹配仍开放。</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5-7 3.5z" fill="#648079"/></marker></defs>
 <style>
 text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17322e}
@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R140　逐模测对面浴热。还须估计高阶两点传递与连通四点项的带号和</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R141　穿板窗已排除相同刚度的四次输入。逐板直流仍有高阶热传递</text>
 <text x="57" y="380" font-size="21" font-weight="600">待证明逐板先取直流时，仍保留同一份穿板热损失。</text>
 </svg>
