@@ -2739,3 +2739,71 @@ example {L : ℕ} (ha : Fintype.card α≤L) (hd : Fintype.card β≤L) (X : (β
       Real.exp ((2*(2*summedRankBase ν g 4+28))*((L:ℝ)+1)^2)^2*∑ d,X d^2 :=
   raw_gram_operator hν hg he hs hh ha hd X
 end
+
+-- R21 §2 step 3, before changing basis. Check both orders of the
+-- marks, the absolute sums at a common point, the original endpoint
+-- laws, the sign of the insertion, and the coupling powers.
+section
+variable {n M : ℕ} [NeZero M] {ν g ε h : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (hh : h ∈ Icc (0:ℝ) 1)
+    {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
+local notation "J" => SlabCoord (Site n M)
+local notation "v" => hartreeProfile n M hν hg he hs
+local notation "ρ" => referenceGibbs (hartreeEnergyRoot n M hν hg he hs)
+local notation "W" => Icc (0:ℝ) 1
+local notation "G" => fun (a : α → J) (d : β → J) (t : ℝ) =>
+  rawAppellGram (staticLaw ν g ε v t) a d
+
+example (a : α → J) (d : β → J) :
+    let f := fun b => rawCumulant ν g ε v b (Sum.elim a d)
+    iteratedDerivWithin 2 (G a d) W h=
+      ∑ p ∈ crossingPartitions (leftLabels α β) Finset.univ,
+        ∑ i ∈ p.parts,∑ j ∈ p.parts,∏ b ∈ p.parts,
+          iteratedDerivWithin ((if b=i then 1 else 0)+(if b=j then 1 else 0)) (f b) W h := by
+  simpa only [secondProduct,variedProduct,addInsertion,Pi.zero_apply,zero_add] using
+    (twice_along_values (raw_gram_differentiation hν hg he hs a d)).2 hh
+
+example (a : α → J) :
+    let C := variationCost ν g (Fintype.card α+Fintype.card β)
+    (∑ d,|derivWithin (G a d) W h|)≤ε*C ∧
+      (∑ d,|iteratedDerivWithin 2 (G a d) W h|)≤ε^2*C :=
+  ((raw_gram_variations (β:=β) hν hg he hs).1 a).2 h hh
+
+example (d : β → J) :
+    (∑ a,|iteratedDerivWithin 2 (G a d) W h|)≤
+      ε^2*variationCost ν g (Fintype.card α+Fintype.card β) :=
+  (((raw_gram_variations (α:=α) hν hg he hs).2 d).2 h hh).2
+
+example (a : α → J) (d : β → J) :
+    let f := fun i x => energyChart 1 x (Sum.elim a d i)
+    derivWithin (G a d) W 0=ε*(∑ p ∈ crossingPartitions (leftLabels α β) Finset.univ,
+      ∑ b ∈ p.parts,(∏ q ∈ p.parts.erase b,jointCumulant ρ f q)*(-∑ i,insertedOnce v ρ f b i)) :=
+  raw_first_at_harmonic hν hg he hs a d
+
+variable {L : ℕ} (ha : Fintype.card α≤L) (hd : Fintype.card β≤L)
+local notation "R" => Real.exp (variationExponent ν g*((L:ℝ)+1)^2)
+local notation "Δ" => fun (a : α → J) (d : β → J) =>
+  rawAppellGram (gibbs n M ν g ε) a d-rawAppellGram ρ a d
+include ha hd
+
+example (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,iteratedDerivWithin 2 (G a d) W h*X d)^2)≤(ε^2*R)^2*∑ d,X d^2 :=
+  (raw_gram_derivative_operators hν hg he hs hh ha hd).2 X
+
+example (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,Δ a d*X d)^2)≤(ε*R)^2*∑ d,X d^2 :=
+  (raw_gram_taylor hν hg he hs ha hd).1 X
+
+example (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,(Δ a d-ε*harmonicFirstEntry v ρ a d)*X d)^2)≤
+      (ε^2*R)^2*∑ d,X d^2 :=
+  raw_harmonic_expansion hν hg he hs ha hd X
+
+example (hp : 0<ε) (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,((Δ a d-derivWithin (G a d) W 0)/ε^2)*X d)^2)≤R^2*∑ d,X d^2 :=
+  (raw_gram_scaled_taylor hν hg he hs ha hd hp).2 X
+
+example (hp : 0<ε) (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,harmonicFirstEntry v ρ a d*X d)^2)≤R^2*∑ d,X d^2 :=
+  raw_harmonic_first_bound hν hg he hs hp ha hd X
+end

@@ -111,3 +111,4 @@ import SlabHeat3D.GradientCovariance
 import SlabHeat3D.GradientHeatLimit
 import SlabHeat3D.MixedCumulantRows
 import SlabHeat3D.RawGramOperator
+import SlabHeat3D.HarmonicInsertion

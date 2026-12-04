@@ -315,11 +315,64 @@ $$
 这里沿用自洽构造条件，$C$ 只依赖 $\nu,g$。范数是原坐标数组的欧氏范数。
 两个阶数都可增长，尚未合并不同次数的直和。
 
+## 第 3 步已验证原坐标下的两次变分及 Taylor 余项
+
+仍取 $r=k+l$。记 $\kappa_b(h)$ 为块 $b$ 的真实插值累积量。对全跨槽分拆 $\pi$，
+[乘积微分](SlabHeat3D/BlockProductDerivatives.lean)给出
+$$
+ \partial_h^2\prod_{b\in\pi}\kappa_b(h)
+ =\sum_{u,v\in\pi}\prod_{b\in\pi}
+   \partial_h^{\mathbf1_{b=u}+\mathbf1_{b=v}}\kappa_b(h).
+$$
+一阶只标记 $u$。二阶允许 $u=v$，异块按有序对计入。Lean 在闭区间上先证明真实的
+[两次可微性](SlabHeat3D/RawBlockDerivatives.lean)，再用区间内导数的唯一性识别各项。
+这包括两端的单侧导数。由 R15 得到的分拆公式只需在该区间上相等。
+
+设 $E=\max(4,1+6/\nu^2)$，$B=1+|2A'(4)|+|2A'(E)|$，$K=B(r+2)^{13}$。
+对一个标记配置，设 $m_b$ 是落到块 $b$ 上的标记数，$\sum_bm_b=p\in\{1,2\}$。
+[逐块限制赋值](SlabHeat3D/VariedPartition.lean)后，两向绝对和都至多
+$$
+ \prod_b \epsilon^{m_b}K^{|b|+m_b}
+ =\epsilon^p K^{r+p}.
+$$
+[对全部分拆求和](SlabHeat3D/CrossingDerivatives.lean)只另付分拆数与至多 $(r+2)^2$ 种标记。
+因此[真实 Gram 的两向绝对和](SlabHeat3D/RawGramDerivatives.lean)满足
+$$
+ \max\left\{\sup_a\sum_d|\partial_h^p G_{kl}(h)_{ad}|,
+            \sup_d\sum_a|\partial_h^p G_{kl}(h)_{ad}|\right\}
+ \le \epsilon^p (r+2)^r (r+2)^2 K^{r+2}
+ \le \epsilon^p \exp(C(J+1)^2)
+$$
+对所有 $k,l\le J$ 和 $0\le h\le1$ 成立。[增长界](SlabHeat3D/VariationCost.lean)中的 $C$ 只依赖 $\nu,g$。
+
+[整行 Taylor 估计](SlabHeat3D/RowTaylor.lean)先固定目标差值各分量的符号，
+对带这些符号的行和用中值界。这样每次估计都在同一个 $h$ 上调用导数绝对和。
+先控制 $G'(h)-G'(0)$，再控制 $G(1)-G(0)-G'(0)$。列同理。
+[行列和转算子界](SlabHeat3D/RawGramTaylor.lean)后，原坐标下已验证
+$$
+ \|G(1)-G(0)\|_{\rm op}\le\epsilon e^{C(J+1)^2},\qquad
+ \|G(1)-G(0)-G'(0)\|_{\rm op}\le\epsilon^2 e^{C(J+1)^2}.
+$$
+这里 $G=G_{kl}$。$G(1)$ 使用原 Gibbs 律，$G(0)$ 使用同一个自洽剖面的谐参考律。
+上式保留 $\epsilon=0$。在 $\epsilon>0$ 时也已验证除去相应幂后的算子界。
+
+### 代入 R20 (174) 前的一阶项
+
+[谐端插入](SlabHeat3D/HarmonicInsertion.lean)把 $G'(0)$ 写成 $\epsilon H$，其中
+$$
+ H_{ad}=-\sum_{\pi\ {\rm 全跨槽}}\sum_{b\in\pi}
+ \left(\prod_{q\in\pi,\ q\ne b}\kappa_q(0)\right)
+ \sum_i \kappa_{\rm harm}\big((F_j)_{j\in b},W_i\big).
+$$
+$W_i=q_i^4/4-3c_i q_i^2/2$，这里 $q_i$ 指物理位置。负号来自归一化 Gibbs 微分。
+此等式和含 $\epsilon H$ 的余项估计允许零耦合。对 $\epsilon>0$ 另有
+$\|H\|_{\rm op}\le\exp(C(J+1)^2)$。上述结论均针对任意一对次数的实系数原坐标矩阵。
+
 ## 第 3 步余下部分与第 4 步
 
-接下来在同一个跨槽分拆和上求两次插值导数。二次导数须同时包括同块两次插入与两个不同块各一次插入。
-依 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 和 R20 核对谐端配对、消失阶及一阶系数。
-换到能量坐标、按阶乘归一并合并各阶，仍须对整块 Gram、一阶系数及除过
-$\epsilon^2$ 的 Taylor 余项证明 $\exp(C(J+1)^2)$ 的算子界，保留 $\epsilon=0$ 的端点含义。
-再用谐端单位阵及本页开头的小量条件，对所有低阶一次求块逆，接回投影、生成元分部、
-两腿求和及增长阶序列。①的穿越极限仍待证明。
+按 [R20 (173)–(174)](../ROUND20_TRUE_ENDPOINT.md#L19-L33) 换到能量坐标，
+在对称张量上按阶乘归一并合并各阶。还须验证谐端单位阵和各阶直和的统一算子界。
+按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 核对谐端连通配对，识别上式中消失的块、
+四点插入及选腿因子，才能得到 (174) 的 $-3\sum_{r<l}\mathsf D_{rl}$。
+再用本页开头的小量条件，对所有低阶一次求块逆，接回投影、生成元分部、两腿求和及增长阶序列。
+①的穿越极限仍待证明。
