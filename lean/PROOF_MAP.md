@@ -325,3 +325,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - [WeakWindow.lean](SlabHeat3D/WeakWindow.lean) 将该极限与任意 Gibbs 平方可积测试配对。再用原轨道上已经证明的漂移相消，对于每个紧支撑 $C^1$ 测试，真实出窗均值相对初态的右时间导数为 $d\int \sigma f\,d\mu$。这是初始时刻的原演化结论。用于有限时间 Duhamel 公式的 $P_u^df$ 一般失去紧支撑，仍需为它支付漂移余项。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 188 个声明的公理审计。67 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `4b3d3091d17d4572d1dd239684c4fa54da5e4b69de62d4cee8c776bc4ae49b4f`。公理输出逐字一致，SHA-256 为 `414d8a838fe5db2e09986df75cf8b2d05f9d80670402f6f4a49ceb55d70e2a35`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 将真实传播热源代入短窗纯浴项
+
+- 当前目标是原净热的固定体积、有限时间响应。
+- 本轮消除纯浴首阶式对后续热源测试的平方可积性要求，并建立比较四条实际轨道所需的估计。
+- [ThermalEnergyTail.lean](SlabHeat3D/ThermalEnergyTail.lean) 将轨道能量平方根界分成确定性初态项与未来浴项。后者在任给指数系数下有可选的有限指数矩，对同一浴样本和全部初态同时成立。
+- [PropagatedSource.lean](SlabHeat3D/PropagatedSource.lean) 从原微观积分方程控制同浴、不同初态的轨道。对任意给定初态，端面热源在浴律下可积。其均值至多按初态能量线性增长，故在原 Gibbs 律下平方可积。两初态间的热源差还有一个仅依赖未来浴的可积因子。
+- 尝试限于有限板、有限后续时窗。对同一浴、同一球内的四个初态，[FlowIncrements.lean](SlabHeat3D/FlowIncrements.lean) 将两个源增量之差控制为位移之差和一个二次交叉项。该局部常数允许依赖浴样本，只用于逐路径极限。
+- 代回真实测试后，propagated_bathOnly_score 给出纯浴部分的极限为 Gibbs 律下带号热源与传播热源的配对。完整短窗尚须比较补回漂移后的两个传播增量，并对原初态与原浴取期望。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 196 个声明的公理审计。69 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `fd29225da17626f5f9167cc7ea964e0d5aa1db01bc622dbe92a5b9eb23c7a5f0`。公理输出逐字一致，SHA-256 为 `cacb77b6c3b1bbe84dabedb6f82226f645e117e73bb58c049d4f1f8a091d2bb1`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

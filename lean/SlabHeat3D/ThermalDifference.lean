@@ -85,7 +85,7 @@ private theorem momentum_energy_bound (ν : ℝ) {g ε : ℝ} (hg : 0≤g) (hε 
   have he := Real.le_sqrt_of_sq_le (show |x.2 i|^2 ≤ 4*energy ν g ε x by rw [sq_abs]; nlinarith only [hc,hi,hp,h0])
   rwa [Real.sqrt_mul (by norm_num : 0≤(4:ℝ)),show Real.sqrt 4=2 by rw [show (4:ℝ)=2^2 by norm_num,Real.sqrt_sq (by norm_num : (0:ℝ)≤2)]] at he
 
-private theorem sigma_difference (ν : ℝ) {g ε U : ℝ} (hg : 0≤g) (hε : 0≤ε) (hU : 0≤U)
+theorem sigma_difference (ν : ℝ) {g ε U : ℝ} (hg : 0≤g) (hε : 0≤ε) (hU : 0≤U)
     (x y : Phase n M) (hx : Real.sqrt (energy ν g ε x)≤U) (hy : Real.sqrt (energy ν g ε y)≤U) :
     |sigma x.2-sigma y.2|≤4*area M*U*dist x y := by
   let f (i : Site n M) := x.2 i^2-y.2 i^2

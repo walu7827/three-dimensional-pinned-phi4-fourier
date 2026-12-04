@@ -59,11 +59,14 @@ private theorem gibbs_sqrt_moment {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε
 /-- For any prescribed exponential rate the same measurable envelope bounds
 the square root of the original energy at every time and every |d| ≤ 2.
 The envelope may depend on the rate, the horizon and the fixed slab. -/
-theorem physical_sqrt_energy_exponential {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+private theorem separated_energy_data {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
     (T : ℝ≥0) {p : ℝ} (hp : 0<p) :
     ∃ U : PreparedSample n M → ℝ, Measurable U ∧ (∀ z, 0≤U z) ∧
       Integrable (fun z => Real.exp (p*U z)) (preparedLaw n M ν g ε) ∧
-      ∀ z (d : ℝ), |d|≤2 → ∀ t ∈ Icc 0 (T:ℝ), Real.sqrt (energy ν g ε (microPath ν g ε d z t)) ≤ U z := by
+      (∀ z (d : ℝ), |d|≤2 → ∀ t ∈ Icc 0 (T:ℝ), Real.sqrt (energy ν g ε (microPath ν g ε d z t)) ≤ U z) ∧
+      ∃ A : ℝ, 0≤A ∧ ∃ V : BathSample M → ℝ, Measurable V ∧ (∀ w, 0≤V w) ∧
+        Integrable (fun w => Real.exp (p*V w)) (bathLaw M) ∧
+        ∀ z, U z=A*Real.sqrt (energy ν g ε z.1)+V z.2 := by
   obtain ⟨C,hC,hphys⟩ := physical_oscillation_energy (n:=n) (M:=M) hν hg hε
   let L : ℝ≥0 := T+1
   have hL : 0<(L:ℝ) := by dsimp [L]; positivity
@@ -93,7 +96,7 @@ theorem physical_sqrt_energy_exponential {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤
   have hmR : Measurable R := (meshNoise_measurable (n:=n) (M:=M) h N).norm
   have hmE : Measurable E := (smooth_energy ν g ε).continuous.measurable.comp measurable_fst
   have hm : Measurable U := ((measurable_const.mul hmE.sqrt).add (measurable_const.mul (hmR.pow_const 2))).add measurable_const
-  refine ⟨U,hm,fun z => by dsimp only [U]; positivity,?_,?_⟩
+  refine ⟨U,hm,fun z => by dsimp only [U]; positivity,?_,?_,?_⟩
   · have h1 := gibbs_sqrt_moment (n:=n) (M:=M) hν hg hε (2*p*Real.sqrt D)
     have h2 := meshNoise_exp_square_integrable (n:=n) (M:=M) hν hg hε hh N (by positivity) hβ
     refine ((h1.add h2).const_mul (Real.exp (p*J))).mono' (measurable_const.mul hm).exp.aestronglyMeasurable
@@ -118,6 +121,43 @@ theorem physical_sqrt_energy_exponential {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤
     apply hx.trans_eq
     dsimp only [E,D,A,B,R]
     ring
+
+  · let V := fun w : BathSample M => K*(R (0,w))^2+J
+    have hmV : Measurable V := ((hmR.comp (measurable_const.prodMk measurable_id)).pow_const 2 |>.const_mul K).add_const J
+    have h2 := meshNoise_exp_square_integrable (n:=n) (M:=M) hν hg hε hh N (b:=p*K)
+      (mul_pos hp hK) (lt_trans (by nlinarith only [mul_pos hp hK] : p*K<2*p*K) hβ)
+    letI := gibbs_probability (n:=n) (M:=M) hν hg hε
+    have hy : Measurable (fun w : BathSample M => Real.exp ((p*K)*(R (0,w))^2)) :=
+      (((hmR.comp (measurable_const.prodMk measurable_id)).pow_const 2).const_mul (p*K)).exp
+    have hi := (measurePreserving_snd (μ:=gibbs n M ν g ε) (ν:=bathLaw M)).integrable_comp hy.aestronglyMeasurable |>.mp h2
+    refine ⟨Real.sqrt D,Real.sqrt_nonneg _,V,hmV,fun w => add_nonneg (mul_nonneg hK.le (sq_nonneg _)) hJ,?_,?_⟩
+    · apply (hi.mul_const (Real.exp (p*J))).congr
+      apply ae_of_all; intro w
+      change Real.exp ((p*K)*(R (0,w))^2)*Real.exp (p*J)=Real.exp (p*(K*(R (0,w))^2+J))
+      rw [←Real.exp_add]; congr 1; ring
+    · intro z; change _ = _+(K*(R (0,z.2))^2+J)
+      change Real.sqrt D*Real.sqrt (E z)+K*(R z)^2+J = Real.sqrt D*Real.sqrt (E z)+(K*(R z)^2+J)
+      ring
+
+/-- Fixed-horizon path energy with deterministic initial-state dependence
+and a random term that depends only on the reservoir sample. -/
+theorem physical_conditional_energy {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (T : ℝ≥0) {p : ℝ} (hp : 0<p) :
+    ∃ A : ℝ, 0≤A ∧ ∃ V : BathSample M → ℝ, Measurable V ∧ (∀ w, 0≤V w) ∧
+      Integrable (fun w => Real.exp (p*V w)) (bathLaw M) ∧
+      ∀ (x : Phase n M) w (d : ℝ), |d|≤2 → ∀ t ∈ Icc (0:ℝ) T,
+        Real.sqrt (energy ν g ε (microPath ν g ε d (x,w) t)) ≤ A*Real.sqrt (energy ν g ε x)+V w := by
+  obtain ⟨U,_,_,_,hU,A,hA,V,hm,hV,hi,he⟩ := separated_energy_data (n:=n) (M:=M) hν hg hε T hp
+  exact ⟨A,hA,V,hm,hV,hi,fun x w d hd t ht => (hU (x,w) d hd t ht).trans_eq (he (x,w))⟩
+
+/-- A common measurable majorant on the full prepared space at every physical bias. -/
+theorem physical_sqrt_energy_exponential {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (T : ℝ≥0) {p : ℝ} (hp : 0<p) :
+    ∃ U : PreparedSample n M → ℝ, Measurable U ∧ (∀ z, 0≤U z) ∧
+      Integrable (fun z => Real.exp (p*U z)) (preparedLaw n M ν g ε) ∧
+      ∀ z (d : ℝ), |d|≤2 → ∀ t ∈ Icc 0 (T:ℝ), Real.sqrt (energy ν g ε (microPath ν g ε d z t)) ≤ U z := by
+  obtain ⟨U,hm,h0,hi,hU,_⟩ := separated_energy_data (n:=n) (M:=M) hν hg hε T hp
+  exact ⟨U,hm,h0,hi,hU⟩
 
 end
 end SlabHeat3D

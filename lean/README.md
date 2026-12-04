@@ -47,3 +47,5 @@ lake env lean Audit.lean
 [从短窗纯浴密度到三维原净热的有限时间响应](FIRST_WINDOW_GAUSSIAN.md)给出相应的纸面推导，逐项区分已形式化的步骤和仍待写入 Lean 的高斯密度极限、初态导数及时间积分。
 
 [原浴增量的精确密度](SlabHeat3D/BathKickLaw.lean)与[均方收敛](SlabHeat3D/KickScore.lean)给出带号源 $d\sigma$。[真实出窗律的一阶式](SlabHeat3D/WeakWindow.lean)已适用于全部紧支撑 $C^1$ 测试。
+
+[真实传播热源](SlabHeat3D/PropagatedSource.lean)满足上述纯浴密度的平方可积配对条件。[四条原轨道的增量估计](SlabHeat3D/FlowIncrements.lean)给出比较后续热源在偏置和零偏置短窗上的漂移校正所需的路径控制。

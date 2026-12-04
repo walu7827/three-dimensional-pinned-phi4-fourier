@@ -234,5 +234,23 @@ theorem physical_kick_mean_square (hn : 0<n) {d : ℝ} (hd : |d|≤2) :
     simpa only [sub_self,zero_pow (by norm_num : 2≠0)] using ((physical_kick_quotient_tendsto hd x).sub (tendsto_const_nhds (x:=d*sigma x.2))).pow 2
 
 
+
+omit hν hg hε in
+/-- Each surface quadratic term is taken once, so the absolute signed source
+is at most the total energy on slabs with distinct left and right faces. -/
+theorem physical_sigma_energy_le (hn : 0<n) (ν : ℝ) {g ε : ℝ} (hg : 0≤g) (hε : 0≤ε) (x : Phase n M) :
+    |sigma x.2| ≤ energy ν g ε x := by
+  let L := ∑ i : Face M,(x.2 (left i))^2
+  let R := ∑ i : Face M,(x.2 (right i))^2
+  have hl : 0≤L := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hr : 0≤R := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hs : sigma x.2=(L-R)/2 := by simp [sigma,L,R,Finset.sum_sub_distrib]
+  have he := faceSquares_energy hn ν hg hε x
+  have hsum : faceSquares x=L+R := by
+    unfold faceSquares; rw [Fintype.sum_prod_type,Fintype.sum_bool]
+    simp [heatSite,L,R,add_comm]
+  rw [hsum] at he; rw [hs,abs_le]; constructor <;> linarith
+
+
 end
 end SlabHeat3D

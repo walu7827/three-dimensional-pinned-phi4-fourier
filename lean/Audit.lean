@@ -189,3 +189,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_bathOnly_integral
 #print axioms SlabHeat3D.physical_bathOnly_weak_score
 #print axioms SlabHeat3D.physical_prepared_weak_score
+#print axioms SlabHeat3D.physical_conditional_energy
+#print axioms SlabHeat3D.physical_sigma_energy_le
+#print axioms SlabHeat3D.physical_initial_stability
+#print axioms SlabHeat3D.conditional_source_bound
+#print axioms SlabHeat3D.conditional_source_initial_lipschitz
+#print axioms SlabHeat3D.propagated_source_control
+#print axioms SlabHeat3D.propagated_bathOnly_score
+#print axioms SlabHeat3D.microscopic_source_four_points
