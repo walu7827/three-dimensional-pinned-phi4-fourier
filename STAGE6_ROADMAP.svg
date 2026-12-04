@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R142　极晚截断已有界，浴面与内层可直接比较。</text>
-<text x="57" y="380" font-size="21" font-weight="600">剩余的是穿板窗到极晚截断之间，穿过同一截面的净热差。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R143　随机穿板记录中的二次观测已排除，截面首个力插入可计算。</text>
+<text x="57" y="380" font-size="21" font-weight="600">待估的是深部高阶稳态响应对这段截面净热的贡献。</text>
 </svg>

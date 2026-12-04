@@ -1,0 +1,260 @@
+[
+  {
+    "multi": {
+      "crossings_per_block": 2,
+      "independent_blocks": 4,
+      "knots": 5,
+      "additive_held_out_gain": [
+        0.08285702831420456,
+        0.010912893280950794
+      ],
+      "endpoint_only_held_out_gain": [
+        0.015132563323388809,
+        0.006061646079649198
+      ]
+    },
+    "n": 3,
+    "M": 2,
+    "epsilon": 0.5773502691896257,
+    "seed": 143032,
+    "paths": 3072,
+    "training_paths": 1536,
+    "steps": [
+      0.0625,
+      0.125
+    ],
+    "cut": 1,
+    "rows": [
+      {
+        "R": 1,
+        "max_feature_correlation": 0.24734896393437805,
+        "held_out_risk_gain": [
+          0.15314807393382043,
+          0.014219633648704127
+        ],
+        "held_out_terminal_only": [
+          0.16174481577384325,
+          0.013784418923075317
+        ],
+        "score_second_moment": [
+          0.4879635017828143,
+          0.013841479517334944
+        ],
+        "segment_heat_variance": [
+          0.12556318308999395,
+          0.003421637022246566
+        ],
+        "coarse_minus_fine_heat_square": [
+          0.0009703839103442543,
+          0.00040100087779955954
+        ],
+        "coarse_minus_fine_score_square": [
+          -0.003107158222478421,
+          0.0023313530676726717
+        ],
+        "cut_balance_rms": 0.002242566524503213,
+        "coarse_cut_balance_rms": 0.00910217285077991
+      },
+      {
+        "R": 4,
+        "max_feature_correlation": 0.09839877825524564,
+        "held_out_risk_gain": [
+          0.03438109171242539,
+          0.00912975704323877
+        ],
+        "held_out_terminal_only": [
+          0.03920092217280061,
+          0.008925622264998224
+        ],
+        "score_second_moment": [
+          0.5198497999571933,
+          0.01452963828879814
+        ],
+        "segment_heat_variance": [
+          0.07951651582112752,
+          0.0021907970243948034
+        ],
+        "coarse_minus_fine_heat_square": [
+          0.0017958080110711486,
+          0.00033441690051994586
+        ],
+        "coarse_minus_fine_score_square": [
+          -0.002396365771351098,
+          0.0024426635073651515
+        ],
+        "cut_balance_rms": 0.0018911520050927761,
+        "coarse_cut_balance_rms": 0.007699268297248528
+      },
+      {
+        "R": 8,
+        "max_feature_correlation": 0.09271019719495416,
+        "held_out_risk_gain": [
+          0.011988356472820394,
+          0.005912980961550973
+        ],
+        "held_out_terminal_only": [
+          0.015122728423672438,
+          0.005675195463846708
+        ],
+        "score_second_moment": [
+          0.510210024451429,
+          0.0146036966861742
+        ],
+        "segment_heat_variance": [
+          0.07756165818187746,
+          0.0020468039756432093
+        ],
+        "coarse_minus_fine_heat_square": [
+          0.0015963967533104372,
+          0.00040970058424549317
+        ],
+        "coarse_minus_fine_score_square": [
+          -0.002608877983654237,
+          0.002518798487047231
+        ],
+        "cut_balance_rms": 0.0018312166115613251,
+        "coarse_cut_balance_rms": 0.007467781183763457
+      }
+    ],
+    "endpoint_features": [
+      "mirror differences of q^2",
+      "p^2",
+      "qp",
+      "bond pq",
+      "cut qp",
+      "p^4-6p^2+3",
+      "q(p^3-3p)"
+    ],
+    "time_mesh": "t=n R U, U uniformly in {8,...,16}/8",
+    "stats": "mean and one independent-path standard error"
+  },
+  {
+    "multi": {
+      "crossings_per_block": 2,
+      "independent_blocks": 4,
+      "knots": 5,
+      "additive_held_out_gain": [
+        0.0387065371916808,
+        0.00803671765954297
+      ],
+      "endpoint_only_held_out_gain": [
+        0.01584695451778381,
+        0.004990799276407518
+      ]
+    },
+    "n": 5,
+    "M": 3,
+    "epsilon": 0.4472135954999579,
+    "seed": 143053,
+    "paths": 3072,
+    "training_paths": 1536,
+    "steps": [
+      0.0625,
+      0.125
+    ],
+    "cut": 2,
+    "rows": [
+      {
+        "R": 1,
+        "max_feature_correlation": 0.15402930819386068,
+        "held_out_risk_gain": [
+          0.10852863352567,
+          0.011281756336459113
+        ],
+        "held_out_terminal_only": [
+          0.10830065123329329,
+          0.011276177375415785
+        ],
+        "score_second_moment": [
+          0.5055573233438825,
+          0.014478263075225657
+        ],
+        "segment_heat_variance": [
+          0.0969278759323879,
+          0.0026081947148145334
+        ],
+        "coarse_minus_fine_heat_square": [
+          0.0012534534414271735,
+          0.0003126011218467207
+        ],
+        "coarse_minus_fine_score_square": [
+          -0.0014372533480135046,
+          0.002354398643038009
+        ],
+        "cut_balance_rms": 0.0021770382108237756,
+        "coarse_cut_balance_rms": 0.008804752457112722
+      },
+      {
+        "R": 4,
+        "max_feature_correlation": 0.1252380246130812,
+        "held_out_risk_gain": [
+          0.01427077955463217,
+          0.005793060667118323
+        ],
+        "held_out_terminal_only": [
+          0.014950710697471226,
+          0.005744382612514655
+        ],
+        "score_second_moment": [
+          0.4702634828746451,
+          0.012567917901247196
+        ],
+        "segment_heat_variance": [
+          0.06491894451791945,
+          0.001741190057619434
+        ],
+        "coarse_minus_fine_heat_square": [
+          0.0011449463462267237,
+          0.000320414949532191
+        ],
+        "coarse_minus_fine_score_square": [
+          -0.002854594002123271,
+          0.002341118884984974
+        ],
+        "cut_balance_rms": 0.0018091810705587266,
+        "coarse_cut_balance_rms": 0.0073328396596740245
+      },
+      {
+        "R": 8,
+        "max_feature_correlation": 0.1283993412905254,
+        "held_out_risk_gain": [
+          0.00636751400978831,
+          0.005897799453512211
+        ],
+        "held_out_terminal_only": [
+          0.007372708973474087,
+          0.005679257202766151
+        ],
+        "score_second_moment": [
+          0.46987684968781007,
+          0.012325362805424477
+        ],
+        "segment_heat_variance": [
+          0.06233299326241167,
+          0.0016505055905373816
+        ],
+        "coarse_minus_fine_heat_square": [
+          0.0008617303536956686,
+          0.00047703875031891344
+        ],
+        "coarse_minus_fine_score_square": [
+          -0.00459022417066615,
+          0.0025069587165514593
+        ],
+        "cut_balance_rms": 0.0017141827083387848,
+        "coarse_cut_balance_rms": 0.006902845587838723
+      }
+    ],
+    "endpoint_features": [
+      "mirror differences of q^2",
+      "p^2",
+      "qp",
+      "bond pq",
+      "cut qp",
+      "p^4-6p^2+3",
+      "q(p^3-3p)"
+    ],
+    "time_mesh": "t=n R U, U uniformly in {8,...,16}/8",
+    "stats": "mean and one independent-path standard error"
+  }
+]
