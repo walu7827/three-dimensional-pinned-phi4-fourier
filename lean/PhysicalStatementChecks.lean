@@ -2918,3 +2918,55 @@ example (hb : L+1≤b) (hc : max 0 (degreeExponent ν g)≤C)
           ∑ d,‖y d‖^2 :=
   low_appell_projection hν hg he hs (Nat.lt_succ_self L) hb hc small y hy
 end
+
+-- R20 (173) in the full R21 §2 degree range.
+section
+open scoped ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    {L b : ℕ} {C : ℝ}
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "γ" => gibbs n M ν g ε
+local notation "Ph" => Phase n M
+local notation "X" => Fin (L+1) → J
+local notation "R" => Real.exp (C*((b:ℝ)+1)^4)
+
+example : Submodule.span ℂ (Set.range (fun a : DegreeIndex J L => fun x =>
+    (normalizedAppell U γ a x:ℂ)))=phasePolys n M L := by
+  letI := gibbs_probability (n:=n) (M:=M) hν hg he
+  exact appell_span_phase_polys U γ U⁻¹ (physical_energy_root_inverse hν hg he hs).1
+
+example (H K : (Fin 0 → J) → ℂ) :
+    energyAppellTensor U γ K=energyTop U K ∧
+    (∫ x,conj (energyTop U H x)*energyTop U K x ∂γ)=∑ a,conj (H a)*K a := by
+  letI := gibbs_probability (n:=n) (M:=M) hν hg he
+  exact ⟨(constant_appell_grade U γ K).1,constant_grade_pair U γ H K⟩
+
+example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) :
+    ∃! f : Ph → ℂ,(f-(fun x => ∑ a,((∏ i,energyChart U x (a i):ℝ):ℂ)*K a)) ∈
+      phasePolys n M L ∧ ∀ p ∈ phasePolys n M L,
+        Integrable (fun x => conj (p x)*f x) γ ∧ (∫ x,conj (p x)*f x ∂γ)=0 :=
+  (orthogonal_degree_norm hν hg he hs hb hc small K hk).1
+
+example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) {f : Ph → ℂ}
+    (hf : IsGibbsGrade U γ K f) :
+    Real.sqrt ((∫ x,‖(∑ a,(energyAppell U γ a x:ℂ)*K a)-f x‖^2 ∂γ)/slabVolume n M)≤
+      ε*R*Real.sqrt ((∑ a,‖K a‖^2)/slabVolume n M) :=
+  ((orthogonal_degree_norm hν hg he hs hb hc small K hk).2 f hf).2
+
+example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
+    ∃ A : (X → ℂ) →ₗ[ℂ] (X → ℂ),
+      (∀ K p t,A K (slotPerm p t)=A K t) ∧
+      (∀ H K f g',IsGibbsGrade U γ H f → IsGibbsGrade U γ K g' →
+        Integrable (fun x => conj (f x)*g' x) γ ∧
+        (∫ x,conj (f x)*g' x ∂γ)=((L+1).factorial:ℂ)*∑ a,conj (H a)*A K a) ∧
+      ∀ K,(∀ p t,K (slotPerm p t)=K t) →
+        (∑ a,‖A K a-K a‖^2)≤(ε*R)^2*∑ a,‖K a‖^2 ∧
+        (∑ a,‖A K a-K a-(ε:ℂ)*topFirstAction hν hg he hs K a‖^2)≤
+          (ε^2*R)^2*∑ a,‖K a‖^2 :=
+  orthogonal_degree_gram hν hg he hs hb hc small
+end

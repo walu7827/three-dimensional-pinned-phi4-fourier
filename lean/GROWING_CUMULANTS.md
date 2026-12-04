@@ -460,8 +460,64 @@ $$
 真实 Gibbs 积分为零，并验证各项可积。取 $L=j-1$ 时，一次减去这组低阶系数，
 残差与从常数到 $j-1$ 阶的每个 Appell 测试正交。
 
-**第 4 步余项。** 还须核对这些测试张成全部低阶多项式及最高项，接回 $O_j$ 与
-(173) 的函数范数和正交 Gram。再按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28)
-与 [R20 (174)](../ROUND20_TRUE_ENDPOINT.md#L28) 识别谐端四点插入、选腿因子
-$-3\sum_{r<l}\mathsf D_{rl}$ 和低阶投影的二阶误差。生成元分部、(175)–(176)、
-增长阶代入和①的穿越极限仍待验证。
+## R20 (173) 已在 R21 第 4 步的增长阶范围内验证
+
+[原文定义和式 (173)](../ROUND20_TRUE_ENDPOINT.md#L15-L26)要求与全部低阶多项式正交。
+[相空间多项式](SlabHeat3D/PhaseFiltration.lean)取原位置和动量上所有次数不超过 $L$
+的实多项式的复线性张成，含常数和两种奇偶。实多项式沿用项目的
+[ParityPolynomial](SlabHeat3D/PolynomialLayers.lean)，允许任意实线性因子。
+能量坐标可逆，所以每个因子都能按能量坐标展开。
+
+**最高项与张成。** 按 [R15 第三节](../ROUND15_SIXTH_WINDOW.md#L57-L65)，
+生成式乘回分母恰为指数。对 $j$ 个带标签的位置取系数，只有取全体标签时保留
+$j$ 次项，分母的常数项为一。其余子集均严格降阶。
+[最高项](SlabHeat3D/AppellLeading.lean)和[双向张成](SlabHeat3D/AppellFiltration.lean)
+还核对了子集重编号与非零的平方根阶乘。因而上面的全部低阶 Appell 测试张成
+原相空间的整个低阶多项式空间。
+
+**真实正交分阶。** [IsGibbsGrade](SlabHeat3D/GibbsPolynomialGrade.lean)直接要求
+$f-K:x^{\otimes j}$ 属于次数至多 $j-1$ 的空间，且对其中每个复多项式 $p$，
+$\overline p f$ 在真实 Gibbs 律下可积且积分为零。
+[投影残差](SlabHeat3D/AppellGradeIdentification.lean)满足这两个条件。
+任意两个解的差是低阶多项式，可用自身作测试。其模平方积分为零，连续性和
+Gibbs 密度严格为正给出逐点唯一。下文用 $O_jK$ 记这一唯一函数。
+[常数阶](SlabHeat3D/ConstantGibbsGrade.lean)直接核对生成式、指定常数和配对。
+
+**函数范数。** 采用 [R12 的星号范数](../ROUND12_TRUE_QUADRATIC.md#L17)
+$\|f\|_*^2=V^{-1}\int |f|^2\,d\mu$ 和 $|K|_V^2=V^{-1}\sum_a |K_a|^2$。
+[真实低阶多项式的均方](SlabHeat3D/ComplexAppellPair.lean)至多为系数平方和的两倍。
+令 $E_j=\exp(D(j+1)^2)$，其中 $D$ 是上面的端点差指数常数。
+将 $y=\sqrt{j!}K$ 代回投影后，[实际误差](SlabHeat3D/GibbsGradePower.lean)满足
+$$
+ \|(\mathcal A_j-O_j)K\|_*^2
+ \le 8 j!\,(\epsilon E_j)^2 |K|_V^2.
+$$
+这里没有用尺寸吸收阶乘。Lean 用 $j!\le\exp((j+1)^2)$ 支付这一费用。
+
+**正交 Gram。** 令 $P$ 表示全部低阶，$Q$ 表示第 $j$ 阶，$G$ 是上述归一 Gram。
+[同一个线性算子](SlabHeat3D/ProjectedGramMap.lean)
+$$
+ M_j=G_{QQ}-G_{QP}G_{PP}^{-1}G_{PQ}
+$$
+保持复对称张量空间。[内积恒等式](SlabHeat3D/ProjectedGramPair.lean)使用左槽共轭，
+正交性消去左槽的低阶修正，恢复两侧平方根阶乘后恰得
+$\langle O_jH,O_jK\rangle_\mu=j!\langle H,M_jK\rangle$。
+[两个异阶块](SlabHeat3D/TopGramEstimates.lean)在谐端均为零，因此投影项的
+算子范数至多 $2(\epsilon E_j)^2$。由小量条件和第 3 步的整块估计，
+[正交 Gram 的两项误差](SlabHeat3D/ProjectedGramBounds.lean)满足
+$$
+ \|M_j-I\|\le 2\epsilon E_j,\qquad
+ \|M_j-I-\epsilon\mathcal H_{jj}\|\le 2\epsilon^2(E_j+2E_j^2).
+$$
+
+**统一结论。** [orthogonal_degree_norm 和 orthogonal_degree_gram](SlabHeat3D/OrthogonalDegreeBudget.lean)
+取 $C\ge2\,\mathrm{gradeExponent}(\nu,g)$，在原条件
+$\epsilon R\le1/10,\ R=\exp(C(J+1)^4)$ 下对每个 $1\le j\le J$ 给出唯一的
+$O_jK$、(173) 两个误差界 $\epsilon R$ 及上述未化简一阶项的余项界 $\epsilon^2 R$。
+这也覆盖零耦合。对每一个固定次数，原文所需的小耦合范围随即得到。
+
+**第 4 步仍缺什么。** $\mathcal H_{jj}$ 仍是第 3 步的谐端插入和。
+下一步按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 和 [R20 (174)](../ROUND20_TRUE_ENDPOINT.md#L28)
+识别二点和更高块的一阶消去、四点块及选腿因子，证明
+$\mathcal H_{jj}=-3\sum_{r<l}\mathsf D_{rl}$。还须接合动量反演和镜像相容性、
+生成元分部、(175)–(176)、增长阶代入与①的穿越极限。
