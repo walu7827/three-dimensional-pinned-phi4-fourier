@@ -321,3 +321,16 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_transit_source_cost
 #print axioms SlabHeat3D.physical_transit_pair
 #print axioms SlabHeat3D.physical_transit_triangle
+#print axioms SlabHeat3D.integrated_prefix_triangle
+#print axioms SlabHeat3D.slab_drift_energy_exponential
+#print axioms SlabHeat3D.temperate_energy_lipschitz
+#print axioms SlabHeat3D.physical_transit_lag_sample
+#print axioms SlabHeat3D.physical_transit_lag_control
+#print axioms SlabHeat3D.physical_transit_prefix_bound
+#print axioms SlabHeat3D.physical_transit_preparation_cost
+#print axioms SlabHeat3D.physical_transit_residual_cost
+#print axioms SlabHeat3D.physical_trial_drift_envelope
+#print axioms SlabHeat3D.physical_trial_weighted_drift
+#print axioms SlabHeat3D.physical_trial_drift_mean_square
+#print axioms SlabHeat3D.physical_frozen_bath_pair_law
+#print axioms SlabHeat3D.physical_frozen_kick_pointwise

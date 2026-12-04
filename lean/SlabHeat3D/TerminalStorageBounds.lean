@@ -33,14 +33,13 @@ private theorem phase_norm_on_energy_ball {ν g ε U : ℝ} (hν : 0<ν) (hg : 0
   · rw [mul_div_right_comm,add_mul]; exact le_add_of_nonneg_right (by positivity)
   · rw [add_mul]; exact le_add_of_nonneg_left (by positivity)
 
-/-- A finite-slab bound for variations of the actual polynomial plane energy.
-Only this local comparison may depend on slab size and the plane. -/
-theorem planeStorage_energy_lipschitz {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (j : Fin n) :
+/-- On energy-bounded sets every temperate smooth phase observable has a
+Lipschitz constant with an explicit exponential envelope in the energy radius. -/
+theorem temperate_energy_lipschitz {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    {W : Phase n M → ℝ} (hf : Function.HasTemperateGrowth W) :
     ∃ C b : ℝ, 0≤C ∧ 0≤b ∧ ∀ U : ℝ, 0≤U → ∀ x y : Phase n M,
       Real.sqrt (energy ν g ε x)≤U → Real.sqrt (energy ν g ε y)≤U →
-      |planeStorage ν g ε j x-planeStorage ν g ε j y| ≤ C*Real.exp (b*U)*dist x y := by
-  let W := planeStorage (M:=M) ν g ε j
-  have hf := planeStorage_temperate (M:=M) ν g ε j
+      |W x-W y| ≤ C*Real.exp (b*U)*dist x y := by
   obtain ⟨k,C,hC,h⟩ := hf.norm_iteratedFDeriv_le_uniform 1
   let K := Real.sqrt 2/ν+Real.sqrt 2
   have hK : 0≤K := by dsimp [K]; positivity
@@ -64,6 +63,14 @@ theorem planeStorage_energy_lipschitz {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) 
   have H := (convex_closedBall (0 : Phase n M) (K*U)).norm_image_sub_le_of_norm_fderiv_le
     (fun z _ => hf.1.differentiable (by simp) z) hd (mem y hy) (mem x hx)
   simpa only [Real.norm_eq_abs,dist_eq_norm] using H
+
+/-- A finite-slab bound for variations of the actual polynomial plane energy.
+Only this local comparison may depend on slab size and the plane. -/
+theorem planeStorage_energy_lipschitz {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (j : Fin n) :
+    ∃ C b : ℝ, 0≤C ∧ 0≤b ∧ ∀ U : ℝ, 0≤U → ∀ x y : Phase n M,
+      Real.sqrt (energy ν g ε x)≤U → Real.sqrt (energy ν g ε y)≤U →
+      |planeStorage ν g ε j x-planeStorage ν g ε j y| ≤ C*Real.exp (b*U)*dist x y := by
+  exact temperate_energy_lipschitz hν hg hε (planeStorage_temperate ν g ε j)
 
 end
 end SlabHeat3D

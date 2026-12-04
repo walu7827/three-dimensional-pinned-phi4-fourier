@@ -89,6 +89,30 @@ private theorem read_kick {h : ℝ≥0} (hh : 0<h) (d : ℝ) (z : PreparedSample
     zero_add,Real.toNNReal_zero,Real.toNNReal_coe]
   split_ifs <;> field_simp [hne] <;> ring
 
+/-- The true initial phase and pure-bath endpoint jointly have the law
+of a Gibbs state and that same state shifted by a fixed standard normal
+reservoir vector scaled by √h. In particular the initial weight is retained. -/
+theorem physical_frozen_bath_pair_law {h : ℝ≥0} (hh : 0<h) (d : ℝ) :
+    let F := fun v : Phase n M × (BathPort M → ℝ) =>
+      (v.1,v.1+Real.sqrt (h:ℝ) • scaledPortKick (portAmp d) v.2)
+    HasLaw (fun z : PreparedSample n M => (z.1,bathOnlyState d z h))
+      (((G).prod (reservoirNormals M)).map F) P := by
+  let F := fun v : Phase n M × (BathPort M → ℝ) =>
+    (v.1,v.1+Real.sqrt (h:ℝ) • scaledPortKick (portAmp d) v.2)
+  have hm : Measurable F := measurable_fst.prodMk (measurable_fst.add
+    (measurable_const.smul ((scaledKick_cont (portAmp d)).measurable.comp measurable_snd)))
+  have hf : HasLaw F (((G).prod (reservoirNormals M)).map F) ((G).prod (reservoirNormals M)) :=
+    ⟨hm.aemeasurable,rfl⟩
+  have hl := prepared_reservoir_cell_law hν hg hε 0 hh
+    ((preparedState_progMeasurable (n:=n) (M:=M) hν hg hε 0).stronglyAdapted.adapted 0)
+    (preparedState_initial_law hν hg hε 0)
+  apply (hf.comp hl).congr
+  apply ae_of_all; intro z
+  simp only [Function.comp_def,F,preparedState_zero hν hg hε,read_kick hh]
+  congr 2
+  ext j <;> simp only [scaledPortKick,Prod.smul_fst,Prod.smul_snd,Pi.smul_apply,Pi.zero_apply,smul_eq_mul,mul_zero]
+  split_ifs <;> ring
+
 /-- Exact reweighting of the original Gibbs law for a finite reservoir-only
 window and every nonnegative measurable test. -/
 theorem physical_bathOnly_reweight {h : ℝ≥0} (hh : 0<h) (hn : 0<n) (d : ℝ)

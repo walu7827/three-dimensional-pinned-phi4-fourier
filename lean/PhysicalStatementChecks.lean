@@ -82,4 +82,22 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
       (∫ x,B x*(∫ w,B (microPath ν g ε 0 (x,w) ((n:ℝ)*r)) ∂bathLaw M) ∂gibbs n M ν g ε) :=
   (physical_transit_triangle hν hg hε hn (M:=M) hs).1
 
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hn : 0<n)
+    (f : Phase n M → ℝ) (hm : Measurable f) (hf : MemLp f 2 (gibbs n M ν g ε)) {s : ℝ≥0} (hs : 0<s) :
+    let G := gibbs n M ν g ε
+    let c := fun r : ℝ => ∫ x, (Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2)*
+      (∫ w,f (microPath ν g ε 0 (x,w) ((n:ℝ)*r)) ∂bathLaw M) ∂G
+    |(s:ℝ)⁻¹*(∫ r in (0:ℝ)..s,c r)|≤Real.sqrt (∫ x,f x^2 ∂G)/Real.sqrt (s:ℝ) ∧
+      |∫ r in (0:ℝ)..s,(1-r/(s:ℝ))*c r|≤(2/3)*Real.sqrt (s:ℝ)*Real.sqrt (∫ x,f x^2 ∂G) :=
+  ⟨physical_transit_preparation_cost hν hg hε hn hm hf hs,
+    physical_transit_residual_cost hν hg hε hn hm hf hs⟩
+
+example {n M : ℕ} [NeZero M] {ν g ε d : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hd : |d|≤2)
+    {f : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f) :
+    Filter.Tendsto (fun t : ℝ => ∫ z,((f (microPath ν g ε d z t)-
+      f (z.1+(actualDrive d z t-actualDrive d z 0)))/t-
+      fderiv ℝ f z.1 (slabDrift ν g ε z.1))^2 ∂preparedLaw n M ν g ε)
+      (nhdsWithin (0:ℝ) (Ioi 0)) (nhds 0) :=
+  physical_trial_drift_mean_square hν hg hε hf hd
+
 end

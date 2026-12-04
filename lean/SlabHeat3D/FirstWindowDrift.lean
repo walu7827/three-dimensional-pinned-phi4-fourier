@@ -67,12 +67,10 @@ theorem physical_first_drift_variation (d : ℝ) (z : PreparedSample n M) {f : P
   rw [←eq]
 
 
-/-- The original microscopic drift has a common integrable envelope on a fixed
-time interval, for every pair of nonnegative face temperatures. -/
-theorem physical_drift_L2_envelope (T : ℝ≥0) :
-    ∃ B : PreparedSample n M → ℝ, MemLp B 2 (preparedLaw n M ν g ε) ∧ (∀ z,0≤B z) ∧
-      ∀ z (d : ℝ), |d|≤2 → ∀ t ∈ Icc (0:ℝ) T, ‖slabDrift ν g ε (microPath ν g ε d z t)‖ ≤ B z := by
-  obtain ⟨U,hm,hu,hi,hU⟩ := physical_sqrt_energy_exponential (n:=n) (M:=M) hν hg hε T (p:=4) (by norm_num)
+/-- Pointwise control of the entire deterministic drift on energy sublevels. -/
+theorem slab_drift_energy_exponential :
+    ∃ K : ℝ, 0≤K ∧ ∀ U : ℝ, 0≤U → ∀ x : Phase n M, Real.sqrt (energy ν g ε x)≤U →
+      ‖slabDrift ν g ε x‖≤K*Real.exp (2*U) := by
   let A := ‖harmonicSlabDrift (n:=n) (M:=M) ν g‖
   let a := 6*Real.sqrt ε
   let C := max (Real.sqrt 2/ν) (Real.sqrt 2)
@@ -80,6 +78,41 @@ theorem physical_drift_L2_envelope (T : ℝ≥0) :
   let K := L + (A+a)*C
   have hC : 0≤C := (Real.sqrt_nonneg _).trans (le_max_right ..)
   have hK : 0≤K := by dsimp [K,L,A,a]; positivity
+  refine ⟨K,hK,?_⟩
+  intro U hU x hx
+  have he : energy ν g ε x ≤ U^2 := (Real.sqrt_le_iff.mp hx).2
+  have hp := phase_norm_of_energy_le hν hg hε he
+  have hv : ‖x‖ ≤ C*U := by
+    rw [Real.sqrt_mul (by norm_num : (0:ℝ)≤2),Real.sqrt_sq hU] at hp
+    rw [show C*U = max (Real.sqrt 2*U/ν) (Real.sqrt 2*U) by
+      dsimp only [C]; rw [max_mul_of_nonneg _ _ hU]; congr 1; ring]
+    exact hp
+  have hzero : Real.sqrt (energy ν g ε (0 : Phase n M))≤U := by simpa [energy,hamiltonian,potential] using hU
+  have hb := slabDrift_secant_le ν hg hε hU x 0 hx hzero
+  rw [dist_zero_right,dist_eq_norm] at hb
+  have hb' : ‖slabDrift ν g ε x‖ ≤ L+(A+a*U)*‖x‖ := by
+    linarith [norm_sub_norm_le (slabDrift ν g ε x) (slabDrift ν g ε 0)]
+  let V := Real.exp (U)
+  have h1 : 1≤V := Real.one_le_exp hU
+  have h2 : U ≤ V := (by linarith [Real.add_one_le_exp (U)] : U ≤ Real.exp (U))
+  have hA : A≤A*V := le_mul_of_one_le_right (norm_nonneg _) h1
+  have ha : 0≤a := by dsimp [a]; positivity
+  have h3 : A+a*U ≤ (A+a)*V := by nlinarith only [hA,mul_le_mul_of_nonneg_left h2 ha]
+  have h4 : ‖x‖ ≤ C*V := hv.trans (mul_le_mul_of_nonneg_left h2 hC)
+  have h5 := mul_le_mul h3 h4 (norm_nonneg x) (by dsimp [A,a,V]; positivity)
+  have hvv : 1≤V*V := one_le_mul_of_one_le_of_one_le h1 h1
+  have h6 := le_mul_of_one_le_right (show 0≤L from norm_nonneg _) hvv
+  change ‖slabDrift ν g ε x‖ ≤ K*Real.exp (2*U)
+  rw [two_mul,Real.exp_add]; change ‖_‖ ≤ K*(V*V)
+  dsimp only [K]; nlinarith only [hb',h5,h6]
+
+/-- The original microscopic drift has a common integrable envelope on a fixed
+time interval, for every pair of nonnegative face temperatures. -/
+theorem physical_drift_L2_envelope (T : ℝ≥0) :
+    ∃ B : PreparedSample n M → ℝ, MemLp B 2 (preparedLaw n M ν g ε) ∧ (∀ z,0≤B z) ∧
+      ∀ z (d : ℝ), |d|≤2 → ∀ t ∈ Icc (0:ℝ) T, ‖slabDrift ν g ε (microPath ν g ε d z t)‖ ≤ B z := by
+  obtain ⟨U,hm,hu,hi,hU⟩ := physical_sqrt_energy_exponential (n:=n) (M:=M) hν hg hε T (p:=4) (by norm_num)
+  obtain ⟨K,hK,hh⟩ := slab_drift_energy_exponential (n:=n) (M:=M) hν hg hε
   have hL2 : MemLp (fun z => K*Real.exp (2*U z)) 2 (preparedLaw n M ν g ε) := by
     apply (memLp_two_iff_integrable_sq (((hm.const_mul 2).exp.const_mul K).aestronglyMeasurable)).mpr
     apply (hi.const_mul (K^2)).congr; apply ae_of_all; intro z
@@ -87,35 +120,7 @@ theorem physical_drift_L2_envelope (T : ℝ≥0) :
     rw [mul_pow,←Real.exp_nat_mul]; push_cast; congr 2; ring
   refine ⟨fun z => K*Real.exp (2*U z),hL2,fun z => mul_nonneg hK (Real.exp_pos _).le,?_⟩
   intro z d hd t ht
-  let x := microPath ν g ε d z t
-  have hx := hU z d hd t ht
-  have he : energy ν g ε x ≤ U z^2 := (Real.sqrt_le_iff.mp hx).2
-  have hp := phase_norm_of_energy_le hν hg hε he
-  have hv : ‖x‖ ≤ C*U z := by
-    rw [Real.sqrt_mul (by norm_num : (0:ℝ)≤2),Real.sqrt_sq (hu z)] at hp
-    rw [show C*U z = max (Real.sqrt 2*U z/ν) (Real.sqrt 2*U z) by
-      dsimp only [C]; rw [max_mul_of_nonneg _ _ (hu z)]; congr 1; ring]
-    exact hp
-  have hzero : Real.sqrt (energy ν g ε (0 : Phase n M))≤U z := by simpa [energy,hamiltonian,potential] using hu z
-  have hb := slabDrift_secant_le ν hg hε (hu z) x 0 hx hzero
-  rw [dist_zero_right,dist_eq_norm] at hb
-  have hb' : ‖slabDrift ν g ε x‖ ≤ L+(A+a*U z)*‖x‖ := by
-    linarith [norm_sub_norm_le (slabDrift ν g ε x) (slabDrift ν g ε 0)]
-  let V := Real.exp (U z)
-  have h1 : 1≤V := Real.one_le_exp (hu z)
-  have h2 : U z ≤ V := (by linarith [Real.add_one_le_exp (U z)] : U z ≤ Real.exp (U z))
-  have hA : A≤A*V := le_mul_of_one_le_right (norm_nonneg _) h1
-  have ha : 0≤a := by dsimp [a]; positivity
-  have h3 : A+a*U z ≤ (A+a)*V := by nlinarith only [hA,mul_le_mul_of_nonneg_left h2 ha]
-  have h4 : ‖x‖ ≤ C*V := hv.trans (mul_le_mul_of_nonneg_left h2 hC)
-  have h5 := mul_le_mul h3 h4 (norm_nonneg x) (by dsimp [A,a,V]; positivity)
-  have hvv : 1≤V*V := one_le_mul_of_one_le_of_one_le h1 h1
-  have h6 := le_mul_of_one_le_right (show 0≤L from norm_nonneg _) hvv
-  change ‖slabDrift ν g ε x‖ ≤ K*Real.exp (2*U z)
-  rw [two_mul,Real.exp_add]; change ‖_‖ ≤ K*(V*V)
-  dsimp only [K]; nlinarith only [hb',h5,h6]
-
-
+  exact hh (U z) (hu z) _ (hU z d hd t ht)
 
 theorem physical_drift_envelope (T : ℝ≥0) :
     ∃ B : PreparedSample n M → ℝ, Integrable B (preparedLaw n M ν g ε) ∧ (∀ z,0≤B z) ∧
