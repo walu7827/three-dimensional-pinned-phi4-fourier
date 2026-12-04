@@ -691,3 +691,89 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : Smal
     lt_trans (by positivity) (e x y hu)
 
 end
+
+section
+open SlabHeat3D.Dispersion Filter
+open scoped Topology
+
+example {z : RealTriple} (hc : Corner z) (y : Direction) :
+    freeAngles z (freeInverse z y)=y :=
+  (free_coordinates hc).2 y
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ inv : ChartPoint → ChartPoint,
+      (∀ᶠ q in 𝓝 (((m,v),z) : AngularPoint), toAngles z inv (fromAngles z q)=q) ∧
+      ∀ᶠ l in 𝓝 ((((m,v),0),0) : LocalPoint), ∀ t : ℝ,
+        Complex.exp (((-t*phase l.1.1.1 l.1.1.2 (toAngles z inv l).2 : ℝ):ℂ)*Complex.I)=
+          Complex.exp (((t*l.2^2 : ℝ):ℂ)*Complex.I)*
+          Complex.exp (((-t*planar z l.1 : ℝ):ℂ)*Complex.I) := by
+  obtain ⟨inv,_,_,_,_,back,fwd⟩ := angular_chart hm hs hr
+  refine ⟨inv,back,?_⟩
+  filter_upwards [fwd] with l h t
+  simpa [planarWave] using angular_wave_factor h.2.2 t (fun _ => 1)
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ c, Centered (planar z) (centerScale m) (m,v) c ∧
+      ∀ᶠ p in 𝓝 (((m,v),0) : PlanePoint),
+        4*|meanCurv (planar z) (centerScale m) (p.1,c p.1)|≤‖p.2-c p.1‖ →
+          p.2≠c p.1 → planeDet (planar z) p<0 := by
+  have h := actual_cubic_at hm hs hr
+  have hn := (center_scale_pos hm).ne'
+  obtain ⟨c,hc⟩ := moving_center h hn
+  refine ⟨c,hc,?_⟩
+  filter_upwards [curvature_regions h hn hc] with p e outer ne
+  have k := sq_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr ne))
+  by_contra! l
+  have t := mul_nonneg (sq_nonneg (centerScale m)) l
+  linarith only [e.1 outer,k,t]
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ c : Control → Direction, ∀ᶠ p in 𝓝 (((m,v),0) : PlanePoint),
+      let r := ‖p.2-c p.1‖
+      4*|meanCurv (planar z) (centerScale m) (p.1,c p.1)|≤r →
+        ∀ y : Direction, ‖y-p.2‖≤r/32 →
+          r*‖y-p.2‖≤8*‖planeGrad (planar z) (centerScale m) p.1 y-
+            planeGrad (planar z) (centerScale m) p.1 p.2‖ := by
+  have h := actual_cubic_at hm hs hr
+  have hn := (center_scale_pos hm).ne'
+  obtain ⟨c,hc⟩ := moving_center h hn
+  exact ⟨c,gradient_separation h hn hc⟩
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
+      ∀ (u : Control) (t : ℝ), 1≤t →
+      volume (SlowZone (planar z) (centerScale m) c (m,v) δ u 0 t 1)≤
+        ENNReal.ofReal (K*(1+1)*t^(-((2:ℝ)/3))) := by
+  obtain ⟨c,δ,K,_,hd,hk,area,_⟩ := actual_corner_estimates hm hs hr
+  exact ⟨c,δ,K,hd,hk,fun u t ht => area u 0 t 1 (by linarith) zero_le_one⟩
+
+/-- The complement remains in the statement, even when the amplitude
+depends on the moving parameters and time. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
+      ∀ (u : Control) (t A : ℝ), 1≤t → 0≤A →
+        ∀ a : Direction → ℂ, (∀ x ∈ patch (m,v) δ u, ‖a x‖≤A) →
+        IntegrableOn (planarWave z u t a) (patch (m,v) δ u) →
+        let P := patch (m,v) δ u
+        let S := SlowZone (planar z) (centerScale m) c (m,v) δ u 0 t 1
+        let g := planarWave z u t a
+        ‖(∫ x in P, g x)-(∫ x in P \ S, g x)‖≤A*(K*(1+1)*t^(-((2:ℝ)/3))) := by
+  obtain ⟨c,δ,K,_,hd,hk,_,rem,_⟩ := actual_corner_estimates hm hs hr
+  exact ⟨c,δ,K,hd,hk,fun u t A ht ha => rem u 0 t 1 A (by linarith) zero_le_one ha⟩
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
+      ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+        ∀ S ⊆ outerZone (planar z) (centerScale m) c (m,v) δ u t, ∀ g : Direction → ℂ,
+        (∀ x ∈ S, ‖g x‖≤A/(gradientCost (planar z) (centerScale m) c u 0 t x)^2) →
+        ‖∫ x in S, g x‖≤4*A*(K*t^(-((2:ℝ)/3))) := by
+  obtain ⟨c,δ,K,_,hd,hk,_,_,weight⟩ := actual_corner_estimates hm hs hr
+  exact ⟨c,δ,K,hd,hk,fun u => weight u 0⟩
+
+end
