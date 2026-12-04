@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R131　含位置的旁观腿也可估计，已覆盖略长于穿板时间的幂次窗</text>
-<text x="57" y="380" font-size="21" font-weight="600">极晚端已有界，仍需确定中间时段的跨面净热。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R132　两站立方力的反对称组合，在逐板直流也可删去</text>
+<text x="57" y="380" font-size="21" font-weight="600">仍须确定对称六次源和带外发射共同传回的热量。</text>
 </svg>

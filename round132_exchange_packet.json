@@ -1,0 +1,95 @@
+[
+  {
+    "n": 3,
+    "M": 2,
+    "epsilon": 0.5773502691896257,
+    "rows": [
+      {
+        "time": 0.0,
+        "position_position": 7.647388410634396e-21,
+        "momentum_position": 0.0,
+        "momentum_momentum": 0.0
+      },
+      {
+        "time": 1.5,
+        "position_position": 9.128954183330135e-08,
+        "momentum_position": -1.0596301243536341e-06,
+        "momentum_momentum": -2.100432174132488e-06
+      },
+      {
+        "time": 3,
+        "position_position": 2.0226590964539788e-05,
+        "momentum_position": -2.7470205247310548e-05,
+        "momentum_momentum": 2.7128409427259347e-05
+      },
+      {
+        "time": 6,
+        "position_position": 1.903698003003607e-05,
+        "momentum_position": 1.1358868569121176e-05,
+        "momentum_momentum": -4.924450007867615e-05
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "epsilon": 0.4472135954999579,
+    "rows": [
+      {
+        "time": 0.0,
+        "position_position": -1.846699825861355e-24,
+        "momentum_position": 0.0,
+        "momentum_momentum": 0.0
+      },
+      {
+        "time": 2.5,
+        "position_position": 1.6839266032039002e-10,
+        "momentum_position": 1.2829892023861548e-09,
+        "momentum_momentum": -5.679318561674973e-10
+      },
+      {
+        "time": 5,
+        "position_position": 1.7942376927787748e-07,
+        "momentum_position": -1.5489982799771929e-07,
+        "momentum_momentum": -3.128415433779833e-07
+      },
+      {
+        "time": 10,
+        "position_position": -1.0352597799913181e-07,
+        "momentum_position": 5.3293171242643835e-08,
+        "momentum_momentum": 4.7151928086125147e-07
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "M": 3,
+    "epsilon": 0.37796447300922725,
+    "rows": [
+      {
+        "time": 0.0,
+        "position_position": -3.167175861139336e-26,
+        "momentum_position": 0.0,
+        "momentum_momentum": 0.0
+      },
+      {
+        "time": 3.5,
+        "position_position": -1.23364983929565e-11,
+        "momentum_position": -1.1027016375644082e-11,
+        "momentum_momentum": -2.013934542253681e-11
+      },
+      {
+        "time": 7,
+        "position_position": 9.947974208190118e-10,
+        "momentum_position": 8.66356189016706e-09,
+        "momentum_momentum": 1.4069018308034242e-09
+      },
+      {
+        "time": 14,
+        "position_position": -2.0892746065074046e-08,
+        "momentum_position": -7.819290993880254e-08,
+        "momentum_momentum": 1.901086355062437e-07
+      }
+    ]
+  }
+]

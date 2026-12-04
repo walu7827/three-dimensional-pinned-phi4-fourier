@@ -1,0 +1,590 @@
+[
+  {
+    "epsilon": 0.1,
+    "nodes": 98,
+    "all_spectators": [
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "conditional_divergence": 3.606887936141786e-16,
+        "conditional_bare": 0.0005344293625624978,
+        "true_grade_error": 1.078990232619512e-14,
+        "last_vertex_error": 1.7768867062669608e-14,
+        "input_correction": 0.05529809211352398,
+        "relative_correction": 0.044527075957490045
+      },
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "conditional_divergence": 2.312486016835417e-16,
+        "conditional_bare": 0.0003094006563577015,
+        "true_grade_error": 9.12771588480803e-15,
+        "last_vertex_error": 1.6821275925935287e-14,
+        "input_correction": 0.04241560437964106,
+        "relative_correction": 0.04463725015234137
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "conditional_divergence": 2.98471598973403e-16,
+        "conditional_bare": 0.00023198832184498334,
+        "true_grade_error": 5.492713774960559e-15,
+        "last_vertex_error": 5.514074425911857e-15,
+        "input_correction": 0.04032551493463266,
+        "relative_correction": 0.02941865035544184
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "conditional_divergence": 2.98471598973403e-16,
+        "conditional_bare": 0.00023198832184498334,
+        "true_grade_error": 5.492713774960559e-15,
+        "last_vertex_error": 5.516051266866112e-15,
+        "input_correction": 0.04032551493463266,
+        "relative_correction": 0.029418650355441837
+      },
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "conditional_divergence": 5.017545326306939e-16,
+        "conditional_bare": 0.0005344293625629753,
+        "true_grade_error": 1.163990614971092e-14,
+        "last_vertex_error": 1.592372888682954e-14,
+        "input_correction": 0.055298092113524246,
+        "relative_correction": 0.04452707595749023
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "conditional_divergence": 2.528645541903665e-16,
+        "conditional_bare": 0.0002319883218448251,
+        "true_grade_error": 2.793757809211105e-15,
+        "last_vertex_error": 5.510005708426226e-15,
+        "input_correction": 0.040325514934633565,
+        "relative_correction": 0.029418650355442524
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "conditional_divergence": 2.528645541903665e-16,
+        "conditional_bare": 0.0002319883218448251,
+        "true_grade_error": 2.793757809211105e-15,
+        "last_vertex_error": 5.509485571143586e-15,
+        "input_correction": 0.04032551493463357,
+        "relative_correction": 0.029418650355442527
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 9.063598793201015e-17,
+        "conditional_bare": 0.0001842757302769861,
+        "true_grade_error": 9.249068053098108e-15,
+        "last_vertex_error": 2.6289603007205858e-15,
+        "input_correction": 0.008087705056674452,
+        "relative_correction": 0.0038787360921198337
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 9.063598793201015e-17,
+        "conditional_bare": 0.0001842757302769861,
+        "true_grade_error": 9.249068053098108e-15,
+        "last_vertex_error": 2.628960437934457e-15,
+        "input_correction": 0.008087705056674452,
+        "relative_correction": 0.0038787360921198337
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 9.063598793201015e-17,
+        "conditional_bare": 0.0001842757302769861,
+        "true_grade_error": 9.249068053098108e-15,
+        "last_vertex_error": 2.6289603007205858e-15,
+        "input_correction": 0.008087705056674452,
+        "relative_correction": 0.0038787360921198337
+      }
+    ],
+    "corrected": {
+      "rank": 10,
+      "smallest_input_singular_value": 0.6493905446365085,
+      "heat": [
+        {
+          "z": 0.0,
+          "full_heat": 0.12304797546417379,
+          "exchange_removed": 0.12304800405089589,
+          "diff": 2.858672210737402e-08,
+          "algebra_error": 6.242052305910304e-16
+        },
+        {
+          "z": 0.08,
+          "full_heat": 0.13046468129434308,
+          "exchange_removed": 0.13046469372300146,
+          "diff": 1.2428658389045229e-08,
+          "algebra_error": 6.987094379945183e-17
+        }
+      ]
+    },
+    "uncorrected": {
+      "rank": 10,
+      "smallest_input_singular_value": 0.6429949510529858,
+      "heat": [
+        {
+          "z": 0.0,
+          "full_heat": 0.12304797546417379,
+          "exchange_removed": 0.12304800469311744,
+          "diff": 2.9228943659390084e-08,
+          "algebra_error": 5.206212968473386e-16
+        },
+        {
+          "z": 0.08,
+          "full_heat": 0.13046468129434308,
+          "exchange_removed": 0.13046469397425647,
+          "diff": 1.2679913416053887e-08,
+          "algebra_error": 4.1372780850973853e-16
+        }
+      ]
+    }
+  },
+  {
+    "epsilon": 0.24,
+    "nodes": 100,
+    "all_spectators": [
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "conditional_divergence": 4.893798818331461e-16,
+        "conditional_bare": 0.0003589637152470454,
+        "true_grade_error": 1.0974810217433064e-14,
+        "last_vertex_error": 6.137369664387029e-13,
+        "input_correction": 0.07792685514601216,
+        "relative_correction": 0.06693117544431754
+      },
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "conditional_divergence": 2.887039794222174e-16,
+        "conditional_bare": 3.688467879819214e-05,
+        "true_grade_error": 5.844448891496291e-15,
+        "last_vertex_error": 4.593060392404262e-13,
+        "input_correction": 0.061295714204735514,
+        "relative_correction": 0.06837715389844429
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "conditional_divergence": 3.1751786705984034e-16,
+        "conditional_bare": 0.00024256506717957465,
+        "true_grade_error": 2.2087576023199426e-15,
+        "last_vertex_error": 4.548413188474986e-13,
+        "input_correction": 0.06444953871501571,
+        "relative_correction": 0.04697246404096756
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "conditional_divergence": 3.1751786705984034e-16,
+        "conditional_bare": 0.00024256506717957465,
+        "true_grade_error": 2.2087576023199426e-15,
+        "last_vertex_error": 4.548447822226382e-13,
+        "input_correction": 0.06444953871501571,
+        "relative_correction": 0.046972464040967554
+      },
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "conditional_divergence": 4.2199545479644e-16,
+        "conditional_bare": 0.0003589637152467446,
+        "true_grade_error": 1.0114929826321073e-14,
+        "last_vertex_error": 6.098762330019178e-13,
+        "input_correction": 0.0779268551460117,
+        "relative_correction": 0.06693117544431712
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "conditional_divergence": 3.9351615201382057e-16,
+        "conditional_bare": 0.00024256506717960935,
+        "true_grade_error": 2.6678453892367516e-15,
+        "last_vertex_error": 4.5409946289151235e-13,
+        "input_correction": 0.06444953871501471,
+        "relative_correction": 0.046972464040966624
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "conditional_divergence": 3.9351615201382057e-16,
+        "conditional_bare": 0.00024256506717960935,
+        "true_grade_error": 2.6678453892367516e-15,
+        "last_vertex_error": 4.540899515790451e-13,
+        "input_correction": 0.0644495387150147,
+        "relative_correction": 0.04697246404096661
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 1.629863651874194e-16,
+        "conditional_bare": 0.0003111836705723161,
+        "true_grade_error": 3.7928492839356604e-15,
+        "last_vertex_error": 1.0054626695629292e-13,
+        "input_correction": 0.025743788406747355,
+        "relative_correction": 0.011792965418460059
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 1.629863651874194e-16,
+        "conditional_bare": 0.0003111836705723161,
+        "true_grade_error": 3.7928492839356604e-15,
+        "last_vertex_error": 1.0054626695631998e-13,
+        "input_correction": 0.025743788406747355,
+        "relative_correction": 0.011792965418460059
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 1.629863651874194e-16,
+        "conditional_bare": 0.0003111836705723161,
+        "true_grade_error": 3.7928492839356604e-15,
+        "last_vertex_error": 1.0054626695629292e-13,
+        "input_correction": 0.025743788406747355,
+        "relative_correction": 0.011792965418460059
+      }
+    ],
+    "corrected": {
+      "rank": 10,
+      "smallest_input_singular_value": 0.6438897226577669,
+      "heat": [
+        {
+          "z": 0.0,
+          "full_heat": 0.11740937634822096,
+          "exchange_removed": 0.11740969252395805,
+          "diff": 3.161757371096052e-07,
+          "algebra_error": 7.91220781689412e-16
+        },
+        {
+          "z": 0.08,
+          "full_heat": 0.12509550044230333,
+          "exchange_removed": 0.125095640449586,
+          "diff": 1.4000728265349014e-07,
+          "algebra_error": 5.861390967941117e-16
+        }
+      ]
+    },
+    "uncorrected": {
+      "rank": 10,
+      "smallest_input_singular_value": 0.637481115543305,
+      "heat": [
+        {
+          "z": 0.0,
+          "full_heat": 0.11740937634822096,
+          "exchange_removed": 0.1174097065421229,
+          "diff": 3.3019390191507196e-07,
+          "algebra_error": 1.4663691446056598e-16
+        },
+        {
+          "z": 0.08,
+          "full_heat": 0.12509550044230333,
+          "exchange_removed": 0.1250956461388219,
+          "diff": 1.456965185261252e-07,
+          "algebra_error": 5.285088544172809e-16
+        }
+      ]
+    }
+  },
+  {
+    "epsilon": 0.24,
+    "nodes": 124,
+    "all_spectators": [
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "conditional_divergence": 2.323094391100326e-16,
+        "conditional_bare": 0.000358963715248013,
+        "true_grade_error": 5.6705823091793065e-15,
+        "last_vertex_error": 1.4043563770984675e-14,
+        "input_correction": 0.07792685514598019,
+        "relative_correction": 0.06693117544429038
+      },
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "conditional_divergence": 1.8848912935582646e-16,
+        "conditional_bare": 3.6884678798069296e-05,
+        "true_grade_error": 4.536378185554346e-15,
+        "last_vertex_error": 7.687284681471719e-15,
+        "input_correction": 0.061295714204718355,
+        "relative_correction": 0.0683771538984252
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "conditional_divergence": 1.3811457935469327e-16,
+        "conditional_bare": 0.00024256506718017592,
+        "true_grade_error": 2.037928893406078e-15,
+        "last_vertex_error": 3.1727692593111188e-15,
+        "input_correction": 0.06444953871499808,
+        "relative_correction": 0.04697246404095451
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "conditional_divergence": 1.3811457935469327e-16,
+        "conditional_bare": 0.00024256506718017592,
+        "true_grade_error": 2.037928893406078e-15,
+        "last_vertex_error": 3.1755159195398885e-15,
+        "input_correction": 0.06444953871499808,
+        "relative_correction": 0.04697246404095451
+      },
+      {
+        "momentum_degree": 0,
+        "position_spectator": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "conditional_divergence": 1.6802180229533718e-16,
+        "conditional_bare": 0.0003589637152480277,
+        "true_grade_error": 5.1571411324215e-15,
+        "last_vertex_error": 9.069040738154047e-15,
+        "input_correction": 0.07792685514597959,
+        "relative_correction": 0.06693117544428988
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "conditional_divergence": 2.865852373775355e-16,
+        "conditional_bare": 0.00024256506718046655,
+        "true_grade_error": 2.426431544615557e-15,
+        "last_vertex_error": 3.5253565662617656e-15,
+        "input_correction": 0.06444953871499803,
+        "relative_correction": 0.046972464040954474
+      },
+      {
+        "momentum_degree": 1,
+        "position_spectator": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "conditional_divergence": 2.865852373775355e-16,
+        "conditional_bare": 0.00024256506718046655,
+        "true_grade_error": 2.426431544615557e-15,
+        "last_vertex_error": 3.5273681522940642e-15,
+        "input_correction": 0.06444953871499802,
+        "relative_correction": 0.04697246404095446
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 6.69624547793032e-17,
+        "conditional_bare": 0.000311183670572321,
+        "true_grade_error": 4.2026872116004065e-15,
+        "last_vertex_error": 2.0679607183521272e-15,
+        "input_correction": 0.025743788406745512,
+        "relative_correction": 0.011792965418459209
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 6.69624547793032e-17,
+        "conditional_bare": 0.000311183670572321,
+        "true_grade_error": 4.2026872116004065e-15,
+        "last_vertex_error": 2.0679607183521272e-15,
+        "input_correction": 0.025743788406745512,
+        "relative_correction": 0.011792965418459209
+      },
+      {
+        "momentum_degree": 2,
+        "position_spectator": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_divergence": 6.69624547793032e-17,
+        "conditional_bare": 0.000311183670572321,
+        "true_grade_error": 4.2026872116004065e-15,
+        "last_vertex_error": 2.0679607183521272e-15,
+        "input_correction": 0.025743788406745512,
+        "relative_correction": 0.011792965418459209
+      }
+    ],
+    "corrected": {
+      "rank": 10,
+      "smallest_input_singular_value": 0.643889722657764,
+      "heat": [
+        {
+          "z": 0.0,
+          "full_heat": 0.1174093763482204,
+          "exchange_removed": 0.11740969252395816,
+          "diff": 3.1617573773764215e-07,
+          "algebra_error": 1.6455780228386203e-16
+        },
+        {
+          "z": 0.08,
+          "full_heat": 0.12509550044230255,
+          "exchange_removed": 0.12509564044958515,
+          "diff": 1.400072825749855e-07,
+          "algebra_error": 5.070215343695706e-16
+        }
+      ]
+    },
+    "uncorrected": {
+      "rank": 10,
+      "smallest_input_singular_value": 0.6374811155433052,
+      "heat": [
+        {
+          "z": 0.0,
+          "full_heat": 0.1174093763482204,
+          "exchange_removed": 0.11740970654212257,
+          "diff": 3.301939021505858e-07,
+          "algebra_error": 3.807970551466492e-16
+        },
+        {
+          "z": 0.08,
+          "full_heat": 0.12509550044230255,
+          "exchange_removed": 0.1250956461388213,
+          "diff": 1.4569651868313446e-07,
+          "algebra_error": 6.849167968502376e-16
+        }
+      ]
+    }
+  }
+]
