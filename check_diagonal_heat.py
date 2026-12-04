@@ -5,7 +5,7 @@ import numpy as np
 from check_layer_momentum_return import powers,model
 from check_first_covariance import expm
 
-def run(N,e,nodes,d):
+def run(N,e,nodes,d,*,basis_only=False):
     T,p,j,b=model(N,e,nodes,d)
     xs,ws=np.polynomial.hermite.hermgauss(nodes); xs*=2**.5;ws*=np.exp(-e*xs**4/4)
     link=np.exp(-.5*(xs-xs[:,None])**2)
@@ -32,6 +32,8 @@ def run(N,e,nodes,d):
         mask=(qs+sum(mom)<=d)&((qs+sum(mom))%2==0)&(qs+sum(mom)>0)
         y[np.all(p==mom,axis=1)]=(L.T@a)[mask]
         return y
+    if basis_only:
+        return T,p,j,b,cov,h1,I,embed
     D=np.column_stack([embed([(0*I[i],1)],2*I[i]) for i in idx]);W=(T@D)*(j==4)[:,None]
     F=np.column_stack([embed([(4*I[i],-np.sqrt(2)*e/4),(2*I[i],e*h1[i,i]/np.sqrt(2))],0*I[i]) for i in idx])
     E=np.column_stack([embed([(I[k],np.sqrt(2)*e**2*c3[i,k]) for k in idx],I[i]) for i in idx])

@@ -17,8 +17,8 @@ $$
 $$
  \begin{split}
  \Phi d&=-\sqrt2\epsilon\sum_i d_i(q_i^4/4-H_{1,ii}q_i^2/2)^\circ,\qquad
- K=\Phi D^*,\
- E_0 d&=\sqrt2\epsilon^2\sum_i d_i p_i\sum_{j\ne i}\Gamma_{ij}q_j,\qquad E=E_0D^*,\
+ K=\Phi D^*,\\
+ E_0 d&=\sqrt2\epsilon^2\sum_i d_i p_i\sum_{j\ne i}\Gamma_{ij}q_j,\qquad E=E_0D^*,\\
  W&=TK+E,\quad K^2=0,\quad \|K\|\le C\epsilon,\quad\|E\|\le C\epsilon^2 .
  \end{split}                                                       \tag{3025}
 $$

@@ -269,3 +269,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND134_FACE_ROTATION.md", "claim": "所有格点的对角动能到四次的传递可用显式二次块在逐板直流中精确替代。两浴面可直接删除这类往返，逐板直流误差 O(ε²)，穿越及以后时长 Oℓ(n⁻¹ log n)。最近法向键的带号项由原电导精确给出。", "evidence": ["ROUND134_FACE_ROTATION.md (3024)–(3032)"]}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "started", "record": "ROUND134_FACE_ROTATION.md", "claim": "在 (3024) 的真实三次残差协方差中直接估计精确重用横波数的面热费用，保留实际 Gram 交叉项。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND134_FACE_ROTATION.md", "claim": "在真实面动能的二次修正中，任一端精确重用横波数的逐板 DC 费用为 Oℓ(n⁻⁵ᐟ²)，两端同时命中的费用为 Oℓ(n⁻³)。", "evidence": ["ROUND134_FACE_ROTATION.md (3033)–(3035)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND135_MIXED_HEAT.md","claim":"直接计算真实异点动能和混合二次输入在 (3016) 的带号返回及跨层费用。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND135_MIXED_HEAT.md", "claim": "在同一原热差中，二至高次的耦合可限为两标签均在对数薄层外的动能与双动量应力。穿越时钟上，首末任一二次传播年龄小于 c log n 的全部往返带号合计趋零。", "evidence": ["ROUND135_MIXED_HEAT.md (3036)–(3050)"]}
