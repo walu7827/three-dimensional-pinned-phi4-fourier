@@ -422,10 +422,46 @@ $$
 $\|\mathcal G(1)-\mathcal G(0)\|\le\epsilon\exp(C(J+1)^2)$ 和带 $\epsilon^2$ 的余项界
 包括零耦合。零耦合时没有用除法推断独立的 $\mathcal H$ 范数界。
 
-## 第 4 步仍待验证
+## 第 4 步已验证谐端单位阵、低阶主块逆和投影系数
 
-下一步在各阶**对称**张量直和上验证谐端为单位阵。全体有序数组含排列冗余，
-不能直接对上面的完整数组矩阵求逆。按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28)
-核对谐端连通配对、四点插入和选腿因子，识别 (174) 的 $-3\sum_{r<l}\mathsf D_{rl}$。
-再按本页开头的小量条件对所有低阶一次求块逆，接回真实正交投影、生成元分部、两腿求和
-及增长阶序列。①的穿越极限仍待证明。
+[R20 (173)](../ROUND20_TRUE_ENDPOINT.md#L19-L27) 的 $K$ 是对称张量。
+在全部有序数组上，同一单项式有多个排列，直接断言单位阵会出错。
+[复对称张量直和](SlabHeat3D/SymmetricDegreeGram.lean) 在每个次数要求槽置换不改变系数，
+保留第 3 步的全部有序坐标与平方和度量。
+
+**谐端。** [真实参考律分部](SlabHeat3D/HarmonicScore.lean)先核对能量为
+$\sum_i x_i^2/2$，再沿解码后的单位方向分部，得到[带标签的高斯配对](SlabHeat3D/HarmonicMoments.lean)。
+在 R15 两槽生成式中标记一个左标签，同槽项与左分母的对应项相消，
+[只留下跨槽配对](SlabHeat3D/PairedAppell.lean)。
+[删除配对标签](SlabHeat3D/HarmonicPairGram.lean)时保留右槽每个位置，
+坐标重复也分别计数。空槽归一和非空槽中心化给出递推边界。
+因此[异阶为零，同阶作用为 $j! I$](SlabHeat3D/HarmonicFactorial.lean)。
+除以两侧平方根阶乘后，harmonic_degree_identity 对任意最高次数、任意复对称系数给出单位阵。
+
+**一次求逆。** 记 $G_{\le L}$ 为真实 Gibbs 归一 Gram 的低阶主块。
+槽置换不改变 Appell 系数，故该矩阵保持复对称空间。
+取 $C\ge\max(0,\mathrm{degreeExponent}(\nu,g))$，设 $\epsilon e^{C(J+1)^4}\le1/10$。
+第 3 步的端点差界对所有 $L\le J$ 同时给出
+$\|(G_{\le L}-I)y\|_2\le\|y\|_2/2$。
+[principal_gram_inverse](SlabHeat3D/PrincipalGramInverse.lean)证明双侧逆存在，
+且 $\|G_{\le L}^{-1}z\|_2^2\le4\|z\|_2^2$。这包括零耦合。
+
+**投影系数。** 对 $L<j\le J$，记 $F_{\le L,j}$ 为真实归一 Gram 的对应矩形块。
+谐端该块在对称输入上消失。[列补零、行限制](SlabHeat3D/GramRestriction.lean)
+直接沿用整块端点差界。令 $D$ 为第 3 步端点差中的指数常数，只依赖 $\nu,g$。
+[low_gram_coefficients](SlabHeat3D/LowDegreeCoefficients.lean)给出唯一解及其界
+$$
+ z=G_{\le L}^{-1}F_{\le L,j}y,\qquad
+ \|z\|_2\le 2\epsilon e^{D(j+1)^2}\|y\|_2 .
+$$
+这里 $y,z$ 都配归一后的基多项式，故原输入张量 $K$ 对应 $y=\sqrt{j!}K$。
+两侧平方和同除板体积不改变界。
+[low_appell_projection](SlabHeat3D/LowDegreeOrthogonality.lean)将方程逐行等价地写为
+真实 Gibbs 积分为零，并验证各项可积。取 $L=j-1$ 时，一次减去这组低阶系数，
+残差与从常数到 $j-1$ 阶的每个 Appell 测试正交。
+
+**第 4 步余项。** 还须核对这些测试张成全部低阶多项式及最高项，接回 $O_j$ 与
+(173) 的函数范数和正交 Gram。再按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28)
+与 [R20 (174)](../ROUND20_TRUE_ENDPOINT.md#L28) 识别谐端四点插入、选腿因子
+$-3\sum_{r<l}\mathsf D_{rl}$ 和低阶投影的二阶误差。生成元分部、(175)–(176)、
+增长阶代入和①的穿越极限仍待验证。

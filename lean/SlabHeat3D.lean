@@ -113,3 +113,4 @@ import SlabHeat3D.MixedCumulantRows
 import SlabHeat3D.RawGramOperator
 import SlabHeat3D.HarmonicInsertion
 import SlabHeat3D.DegreeBudget
+import SlabHeat3D.LowDegreeOrthogonality

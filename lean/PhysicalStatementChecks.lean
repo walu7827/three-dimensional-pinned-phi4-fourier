@@ -2877,3 +2877,44 @@ example (hp : 0<ε) (z : T → ℂ) :
   obtain ⟨a,b,c⟩ := degree_gram_budget (n:=n) (M:=M) (L:=L) hν hg he hs hh hp
   exact ⟨array_bound_complex a z,array_bound_complex b z,array_bound_complex c z⟩
 end
+
+-- R21 §2 step 4 and the coefficient estimate in R20 (173).
+section
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    {k L b : ℕ} {C : ℝ}
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "ρ" => referenceGibbs U
+local notation "γ" => gibbs n M ν g ε
+local notation "T" => DegreeIndex J L
+local notation "G" => actualDegreeGram (n:=n) (M:=M) (L:=L) hν hg he hs
+
+example (a : Fin k → J) (K : SlotArray J k) (hk : SlotSymmetric K) :
+    (∑ d,energyAppellGram U ρ a d*K d)=(k.factorial:ℝ)*K a :=
+  harmonic_factorial_row hν hg he hs a K hk
+
+example (y : T → ℂ) (hy : y ∈ symmetricDegrees J L) (a : T) :
+    (∑ d,(degreeGram U ρ a d:ℂ)*y d)=y a :=
+  harmonic_degree_identity hν hg he hs y hy a
+
+example (hb : L≤b) (hc : max 0 (degreeExponent ν g)≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
+    ∃ B : symmetricDegrees J L →ₗ[ℂ] symmetricDegrees J L,
+      (∀ x,G (B x)=x) ∧ (∀ y,B (G y)=y) ∧
+      ∀ x,(∑ a,‖(B x).val a‖^2)≤4*∑ a,‖x.val a‖^2 :=
+  principal_gram_inverse hν hg he hs hb hc small
+
+example (hb : L+1≤b) (hc : max 0 (degreeExponent ν g)≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
+    (y : (Fin (L+1) → J) → ℂ) (hy : ∀ p t,y (slotPerm p t)=y t) :
+    ∃ z : symmetricDegrees J L,
+      (∀ a : T,(∫ x,(normalizedAppell U γ a x:ℂ)*
+        (appellCombination U γ (topColumns J (L+1)) y x-
+          appellCombination U γ (principalRows J (Nat.le_succ L)) z.val x) ∂γ)=0) ∧
+      (∀ w,lowAppellOrthogonal hν hg he hs (Nat.lt_succ_self L) y w → w=z) ∧
+      (∑ a,‖z.val a‖^2)≤
+        (2*ε*Real.exp (chartExponent ν g (variationExponent ν g)*(((L+1:ℕ):ℝ)+1)^2))^2*
+          ∑ d,‖y d‖^2 :=
+  low_appell_projection hν hg he hs (Nat.lt_succ_self L) hb hc small y hy
+end
