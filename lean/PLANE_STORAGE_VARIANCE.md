@@ -72,4 +72,8 @@
 
 [ReplicaSlab.lean](SlabHeat3D/ReplicaSlab.lean) 验证原势能的两样本展开及所有实际键的符号和。[ReplicaIntegration.lean](SlabHeat3D/ReplicaIntegration.lean) 在定中点的真实权重下证明所有坐标单项式可积、任意奇次幂的两点积分非负。[ReplicaWard.lean](SlabHeat3D/ReplicaWard.lean) 和 [ReplicaRow.lean](SlabHeat3D/ReplicaRow.lean) 在未归一化的积分中验证 (3)、(4)，右边保留定中点配分函数。[ReplicaPlane.lean](SlabHeat3D/ReplicaPlane.lean) 验证 (5) 以及定中点下真实截面势能差的平方积分界。[ReplicaMidpoint.lean](SlabHeat3D/ReplicaMidpoint.lean) 在原来两份独立、已归一化的完整 Gibbs 样本上验证系数平方和的期望界。
 
-[真实双样本测度的线性换元](SlabHeat3D/ReplicaTransport.lean)保留雅可比与中点能量因子，[位置势能双样本估计](SlabHeat3D/PositionPairVariance.lean)据此合并两次积分。[原 Gibbs 乘积分解](SlabHeat3D/GibbsProduct.lean)和[独立高斯动量的精确方差](SlabHeat3D/KineticStorageVariance.lean)给出动量项的贡献。[UniformPlaneStorage.lean](SlabHeat3D/UniformPlaneStorage.lean)在原 Gibbs 律下完成式 (1)，并在原净热与原截面热上给出平衡涨落推论。该定理不含尚待验证的模型假设，仍按每块有限板与每个正的有限时长使用。终点储能的温差导数另需动力学证明。
+[真实双样本测度的线性换元](SlabHeat3D/ReplicaTransport.lean)保留雅可比与中点能量因子，[位置势能双样本估计](SlabHeat3D/PositionPairVariance.lean)据此合并两次积分。[原 Gibbs 乘积分解](SlabHeat3D/GibbsProduct.lean)和[独立高斯动量的精确方差](SlabHeat3D/KineticStorageVariance.lean)给出动量项的贡献。[UniformPlaneStorage.lean](SlabHeat3D/UniformPlaneStorage.lean)在原 Gibbs 律下完成式 (1)，并在原净热与原截面热上给出平衡涨落推论。该定理不含尚待验证的模型假设，仍按每块有限板与每个正的有限时长使用。下节给出终点储能温差导数的动力学证明。
+
+## 终点动力学接合
+
+[真实温差导数](SlabHeat3D/TerminalStorageResponse.lean)与[截面命题](SlabHeat3D/UniformPlaneResponse.lean)现已将上面的方差界用于截面热响应。任意正时窗内，截面响应与浴热读数之差至多为 $\sqrt{C(\nu,g)(n+1)/T}$。相关证明与增长记录的适用范围见[证明对照](PROOF_MAP.md)。

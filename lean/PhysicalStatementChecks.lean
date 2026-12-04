@@ -40,4 +40,27 @@ example (ν g : ℝ) (hν : 0<ν) (hg : 0≤g) :
   have h := physical_plane_storage_variance (M:=M) hν hg hε hε1 j
   have card : (Fintype.card (Site n M):ℝ)=((n:ℝ)+1)*(M:ℝ)^2 := by simp [Site,Fintype.card_prod,pow_two]
   rwa [card] at h
+example (ν g : ℝ) (hν : 0<ν) (hg : 0≤g) :
+    ∃ K : ℝ, 0≤K ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ), 0≤ε → ε≤1 →
+      ∀ (j : Fin n) (T : ℝ≥0), 0<T →
+        let μ := preparedLaw n M ν g ε
+        let Y := fun d (z : PreparedSample n M) => ∫ t in (0:ℝ)..T,
+          sectionCurrent g (microPath ν g ε d z t).1 (microPath ν g ε d z t).2 j
+        let Q := fun z => recordQ ν g ε T (microPath ν g ε 0 z)
+        let V := (∫ z,Q z^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ))
+        let F := (∫ z,(Y 0 z)^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ))
+        |deriv (fun d => ∫ z,Y d z ∂μ) 0/((M:ℝ)^2*(T:ℝ))-V| + |Real.sqrt F-Real.sqrt V| ≤
+          K*Real.sqrt (((n:ℝ)+1)/(T:ℝ)) := by
+  let C := storageVarianceConstant ν g
+  refine ⟨Real.sqrt C+Real.sqrt (2*C),by positivity,?_⟩
+  intro n M _ ε hε hε1 j T hT
+  exact physical_uniform_plane_storage hν hg hε hε1 j hT
+
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (j : Fin n) (T : ℝ≥0) :
+    HasDerivAt (fun d => ∫ z,planeStorage ν g ε j (microPath ν g ε d z T) ∂preparedLaw n M ν g ε)
+      (∫ u in (0:ℝ)..T,∫ x,sigma x.2 *
+        (∫ w,planeStorage ν g ε j (microPath ν g ε 0 (x,w) u) ∂bathLaw M) ∂gibbs n M ν g ε) 0 :=
+  physical_terminal_storage_response hν hg hε j T
+
 end

@@ -51,12 +51,19 @@ lake env lean PhysicalStatementChecks.lean
 
 [真实传播热源](SlabHeat3D/PropagatedSource.lean)满足上述纯浴密度的平方可积配对条件。[四条原轨道的增量估计](SlabHeat3D/FlowIncrements.lean)给出比较后续热源在偏置和零偏置短窗上的漂移校正所需的路径控制。
 
-**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。任意截面的储能恒等式与平衡涨落误差见下文。截面响应、固定板直流及穿越时间极限仍开放。
+**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。任意截面的温差响应及涨落误差见下文。固定板直流及穿越时间极限仍开放。
 
 [截面储能恒等式](SlabHeat3D/PlaneHeatBalance.lean)在原轨道上逐条成立。[所有实际截面的平均](SlabHeat3D/MeanSectionCurrent.lean)恢复 R25 式 (228) 的线性层权重和完整法向体流。[平衡涨落比较](SlabHeat3D/PlaneFluctuation.lean)给出带中心化储能的路径比较。[尺寸一致方差定理](SlabHeat3D/UniformPlaneStorage.lean)已将它化为只依赖 $\nu,g,n,T$ 的上界。
 
-[单格点位移尾界](SlabHeat3D/SiteDisplacementTail.lean)对真实三维 Gibbs 板的内点和端面均成立。[截面储能梯度](SlabHeat3D/StorageGradient.lean)满足 $\mathbb E_\mu|\nabla W_j|^2\le C(\nu,g)(n+1)M^2$，适用于 $0\le\epsilon\le1$，常数与截面无关。[双样本直接证明](PLANE_STORAGE_VARIANCE.md)给出截面储能方差的线性体积界。完整方差界及其对平衡涨落的推论均已在 Lean 中接合。终点储能的温差导数仍待证明。
+[单格点位移尾界](SlabHeat3D/SiteDisplacementTail.lean)对真实三维 Gibbs 板的内点和端面均成立。[截面储能梯度](SlabHeat3D/StorageGradient.lean)满足 $\mathbb E_\mu|\nabla W_j|^2\le C(\nu,g)(n+1)M^2$，适用于 $0\le\epsilon\le1$，常数与截面无关。[双样本直接证明](PLANE_STORAGE_VARIANCE.md)给出截面储能方差的线性体积界。完整方差界及其对平衡涨落的推论均已在 Lean 中接合。终点储能的温差导数由下方的原端面源配对给出。
 
 [定中点的截面势能差](SlabHeat3D/ReplicaPlane.lean)和[原双样本的中点平均](SlabHeat3D/ReplicaMidpoint.lean)由[原双样本的变量变换](SlabHeat3D/ReplicaTransport.lean)与 Fubini 接合。[动量方差](SlabHeat3D/KineticStorageVariance.lean)恰为格点数的八分之一。
 
-[任意截面平衡涨落定理](SlabHeat3D/UniformPlaneStorage.lean)表明，设 $C=C(\nu,g)$ 为源码中的显式常数，则 $\operatorname{Var}_\mu W_j\le C(n+1)M^2$，且 $|\sqrt{F_T(Y_j)}-\sqrt{V_T}|\le\sqrt{2C(n+1)/T}$。常数与截面、板尺寸、时长和 $0\le\epsilon\le1$ 内的非线性强度无关。要控制截面平均热流的温差导数，还需把真实动力学的终点储能与端面源配对。
+[任意截面平衡涨落定理](SlabHeat3D/UniformPlaneStorage.lean)表明，设 $C=C(\nu,g)$ 为源码中的显式常数，则 $\operatorname{Var}_\mu W_j\le C(n+1)M^2$，且 $|\sqrt{F_T(Y_j)}-\sqrt{V_T}|\le\sqrt{2C(n+1)/T}$。常数与截面、板尺寸、时长和 $0\le\epsilon\le1$ 内的非线性强度无关。[终点储能的双侧温差导数](SlabHeat3D/TerminalStorageResponse.lean)等于原端面源与传播储能的时间配对。[完整截面命题](SlabHeat3D/UniformPlaneResponse.lean)给出 $|J_T(Y_j)-V_T|\le\sqrt{C(n+1)/T}$。
+
+在 $T=ns$、$s\ge 1$ 时，[所有截面读数与浴热的比较](SlabHeat3D/TransitPlaneReadings.lean)给出
+\[
+ \max_{j<n}\bigl(|J_{ns}(Y_j)-V_{ns}|+|F_{ns}(Y_j)-V_{ns}|\bigr)
+ \le K(\nu,g)/\sqrt{s}.
+\]
+这里使用原二阶矩 \(F\)。即使尺寸、截面及非线性强度随序列改变，只要 \(s\to\infty\) 且最终 \(0\le\epsilon\le1\)，这个误差仍趋零。该定理保留每块板自己的 \(V_{ns}\)。它的极限是否等于预定动理学电导，仍须对原浴热另行证明。

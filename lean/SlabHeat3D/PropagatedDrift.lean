@@ -2,7 +2,7 @@ import SlabHeat3D.FlowIncrements
 
 namespace SlabHeat3D
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped NNReal Topology
+open scoped NNReal Topology ContDiff
 noncomputable section
 variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
 include hν hg hε
@@ -39,24 +39,23 @@ private theorem window_endpoints (e : ℝ) (z : PreparedSample n M) :
   · simpa only [Function.comp_def,Real.toNNReal_zero,preparedState_zero hν hg hε,microPath] using h1.tendsto.mono_left (nhdsWithin_le_nhds (s:=Ioi 0))
   · simpa [bathOnlyState] using (h2.continuousAt (x:=(0:ℝ))).tendsto.mono_left (nhdsWithin_le_nhds (s:=Ioi 0))
 
-/-- For the true heat source evolved through a fixed future bath path, the
-two short-window drift corrections cancel to first order on every sample. -/
-theorem realized_source_drift_cancellation (z : PreparedSample n M) (w : BathSample M)
+/-- Realized short-window drift cancellation for smooth terminal observables. -/
+theorem realized_test_drift_cancellation (f : Phase n M → ℝ) (hf : ContDiff ℝ ∞ f) (z : PreparedSample n M) (w : BathSample M)
     (u : ℝ≥0) {d : ℝ} (hd : |d|≤2) :
-    let F := fun x : Phase n M => sigma (microPath ν g ε d (x,w) u).2
+    let F := fun x : Phase n M => f (microPath ν g ε d (x,w) u)
     let D := fun e t => F (microPath ν g ε e z t)-F (bathOnlyState e z t)
     Tendsto (fun t => (D d t-D 0 t)/t) (𝓝[>] (0:ℝ)) (𝓝 0) := by
   let X := fun e => microPath ν g ε e z
   let Y := fun e => bathOnlyState e z
   let S := fun e (t:ℝ) => t⁻¹ • (X e t-Y e t)
   let b := slabDrift ν g ε z.1
-  let F := fun x : Phase n M => sigma (microPath ν g ε d (x,w) u).2
+  let F := fun x : Phase n M => f (microPath ν g ε d (x,w) u)
   have hs (e) : Tendsto (S e) (𝓝[>] (0:ℝ)) (𝓝 b) := physical_drift_displacement hν hg hε e z
   have he (e) := window_endpoints hν hg hε e z
   let R := ‖z.1‖+1
   have br {f : ℝ → Phase n M} (hf : Tendsto f (𝓝[>] (0:ℝ)) (𝓝 z.1)) : ∀ᶠ t in 𝓝[>] (0:ℝ), ‖f t‖≤R :=
     (hf.norm.eventually_le_const (by dsimp [R]; linarith))
-  obtain ⟨C,hC,h⟩ := microscopic_source_four_points hν hg hε u w d hd R
+  obtain ⟨C,hC,h⟩ := microscopic_test_four_points hν hg hε f hf u w d hd R
   have hS : Tendsto (fun t => ‖S d t-S 0 t‖) (𝓝[>] (0:ℝ)) (𝓝 0) := by simpa using ((hs d).sub (hs 0)).norm
   have hY : Tendsto (fun t => ‖Y d t-Y 0 t‖) (𝓝[>] (0:ℝ)) (𝓝 0) := by simpa using ((he d).2.sub (he 0).2).norm
   have hlim : Tendsto (fun t => C*(‖S d t-S 0 t‖+‖Y d t-Y 0 t‖*‖S 0 t‖)) (𝓝[>] (0:ℝ)) (𝓝 0) := by
@@ -70,6 +69,15 @@ theorem realized_source_drift_cancellation (z : PreparedSample n M) (w : BathSam
   apply (mul_le_mul_of_nonneg_left hv (inv_nonneg.mpr ht0.le)).trans_eq
   dsimp only [S]; rw [←smul_sub,norm_smul,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos ht0]
   ring
+
+/-- For the true heat source evolved through a fixed future bath path, the
+two short-window drift corrections cancel to first order on every sample. -/
+theorem realized_source_drift_cancellation (z : PreparedSample n M) (w : BathSample M)
+    (u : ℝ≥0) {d : ℝ} (hd : |d|≤2) :
+    let F := fun x : Phase n M => sigma (microPath ν g ε d (x,w) u).2
+    let D := fun e t => F (microPath ν g ε e z t)-F (bathOnlyState e z t)
+    Tendsto (fun t => (D d t-D 0 t)/t) (𝓝[>] (0:ℝ)) (𝓝 0) := by
+  exact realized_test_drift_cancellation hν hg hε (fun x => sigma x.2) (by unfold sigma; fun_prop) z w u hd
 
 end
 end SlabHeat3D

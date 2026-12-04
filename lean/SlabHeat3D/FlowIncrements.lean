@@ -86,18 +86,13 @@ private theorem pair_derivative (T : ℝ≥0) (noise : BathSample M) (d : ℝ) (
     (microPath ν g ε d (y,noise) r-(actualDrive d (x,noise) r-actualDrive d (x,noise) 0))
   abel
 
-/-- For the true evolved source on any one realized reservoir path and fixed
-initial ball, the effect of two initial displacements differs by their
-mismatch and by a quadratic cross term. No averaging of this local constant
-is used or asserted. -/
-theorem microscopic_source_four_points (T : ℝ≥0) (noise : BathSample M) (d : ℝ) (hd : |d|≤2) (R : ℝ) :
-    let F := fun (x : Phase n M) t => sigma (microPath ν g ε d (x,noise) t).2
+/-- Two initial displacements propagated through the original slab, tested against a smooth observable. -/
+theorem microscopic_test_four_points (f : Phase n M → ℝ) (hf : ContDiff ℝ ∞ f) (T : ℝ≥0) (noise : BathSample M) (d : ℝ) (hd : |d|≤2) (R : ℝ) :
+    let F := fun (x : Phase n M) t => f (microPath ν g ε d (x,noise) t)
     ∃ C : ℝ, 0≤C ∧ ∀ x y z w, ‖x‖≤R → ‖y‖≤R → ‖z‖≤R → ‖w‖≤R → ∀ t ∈ Icc (0:ℝ) T,
       |(F x t-F y t)-(F z t-F w t)| ≤ C*(‖(x-y)-(z-w)‖+‖y-w‖*‖z-w‖) := by
   let X := fun (x : Phase n M) t => microPath ν g ε d (x,noise) t
   let b := slabDrift (n:=n) (M:=M) ν g ε
-  let f := fun x : Phase n M => sigma x.2
-  have hf : ContDiff ℝ ∞ f := by unfold f sigma; fun_prop
   obtain ⟨B,G,hB,hG,hX,hL⟩ := bounded_initial_family hν hg hε T noise d hd R
   obtain ⟨K,L,hb⟩ := four_points (smooth_slabDrift (n:=n) (M:=M) ν g ε) hB
   obtain ⟨P,Q,hf4⟩ := four_points hf hB
@@ -145,6 +140,15 @@ theorem microscopic_source_four_points (T : ℝ≥0) (noise : BathSample M) (d :
     mul_nonneg (mul_nonneg (mul_nonneg P.coe_nonneg hE) (div_nonneg hD hA.le)) he,
     mul_nonneg (mul_nonneg P.coe_nonneg hE) ha,mul_nonneg (mul_nonneg Q.coe_nonneg (sq_nonneg G)) he]
 
+/-- For the true evolved source on any one realized reservoir path and fixed
+initial ball, the effect of two initial displacements differs by their
+mismatch and by a quadratic cross term. No averaging of this local constant
+is used or asserted. -/
+theorem microscopic_source_four_points (T : ℝ≥0) (noise : BathSample M) (d : ℝ) (hd : |d|≤2) (R : ℝ) :
+    let F := fun (x : Phase n M) t => sigma (microPath ν g ε d (x,noise) t).2
+    ∃ C : ℝ, 0≤C ∧ ∀ x y z w, ‖x‖≤R → ‖y‖≤R → ‖z‖≤R → ‖w‖≤R → ∀ t ∈ Icc (0:ℝ) T,
+      |(F x t-F y t)-(F z t-F w t)| ≤ C*(‖(x-y)-(z-w)‖+‖y-w‖*‖z-w‖) := by
+  exact microscopic_test_four_points hν hg hε (fun x => sigma x.2) (by unfold sigma; fun_prop) T noise d hd R
 
 end
 end SlabHeat3D
