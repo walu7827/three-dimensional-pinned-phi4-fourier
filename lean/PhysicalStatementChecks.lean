@@ -2807,3 +2807,73 @@ example (hp : 0<ε) (X : (β → J) → ℝ) :
     (∑ a : α → J,(∑ d,harmonicFirstEntry v ρ a d*X d)^2)≤R^2*∑ d,X d^2 :=
   raw_harmonic_first_bound hν hg he hs hp ha hd X
 end
+
+-- R21 §2 step 3. Independent checks retain both factorial weights,
+-- the actual laws, the direct sum from degree zero, and the single
+-- constant shared by the Gram, first coefficient and scaled remainder.
+section
+variable {n M : ℕ} [NeZero M] {ν g ε h : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (hh : h ∈ Icc (0:ℝ) 1)
+    {k l L : ℕ}
+local notation "J" => SlabCoord (Site n M)
+local notation "v" => hartreeProfile n M hν hg he hs
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "ρ" => referenceGibbs U
+local notation "γ" => gibbs n M ν g ε
+local notation "μ" => staticLaw ν g ε v
+local notation "T" => DegreeIndex J L
+local notation "R" => Real.exp (chartExponent ν g (variationExponent ν g)*((L:ℝ)+1)^2)
+
+example (a : Fin k → J) (x : Phase n M) :
+    appellCoefficient (μ h) (fun i y => energyChart U y (a i)) Finset.univ x=
+      ∑ b : Fin k → J,(∏ i,chartEntry U (a i) (b i))*rawAppell (μ h) b x :=
+  energy_appell_change hν hg he hs hh U a x
+
+example (a : Fin k → J) (d : Fin l → J) :
+    (∫ x,energyAppell U (μ h) a x*energyAppell U (μ h) d x ∂μ h)=
+      ∑ b,∑ e,(∏ i,chartEntry U (a i) (b i))*(∏ j,chartEntry U (d j) (e j))*
+        rawAppellGram (μ h) b e :=
+  (energy_gram_change hν hg he hs hh U a d).2
+
+example (a d : T) :
+    degreeGram U γ a d=(∫ x,energyAppell U γ a.2 x*energyAppell U γ d.2 x ∂γ)/
+      (Real.sqrt (a.1.val.factorial:ℝ)*Real.sqrt (d.1.val.factorial:ℝ)) := rfl
+
+example (K P : ∀ i : Fin (L+1),SlotArray J i.val) :
+    (∑ a,degreeCoordinates K a*degreeCoordinates P a)/slabVolume n M=
+      ∑ i,slotMetric (slabVolume n M) (K i) (P i) :=
+  degree_coordinates_metric _ K P
+
+example (y z : T → ℝ) :
+    (∫ x,degreeEvaluation U (μ h) y x*degreeEvaluation U (μ h) z x ∂μ h)=
+      ∑ a,∑ d,y a*z d*degreeGram U (μ h) a d :=
+  (degree_gram_integral hν hg he hs hh y z).2
+
+example (a d : T) :
+    derivWithin (fun t => degreeGram U (μ t) a d) (Icc 0 1) 0=ε*degreeFirst U v ρ a d :=
+  degree_gram_first_at_zero hν hg he hs a d
+
+example (z : T → ℝ) :
+    (∑ a : T,(∑ d,(degreeGram U γ a d-degreeGram U ρ a d)*z d)^2)≤
+      (ε*R)^2*∑ d,z d^2 :=
+  degree_gram_difference hν hg he hs z
+
+example (z : T → ℝ) :
+    (∑ a : T,(∑ d,(degreeGram U γ a d-degreeGram U ρ a d-ε*degreeFirst U v ρ a d)*z d)^2)≤
+      (ε^2*R)^2*∑ d,z d^2 :=
+  degree_gram_taylor hν hg he hs z
+
+example (z : T → ℝ) :
+    (∑ a : T,(∑ d,iteratedDerivWithin 2 (fun t => degreeGram U (μ t) a d) (Icc 0 1) h*z d)^2)≤
+      (ε^2*R)^2*∑ d,z d^2 :=
+  (degree_gram_derivative_bounds hν hg he hs hh).2 z
+
+example (hp : 0<ε) (z : T → ℂ) :
+    let D := Real.exp (degreeExponent ν g*((L:ℝ)+1)^2)
+    let cap := D^2*∑ d,‖z d‖^2
+    (∑ a : T,‖∑ d,(degreeGram U (μ h) a d:ℂ)*z d‖^2)≤cap ∧
+    (∑ a : T,‖∑ d,(degreeFirst U v ρ a d:ℂ)*z d‖^2)≤cap ∧
+    (∑ a : T,‖∑ d,(((degreeGram U γ a d-degreeGram U ρ a d-ε*degreeFirst U v ρ a d)/ε^2:ℝ):ℂ)*z d‖^2)≤cap := by
+  obtain ⟨a,b,c⟩ := degree_gram_budget (n:=n) (M:=M) (L:=L) hν hg he hs hh hp
+  exact ⟨array_bound_complex a z,array_bound_complex b z,array_bound_complex c z⟩
+end

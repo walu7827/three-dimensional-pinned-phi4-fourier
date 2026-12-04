@@ -368,11 +368,64 @@ $W_i=q_i^4/4-3c_i q_i^2/2$，这里 $q_i$ 指物理位置。负号来自归一�
 此等式和含 $\epsilon H$ 的余项估计允许零耦合。对 $\epsilon>0$ 另有
 $\|H\|_{\rm op}\le\exp(C(J+1)^2)$。上述结论均针对任意一对次数的实系数原坐标矩阵。
 
-## 第 3 步余下部分与第 4 步
+## 第 3 步已验证能量坐标下的整块预算
 
-按 [R20 (173)–(174)](../ROUND20_TRUE_ENDPOINT.md#L19-L33) 换到能量坐标，
-在对称张量上按阶乘归一并合并各阶。还须验证谐端单位阵和各阶直和的统一算子界。
-按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 核对谐端连通配对，识别上式中消失的块、
-四点插入及选腿因子，才能得到 (174) 的 $-3\sum_{r<l}\mathsf D_{rl}$。
-再用本页开头的小量条件，对所有低阶一次求块逆，接回投影、生成元分部、两腿求和及增长阶序列。
-①的穿越极限仍待证明。
+按 [R20 (173)–(174)](../ROUND20_TRUE_ENDPOINT.md#L15-L33) 取 $U=\sqrt{K_H}$，
+$D_H=\operatorname{diag}(U,I)$。沿插值固定同一个自洽剖面和能量根。
+$\mathcal G(h)$ 包含所有 $0\le k,l\le J$ 的阶乘归一 Gram 块。
+
+### 真实系数换基
+
+在 R15 形式生成式中固定一次出现。分子与倒数相乘时，每个子集乘积中这个标签只属于一侧。
+在倒数的分拆式中也恰有一个块含这个标签。因此[归一化系数对每个标签线性](SlabHeat3D/AppellLinearity.lean)。
+[展开所有标签](SlabHeat3D/EnergyAppell.lean)得到
+$$
+ \mathcal A^E_a(x)=\sum_b P_k(a,b)\mathcal A^{q,p}_b(x),\qquad
+ P_k(a,b)=\prod_{u=1}^k D_H(a_u,b_u).
+$$
+$a,b$ 是允许重复的有序坐标列。零阶空积为一。
+[两槽期望](SlabHeat3D/FactorialGram.lean)包含可积性，给出
+$$
+ \mathcal G_{kl}(h)=\frac{P_k G_{kl}(h)P_l^T}{\sqrt{k!}\sqrt{l!}}.
+$$
+[系数与物理范数](SlabHeat3D/DegreeEvaluation.lean)使用 $y_{k,a}=\sqrt{k!}K_k(a)$。
+它与归一化基 $\mathcal A^E_a/\sqrt{k!}$ 配对恢复原多项式。
+$\langle y,z\rangle/V$ 恰为已有各阶 slotMetric 之和。两多项式的实际积分等于整块 Gram 双线性型。
+
+### 张量积与直和的算子费用
+
+[正向能量根](SlabHeat3D/ForwardEnergyRoot.lean)的估计用到 $c_i\le1/\nu^2$ 和 $3\epsilon<\nu^4$。
+刚度矩阵非对角项非正且行和已知，故从对角上界得到绝对行列和界。
+用 $U^TU=K_H$ 估计二次型并保留动量恒等块，得 $\|D_H\|\le D(\nu,g)$，其中 $D\ge1$。
+[逐腿作用](SlabHeat3D/TensorArrayBound.lean)给 $\|P_k\|,\|P_k^T\|\le D^k$。
+[各阶直和](SlabHeat3D/DegreeDirectSum.lean)用 Cauchy–Schwarz 合并输入阶数并对输出阶数求和，
+算子范数至多为最大块界乘 $J+1$。阶乘分母至少为一。
+[总费用](SlabHeat3D/ChartGrowth.lean)满足
+$$
+ (J+1)D^{2J}\exp(C_0(J+1)^2)\le\exp(C(J+1)^2)
+$$
+且 $C$ 仅依赖 $\nu,g$。该估计作用于全部有序数组，也控制对称张量上的双线性型。
+
+### 代回原插值和真实两端
+
+令 $\mathcal H$ 为上述换基、归一和合并作用于谐端插入和 $H$ 的结果。
+[整块微分](SlabHeat3D/DegreeDerivatives.lean)给 $\mathcal G'(0)=\epsilon\mathcal H$，
+一、二次导数在整个闭区间上的算子界分别带 $\epsilon,\epsilon^2$。
+[两端估计](SlabHeat3D/DegreeGramTaylor.lean)已代入原 Gibbs 律和自洽谐参考律。
+对 $\epsilon>0$，[统一预算](SlabHeat3D/DegreeBudget.lean)对所有 $J$ 和 $0\le h\le1$ 给出
+$$
+ \max\left\{\|\mathcal G(h)\|,\|\mathcal H\|,
+ \left\|\frac{\mathcal G(1)-\mathcal G(0)-\epsilon\mathcal H}{\epsilon^2}\right\|\right\}
+ \le\exp(C(J+1)^2).
+$$
+实矩阵作用于复数组的同一界由实部和虚部平方相加得到。
+$\|\mathcal G(1)-\mathcal G(0)\|\le\epsilon\exp(C(J+1)^2)$ 和带 $\epsilon^2$ 的余项界
+包括零耦合。零耦合时没有用除法推断独立的 $\mathcal H$ 范数界。
+
+## 第 4 步仍待验证
+
+下一步在各阶**对称**张量直和上验证谐端为单位阵。全体有序数组含排列冗余，
+不能直接对上面的完整数组矩阵求逆。按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28)
+核对谐端连通配对、四点插入和选腿因子，识别 (174) 的 $-3\sum_{r<l}\mathsf D_{rl}$。
+再按本页开头的小量条件对所有低阶一次求块逆，接回真实正交投影、生成元分部、两腿求和
+及增长阶序列。①的穿越极限仍待证明。
