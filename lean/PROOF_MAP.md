@@ -7,7 +7,7 @@
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
 | 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（原净热有限记录恒等式及终点伴随界均已验证） | 原微观轨道、Gibbs 定态性、路径反演、对称浴热、双侧温差导数及完整有限时长公式见 [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean)、[SourceCorrelation.lean](SlabHeat3D/SourceCorrelation.lean) 和 [EndpointAdjoint.lean](SlabHeat3D/EndpointAdjoint.lean)。适用范围为任一固定正时长和正面积的有限板。 |
-| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
+| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。[横向周期化](TRANSVERSE_IMAGES.md)把 (26) 归到固定有限个连续三维积分的色散。穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
 | ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落。储能误差已闭合。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | [原截面响应与涨落](SlabHeat3D/UniformPlaneResponse.lean)均已验证。[任意穿越次数增长的时窗](SlabHeat3D/TransitPlaneReadings.lean)上，原截面响应和未开方二阶矩对浴热读数的最大误差趋零。浴热到指定动理学电导的识别仍开放。 |
@@ -770,3 +770,24 @@ $\int_0^s\sum_i\|X_i U_r f\|_\mu^2\,dr\le\|f\|_\mu^2/2$
 逐项审计复用 `dc73ef8` 的 785 项。修改前重算上轮输入、对象和审计输出摘要，构建后核对旧有 241 个模块的源码与对象均未变化，聚合入口和清单仅追加。两处对新增 36 项运行 `#print axioms`，输出摘要均为 `b7df0f97e1a5d29003e8c6fa145c46de89767eb5c742a34a1b7ec1571873a7c4`。按清单顺序合并，821 项的摘要为 `0e508e753ac92feba7971673961fe233bffb565d7a7262fc85c3690426805407`。两处均另在最终包上重新遍历全部 821 项的公理依赖，只有 `propext`、`Classical.choice`、`Quot.sound`。[合并检查源码](AuditUnion.lean)与上轮一致，摘要为 `e8c3297293610e3f6c39dcd4e3b59177148d986810a16353f4f6d412978864ae`。未运行托管 CI。
 
 发布检出另用 leanchecker 逐个重放新增的 13 个模块，全部正常退出。
+
+### 横向有限周期和与连续像
+
+- 上轮有实质进展。远端 8fb08b2 已有原读数及四条路径的统一复邻域。目标仍是三维原模型至⑥.6。
+- R4 (34) 之后，有限横截面与连续三维积分之间还差周期像和及远像控制。
+- 利用周期解析函数的移线和横向特征正交，在两个方向依次截取近像。
+- 保留两个频率符号、原格点相位、面积及积分归一化。尾项须对板厚、时间窗及实际质量一致。
+- 优先直接估计截断误差，避免额外要求三维无限和逐项换序。若全纯移线受阻，核对实角 Fourier 展开。
+- 收尾按代回原式的范围记录，区分周期像的误差和 (35) 的近像色散。
+
+[逐式推导](TRANSVERSE_IMAGES.md)对应①、[008][arc008] 的传播输入与 [R4 第 5 节末](../ROUND4_REFLECTED_PROPAGATION.md)。`grid_image_series` 给出单轴精确绝对收敛的像和。`transverse_image_error` 和 `finite_continuous_images` 在两轴上直接截取有限个归一化积分。`physical_image_error` 给出整个原横向和的远像误差。`weighted_hartree_images` 代回原模型的 Hartree 位置协方差。
+
+**正确性。** 采用标准非负位移代表并在两端各多保留一层像，包含跨周期的短位移。取样保留正同余类，连续积分带负横向指数。复位移只在横向进行，法向大长度不影响代价。原板自洽质量固定，两种时间符号和全部返回均保留。移线仅作用在已截断反射的光滑系数和时间相位上。新增算例检查两种相反频率、周期为一、偶数对径点、三个积分的归一化及原读数中的全部求和指标。本轮直接证明精确取样，未重算既有数值检查。
+
+**主线作用。** 取固定窗和板厚对横周期之比的上界后，横向远像误差为至多常数乘 exp(−M)。把它与先前误差合并，未截短读数在 (26) 的权重下距固定项数的连续积分之和一致有界。下一关是实际质量参数下的 (35)，包括退化驻点。可先利用三个角的解析邻域把变化振幅展开为绝对可和的频率平移。尚未证明近像衰减、原非线性输运或⑥.7累计漂移。
+
+两份本地检出均用 Lean 4.29.0 完成聚合构建（3823 个构建任务）、59 个物理算例和 1 个端面温度算例。圆周 Fourier 定理来自已锁定的 Mathlib。两处 13 个 Git 依赖均与清单相符。269 个包源码加审计清单、工具链文件、Lake 配置和清单共 273 个输入逐字一致。按路径排序，对每项写入 UTF-8 路径、零字节与内容的二进制 SHA-256 摘要，合并 SHA-256 为 `7a194089b3a62125f4c0097f371cf804d389990cc86db2827dfcca5a87059061`。用相同源码路径标记对应 .olean，269 个对象在两处均一致，摘要为 `ba4dabaf8da24bcf53f81db510b66afeea1609c96ba33d84f3bc7ecfb5058e34`。另核对两份算例源码，摘要依次为 `bfb71a3a4bf71aa62b22fc25768d68ea30d9d6c9c7df61f42dc8ab0f3c827953` 和 `1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。
+
+逐项输出复用 `8fb08b2` 的前 821 项。重算旧包输入、对象及输出摘要，确认最终包原有 254 个模块的源码和对象均未变化，聚合入口和审计清单仅追加。两处对新增 40 项运行 `#print axioms`，逐项输出摘要均为 `169faf90823b67be3f1400a337e9a46a8cb285312ffb5dd14d47119d7ec90099`。按清单顺序合并，861 项输出摘要为 `d2f83a38c626ce3016bba5fd64fccb6bd813df974bd1fd75c514428bfff2af7f`。两处在最终包上另行遍历全部 861 项的依赖，仅出现 `propext`、`Classical.choice`、`Quot.sound`。[合并检查源码](AuditUnion.lean)与上轮相同。本轮未运行托管 CI。
+
+发布检出另用 leanchecker 分五组重放新增的 14 个模块，逐个核对模块名，五组均正常退出。

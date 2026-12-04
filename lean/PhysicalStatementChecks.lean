@@ -530,4 +530,48 @@ example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
   simpa only [mul_one] using (h n M hn ε hε he hs).2 i j 0 true false (-1) θ x y
     (by simp) (1,1,1) (by simp [Prod.norm_def]) d
 
+/-- A negative frequency wraps to the last grid site, with no area factor left. -/
+example (v : ℂ) :
+    (∑ k : ZMod 5,ZMod.stdAddChar (-(k*4))*
+      (v*Complex.exp ((-1:ℂ)*transverseFrequency k*Complex.I)))/5=v := by
+  simpa using grid_selector (4 : ZMod 5) (-1) v
+
+/-- Reversing that frequency does not give the same selector. -/
+example (v : ℂ) :
+    (∑ k : ZMod 5,ZMod.stdAddChar (-(k*4))*
+      (v*Complex.exp (transverseFrequency k*Complex.I)))/5=0 := by
+  simpa [show (1 : ZMod 5)≠4 by decide] using grid_selector (4 : ZMod 5) 1 v
+
+/-- At period one every integer is an image of the only grid site. -/
+example (j : ℤ) : imageIndex (0 : ZMod 1) j=j := by simp [imageIndex]
+
+/-- The retained box includes the short wrapped displacement on either
+side of the origin even with H=0. At the antipode both signs survive. -/
+example : imageIndex (7 : ZMod 8) (-1)= -1 ∧ imageIndex (4 : ZMod 8) (-1)= -4 ∧
+    imageIndex (4 : ZMod 8) 0=4 ∧ (-1:ℤ)∈nearImages 0 ∧ (0:ℤ)∈nearImages 0 := by decide
+
+/-- Expose every normalization and both negative transverse frequencies. -/
+example (f : AngularField) (l m : ℤ) :
+    continuousImage f l m=
+      ((2:ℂ)*Real.pi)⁻¹*(∫ θ in -Real.pi..Real.pi,
+        ((2:ℂ)*Real.pi)⁻¹*(∫ y in (0:ℝ)..2*Real.pi,
+          Complex.exp (-(m:ℂ)*y*Complex.I)*
+          (((2:ℂ)*Real.pi)⁻¹*(∫ x in (0:ℝ)..2*Real.pi,
+            Complex.exp (-(l:ℂ)*x*Complex.I)*f θ x y)))) := by rfl
+
+/-- Check the original readout against the explicitly indexed near images.
+The number of translates and returns is chosen before either dimension. -/
+example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧ ∃ J H N : ℕ,0<J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤n → (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+      (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      let x := i.2-j.2
+      (1+t)^((7:ℝ)/6)*‖(positionReading U U⁻¹ t i j:ℂ)-
+        (∑ v ∈ nearImages H,∑ u ∈ nearImages H,∑ b : WaveIndex J,
+          continuousImage (physicalWave hν hε hs i j t b)
+            ((x.1.val:ℤ)+M*u) ((x.2.val:ℤ)+M*v))‖≤C := by
+  exact weighted_hartree_images hν hb ha
+
 end
