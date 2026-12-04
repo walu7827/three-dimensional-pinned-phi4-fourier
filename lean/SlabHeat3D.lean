@@ -62,3 +62,5 @@ import SlabHeat3D.SlabCovarianceModes
 import SlabHeat3D.HartreeCutoffDynamics
 import SlabHeat3D.ReflectedSlabReadout
 import SlabHeat3D.SiteContourIntegral
+import SlabHeat3D.StaticMirrorCircle
+import SlabHeat3D.PhysicalBandLimits

@@ -333,4 +333,53 @@ example : finiteMirrorGreen (ν:=3/2) (ε:=0) (by norm_num) (by norm_num) (by no
 /-- The Fourier synthesis of a constant at zero transverse displacement has no area gain. -/
 example (f : ℂ) : faceModeAverage (0:Face 3) (fun _ => f)=f := by
   norm_num [faceModeAverage,faceCharacter,card_face]
+
+/-- An exactly integrable causal example tests the sign, angular-frequency
+Jacobian and value at zero against an independently specified time function. -/
+example (x t : ℝ) (hx : 0<x) (ht : 0≤t) :
+    lineIntegral x t (fun y => (1:ℂ)/verticalPoint x y-1/(verticalPoint x y+1))=
+    1-Complex.exp (-(t:ℂ)) := by
+  let p := fun s : ℝ => Complex.exp (-(s:ℂ))
+  let f := fun s : ℝ => 1-p s
+  have dp (s : ℝ) : HasDerivAt p (-p s) s := by
+    simpa [p] using (Complex.ofRealCLM.hasDerivAt.neg (x:=s)).cexp
+  have df (s : ℝ) : HasDerivAt f (p s) s := by simpa using (dp s).const_sub 1
+  have pc : Continuous p := continuous_iff_continuousAt.mpr (fun s => (dp s).continuousAt)
+  have fc : Continuous f := continuous_const.sub pc
+  have p1 (s : ℝ) (hs : 0≤s) : ‖p s‖≤1 := by simp [p,Complex.norm_exp,hs]
+  have f2 (s : ℝ) (hs : 0≤s) : ‖f s‖≤2 := (norm_sub_le _ _).trans (by rw [norm_one]; linarith [p1 s hs])
+  have f0 : f 0=0 := by simp [f,p]
+  have hi := integrable_vertical_centered hx f0 df dp pc.neg f2 p1 (C:=1) (fun s hs => by simpa using p1 s hs)
+  have eq (z : ℂ) (hz : 0<z.re) : timeLaplace z f=1/z-1/(z+1) := by
+    have nz : z+1≠0 := by intro h; have := congrArg Complex.re h; simp at this; linarith
+    have e := laplace_derivative hz dp pc.neg p1 (B:=1) (fun s hs => by simpa using p1 s hs)
+    have pe : timeLaplace z (fun s => -p s)= -timeLaplace z p := by simp [timeLaplace,integral_neg]
+    rw [pe,show p 0=1 by simp [p]] at e
+    have v : timeLaplace z p=1/(z+1) := (eq_div_iff nz).mpr (by linear_combination e)
+    have a := laplace_integrable_of_bounded (q:=fun _ => 1) hz continuous_const (B:=1) (fun _ _ => norm_one.le)
+    have b := laplace_integrable_of_bounded hz pc p1
+    have g : timeLaplace z f=timeLaplace z (fun _ => 1)-timeLaplace z p := by
+      simp only [timeLaplace,f,mul_sub]; exact integral_sub a b
+    rw [g,laplace_constant hz,v]
+  have id := causal_line_inversion hx fc f0 f2 hi ht
+  rw [show (fun y => timeLaplace (verticalPoint x y) f)=(fun y => 1/verticalPoint x y-1/(verticalPoint x y+1)) from funext (fun y => eq _ hx)] at id
+  exact id.symm
+
+/-- At d=2 and upper-band midpoint y=2 the right bank selects -i. -/
+example :
+    Filter.Tendsto (contourSmallRoot 2)
+      (nhdsWithin (verticalPoint 0 2) {z : ℂ | z.re≠0 ∧ 0≤z.re*z.im}) (nhds (-Complex.I)) := by
+  have e := (bulk_band_limits (d:=2) (y:=2) (θ:=Real.pi/2) (by norm_num) (by simp) (by norm_num)).1
+  have b : lowerRoot (Real.pi/2)= -Complex.I := by apply Complex.ext <;> simp [lowerRoot]
+  rwa [b] at e
+
+/-- At the double root 1 the intact finite numerator vanishes,
+also at an end site and for every truncation order. -/
+example (n M : ℕ) [NeZero M] (k : Face M) (j : Fin (n+1)) (J : ℕ) :
+    finiteMirrorGreen (ν:=1) (ε:=0) (by norm_num) (by norm_num) (by norm_num) n M k Complex.I 1 0 j J=0 := by
+  simp [finiteMirrorGreen,slabNumerator]
+
+/-- At d=1 the positive lower edge is i and the two roots coalesce at 1. -/
+example : Filter.Tendsto (contourSmallRoot 1) (nhdsWithin (verticalPoint 0 1) (offBulkBands 1)) (nhds 1) :=
+  bulk_edge_limit (by norm_num) (by norm_num) (by norm_num)
 end

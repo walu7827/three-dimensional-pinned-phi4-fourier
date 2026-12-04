@@ -665,3 +665,30 @@ $\int_0^s\sum_i\|X_i U_r f\|_\mu^2\,dr\le\|f\|_\mu^2/2$
 发布前去掉一个文件末尾的多余空行，两份检出重新聚合构建，并对该模块再次内核重放；全部 212 个模块对象的综合 SHA-256 与公理审计时相同。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 675 个声明的公理审计。216 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `860b190b0475149d13d6c6052bb5ff2fb4cb650ace229848bb5cde178c50ca6f`。公理输出逐字一致，SHA-256 为 `a28400bc759b61986dbd49841ea6e1154000148a665ef186130a8ccd18b3eeb2`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 右竖线反演与实际位置读数
+
+- 上轮已在远端 85cae1d 验证格点截断的通常绝对积分界，属于实质进展。
+- 当前关口是将该界代回原时间函数，保留静态项及频率归一化。
+- 从真实截短位置列减去初值，在因果半轴指数加权，计算其 Fourier 变换。
+- 使用现有 (29) 与有限往返余项；需付出可积性、逆变换约定和格点合成。
+- 只移动到实际时间域的右侧竖线，割线或色散步骤按实际完成范围记录。
+- 收尾核对零时刻、原静态矩阵和尺度常数，记录 (26) 的剩余前提。
+
+[右线反演与谱带边界值](TIME_INVERSION_AND_BANDS.md)对应第四轮 (28)–(34)。下表列出恢复原式所用的主要声明。
+
+| 原式中的步骤 | 文件和 Lean 结论 |
+|---|---|
+| 对减去初值的位置列作两次分部积分，保留初速度和零时刻 | [导数](SlabHeat3D/BoundedLaplaceDerivatives.lean)、[因果反演](SlabHeat3D/CausalFourierLaplace.lean)、[有限板](SlabHeat3D/WaveCausalInversion.lean)的 `wave_position_line_inversion` |
+| (29) 的原格点和时间归一化 | [横模合成](SlabHeat3D/PhysicalPencilSynthesis.lean)和[原阻尼反演](SlabHeat3D/NativeTimeResolvent.lean)的 `physical_cutoff_line_inversion` |
+| (32) 的有限次反射代回 (29)，再用 (28) 恢复原板 | [截断](SlabHeat3D/RightLineTruncation.lean)和[时间重建](SlabHeat3D/HartreeTimeReconstruction.lean)的 `physical_hartree_time_reconstruction` |
+| 各模闭谱带外解析，零频小圆消去同阶静态项 | [根的导数](SlabHeat3D/BulkSlitRoot.lean)、[有限反射条带](SlabHeat3D/FiniteMirrorHolomorphy.lean)、[小圆](SlabHeat3D/StaticMirrorCircle.lean)的 `physical_hartree_reconstruction_with_static_circle` |
+| (34) 所需的两岸方向及固定尺寸带边极限 | [两支根](SlabHeat3D/BulkBandRims.lean)和[完整有限反射核](SlabHeat3D/PhysicalBandLimits.lean)的 `physical_finite_band_limits` |
+
+正确性核查涵盖零时刻、初速度、负号、频率因子 $1/(2π)$ 和格点相位的 $M^{-2}$ 归一化。固定尺寸的带边零极限针对尚未拆分相位的整项，不能据此取得跨尺寸振幅导数界。旧的有限板数值记录只用于核对约定，未重跑。
+
+代回原式后，在给定 $B$ 和钉扎强度的充分小耦合范围内，未截短 Hartree 位置读数与右线有限次反射表达式之差在 $0≤t≤Bn$ 上至多为 $D e^{-cn}$，一致覆盖充分大的板厚、全部正横周期和全部格点对。这消除了时间反演与截断接合的前提。当前两个存在结论各自选择右线和解析条带，尚须证明可在同一条带内作此近似。随后须控制水平边和左线、完成 (34) 的跳跃积分、振幅导数与周期化，再证 (35) 和 (26)。真实非线性 Gibbs 极限与⑥.7累计漂移仍开放。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 722 个声明的公理审计。228 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `667b59c268e3dad01675d502da3b8088f1ea978fbb95b0cad71aa3397ce16eb4`。公理输出逐字一致，SHA-256 为 `5a88ffe6168c636c6c742613fd6b8b3c29e16955a1cb3cca1366474eb51139a7`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+本次新增 47 个受审声明。首次分片汇总因小圆定理的公理列表折行而退出 1。两份检出的原始分片逐字节相同，按声明边界重读后全部通过名称、顺序与公理白名单检查。上面的公理摘要按原顺序合并，并将列表内两处换行各还原为空格。两片原始 SHA-256 为 `7be1d83025b218e4914f8c86c9f83b9bfa1444006edecb85463e0d7d0c91beb6` 和 `bbc2942ac356c67c6431e8d4bb2936f84bfda8035cd33972a85ff23b5008aad2`。两次聚合构建均成功（3774 个构建任务）。两份检出均通过 42 个物理命题算例和 1 个端面温度算例。两份锁文件的 Git 依赖逐一核对。包含两个算例文件的 230 个输入及 224 个本包 .olean 文件在两处均逐字节一致。按源文件路径排序，对每项依次写入 UTF-8 路径、零字节和对应 .olean 的二进制 SHA-256 摘要，合并摘要为 `a9b5e41a1c7a82ef0ff859a41bbc31c24c4ff85e560c7e5e8d994098f29da155`。两个算例文件的 SHA-256 依次为 `73f2b87c8d6574d2218f263027f9b43ef83d539b5da9cea8fe167406090d34c2`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。发布检出另用 leanchecker 逐一重放 12 个模块，全部正常退出。
