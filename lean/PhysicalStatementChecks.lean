@@ -1783,3 +1783,99 @@ example {ι : Type*} (s : Finset ι) (c : ι → ℂ) {a : ι → Phase n M → 
   trial_on_generator hν hg he s c h
 
 end
+
+section
+open scoped Interval InnerProductSpace
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+local notation "Ph" => Phase n M
+local notation "G" => gibbs n M ν g ε
+local notation "H" => Lp ℂ 2 G
+local notation "Pol" => ParityPolynomial (Phase n M)
+local notation "v" => realTrial hν hg he
+local notation "ι₀" => Complex.ofRealCLM.compLpL 2 G
+local notation "Q" => gibbsNextGrade (n:=n) (M:=M) hν hg he
+local notation "π₁" => gibbsGradeProjection (n:=n) (M:=M) hν hg he
+
+-- Actual terminal source, with physical momentum reversal.
+example (k : ℕ) (x : Lp ℝ 2 G) :
+    (∫ y, (sigma y.2:ℂ)*(ι₀ (π₁ (2*k+2) x)) (y.1,-y.2) ∂G)=0 := by
+  have e := projected_terminal hν hg he hn k x
+  rw [functional_pair] at e
+  unfold truePair at e
+  rw [true_source_zero hν hg he] at e
+  exact e
+
+-- The three projections exhaust the *uncompressed* generator output.
+example {d : ℕ} {a : Ph → ℝ} (ha : Pol (d+4) a) (m : v ha.temperate ∈ Q (d+2)) :
+    let y := v (physical_generator_degree ν g ε 0 ha).temperate
+    trialVector hν hg he (physical_generator_degree ν g ε 0 ha).temperate=
+      ι₀ (π₁ d y)+ι₀ (π₁ (d+2) y)+ι₀ (π₁ (d+4) y) :=
+  generator_three_blocks hν hg he hn ha m
+
+example {d : ℕ} {a b : Ph → ℝ} (ha : Pol (d+2) a) (hb : Pol d b)
+    (m : v ha.temperate ∈ Q d) :
+    (∫ x, b x*generator ν g ε 0 a x ∂G)=
+      ε*(∫ x, (∑ u : Site n M, (x.1 u)^3*momentumD u b x)*a x ∂G) :=
+  generator_descent_pair hν hg he hn ha m hb
+
+example {d : ℕ} {a b : Ph → ℝ} (ha : Pol (d+4) a) (hb : Pol (d+2) b)
+    (p : v ha.temperate ∈ Q (d+2)) (q : v hb.temperate ∈ Q d) :
+    ⟪v hb.temperate,π₁ d (v (physical_generator_degree ν g ε 0 ha).temperate)⟫_ℝ=
+    -⟪v ha.temperate,π₁ (d+2) (v (physical_generator_degree ν g ε 0 hb).temperate)⟫_ℝ :=
+  adjacent_blocks_skew hν hg he hn ha hb p q
+
+-- Distinct slot labels may carry the same linear form.
+example {j : ℕ} (l : Fin j → Ph →L[ℝ] ℝ) (x : Ph) :
+    (∑ u : Site n M, (x.1 u)^3*momentumD u (fun y => ∏ i, l i y) x)=
+      ∑ i, ∑ u : Site n M, (x.1 u)^3*l i (0,Pi.single u 1)*
+        (∏ r ∈ Finset.univ.erase i, l r x) :=
+  congrFun (cubic_insertion_formula Finset.univ l) x
+
+example {d : ℕ} (l : Fin (d+2) → Ph →L[ℝ] ℝ) {a : Ph → ℝ} (ha : Pol (d+2) a)
+    (e : v ha.temperate=π₁ d (v (leg_product_degree Finset.univ l).temperate)) :
+    ι₀ (π₁ (d+2) (v (physical_generator_degree ν g ε 0 ha).temperate))=
+      (-ε) • ι₀ (π₁ (d+2) (v (cubic_insertion_degree Finset.univ l).temperate)) :=
+  projected_leg_ascent hν hg he hn Finset.univ l (by simp) ha e
+
+variable {B : ℝ} {k : ℕ}
+local notation "Frame" => GradeFrame (n:=n) (M:=M) hν hg he
+local notation "N" => (n:ℝ)
+local notation "Z" => layerInput hν hg he
+local notation "Lo" => layerDown hν hg he
+local notation "Mid" => layerSame hν hg he
+local notation "Hi" => layerUp hν hg he
+local notation "sol" => towerSolution hν hg he
+local notation "liftF" => frameLift hν hg he
+
+example (z : GradeCurve (n:=n) (M:=M) hν hg he B k) :
+    Z z 0=0 ∧ (∫ x, (sigma x.2:ℂ)*(Z z B) (x.1,-x.2) ∂G)=0 := by
+  have e := layer_terminal hν hg he hn z B
+  rw [functional_pair] at e
+  unfold truePair at e
+  rw [true_source_zero hν hg he] at e
+  exact ⟨layer_initial hν hg he z,e⟩
+
+example (b : ∀ i, Frame (k+i))
+    (D : ∀ i, (Fin (b i).size → ℂ) →L[ℝ] (Fin (b i).size → ℂ))
+    (f : ℝ → Fin (b 0).size → ℂ) (hf : Continuous f) (i : ℕ) (t : ℝ) :
+    layerSlope hν hg he (sol B b D f hf (i+1)) t=
+      N • Hi (sol B b D f hf i) t+towerDrift hν hg he b D f (i+1) t :=
+  tower_step hν hg he b D f hf i t
+
+-- R24 (221), with explicit volume, source, last diagonal and signed tail.
+set_option maxHeartbeats 800000 in
+example (hb : 0≤B) (m : ℕ) (b : ∀ i, Frame (k+i))
+    (D : ∀ i, (Fin (b i).size → ℂ) →L[ℝ] (Fin (b i).size → ℂ))
+    (f : ℝ → Fin (b 0).size → ℂ) (hf : Continuous f) :
+    let V := (N+1)*(M:ℝ)^2
+    let read := fun u : ℝ → H => ∫ r in (0:ℝ)..B, (N/V) • (∫ x,
+      (equilibriumTransition ν g ε (N*(B-r)) (fun y => sigma y.2) x:ℂ)*
+        (u r) (x.1,-x.2) ∂G)
+    let z := sol B b D f hf
+    let a := towerDrift hν hg he b D f
+    0=read (fun t => liftF (b 0) (f t))-N • read (Lo (z 0))+
+      (∑ i ∈ Finset.range m, read (a i-N • Mid (z i)-N • Lo (z (i+1))))+
+      read (a m-N • Mid (z m))-(N*ε) • read (layerRaise hν hg he (z m)) :=
+  solved_tower_identity hν hg he hn hb m b D f hf
+
+end

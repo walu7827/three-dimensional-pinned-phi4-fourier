@@ -93,3 +93,5 @@ import SlabHeat3D.ClockWeights
 import SlabHeat3D.ClockTesting
 import SlabHeat3D.MovingTrials
 import SlabHeat3D.ReadReplacement
+import SlabHeat3D.TowerIdentity
+import SlabHeat3D.ProjectedLegs
