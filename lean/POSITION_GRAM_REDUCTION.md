@@ -1,6 +1,6 @@
 # 真实 Gram 估计等价于原位置律下的最小平方误差界
 
-对应 [R20 (173)–(176)](../ROUND20_TRUE_ENDPOINT.md) 和 [R24 (221)](../ROUND24_DRESSED.md) 的下降项。沿用[真实分阶坐标](SLOT_GRAM_RETURN.md)。本页的等价定理、计数和核估计已经在 Lean 中证明。等价式两端所要求的尺寸一致小误差仍待证明。
+对应 [R20 (173)–(176)](../ROUND20_TRUE_ENDPOINT.md) 和 [R24 (221)](../ROUND24_DRESSED.md) 的下降项。沿用[真实分阶坐标](SLOT_GRAM_RETURN.md)。本页的等价定理、计数和核估计已经在 Lean 中证明。[一次位置界](LINEAR_POSITION_GRAM.md)已经证明。二次及以上的一般位置试探仍待控制。
 
 ## 在原模型上只剩哪两个静态不等式
 
@@ -80,37 +80,8 @@
 
 [真实展开估计](SlabHeat3D/PhysicalGramExpansion.lean)给出从 (174) 的误差 \(\eta\) 到 (173) 投影 Gram 误差 \(\eta+3\epsilon\binom j2\nu^{-4}\) 的精确预算。[下降与残差](SlabHeat3D/PositionResidual.lean)和[位置试探版本](SlabHeat3D/TrialGramResidual.lean)将两种输入分别代入 (176)。取低阶 \(j\ge2\)，上阶 \(j+2\)，位置试探须覆盖一次至 \(j+2\) 次。只估计下降时，零修正的 \(C\epsilon\) 界和 \(C\epsilon\le1/2\) 已足够。若给定一阶修正和 \(C\epsilon^2\) 误差，则低阶的小量条件改用上面的实际预算。
 
-仍须在指定尺寸序列上证明位置试探的上下界，并处理同阶误差 \(\Pi_{j+2}LO_{j+2}b-O_{j+2}c\)。未据此完成 (175)、完整 (176)、复系数接合、增长阶尾或穿越极限。⑥.7 保持开放。
+仍须在指定尺寸序列上证明二次及以上位置试探的上下界，并处理同阶误差 \(\Pi_{j+2}LO_{j+2}b-O_{j+2}c\)。未据此完成 (175)、完整 (176)、复系数接合、增长阶尾或穿越极限。⑥.7 保持开放。
 
-## 下一步的一次位置界推导草稿，尚未在 Lean 验证
+## 已消去的一次位置前提
 
-一次没有低次修正，也没有两腿项。这里给出一个直接针对原位置律的候选证明，供下一轮逐式核查。以下 \(K=\nu^2 I+g\nabla^*\nabla\) 用原板的全部边，\(H=K+3\epsilon\,\mathrm{diag}(c)\)，\(U=H^{1/2}\)，\(C=\mathbb E qq^T\)。[Hartree 自洽](SlabHeat3D/HartreeFixedPoint.lean)给出 \(c_i=(H^{-1})_{ii}\le\nu^{-2}\)。
-
-**奇次矩的行列和。** 在[原边图的符号和](SlabHeat3D/ReplicaSlab.lean)中取中点零及参数 \((\nu/\sqrt2,g/2,\epsilon/2)\)，所得势恰好是原位置势。固定各点绝对值，符号和给出两点符号乘积的非负加权和。因此任意非负、只依赖绝对值的因子乘 \(q_iq_j\) 后积分仍非负，只用到可积多项式。[原有积分换元](SlabHeat3D/ReplicaIntegration.lean)可用于实现这一步。特别地，
-\[
- 0\le 2\mathbb E q_i^3q_j^3\le
- \mathbb E q_i^5q_j+\mathbb E q_i q_j^5 .
-\]
-右边减左边的被积函数为 \(q_i q_j(q_i^2-q_j^2)^2\)。不可直接对带号的逐点值使用这个不等式。
-
-对 \(m=1,3,5\)，记 \(B_{ij}=\mathbb E q_i^m q_j\)。用[真实分部](SlabHeat3D/GibbsGreen.lean)沿位置 \(j\) 得
-\[
- (BK)_{ij}+\epsilon\mathbb E q_i^m q_j^3
- =m\,\mathbf1_{i=j}\mathbb E q_i^{m-1}.
-\]
-非线性项非负。对 \(j\) 求和，用 \(K\mathbf1=\nu^2\mathbf1\) 得行和上界。对 \(i\) 求和，在列和向量的最大点用离散最大原理，得相同列和上界。由[单点偶矩](SlabHeat3D/SitePositionMoments.lean)，三组上界依次为 \(\nu^{-2},3\nu^{-4},15\nu^{-6}\)。因此 \(w_i=q_i^3-3c_i q_i\) 的矩阵 \(W=\mathbb E ww^T\) 的绝对行和至多 \((15+18+9)\nu^{-6}\)。对称性给出同样的算子范数界。
-
-**消去一阶项。** 势梯度 \(s=Hq+\epsilon w\) 满足
-\(\mathbb E sq^T=I\) 及
-\(\mathbb E ss^T=H+3\epsilon\,\mathrm{diag}(C_{ii}-c_i)\)，两式均由真实分部得到。展开第二式并用第一式消去混合项，
-\[
- HCH-H=3\epsilon\,\mathrm{diag}(c_i-C_{ii})+\epsilon^2 W .
-\]
-令 \(b=\max_i|C_{ii}-c_i|\)。两侧乘 \(H^{-1}\) 并取对角，得
-\(b\le\nu^{-4}(3\epsilon b+42\epsilon^2\nu^{-6})\)。
-在 \(3\epsilon/\nu^4<1\) 下吸收，并改为两侧乘 \(U^{-1}\)，得到候选界
-\[
- \|UCU-I\|_{\rm op}\le
- \frac{42\,\epsilon^2}{\nu^8(1-3\epsilon/\nu^4)} .
-\]
-例如 \(3\epsilon/\nu^4\le1/2\) 时可取 \(84/\nu^8\) 作为一次位置误差的二阶常数。这个简化只用于展示小耦合量级。需把符号平均、行列求和、矩阵消去和一次数组归一化逐项接入 Lean。本段没有计入已验证声明，也没有给出更高次的位置界。
+[原板一次位置界](LINEAR_POSITION_GRAM.md)已用真实分部和自洽吸收给出二阶误差。符号分开估计把草稿的系数 42 改进为 24。只要统一误差预算覆盖该显式界，(174) 与上述下降残差所需的试探就从二次开始。任意总次数中，输入至多含一个位置标签的两条 Gram 界也已直接证明。

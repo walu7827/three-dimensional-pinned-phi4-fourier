@@ -2198,3 +2198,78 @@ example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
   trial_residual_estimate hν hg he hs hn hb hp e hc bounds small c
 
 end
+
+section
+open scoped Real InnerProductSpace Matrix
+variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+local notation "Idx" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "Conf" => Field n M
+local notation "V" => slabVolume n M
+local notation "G" => gibbs n M ν g ε
+local notation "K" => hartreeMatrix ν g 0 (0 : Field n M)
+local notation "Y" => gradeValue hν hg he
+
+-- The sign comparison takes place inside the genuine slab law.
+example (i j : Idx) : 0≤∫ x : Ph,x.1 i*x.1 j*(x.1 i^2-x.1 j^2)^2 ∂G :=
+  gibbs_radial_pair hν hg he i j (fun a b => (a-b)^2) (fun _ _ => sq_nonneg _) (by fun_prop)
+
+example (i : Idx) : (∑ j,K⁻¹ i j)=1/ν^2 := bare_green_mass hν hg i
+
+example (i j : Idx) : (∫ x : Ph,x.1 i^5*x.1 j^1 ∂G)≤15/ν^4*K⁻¹ i j :=
+  (small_odd_green hν hg he i j).2.2.2
+
+example (c : Conf) (hc : ∀ i,0≤c i ∧ c i≤1/ν^2) (i j : Idx) :
+    |∫ x : Ph,(x.1 i^3-3*c i*x.1 i)*(x.1 j^3-3*c j*x.1 j) ∂G|≤24/ν^4*K⁻¹ i j :=
+  centered_cubic_green hν hg he c hc i j
+
+example (c z : Conf) (hc : ∀ i,0≤c i ∧ c i≤1/ν^2) :
+    (∫ x : Ph,(∑ i,z i*(x.1 i^3-3*c i*x.1 i))^2 ∂G)≤24/ν^6*∑ i,z i^2 :=
+  cubic_direction_square hν hg he c z hc
+
+example (c z : Conf) :
+    (∫ x : Ph,((hartreeMatrix ν g ε c *ᵥ z) ⬝ᵥ x.1)^2 ∂G)-
+      (hartreeMatrix ν g ε c *ᵥ z) ⬝ᵥ z =
+    ε^2*(∫ x : Ph,(∑ i,z i*(x.1 i^3-3*c i*x.1 i))^2 ∂G)-
+      3*ε*∑ i,z i^2*((∫ x : Ph,x.1 i^2 ∂G)-c i) :=
+  position_score_cancellation hν hg he c z
+
+variable (hs : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+
+example (i : Idx) :
+    |(∫ x : Ph,x.1 i^2 ∂G)-hartreeProfile n M hν hg he hs i|≤
+      (24/(ν^4*(ν^4-3*ε)))*ε^2/ν^2 :=
+  physical_position_diagonal hν hg he hs i
+
+example (y : Conf) :
+    |(∫ x : Ph,(y ⬝ᵥ (U *ᵥ x.1))^2 ∂G)-(∑ i,y i^2)|≤
+      (24/(ν^4*(ν^4-3*ε)))*ε^2*(∑ i,y i^2) :=
+  physical_linear_position hν hg he hs y
+
+example (h : 3*ε≤ν^4/2) (A : Matrix Idx Idx ℝ) (κ : ℝ) :
+    PositionTrialBounds ν g ε U A 0 κ (48/ν^8*ε^2) :=
+  linear_position_trial hν hg he hs A κ
+    (mul_le_mul_of_nonneg_right (linear_gram_cost_half hν hs h) (sq_nonneg ε))
+
+example (a b : SlotArray J (d+1)) (hb : SlotSymmetric b)
+    (p : ∀ t,momentumCount t<d → b t=0) :
+    |⟪Y U d a,Y U d b⟫_ℝ/V-slotMetric V a b|≤
+      (24/(ν^4*(ν^4-3*ε)))*ε^2*slotSize V a*slotSize V b :=
+  single_position_gram hν hg he hs a b hb p
+
+example (a b : SlotArray J (d+1)) (hb : SlotSymmetric b)
+    (p : ∀ t,momentumCount t<d → b t=0) :
+    |⟪Y U d a,Y U d b⟫_ℝ/V-slotMetric V a b+3*ε*slotMetric V a (pairAction (U)⁻¹ b)|≤
+      (24/(ν^4*(ν^4-3*ε)))*ε^2*slotSize V a*slotSize V b :=
+  single_position_expansion hν hg he hs _ a b hb p
+
+example {η : ℝ} (hη : (24/(ν^4*(ν^4-3*ε)))*ε^2≤η) :
+    (∀ k,0<k → k≤d → PositionTrialBounds ν g ε U (U)⁻¹ k (3*ε) η) ↔
+    ∀ k≤d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
+      |⟪Y U k a,Y U k b⟫_ℝ/V-slotMetric V a b+3*ε*slotMetric V a (pairAction (U)⁻¹ b)|≤
+        η*slotSize V a*slotSize V b :=
+  higher_expansion_iff_trials hν hg he hs _ hη
+
+end
