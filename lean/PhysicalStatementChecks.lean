@@ -2330,3 +2330,62 @@ example (F : α → Ph → ℝ) (h : ℝ) (hh : h ∈ J₀)
     hh F d zero tri hx hy hne hd hB hD hm cov
 
 end
+
+-- R7 §2 and R21 §2, step 1. No constants depend on the number of sites.
+section
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+local notation "I" => Site n M
+local notation "Ph" => Phase n M
+local notation "ρ" => staticLaw ν g ε c h
+
+example (k : ℕ) : ∃ i : I,∀ j : I,ν^2*(∫ x,x.1 j^(2*(k+1)) ∂ρ)≤
+    ((2*k:ℕ)+1:ℝ)*(∫ x,x.1 i^(2*k) ∂ρ) :=
+  static_position_recursion hν hg he c hc hh k
+
+example (i : I) (k : ℕ) :
+    (∫ x,x.1 i^(2*k) ∂ρ)≤∏ l ∈ Finset.range k,(((2*l:ℕ)+1:ℝ)/ν^2) :=
+  static_position_even_moment hν hg he c hc hh k i
+
+example (i : I) (k : ℕ) :
+    (∫ x,x.2 i^(2*k) ∂ρ)=∏ l ∈ Finset.range k,((2*l:ℕ)+1:ℝ) :=
+  static_momentum_even_moment hν hg he c hc hh k i
+
+example (i : I) (p : ℝ) (hp : 1≤p) :
+    Integrable (fun x => |x.1 i|^p) ρ ∧ Integrable (fun x => |x.2 i|^p) ρ ∧
+    (∫ x,|x.1 i|^p ∂ρ)^p⁻¹+(∫ x,|x.2 i|^p ∂ρ)^p⁻¹≤
+      4*Real.sqrt ((1+1/ν^2)*5)*Real.sqrt p :=
+  static_site_real_moments hν hg he c hc hh i hp
+
+variable {α : Type*} [DecidableEq α] {D : ℝ} (hd : 0≤D)
+variable (loc : α → Site n M) (F : α → Phase n M → ℝ) (hf : ∀ i,SiteTest (loc i) D (F i))
+variable (s : Finset α) {r : ℕ} (hr : s.card≤r)
+
+example (hs : 3*ε<ν^4) (i : α ⊕ (I ⊕ I)) :
+    SiteTest (Sum.elim loc (Sum.elim id id) i) (max D (1+6*(1/ν^2)))
+      (withInsertions (hartreeProfile n M hν hg he hs) F i) :=
+  with_insertions_test hν hg he hs loc F hf i
+
+example : (∫ x,(∏ i ∈ s,F i x)^2 ∂ρ)≤(siteMomentCost ν D r^s.card)^2 :=
+  site_product_square hν hg he c hc hh hd loc F hf s hr
+
+example : |labelMoment ρ F s|≤siteMomentCost ν D r^s.card :=
+  site_subset_moment hν hg he c hc hh hd loc F hf s hr
+
+example (l : I) :
+    let C := ((s.filter (fun j => loc j=l)).card*siteMomentCost ν D r^s.card)^2
+    (∫ x,(positionD l (fun y => ∏ i ∈ s,F i y) x)^2 ∂ρ)≤C ∧
+    (∫ x,(momentumD l (fun y => ∏ i ∈ s,F i y) x)^2 ∂ρ)≤C :=
+  site_coordinate_squares hν hg he c hc hh hd loc F hf s hr l
+
+example (flow : GradientCovarianceBound ν g ρ)
+    (d : I → I → ℝ) (dz : ∀ i,d i i=0) (tri : ∀ i j k,d i k≤d i j+d j k)
+    {a C : ℝ} (ha : 0≤a) (hC : 0≤C)
+    (green : ∀ i,(∑ j,(hartreeMatrix ν g 0 (0 : SlabHeat3D.Field n M))⁻¹ i j*
+      Real.exp (a*d i j))≤C)
+    {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) (hxy : 0≤d (loc x) (loc y)) :
+    |jointCumulant ρ F s|≤
+      (rankBase ν D C*(s.card:ℝ)^7)^s.card*Real.exp (-a*(d (loc x) (loc y)/s.card)) :=
+  static_rank_cluster hν hg he c hc hh hd loc F hf s flow d dz ha hC green tri hx hy hne hxy
+
+end

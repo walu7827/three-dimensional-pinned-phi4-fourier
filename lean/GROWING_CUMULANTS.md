@@ -6,19 +6,63 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-## 第 1 步仍缺插值上的一致估计
+## 第 1 步已验证统一矩与乘积估计，仍缺空间协方差的两个输入
 
 [R7 第二节](../ROUND7_STATIC_GIBBS.md#L29-L49) 固定自洽的 $c$，令
-$W_i=q_i^4/4-3c_i q_i^2/2$，势能为 $U_H+h\epsilon\sum_i W_i$。
+$W_i=q_i^4/4-3c_iq_i^2/2$，势能为 $U_H+h\epsilon\sum_i W_i$。
 [插值密度](SlabHeat3D/StaticInterpolation.lean)、[归一化](SlabHeat3D/StaticNormalization.lean)
 和[谐端](SlabHeat3D/StaticHarmonic.lean)已验证。$h=0$ 是相同能量根的参考律，
 $h=1$ 是原相空间 Gibbs 律。自洽构造沿用 $\nu>0,g\ge0,\epsilon\ge0,3\epsilon<\nu^4$。
-裸谐权支配用于各有限板上的可积性，并未给出归一化后随板一致的比较。
+以下单点矩与乘积估计对任意逐点非负的 $c$ 成立，无需自洽或小量条件。
 
-[原板单点偶矩](SlabHeat3D/SitePositionMoments.lean#L83) 已按最大偶矩格点作分部，覆盖 $h=1$。
-下一步将同一递推接到整个插值区间，保留额外非负对角项 $3(1-h)\epsilon c_i$ 和四次系数 $h\epsilon$，再结合动量正态矩和 Hölder，控制任意子集乘积及其导数。
-还需 R7 辅助梯度流的平稳性、收缩、导数逐元比较和协方差积分，接入带权逆刚度行和。
-这里的辅助流只用于静态估计。两组协方差的空间指数率必须与次数无关。
+### 插值上的单点矩
+
+[相空间分部](SlabHeat3D/StaticParts.lean)保留每个 $h$ 自己的配分函数。
+[插值力](SlabHeat3D/StaticScore.lean)的位置分量为
+$(Kq)_i+3(1-h)\epsilon c_iq_i+h\epsilon q_i^3$，动量分量为 $p_i$。
+这里 $K$ 是裸刚度。对 $m\ge1$ 取 $2m$ 次矩最大的格点 $i$，用 $q_i^{2m-1}$ 作测试。
+后两项乘测试后非负。[等指数 Hölder](SlabHeat3D/EqualExponent.lean)使列
+$V_j=\mathbb E_h[q_i^{2m-1}q_j]$ 也在 $i$ 取最大值。对 $-V$ 应用原板最小值原理，
+[得到 R7 的递推](SlabHeat3D/StaticMaximum.lean)
+$$
+ \nu^2\max_j\mathbb E_h q_j^{2m}\le (2m-1)\mathbb E_h q_i^{2m-2}.
+$$
+[各偶次矩](SlabHeat3D/StaticEvenMoments.lean)中，位置矩至多为 $(2m-1)!!/\nu^{2m}$，动量矩恰为 $(2m-1)!!$。
+后者由相同密度的动量分部得到，本项只使用单点矩。
+[实数指数](SlabHeat3D/StaticRealMoments.lean)取 $m=\lceil p\rceil$，
+证明可积性并给出对所有 $p\ge1$、板、格点和 $0\le h\le1$ 一致的
+$$
+ \|q_i\|_p+\|p_i\|_p\le 4\sqrt{5(1+\nu^{-2})}\sqrt p .
+$$
+
+### 子集、重复格点和两组支撑
+
+[单点测试](SlabHeat3D/SiteTests.lean)用 $R_i=\max(1,|q_i|,|p_i|)$
+控制函数和一阶导数。函数上界为 $D R_i^4$，沿 $v$ 的导数另乘
+$|v_i^q|+|v_i^p|$。[四次以内多项式](SlabHeat3D/LocalQuartics.lean)
+可取 $D$ 为系数绝对和的四倍，固定单项式基时由系数上界统一控制。
+对自洽 $W_i$ 可取 $1+6/\nu^2$。[两次插入](SlabHeat3D/StaticRankCluster.lean)
+共用两种预算的最大值，阶数按实际标签总数计算。
+
+对总共 $r$ 个标签，令
+$$
+ B_r=3D\big[(1+\nu^{-2})(8r+1)\big]^2.
+$$
+[单标签偶矩](SlabHeat3D/SiteTestMoments.lean)配合 Hölder，
+给出[任意子集](SlabHeat3D/SubsetSquares.lean) $u$ 的乘积二范数和期望的绝对值均至多 $B_r^{|u|}$。
+[逐标签微分](SlabHeat3D/MarkedDerivative.lean)保留每次出现。
+若 $m_u(i)$ 是 $i$ 在 $u$ 中的出现次数，[位置及动量偏导的二范数](SlabHeat3D/SubsetGradients.lean)
+各至多 $m_u(i) B_r^{|u|}$，空集与支撑外也成立。
+
+[支撑计数](SlabHeat3D/SupportPairs.lean)和[两组界](SlabHeat3D/StaticPairBound.lean)
+将剩余两个物理输入精确列为
+
+1. R7 辅助梯度流给出的协方差不等式 `GradientCovarianceBound`。位置偏导二范数按 $K^{-1}_{ij}$ 配对，动量按 $\delta_{ij}$ 配对。仍需按原文证明平稳性、收缩、导数比较、去截断和协方差积分。辅助流仅用于静态估计。
+2. [R4 证明 (28) 所用的行和](../ROUND4_REFLECTED_PROPAGATION.md#L33-L40)，即
+   $\sum_j K^{-1}_{ij} e^{a d(i,j)}\le C$。仍需按原文的对角与邻接矩阵 Neumann 展开落实板图距离和尺寸一致的 $a>0,C$。已有到端面的权重估计没有给出任意两点距离。
+
+给定这两个输入，若两组相距至少 $L$，Lean 已推出协方差绝对值至多
+$(C+1)r^2 e^{-aL}B_r^{|u|+|v|}$。其中 $r^2$ 来自对两个标签的计数，未乘体积。
 
 ## 第 2 步已验证分组消去和两次插值微分，尚缺空间求和
 
@@ -30,9 +74,9 @@ $h=1$ 是原相空间 Gibbs 律。自洽构造沿用 $\nu>0,g\ge0,\epsilon\ge0,3
   [子集乘积](SlabHeat3D/SubsetProduct.lean)和[逆元恒等式](SlabHeat3D/MomentReciprocal.lean)。
 - [按距离分组](SlabHeat3D/DiameterSplit.lean)和[累积量界](SlabHeat3D/CumulantClustering.lean)
   适用于任意两个不同标签 $x,y$，可选直径端点，允许直径为零。
-  若每个子集矩至多 $B^{|t|}$，相距至少 $L$ 的两组子集乘积协方差至多
-  $D e^{-aL}B^{|u|+|v|}$，则
-  $$|\kappa_h|\le r^r r!\,r\,D B^r\exp(-a d(x,y)/r).$$
+  若每个子集矩的绝对值至多 $B^{|t|}$，相距至少 $L$ 的两组子集乘积协方差绝对值至多
+  $D_0 e^{-aL}B^{|u|+|v|}$，则
+  $$|\kappa_h|\le r^r r!\,r\,D_0 B^r\exp(-a d(x,y)/r).$$
   [static_cumulant_cluster](SlabHeat3D/StaticCumulant.lean) 已将此步应用到真实插值矩，明确保留上述两个假设。
 - [闭区间积分微分](SlabHeat3D/ClosedIntervalIntegral.lean)控制差商，
   [未归一化积分](SlabHeat3D/StaticDerivative.lean)和[商的导数](SlabHeat3D/StaticMomentDerivative.lean)
@@ -43,7 +87,15 @@ $h=1$ 是原相空间 Gibbs 律。自洽构造沿用 $\nu>0,g\ge0,\epsilon\ge0,3
     \partial_h^2\kappa_h(P)=\epsilon^2\sum_{i,j}\kappa_h(P,W_i,W_j).$$
   Lean 对原函数和显式一阶导数分别给出闭区间内导数，端点为单侧。两个新增标签来自不同副本，$i=j$ 的项完整保留。
 
-还须用第 1 步给出 $B,D,a$ 的真实预算，固定一点后按直径分配指数，
+[代回任意阶累积量](SlabHeat3D/StaticRankCluster.lean)已消去上面单独假设的子集矩及两组界。
+给定第 1 步末尾两项输入，取 $B=B_r$ 和 $D_0=(C+1)r^2$，
+[合并次数费用](SlabHeat3D/RankCost.lean)后得到
+$$
+ |\kappa_h|\le (A r^7)^r e^{-a d(x,y)/r},\qquad
+ A=(C+1)3D[9(1+\nu^{-2})]^2 .
+$$
+这里的 $A$ 只记静态上界系数。该结论仍以梯度协方差和加权行和为前提。
+补齐这两项后，还须固定一点并按直径分配指数，
 对其余坐标及至多两个新增点求和，把分拆、分量和三维格点费用合并到 $(Cr)^{Cr}$。
 
 ## 第 3、4 步仍待形式化
