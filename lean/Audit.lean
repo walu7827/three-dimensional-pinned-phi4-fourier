@@ -147,3 +147,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_linearized_temperature
 #print axioms SlabHeat3D.physicalRecord_hasDerivAt
 #print axioms SlabHeat3D.physical_recordS_hasDerivAt
+#print axioms SlabHeat3D.energy_momentum_add_le
+#print axioms SlabHeat3D.biased_cell_energy_le
+#print axioms SlabHeat3D.biased_mesh_energy_le
+#print axioms SlabHeat3D.drive_cost_quartic_envelope
+#print axioms SlabHeat3D.physical_uniform_mesh_energy
+#print axioms SlabHeat3D.meshNoise_measurable
+#print axioms SlabHeat3D.physical_oscillation_energy

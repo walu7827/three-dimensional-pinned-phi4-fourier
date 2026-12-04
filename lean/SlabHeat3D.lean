@@ -34,3 +34,4 @@ import SlabHeat3D.SourceCorrelation
 import SlabHeat3D.EndpointAdjoint
 import SlabHeat3D.BiasedHeat
 import SlabHeat3D.TemperatureSource
+import SlabHeat3D.RestartEnergy
