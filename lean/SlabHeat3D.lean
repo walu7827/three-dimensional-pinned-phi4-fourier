@@ -39,3 +39,4 @@ import SlabHeat3D.ThermalEnergyTail
 import SlabHeat3D.ThermalResponse
 import SlabHeat3D.SourceWindows
 import SlabHeat3D.FirstWindowDrift
+import SlabHeat3D.WeakWindow

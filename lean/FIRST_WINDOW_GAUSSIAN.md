@@ -1,6 +1,6 @@
 # 从短窗纯浴密度到三维原净热的有限时间响应
 
-本文给出供 Lean 复现的纸面计算。已经过 Lean 验证的输入是 [FirstWindowDrift.lean](SlabHeat3D/FirstWindowDrift.lean) 的 `physical_first_window_reduction`。以下纯浴密度计算、传播测试的导数估计及有限时间 Duhamel 推导在本提交中尚未形式化。
+本文给出供 Lean 复现的纸面计算。已经过 Lean 验证的输入是 [FirstWindowDrift.lean](SlabHeat3D/FirstWindowDrift.lean) 的 `physical_first_window_reduction`。纯浴密度与均方极限现已在 [BathKickLaw.lean](SlabHeat3D/BathKickLaw.lean) 和 [KickScore.lean](SlabHeat3D/KickScore.lean) 形式化。[WeakWindow.lean](SlabHeat3D/WeakWindow.lean) 将其用于真实紧支撑测试。下文关于传播测试及有限时间 Duhamel 的进一步推导仍是纸面结果。
 
 固定板尺寸，令 $n>0$、$M>0$，初态 $x=(q,p)$ 服从原相互作用 Gibbs 概率 $\mu$。设 $F$ 为两个端面格点的不交并，$\eta_i$ 在左面取 $+1$，在右面取 $-1$。取物理温差 $|d|\le2$，令 $a_i(d)^2=2+\eta_i d$。时窗长度为 $h\ge0$。只加浴增量的状态 $Y_h^d$ 保留原初态的位置和内点动量，把每个 $i\in F$ 的动量加上 $a_i(d)(W^i_h-W^i_0)$。
 
@@ -36,7 +36,7 @@ $$
 
 ## 哪一步可以代回真实方程
 
-对于紧支撑的 $C^1$ 测试，已形式化的漂移余项除以 $h$ 趋零。与上述计算合并，纸面上对真实方程得到
+对于紧支撑的 $C^1$ 测试，已形式化的漂移余项除以 $h$ 趋零。与上述计算合并，`physical_prepared_weak_score` 对真实方程给出
 $$
 \lim_{h\downarrow0}\frac{\mathbb E_\mu f(X_h^d)-\mu(f)}{h}=d\,\mu(\sigma f).
 $$
@@ -99,4 +99,4 @@ $$
 $$
 右侧与 [SourceCorrelation.lean](SlabHeat3D/SourceCorrelation.lean) 已形式化的平衡涨落表达式相同。整个推导只用固定板和有限时间，未取热窗、低温或体积极限。
 
-**形式化边界。** 已编译的是原净热对温差可导、重启恒等式、原热源的有限网格传播式以及紧支撑 $C^1$ 测试的短窗漂移相消。此文中的纯浴密度 $L^2$ 极限、带初态依赖的传播测试 $C^1$ 估计、该类测试的漂移支配与末尾时间积分接合仍须分别写成 Lean 证明。本文不增加任何已审计声明，也不改变六阶段的完成标签。
+**形式化边界。** 已编译的是原净热对温差可导、重启恒等式、原热源的有限网格传播式以及紧支撑 $C^1$ 测试的短窗漂移相消。纯浴密度的 $L^2$ 极限及紧支撑测试的真实弱导数也已形式化。带初态依赖的传播测试 $C^1$ 估计、该类测试的漂移支配与末尾时间积分接合仍须分别写成 Lean 证明。本文不增加任何已审计声明，也不改变六阶段的完成标签。

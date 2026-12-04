@@ -178,3 +178,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_drift_envelope
 #print axioms SlabHeat3D.physical_mean_first_drift
 #print axioms SlabHeat3D.physical_first_window_reduction
+#print axioms SlabHeat3D.reservoir_tilt_integral
+#print axioms SlabHeat3D.physical_bathOnly_reweight
+#print axioms SlabHeat3D.physical_bathOnly_law
+#print axioms SlabHeat3D.kickDensity_hasDerivAt
+#print axioms SlabHeat3D.physical_kick_score
+#print axioms SlabHeat3D.physical_kick_envelope
+#print axioms SlabHeat3D.physical_kick_quotient_domination
+#print axioms SlabHeat3D.physical_kick_mean_square
+#print axioms SlabHeat3D.physical_bathOnly_integral
+#print axioms SlabHeat3D.physical_bathOnly_weak_score
+#print axioms SlabHeat3D.physical_prepared_weak_score
