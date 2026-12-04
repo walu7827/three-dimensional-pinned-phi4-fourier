@@ -9,14 +9,16 @@ def powers(N,d):
         for s in itertools.combinations_with_replacement(range(N),j):out.append(tuple(s.count(i) for i in range(N)))
     return out
 
-def model(N,e,order,d=6):
+def model(N,e,order,d=6,*,added_pin=None):
     xp,w=np.polynomial.hermite.hermgauss(order);xp*=np.sqrt(2);w*=np.exp(-e*xp**4/4)
     vec=xp[None,:]**np.arange(2*d+1)[:,None]*w
     kern=np.exp(-.5*(xp[:,None]-xp)**2)
+    site=None if added_pin is None else np.exp(-.5*np.asarray(added_pin)[:,None]*xp[None,:]**2)
     @functools.lru_cache(None)
     def col(a):
-        if len(a)==1:return vec[a[0]]
-        return (col(a[:-1])@kern)*vec[a[-1]]
+        v=vec[a[-1]] if site is None else vec[a[-1]]*site[len(a)-1]
+        if len(a)==1:return v
+        return (col(a[:-1])@kern)*v
     norm=col((0,)*N).sum()
     @functools.lru_cache(None)
     def mu(a):
