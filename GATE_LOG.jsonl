@@ -305,3 +305,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND151_BULK_TRACE.md", "claim": "穿板窗整个二次投影强收敛，原力矩按层取绝对误差后可求和至零。对逐板电导差，用一次等温时间差分排除了任意稀疏层单独产生有限力矩贡献。", "evidence": ["ROUND151_BULK_TRACE.md (3260)–(3296)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND152_FACE_GRADES.md","claim":"估计逐板差分力矩中真实面梯度与高次修正的配对，确定哪些次数和空间方向能影响 (3296) 的带号抵消。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND152_FACE_GRADES.md", "claim": "固定次数的面测试在任意占比 ρ 的横向部分和集合上平方范数至多 Cρ^(4/7)+o(1)。逐板差的高次项可直接读无独立守恒子组的普通矩导数，并排除沿任意二分秩为 o(M²) 的分量。", "evidence": ["ROUND152_FACE_GRADES.md (3297)–(3319)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND153_JOINT_RETURN.md","claim":"直接估计 (3316) 的联合横模配对，排除多个自由标签同时受限的再碰撞，检验剩余带号返回。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND153_JOINT_RETURN.md", "claim": "每一固定次数均可排除任意联合占比趋零的横模组，包括近等刚度组。穿板端保留下来的连通配对总和严格为负，必须有正比例的有序组参与。逐板端得到 (3353) 两侧界。", "evidence": ["ROUND153_JOINT_RETURN.md (3320)–(3354)"]}

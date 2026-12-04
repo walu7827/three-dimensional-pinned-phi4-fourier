@@ -1,0 +1,266 @@
+{
+  "model": "open Hartree position triple, mother zero, eps=n^(-1/2)",
+  "normalization": "2 int_0^n (1-t/n) dt, two free transverse labels, D^(-2)",
+  "boards": [
+    {
+      "n": 3,
+      "M": 3,
+      "D": 9,
+      "rotation_support_sizes": [
+        9,
+        9,
+        9
+      ],
+      "same_mass_fraction": 0.4074074074074074,
+      "relative_L1_step_error": [
+        2.7870754947701326e-14,
+        5.1279838579715806e-14
+      ],
+      "samples": [
+        {
+          "order": 48,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.003485171120825636,
+              "rotation": 0.33770980787268634,
+              "same_mass": 0.5631797893102612,
+              "largest_graph_per_row": 0.4730101168805278,
+              "largest_D_cells": 0.5507384438029435,
+              "minimum": 0.0013781358538677417
+            },
+            {
+              "input": "middle_site",
+              "total": 0.0015377503751936381,
+              "rotation": 0.33029140974011234,
+              "same_mass": 0.5541864798475983,
+              "largest_graph_per_row": 0.5003028304271189,
+              "largest_D_cells": 0.5826364870756403,
+              "minimum": 0.000950979849087907
+            }
+          ],
+          "R152_max_error": 2.220446049250313e-16
+        },
+        {
+          "order": 96,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.0034851711208255384,
+              "rotation": 0.33770980787268984,
+              "same_mass": 0.5631797893102637,
+              "largest_graph_per_row": 0.4730101168805321,
+              "largest_D_cells": 0.5507384438029481,
+              "minimum": 0.0013781358538676911
+            },
+            {
+              "input": "middle_site",
+              "total": 0.0015377503751935597,
+              "rotation": 0.33029140974011956,
+              "same_mass": 0.5541864798476027,
+              "largest_graph_per_row": 0.5003028304271293,
+              "largest_D_cells": 0.582636487075652,
+              "minimum": 0.0009509798490877724
+            }
+          ],
+          "R152_max_error": 4.440892098500626e-16
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "M": 5,
+      "D": 25,
+      "rotation_support_sizes": [
+        25,
+        25,
+        25
+      ],
+      "same_mass_fraction": 0.2064,
+      "relative_L1_step_error": [
+        8.251068219098681e-14,
+        2.2854350033829643e-13
+      ],
+      "samples": [
+        {
+          "order": 48,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.0017939939688206906,
+              "rotation": 0.09074037619842099,
+              "same_mass": 0.2901006990448441,
+              "largest_graph_per_row": 0.18185876400268983,
+              "largest_D_cells": 0.29856171021839767,
+              "minimum": 0.00028120909704767706
+            },
+            {
+              "input": "middle_site",
+              "total": 0.0005443579568934875,
+              "rotation": 0.10442302906580311,
+              "same_mass": 0.31851740536901757,
+              "largest_graph_per_row": 0.23406501020986153,
+              "largest_D_cells": 0.38161693840271643,
+              "minimum": 0.00018961533029716955
+            }
+          ],
+          "R152_max_error": 3.3306690738754696e-16
+        },
+        {
+          "order": 96,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.0017939939688205427,
+              "rotation": 0.09074037619842344,
+              "same_mass": 0.29010069904484753,
+              "largest_graph_per_row": 0.18185876400269493,
+              "largest_D_cells": 0.29856171021840633,
+              "minimum": 0.0002812090970476582
+            },
+            {
+              "input": "middle_site",
+              "total": 0.000544357956893363,
+              "rotation": 0.10442302906581424,
+              "same_mass": 0.3185174053690353,
+              "largest_graph_per_row": 0.2340650102098902,
+              "largest_D_cells": 0.381616938402764,
+              "minimum": 0.0001896153302970871
+            }
+          ],
+          "R152_max_error": 2.7755575615628914e-16
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "M": 8,
+      "D": 64,
+      "rotation_support_sizes": [
+        64,
+        64,
+        32
+      ],
+      "same_mass_fraction": 0.11083984375,
+      "relative_L1_step_error": [
+        1.821419698343685e-13,
+        5.909410337845647e-13
+      ],
+      "samples": [
+        {
+          "order": 48,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.001274305046985457,
+              "rotation": 0.029662217547834605,
+              "same_mass": 0.15989799638497235,
+              "largest_graph_per_row": 0.07644687133632422,
+              "largest_D_cells": 0.1817937318505529,
+              "minimum": 3.655583914483677e-05
+            },
+            {
+              "input": "middle_site",
+              "total": 0.0003448799944973229,
+              "rotation": 0.03590198940835498,
+              "same_mass": 0.17840585388183805,
+              "largest_graph_per_row": 0.10951486740346106,
+              "largest_D_cells": 0.24563240926772711,
+              "minimum": 2.482919469151275e-05
+            }
+          ],
+          "R152_max_error": 4.440892098500626e-16
+        },
+        {
+          "order": 96,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.001274305046985225,
+              "rotation": 0.029662217547835955,
+              "same_mass": 0.1598979963849763,
+              "largest_graph_per_row": 0.07644687133632933,
+              "largest_D_cells": 0.18179373185056635,
+              "minimum": 3.655583914482974e-05
+            },
+            {
+              "input": "middle_site",
+              "total": 0.0003448799944971192,
+              "rotation": 0.035901989408363776,
+              "same_mass": 0.1784058538818638,
+              "largest_graph_per_row": 0.10951486740349939,
+              "largest_D_cells": 0.24563240926781524,
+              "minimum": 2.4829194691479717e-05
+            }
+          ],
+          "R152_max_error": 6.661338147750939e-16
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "M": 12,
+      "D": 144,
+      "rotation_support_sizes": [
+        144,
+        144,
+        72
+      ],
+      "same_mass_fraction": 0.06819058641975309,
+      "relative_L1_step_error": [
+        3.6934124884400397e-13,
+        1.2254866519302625e-12
+      ],
+      "samples": [
+        {
+          "order": 48,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.0009135575532914865,
+              "rotation": 0.013098708389106263,
+              "same_mass": 0.09713381625143919,
+              "largest_graph_per_row": 0.03553458114614971,
+              "largest_D_cells": 0.1112606663906025,
+              "minimum": 6.385364537520364e-06
+            },
+            {
+              "input": "middle_site",
+              "total": 0.0002497543611126608,
+              "rotation": 0.016738709516674468,
+              "same_mass": 0.11031778253281091,
+              "largest_graph_per_row": 0.060576911050810645,
+              "largest_D_cells": 0.18762269398646683,
+              "minimum": 4.15002824034436e-06
+            }
+          ],
+          "R152_max_error": 1.1102230246251565e-16
+        },
+        {
+          "order": 96,
+          "measurements": [
+            {
+              "input": "uniform",
+              "total": 0.000913557553291149,
+              "rotation": 0.013098708389107459,
+              "same_mass": 0.09713381625144374,
+              "largest_graph_per_row": 0.03553458114615454,
+              "largest_D_cells": 0.11126066639062109,
+              "minimum": 6.385364537518073e-06
+            },
+            {
+              "input": "middle_site",
+              "total": 0.00024975436111235473,
+              "rotation": 0.016738709516683513,
+              "same_mass": 0.11031778253284444,
+              "largest_graph_per_row": 0.06057691105085936,
+              "largest_D_cells": 0.18762269398663206,
+              "minimum": 4.150028240325451e-06
+            }
+          ],
+          "R152_max_error": 2.7755575615628914e-16
+        }
+      ]
+    }
+  ]
+}
