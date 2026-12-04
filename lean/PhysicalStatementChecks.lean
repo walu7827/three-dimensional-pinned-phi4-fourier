@@ -2458,4 +2458,85 @@ example (flow : GradientCovarianceBound ν g (ρ h)) {y : α} (hy : y ∈ s) (hn
     (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
   pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf flow hy hne
 
+-- Substitute exactly the two outstanding finite-time identities of
+-- R7 into the growing-rank bound of R21, including both endpoints.
+variable {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (noise : ∀ L : ℝ≥0,Ω → ThermalRecord n M L)
+    (stationary : ∀ (L : ℝ≥0) (t : ℝ),t ∈ Icc (0:ℝ) L →
+      MeasurePreserving (fun z : Phase n M × Ω =>
+        gradientEndpoint ν g ε (hartreeProfile n M hν hg he hs) h (noise L z.2) t z.1)
+        ((staticLaw ν g ε (hartreeProfile n M hν hg he hs) h).prod P)
+        (staticLaw ν g ε (hartreeProfile n M hν hg he hs) h))
+    (identity : ∀ (L : ℝ≥0) (f l : Phase n M → ℝ),
+      Function.HasTemperateGrowth f → Function.HasTemperateGrowth l →
+      (∫ a,f a*l a ∂(staticLaw ν g ε (hartreeProfile n M hν hg he hs) h))-
+        (∫ z,f (gradientEndpoint ν g ε (hartreeProfile n M hν hg he hs) h
+          (noise L z.2) L z.1)*l z.1 ∂((staticLaw ν g ε (hartreeProfile n M hν hg he hs) h).prod P))=
+        ∫ t in Ioc (0:ℝ) L,∫ z,gradientPair ν g ε (hartreeProfile n M hν hg he hs) h
+          f l t z.1 (noise L z.2) ∂((staticLaw ν g ε (hartreeProfile n M hν hg he hs) h).prod P))
+include stationary identity in
+example {y : α} (hy : y ∈ s) (hne : x≠y) :
+    let f := fun z t => jointCumulant (ρ t) (F z) s
+    let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
+    let E := max D (1+6*(1/ν^2))
+    (∑ z,|f z h|)≤cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+  pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf
+    (gradient_covariance_of_finite_identity hν hg he v
+      (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
+      hh P noise stationary identity) hy hne
+
+end
+
+-- R7 §2 uses a separate full-phase additive drive for the static proof.
+section
+open scoped ContDiff Topology
+open Filter
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+local notation "I" => Site n M
+local notation "Ph" => Phase n M
+local notation "K" => hartreeMatrix ν g 0 (0 : SlabHeat3D.Field n M)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+variable {L : ℝ≥0} (w : ThermalRecord n M L) (x : Phase n M) {s : ℝ} (ht : s ∈ Icc (0:ℝ) L)
+
+example (i j : I) :
+    IntegrableOn (fun t => bareHeat ν g j t i) (Ioi 0) ∧
+    (∫ t in Ioi (0:ℝ),bareHeat ν g j t i)=K⁻¹ i j :=
+  ⟨bare_heat_integrable hν hg i j,bare_heat_integral hν hg i j⟩
+
+example (u : Ph) :
+    fderiv ℝ (gradientDrift ν g ε c h) x u =
+      ((fun i => -(K *ᵥ u.1) i-
+        (3*(1-h)*ε*c i+3*h*ε*x.1 i^2)*u.1 i),-u.2) :=
+  gradient_drift_linearization c x u
+
+example : IsRecord (gradientDrift ν g ε c h) (extendRecord w) x L
+    (extendRecord (gradientPath ν g ε c h w x)) ∧
+    ContDiff ℝ ∞ (gradientPath ν g ε c h w) :=
+  ⟨gradient_path_record hg he c hc hh w x,smooth_gradient_path hg he c hc hh w⟩
+
+example (i j : I) :
+    let J := fderiv ℝ (gradientPath ν g ε c h w) x
+    let q := extendRecord (J (Pi.single j 1,0)) s
+    let p := extendRecord (J (0,Pi.single j 1)) s
+    (0≤q.1 i ∧ q.1 i≤bareHeat ν g j s i) ∧ q.2 i=0 ∧ p.1 i=0 ∧
+      p.2 i=Real.exp (-s)*(if i=j then 1 else 0) :=
+  gradient_jacobian_comparison hν hg he c hc hh w x ht i j
+
+example (y : Ph) :
+    ‖gradientEndpoint ν g ε c h w s x-gradientEndpoint ν g ε c h w s y‖≤
+      (Real.exp (-(ν^2*s))+Real.exp (-s))*‖x-y‖ :=
+  gradient_endpoint_contraction hν hg he c hc hh w x y ht
+
+example {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (noise : ∀ T : ℝ≥0,Ω → ThermalRecord n M T)
+    (stationary : ∀ (T : ℝ≥0) (t : ℝ),t ∈ Icc (0:ℝ) T →
+      MeasurePreserving (fun z : Ph × Ω => gradientEndpoint ν g ε c h (noise T z.2) t z.1)
+        ((staticLaw ν g ε c h).prod P) (staticLaw ν g ε c h))
+    {f l : Ph → ℝ} (hf : Function.HasTemperateGrowth f) (hl : Function.HasTemperateGrowth l) :
+    Tendsto (fun N : ℕ => ∫ z,f (gradientEndpoint ν g ε c h (noise N z.2) N z.1)*l z.1
+      ∂((staticLaw ν g ε c h).prod P)) atTop
+        (𝓝 ((∫ x,f x ∂(staticLaw ν g ε c h))*(∫ x,l x ∂(staticLaw ν g ε c h)))) :=
+  gradient_correlation_limit hν hg he c hc hh P noise stationary hf hl
 end

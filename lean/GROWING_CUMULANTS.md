@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-## 第 1 步已验证统一矩与乘积估计，仍缺 R7 辅助流协方差不等式
+## 第 1 步已验证统一矩与乘积估计，R7 辅助流还缺两项有限时间证明
 
 [R7 第二节](../ROUND7_STATIC_GIBBS.md#L29-L49) 固定自洽的 $c$，令
 $W_i=q_i^4/4-3c_iq_i^2/2$，势能为 $U_H+h\epsilon\sum_i W_i$。
@@ -75,10 +75,67 @@ $$\sum_j (H^{-1})_{ij}e^{a d(i,j)}\le C=\frac{1}{(\nu^2+6g)(1-q)}.$$
 取零增量就得到这里需要的 $K^{-1}$ 估计。本步只处理 (28) 证明中的自由板行和。
 
 [支撑计数](SlabHeat3D/SupportPairs.lean)和[两组界](SlabHeat3D/StaticPairBound.lean)
-现在只缺 R7 的 *GradientCovarianceBound*。它以 $K^{-1}_{ij}$ 配对位置偏导二范数，以
-$\delta_{ij}$ 配对动量偏导二范数。还需证明辅助梯度流的平稳性、收缩、导数比较、协方差积分和去截断。
-该流只用于静态估计。给定此输入，相距至少 $L$ 的两组乘积的协方差绝对值至多
+使用 R7 的梯度协方差不等式。它以 $K^{-1}_{ij}$ 配对位置偏导二范数，以
+$\delta_{ij}$ 配对动量偏导二范数。给定此输入，相距至少 $L$ 的两组乘积的协方差绝对值至多
 $(C+1)r^2 e^{-aL}B_r^{|u|+|v|}$。其中 $r^2$ 来自对两个标签的计数，未乘体积。
+
+### R7 证明 (58) 时的辅助梯度流
+
+[R7 第二节](../ROUND7_STATIC_GIBBS.md#L46)只在静态证明中使用全相空间扩散。
+记 $H_h=U_h+|p|^2/2$，$X_s^w(x)$ 为初态 $x$、连续加性驱动 $w$、漂移
+$b=-\nabla H_h$ 的轨道。生成元 $\Delta+b\cdot\nabla$ 对应所有位置及动量坐标上独立的
+$\sqrt 2$ 倍标准布朗运动。以下逐路径结果允许任意连续驱动。原板仍只在两面接浴。
+
+**轨道与初值微分已验证。** [实际漂移](SlabHeat3D/GradientDrift.lean)来自同一插值密度。
+先用光滑截断求解。令 $z_s=x+w_s-w_0$，$B=\sup_{s\le L}\|b(z_s)\|_\infty$。
+[极值比较](SlabHeat3D/GradientBarrier.lean)给出
+$\|X_s-z_s\|_\infty\le(B+1)s$。该界与截断半径无关，因此在每个有限区间
+[可撤去轨道截断](SlabHeat3D/GradientExistence.lean)。
+[多项式漂移](SlabHeat3D/GradientCurve.lean)在连续记录空间光滑。
+[积分方程](SlabHeat3D/GradientInput.lean)对每个输入唯一可解，线性化由已有的 Volterra 逆解出。
+由此[初值导数](SlabHeat3D/GradientPath.lean)存在且满足实际变分方程。
+
+**逐元比较与时间核已验证。** 位置变分的额外对角耗散是
+$3(1-h)\epsilon c_i+3h\epsilon q_i(s)^2\ge0$。
+[时空最小值原理](SlabHeat3D/SlabParabolic.lean)保留闭区间右端点，
+[正比较](SlabHeat3D/SlabHeatOrder.lean)和[裸热核](SlabHeat3D/BareHeatKernel.lean)
+给出[实际初值导数](SlabHeat3D/GradientComparison.lean)
+$$
+ 0\le (J_s^{qq})_{ij}\le(e^{-sK})_{ij},\qquad
+ J_s^{qp}=J_s^{pq}=0,\qquad J_s^{pp}=e^{-s}I.
+$$
+裸热核逐元至多 $e^{-\nu^2s}$。用 $-K^{-1}e^{-sK}$ 作原函数，
+[半轴积分](SlabHeat3D/IntegratedBareHeat.lean)逐元等于 $K^{-1}$。
+
+**混合与绝对界的前提。** [同噪声耦合](SlabHeat3D/GradientCoupling.lean)
+用两轨道的割线系数，位置差与动量差的最大范数分别按 $e^{-\nu^2s}$、$e^{-s}$ 收缩。
+若从 $\mu_h$ 独立于驱动取初值后各时刻仍有分布 $\mu_h$，
+则再取一个独立初值并共用驱动。[多项式控制](SlabHeat3D/GradientMixCost.lean)
+与[耦合估计](SlabHeat3D/GradientMixing.lean)推出
+$$
+ |\mathbb E[f(X_s)l(X_0)]-\mu_h(f)\mu_h(l)|
+ \le C_{f,l,\mathrm{slab}} (e^{-\nu^2s}+e^{-s}).
+$$
+此处先固定板令辅助时间趋于无穷。该常数不会进入空间界。
+
+**还需为上述布朗驱动证明两项有限时间结论。**
+
+1. 插值律 $\mu_h$ 平稳。
+2. 对任意有限 $L$ 和缓增光滑测试，证明原文相关函数求导后积分的恒等式
+   $$
+   \mu_h(fl)-\mathbb E[f(X_L)l(X_0)]
+    =\int_0^L \mathbb E\!\left[
+       \nabla_x(f\circ X_s^w)(X_0)\cdot\nabla l(X_0)\right]ds .
+   $$
+   这包括把初值微分与噪声平均接合、分部及所需的积分换序。逐路径去截断本身只保证轨道与变分。
+
+给定这两项，[逐路径链式法则](SlabHeat3D/GradientPair.lean)、
+[平稳边缘上的 Cauchy–Schwarz](SlabHeat3D/GradientStationary.lean)、
+[时间费用](SlabHeat3D/GradientTimeCost.lean)和[有限窗估计](SlabHeat3D/GradientWindow.lean)
+给出与 $L$ 无关的右侧上界。[令整数窗长趋于无穷](SlabHeat3D/GradientCovariance.lean)
+已推出所需的梯度协方差不等式，保留两项前提。
+[物理命题检查](PhysicalStatementChecks.lean)已将此结论代入自洽插值上任意阶的固定一点绝对和。
+目前 Lean 尚未为指定布朗律验证这两项。
 
 ## 第 2 步已验证分组消去和插值微分，空间求和仍依赖 R7
 
