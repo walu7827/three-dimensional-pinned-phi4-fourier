@@ -109,3 +109,4 @@ import SlabHeat3D.StaticRealMoments
 import SlabHeat3D.PinnedVariations
 import SlabHeat3D.GradientCovariance
 import SlabHeat3D.GradientHeatLimit
+import SlabHeat3D.MixedCumulantRows

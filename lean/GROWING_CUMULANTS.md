@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-## 第 1 步已验证统一矩与乘积估计，R7 辅助流还缺高斯平移的弱极限
+## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
 [R7 第二节](../ROUND7_STATIC_GIBBS.md#L29-L49) 固定自洽的 $c$，令
 $W_i=q_i^4/4-3c_iq_i^2/2$，势能为 $U_H+h\epsilon\sum_i W_i$。
@@ -76,7 +76,7 @@ $$\sum_j (H^{-1})_{ij}e^{a d(i,j)}\le C=\frac{1}{(\nu^2+6g)(1-q)}.$$
 
 [支撑计数](SlabHeat3D/SupportPairs.lean)和[两组界](SlabHeat3D/StaticPairBound.lean)
 使用 R7 的梯度协方差不等式。它以 $K^{-1}_{ij}$ 配对位置偏导二范数，以
-$\delta_{ij}$ 配对动量偏导二范数。给定此输入，相距至少 $L$ 的两组乘积的协方差绝对值至多
+$\delta_{ij}$ 配对动量偏导二范数。因此相距至少 $L$ 的两组乘积的协方差绝对值至多
 $(C+1)r^2 e^{-aL}B_r^{|u|+|v|}$。其中 $r^2$ 来自对两个标签的计数，未乘体积。
 
 ### R7 证明 (58) 时的辅助梯度流
@@ -107,7 +107,7 @@ $$
 裸热核逐元至多 $e^{-\nu^2s}$。用 $-K^{-1}e^{-sK}$ 作原函数，
 [半轴积分](SlabHeat3D/IntegratedBareHeat.lean)逐元等于 $K^{-1}$。
 
-**混合与绝对界的前提。** [同噪声耦合](SlabHeat3D/GradientCoupling.lean)
+**混合如何使用下文证明的平稳性。** [同噪声耦合](SlabHeat3D/GradientCoupling.lean)
 用两轨道的割线系数，位置差与动量差的最大范数分别按 $e^{-\nu^2s}$、$e^{-s}$ 收缩。
 若从 $\mu_h$ 独立于驱动取初值后各时刻仍有分布 $\mu_h$，
 则再取一个独立初值并共用驱动。[多项式控制](SlabHeat3D/GradientMixCost.lean)
@@ -132,7 +132,7 @@ $$
 据此[证明](SlabHeat3D/GradientCorrelation.lean)对缓增光滑的 $f,l$，$C(t)$ 和
 $D(t)=\mathbb E[\nabla F_t(x)\cdot\nabla l(x)]$ 在闭时间窗连续。以上均未用平稳性。
 
-**生成元中已验证的部分。** 记 $V_u=x+w_u-w_0$。
+**生成元的漂移项已验证。** 记 $V_u=x+w_u-w_0$。
 [逐路径](SlabHeat3D/GradientDriftLimit.lean)利用 $Y_u-V_u$ 在零点的右导数是 $b(x)$。
 [对短时位移和后续测试作一致估计](SlabHeat3D/GradientShortBounds.lean)，
 [在期望中取极限](SlabHeat3D/GradientDriftAverage.lean)得到
@@ -144,16 +144,35 @@ $$
 $G_t(u)=\mathbb E[F_t(V_u)l(x)]=\mathbb E[F_t(x+\sqrt{2u}\,Z)l(x)]$，
 其中 $Z$ 的所有位置、动量分量都是相互独立的标准正态，并与 $x,w'$ 独立。等式包含 $u=0$。
 
-**还缺拉普拉斯项的弱极限。** 对每个 $t>0$ 需证明
+**拉普拉斯项的弱极限已验证。** 以下展开原文对相关函数求导所需的分部。固定 $t$，
+记 $A(r)=\mathbb E[F_t(x+rZ)l(x)]$，故 $G_t(u)=A(\sqrt{2u})$。
+令 $R_l(x)[z]=D_xl[z]-l(x)D_xH_h[z]$。对 $|r|<1$，
+[求导并分部](SlabHeat3D/HeatShiftParts.lean)得到
 $$
- \lim_{u\downarrow0}\frac{G_t(u)-G_t(0)}{u}=-D(t)-B(t).
+ A'(r)=\mathbb E[D_xF_t(x+rZ)[Z]\,l(x)]
+       =-\mathbb E[F_t(x+rZ)R_l(x)[Z]] .
 $$
-这是 [GradientHeatLimit](SlabHeat3D/GradientHeatLimit.lean) 的完整内容。
-右侧的符号来自对 $l\,e^{-H_h}$ 分部，因 $b=-\nabla H_h$。
-须对实际随机复合测试 $F_t$ 证明高斯差商极限、积分换序和无穷远边界处理。
-已有的静态多项式分部不能自动用于这个测试。
+这里先固定板与时间。[一致支配](SlabHeat3D/HeatTransportBounds.lean)在半径
+$\|x\|+\|Z\|$ 的初值球上控制轨道，结合收缩对初值导数的界。
+由此可对振幅求导并使用 Fubini。[整空间分部](SlabHeat3D/HeatStaticParts.lean)
+在原来的 $x$ 上作用于 $l e^{-H_h}$。对几乎每个固定的 $Z,w'$，
+[三项可积性](SlabHeat3D/HeatSections.lean)覆盖两函数的乘积及分别对其中一个求导的乘积，
+足以处理无穷远边界。没有假设 $F_t$ 是多项式。
 
-**给定该极限后的推导已验证。** 漂移项相消，故 $C'_+(t)=-D(t)$。
+由[所有相坐标的高斯矩](SlabHeat3D/PhaseNormals.lean)，$A'(0)=0$。
+对分部后的右端再求一次导数，只用 $F_t$ 的一阶微分。
+[单位协方差收缩](SlabHeat3D/HeatTrace.lean)和[积分换序](SlabHeat3D/HeatScoreAverage.lean)给出
+$$
+ A''(0)=-\mathbb E[D_xF_t(x)[Z]R_l(x)[Z]]=-D(t)-B(t).
+$$
+此处用 $b=-\nabla H_h$，故漂移项带负号。
+[从振幅回到热时间](SlabHeat3D/HeatAmplitude.lean)，分母是 $r^2/2$，从而
+$$
+ \lim_{u\downarrow0}\frac{G_t(u)-G_t(0)}u=-D(t)-B(t).
+$$
+[gradient_heat_limit](SlabHeat3D/StaticGradientBound.lean)证明了上一轮保留的 GradientHeatLimit。
+
+**平稳性和协方差恒等式已验证。** 漂移项相消，故 $C'_+(t)=-D(t)$。
 [闭窗积分](SlabHeat3D/GradientDerivative.lean)得
 $$
  \mu_h(fl)-\mathbb E[f(Y_L)l(x)]=\int_0^L D(t)\,dt .
@@ -164,11 +183,20 @@ $$
 [平稳边缘上的 Cauchy–Schwarz](SlabHeat3D/GradientStationary.lean)、
 [时间费用](SlabHeat3D/GradientTimeCost.lean)和[有限窗估计](SlabHeat3D/GradientWindow.lean)
 得到与 $L$ 无关的上界。[令整数窗长趋于无穷](SlabHeat3D/GradientCovariance.lean)
-推出所需的梯度协方差不等式。
-[物理命题检查](PhysicalStatementChecks.lean)已将仅依赖上述弱极限的结论代入自洽插值上任意阶的固定一点绝对和。
-在弱极限通过前，平稳性、相关恒等式和该协方差界仍是条件结论。
+推出所需的[梯度协方差不等式](SlabHeat3D/StaticGradientBound.lean)。
 
-## 第 2 步已验证分组消去和插值微分，空间求和仍依赖 R7
+原文的半轴等式也已逐式验证。令 $T_t f(x)=\mathbb E_{w'}F_t(x)$。
+[对初值球使用支配微分](SlabHeat3D/StaticSemigroup.lean)，得到
+$D_xT_t f=\mathbb E_{w'}D_x F_t$。[逐元可积时间核](SlabHeat3D/StaticTimeIntegral.lean)
+控制时间尾。[半群协方差恒等式](SlabHeat3D/StaticCovarianceIdentity.lean)给出
+$$
+ \operatorname{Cov}_{\mu_h}(f,l)=
+ \int_0^\infty\mu_h(\nabla T_t f\cdot\nabla l)\,dt
+$$
+及时间被积函数的绝对可积性。平稳、上述恒等式和梯度协方差界均已消去辅助假设。
+这些是静态证明所需的结论。这里没有单独断言任意可测测试的半群可逆性。
+
+## 第 2 步已验证任意标签数的分组消去、插值微分与绝对求和
 
 - [矩分拆](SlabHeat3D/MomentPartitions.lean)按出现位置给标签。不同标签可取同一观测量。
   分拆数至多 $r^r$，系数为 $(-1)^{b-1}(b-1)!$，其中 $b$ 是块数。
@@ -192,7 +220,7 @@ $$
   Lean 对原函数和显式一阶导数分别给出闭区间内导数，端点为单侧。两个新增标签来自不同副本，$i=j$ 的项完整保留。
 
 [代回任意阶累积量](SlabHeat3D/StaticRankCluster.lean)已消去上面单独假设的子集矩及两组界。
-代入第 1 步的自由板行和，并假设 R7 梯度协方差界。取 $B=B_r$ 和 $D_0=(C+1)r^2$，
+代入第 1 步的自由板行和及已证明的 R7 梯度协方差界。取 $B=B_r$ 和 $D_0=(C+1)r^2$，
 [合并次数费用](SlabHeat3D/RankCost.lean)后得到
 $$
  |\kappa_h|\le (A r^7)^r e^{-a d(x,y)/r},\qquad
@@ -214,8 +242,7 @@ $$
 
 在前述自洽插值上，固定原来的 $m\ge2$ 个标签中的一个位置。令 $z$ 遍历其余位置的全部赋值。
 每个赋值可选满足同一 [SiteTest](SlabHeat3D/SiteTests.lean) 界 $D$ 且不随 $h$ 改变的测试。
-若在所求的 $h\in[0,1]$ 成立 R7 梯度协方差不等式，
-则 [pinned_variation_bounds](SlabHeat3D/PinnedVariations.lean) 给出
+对每个 $h\in[0,1]$，[static_pinned_variations](SlabHeat3D/StaticRankBounds.lean) 给出
 $$
  \sum_z |\partial_h^p\kappa_h(P(z))|
  \le \epsilon^p\big(A'(D_p)\,r^{13}\big)^r,\qquad
@@ -223,13 +250,34 @@ $$
 $$
 其中 $D_0=D$，$D_1=D_2=\max(D,1+6/\nu^2)$，端点取单侧导数。
 这里 $p$ 只数插值微分，$m$ 可随板尺寸增长。位置和已包含所有新增点。
-另对离散分量选择求和及其在整块矩阵中的费用仍须核对。
+[分量选择](SlabHeat3D/SlotComponentSum.lean)将每个自由标签的取值拆成格点和位置或动量选择。
+插入点只取位置，故额外选择数为 $2^{m-1}\le 2^r$。
+[全坐标绝对和](SlabHeat3D/SlotCumulantBounds.lean)只需将 $A'$ 换成 $2A'$，
+也给出了绝对值放在一次和两次插入求和内部的估计。
+以上覆盖 R21 所用的单点测试类，包括系数一致有界的至多四次多项式。
+未将这一次数限制推广到 R7 另述的任意固定局部多项式次数。
 
-## 第 3、4 步仍待形式化
+## 第 3 步已验证单个跨槽块的绝对行列和
+
+取两侧非空有限标签集 $I_1,I_2$，每个标签选原坐标 $q_i$ 或 $p_i$。
+$M_h(a,d)$ 记两套赋值 $a,d$ 合在一起的一个联合累积量。
+在 Lean 中用已有的 $\mathrm{energyChart}(1)$ 读取原坐标。固定整行时可在第一侧任选一个标签作锚点。
+其余固定坐标只限制求和范围。[限制赋值的单射](SlabHeat3D/RawCumulantBlock.lean)
+避免为这些坐标重复计体积。固定整列时交换两侧。
+令 $m=|I_1|+|I_2|,\ r=m+p,\ D=4$，沿用上面的 $D_p$。
+[两向估计](SlabHeat3D/MixedCumulantRows.lean)对 $p=0,1,2$ 同时给出
+$$
+ \max\left\{\sup_a\sum_d|\partial_h^p M_h(a,d)|,\quad
+             \sup_d\sum_a|\partial_h^p M_h(a,d)|\right\}
+ \le \epsilon^p\big(2A'(D_p)\,r^{13}\big)^r .
+$$
+该结果只处理一个已经接触两槽的块。尚须证明真实 $\mathcal A$ 两槽展开中纯槽项完全消去。
+
+## 第 3 步余下部分与第 4 步
 
 按 [R15 第三节](../ROUND15_SIXTH_WINDOW.md#L57) 消去两个纯槽项，只留每块均跨槽的分拆。
 依 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 和 R20 核对实际使用的谐端配对、消失阶及一阶系数。
-对块作绝对行列和估计，换到能量坐标并保留阶乘归一，目标是整块 Gram、一阶系数及除过
+合并各块的绝对行列和并对分拆求和，换到能量坐标并保留阶乘归一，目标是整块 Gram、一阶系数及除过
 $\epsilon^2$ 的余项的算子范数至多 $\exp(C(J+1)^2)$。谐端为单位阵，再以小量条件
 对所有低阶一次求块逆，接回投影、生成元分部和两腿求和，最后代入增长阶序列。
 这些步骤未完成，①的穿越极限仍待证明。旧的一次位置结果单独保留。

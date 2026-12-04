@@ -2458,7 +2458,7 @@ example (flow : GradientCovarianceBound ν g (ρ h)) {y : α} (hy : y ∈ s) (hn
     (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
   pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf flow hy hne
 
--- Substitute exactly the two outstanding finite-time identities of
+-- Substitute the two intermediate finite-time identities of
 -- R7 into the growing-rank bound of R21, including both endpoints.
 variable {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (noise : ∀ L : ℝ≥0,Ω → ThermalRecord n M L)
@@ -2487,7 +2487,7 @@ example {y : α} (hy : y ∈ s) (hne : x≠y) :
       (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
       hh P noise stationary identity) hy hne
 
--- The same growing-rank conclusion with just the Gaussian weak limit.
+-- Intermediate reduction to the Gaussian weak limit.
 example (heat : GradientHeatLimit ν g ε v h) {y : α} (hy : y ∈ s) (hne : x≠y) :
     let f := fun z t => jointCumulant (ρ t) (F z) s
     let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
@@ -2499,6 +2499,16 @@ example (heat : GradientHeatLimit ν g ε v h) {y : α} (hy : y ∈ s) (hne : x�
     (gradient_covariance_of_heat hν hg he v
       (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
       hh heat) hy hne
+
+-- R21 §2 after proving the auxiliary covariance estimate.
+example {y : α} (hy : y ∈ s) (hne : x≠y) :
+    let f := fun z t => jointCumulant (ρ t) (F z) s
+    let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
+    let E := max D (1+6*(1/ν^2))
+    (∑ z,|f z h|)≤cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+  static_pinned_variations hν hg he hs hh hd s x e labels hx p loc fixed free F hf hy hne
 
 end
 
@@ -2554,8 +2564,8 @@ example {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure
   gradient_correlation_limit hν hg he c hc hh P noise stationary hf hl
 end
 
--- R7 (58). The short Gaussian translation is the only remaining
--- generator input here. Keep the two independent noise records explicit.
+-- R7 (58). Intermediate implications from the short Gaussian
+-- translation limit. Keep the two independent noise records explicit.
 section
 open Filter
 open scoped Topology
@@ -2605,4 +2615,80 @@ example (heat : GradientHeatLimit ν g ε c h) :
     MeasurePreserving (fun z : Ph × Ω => Y t z.1 z.2) ((ρ).prod P) ρ :=
   diffusion_stationary hν hg he c hc hh
     (gradient_short_of_heat hν hg he c hc hh heat) t t ⟨t.coe_nonneg,le_rfl⟩
+end
+
+-- R7 §2 on the actual auxiliary law, with no stationarity, generator
+-- or covariance assumption.
+section
+open Filter
+open scoped Topology
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+local notation "Ph" => Phase n M
+local notation "P" => gradientNoiseLaw n M
+local notation "ρ" => staticLaw ν g ε c h
+local notation "Y" => gradientState ν g ε c h
+local notation "T" => staticSemigroup ν g ε c h
+variable {f l : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f)
+    (hl : Function.HasTemperateGrowth l) (t : ℝ≥0)
+
+example (ht : 0<t) :
+    Tendsto (fun s : ℝ =>
+      (gaussianCorrelation ν g ε c h f l t s-gaussianCorrelation ν g ε c h f l t 0)/s)
+      (𝓝[>] 0) (𝓝 (-diffusionRate ν g ε c h t f l t-diffusionDriftTerm ν g ε c h f l t)) :=
+  gradient_heat_limit hν hg he c hc hh f l hf hl t ht
+
+example : MeasurePreserving (fun z : Ph × GradientNoise n M => Y t z.1 z.2) ((ρ).prod P) ρ :=
+  static_diffusion_stationary hν hg he c hc hh t
+
+example (x : Ph) :
+    HasFDerivAt (T t f) (∫ w,fderiv ℝ (fun y => f (Y t y w)) x ∂P) x :=
+  (static_semigroup_derivative hν hg he c hc hh hf t x).2
+
+example :
+    let D := fun s : ℝ => ∫ x,∑ i,
+      (positionD i (T s.toNNReal f) x*positionD i l x+
+       momentumD i (T s.toNNReal f) x*momentumD i l x) ∂ρ
+    IntegrableOn D (Ioi 0) ∧
+    (∫ x,f x*l x ∂ρ)-(∫ x,f x ∂ρ)*(∫ x,l x ∂ρ)=∫ s in Ioi (0:ℝ),D s :=
+  static_semigroup_covariance hν hg he c hc hh hf hl
+
+example : GradientCovarianceBound ν g ρ := static_gradient_covariance hν hg he c hc hh
+
+example {α : Type*} [DecidableEq α] {D : ℝ} (hd : 0≤D) (s : Finset α)
+    (loc : α → Site n M) (F : α → Ph → ℝ) (u : ∀ i,SiteTest (loc i) D (F i))
+    {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) :
+    |jointCumulant ρ F s|≤rankPrefactor ν g D s.card*
+      Real.exp (-slabDecayRate ν g*(slabDistance (loc x) (loc y)/s.card)) :=
+  static_rank_decay hν hg he hh hd s c hc loc F u hx hy hne
+end
+
+-- R21 §2. Both sides of one mixed block can have arbitrary positive size.
+-- Check the original q,p entries and all powers of epsilon explicitly.
+section
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable (hs : 3*ε<ν^4) {h : ℝ} (hh : h ∈ Icc 0 1)
+variable {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
+    [Nonempty α] [Nonempty β]
+local notation "J" => SlabCoord (Site n M)
+local notation "v" => hartreeProfile n M hν hg he hs
+
+example :
+    let r := Fintype.card α+Fintype.card β
+    (∀ a : α → J,rawBlockSums ν g ε h r
+      (fun d : β → J => mixedCumulant ν g ε v a d)) ∧
+    (∀ d : β → J,rawBlockSums ν g ε h r
+      (fun a : α → J => mixedCumulant ν g ε v a d)) :=
+  mixed_cumulant_rows_columns hν hg he hs hh
+
+example (a : α → J) :
+    let f := fun (d : β → J) t => jointCumulant (staticLaw ν g ε v t)
+      (fun i x => energyChart 1 x (Sum.elim a d i)) Finset.univ
+    let r := Fintype.card α+Fintype.card β
+    let cost := fun D (k : ℕ) => (2*summedRankBase ν g D*(k:ℝ)^13)^k
+    let E := max 4 (1+6*(1/ν^2))
+    (∑ d,|f d h|)≤cost 4 r ∧
+    (∑ d,|derivWithin (f d) (Icc 0 1) h|)≤ε*cost E (r+1) ∧
+    (∑ d,|iteratedDerivWithin 2 (f d) (Icc 0 1) h|)≤ε^2*cost E (r+2) :=
+  (mixed_cumulant_rows_columns (β:=β) hν hg he hs hh).1 a
 end
