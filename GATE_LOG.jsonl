@@ -253,3 +253,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND126_BULK_HEAT_RETURN.md", "claim": "原两面浴上，位置力的快分量承担短增长窗整个正碰撞量，却在逐板直流中消失。余下电导可只测显式的慢分量。裸谐参考尾的系数已按横模积分。", "evidence": ["ROUND126_BULK_HEAT_RETURN.md (2920)–(2928)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND127_SLOW_FACE_RESPONSE.md","claim":"直接在真实双面浴上估计时间平均的损耗，定位 (2925) 的慢分量在穿板以后造成的实际电导差。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND127_SLOW_FACE_RESPONSE.md", "claim": "原双浴跨尺寸电导差可只读早正向和晚反向浴噪声。角分辨首个非线性受力在相同外标签上有面积抑制。穿板窗二次至四次交替中，允许任意留模驻留仍可按每个重复频率组取得 (s/M²)^θ，θ<4/5。", "evidence": ["ROUND127_SLOW_FACE_RESPONSE.md (2929)–(2942)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND128_SIX_LINE_RETURN.md","claim":"在原面热的二次输入上直接估计四至六阶的散射与回传，并核对这些估计能否进入从穿板窗到直流的真实带号相关。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND128_SIX_LINE_RETURN.md", "claim": "逐板直流分成真实二、四次矩阵和纯六次双端读数。完整原传播中精确横波数重用的热费用至多 Ctε/M；在穿板窗的六次首项里，单侧近等横向刚度也有衰减。", "evidence": ["ROUND128_SIX_LINE_RETURN.md (2943)–(2955)"]}
