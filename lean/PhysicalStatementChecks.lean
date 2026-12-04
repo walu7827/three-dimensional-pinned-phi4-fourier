@@ -120,4 +120,40 @@ example {n M : ℕ} [NeZero M] {f : Phase n M → ℝ} (hf : Function.HasTempera
       generator ν g ε d f x-fderiv ℝ f x (slabDrift ν g ε x) :=
   physical_kick_face_diffusion hf x hd
 
+/-- No source rescaling at a nonzero deterministic microscopic time. -/
+example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε t : ℝ} (hν : 0<ν) (hg : 0≤g)
+    (hε : 0≤ε) (ht : 0≤t) {a p : Phase n M → ℝ} (hm : Measurable a)
+    (ha : MemLp a 2 (gibbs n M ν g ε)) (hp : Function.HasTemperateGrowth p) :
+    HasDerivWithinAt (fun r : ℝ => ∫ z : PreparedSample n M,a z.1*p (microPath ν g ε 0 z r) ∂preparedLaw n M ν g ε)
+      (∫ z : PreparedSample n M,a z.1*generator ν g ε 0 p (microPath ν g ε 0 z t) ∂preparedLaw n M ν g ε) (Ioi t) t :=
+  physical_micro_pair_right_derivative hν hg hε hn hm ha hp ht
+
+/-- Expanded area, microscopic time, signed source and generator residual. -/
+example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
+    (hε : 0≤ε) {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) (s : ℝ≥0) (hs : 0<s) :
+    let T : ℝ≥0 := n*s
+    let μ := gibbs n M ν g ε
+    let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
+    let I := 1/2-∫ x,B x*p x ∂μ
+    let Q := fun d (z : PreparedSample n M) => recordQ ν g ε T (microPath ν g ε d z)
+    let C := Real.sqrt (∫ x,p x^2 ∂μ)/Real.sqrt (s:ℝ)+
+      (2/3)*Real.sqrt (s:ℝ)*Real.sqrt (∫ x,(B x+(n:ℝ)*generator ν g ε 0 p x)^2 ∂μ)
+    |deriv (fun d => ∫ z,Q d z ∂preparedLaw n M ν g ε) 0/((M:ℝ)^2*(T:ℝ))-I|≤C ∧
+      |(∫ z,(Q 0 z)^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))-I|≤C :=
+  physical_finite_slab_trial_bound hν hg hε hn hp hs
+
+example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε a b : ℝ} (hν : 0<ν) (hg : 0≤g)
+    (hε : 0≤ε) (hε1 : ε≤1) {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p)
+    (ha : 1≤a) (s : ℝ≥0) (hs : (s:ℝ)∈Icc a b) (j : Fin n) :
+    let μ := gibbs n M ν g ε
+    let T : ℝ≥0 := n*s
+    let Y := fun d (z : PreparedSample n M) => planeHeat g j T (microPath ν g ε d z)
+    let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
+    let I := 1/2-∫ x,B x*p x ∂μ
+    let C := (transitStorageConstant ν g+Real.sqrt (∫ x,p x^2 ∂μ))/Real.sqrt a+
+      (2/3)*Real.sqrt b*Real.sqrt (∫ x,(B x+(n:ℝ)*generator ν g ε 0 p x)^2 ∂μ)
+    |deriv (fun d => ∫ z,Y d z ∂preparedLaw n M ν g ε) 0/((M:ℝ)^2*(T:ℝ))-I|≤C ∧
+      |(∫ z,(Y 0 z)^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))-I|≤C :=
+  physical_finite_slab_plane_window hν hg hε hε1 hn hp ha s hs.1 hs.2 j
+
 end

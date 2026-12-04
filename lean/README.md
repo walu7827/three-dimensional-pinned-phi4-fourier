@@ -27,7 +27,7 @@ lake env lean FaceTemperatureChecks.lean
 
 证明范围和原文见[逐项对照](PROOF_MAP.md)。逐板 DC、逐时穿越响应及随后厚板极限是不同的命题。
 
-[有限板热记录](FINITE_SLAB_RECORD.md)给出了真实单步生成元的 Lean 证明入口，以及从确定时刻重启到热记录误差的纸面推导。[单端口温度核对](FaceTemperatureChecks.lean)用原浴增量直接计算极端温差下左右端口动量平方的扩散贡献。
+[有限板热记录](FINITE_SLAB_RECORD.md)列出了从加权重启到原浴热线性响应和二阶矩误差界的 Lean 证明。[任意截面的时窗定理](SlabHeat3D/TrialPlaneWindow.lean)给出对时间和截面一致的有限板估计。跨尺寸的格点试探构造和静态配对极限仍待验证。[单端口温度核对](FaceTemperatureChecks.lean)用原浴增量直接计算极端温差下左右端口动量平方的扩散贡献。
 
 **固定板上的现有定理**
 

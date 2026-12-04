@@ -347,3 +347,20 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_trial_drift_temperate
 #print axioms SlabHeat3D.physical_trial_L2
 #print axioms SlabHeat3D.physical_weighted_generator_limit
+
+#print axioms SlabHeat3D.transit_triangle_as_prefix
+#print axioms SlabHeat3D.equilibrium_restart_weight
+#print axioms SlabHeat3D.physical_weighted_restart
+#print axioms SlabHeat3D.physical_micro_pair_continuous
+#print axioms SlabHeat3D.physical_micro_pair_zero
+#print axioms SlabHeat3D.physical_micro_pair_right_derivative
+#print axioms SlabHeat3D.physical_micro_pair_dynkin
+#print axioms SlabHeat3D.transit_source_temperate
+#print axioms SlabHeat3D.transit_trial_residual_temperate
+#print axioms SlabHeat3D.physical_lag_micro_pair
+#print axioms SlabHeat3D.physical_transit_lag_continuous
+#print axioms SlabHeat3D.physical_transit_trial_prefix
+#print axioms SlabHeat3D.physical_transit_residual_lag
+#print axioms SlabHeat3D.physical_finite_slab_record_identity
+#print axioms SlabHeat3D.physical_finite_slab_trial_bound
+#print axioms SlabHeat3D.physical_finite_slab_plane_window

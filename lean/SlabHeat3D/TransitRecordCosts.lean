@@ -7,7 +7,7 @@ open MeasureTheory ProbabilityTheory Filter Set Function
 open scoped NNReal Topology
 noncomputable section
 
-private theorem triangle_prefix {f : ℝ → ℝ} (hm : Measurable f) {C : ℝ} (hC : ∀ u, ‖f u‖≤C)
+theorem transit_triangle_as_prefix {f : ℝ → ℝ} (hm : Measurable f) {C : ℝ} (hC : ∀ u, ‖f u‖≤C)
     {s : ℝ} (hs : 0<s) :
     (∫ r in (0:ℝ)..s,(1-r/s)*f r)=s⁻¹*(∫ r in (0:ℝ)..s,∫ u in (0:ℝ)..r,f u) := by
   rw [integrated_prefix_triangle hm hC hs.le,←intervalIntegral.integral_const_mul]
@@ -49,7 +49,7 @@ theorem physical_transit_residual_cost (hn : 0<n) {f : Phase n M → ℝ}
   let k := Real.sqrt (∫ x,f x^2 ∂G)
   have hs' : 0<(s:ℝ) := hs
   obtain ⟨hm',C,hC⟩ := physical_transit_lag_control hν hg hε hn hm h2
-  rw [triangle_prefix hm' hC hs',abs_mul,abs_of_pos (inv_pos.mpr hs')]
+  rw [transit_triangle_as_prefix hm' hC hs',abs_mul,abs_of_pos (inv_pos.mpr hs')]
   have h : |∫ r in (0:ℝ)..s,∫ u in (0:ℝ)..r,transitLag ν g ε f u|≤
       ∫ r in (0:ℝ)..s,Real.sqrt r*k := by
     rw [←Real.norm_eq_abs]

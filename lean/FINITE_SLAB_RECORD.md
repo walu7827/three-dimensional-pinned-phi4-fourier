@@ -13,7 +13,7 @@ $$
 
 ## 从初时导数到每个时刻
 
-本节和下一节给出纸面推导。当前提交尚未将这两节的接合核对为 Lean 定理。
+[加权重启](SlabHeat3D/WeightedRestart.lean)、[相关函数的连续性](SlabHeat3D/StationaryTrialPair.lean)和[任意确定时刻的积分生成元公式](SlabHeat3D/TrialDynkin.lean)现均有 Lean 证明。下面给出推导，并指出机器证明使用的可积性论证。
 
 写 $F_q(t)=\mathbb E[a(X_0)q(X_t)]$。对每个固定 $t\ge0$，以当前状态为条件，取
 $$
@@ -31,7 +31,7 @@ $$
 $$
 用已证单步极限，得到每个 $t\ge0$ 的右导数 $F'_{p,+}(t)=\langle b_t,L_0p\rangle_\mu=F_{L_0p}(t)$。
 
-这里可以直接检查连续性。对于 $q=p,L_0p$，[生成元保持温和增长](SlabHeat3D/TrialGeneratorGrowth.lean)，故 $q$ 连续且属于 $L^2(\mu)$。将 $q$ 的值截断到 $[-K,K]$ 得到有界连续函数 $q_K$。真实轨道连续，且 $K|a(X_0)|$ 可积，故 $F_{q_K}$ 连续。平衡性给出 $\sup_t |F_q(t)-F_{q_K}(t)|\le\|a\|_2\|q-q_K\|_2\to0$。于是 $F_p$ 和 $F_{L_0p}$ 均连续。减去连续函数 $F_{L_0p}$ 的原函数后，所得连续函数处处右导数为零。由单侧导数的均值不等式，它在每个紧区间上为常量。因此
+这里可以直接检查连续性。对于 $q=p,L_0p$，[生成元保持温和增长](SlabHeat3D/TrialGeneratorGrowth.lean)，故 $q$ 连续且属于 $L^2(\mu)$。将 $q$ 的值截断到 $[-K,K]$ 得到有界连续函数 $q_K$。真实轨道连续，且 $K|a(X_0)|$ 可积，故 $F_{q_K}$ 连续。平衡性给出 $\sup_t |F_q(t)-F_{q_K}(t)|\le\|a\|_2\|q-q_K\|_2\to0$。Lean 证明使用等价的可积性论证。对任意趋于 $t$ 的时刻序列，连续轨道给逐点收敛，各时刻相同的 Gibbs 边缘分布给一致平方可积性。Vitali 定理遂给出 $L^2$ 收敛，和固定的 $a(X_0)$ 配对后获得连续性。于是 $F_p$ 和 $F_{L_0p}$ 均连续。减去连续函数 $F_{L_0p}$ 的原函数后，所得连续函数处处右导数为零。由单侧导数的均值不等式，它在每个紧区间上为常量。因此
 $$
  F_p(t)-F_p(0)=\int_0^t F_{L_0p}(v)\,dv .
 $$
@@ -43,9 +43,24 @@ $$
  V_{ns}-(1/2-\langle B,p\rangle_\mu)
    =s^{-1}\int_0^s c_p(r)\,dr-T_sc_z .
 $$
-对右侧两项应用已形式化的标量估计，得到
+[穿越时间配对](SlabHeat3D/TransitTrial.lean)在积分形式下执行时间替换。[原浴热的恒等式和上界](SlabHeat3D/FiniteSlabRecord.lean)用前缀积分交换次序实现上述分部积分，再对右侧两项分别应用标量估计，得到
 $$
  \boxed{\left|V_{ns}-(1/2-\langle B,p\rangle_\mu)\right|
        \le \|p\|_2/\sqrt s+\tfrac23\sqrt s\,\|B+nL_0p\|_2 .}
 $$
 这对每个试探 $p$ 都成立。右侧要给出跨尺寸衰减，仍需要构造论文中的试探序列、证明残差范数变小并识别静态配对极限。这里没有对生成元全定义域作出断言，也没有关闭 ⑥.7 的累计漂移。
+
+## 任意截面和整个观测时窗
+
+固定同一个试探 $p$。若 $0\le\varepsilon\le1$、$1\le a\le s\le b$，对每个截面 $j<n$，[截面时窗定理](SlabHeat3D/TrialPlaneWindow.lean)同时给出
+$$
+ \max\bigl\{ |J_{ns}(Y_j)-g_p|,\ |F_{ns}(Y_j)-g_p| \bigr\}
+ \le \frac{K(\nu,g)+\|p\|_2}{\sqrt a}
+       +\frac23\sqrt b\,\|B+nL_0p\|_2,\qquad
+ g_p=\tfrac12-\langle B,p\rangle_\mu .
+$$
+$K(\nu,g)$ 是已有储能定理的显式常数。浴热公式对所有 $s>0$ 和所有 $\varepsilon\ge0$ 成立。截面公式中时间和截面可在右端固定后任取。它们均未以待证的跨尺寸小残差或正电导为假设。
+
+[论文关于格点试探的附录](../papers/three_dimensional_fourier/sections/technical.tex)还需要有效二次矩阵的稳定性、真实 Gibbs 分次空间中的弱估计（含最高可达次数）以及静态配对的极限识别。本次核查不提供这些结论。
+
+连接[第 56 轮式 (1037)](../ROUND56_CROSS.md)时还要留意符号。该式的 $w=(I-\Pi_2)D_cF$ 满足 $Kp=B+w$，而本文及 Lean 使用 $z=B-Kp=-w$。范数界不受这个符号影响，带符号的热记录恒等式会受影响。
