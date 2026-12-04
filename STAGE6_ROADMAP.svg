@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc" lang="zh">
 <title id="title">三维 Fourier 定律，第六阶段的四块工作</title>
-<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。原参数下，相同刚度的整个四次输入可从增长穿板窗删除。首个直流散射系数中的同类也消失。原热源的穿板损失可由给定的连通四阶动量读出。逐板电导匹配仍开放。</desc>
+<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。原参数下，相同刚度的整个四次输入可从增长穿板窗删除。首个直流散射系数中的同类也消失。原板的两个端点均可由同一连通位置四点量读出。逐板电导匹配仍开放。</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5-7 3.5z" fill="#648079"/></marker></defs>
 <style>
 text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17322e}
@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R147　指定热源的穿板损失可由连通四阶动量读出。</text>
-<text x="57" y="380" font-size="21" font-weight="600">还需估计穿板后的四阶动量变化与修正余力对稳态电导的合计影响。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R148　同浴首个力系数随穿板倍数变号。原板两端都只需同一个连通位置四点量。</text>
+<text x="57" y="380" font-size="21" font-weight="600">还需证明，按修正权求和的四点响应从穿板窗到逐板稳态的变化趋零。</text>
 </svg>
