@@ -1,0 +1,67 @@
+[
+  {
+    "layers": 3,
+    "epsilon": 0.06,
+    "quadrature_nodes": 82,
+    "degree": 4,
+    "source_norm": 0.017450547917619335,
+    "quartic_commutator_norm": 0.0014652045668338254,
+    "residual_by_degree": {
+      "2": 0.00037753031722688294,
+      "4": 0.0010616373898758343
+    },
+    "face_cost": 0.011250430400626867,
+    "source_sqrt_dc": 0.011006278589554308,
+    "residual_sqrt_dc": 0.000675267164457035,
+    "identity_error": 4.0793106739767104e-18
+  },
+  {
+    "layers": 3,
+    "epsilon": 0.06,
+    "quadrature_nodes": 106,
+    "degree": 4,
+    "source_norm": 0.017450547917619474,
+    "quartic_commutator_norm": 0.00146520456683393,
+    "residual_by_degree": {
+      "2": 0.00037753031722688625,
+      "4": 0.0010616373898759202
+    },
+    "face_cost": 0.01125043040062702,
+    "source_sqrt_dc": 0.011006278589554382,
+    "residual_sqrt_dc": 0.0006752671644570886,
+    "identity_error": 6.5052130349130266e-18
+  },
+  {
+    "layers": 3,
+    "epsilon": 0.06,
+    "quadrature_nodes": 92,
+    "degree": 6,
+    "source_norm": 0.017450547917619005,
+    "quartic_commutator_norm": 0.0014652045668338267,
+    "residual_by_degree": {
+      "2": 0.00037753031722687145,
+      "4": 0.0010616373898758426,
+      "6": 0.001475528870347782
+    },
+    "face_cost": 0.01125043040062671,
+    "source_sqrt_dc": 0.011006831396258628,
+    "residual_sqrt_dc": 0.0010426185533718368,
+    "identity_error": 6.085084693074894e-18
+  },
+  {
+    "layers": 4,
+    "epsilon": 0.13,
+    "quadrature_nodes": 96,
+    "degree": 4,
+    "source_norm": 0.03706132424865924,
+    "quartic_commutator_norm": 0.005099852818870084,
+    "residual_by_degree": {
+      "2": 0.0013837191957743412,
+      "4": 0.004779554402001176
+    },
+    "face_cost": 0.021985802872743637,
+    "source_sqrt_dc": 0.022961645790134547,
+    "residual_sqrt_dc": 0.003925844974014073,
+    "identity_error": 2.42861286636753e-17
+  }
+]

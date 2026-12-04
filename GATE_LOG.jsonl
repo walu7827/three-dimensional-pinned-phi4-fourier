@@ -275,3 +275,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND136_ZERO_AGE.md", "claim": "在逐板零宽，短年龄且仍有近面动量的四次输入可从两端扣除。直接用原生成元时，协方差匹配的任意年龄薄层动能也可扣除，保留显式二次修正。", "evidence": ["ROUND136_ZERO_AGE.md (3051)–(3061)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND137_SIGNED_INTERIOR.md","claim":"直接估计原板匹配输入的内部动能、跨层位置交叉与首个横向重复碰撞在穿板热及逐板直流中的带号费用。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND137_SIGNED_INTERIOR.md", "claim": "原整板的常权四次动能自相关及其与位置的两种交叉，在 t≥cn 至逐板直流均趋零。净热损失在穿板时长由位置积分加端点差的平方给出；固定而充分大的穿板倍数上，不重复横波数的位置输入携带严格正的损失。", "evidence": ["ROUND137_SIGNED_INTERIOR.md (3062)–(3074)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND138_COLLISION_HEAT.md","claim":"在原位置四次方差差中，估计重复横动量及其与一般四次位置输入的长时返回，检验向逐板零宽的延伸。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND138_COLLISION_HEAT.md", "claim": "真实位置四次力中的重复横波数可删至 t=o(M² ε⁻¹ᐟ³)。逐板先取直流时可把它换为明确的二、四、六次余项。原电导在同浴 Hartree 点的二阶系数中，这些横模的全部散射返回趋零。", "evidence": ["ROUND138_COLLISION_HEAT.md (3075)–(3084)"]}

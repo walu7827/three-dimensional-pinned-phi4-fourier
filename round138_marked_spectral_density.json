@@ -1,0 +1,82 @@
+[
+  {
+    "n": 8,
+    "M": 4,
+    "epsilon": 0.3535533905932738,
+    "transverse_masses": 5,
+    "min_bad_rank": [
+      3,
+      5,
+      5
+    ],
+    "max_bad_rank": [
+      3,
+      5,
+      5
+    ],
+    "max_bad_diagonal_over_a": 1.016211902008265,
+    "max_good_phase_density_times_a2_over_N": 1.4287451109422817,
+    "max_full_phase_density": 262.7045389986582,
+    "independent_phase_resolvent_error": 1.9899025015462835e-15
+  },
+  {
+    "n": 16,
+    "M": 8,
+    "epsilon": 0.25,
+    "transverse_masses": 13,
+    "min_bad_rank": [
+      3,
+      7,
+      11
+    ],
+    "max_bad_rank": [
+      3,
+      7,
+      11
+    ],
+    "max_bad_diagonal_over_a": 0.9308202445897186,
+    "max_good_phase_density_times_a2_over_N": 1.590771806811824,
+    "max_full_phase_density": 1307.5300406711433,
+    "independent_phase_resolvent_error": 5.825233461085279e-14
+  },
+  {
+    "n": 31,
+    "M": 9,
+    "epsilon": 0.1796053020267749,
+    "transverse_masses": 15,
+    "min_bad_rank": [
+      5,
+      11,
+      21
+    ],
+    "max_bad_rank": [
+      5,
+      11,
+      21
+    ],
+    "max_bad_diagonal_over_a": 0.9803005741644877,
+    "max_good_phase_density_times_a2_over_N": 2.0708746269187204,
+    "max_full_phase_density": 9098.543540079752,
+    "independent_phase_resolvent_error": 3.6678423462973354e-14
+  },
+  {
+    "n": 48,
+    "M": 12,
+    "epsilon": 0.14433756729740643,
+    "transverse_masses": 21,
+    "min_bad_rank": [
+      7,
+      13,
+      33
+    ],
+    "max_bad_rank": [
+      7,
+      13,
+      33
+    ],
+    "max_bad_diagonal_over_a": 1.0173097347375744,
+    "max_good_phase_density_times_a2_over_N": 2.1879448794117624,
+    "max_full_phase_density": 33739.250179990864,
+    "independent_phase_resolvent_error": 4.3051036212405323e-14
+  }
+]
