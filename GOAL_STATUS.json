@@ -15,7 +15,7 @@
           },
           {
             "id": "S2",
-            "missing": "(2908) 已界定位置力的完整动力学零频自相关。须证明 (2919) 的两点相位差与末端四次热源在原轨道上给出 C_free−Gℓ。",
+            "missing": "已有最晚端截止和快分量补偿。须证 (2925) 慢分量的真实逐板零频自相关趋于 C_free−Gℓ。",
             "fixed_slab": {
               "status": "paper_proof",
               "evidence": "ROUND50_RESONANT_ACTIONS.md (829)–(830), (862)–(867)",
@@ -41,9 +41,9 @@
   },
   "status": "active",
   "base": "f0f6a712",
-  "record": "ROUND125_POSITION_RETURN.md",
-  "current_result": "原轨道上的位置力自相关在逐板零频一致有界，正交电阻的其余部分精确来自与面热的混合项。真实 Gibbs 初值的线性热浴响应全时长可删至 O(ε)。首阶二次项逐板抵消，原开板重复横波数有维数增益。",
-  "next_action": "在等能量的两点相位差及明确的四次末端热源之间估计 (2919) 的超穿板时间响应，保留真实非线性多次返回。",
-  "validation": "真实单列 Schur 矩阵、条件 Wick 与 Lyapunov 检查、原开板横模枚举、三个三维板的等能量同浴轨道均重跑。未独立复核上游，未运行 Lean 或 CI。",
+  "record": "ROUND126_BULK_HEAT_RETURN.md",
+  "current_result": "原两面浴上，位置力的快分量承担短增长窗整个正碰撞量，却在逐板直流中消失。余下电导可只测显式的慢分量。裸谐参考尾的系数已按横模积分。",
+  "next_action": "估计显式慢分量在已识别穿板窗与 R94 末段之间的带号响应。",
+  "validation": "三种有限板的真实 Gibbs 起点在两步长下核对生成元恒等式、浴面导数及协方差。独立横模网格复算谐尾。未运行 Lean 或 CI，未独立复核上游全链。",
   "active_step": "S2"
 }
