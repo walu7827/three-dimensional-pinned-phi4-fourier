@@ -1082,3 +1082,68 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
   exact ⟨w,h,fun rest => position_decay_of_local_scalar hν hb ha (e.mpr rest)⟩
 
 end
+
+section
+open SlabHeat3D.Dispersion
+open scoped Real
+
+/-- Use the very same surviving amplitude and the one-sided mass
+interval of the normalized scalar kernel reduction. -/
+example {ν : ℝ} (hν : 0<ν) :
+    ∃ w, OffCorners (ν^2) (ν^2+1) w ∧
+      (LocalScalarDispersion ν ↔ RemainingDispersion ν w) ∧
+      ∀ m ∈ Icc (ν^2) (ν^2+1), ∀ v z, z ∈ angleCube → ((m,v),z) ∈ tsupport w →
+        Stationary m v z → ∃ e d k g n δ M K, RidgeEstimate (m,v) z e d k g n δ M K := by
+  obtain ⟨w,_,h,_,_,eq⟩ := scalar_without_corners hν
+  exact ⟨w,h,eq,fun _ hm _ _ hz hw hv =>
+    h.stationary_estimate (by positivity) hm hz hw hv⟩
+
+/-- Unpack both eliminated directions, the derivative order and the
+oscillatory estimate on all subintervals with the original phase sign. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z)
+    (rank : ¬SmallRank m z) :
+    ∃ e d k g n δ M K, RegularFrame m z e d k ∧ CriticalGraph (m,v) z e d k g ∧
+      2≤n ∧ n≤6 ∧ 0<δ ∧ 0<M ∧ 0<K ∧
+      ∀ u : Control, dist u (m,v)≤δ →
+        let y := fun s => ridgeAngle z e d k g (u,s)
+        let f := fun s => Real.sqrt (latticeEnergy u.1 (y s))-dot3 u.2 (y s)
+        (∀ s : ℝ, |s|≤δ → first u.1 u.2 (y s) e=0 ∧ first u.1 u.2 (y s) d=0 ∧
+          1≤M*|iteratedDeriv n f s|) ∧
+        ∀ a b t : ℝ, -δ≤a → a≤b → b≤δ → 1≤t →
+          ∀ w : ℝ → ℂ, (∀ s ∈ Icc a b, ContDiffAt ℝ 1 w s) →
+            ‖∫ s in a..b, Complex.exp (((-t*f s:ℝ):ℂ)*Complex.I)*w s‖≤
+              K*t^(-((1:ℝ)/6))*lineBudget a b w := by
+  obtain ⟨e,d,k,g,n,δ,M,K,h⟩ := ridge_estimate hm hv rank
+  refine ⟨e,d,k,g,n,δ,M,K,h.frame,h.graph,h.order.1,h.order.2,h.positive.1,
+    h.positive.2.1,h.positive.2.2,?_⟩
+  intro u hu y f
+  refine ⟨?_,h.integral u hu⟩
+  intro s hs
+  obtain ⟨_,i,j,_,q⟩ := h.local_data u hu s hs
+  rw [lineD_eq_iterated] at q
+  exact ⟨i,j,q⟩
+
+/-- A two-zero-cosine center with the quadratic cancellation c₃=v₃².
+This tests inclusion of the exceptional case, without asserting sharpness. -/
+example :
+    let m : ℝ := 17/8
+    let z : RealTriple := (π/2,π/2,Real.arccos (1/8))
+    let v : RealTriple := (Real.sin z.1/wave m z,Real.sin z.2.1/wave m z,Real.sin z.2.2/wave m z)
+    Real.cos z.2.2=v.2.2^2 ∧
+      ∃ e d k g n δ M K, RidgeEstimate (m,v) z e d k g n δ M K := by
+  intro m z v
+  have hm : 0<m := by norm_num [m]
+  have c : Real.cos z.2.2=1/8 := Real.cos_arccos (by norm_num) (by norm_num)
+  have r : ¬SmallRank m z := fun h => by
+    have k := ((small_rank_iff hm z).mp h).2.2
+    linarith
+  refine ⟨?_,ridge_estimate hm ((stationary_iff m v z).mpr rfl) r⟩
+  have s := Real.sin_sq_add_cos_sq z.2.2
+  rw [c] at s
+  change Real.cos z.2.2=(Real.sin z.2.2/wave m z)^2
+  rw [c,div_pow,wave_sq hm,latticeEnergy,c]
+  have a : Real.cos z.1=0 := Real.cos_pi_div_two
+  rw [a,show Real.sin z.2.2^2=63/64 by linarith only [s]]
+  norm_num [m]
+
+end
