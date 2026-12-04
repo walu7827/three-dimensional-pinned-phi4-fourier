@@ -722,3 +722,30 @@ $\int_0^s\sum_i\|X_i U_r f\|_\mu^2\,dr\le\|f\|_\mu^2/2$
 两份本地检出均通过 Lean 4.29.0 聚合构建及 741 个声明的公理审计。231 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `c5db0a9940779c67127bb05c5e6e5f1a15408f55dcb495c95cf87a4beca0f892`。公理输出逐字一致，SHA-256 为 `6a434ca31c4f829ab441bf3f9bfccec1c8b8400810787831697443c9b6fc6368`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
 
 本次新增 19 个受审声明。逐项审计分批执行。两份检出先对 733 项分别运行 `#print axioms`，当时清单的 SHA-256 为 `ff128a1a519083945e5801a74c4021589f3f297b0b18b58bedd0138d85cd6d96`。最后聚合入口只追加水平边模块的导入，先前 225 个模块的源码和对应 .olean 摘要全部保持一致。对新增的 8 项在最终入口下逐项执行同一命令。上面的输出摘要按清单顺序合并，将公理列表内折行还原为空格。另在两个最终包中对全部 741 项重新执行 [合并公理核查](AuditUnion.lean)，使用 Lean 自带的依赖遍历，结果相同。该独立检查文件单独核对，SHA-256 为 `e8c3297293610e3f6c39dcd4e3b59177148d986810a16353f4f6d412978864ae`，未计入下述输入数。两次聚合构建均成功（3777 个构建任务）。两份检出均通过 44 个物理命题算例和 1 个端面温度算例。两份锁文件的 Git 依赖逐一核对。包含两个算例文件的 233 个输入及 227 个本包 .olean 文件在两处均逐字节一致。按源文件路径排序，对每项依次写入 UTF-8 路径、零字节和对应 .olean 的二进制 SHA-256 摘要，合并摘要为 `7dc22b1c8a4f36dcff80dc19aa3e2889511fc089eaae6c186bf680451e040d8b`。两个算例文件的 SHA-256 依次为 `99309781b05464b1c3b4ff77d12d053b2967c9767fa72b26d2581434770f23e0`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。发布检出另用 leanchecker 逐一重放 10 个模块，全部正常退出。
+
+### 有限反射项的移线和割线跳跃
+
+- 上轮为实质进展，远端 64755d1 已统一条带并去掉水平边。目标仍为三维原板至⑥.6。
+- 本轮关口是 (34) 的带号积分。须在每个真实横模上识别两条竖线之差和零频贡献。
+- 在有限矩形上分别处理左右半条带，核对共边、两岸迹和零点项。
+- 调用实际根的两岸极限、整项带边消失和水平边定理。仍须支付沿路径积分的极限与合成。
+- 固定尺寸下先取得恒等式。跨尺寸色散要另证，沿用已有有限板核对，不重复模拟。
+- 收尾代回原格点读数，按实际取得的积分和剩余边界报告。
+
+[从割线到整圆](SLIT_TO_CIRCLE.md)给出了本轮代回式 (26) 的具体主项及证明依赖。上轮共同选择的两条竖线、同阶小圆和全部格点在这里保持不变。
+
+| 原式中的步骤 | 对应声明 |
+|---|---|
+| 在两个半条带减去同一极点，连续延拓到各自整条边界 | [half_strip_extension](SlabHeat3D/SlitTrace.lean)、[half_strip_integral](SlabHeat3D/HalfStripIntegral.lean) |
+| 同高度配对零频项，恢复右减左跳跃和静态项 | [vertical_pole_mass](SlabHeat3D/VerticalPoleMass.lean)、[signed_slit_integral](SlabHeat3D/SignedSlitIntegral.lean)、[inversion_by_banks](SlabHeat3D/InversionByBanks.lean) |
+| 各横模实际两岸值，重叠谱带的归一化格点合成，恢复未截短位置读数 | [physical_mode_bank_trace](SlabHeat3D/PhysicalSlitTrace.lean)、[physical_site_bank_trace](SlabHeat3D/SiteSlitBanks.lean)、[physical_hartree_slit_reconstruction](SlabHeat3D/PhysicalSlitInversion.lean) |
+| 正负频率换元、单模支撑和带边、两个半圆配对 | [fold_two_bands](SlabHeat3D/BandFrequencyChange.lean)、[mode_slit_support](SlabHeat3D/ModeSlitDensity.lean)、[physical_angular_pair](SlabHeat3D/AngularBankPair.lean)、[physical_mode_circle_integral](SlabHeat3D/PhysicalModeCircle.lean) |
+| (34) 的原格点整圆式、往返长度和 (26) 权重下的误差 | [physical_hartree_circle_reconstruction](SlabHeat3D/HartreeCircleReading.lean)、[physical_round_trip_angles](SlabHeat3D/RoundTripAngles.lean)、[weighted_hartree_circle_error](SlabHeat3D/WeightedCircleError.lean) |
+
+正确性核查覆盖两种时间符号、同高度极点配对、掠射端点、原格点相位和两个归一化因子。[原式检查](PhysicalStatementChecks.lean)对单位振幅直达项得到余弦除以频率平方，并在含实际往返和的表达式上验证全窗加权误差。有限板数值记录沿用前节，未重跑。这里的恒等式和误差均由 Lean 证明。
+
+主线作用是消除了原 Hartree 位置读数到整圆表示所需的移线与换元前提。所得式子显式分离了两个位置之差及整板往返长度。残余系数仍含传递列，在同半板时尤其需要从远端延拓中剥出大相位。尚须给出相应尺寸一致的振幅导数界，完成横向周期化和 (35)，才能关闭 (26)。固定板上的连续性不保证这些导数界。真实非线性输运和⑥.7累计漂移仍开放。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 785 个声明的公理审计。246 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `f6eaae7440d487d2bec316d5c941fe53d149527b9e7f5ffd32fd811bafdc1825`。公理输出逐字一致，SHA-256 为 `209eca768c32f61c82a6ae68e8cb5602ef8bc62e038d055b05503d09bb7b0f31`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+本次新增 44 个受审声明。逐项审计沿用提交 `64755d1` 的前 741 项。先复核其输入、对象及逐项输出摘要，再核对原有 226 个模块的源码与 .olean 均未改变，聚合入口只追加导入。两个最终包均对新增 44 项逐条运行 `#print axioms`，新增部分的输出摘要为 `f106da6aed5357698158e08c4c7c03820dbaba99cbef48621db4d978d9dba42b`。上面的总输出摘要按清单顺序合并。两个最终包还各自重新运行 [合并公理核查](AuditUnion.lean)，覆盖全部 785 项。该检查源码与上轮及独立检出一致，单独核对，未计入下述输入数。两次聚合构建均成功（3792 个构建任务）。两份检出均通过 47 个物理命题算例和 1 个端面温度算例。两份锁文件的 Git 依赖逐一核对。包含两个算例文件的 248 个输入及 242 个本包 .olean 文件在两处均逐字节一致。按源文件路径排序，对每项依次写入 UTF-8 路径、零字节和对应 .olean 的二进制 SHA-256 摘要，合并摘要为 `e70cd7fd3a7469be164fe5b326fd75ef6385d9d8e7db866416fccd41d2be9703`。两个算例文件的 SHA-256 依次为 `c3c7168cd98c71344847be8df9792e88617c0089f5e68b1973acaf76f4b35341`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。发布检出另用 leanchecker 逐一重放 15 个模块，全部正常退出。

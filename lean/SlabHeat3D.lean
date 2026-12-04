@@ -66,3 +66,5 @@ import SlabHeat3D.StaticMirrorCircle
 import SlabHeat3D.PhysicalBandLimits
 import SlabHeat3D.JointMirrorContour
 import SlabHeat3D.HorizontalMirrorEdges
+import SlabHeat3D.WeightedCircleError
+import SlabHeat3D.RoundTripAngles

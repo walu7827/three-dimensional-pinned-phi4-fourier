@@ -387,7 +387,7 @@ end
 noncomputable section
 
 /-- A direct check in the weight of (26). The two vertical integrals have
-opposite signs. Their difference still has to be evaluated along the bands. -/
+opposite signs. Their difference is evaluated along the bands in the final check. -/
 example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
     ∃ η E C R : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<C ∧ 0<R ∧ R<η ∧
     ∃ J N : ℕ,0<J ∧ ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε)
@@ -398,33 +398,10 @@ example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
     (1+t)^((7:ℝ)/6) * ‖(positionReading U U⁻¹ t i j:ℂ)-
       (lineIntegral (-η) t (g (-η))-lineIntegral η t (g η)-staticMirrorCircle hν hε hs i j J r t)‖≤C := by
   obtain ⟨η,E,c,D,K,R,ep,Ep,sm,cp,dp,kp,rp,ri,J,N,jp,est⟩ := physical_hartree_joint_contour hν hb
-  let a := min η (c/(1+B))
-  have ap : 0<a := lt_min ep (by positivity)
-  let L := 1+2/a
-  have lp : 0<L := by dsimp only [L]; positivity
-  refine ⟨η,E,L^2*(D+K),R,ep,Ep,sm,by positivity,rp,ri,J,N,jp,?_⟩
+  obtain ⟨C,p,b⟩ := ballistic_weighted_error hb ep cp dp kp
+  refine ⟨η,E,C,R,ep,Ep,sm,p,rp,ri,J,N,jp,?_⟩
   intro n M inst hn ε hε he hs i j t r ht hw hr hR hg U g
-  have err := ((est n M hn ε hε he hs i j t ht hw).2.2.2 r hr hR).2
-  have ac : a*(1+B)≤c := (le_div_iff₀ (by positivity : 0<1+B)).mp (min_le_right ..)
-  have cn : a*t≤c*n := calc
-    _ ≤ a*((1+B)*n) := mul_le_mul_of_nonneg_left (hw.trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity))) ap.le
-    _ ≤ c*n := by rw [←mul_assoc]; exact mul_le_mul_of_nonneg_right ac (by positivity)
-  have et : a*t≤η*t := mul_le_mul_of_nonneg_right (min_le_left ..) ht
-  have e := err.trans (add_le_add
-    (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith only [cn] : -c*n≤ -(a*t))) dp.le)
-    (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith only [et] : -η*t≤ -(a*t))) kp.le))
-  have lin : 1+t≤L*Real.exp (a*t/2) := by
-    apply le_trans _ (mul_le_mul_of_nonneg_left (Real.add_one_le_exp (a*t/2)) lp.le)
-    dsimp only [L]
-    field_simp
-    nlinarith only [ap,ht,mul_nonneg (sq_nonneg a) ht]
-  have w : (1+t)^((7:ℝ)/6)≤L^2*Real.exp (a*t) := calc
-    _ ≤ (1+t)^((2:ℕ):ℝ) := Real.rpow_le_rpow_of_exponent_le (by linarith) (by norm_num)
-    _ ≤ (L*Real.exp (a*t/2))^2 := by rw [Real.rpow_natCast]; exact pow_le_pow_left₀ (by positivity) lin 2
-    _ = _ := by rw [mul_pow,sq (Real.exp _),←Real.exp_add,add_halves]
-  apply (mul_le_mul w e (norm_nonneg _) (by positivity)).trans
-  rw [←add_mul,Real.exp_neg]
-  exact le_of_eq (by field_simp)
+  exact b n t _ ht hw (((est n M hn ε hε he hs i j t ht hw).2.2.2 r hr hR).2)
 
 end
 
@@ -449,3 +426,55 @@ example {n M : ℕ} [NeZero M] {ν ε η t : ℝ} (hν : 0<ν) (hε : 0≤ε) (h
     filter_upwards [Filter.eventually_le_atBot (-Y)] with y hy
     rw [dist_zero_right]
     exact (high y ((show Y≤ -y by linarith).trans (neg_le_abs _)) (-η) η a b).2
+
+noncomputable section
+
+/-- Direct path of (33), with amplitude one and zero length. For every
+interior angle the two signs must give cos(tω)/ω² with no extra two. -/
+example (θ t ω : ℝ) (hθ : upperRoot θ ^ 2≠1) :
+    let g := fun (_ : ℝ) (ρ : ℂ) => ρ/(1-ρ^2)
+    angularTerm g t ω ω θ+angularTerm g t ω (-ω) θ=
+      (Real.cos (t*ω):ℂ)/(ω:ℂ)^2 := by
+  intro g
+  have cancel (y : ℝ) : (lowerRoot θ-upperRoot θ)*g y (upperRoot θ)=1 := by
+    dsimp only [g]
+    rw [←mul_div_assoc,angular_root_factor,div_self (sub_ne_zero.mpr hθ.symm)]
+  simp only [angularTerm,cancel,mul_one,vertical_point_parts,Complex.ofReal_zero,zero_add,
+    Complex.ofReal_neg,Complex.ofReal_cos,Complex.ofReal_mul,Complex.cos]
+  rw [show (ω:ℂ)*Complex.I*t=(t:ℂ)*ω*Complex.I by ring,
+      show -(ω:ℂ)*Complex.I*t= -((t:ℂ)*ω)*Complex.I by ring]
+  ring
+
+/-- The full physical angular expression has no division by sin θ at either
+grazing angle, including an endpoint site and arbitrary reflection order. -/
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
+    (k : Face M) (i j : Fin (n+1)) (J : ℕ) (t θ : ℝ) (hz : Real.sin θ=0) :
+    modeCircleDensity hν hε hs k i j J t θ=0 := by
+  simp [modeCircleDensity,angularTerm,lower_minus_upper,hz]
+
+/-- Read the approximation in (26)'s original weight, displaying both
+frequency signs, the two normalization factors and the finite return sum. -/
+example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧ ∃ J N : ℕ,0<J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+      (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+    let hg : (0:ℝ)≤1 := by norm_num
+    let U := hartreeEnergyRoot n M hν hg hε hs
+    let a := fun (k : Face M) (θ : ℝ) =>
+      let ω := bandFrequency (slabBulkMass hν hε hs n M k) θ
+      roundTripAngularSum hν hε hs k j.1 i.1 J t θ ω ω+
+        roundTripAngularSum hν hε hs k j.1 i.1 J t θ ω (-ω)
+    (1+t)^((7:ℝ)/6)*‖(positionReading U U⁻¹ t i j:ℂ)-
+      ((2*Real.pi:ℝ):ℂ)⁻¹*((∑ k : Face M,faceCharacter k (i.2-j.2)*
+        (∫ θ in -Real.pi..Real.pi,a k θ))/(M:ℂ)^2)‖≤C := by
+  obtain ⟨E,C,ep,sm,cp,J,N,jp,h⟩ := weighted_hartree_circle_error hν hb
+  refine ⟨E,C,ep,sm,cp,J,N,jp,?_⟩
+  intro n M inst hn ε hε he hs i j t ht hw hg U a
+  have b := h n M hn ε hε he hs i j t ht hw
+  have eq (k : Face M) : modeCircleDensity hν hε hs k j.1 i.1 J t=a k :=
+    funext (fun θ => physical_round_trip_angles hν hε hs k j.1 i.1 J t θ)
+  unfold siteCircleReading faceModeAverage at b
+  simp_rw [eq] at b
+  exact b
+
+end
