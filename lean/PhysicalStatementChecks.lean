@@ -1388,4 +1388,62 @@ example {ν δ B A α ℓ : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B)
   obtain ⟨e,s,k⟩ := h
   exact ⟨e,s,k.1⟩
 
+-- The common-field law uses the full end-to-end lag, including the
+-- common bath time and the factor two from the two noise amplitudes.
+example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (a : 0≤s) (b : 0≤t) (i j : Site n M) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    let μ := lagFieldLaw (n := n) (M := M) hν hg he hs
+    (∫ x, x (s,i)*x (t,j) ∂μ)=
+      (oneCoefficientFlow U s (energyPositionRow U⁻¹ i)) ⬝ᵥ
+        (oneCoefficientFlow U t (energyPositionRow U⁻¹ j))+
+      2*(∫ r in Ioc 0 (min s t), ∑ o : BathPort M,
+        qpLeg U (s-r) i (heatSite o)*qpLeg U (t-r) j (heatSite o)) :=
+  (field_bath_covariance hν hg he hs a b i j).2
+
+-- A singular four-point block. The centered chi-square fourth moment
+-- is 60 times the fourth power of the position variance.
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (t : ℝ) (i : Site n M) :
+    let v := hartreeProfile n M hν hg he hs i
+    (∫ x, (x (t,i)^2-v)^4 ∂lagFieldLaw hν hg he hs)=60*v^4 := by
+  intro v
+  have k := (field_four hν hg he hs (t,i) (t,i) (t,i) (t,i)).2
+  simp only [centeredFour,fourCovariances,GaussianReadings.squareMoment,lagKernel,
+    sub_self,lag_diagonal hν hg he hs] at k
+  have e (y : ℝ) : y^4=y*y*y*y := by ring
+  rw [show (fun x : LagPoint n M → ℝ => (x (t,i)^2-v)^4)=
+    (fun x => (x (t,i)^2-v)*(x (t,i)^2-v)*(x (t,i)^2-v)*(x (t,i)^2-v)) from funext fun _ => e _]
+  unfold v
+  rw [k]
+  ring
+
+-- Expose all six terms with labelled edges, checking the sign and
+-- orientation of both two-track lags independently of orderedTerm.
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (r t s v : ℝ) (i j k l : Site n M) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    let A := lagCov U (r-t) i j
+    let B := lagCov U (r-s) i k
+    let C := lagCov U (t-s) j k
+    let D := lagCov U (r-v) i l
+    let E := lagCov U (t-v) j l
+    let F := lagCov U (s-v) k l
+    fieldKernel hν hg he hs (r,i) (t,j) (s,k) (v,l)=
+      4*D^2*C^2+4*A^2*F^2+4*B^2*E^2+
+        16*(A*B*E*F+A*C*D*F+B*C*D*E) := by
+  rw [field_kernel_eq]
+  simp only [fourCovariances,GaussianReadings.squareMoment,lagKernel]
+  ring
+
+example {n M : ℕ} [NeZero M] {ν g ε z a b : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (ha : 0<a) (hab : a≤b) (hz : 0<z) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    let full := pairedGraph U ε (fun i j k l =>
+      ∫ x, centeredFour (fun p : LagPoint n M => hartreeProfile n M hν hg he hs p.2)
+        i j k l x ∂lagFieldLaw hν hg he hs)
+    graphAverage full z a b-graphAverage (remainingGraph (n := n) (M := M) hν hg he hs) z a b=
+      ∫ y in a..b, y*Real.exp (-y)*(∫ t in Ioo 0 (y/z), (1-t/(y/z))*orderedGraph U ε t) :=
+  field_middle_difference hν hg he hs ha hab hz
+
 end

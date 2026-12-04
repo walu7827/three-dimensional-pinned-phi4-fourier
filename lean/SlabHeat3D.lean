@@ -83,3 +83,4 @@ import SlabHeat3D.StationaryDecay
 import SlabHeat3D.BubbleTriangle
 import SlabHeat3D.MiddleCross
 import SlabHeat3D.OrderedDecay
+import SlabHeat3D.BathLagBalance
