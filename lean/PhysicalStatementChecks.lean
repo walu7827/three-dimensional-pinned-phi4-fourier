@@ -841,3 +841,80 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
   exact fixed_box_trace (e r) y hy
 
 end
+
+section
+open SlabHeat3D.Dispersion Filter
+open scoped Topology
+
+/-- Exact scaling, including the extra power in the fourth derivative. -/
+example {f : PlanePoint → ℝ} {u : Control} {o y : Direction} {R : ℝ}
+    (hf : ContDiffAt ℝ ⊤ f (zoomPoint u o R y)) (hr : 0<R) (d : Direction) :
+    let F := zoomPhase f u o R
+    let p := zoomPoint u o R y
+    tensor3 F y d d d=tensor3 f p (axis d) (axis d) (axis d) ∧
+    tensor4 F y d d d d=R*tensor4 f p (axis d) (axis d) (axis d) (axis d) :=
+  ⟨zoom_third hf hr d d d,zoom_fourth hf hr d d d d⟩
+
+/-- At zero normal slope, check the fourth derivative of the original
+phase restricted to the graph, with no linear correction. -/
+example {F : Direction → ℝ} {y e n : Direction} {b : ℝ → ℝ}
+    (hf : ContDiffAt ℝ ⊤ F y) (h : NormalLevel F y e n b)
+    (hn : hess F y n n≠0) (hz : dir F n y=0) :
+    let d := e+deriv b 0 • n
+    let φ := fun t => F (levelPath y e n b t)
+    deriv (deriv (deriv (deriv φ))) 0=
+      tensor4 F y d d d d-3*(tensor3 F y d d n)^2/hess F y n n := by
+  have eq : levelPhase F y e n b=fun t => F (levelPath y e n b t) := by
+    funext t
+    simp [levelPhase,hz]
+  simpa only [eq] using (level_at_origin hf h hn).2.2
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) {c} (hc : Centered (planar z) (centerScale m) (m,v) c)
+    {ε : ℝ} (he : 0<ε) :
+    ∀ᶠ u in 𝓝 ((m,v) : Control), 0 < innerRadius (planar z) (centerScale m) c u →
+      ∀ y : Direction, ‖y‖≤2 →
+        JetComparison (zoomPhase (planar z) u (c u) (innerRadius (planar z) (centerScale m) c u))
+          (centerScale m) y ε :=
+  fixed_box_jets (actual_cubic_at hm hs hr) (center_scale_pos hm) hc he
+
+example {F : Direction → ℝ} {s : ℝ} {V : Set Direction} {e n : Direction} {j : Bool}
+    (h : PatchType F s V e n j) (z : Direction) (hz : z ∈ V) :
+    1/8≤|s*hess F z n n| ∧ ∃ b : ℝ → ℝ, b 0=0 ∧ ContDiffAt ℝ ⊤ b 0 ∧
+      ∀ᶠ t in 𝓝 (0:ℝ), dir F n (z+t • e+b t • n)=dir F n z := by
+  obtain ⟨b,g⟩ := h.exists_level z hz
+  exact ⟨(h.normal z hz).lower,b,g.zero,g.smooth,g.level⟩
+
+example {F : Direction → ℝ} {s : ℝ} {V : Set Direction} {y e n : Direction} {j : Bool}
+    (h : PatchType F s V e n j) {I : Set ℝ} {b : ℝ → ℝ} (hi : IsOpen I)
+    (hb : ∀ t ∈ I, ContDiffAt ℝ ⊤ b t) (hv : ∀ t ∈ I, levelPath y e n b t ∈ V)
+    (hz : ∀ t ∈ I, dir F n (levelPath y e n b t)=0) :
+    let φ := fun t => F (levelPath y e n b t)
+    (∀ t ∈ I, 1/16≤|s*deriv (deriv (deriv φ)) t|) ∨
+    (∀ t ∈ I, 1/512≤|s*deriv (deriv (deriv (deriv φ))) t|) := by
+  have a := stationary_patch h hi hb hv hz
+  cases j
+  · exact Or.inr a
+  · exact Or.inl a
+
+/-- Use exactly the center in the moving remainder. The same finite cover
+works for all nearby parameters and all positive times. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (δ K ρ : ℝ) (J : Finset Direction), 0<δ ∧ 0<K ∧ 0<ρ ∧
+      (∀ w : Direction, ‖w‖≤2 → ∃ y ∈ J, ‖w-y‖<ρ/2) ∧
+      ∀ᶠ u in 𝓝 ((m,v) : Control),
+        ∀ (t A : ℝ), 0<t → 0≤A → ∀ a, PatchAmplitude (m,v) δ u A a →
+          let R := innerRadius (planar z) (centerScale m) c u
+          t^(-((1:ℝ)/3))<R →
+            ‖(∫ x, planarWave z u t a x)-R^2 • zoomIntegral (planar z) u (c u) R (t*R^3) a‖≤
+              K*A*t^(-((2:ℝ)/3)) ∧
+            ∀ y ∈ J, ∃ e n j, PatchType (zoomPhase (planar z) u (c u) R)
+              (centerScale m) (typePatch y ρ) e n j := by
+  obtain ⟨c,δ,K,hc,hd,hk,_,g⟩ := fixed_box_reduction hm hs hr
+  obtain ⟨ρ,J,hp,_,cover,h⟩ := fixed_box_type
+  refine ⟨c,δ,K,ρ,J,hd,hk,hp,cover,?_⟩
+  filter_upwards [h hm hs hr c hc] with u v' t A ht hA a ha R hR
+  exact ⟨((g u t A ht hA a ha).2 hR).2.2,v' (lt_trans (by positivity) hR)⟩
+
+end

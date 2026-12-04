@@ -74,3 +74,4 @@ import SlabHeat3D.LocalScalarDispersion
 import SlabHeat3D.CornerStrength
 import SlabHeat3D.AngularChart
 import SlabHeat3D.FixedBoxReduction
+import SlabHeat3D.FixedBoxType
