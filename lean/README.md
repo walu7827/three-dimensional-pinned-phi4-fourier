@@ -78,3 +78,5 @@ lake env lean FaceTemperatureChecks.lean
 [Hartree 能量坐标和有限板四阶返回](HARTREE_TENSOR_RETURN.md)从原自由端与横向周期弹簧构造自洽刚度，核对 \(\Pi_4 K O_2=-n\varepsilon O_4R_2\) 的符号和归一化，并构造 \(D_n=\int_0^n R_2^*e^{u C_4}R_2\,du\)。四阶系数能量的导数等于两个端面在四个张量位置的负耗散。逐时收缩给出含因子 \(n\) 的初等界。
 
 [位置协方差与横向模](POSITION_COVARIANCE_RETURN.md)将含 \(n\) 的估计改进为 \(48\nu^{-4}\|X\|_2\|Y\|_2\int_0^n m(t)\,dt\)，其中 \(m(t)\) 是原坐标 \(E^{qq}(t)H_*^{-1}\) 的最大绝对矩阵元。证明保留同位置配对和三项交叉配对。源码还给出自由端法向链对每个横向模的方程、初始 Green 列及 \(M^2\) 归一化的重建。对 \(m(t)\) 的跨尺寸色散估计和真实 Gibbs 有效逆仍开放。
+
+[自由端 Hartree 质量与截短传播](HARTREE_BOUNDARY_LAYER.md)证明第四轮式 (28)，并在原端面摩擦下控制整个位置协方差的截断误差。取规定半径后，误差在每个固定穿越时间窗为尺寸一致的 \(O(\varepsilon(1+t)^{-2})\)。截短板本身的反射色散估计仍开放。

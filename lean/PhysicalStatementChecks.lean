@@ -258,4 +258,29 @@ example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
       (48*(quadraticTensorNorm X*quadraticTensorNorm Y))*(∫ t in (0:ℝ)..(n:ℝ),positionMaximum U U⁻¹ t) := by
   simpa using physical_return_integrated_covariance (ν:=1) (g:=1) (by norm_num) (by norm_num) he hs X Y hx
 
+/-- When the slab has one layer, closing the normal edge adds zero energy. -/
+example {M : ℕ} [NeZero M] (v q : Field 0 M) (ν g ε : ℝ) :
+    (q ⬝ᵥ (torusHartree ν g ε v *ᵥ q))=q ⬝ᵥ (hartreeMatrix ν g ε v *ᵥ q) := by
+  rw [torus_bilinear]; simp [left,right]
+
+/-- On two layers the missing periodic spring adds one unit of quadratic form
+per face site for a unit displacement jump. This tests the repeated bond. -/
+example {M : ℕ} [NeZero M] (v : Field 1 M) (ν g ε : ℝ) :
+    let q : Field 1 M := fun i => (i.1.val:ℝ)
+    (q ⬝ᵥ (torusHartree ν g ε v *ᵥ q))-(q ⬝ᵥ (hartreeMatrix ν g ε v *ᵥ q))=g*(M:ℝ)^2 := by
+  intro q; rw [torus_bilinear]; simp [q,left,right,pow_two]
+
+/-- At thickness ten the prescribed cut keeps layer two and replaces layer three. -/
+example {M : ℕ} (v : Field 10 M) (c : ℝ) (a : Face M) :
+    cutoffProfile (10/5) v c (2,a)=v (2,a) ∧ cutoffProfile (10/5) v c (3,a)=c := by
+  simp [cutoffProfile,endDepth]
+
+/-- At zero coupling the comparison of the complete, damped qq readout is exact for every time. -/
+example {n M : ℕ} [NeZero M] (t : ℝ) (ht : 0≤t) (i j : Site n M) :
+    let U := hartreeEnergyRoot n M (ν:=1) (g:=1) (ε:=0) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    positionReading U U⁻¹ t i j=cutoffPositionReading n M (ν:=1) (g:=1) (ε:=0) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (n/5) t i j := by
+  intro U
+  obtain ⟨α,_,C,_,h⟩ := physical_cutoff_dynamics (ν:=1) (g:=1) (e:=1/6) (by norm_num) (by norm_num) (by norm_num)
+  exact sub_eq_zero.mp (by simpa using h n M 0 (by norm_num) (by norm_num) (n/5) t ht i j)
+
 end

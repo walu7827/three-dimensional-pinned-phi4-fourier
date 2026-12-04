@@ -38,24 +38,6 @@
 \]
 系数 6 来自对 \((1+t)^{-7/6}\) 积分。此蕴含已形式化。[S4 式 (26)](../ROUND4_REFLECTED_PROPAGATION.md)本身要求在固定纵横比范围和固定倍数的穿越时间内给出同一个 \(K\)，本轮尚未证明。后续还须完成带符号的碰撞识别、固定次 Gibbs Gram 控制、有效逆及面源稳定性、增长次数试探的弱剩余项和静态配对极限。⑥.7保持开放。
 
-## 下一步的端面质量估计（仅纸面推导）
+## 端面质量估计已接回原协方差
 
-[S4 式 (28)](../ROUND4_REFLECTED_PROPAGATION.md)需要控制与同尺寸三维周期参考板的质量差。对这个特定问题，一个直接的比较函数就够用。以下论证尚未计入 Lean 成果。
-
-令 \(d_x=\min(l,n-l)\)，\(w_x=e^{-\alpha d_x}\)。还原法向跨端的键得到周期板；同层时跨端键贡献为零。\(d\) 对两板中每一条键的变化均至多一。令
-\[
- \delta_\alpha=\nu^2-6g(e^\alpha-1)>0,\qquad
- \kappa_\alpha=\frac{3\varepsilon}{\nu^2\delta_\alpha}<1.
-\]
-由于 \(\kappa_0=3\varepsilon/\nu^4<1\)，可选择与板尺寸无关的正 \(\alpha\)。对两板任意非负对角剖面 \(v\)，在每一行使用 \(w_y\le e^\alpha w_x\) 及至多六个相邻格点（按弹簧重数计），得 \(H(v)w\ge\delta_\alpha w\)。另有 \(H(v)\mathbf1\ge\nu^2\mathbf1\)。若 \(H(v)u\ge0\) 而 \(u\) 的最小值为负，则在取最小值处每一项 \(g(u_x-u_y)\le0\)，钉扎对角项严格为负，矛盾。故 \(G_v=H(v)^{-1}\) 逐项非负且
-\[
- G_v w\le\delta_\alpha^{-1}w,\qquad G_v\mathbf1\le\nu^{-2}\mathbf1 .
-\]
-在范数 \(\|z\|_w=\max_x|z_x|/w_x\) 中，利用逆差 \(G_v-G_u=3\varepsilon G_v\operatorname{diag}(u-v)G_u\)。取对角，逐项使用 \(0\le(G_u)_{yx}\le\nu^{-2}\)，可得原 Hartree 对角映射在此范数下的 Lipschitz 常数至多 \(\kappa_\alpha\)。
-
-在周期板上，常数剖面映射到常数剖面（格点平移及逆矩阵共轭）。常数非负半轴上的自洽映射以 \(\kappa_0<1\) 压缩，得到常数固定点 \(\bar c\)。冻结此同一对角值，两块刚度只相差端面秩项 \(g\sum_a(e_{L,a}-e_{R,a})(e_{L,a}-e_{R,a})^\top\)。两逆之差取对角，每项是自由板和周期板两个端面列差的乘积。周期板列差的绝对值至多 \(\nu^{-2}\)。自由板列差的绝对值和至多 \(2(G_{\bar c}^{\rm free}w)_x\)，其中系数 2 同时覆盖两面重合。于是冻结的对角映射之差满足 \(\|T_{\rm free}(\bar c)-\bar c\|_w\le2g/(\nu^2\delta_\alpha)\)。对自由板固定点 \(c\) 吸收 \(\kappa_\alpha\|c-\bar c\|_w\)，得到原方程中的估计
-\[
- |3\varepsilon(c_x-\bar c)|\le
- \frac{6g\varepsilon}{\nu^2\delta_\alpha(1-\kappa_\alpha)}e^{-\alpha d_x}.
-\]
-这给出了下一步形式化 (28) 所需的明确常数和有限板比较对象。它没有估计法向反射振幅、掠射频率或三维振荡积分，所以不能代作 (26) 的证明。
+[式 (28) 及截断证明](HARTREE_BOUNDARY_LAYER.md)从同尺寸周期自洽解出发，只对两根法向邻键估计指数权重。对原读数和截短读数，取规定的半径后，固定穿越时间窗上的差已证为至多 \(A\varepsilon(1+t)^{-2}\)。因此 (26) 的剩余色散估计可以直接针对保留原阻尼的截短开板。尚未证明截短系统本身具有所需衰减。
