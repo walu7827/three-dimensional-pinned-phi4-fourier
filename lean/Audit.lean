@@ -264,3 +264,16 @@ import SlabHeat3D
 #print axioms SlabHeat3D.original_plane_replica_bound
 #print axioms SlabHeat3D.original_midpoint_even_moment
 #print axioms SlabHeat3D.original_midpoint_plane_coefficients
+#print axioms SlabHeat3D.positionPrefactor_pos
+#print axioms SlabHeat3D.positionWeight_continuous
+#print axioms SlabHeat3D.gibbs_position_momentum_product
+#print axioms SlabHeat3D.slabPositions_probability
+#print axioms SlabHeat3D.original_position_projection
+#print axioms SlabHeat3D.original_replica_transport
+#print axioms SlabHeat3D.standard_gaussian_square_L2
+#print axioms SlabHeat3D.standard_gaussian_square_variance
+#print axioms SlabHeat3D.physical_plane_kinetic_variance
+#print axioms SlabHeat3D.physical_potential_pair_bound
+#print axioms SlabHeat3D.storageVarianceConstant_nonneg
+#print axioms SlabHeat3D.physical_plane_storage_variance
+#print axioms SlabHeat3D.physical_uniform_plane_fluctuation

@@ -8,7 +8,7 @@
 
 例如 [001 的有限记录等式](../papers/three_dimensional_fourier/sections/response.tex#L15-L37) 对每个固定终点成立。可直接沿温差导数与平衡涨落两侧推导它。若采用更强的跨时刻鞅或整段时窗估计，说明它给原文哪一步提供了固定终点结论尚未提供的输入。
 
-本会话在应用内保留原 active Goal。以上工作要求和[逐行对照](PROOF_MAP.md)是该 Goal 的持久执行补充。已复查固定终点等距式的依赖：原文第 31–36 行的二阶矩计算可以直接使用它；本轮不把任意两个时刻的鞅接合列为前置条件。原浴热的固定终点等距式和路径反演已在实际同浴过程上接合。同一两时刻联合律已给出论文的带权相关积分。真实偏置热浴的[净热平均漂移](SlabHeat3D/BiasedHeat.lean) 已经验证。还须对它所含的积分源期望求零温差导数。
+本会话在应用内保留原 active Goal。以上工作要求和[逐行对照](PROOF_MAP.md)是该 Goal 的持久执行补充。已复查固定终点等距式的依赖：原文第 31–36 行的二阶矩计算可以直接使用它；本轮不把任意两个时刻的鞅接合列为前置条件。原浴热的固定终点等距式和路径反演已在实际同浴过程上接合。同一两时刻联合律已给出论文的带权相关积分。真实偏置热浴的[净热平均漂移](SlabHeat3D/BiasedHeat.lean) 已经验证。[原净热响应定理](SlabHeat3D/PhysicalHeatResponse.lean)已在同一 Gibbs 初态、同一原浴下完成积分源与零温差导数的接合。
 
 ## 构建与验证
 
@@ -19,9 +19,10 @@ cd lean
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean PhysicalStatementChecks.lean
 ```
 
-`lake build` 编译统一入口 `SlabHeat3D.lean`。首条 Lake 命令用于获取第三方的已编译缓存，可以跳过并从源码编译依赖。这个包不导入一维项目。公理审计逐个打印主要定理的传递依赖。
+`lake build` 编译统一入口 `SlabHeat3D.lean`。首条 Lake 命令用于获取第三方的已编译缓存，可以跳过并从源码编译依赖。这个包不导入一维项目。公理审计逐个打印主要定理的传递依赖。[物理命题核对](PhysicalStatementChecks.lean)直接以原观测量检查温差导数、端面积和时长归一化，并要求同一个储能常数适用于所有尺寸及截面。
 
 证明范围和原文见[逐项对照](PROOF_MAP.md)。逐板 DC、逐时穿越响应及随后厚板极限是不同的命题。
 
@@ -34,7 +35,7 @@ lake env lean Audit.lean
 
 [物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 已将终点条件期望识别为 Gibbs 空间中的唯一弱伴随积分，范数至多为 $\sqrt{M^2T}$。真实温差响应已在下方有限记录定理接合。固定板 DC 与阶段①的穿越时间极限仍开放。
 
-[非零温差的平均浴热](SlabHeat3D/BiasedHeat.lean)满足 $\mathbb E_d Q_T=M^2dT/2-\mathbb E_d S_T$。[轨道温差导数](SlabHeat3D/TemperatureFlow.lean)在固定板、固定时窗上一致成立。[积分热源的导数](SlabHeat3D/TemperatureSource.lean)等于两端面动量乘以动量变分的左右差在时间上的积分。要得到平均净热的线性响应，尚须处理概率期望与温差求导的接合。
+[非零温差的平均浴热](SlabHeat3D/BiasedHeat.lean)满足 $\mathbb E_d Q_T=M^2dT/2-\mathbb E_d S_T$。[轨道温差导数](SlabHeat3D/TemperatureFlow.lean)在固定板、固定时窗上一致成立。[积分热源的导数](SlabHeat3D/TemperatureSource.lean)等于两端面动量乘以动量变分的左右差在时间上的积分。上述随机量的温差导数已接入[真实 Gibbs 准备下的平均热响应](SlabHeat3D/PhysicalHeatResponse.lean)。
 
 [小窗能量估计](SlabHeat3D/RestartEnergy.lean)在同一样本上用两端面原始浴的网格内最大增量控制所有物理温差的轨道能量。固定时长下，细分网格不增加初始能量的放大因子。对应的原浴最大值与指数矩证明见下文。
 
@@ -50,10 +51,12 @@ lake env lean Audit.lean
 
 [真实传播热源](SlabHeat3D/PropagatedSource.lean)满足上述纯浴密度的平方可积配对条件。[四条原轨道的增量估计](SlabHeat3D/FlowIncrements.lean)给出比较后续热源在偏置和零偏置短窗上的漂移校正所需的路径控制。
 
-**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。截面储能的路径恒等式见下文，其尺寸一致误差、固定板直流及穿越时间极限分别有额外的证明义务。
+**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。任意截面的储能恒等式与平衡涨落误差见下文。截面响应、固定板直流及穿越时间极限仍开放。
 
-[截面储能恒等式](SlabHeat3D/PlaneHeatBalance.lean)在原轨道上逐条成立。[所有实际截面的平均](SlabHeat3D/MeanSectionCurrent.lean)恢复 R25 式 (228) 的线性层权重和完整法向体流。[平衡涨落比较](SlabHeat3D/PlaneFluctuation.lean)保留真实储能方差，尺寸一致的方差估计仍须证明。
+[截面储能恒等式](SlabHeat3D/PlaneHeatBalance.lean)在原轨道上逐条成立。[所有实际截面的平均](SlabHeat3D/MeanSectionCurrent.lean)恢复 R25 式 (228) 的线性层权重和完整法向体流。[平衡涨落比较](SlabHeat3D/PlaneFluctuation.lean)给出带中心化储能的路径比较。[尺寸一致方差定理](SlabHeat3D/UniformPlaneStorage.lean)已将它化为只依赖 $\nu,g,n,T$ 的上界。
 
-[单格点位移尾界](SlabHeat3D/SiteDisplacementTail.lean)对真实三维 Gibbs 板的内点和端面均成立。[截面储能梯度](SlabHeat3D/StorageGradient.lean)满足 $\mathbb E_\mu|\nabla W_j|^2\le C(\nu,g)(n+1)M^2$，适用于 $0\le\epsilon\le1$，常数与截面无关。[双样本直接证明](PLANE_STORAGE_VARIANCE.md)给出截面储能方差的线性体积界。完整方差定理尚未在 Lean 中接合，终点储能的温差导数也仍待证明。
+[单格点位移尾界](SlabHeat3D/SiteDisplacementTail.lean)对真实三维 Gibbs 板的内点和端面均成立。[截面储能梯度](SlabHeat3D/StorageGradient.lean)满足 $\mathbb E_\mu|\nabla W_j|^2\le C(\nu,g)(n+1)M^2$，适用于 $0\le\epsilon\le1$，常数与截面无关。[双样本直接证明](PLANE_STORAGE_VARIANCE.md)给出截面储能方差的线性体积界。完整方差界及其对平衡涨落的推论均已在 Lean 中接合。终点储能的温差导数仍待证明。
 
-[定中点的截面势能差](SlabHeat3D/ReplicaPlane.lean)和[原双样本的中点平均](SlabHeat3D/ReplicaMidpoint.lean)已分别形式化。两类积分之间的换元以及动量方差项仍需接合。
+[定中点的截面势能差](SlabHeat3D/ReplicaPlane.lean)和[原双样本的中点平均](SlabHeat3D/ReplicaMidpoint.lean)由[原双样本的变量变换](SlabHeat3D/ReplicaTransport.lean)与 Fubini 接合。[动量方差](SlabHeat3D/KineticStorageVariance.lean)恰为格点数的八分之一。
+
+[任意截面平衡涨落定理](SlabHeat3D/UniformPlaneStorage.lean)表明，设 $C=C(\nu,g)$ 为源码中的显式常数，则 $\operatorname{Var}_\mu W_j\le C(n+1)M^2$，且 $|\sqrt{F_T(Y_j)}-\sqrt{V_T}|\le\sqrt{2C(n+1)/T}$。常数与截面、板尺寸、时长和 $0\le\epsilon\le1$ 内的非线性强度无关。要控制截面平均热流的温差导数，还需把真实动力学的终点储能与端面源配对。

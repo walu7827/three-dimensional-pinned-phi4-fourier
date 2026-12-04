@@ -1,6 +1,6 @@
 # 直接估计原三维板的截面储能方差
 
-本页证明[论文截面储能命题](../papers/three_dimensional_fourier/sections/response.tex)所需的静态方差界。方法只用两份独立的原 Gibbs 样本、符号求和与分部积分。下述完整论证为纸面证明。最后列出 Lean 验证范围。
+本页证明[论文截面储能命题](../papers/three_dimensional_fourier/sections/response.tex)所需的静态方差界。方法只用两份独立的原 Gibbs 样本、符号求和与分部积分。式 (1) 和平衡涨落推论均已在 Lean 中证明。最后列出各步对应源码。
 
 设 $N=(n+1)M^2$，$\nu>0,\ g\ge0,\ 0\le\epsilon\le1$。固定真实测量面 $j$，写 $a_i=1/2$ 或 $-1/2$，分别对应截面左侧（含该层）和右侧。边 $e=(i,k)$ 的能量权重是 $a_e=(a_i+a_k)/2$。求和包括全部横向周期键并保留重数，法向键只连接真实相邻层。令 $V_a$ 为上述加权位置势能。原截面储能为
 \[
@@ -72,4 +72,4 @@
 
 [ReplicaSlab.lean](SlabHeat3D/ReplicaSlab.lean) 验证原势能的两样本展开及所有实际键的符号和。[ReplicaIntegration.lean](SlabHeat3D/ReplicaIntegration.lean) 在定中点的真实权重下证明所有坐标单项式可积、任意奇次幂的两点积分非负。[ReplicaWard.lean](SlabHeat3D/ReplicaWard.lean) 和 [ReplicaRow.lean](SlabHeat3D/ReplicaRow.lean) 在未归一化的积分中验证 (3)、(4)，右边保留定中点配分函数。[ReplicaPlane.lean](SlabHeat3D/ReplicaPlane.lean) 验证 (5) 以及定中点下真实截面势能差的平方积分界。[ReplicaMidpoint.lean](SlabHeat3D/ReplicaMidpoint.lean) 在原来两份独立、已归一化的完整 Gibbs 样本上验证系数平方和的期望界。
 
-完整方差命题 (1) 尚未在 Lean 中接合。两类积分需要通过真实双样本测度的线性换元与 Fubini 相连，随后需计入独立动量项并代回方差恒等式。已形式化的条件积分明确带有它自己的配分函数，没有将其视为一。不涉及动力学或体积极限。
+[真实双样本测度的线性换元](SlabHeat3D/ReplicaTransport.lean)保留雅可比与中点能量因子，[位置势能双样本估计](SlabHeat3D/PositionPairVariance.lean)据此合并两次积分。[原 Gibbs 乘积分解](SlabHeat3D/GibbsProduct.lean)和[独立高斯动量的精确方差](SlabHeat3D/KineticStorageVariance.lean)给出动量项的贡献。[UniformPlaneStorage.lean](SlabHeat3D/UniformPlaneStorage.lean)在原 Gibbs 律下完成式 (1)，并在原净热与原截面热上给出平衡涨落推论。该定理不含尚待验证的模型假设，仍按每块有限板与每个正的有限时长使用。终点储能的温差导数另需动力学证明。

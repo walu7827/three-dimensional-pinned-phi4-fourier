@@ -2,7 +2,7 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
-**当前已验证的固定板结论。** 从真实 Gibbs 初态和两面原布朗驱动得到唯一未截断轨道。等温时，任意时刻的边缘律为 Gibbs，任意正时窗的完整连续记录在倒序并翻转动量后同分布。原物理热 $Q_T$ 与积分源 $S_T$ 均平方可积，$\mathbb E_0[Q_TS_T]=0$ 且 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2 T$。这给出 $0\le V_T\le 1/2$ 与真实终点条件源的均方界。原过程的转移期望给出带三角权的完整涨落公式。终点条件源在 Gibbs 空间中唯一表示弱伴随积分，其范数至多为 $\sqrt{M^2 T}$。在两端温度非负的偏置原过程中也已证明热流期望等于原 Itô 漂移的时间积分。原净热在零温差的双侧导数已经与同一 Gibbs 准备下的平衡净热二阶矩相等，归一化分别为 $M^2T$ 与 $2M^2T$。见下方有限记录恒等式。固定板 DC 及穿越时间极限尚未取得。
+**当前已验证的固定板结论。** 从真实 Gibbs 初态和两面原布朗驱动得到唯一未截断轨道。等温时，任意时刻的边缘律为 Gibbs，任意正时窗的完整连续记录在倒序并翻转动量后同分布。原物理热 $Q_T$ 与积分源 $S_T$ 均平方可积，$\mathbb E_0[Q_TS_T]=0$ 且 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2 T$。这给出 $0\le V_T\le 1/2$ 与真实终点条件源的均方界。原过程的转移期望给出带三角权的完整涨落公式。终点条件源在 Gibbs 空间中唯一表示弱伴随积分，其范数至多为 $\sqrt{M^2 T}$。在两端温度非负的偏置原过程中也已证明热流期望等于原 Itô 漂移的时间积分。原净热在零温差的双侧导数已经与同一 Gibbs 准备下的平衡净热二阶矩相等，归一化分别为 $M^2T$ 与 $2M^2T$。见下方有限记录恒等式。每个实际截面的储能方差至多按格点数线性增长。尺寸一致的[平衡涨落比较](SlabHeat3D/UniformPlaneStorage.lean)已经接到原轨道上，终点储能的温差导数尚未接合。固定板 DC 及穿越时间极限尚未取得。
 
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
-| ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落，还需储能误差。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | 固定板上所有截面的路径恒等式、按真实储能方差计的涨落比较及梯度平方期望的线性体积界均已验证。储能方差的[直接纸面证明](PLANE_STORAGE_VARIANCE.md)已给出，完整 Lean 接合、终点储能响应与增长时窗结论仍开放。 |
+| ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落，还需储能误差。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | 所有截面的路径储能恒等式、线性体积方差界以及 $\sqrt{2C(n+1)/T}$ 的[平衡涨落误差](SlabHeat3D/UniformPlaneStorage.lean)均已验证。终点储能温差响应与增长时窗 Fourier 律仍开放。 |
 | ⑤ 动理学厚板系数 | [R27 (251)–(262)](../ROUND27_KINETIC_DC.md) 与[论文接触修正](../papers/three_dimensional_fourier/sections/contact.tex)。依赖三维碰撞不变量、奇部逆矩、边界变分式与两端接触费用。 | [016][arc016]（碰撞核与逆矩），[017][arc017]（边界变分式），[018][arc018]（厚板首项及有界接触费用）。论文定理 2.2 的两守恒流接触展开另见本行所引论文原文 | 尚未形式化。 |
 | ⑥.1 固定尺寸稳态导数 | R50 (867)。真实稳态的截面热流导数等于同一固定板的准备 DC。 | [015][arc015]（准备直流），[022][arc022]（固定板导数，同③） | 依赖③，尚未形式化。 |
 | ⑥.2 增长观测窗 | R56、R99 (2463)。将比较的早端与指定动力学厚度的读数接合。 | [027][arc027]（增长时窗），[071][arc071]（扩展上限，同④） | 依赖①④，尚未形式化。 |
@@ -380,3 +380,23 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 还需用原乘积测度的线性换元及 Fubini 将上述两个实际积分接合，并计入独立动量的方差。完整储能方差的 Lean 定理、终点储能响应及增长时窗结论均未由上述定理单独给出。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 263 个声明的公理审计。93 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `6d8dfe35afb1548aef64d354c49903968e2afab33644296a449e9da165933e53`。公理输出逐字一致，SHA-256 为 `d2fa649031a66e63c0c4f6f1b4ba946fdf78c23770aca403f9e6d95dfebbc948`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 任意真实截面的储能方差与涨落误差
+
+- 当前目标是论文[任意测量面储能命题](../papers/three_dimensional_fourier/sections/response.tex)的平衡涨落侧，对每个实际截面和完整 Gibbs 准备证明指定时长的误差。
+- 原关口是把上轮固定中点的带权积分变回两个独立的原样本，并计入动能。此前的逐路径守恒、梯度界与强凸性均未单独完成这一步。
+- [GibbsProduct.lean](SlabHeat3D/GibbsProduct.lean)证明真实三维 Gibbs 律分解为带原配分因子的位置律和各格点独立的标准高斯动量。[ReplicaTransport.lean](SlabHeat3D/ReplicaTransport.lean)对两个位置样本实施线性变量变换与 Tonelli，保留雅可比、中点势能因子及差值权重。[PositionPairVariance.lean](SlabHeat3D/PositionPairVariance.lean)将定中点估计与原乘积样本上的系数期望接合。
+- 正确性核对覆盖原两浴轨道、两个自由端面、周期键重数、正负半权重、$\nu>0,\ g\ge0,\ 0\le\epsilon\le1$。[KineticStorageVariance.lean](SlabHeat3D/KineticStorageVariance.lean)直接积分标准高斯的平方和四次幂，证明动量项方差为 $N/8$，其中 $N=(n+1)M^2$。位置和动量独立，方差相加无交叉项。
+- [UniformPlaneStorage.lean](SlabHeat3D/UniformPlaneStorage.lean)中的 physical_plane_storage_variance 对每个截面给出 $\mathrm{Var}_\mu W_j\le NC(\nu,g)$。常数的显式表达见[双样本证明式 (1)](PLANE_STORAGE_VARIANCE.md)。没有假设混合、Poincaré 不等式或跨截面独立性。
+- 代回原命题，physical_uniform_plane_fluctuation 无条件给出 $|\sqrt{F_T(Y_j)}-\sqrt{V_T}|\le \sqrt{2C(\nu,g)(n+1)/T}$，$T>0$。它对 $T/(n+1)\to\infty$ 的涨落比较直接给出衰减。在 $T$ 与 $n$ 同阶时，此界本身不保证偏差趋零。响应一侧尚须将零温差导数作用于终点 $W_j(X_T)$，并与已验证的终点伴随源配对。穿越时间、固定板 DC 和⑥.7的累计漂移没有在此取极限。
+
+回到论文的响应侧，下一条需要的等式可以只针对截面储能来证。令 $f_j=W_j-\mu W_j$，并令 $P_u$ 为原等温板的转移期望，则所需结论是
+\[
+ \left.\partial_d\,\mathbb E_d f_j(X_T)\right|_{d=0}
+   =\int_0^T \langle \sigma,P_u f_j\rangle_\mu\,du .
+\]
+[终点伴随源](SlabHeat3D/EndpointAdjoint.lean)已给出这个配对的范数界 $\sqrt{M^2T}\,\|f_j\|_{L^2(\mu)}$。结合新方差界及 $Q_T-Y_j=W_j(X_T)-W_j(X_0)$，这将控制截面响应误差。当前开放的是上式左侧与右侧的识别。
+
+两份检出分别独立通过[物理命题核对](PhysicalStatementChecks.lean)。核对文件直接展开净热的原期望和二时刻源积分，检查双侧导数存在及其确切数值，同时将储能常数放在尺寸、非线性强度、截面及时窗的所有量词之前。文件的 SHA-256 为 `bb06c4f6059c08778ae20b1ee37fdf6be1f4d95b97c60cb4c2e8c21e2a98f5ad`。在发布检出中另行运行 `lake env leanchecker --verbose SlabHeat3D.PhysicalHeatResponse` 和 `lake env leanchecker --verbose SlabHeat3D.UniformPlaneStorage`，两个模块均通过 Lean 4.29.0 内核从各自导入环境重查。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 276 个声明的公理审计。98 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `3166bda0422b3213dc0ae949dd15796cc2d1279ed1b1cd4833e77f851804c7b3`。公理输出逐字一致，SHA-256 为 `8ad6d3a2892e19b0157f14fb6168dd2237365e71f6ab3fd595ab2228effd3fda`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

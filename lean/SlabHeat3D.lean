@@ -45,3 +45,4 @@ import SlabHeat3D.PhysicalHeatResponse
 import SlabHeat3D.StorageConvexity
 import SlabHeat3D.StorageGradient
 import SlabHeat3D.ReplicaMidpoint
+import SlabHeat3D.UniformPlaneStorage
