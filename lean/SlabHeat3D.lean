@@ -55,3 +55,5 @@ import SlabHeat3D.TrialKickTaylor
 import SlabHeat3D.WeightedGenerator
 import SlabHeat3D.TrialPlaneWindow
 import SlabHeat3D.GibbsDegreeParity
+import SlabHeat3D.FiniteFourthReturn
+import SlabHeat3D.FourthPolynomialDrift

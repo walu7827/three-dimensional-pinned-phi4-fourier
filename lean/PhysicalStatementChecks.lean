@@ -4,7 +4,7 @@ import SlabHeat3D
 The volume, cut, nonlinearity and time are quantified after the storage
 constant. This file exports no additional physical theorem. -/
 open SlabHeat3D MeasureTheory ProbabilityTheory Set
-open scoped NNReal ProbabilityTheory
+open scoped NNReal ProbabilityTheory Matrix
 noncomputable section
 set_option autoImplicit false
 
@@ -189,5 +189,44 @@ example {n M : ℕ} [NeZero M] (ν g ε bias : ℝ) (p : Phase n M → ℝ) (x :
     generator ν g ε bias p x=generator ν g 0 bias p x-
       ε*∑ i : Site n M,(x.1 i)^3*momentumD i p x :=
   physical_generator_quartic_split ν g ε bias p x
+
+
+/-- At the parameters of the paper the fixed point yields the diagonal of
+the inverse of the free/periodic stiffness with the actual incidence matrix. -/
+example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ε) (h : 3*ε<1) :
+    ∃! v : Field n M,(∀ i,0≤v i) ∧ ∀ i,v i=
+      (Matrix.diagonal (fun j => (1:ℝ)+3*ε*v j)+
+        (slabIncidence (n:=n) (M:=M)).transpose*slabIncidence : Matrix (Site n M) (Site n M) ℝ)⁻¹ i i := by
+  have hs : 3*ε<(1:ℝ)^4 := by simpa using h
+  obtain ⟨hb,eq,u⟩ := physical_hartree_self_consistent (n:=n) (M:=M) (ν:=1) (g:=1) (by norm_num) (by norm_num) he hs
+  refine ⟨_,⟨fun i => (hb i).1.le,?_⟩,?_⟩
+  · simpa [hartreeMatrix] using eq
+  · intro w hw; apply u w hw.1; simpa [hartreeMatrix] using hw.2
+
+/-- At unit pinning the factorial-normalized coefficients have the
+constant 48 for every thickness and every transverse size. -/
+example {n M : ℕ} [NeZero M] {g ε : ℝ} (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
+    (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) :
+    let U := hartreeEnergyRoot n M (ν:=1) (by norm_num) hg he hs
+    24*(∑ t,energyR2 U⁻¹ C t^2)≤48*(2*(∑ a,∑ b,C a b^2)) := by
+  simpa [quarticCoeffSq,quadraticCoeffSq,Nat.factorial] using
+    physical_R2_factorial_bound (n:=n) (M:=M) (ν:=1) (by norm_num) hg he hs C
+
+/-- Both physical face sums remain in the energy of a one-leg mode. -/
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (y : SlabCoord (Site n M) → ℝ) :
+    let U := hartreeEnergyRoot n M hv hg he hs
+    (∑ a,y a*energyLinearDrift U y a)+
+      ((∑ a : Face M,y (.inr (left a))^2)+∑ a : Face M,y (.inr (right a))^2)=0 := by
+  have h := physical_hartree_drift_dissipation hv hg he hs y
+  exact add_eq_zero_iff_eq_neg.mpr h
+
+/-- This bound is allowed to grow linearly in the true return time;
+there is no assumption of positivity of the integrated pairing. -/
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hc : ∀ a b,C a b=C b a) :
+    |2*(∑ a,∑ b,C a b*physicalFourthReturn hv hg he hs C a b)|≤
+      (n:ℝ)*((48/ν^6)*(2*(∑ a,∑ b,C a b^2))) := by
+  simpa [quadraticTensorPair,quadraticCoeffSq,Nat.factorial] using physical_fourth_return_diagonal_bound hv hg he hs C hc
 
 end
