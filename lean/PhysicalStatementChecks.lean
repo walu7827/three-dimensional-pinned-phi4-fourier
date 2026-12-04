@@ -1041,3 +1041,44 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : Sm
   rw [mul_left_comm (R^2),(scaled_time ht big).2]
 
 end
+
+section
+open SlabHeat3D.Dispersion
+open scoped ContDiff Real
+
+/-- Return all the way to the original three real angles. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z)
+    (hc : Real.cos z.1=0 ∧ Real.cos z.2.1=0 ∧ Real.cos z.2.2=0) :
+    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 2 a →
+      tsupport a ⊆ Metric.ball ((m,v),z) η →
+      ∃ C : ℝ, 0<C ∧ ∀ (u : Control) (t : ℝ), 0<t →
+        let f := fun y : RealTriple =>
+          Complex.exp (((-t*(Real.sqrt (latticeEnergy u.1 y)-dot3 u.2 y) : ℝ):ℂ)*Complex.I)*a (u,y)
+        Integrable f ∧ ‖∫ y, f y‖≤C*t^(-((7:ℝ)/6)) :=
+  rank_one_angle_decay hm hv ((small_rank_iff hm z).mpr hc)
+
+/-- The normalized error is bounded for every integer frequency.
+No stationary rank-one point remains in the joint support. -/
+example {ν : ℝ} (hν : 0<ν) :
+    ∃ (w : AngularPoint → ℂ) (K : ℝ), ContDiff ℝ ∞ w ∧ 0<K ∧
+      (∀ m ∈ Icc (ν^2) (ν^2+1), ∀ v z, z ∈ angleCube → Stationary m v z →
+        ((m,v),z) ∈ tsupport w → ¬SmallRank m z) ∧
+      ∀ m t : ℝ, 1≤t → ∀ k : FrequencyTriple,
+        (1+t)^((7:ℝ)/6)*‖tripleAverage (fun z => character3 k z*latticePhase m (-1) t z)-
+          tripleAverage (fun z => carrier t (phase m (speed k t) z)*w ((m,speed k t),z))‖≤K := by
+  obtain ⟨w,K,h,p,b,_⟩ := scalar_without_corners hν
+  exact ⟨w,K,h.smooth,p,fun m hm v z hz hv hw hr => h.away ((m,v),z) ⟨hm,hz,hv,hr⟩ hw,b⟩
+
+/-- Check the exact remaining scalar estimate against the original
+uncut Hartree position bound. The implication still needs its premise. -/
+example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+    ∃ w, OffCorners (ν^2) (ν^2+1) w ∧ (RemainingDispersion ν w →
+    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (t : ℝ),0≤t → t≤B*n →
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      positionMaximum U U⁻¹ t≤C*(1+t)^(-((7:ℝ)/6))) := by
+  obtain ⟨w,_,h,_,_,e⟩ := scalar_without_corners hν
+  exact ⟨w,h,fun rest => position_decay_of_local_scalar hν hb ha (e.mpr rest)⟩
+
+end

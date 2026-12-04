@@ -77,3 +77,4 @@ import SlabHeat3D.FixedBoxReduction
 import SlabHeat3D.FixedBoxType
 import SlabHeat3D.FixedBoxIntegrals
 import SlabHeat3D.PlanarDecay
+import SlabHeat3D.CornerReduction
