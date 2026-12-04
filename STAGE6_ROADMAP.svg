@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc" lang="zh">
 <title id="title">三维 Fourier 定律，第六阶段的四块工作</title>
-<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。原参数下，相同刚度的整个四次输入可从增长穿板窗删除。首个直流散射系数中的同类也消失。原板在对数层深可用同中心动量差读取电导，逐板极限的角度矩满足浴面反射关系。逐板电导匹配仍开放。</desc>
+<desc id="desc">固定厚度比较逐板直流与穿板热响应。已识别穿板窗内各层的力矩。逐板电导差可以用时间差分后的截面流和力矩读出。还须证明两项抵消。</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5-7 3.5z" fill="#648079"/></marker></defs>
 <style>
 text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17322e}
@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R150　逐板极限的角度矩满足热浴反射关系。在对数层深测动量差就能读出电导。</text>
-<text x="57" y="380" font-size="21" font-weight="600">还需证明从板内返回的带权均值，在逐板稳态与穿板窗中相同。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R151　穿板窗内已识别各层力矩。逐板比较中，时间差分后的力矩不能集中在稀疏层。</text>
+<text x="57" y="380" font-size="21" font-weight="600">还需证明截面流与各层力矩的带权和相抵，使逐板电导与穿板结果一致。</text>
 </svg>
