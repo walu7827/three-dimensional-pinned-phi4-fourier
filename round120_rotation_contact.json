@@ -1,0 +1,245 @@
+[
+  {
+    "n": 6,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 96,
+    "cuts": [
+      2,
+      3
+    ],
+    "dimension": 113,
+    "rotations": 2,
+    "max_error": 3.272739973191928e-12,
+    "rows": [
+      {
+        "z": 0.003,
+        "face_increment": 0.0004236429726824159,
+        "angular_face": 0.0003524505843297458,
+        "angular_cut_cross": 0.00037230185328616683,
+        "amplified_storage": [
+          0.0006074608557336557,
+          0.0006074608557336463
+        ],
+        "storage_bound": [
+          0.1364920636954706,
+          0.13649206369547054
+        ],
+        "quadratic_readout_error": [
+          0.0018581333578511776,
+          0.0018904733504230737,
+          0.0018904733504231067
+        ],
+        "maximum_feedback": 0.007977912494824269,
+        "original_rotation_resolvent": 0.007928649766037537,
+        "feedback_reciprocal_error": 5.141372143298093e-15
+      },
+      {
+        "z": 0.03,
+        "face_increment": 0.00341301214000528,
+        "angular_face": 0.00283615586048843,
+        "angular_cut_cross": 0.004775047295619588,
+        "amplified_storage": [
+          0.01797167967407368,
+          0.017971679674073784
+        ],
+        "storage_bound": [
+          0.43162580381446614,
+          0.43162580381446597
+        ],
+        "quadratic_readout_error": [
+          0.00529800315595168,
+          0.006251985333347382,
+          0.006251985333347456
+        ],
+        "maximum_feedback": 0.047380994197118165,
+        "original_rotation_resolvent": 0.04715260123414181,
+        "feedback_reciprocal_error": 5.304892170476298e-15
+      },
+      {
+        "z": 0.12,
+        "face_increment": 0.0061815398570417,
+        "angular_face": 0.005081642413297334,
+        "angular_cut_cross": 0.02923740761792553,
+        "amplified_storage": [
+          0.10832007885254902,
+          0.10832007885254931
+        ],
+        "storage_bound": [
+          0.8632516076289323,
+          0.8632516076289319
+        ],
+        "quadratic_readout_error": [
+          0.0074843413263291966,
+          0.01337353085614602,
+          0.013373530856146117
+        ],
+        "maximum_feedback": 0.2639741095716932,
+        "original_rotation_resolvent": 0.23358744983006838,
+        "feedback_reciprocal_error": 5.060490177817004e-15
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 128,
+    "cuts": [
+      2,
+      3
+    ],
+    "dimension": 113,
+    "rotations": 2,
+    "max_error": 3.1299793163861054e-12,
+    "rows": [
+      {
+        "z": 0.003,
+        "face_increment": 0.0004236429726824146,
+        "angular_face": 0.0003524505843297471,
+        "angular_cut_cross": 0.00037230185328616906,
+        "amplified_storage": [
+          0.0006074608557337184,
+          0.0006074608557336909
+        ],
+        "storage_bound": [
+          0.13649206369547046,
+          0.13649206369547032
+        ],
+        "quadratic_readout_error": [
+          0.0018581333578511169,
+          0.0018904733504230408,
+          0.001890473350423092
+        ],
+        "maximum_feedback": 0.007977912494828487,
+        "original_rotation_resolvent": 0.00792864976604049,
+        "feedback_reciprocal_error": 4.907350618436317e-15
+      },
+      {
+        "z": 0.03,
+        "face_increment": 0.003413012140005252,
+        "angular_face": 0.002836155860488421,
+        "angular_cut_cross": 0.004775047295619586,
+        "amplified_storage": [
+          0.017971679674073825,
+          0.017971679674073763
+        ],
+        "storage_bound": [
+          0.4316258038144657,
+          0.4316258038144653
+        ],
+        "quadratic_readout_error": [
+          0.005298003155951538,
+          0.006251985333347373,
+          0.006251985333347318
+        ],
+        "maximum_feedback": 0.04738099419711839,
+        "original_rotation_resolvent": 0.04715260123414147,
+        "feedback_reciprocal_error": 5.310204191745713e-15
+      },
+      {
+        "z": 0.12,
+        "face_increment": 0.0061815398570416805,
+        "angular_face": 0.005081642413297346,
+        "angular_cut_cross": 0.029237407617925835,
+        "amplified_storage": [
+          0.10832007885254993,
+          0.10832007885254975
+        ],
+        "storage_bound": [
+          0.8632516076289314,
+          0.8632516076289306
+        ],
+        "quadratic_readout_error": [
+          0.007484341326328945,
+          0.013373530856146081,
+          0.01337353085614599
+        ],
+        "maximum_feedback": 0.26397410957169787,
+        "original_rotation_resolvent": 0.2335874498300698,
+        "feedback_reciprocal_error": 6.147249095231293e-15
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "M": 1,
+    "epsilon": 0.35,
+    "order": 144,
+    "cuts": [
+      2,
+      5
+    ],
+    "dimension": 191,
+    "rotations": 6,
+    "max_error": 2.542420962935386e-11,
+    "rows": [
+      {
+        "z": 0.003,
+        "face_increment": 0.0008844440244186285,
+        "angular_face": 0.0006596214202875118,
+        "angular_cut_cross": 0.0006969754769872926,
+        "amplified_storage": [
+          0.0009342926150995673,
+          0.0009342926150997683
+        ],
+        "storage_bound": [
+          0.15497849245154607,
+          0.15497849245154707
+        ],
+        "quadratic_readout_error": [
+          0.004252258856105311,
+          0.004341884793379398,
+          0.00434188479337953
+        ],
+        "maximum_feedback": 0.02160324251071355,
+        "original_rotation_resolvent": 0.02116943955026395,
+        "feedback_reciprocal_error": 3.720464238683262e-14
+      },
+      {
+        "z": 0.03,
+        "face_increment": 0.006765595215217701,
+        "angular_face": 0.0050486718680792745,
+        "angular_cut_cross": 0.008563179582031753,
+        "amplified_storage": [
+          0.026652783018872604,
+          0.026652783018873073
+        ],
+        "storage_bound": [
+          0.490085024486098,
+          0.49008502448610114
+        ],
+        "quadratic_readout_error": [
+          0.011710557874131512,
+          0.014301330498698996,
+          0.01430133049869908
+        ],
+        "maximum_feedback": 0.12594173821421606,
+        "original_rotation_resolvent": 0.11636481794649309,
+        "feedback_reciprocal_error": 2.3814730331097404e-14
+      },
+      {
+        "z": 0.12,
+        "face_increment": 0.010310047948153576,
+        "angular_face": 0.007615441824782778,
+        "angular_cut_cross": 0.04365075512432084,
+        "amplified_storage": [
+          0.14058578410413042,
+          0.1405857841041328
+        ],
+        "storage_bound": [
+          0.980170048972196,
+          0.9801700489722023
+        ],
+        "quadratic_readout_error": [
+          0.014773142843100544,
+          0.029564883510840953,
+          0.029564883510841175
+        ],
+        "maximum_feedback": 0.7978789519995717,
+        "original_rotation_resolvent": 0.48553509563039204,
+        "feedback_reciprocal_error": 2.3266416776996185e-14
+      }
+    ]
+  }
+]
