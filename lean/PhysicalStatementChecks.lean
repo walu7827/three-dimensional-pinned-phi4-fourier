@@ -574,4 +574,67 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
             ((x.1.val:ℤ)+M*u) ((x.2.val:ℤ)+M*v))‖≤C := by
   exact weighted_hartree_images hν hb ha
 
+/-- At zero frequency and zero time all three normalized means must give one. -/
+example (m s : ℝ) : scalarKernel m s 0 0=1 := by
+  have p : (Real.pi:ℂ)≠0 := by exact_mod_cast Real.pi_ne_zero
+  have avg (a b : ℝ) (h : b-a=2*Real.pi) : angleMean a b (fun _ => 1)=1 := by
+    rw [angleMean,intervalIntegral.integral_const,h]
+    change (2*(Real.pi:ℂ))⁻¹*(((2*Real.pi:ℝ):ℂ)*1)=1
+    push_cast
+    field_simp
+  simp [scalarKernel,tripleAverage,character3,harmonic,latticePhase,
+    avg 0 (2*Real.pi) (by ring),avg (-Real.pi) Real.pi (by ring)]
+
+/-- Time reversal reverses the normal frequency and both transverse ones. -/
+example (m t : ℝ) (k l h : ℤ) :
+    ‖scalarKernel m 1 t (k,l,h)‖=‖scalarKernel m (-1) t (-k,-l,-h)‖ := by
+  simpa using (congrArg norm (scalar_kernel_conj m 1 t (k,l,h))).symm
+
+/-- A one-sided mass window can be prescribed independently of the dimensions. -/
+example {ν ε η : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
+    (he : ε≤η*ν^2/3) (n M : ℕ) [NeZero M] :
+    ν^2≤physicalMassSq hν hε hs n M ∧ physicalMassSq hν hε hs n M≤ν^2+η :=
+  physical_mass_close hν hε hs he n M
+
+/-- A large component in just the last coordinate suffices for exponential decay. -/
+example {A D : ℝ} (ap : 0<A) :
+    ∃ R : ℝ,0<R ∧ ∀ m∈Icc A D,∀ t : ℝ,0≤t → ∀ k l h : ℤ,
+      R*t < |(h:ℝ)| → ‖scalarKernel m (-1) t (k,l,h)‖≤Real.exp (-t) := by
+  obtain ⟨R,rp,b⟩ := scalar_outside_velocity (D:=D) ap
+  exact ⟨R,rp,fun m hm t ht k l h far => b m hm t ht _ (fun inside => not_lt_of_ge inside.2.2 far)⟩
+
+/-- The unconditional estimate controls every original pair. No lower
+threshold on n and no stationary phase hypothesis occur here. -/
+example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+    ∃ R : ℝ,0<R ∧ ∀ η : ℝ,0<η →
+    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (t : ℝ),0≤t → t≤B*n →
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      let m := physicalMassSq hν hε hs n M
+      ∀ i j,(1+t)^((7:ℝ)/6)*|positionReading U U⁻¹ t i j|≤
+        C*(1+(1+t)^((7:ℝ)/6)*scalarPeak R m t) := by
+  obtain ⟨R,rp,b⟩ := hartree_scalar_peak hν hb ha
+  refine ⟨R,rp,?_⟩
+  intro η hp
+  obtain ⟨E,C,ep,sm,cp,h⟩ := b η hp
+  refine ⟨E,C,ep,sm,cp,?_⟩
+  intro n M inst size ε hε he hs t ht hw U m i j
+  exact (mul_le_mul_of_nonneg_left (position_reading_le_maximum U U⁻¹ t i j)
+    (dispersion_weight_pos ht).le).trans (h n M size ε hε he hs t ht hw).2
+
+/-- The only outstanding input in this implication is displayed with
+one sign and constant amplitude. It remains a hypothesis. -/
+example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A)
+    (h : ∀ R : ℝ,0<R → ∃ η K : ℝ,0<η ∧ 0<K ∧
+      ∀ m∈Icc (ν^2) (ν^2+η),∀ t : ℝ,1≤t → ∀ k : FrequencyTriple,
+      boundedVelocity R t k →
+        (1+t)^((7:ℝ)/6)*‖tripleAverage (fun z => character3 k z*latticePhase m (-1) t z)‖≤K) :
+    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (t : ℝ),0≤t → t≤B*n →
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      positionMaximum U U⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)) :=
+  position_decay_of_local_scalar hν hb ha h
+
 end

@@ -7,7 +7,7 @@
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
 | 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（原净热有限记录恒等式及终点伴随界均已验证） | 原微观轨道、Gibbs 定态性、路径反演、对称浴热、双侧温差导数及完整有限时长公式见 [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean)、[SourceCorrelation.lean](SlabHeat3D/SourceCorrelation.lean) 和 [EndpointAdjoint.lean](SlabHeat3D/EndpointAdjoint.lean)。适用范围为任一固定正时长和正面积的有限板。 |
-| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。[横向周期化](TRANSVERSE_IMAGES.md)把 (26) 归到固定有限个连续三维积分的色散。穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
+| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。[横向周期化](TRANSVERSE_IMAGES.md)把 (26) 归到固定有限个连续三维积分的色散。[常振幅归约](SCALAR_DISPERSION.md)进一步缩到单符号、有界速度及单侧质量邻域。穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
 | ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落。储能误差已闭合。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | [原截面响应与涨落](SlabHeat3D/UniformPlaneResponse.lean)均已验证。[任意穿越次数增长的时窗](SlabHeat3D/TransitPlaneReadings.lean)上，原截面响应和未开方二阶矩对浴热读数的最大误差趋零。浴热到指定动理学电导的识别仍开放。 |
@@ -789,5 +789,26 @@ $\int_0^s\sum_i\|X_i U_r f\|_\mu^2\,dr\le\|f\|_\mu^2/2$
 两份本地检出均用 Lean 4.29.0 完成聚合构建（3823 个构建任务）、59 个物理算例和 1 个端面温度算例。圆周 Fourier 定理来自已锁定的 Mathlib。两处 13 个 Git 依赖均与清单相符。269 个包源码加审计清单、工具链文件、Lake 配置和清单共 273 个输入逐字一致。按路径排序，对每项写入 UTF-8 路径、零字节与内容的二进制 SHA-256 摘要，合并 SHA-256 为 `7a194089b3a62125f4c0097f371cf804d389990cc86db2827dfcca5a87059061`。用相同源码路径标记对应 .olean，269 个对象在两处均一致，摘要为 `ba4dabaf8da24bcf53f81db510b66afeea1609c96ba33d84f3bc7ecfb5058e34`。另核对两份算例源码，摘要依次为 `bfb71a3a4bf71aa62b22fc25768d68ea30d9d6c9c7df61f42dc8ab0f3c827953` 和 `1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。
 
 逐项输出复用 `8fb08b2` 的前 821 项。重算旧包输入、对象及输出摘要，确认最终包原有 254 个模块的源码和对象均未变化，聚合入口和审计清单仅追加。两处对新增 40 项运行 `#print axioms`，逐项输出摘要均为 `169faf90823b67be3f1400a337e9a46a8cb285312ffb5dd14d47119d7ec90099`。按清单顺序合并，861 项输出摘要为 `d2f83a38c626ce3016bba5fd64fccb6bd813df974bd1fd75c514428bfff2af7f`。两处在最终包上另行遍历全部 861 项的依赖，仅出现 `propext`、`Classical.choice`、`Quot.sound`。[合并检查源码](AuditUnion.lean)与上轮相同。本轮未运行托管 CI。
+
+发布检出另用 leanchecker 分五组重放新增的 14 个模块，逐个核对模块名，五组均正常退出。
+
+### 去掉连续色散估计中随板变化的振幅
+
+- 上轮有实质进展，远端 962d3a5 已把原读数归到固定项数的连续三维积分。总目标仍为三维原模型至⑥.6。
+- R4 (35) 还要处理实际背景质量和随尺寸变化的完整振幅。
+- 在三个角上应用周期 Fourier 展开，证明尺寸一致的绝对和控制，保留全部整数频率平移。
+- 将所得估计直接代回有限像和及 (26)，只在实际需要的质量邻域内处理常振幅色散。
+- 优先复用已证复邻域和单轴恢复。只在积分换序或控制求和所需之处补证明。
+- 收尾核对原定理的统一量词、剩余退化驻点和未付依赖，区分振幅消除与时间衰减。
+
+[证明及原式对照](SCALAR_DISPERSION.md)对应①、[008][arc008] 的传播输入和 [R4 §6](../ROUND4_REFLECTED_PROPAGATION.md)。`bounded_amplitude_polynomials` 在原角域给出任意精度的有限逼近，系数绝对和有共同界。`scalar_kernel_transfer` 消去实际路径振幅。`scalar_outside_velocity` 直接证明盒外指数衰减。`hartree_scalar_peak` 对所有板厚给出未截短原读数与常振幅核的无条件比较。
+
+**正确性。** 三个角同时取复值时仍需条带界，已从实际分母与两端递推重新接合。有限辅助网格仅提取多项式系数，不改物理横网格。积分顺序调整使用紧矩形可积性。反转时间符号时三个整数频率同时变号。质量窗口可在速度盒之后任意指定，再缩小耦合区间。小板由已证能量界补齐。新增算例核对常数的三重归一化、共轭、任意质量窗口、单轴大速度、无条件原格点比较和显式条件下的 (26)。本轮使用严格估计，未新增数值拟合。
+
+**主线作用。** 已免除随板厚变化的振幅、混合偏导范数适配、盒外大速度、小时间和小板的色散前提。剩余输入在 `LocalScalarDispersion` 中逐项量化，`position_decay_of_local_scalar` 仍依赖该输入。下一步直接处理常振幅相位在有界速度下的退化驻点及质量参数一致性。未证明一般光滑振幅版本的 (35)，也未关闭原 (26)、真实非线性输运或⑥.7。
+
+两份本地检出均用 Lean 4.29.0 完成聚合构建（3837 个构建任务）、65 个物理算例与 1 个端面温度算例。两处均核对 13 个锁定的 Git 依赖。283 个包源码加审计清单、工具链文件、Lake 配置和清单共 287 个输入逐字一致。按路径排序，对每项写入 UTF-8 路径、零字节和内容的二进制 SHA-256 摘要，合并 SHA-256 为 `d695b219c5d256dd14e24a0c4006ddb1b0ff96459afa552b6c8cf80768f12891`。用相同源码路径标记对应 .olean，283 个对象在两处一致，摘要为 `9a9e1fb4c12e2eaf6f7f48a96cbf7d132bd15997c8fa8b7e7b471bdee3417a2f`。另核对两个算例文件，摘要依次为 `2b81ad31ae72e677ef71143aa68861fb1e48699e2b000611ff66abf65ff7336f`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。
+
+逐项输出复用 `962d3a5` 的前 861 项。重算旧包输入、对象及输出摘要，确认最终包原有 268 个模块的源码与对象均未变化，聚合入口和审计清单仅追加。两处对新增 50 项运行 `#print axioms`，输出摘要均为 `9fb0241d9517a64d13503da067ed579bd279f041996328bc6c93a7f95e6b29fe`。按清单顺序合并，911 项输出摘要为 `afd4454d4227072008a03399fbcc541f89a5485d5aa53f2ea2366ee844242fc0`。两处在最终包上另行遍历全部 911 项的依赖，仅出现 `propext`、`Classical.choice`、`Quot.sound`。[合并检查源码](AuditUnion.lean)与上轮一致。未运行托管 CI。
 
 发布检出另用 leanchecker 分五组重放新增的 14 个模块，逐个核对模块名，五组均正常退出。

@@ -70,3 +70,4 @@ import SlabHeat3D.WeightedCircleError
 import SlabHeat3D.RoundTripAngles
 import SlabHeat3D.AngularPathReading
 import SlabHeat3D.HartreeImages
+import SlabHeat3D.LocalScalarDispersion
