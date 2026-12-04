@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc" lang="zh">
 <title id="title">三维 Fourier 定律，第六阶段的四块工作</title>
-<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。原参数下，相同刚度的整个四次输入可从增长穿板窗删除。首个直流散射系数中的同类也消失。真实力矩将角动量乘积转至四阶，常张量系数减小。逐板电导匹配仍开放。</desc>
+<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。原参数下，相同刚度的整个四次输入可从增长穿板窗删除。首个直流散射系数中的同类也消失。仅两对近等频的未匹配角动量输入需要放大的四阶力矩读数。逐板电导匹配仍开放。</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5-7 3.5z" fill="#648079"/></marker></defs>
 <style>
 text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17322e}
@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R145　真实晶格力矩将角动量乘积转至四阶，常系数二阶应力再降一阶 ε。</text>
-<text x="57" y="380" font-size="21" font-weight="600">待估的是这组深部四阶动量与其余响应的带号热流。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R146　孤立的四波近共振可由纯动量读出；两对近等频仍可留下定向差。</text>
+<text x="57" y="380" font-size="21" font-weight="600">待估的是两对近等频产生的深部响应与其余热流的带号和。</text>
 </svg>
