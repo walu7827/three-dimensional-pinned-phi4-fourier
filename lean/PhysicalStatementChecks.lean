@@ -777,3 +777,67 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
   exact ⟨c,δ,K,hd,hk,fun u => weight u 0⟩
 
 end
+
+section
+open SlabHeat3D.Dispersion Filter
+open scoped Topology
+
+example {t : ℝ} (ht : 0<t) :
+    t*(coreRadius t)^3=1 ∧ (coreRadius t)^2=t^(-((2:ℝ)/3)) :=
+  ⟨core_cube ht,(core_scale ht).2.1⟩
+
+example (F : Direction → ℂ) (hf : ContDiff ℝ 1 F) (hc : HasCompactSupport F) (d : Direction) :
+    (∫ x, fderiv ℝ F x d)=0 :=
+  (compact_derivative F hf hc d).2
+
+example (o : Direction) {R : ℝ} (hr : 0<R) (x : Direction) :
+    (‖x-o‖≤R → cut o R x=1) ∧ (2*R≤‖x-o‖ → cut o R x=0) :=
+  (cut_bounds o hr x).2.2
+
+/-- At the reference parameters the whole planar integral is controlled. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ δ K : ℝ, 0<δ ∧ 0<K ∧ ∀ t A : ℝ, 1≤t → 0≤A →
+      ∀ a, PatchAmplitude (m,v) δ (m,v) A a →
+        ‖∫ x, Complex.exp (((-t*planar z ((m,v),x) : ℝ):ℂ)*Complex.I)*a x‖≤
+          K*A*t^(-((2:ℝ)/3)) := by
+  obtain ⟨δ,K,hd,hk,h⟩ := reference_planar_decay hm hs hr
+  exact ⟨δ,K,hd,hk,fun t A ht => h t A (by linarith)⟩
+
+/-- The moving case includes the entire exterior, with one derivative
+allowed to grow inversely with the distance to the shifted center. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (δ K : ℝ), Centered (planar z) (centerScale m) (m,v) c ∧
+      0<δ ∧ 0<K ∧ ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+      ∀ a, OuterAmplitude (planar z) (centerScale m) c (m,v) δ u t A a →
+      ‖∫ x, planarWave z u t a x‖≤K*A*t^(-((2:ℝ)/3)) :=
+  actual_outer_integral hm hs hr
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
+      ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+        ∀ a, PatchAmplitude (m,v) δ u A a →
+          let R := 4*|meanCurv (planar z) (centerScale m) (u,c u)|
+          let J := ∫ x, planarWave z u t a x
+          (R≤t^(-((1:ℝ)/3)) → ‖J‖≤K*A*t^(-((2:ℝ)/3))) ∧
+          (t^(-((1:ℝ)/3))<R → 1<t*R^3 ∧ R^2*(t*R^3)^(-((2:ℝ)/3))=t^(-((2:ℝ)/3)) ∧
+            ‖J-R^2 • zoomIntegral (planar z) u (c u) R (t*R^3) a‖≤K*A*t^(-((2:ℝ)/3))) := by
+  obtain ⟨c,δ,K,_,hd,hk,_,e⟩ := fixed_box_reduction hm hs hr
+  exact ⟨c,δ,K,hd,hk,e⟩
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+    (hr : SmallRank m z) :
+    ∃ c : Control → Direction, Centered (planar z) (centerScale m) (m,v) c ∧
+      ∀ᶠ u in 𝓝 ((m,v) : Control), 0 < innerRadius (planar z) (centerScale m) c u →
+        ∀ y : Direction, ‖y‖≤2 →
+          let R := innerRadius (planar z) (centerScale m) c u
+          let H := fderiv ℝ (fderiv ℝ (zoomPhase (planar z) u (c u) R)) y
+          1/4≤|centerScale m*(H ex ex+H ey ey)| := by
+  obtain ⟨c,_,_,hc,_,_,h,_⟩ := fixed_box_reduction hm hs hr
+  refine ⟨c,hc,?_⟩
+  filter_upwards [h (1/8) (by norm_num)] with u e r y hy
+  exact fixed_box_trace (e r) y hy
+
+end

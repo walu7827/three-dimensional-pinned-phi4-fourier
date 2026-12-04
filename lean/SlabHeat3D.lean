@@ -73,3 +73,4 @@ import SlabHeat3D.HartreeImages
 import SlabHeat3D.LocalScalarDispersion
 import SlabHeat3D.CornerStrength
 import SlabHeat3D.AngularChart
+import SlabHeat3D.FixedBoxReduction
