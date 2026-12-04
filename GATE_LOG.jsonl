@@ -247,3 +247,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND123_HARMONIC_RESISTANCE.md", "claim": "原 Gibbs 单位通量试探把逐板电阻分出无碰撞端面部分，逆电导中的剩余输入可取两个内点动量的四次力；式 (2887) 保留非一致有界电阻时的误差。", "evidence": ["ROUND123_HARMONIC_RESISTANCE.md (2881)–(2894)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND124_LOCAL_RESISTANCE.md","claim":"在最近邻四次源上直接处理极晚读数；核查储能及截面投影怎样改变局部返回和再碰撞。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND124_LOCAL_RESISTANCE.md", "claim": "在真实截面正交传播中删除两端薄层。以局部可逆的真实静态三对角矩阵构造纯位置输入，其逐板零频读数与两动量四次力相同。该输入逐点对在条件势能壳上均值为零。", "evidence": ["ROUND124_LOCAL_RESISTANCE.md (2895)–(2906)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND125_POSITION_RETURN.md","claim":"在真实位置输入上检验不同两点角向信号对逐板零频返回的贡献，保留原截面投影与物理时间。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND125_POSITION_RETURN.md", "claim": "原轨道上的位置力自相关在逐板零频一致有界，正交电阻的其余部分精确来自与面热的混合项。真实 Gibbs 初值的线性热浴响应全时长可删至 O(ε)。首阶二次项逐板抵消，原开板重复横波数有维数增益。", "evidence": ["ROUND125_POSITION_RETURN.md (2907)–(2919)"]}

@@ -4,7 +4,7 @@ import json
 import numpy as np
 from check_force_rotations import run
 
-def board(n,eps,order,cubic_channels=True,extension=None):
+def board(n,eps,order,cubic_channels=True,extension=None,whole_extension=False):
     def calc(q,p,one,odd,mul,add,unit,pair,T):
         N=n+1;indices=list(range(1,n-1));k=len(indices)
         def lin(pol,coeff):return add(*list(zip(pol,coeff)))
@@ -50,6 +50,7 @@ def board(n,eps,order,cubic_channels=True,extension=None):
         norm=np.linalg.norm
         err=max(norm(cols[h:,h+4:h+4+k]-uR[:,None]),norm(A@u/a-f),
                 norm(f[:h+1]),norm(rA@eR-uR-bR),norm(Q.T@G@Q-np.eye(len(A))))
+        if extension and whole_extension:return check(A,cols,h,k-1,offset,a)
         if extension:return check(rA[1:,1:],cols[h+1:,offset:],bR[1:],fQ,eR[1:])
         P=lambda A:np.linalg.pinv(A,rcond=1e-13)
         dc=.5-b@P(A)@b

@@ -1,0 +1,82 @@
+[
+  {
+    "n": 5,
+    "M": 2,
+    "time": 3.5,
+    "insert": 1.3,
+    "eps": 0.4472135954999579,
+    "values": [
+      -5.5708438352032694e-05,
+      -5.5708438352032694e-05,
+      1.706378198666717e-05,
+      4.968889655836247e-06
+    ],
+    "columns": [
+      "sites",
+      "all_labels",
+      "first_pair_equal",
+      "first_three_equal"
+    ],
+    "pointwise_relative_check": 0.0
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "time": 3.5,
+    "insert": 1.3,
+    "eps": 0.4472135954999579,
+    "values": [
+      -9.597632301093804e-05,
+      -9.597632301093806e-05,
+      -8.161480924637108e-06,
+      -1.6869899000473175e-06
+    ],
+    "columns": [
+      "sites",
+      "all_labels",
+      "first_pair_equal",
+      "first_three_equal"
+    ],
+    "pointwise_relative_check": 1.4120698450308706e-16
+  },
+  {
+    "n": 7,
+    "M": 3,
+    "time": 5.0,
+    "insert": 2.0,
+    "eps": 0.37796447300922725,
+    "values": [
+      -1.2826986821604694e-05,
+      -1.2826986821604692e-05,
+      1.5973487327713447e-06,
+      -1.2088725349312158e-06
+    ],
+    "columns": [
+      "sites",
+      "all_labels",
+      "first_pair_equal",
+      "first_three_equal"
+    ],
+    "pointwise_relative_check": 1.3207044788221495e-16
+  },
+  {
+    "n": 5,
+    "M": 4,
+    "time": 3.5,
+    "insert": 1.3,
+    "eps": 0.4472135954999579,
+    "values": [
+      -0.00011244273919980615,
+      -0.00011244273919980611,
+      -4.951471320039896e-06,
+      -5.803577712948394e-07
+    ],
+    "columns": [
+      "sites",
+      "all_labels",
+      "first_pair_equal",
+      "first_three_equal"
+    ],
+    "pointwise_relative_check": 3.6158476534407044e-16
+  }
+]
