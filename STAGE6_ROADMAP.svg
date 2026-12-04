@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 432" width="1080" height="432" role="img" aria-labelledby="title desc" lang="zh">
 <title id="title">三维 Fourier 定律，第六阶段的四块工作</title>
-<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。逐板直流可删去短传播后仍带近面动量的四次输入，深处的带号净热尚未确定。</desc>
+<desc id="desc">固定厚度时比较逐板直流与穿板热响应。极晚端已有截断。穿板净热确定了位置四次输入的正损失，逐板直流是否保留同一数值仍待证明。</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5-7 3.5z" fill="#648079"/></marker></defs>
 <style>
 text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17322e}
@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R136　逐板直流已可扣除短传播后仍有近面动量的部分</text>
-<text x="57" y="380" font-size="21" font-weight="600">待确定两端都深入板内时，传回两张浴面的净热。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R137　整板动能及其交叉可删，穿板损失已归入位置四次项与端点差</text>
+<text x="57" y="380" font-size="21" font-weight="600">待证明逐板先取直流时，仍保留同一份穿板热损失。</text>
 </svg>
