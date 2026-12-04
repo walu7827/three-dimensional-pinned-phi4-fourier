@@ -41,3 +41,7 @@ lake env lean Audit.lean
 [原浴最大值](SlabHeat3D/BathMaximum.lean) 与[平方根能量指数矩](SlabHeat3D/ThermalEnergyTail.lean)将短窗估计落实到真实样本律。任给有限时窗和指数系数，能量平方根都有一个在所有物理温差下通用的可测上界，其对应指数矩有限。
 
 [平均净热对温差的导数](SlabHeat3D/ThermalResponse.lean) 保留原来的面积、时间和左右端面符号。瞬时热源及其时间积分都可以在原 Gibbs 初态和布朗浴的联合期望下求导。与平衡二时相关函数的接合仍待证明。
+
+[真实轨道重启](SlabHeat3D/ThermalRestart.lean)给出任一确定时刻后的偏置转移律。[有限热源网格公式](SlabHeat3D/SourceWindows.lean)将原热源均值的变化写成短窗分布变化的传播和。[短窗漂移估计](SlabHeat3D/FirstWindowDrift.lean)证明，对紧支撑 C¹ 测试，同一初态的确定性漂移在偏置与零偏置比较中首阶相消。
+
+[从短窗纯浴密度到三维原净热的有限时间响应](FIRST_WINDOW_GAUSSIAN.md)给出相应的纸面推导，逐项区分已形式化的步骤和仍待写入 Lean 的高斯密度极限、初态导数及时间积分。

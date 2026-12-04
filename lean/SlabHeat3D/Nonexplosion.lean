@@ -10,7 +10,7 @@ open scoped ContDiff NNReal
 noncomputable section
 variable {n M : ℕ} [NeZero M]
 
-private theorem energy_sublevel {ν g ε A : ℝ} (hν : 0 < ν) (hg : 0 ≤ g) (hε : 0 ≤ ε)
+theorem phase_norm_of_energy_le {ν g ε A : ℝ} (hν : 0 < ν) (hg : 0 ≤ g) (hε : 0 ≤ ε)
     {x : Phase n M} (hA : energy ν g ε x ≤ A) :
     ‖x‖ ≤ max (Real.sqrt (2*A)/ν) (Real.sqrt (2*A)) := by
   have h := (energy_coercive ν hg hε x).trans hA
@@ -96,7 +96,7 @@ theorem cutoff_uniform_bound {ν g ε T : ℝ} (hν : 0 < ν) (hg : 0 ≤ g) (h�
   calc
     ‖X t‖ = ‖Y t + P t‖ := by simp [Y]
     _ ≤ ‖Y t‖ + ‖P t‖ := norm_add_le ..
-    _ ≤ _ := add_le_add (energy_sublevel hν hg hε hgT) (hB t ht)
+    _ ≤ _ := add_le_add (phase_norm_of_energy_le hν hg hε hgT) (hB t ht)
 
 end
 end SlabHeat3D

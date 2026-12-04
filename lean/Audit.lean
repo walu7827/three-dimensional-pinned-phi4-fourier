@@ -167,3 +167,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_heat_mean_hasDerivAt
 #print axioms SlabHeat3D.instantaneous_source_variation
 #print axioms SlabHeat3D.mean_instantaneous_source_hasDerivAt
+#print axioms SlabHeat3D.futureBath_realized
+#print axioms SlabHeat3D.physical_path_restart
+#print axioms SlabHeat3D.physical_restart_product
+#print axioms SlabHeat3D.physical_evolved_law
+#print axioms SlabHeat3D.physical_mean_window_difference
+#print axioms SlabHeat3D.biased_endpoint_source_integrable
+#print axioms SlabHeat3D.biased_source_grid_difference
+#print axioms SlabHeat3D.physical_first_drift_variation
+#print axioms SlabHeat3D.physical_drift_envelope
+#print axioms SlabHeat3D.physical_mean_first_drift
+#print axioms SlabHeat3D.physical_first_window_reduction
