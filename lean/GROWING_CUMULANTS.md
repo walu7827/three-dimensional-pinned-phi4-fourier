@@ -271,13 +271,55 @@ $$
              \sup_d\sum_a|\partial_h^p M_h(a,d)|\right\}
  \le \epsilon^p\big(2A'(D_p)\,r^{13}\big)^r .
 $$
-该结果只处理一个已经接触两槽的块。尚须证明真实 $\mathcal A$ 两槽展开中纯槽项完全消去。
+
+## 第 3 步已验证两槽展开与原坐标下每对次数的未微分算子界
+
+[R15 第三节](../ROUND15_SIXTH_WINDOW.md#L57-L65)只比较有限系数。
+给每次出现一个标签，令 $P_x(b)=\prod_{i\in b}F_i(x)$，$m(b)=\mu_h(P_x(b))$。
+在标签集上的乘法为 $(f*g)(s)=\sum_{b\subseteq s}f(b)g(s\setminus b)$。
+[归一化系数](SlabHeat3D/AppellCoefficient.lean)取 $\mathcal A_x=P_x*m^{-1}$。
+Lean 验证了 $\mathcal A_x*m=P_x$ 和正阶零均值。乘法已计入重复坐标的全部重数。
+这里直接实现形式混合导数，未要求解析生成函数收敛。
+
+把左右标签放在 $s$ 中，左槽为 $s\cap A$。按[分槽乘法](SlabHeat3D/SplitSeries.lean)，
+两槽乘积取期望后得到 $m*(m_{\rm split})^{-1}$，其中
+$m_{\rm split}(b)=m(b\cap A)m(b\setminus A)$。
+[对数加法](SlabHeat3D/LabelledLog.lean)和[纯槽消去](SlabHeat3D/CrossLog.lean)
+说明这个商的正阶对数系数在纯槽上为零，在跨槽上为原联合累积量。
+[按分拆取指数](SlabHeat3D/LabelledExponential.lean)并代回
+[真实插值律](SlabHeat3D/StaticAppell.lean)，得到
+$$
+ \mu_h\!\left[\mathcal A_x(s\cap A)\mathcal A_x(s\setminus A)\right]
+ =\sum_{\substack{\pi\in\Pi(s)\\
+   \forall b\in\pi,\ b\cap A\ne\varnothing,\ b\setminus A\ne\varnothing}}
+   \prod_{b\in\pi}\kappa_h(F_i:i\in b).
+$$
+此式含可积性，对任意温和增长的光滑测试成立。两边均为正阶时，它给出协方差。
+
+取 $F_i$ 为原 $q,p$ 分量，左右次数 $k,l$，记矩阵为 $G_{kl}(h)$，总数 $r=k+l$。
+[重标号](SlabHeat3D/AppellLabels.lean)允许两侧采用独立标签类型。
+固定整行时，把每个右槽赋值映到它在各块的限制。各块覆盖全部标签，故这个映射是单射。
+[按块求和](SlabHeat3D/PartitionRows.lean)把每项的绝对和控制为各块绝对和的乘积。
+每块都能固定一个左槽标签，代入上面的 $p=0$ 界。
+[分拆预算](SlabHeat3D/CrossingSum.lean)使用 $\sum_b|b|=r$ 和 $|\Pi(s)|\le r^r$。
+换侧后同样成立，故[两向绝对和](SlabHeat3D/RawAppellGram.lean)满足
+$$
+ \max\{\sup_a\sum_d |G_{kl}(h)_{ad}|,\ \sup_d\sum_a |G_{kl}(h)_{ad}|\}
+ \le r^r(2A'(4)r^{13})^r.
+$$
+[行列和检验](SlabHeat3D/AbsoluteRows.lean)给出[算子界](SlabHeat3D/RawGramOperator.lean)。
+对 $0\le k,l\le J$、任意板、$h\in[0,1]$ 和任意系数数组 $X$，
+$$
+ \|G_{kl}(h)X\|_2^2\le \exp(C(J+1)^2)^2\|X\|_2^2.
+$$
+这里沿用自洽构造条件，$C$ 只依赖 $\nu,g$。范数是原坐标数组的欧氏范数。
+两个阶数都可增长，尚未合并不同次数的直和。
 
 ## 第 3 步余下部分与第 4 步
 
-按 [R15 第三节](../ROUND15_SIXTH_WINDOW.md#L57) 消去两个纯槽项，只留每块均跨槽的分拆。
-依 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 和 R20 核对实际使用的谐端配对、消失阶及一阶系数。
-合并各块的绝对行列和并对分拆求和，换到能量坐标并保留阶乘归一，目标是整块 Gram、一阶系数及除过
-$\epsilon^2$ 的余项的算子范数至多 $\exp(C(J+1)^2)$。谐端为单位阵，再以小量条件
-对所有低阶一次求块逆，接回投影、生成元分部和两腿求和，最后代入增长阶序列。
-这些步骤未完成，①的穿越极限仍待证明。旧的一次位置结果单独保留。
+接下来在同一个跨槽分拆和上求两次插值导数。二次导数须同时包括同块两次插入与两个不同块各一次插入。
+依 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 和 R20 核对谐端配对、消失阶及一阶系数。
+换到能量坐标、按阶乘归一并合并各阶，仍须对整块 Gram、一阶系数及除过
+$\epsilon^2$ 的 Taylor 余项证明 $\exp(C(J+1)^2)$ 的算子界，保留 $\epsilon=0$ 的端点含义。
+再用谐端单位阵及本页开头的小量条件，对所有低阶一次求块逆，接回投影、生成元分部、
+两腿求和及增长阶序列。①的穿越极限仍待证明。

@@ -2692,3 +2692,50 @@ example (a : α → J) :
     (∑ d,|iteratedDerivWithin 2 (f d) (Icc 0 1) h|)≤ε^2*cost E (r+2) :=
   (mixed_cumulant_rows_columns (β:=β) hν hg he hs hh).1 a
 end
+
+-- R15 §3 and R21 §2 step 3. Check the normalized coefficients on the
+-- actual interpolation, the exact partition restriction, and the
+-- undifferentiated operator between two arbitrary unscaled orders.
+section
+variable {n M : ℕ} [NeZero M] {ν g ε h : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (hh : h ∈ Icc (0:ℝ) 1)
+    {α β : Type*} [DecidableEq α] [DecidableEq β]
+local notation "J" => SlabCoord (Site n M)
+local notation "μ" => staticLaw ν g ε (hartreeProfile n M hν hg he hs) h
+
+example (ρ : Measure (Phase n M)) [IsProbabilityMeasure ρ] (F : α → Phase n M → ℝ)
+    (x : Phase n M) (s : Finset α) :
+    (∑ b ∈ s.powerset,appellCoefficient ρ F b x*(∫ y,∏ i ∈ s\b,F i y ∂ρ))=
+      ∏ i ∈ s,F i x :=
+  congrFun (appell_normalization ρ F x) s
+
+example (F : α → Phase n M → ℝ) (hf : ∀ i,Function.HasTemperateGrowth (F i))
+    (s : Finset α) (hpos : s.Nonempty) : (∫ x,appellCoefficient μ F s x ∂μ)=0 :=
+  (static_appell_centered hν hg he hh _
+    (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le) F hf hpos).2
+
+example (F : α → Phase n M → ℝ) (hf : ∀ i,Function.HasTemperateGrowth (F i))
+    (A s : Finset α) :
+    (∫ x,appellCoefficient μ F (s ∩ A) x*appellCoefficient μ F (s\A) x ∂μ)=
+      ∑ p ∈ crossingPartitions A s,∏ b ∈ p.parts,jointCumulant μ F b :=
+  (static_appell_gram hν hg he hh _
+    (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le) F hf A s).2
+
+example (A s : Finset α) (p : Finpartition s) :
+    p ∈ crossingPartitions A s ↔ ∀ b ∈ p.parts,(b ∩ A).Nonempty ∧ (b\A).Nonempty :=
+  mem_crossing
+
+variable [Fintype α] [Fintype β]
+
+example :
+    let r := Fintype.card α+Fintype.card β
+    let R := (r:ℝ)^r*(2*summedRankBase ν g 4*(r:ℝ)^13)^r
+    let G := fun (a : α → J) (d : β → J) => ∫ x,rawAppell μ a x*rawAppell μ d x ∂μ
+    (∀ a,(∑ d,|G a d|)≤R) ∧ (∀ d,(∑ a,|G a d|)≤R) :=
+  raw_appell_rows_columns hν hg he hs hh
+
+example {L : ℕ} (ha : Fintype.card α≤L) (hd : Fintype.card β≤L) (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,(∫ x,rawAppell μ a x*rawAppell μ d x ∂μ)*X d)^2)≤
+      Real.exp ((2*(2*summedRankBase ν g 4+28))*((L:ℝ)+1)^2)^2*∑ d,X d^2 :=
+  raw_gram_operator hν hg he hs hh ha hd X
+end
