@@ -2487,6 +2487,19 @@ example {y : α} (hy : y ∈ s) (hne : x≠y) :
       (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
       hh P noise stationary identity) hy hne
 
+-- The same growing-rank conclusion with just the Gaussian weak limit.
+example (heat : GradientHeatLimit ν g ε v h) {y : α} (hy : y ∈ s) (hne : x≠y) :
+    let f := fun z t => jointCumulant (ρ t) (F z) s
+    let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
+    let E := max D (1+6*(1/ν^2))
+    (∑ z,|f z h|)≤cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+  pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf
+    (gradient_covariance_of_heat hν hg he v
+      (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
+      hh heat) hy hne
+
 end
 
 -- R7 §2 uses a separate full-phase additive drive for the static proof.
@@ -2539,4 +2552,57 @@ example {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure
       ∂((staticLaw ν g ε c h).prod P)) atTop
         (𝓝 ((∫ x,f x ∂(staticLaw ν g ε c h))*(∫ x,l x ∂(staticLaw ν g ε c h)))) :=
   gradient_correlation_limit hν hg he c hc hh P noise stationary hf hl
+end
+
+-- R7 (58). The short Gaussian translation is the only remaining
+-- generator input here. Keep the two independent noise records explicit.
+section
+open Filter
+open scoped Topology
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+local notation "Ph" => Phase n M
+local notation "Ω" => GradientNoise n M
+local notation "P" => gradientNoiseLaw n M
+local notation "ρ" => staticLaw ν g ε c h
+local notation "Y" => gradientState ν g ε c h
+variable {f l : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f)
+    (hl : Function.HasTemperateGrowth l) (t : ℝ≥0)
+
+example : ∀ᵐ w ∂P,∀ (x : Ph) (u : ℝ≥0),
+    Y (t+u) x w=Y u (Y t x w) (gradientFuture t w) :=
+  gradient_state_restart hg he c hc hh t
+
+example : ∃ B,MomentBound ((ρ).prod P) B ∧ ∀ (z : Ph × Ω) s,s ∈ Icc (0:ℝ) t →
+    ‖gradientEndpoint ν g ε c h (gradientNoiseRecord t z.2) s z.1‖≤B z :=
+  gradient_prepared_moments hν hg he c hc hh t
+
+example (u : ℝ≥0) :
+    (∫ z,f (Y t (Y u z.1.1 z.1.2) z.2)*l z.1.1 ∂(((ρ).prod P).prod P))=
+      ∫ z,f (Y (u+t) z.1 z.2)*l z.1 ∂((ρ).prod P) :=
+  gradient_transition_eq hν hg he c hc hh hf hl t u
+
+example : Tendsto (fun s : ℝ =>
+    (gradientTransition ν g ε c h f l t s.toNNReal-translatedCorrelation ν g ε c h f l t s)/s)
+    (𝓝[>] 0) (𝓝 (∫ z,fderiv ℝ (fun y => f (Y t y z.2)) z.1.1
+      (gradientDrift ν g ε c h z.1.1)*l z.1.1 ∂(((ρ).prod P).prod P))) :=
+  diffusion_drift_average hν hg he c hc hh hf hl t
+
+example {s : ℝ} (hs : 0≤s) :
+    translatedCorrelation ν g ε c h f l t s=
+      ∫ z,f (Y t (z.1.1+Real.sqrt (2*s) • gradientVectorPhase z.1.2) z.2)*l z.1.1
+        ∂(((ρ).prod (gradientNormals n M)).prod P) :=
+  translated_eq_gaussian hν hg he c hc hh hf hl t hs
+
+example (heat : GradientHeatLimit ν g ε c h) :
+    (∫ x,f x*l x ∂ρ)-(∫ z,f (Y t z.1 z.2)*l z.1 ∂((ρ).prod P))=
+      ∫ s in Ioc (0:ℝ) t,∫ z,gradientPair ν g ε c h f l s z.1
+        (gradientNoiseRecord t z.2) ∂((ρ).prod P) :=
+  diffusion_finite_identity hν hg he c hc hh
+    (gradient_short_of_heat hν hg he c hc hh heat) t hf hl
+
+example (heat : GradientHeatLimit ν g ε c h) :
+    MeasurePreserving (fun z : Ph × Ω => Y t z.1 z.2) ((ρ).prod P) ρ :=
+  diffusion_stationary hν hg he c hc hh
+    (gradient_short_of_heat hν hg he c hc hh heat) t t ⟨t.coe_nonneg,le_rfl⟩
 end

@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-## 第 1 步已验证统一矩与乘积估计，R7 辅助流还缺两项有限时间证明
+## 第 1 步已验证统一矩与乘积估计，R7 辅助流还缺高斯平移的弱极限
 
 [R7 第二节](../ROUND7_STATIC_GIBBS.md#L29-L49) 固定自洽的 $c$，令
 $W_i=q_i^4/4-3c_iq_i^2/2$，势能为 $U_H+h\epsilon\sum_i W_i$。
@@ -118,24 +118,55 @@ $$
 $$
 此处先固定板令辅助时间趋于无穷。该常数不会进入空间界。
 
-**还需为上述布朗驱动证明两项有限时间结论。**
+**布朗驱动、重启和支配已验证。** [取每个相坐标独立的实布朗运动](SlabHeat3D/GradientNoise.lean)，
+令 $w_s=\sqrt2 B_s$，初值 $x\sim\mu_h$ 与驱动独立。写 $Y_s(x,w)=X_s^w(x)$。
+[过去的整段记录与未来增量独立](SlabHeat3D/GradientFresh.lean)。
+[重启](SlabHeat3D/GradientRestart.lean)保留初始权重 $l(x)$。对固定 $u,t\ge0$ 和独立副本 $w'$，
+[相关函数](SlabHeat3D/GradientTransition.lean)满足
+$$
+ C(t+u)=\mathbb E[f(Y_{t+u}(x,w))l(x)]
+       =\mathbb E[F_t(Y_u(x,w))l(x)],\qquad F_t(y)=f(Y_t(y,w')) .
+$$
+[布朗上确界](SlabHeat3D/GradientMaximum.lean)的矩只复用一维实布朗坐标的既有估计。
+[轨道矩](SlabHeat3D/GradientPathMoments.lean)同时覆盖有限窗和初值球，允许球半径随机且有所有矩。
+据此[证明](SlabHeat3D/GradientCorrelation.lean)对缓增光滑的 $f,l$，$C(t)$ 和
+$D(t)=\mathbb E[\nabla F_t(x)\cdot\nabla l(x)]$ 在闭时间窗连续。以上均未用平稳性。
 
-1. 插值律 $\mu_h$ 平稳。
-2. 对任意有限 $L$ 和缓增光滑测试，证明原文相关函数求导后积分的恒等式
-   $$
-   \mu_h(fl)-\mathbb E[f(X_L)l(X_0)]
-    =\int_0^L \mathbb E\!\left[
-       \nabla_x(f\circ X_s^w)(X_0)\cdot\nabla l(X_0)\right]ds .
-   $$
-   这包括把初值微分与噪声平均接合、分部及所需的积分换序。逐路径去截断本身只保证轨道与变分。
+**生成元中已验证的部分。** 记 $V_u=x+w_u-w_0$。
+[逐路径](SlabHeat3D/GradientDriftLimit.lean)利用 $Y_u-V_u$ 在零点的右导数是 $b(x)$。
+[对短时位移和后续测试作一致估计](SlabHeat3D/GradientShortBounds.lean)，
+[在期望中取极限](SlabHeat3D/GradientDriftAverage.lean)得到
+$$
+ \lim_{u\downarrow0}\frac{\mathbb E[(F_t(Y_u)-F_t(V_u))l(x)]}{u}
+   =B(t),\qquad B(t)=\mathbb E[l(x)\,\nabla F_t(x)\cdot b(x)] .
+$$
+[精确换元](SlabHeat3D/GradientGaussianStep.lean)给出
+$G_t(u)=\mathbb E[F_t(V_u)l(x)]=\mathbb E[F_t(x+\sqrt{2u}\,Z)l(x)]$，
+其中 $Z$ 的所有位置、动量分量都是相互独立的标准正态，并与 $x,w'$ 独立。等式包含 $u=0$。
 
-给定这两项，[逐路径链式法则](SlabHeat3D/GradientPair.lean)、
+**还缺拉普拉斯项的弱极限。** 对每个 $t>0$ 需证明
+$$
+ \lim_{u\downarrow0}\frac{G_t(u)-G_t(0)}{u}=-D(t)-B(t).
+$$
+这是 [GradientHeatLimit](SlabHeat3D/GradientHeatLimit.lean) 的完整内容。
+右侧的符号来自对 $l\,e^{-H_h}$ 分部，因 $b=-\nabla H_h$。
+须对实际随机复合测试 $F_t$ 证明高斯差商极限、积分换序和无穷远边界处理。
+已有的静态多项式分部不能自动用于这个测试。
+
+**给定该极限后的推导已验证。** 漂移项相消，故 $C'_+(t)=-D(t)$。
+[闭窗积分](SlabHeat3D/GradientDerivative.lean)得
+$$
+ \mu_h(fl)-\mathbb E[f(Y_L)l(x)]=\int_0^L D(t)\,dt .
+$$
+取 $l=1$，右侧为零。[特征函数判别](SlabHeat3D/StaticLawTests.lean)
+和轨道在不同时间窗上的一致性[推出平稳性](SlabHeat3D/GradientInvariance.lean)。
+于是可用[逐路径链式法则](SlabHeat3D/GradientPair.lean)、
 [平稳边缘上的 Cauchy–Schwarz](SlabHeat3D/GradientStationary.lean)、
 [时间费用](SlabHeat3D/GradientTimeCost.lean)和[有限窗估计](SlabHeat3D/GradientWindow.lean)
-给出与 $L$ 无关的右侧上界。[令整数窗长趋于无穷](SlabHeat3D/GradientCovariance.lean)
-已推出所需的梯度协方差不等式，保留两项前提。
-[物理命题检查](PhysicalStatementChecks.lean)已将此结论代入自洽插值上任意阶的固定一点绝对和。
-目前 Lean 尚未为指定布朗律验证这两项。
+得到与 $L$ 无关的上界。[令整数窗长趋于无穷](SlabHeat3D/GradientCovariance.lean)
+推出所需的梯度协方差不等式。
+[物理命题检查](PhysicalStatementChecks.lean)已将仅依赖上述弱极限的结论代入自洽插值上任意阶的固定一点绝对和。
+在弱极限通过前，平稳性、相关恒等式和该协方差界仍是条件结论。
 
 ## 第 2 步已验证分组消去和插值微分，空间求和仍依赖 R7
 

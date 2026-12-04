@@ -108,3 +108,4 @@ import SlabHeat3D.StaticRankCluster
 import SlabHeat3D.StaticRealMoments
 import SlabHeat3D.PinnedVariations
 import SlabHeat3D.GradientCovariance
+import SlabHeat3D.GradientHeatLimit
