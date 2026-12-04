@@ -1,0 +1,227 @@
+[
+  {
+    "n": 6,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 96,
+    "cubic_conditional_fit": [
+      0.350314790253864,
+      -0.0023592128892964037
+    ],
+    "contact": 7.769272999852853,
+    "original_dc": 8.268252973706735,
+    "residual_dc": 0.4989799738540297,
+    "max_error": 4.984416590276931e-13,
+    "rows": [
+      {
+        "z": 0.1,
+        "original": 7.01719797933194,
+        "residual": 1.2289477659839363,
+        "contact": 7.769272999852853,
+        "finite_width_difference": -1.981022786504849
+      },
+      {
+        "z": 0.02,
+        "original": 7.980280236683892,
+        "residual": 0.6962587900277926,
+        "contact": 7.769272999852853,
+        "finite_width_difference": -0.48525155319675406
+      },
+      {
+        "z": 0.002,
+        "original": 8.242628410862729,
+        "residual": 0.5254753363513952,
+        "contact": 7.769272999852853,
+        "finite_width_difference": -0.05211992534151921
+      },
+      {
+        "z": 1e-05,
+        "original": 8.268129931751162,
+        "residual": 0.49912055089565843,
+        "contact": 7.769272999852853,
+        "finite_width_difference": -0.0002636189973497238
+      }
+    ],
+    "spectral_windows": [
+      {
+        "radius": 0.01,
+        "pi_density_total_residual_contact_cross": [
+          8.275980414435523,
+          0.5115340312033375,
+          7.766858119929726,
+          0.0012058683487442435
+        ]
+      },
+      {
+        "radius": 0.0001,
+        "pi_density_total_residual_contact_cross": [
+          8.268253937287481,
+          0.4989815076070759,
+          7.76927274059618,
+          1.5545785881113156e-07
+        ]
+      },
+      {
+        "radius": 1e-05,
+        "pi_density_total_residual_contact_cross": [
+          8.268252971164523,
+          0.4989800031135312,
+          7.769272975629427,
+          3.789188805378337e-09
+        ]
+      }
+    ],
+    "exact_conditional_variance": 0.3466641264251402,
+    "exact_static_contact": 7.76927304427009
+  },
+  {
+    "n": 6,
+    "M": 1,
+    "epsilon": 0.2,
+    "order": 128,
+    "cubic_conditional_fit": [
+      0.35031479025386425,
+      -0.002359212889296462
+    ],
+    "contact": 7.769272999852838,
+    "original_dc": 8.2682529737068,
+    "residual_dc": 0.4989799738539984,
+    "max_error": 2.640534873284335e-12,
+    "rows": [
+      {
+        "z": 0.1,
+        "original": 7.017197979332005,
+        "residual": 1.2289477659839276,
+        "contact": 7.769272999852838,
+        "finite_width_difference": -1.9810227865047603
+      },
+      {
+        "z": 0.02,
+        "original": 7.980280236683969,
+        "residual": 0.6962587900277586,
+        "contact": 7.769272999852838,
+        "finite_width_difference": -0.48525155319662794
+      },
+      {
+        "z": 0.002,
+        "original": 8.242628410862823,
+        "residual": 0.5254753363513694,
+        "contact": 7.769272999852838,
+        "finite_width_difference": -0.05211992534138421
+      },
+      {
+        "z": 1e-05,
+        "original": 8.268129931751256,
+        "residual": 0.49912055089557494,
+        "contact": 7.769272999852838,
+        "finite_width_difference": -0.0002636189971569891
+      }
+    ],
+    "spectral_windows": [
+      {
+        "radius": 0.01,
+        "pi_density_total_residual_contact_cross": [
+          8.27598041443563,
+          0.511534031203321,
+          7.7668581199297595,
+          0.0012058683487277601
+        ]
+      },
+      {
+        "radius": 0.0001,
+        "pi_density_total_residual_contact_cross": [
+          8.268253937287588,
+          0.49898150760706134,
+          7.769272740596207,
+          1.5545784560507397e-07
+        ]
+      },
+      {
+        "radius": 1e-05,
+        "pi_density_total_residual_contact_cross": [
+          8.268252971164621,
+          0.4989800031135174,
+          7.769272975629454,
+          3.789175069142416e-09
+        ]
+      }
+    ],
+    "exact_conditional_variance": 0.34666412642514033,
+    "exact_static_contact": 7.769273044270088
+  },
+  {
+    "n": 8,
+    "M": 1,
+    "epsilon": 0.35,
+    "order": 144,
+    "cubic_conditional_fit": [
+      0.3333311277527885,
+      -0.0030794683234322165
+    ],
+    "contact": 8.079654698693252,
+    "original_dc": 8.538149536780567,
+    "residual_dc": 0.45849483808696734,
+    "max_error": 1.661686366155595e-11,
+    "rows": [
+      {
+        "z": 0.1,
+        "original": 7.198951135086619,
+        "residual": 1.2255792364365665,
+        "contact": 8.079654698693252,
+        "finite_width_difference": -2.1062828000432
+      },
+      {
+        "z": 0.02,
+        "original": 8.20035899756571,
+        "residual": 0.6375774600780073,
+        "contact": 8.079654698693252,
+        "finite_width_difference": -0.5168731612055497
+      },
+      {
+        "z": 0.002,
+        "original": 8.503106454283357,
+        "residual": 0.47840170180930475,
+        "contact": 8.079654698693252,
+        "finite_width_difference": -0.05494994621920135
+      },
+      {
+        "z": 1e-05,
+        "original": 8.537973886196765,
+        "residual": 0.4585960933498965,
+        "contact": 8.079654698693252,
+        "finite_width_difference": -0.0002769058463840679
+      }
+    ],
+    "spectral_windows": [
+      {
+        "radius": 0.01,
+        "pi_density_total_residual_contact_cross": [
+          8.537422512969538,
+          0.4613980676011669,
+          8.077075157146309,
+          0.0005253558889813261
+        ]
+      },
+      {
+        "radius": 0.0001,
+        "pi_density_total_residual_contact_cross": [
+          8.538149453835596,
+          0.4584951529181159,
+          8.079654418685903,
+          5.888422107944522e-08
+        ]
+      },
+      {
+        "radius": 1e-05,
+        "pi_density_total_residual_contact_cross": [
+          8.53814951856154,
+          0.45849485126047185,
+          8.079654672751149,
+          2.7250474571392352e-09
+        ]
+      }
+    ],
+    "exact_conditional_variance": 0.3289660475636408,
+    "exact_static_contact": 8.0796547692755
+  }
+]

@@ -4,7 +4,7 @@ import json
 import numpy as np
 from check_force_rotations import run
 
-def board(n,eps,order,cubic_channels=True):
+def board(n,eps,order,cubic_channels=True,extension=None):
     def calc(q,p,one,odd,mul,add,unit,pair,T):
         N=n+1;indices=list(range(1,n-1));k=len(indices)
         def lin(pol,coeff):return add(*list(zip(pol,coeff)))
@@ -30,6 +30,9 @@ def board(n,eps,order,cubic_channels=True):
         pol += [mul(o[i],o[j]) for o in [q,p] for i in range(N) for j in range(i,N)]
         if cubic_channels:pol += [mul(v,mul(q[j],q2[j])) for v in p for j in range(N)]
         pol += [T(accel)]
+        if extension:
+            extra,check=extension(q,p,ee,ends,add,mul,pair,T)
+            offset=len(pol);pol+=extra
         G=np.array([[pair(u,v) for v in pol] for u in pol]);tv=list(map(T,pol))
         L=np.array([[pair(u,v) for v in tv] for u in pol])
         lam,O=np.linalg.eigh((G+G.T)/2);keep=lam>1e-12*lam[-1]
@@ -47,6 +50,7 @@ def board(n,eps,order,cubic_channels=True):
         norm=np.linalg.norm
         err=max(norm(cols[h:,h+4:h+4+k]-uR[:,None]),norm(A@u/a-f),
                 norm(f[:h+1]),norm(rA@eR-uR-bR),norm(Q.T@G@Q-np.eye(len(A))))
+        if extension:return check(rA[1:,1:],cols[h+1:,offset:],bR[1:],fQ,eR[1:])
         P=lambda A:np.linalg.pinv(A,rcond=1e-13)
         dc=.5-b@P(A)@b
         dc_errors=[norm(A@P(A)@b-b),abs(dc-uR@P(rA)@uR),

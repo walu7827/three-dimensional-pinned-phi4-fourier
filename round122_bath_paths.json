@@ -1,0 +1,92 @@
+[
+  {
+    "n": 6,
+    "M": 3,
+    "epsilon": 0.408248290463863,
+    "seed": 12263,
+    "paths": 384,
+    "physical_time": 6,
+    "columns": [
+      "one_face_conditional_variance",
+      "two_faces_conditional_variance",
+      "linear_harmonic_fit_error"
+    ],
+    "mean": [
+      0.15208453962389748,
+      0.16454306063564378,
+      0.15984325152240483
+    ],
+    "se": [
+      0.003883636253771169,
+      0.0042503454990710865,
+      0.004187571265585827
+    ],
+    "harmonic_open_static": 0.16870410863338814,
+    "half_space_static_128": 0.1634772338890247,
+    "half_space_contact": 14.234119408685892,
+    "pathwise_storage_rms_h16_h32": [
+      0.0038580077861103726,
+      0.0009618313441634298
+    ]
+  },
+  {
+    "n": 8,
+    "M": 3,
+    "epsilon": 0.3535533905932738,
+    "seed": 12283,
+    "paths": 384,
+    "physical_time": 8,
+    "columns": [
+      "one_face_conditional_variance",
+      "two_faces_conditional_variance",
+      "linear_harmonic_fit_error"
+    ],
+    "mean": [
+      0.15943578189719151,
+      0.1526410734288477,
+      0.15574999025275288
+    ],
+    "se": [
+      0.004470635658903219,
+      0.0039875339851596124,
+      0.0042301447046183644
+    ],
+    "harmonic_open_static": 0.1687032125370069,
+    "half_space_static_128": 0.1634772338890247,
+    "half_space_contact": 14.234119408685892,
+    "pathwise_storage_rms_h16_h32": [
+      0.004588668076924885,
+      0.0011433471603731593
+    ]
+  },
+  {
+    "n": 9,
+    "M": 4,
+    "epsilon": 0.3333333333333333,
+    "seed": 12294,
+    "paths": 384,
+    "physical_time": 9,
+    "columns": [
+      "one_face_conditional_variance",
+      "two_faces_conditional_variance",
+      "linear_harmonic_fit_error"
+    ],
+    "mean": [
+      0.15775683024250978,
+      0.16006681430486394,
+      0.158549921833594
+    ],
+    "se": [
+      0.0029145289550157713,
+      0.0029342446731770518,
+      0.0031347913584575415
+    ],
+    "harmonic_open_static": 0.16462169759034023,
+    "half_space_static_128": 0.1634772338890247,
+    "half_space_contact": 14.234119408685892,
+    "pathwise_storage_rms_h16_h32": [
+      0.004382341979346572,
+      0.001091463298893986
+    ]
+  }
+]

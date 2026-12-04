@@ -1,0 +1,79 @@
+[
+  {
+    "n": 6,
+    "eps": 0.2,
+    "order": 96,
+    "conditional_variance": 0.34666412642514005,
+    "matched_hartree": 0.3448885940716231,
+    "selfconsistent_hartree": 0.34511764241177706,
+    "conditional_cubic": 0.04438830883792742,
+    "zero_coupling_wick": 0.10981227491111868,
+    "identity_error": 1.3530843112619095e-16
+  },
+  {
+    "n": 6,
+    "eps": 0.2,
+    "order": 128,
+    "conditional_variance": 0.3466641264251402,
+    "matched_hartree": 0.3448885940716231,
+    "selfconsistent_hartree": 0.34511764241177706,
+    "conditional_cubic": 0.04438830883792703,
+    "zero_coupling_wick": 0.10981227491111868,
+    "identity_error": 4.705437428587089e-17
+  },
+  {
+    "n": 8,
+    "eps": 0.35,
+    "order": 144,
+    "conditional_variance": 0.3289660475636407,
+    "matched_hartree": 0.32543577872407436,
+    "selfconsistent_hartree": 0.3260458327628648,
+    "conditional_cubic": 0.028818521139316922,
+    "zero_coupling_wick": 0.10972609981533557,
+    "identity_error": 1.3877787807814457e-17
+  },
+  {
+    "n": 16,
+    "eps": 0.04,
+    "order": 128,
+    "conditional_variance": 0.37308274953295917,
+    "matched_hartree": 0.3729444569904305,
+    "selfconsistent_hartree": 0.3729499769391072,
+    "conditional_cubic": 0.08643283908035543,
+    "zero_coupling_wick": 0.10972367434342556,
+    "identity_error": 1.0427314393879339e-16
+  },
+  {
+    "n": 16,
+    "eps": 0.01,
+    "order": 128,
+    "conditional_variance": 0.37961288109068125,
+    "matched_hartree": 0.3796025932327147,
+    "selfconsistent_hartree": 0.37960270904047105,
+    "conditional_cubic": 0.10287857966458137,
+    "zero_coupling_wick": 0.10972367434342556,
+    "identity_error": 7.07306392275231e-17
+  },
+  {
+    "n": 16,
+    "eps": 0,
+    "order": 128,
+    "conditional_variance": 0.3819660112501413,
+    "matched_hartree": 0.3819660112501411,
+    "selfconsistent_hartree": 0.3819660112501411,
+    "conditional_cubic": 0.10972367434342559,
+    "zero_coupling_wick": 0.10972367434342556,
+    "identity_error": 1.6653345369377348e-16
+  },
+  {
+    "n": 24,
+    "eps": 0.2,
+    "order": 128,
+    "conditional_variance": 0.3466625040365357,
+    "matched_hartree": 0.3448872892898674,
+    "selfconsistent_hartree": 0.3451162342624834,
+    "conditional_cubic": 0.044380368666701114,
+    "zero_coupling_wick": 0.10972367434248453,
+    "identity_error": 2.6281060661048627e-16
+  }
+]
