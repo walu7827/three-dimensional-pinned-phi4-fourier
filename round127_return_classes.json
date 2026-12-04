@@ -1,0 +1,60 @@
+[
+  {
+    "labels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "steps": "csccc",
+    "returns": 1,
+    "max_fixed_end_assignments": 27,
+    "count_upper": 64,
+    "colors_checked": 160,
+    "largest_signed_entry": 1320
+  },
+  {
+    "labels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "steps": "ccscc",
+    "returns": 2,
+    "max_fixed_end_assignments": 9,
+    "count_upper": 16,
+    "colors_checked": 80,
+    "largest_signed_entry": 660
+  },
+  {
+    "labels": [
+      0,
+      0,
+      1,
+      1,
+      2
+    ],
+    "steps": "csccc",
+    "returns": 2,
+    "max_fixed_end_assignments": 40,
+    "count_upper": 100,
+    "colors_checked": 38,
+    "largest_signed_entry": 1886
+  },
+  {
+    "labels": [
+      0,
+      0,
+      1,
+      1,
+      2
+    ],
+    "steps": "sccc",
+    "returns": 1,
+    "max_fixed_end_assignments": 24,
+    "count_upper": 50,
+    "colors_checked": 33,
+    "largest_signed_entry": 777
+  }
+]

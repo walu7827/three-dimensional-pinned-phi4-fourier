@@ -1,0 +1,35 @@
+[
+  {
+    "n": 8,
+    "M": 3,
+    "seed": 1270803,
+    "samples": 192,
+    "kernel_steps": 3,
+    "total_mean": 0.05734371335364663,
+    "total_sd": 0.01924779539499032,
+    "line_fraction": 0.328113857130221,
+    "top_M_fraction": 0.565474554063233
+  },
+  {
+    "n": 8,
+    "M": 4,
+    "seed": 1270804,
+    "samples": 192,
+    "kernel_steps": 3,
+    "total_mean": 0.05673124835491741,
+    "total_sd": 0.014166573848939473,
+    "line_fraction": 0.24650223904806992,
+    "top_M_fraction": 0.5076319068272261
+  },
+  {
+    "n": 8,
+    "M": 6,
+    "seed": 1270806,
+    "samples": 192,
+    "kernel_steps": 3,
+    "total_mean": 0.05862764068154786,
+    "total_sd": 0.009534952519755929,
+    "line_fraction": 0.16028493055473714,
+    "top_M_fraction": 0.37713520705526443
+  }
+]
