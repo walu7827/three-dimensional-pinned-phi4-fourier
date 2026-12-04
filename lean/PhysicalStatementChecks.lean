@@ -1447,3 +1447,50 @@ example {n M : ℕ} [NeZero M] {ν g ε z a b : ℝ} (hν : 0<ν) (hg : 0≤g) (
   field_middle_difference hν hg he hs ha hab hz
 
 end
+
+section
+
+-- Port labels include the face. Distinct labels have zero cross moment,
+-- even when the slab is thin enough for their physical sites to coincide.
+example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (a : 0≤s) (b : 0≤t) (i j : Site n M) (o p : BathPort M) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    (∫ w, (∫ r in (0:ℝ)..s, ppLeg U (s-r) i (heatSite o)*bathPath o w r.toNNReal)*
+      (∫ r in (0:ℝ)..t, ppLeg U (t-r) j (heatSite p)*bathPath p w r.toNNReal) ∂bathLaw M)=
+      if o=p then ∫ r in Ioc 0 (min s t),
+        qpLeg U (s-r) i (heatSite o)*qpLeg U (t-r) j (heatSite p) else 0 :=
+  driven_port_pair hν hg he hs i j o p a b
+
+-- All observation times use the same initial vector and the same paths.
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4) {ι : Type*} [Fintype ι] (t : ι → ℝ) (ht : ∀ k, 0≤t k)
+    (i : ι → Site n M) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    ((energyNormal (SlabCoord (Site n M))).prod (bathLaw M)).map (fun w k =>
+      (∑ j, initialReading U (t k) (i k) j*w.1 j)+Real.sqrt 2*
+        ∑ o : BathPort M, ∫ r in (0:ℝ)..t k,
+          ppLeg U (t k-r) (i k) (heatSite o)*bathPath o w.2 r.toNNReal)=
+      (lagFieldLaw (n:=n) (M:=M) hν hg he hs).map (fun x k => x (t k,i k)) :=
+  drive_finite_law hν hg he hs (fun k => (t k,i k)) ht
+
+example {n M : ℕ} [NeZero M] (V : Matrix (Site n M) (Site n M) ℝ)
+    (w : DriveSample n M) (i : Site n M) :
+    Continuous (fun t => driveField V w (t,i)) := drive_continuous V w i
+
+-- Expectation is outside both ordered time integrals and the signed sum.
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (u : ℝ) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    let f := fun w : DriveSample n M =>
+      ((3*ε)^2)^2/(2*(M:ℝ)^2) * ∑ v : PairIndex n M,
+        ∫ p in trackDomain u, pairedTerm U (fun a b c d =>
+          centeredFour (fun k : LagPoint n M => hartreeProfile n M hν hg he hs k.2)
+            a b c d (driveField U w)) v (u,p)
+    Integrable f (driveLaw n M) ∧
+      (∫ w, f w ∂driveLaw n M)-remainingGraph (n:=n) (M:=M) hν hg he hs u=orderedGraph U ε u := by
+  intro U f
+  refine ⟨path_graph_integrable hν hg he hs u,?_⟩
+  change driveGraph (n:=n) (M:=M) hν hg he hs u-_=_
+  rw [drive_graph_eq,field_graph_difference]
+
+end
