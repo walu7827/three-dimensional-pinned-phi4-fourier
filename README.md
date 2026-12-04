@@ -6,6 +6,8 @@
 
 可复用结果按问题编入[统一武器库的三维分册](https://github.com/walu7827/hilbert-sixth-fourier/blob/main/harnessing_framework/archive/collections/THREE_DIMENSIONAL_FOURIER.md)。[R104–R105](https://github.com/walu7827/hilbert-sixth-fourier/pull/310)、[R106–R107](https://github.com/walu7827/hilbert-sixth-fourier/pull/312)、[R108–R113](https://github.com/walu7827/hilbert-sixth-fourier/pull/313)、[R114](https://github.com/walu7827/hilbert-sixth-fourier/pull/314) 和 [R115](https://github.com/walu7827/hilbert-sixth-fourier/pull/315) 与 [R116–R122](https://github.com/walu7827/hilbert-sixth-fourier/pull/316)、[R123–R124](https://github.com/walu7827/hilbert-sixth-fourier/pull/318)、[R125](https://github.com/walu7827/hilbert-sixth-fourier/pull/319)、[R126–R127](https://github.com/walu7827/hilbert-sixth-fourier/pull/321) 和 [R128–R131 的六次返回、薄层位置与中间时间净热](https://github.com/walu7827/hilbert-sixth-fourier/pull/322)、[R132–R134 的双站力交换、位置梯度与浴面动能](https://github.com/walu7827/hilbert-sixth-fourier/pull/323) 和 [R134–R142 的跨模热交换、内截面净流与逐板直流](https://github.com/walu7827/hilbert-sixth-fourier/pull/324) 以及 [R143–R148 的穿板截面、深部稳态与连通四点响应](https://github.com/walu7827/hilbert-sixth-fourier/pull/325) 包含固定源版本、公式位置、适用条件及未付项。[R149–R153 的四点权、浴面反射、全板力矩与联合横模响应](https://github.com/walu7827/hilbert-sixth-fourier/pull/326) 收录在第 377–418 张卡。原始推导和实验由本仓库维护。
 
+纸面推导沿用[主次判断与三轮纠偏](AGENTS.md)。⑥.7 的验收量始终是逐板稳态电导与穿板预测的差。
+
 ## 整体路线图
 
 | 阶段 | 当前状态 | 证明入口 |
