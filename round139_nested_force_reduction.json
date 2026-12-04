@@ -1,0 +1,128 @@
+[
+  {
+    "layers": 2,
+    "epsilon": 0.07,
+    "degree": 8,
+    "dc_budget_error": 2.7755575615628914e-17,
+    "nodes": 80,
+    "first_window": 24.315452274478297,
+    "second_window": 14.285714285714285,
+    "original_norm": 0.01794859289408823,
+    "six_norm": 0.0016836217964523229,
+    "six_even_norm": 0.0013139565354578775,
+    "second_residual_by_degree": {
+      "4": 0.00012242131537477027,
+      "6": 0.0003451485436747409,
+      "8": 0.00024785290975004267
+    },
+    "full_to_two_stage_dc": {
+      "change": 0.009975523383103212,
+      "bound": 0.011601562927729483
+    },
+    "six_to_second_residual_dc": {
+      "change": 0.0006796225151123002,
+      "bound": 0.001057044979088553
+    },
+    "identity_error": 3.5236570605778894e-18,
+    "windows": [
+      {
+        "t": 1.0,
+        "budget_error": 5.551115123125783e-17,
+        "full_sixth_with_completed_position": 3.089560338045401e-08,
+        "odd_sixth_with_completed_position": -2.3822801641527197e-22,
+        "even_sixth_self": 5.249568016387397e-07
+      },
+      {
+        "t": 4.0,
+        "budget_error": 0.0,
+        "full_sixth_with_completed_position": 2.8955655271239017e-07,
+        "odd_sixth_with_completed_position": -1.6543612251060553e-23,
+        "even_sixth_self": 6.91890532080743e-07
+      }
+    ]
+  },
+  {
+    "layers": 2,
+    "epsilon": 0.07,
+    "degree": 8,
+    "dc_budget_error": 8.326672684688674e-17,
+    "nodes": 112,
+    "first_window": 24.315452274478297,
+    "second_window": 14.285714285714285,
+    "original_norm": 0.017948592894088566,
+    "six_norm": 0.0016836217964523242,
+    "six_even_norm": 0.0013139565354579193,
+    "second_residual_by_degree": {
+      "4": 0.00012242131537477688,
+      "6": 0.0003451485436747746,
+      "8": 0.0002478529097500092
+    },
+    "full_to_two_stage_dc": {
+      "change": 0.009975523383103493,
+      "bound": 0.011601562927729719
+    },
+    "six_to_second_residual_dc": {
+      "change": 0.0006796225151123234,
+      "bound": 0.0010570449790885952
+    },
+    "identity_error": 6.0173220572945496e-18,
+    "windows": [
+      {
+        "t": 1.0,
+        "budget_error": -2.7755575615628914e-17,
+        "full_sixth_with_completed_position": 3.0895603380460945e-08,
+        "odd_sixth_with_completed_position": -7.940933880509066e-23,
+        "even_sixth_self": 5.249568016387644e-07
+      },
+      {
+        "t": 4.0,
+        "budget_error": -5.551115123125783e-17,
+        "full_sixth_with_completed_position": 2.895565527124756e-07,
+        "odd_sixth_with_completed_position": -1.4558378780933287e-22,
+        "even_sixth_self": 6.918905320807689e-07
+      }
+    ]
+  },
+  {
+    "layers": 3,
+    "epsilon": 0.12,
+    "degree": 6,
+    "dc_budget_error": 8.326672684688674e-17,
+    "nodes": 96,
+    "first_window": 12.734517798464989,
+    "second_window": 8.333333333333334,
+    "original_norm": 0.031199438854970098,
+    "six_norm": 0.0044420499533144725,
+    "six_even_norm": 0.0032669221688967453,
+    "second_residual_by_degree": {
+      "4": 0.000420918220332834,
+      "6": 0.0011599090374254453,
+      "8": 0.0
+    },
+    "full_to_two_stage_dc": {
+      "change": 0.01706541994525322,
+      "bound": 0.020470115816818475
+    },
+    "six_to_second_residual_dc": {
+      "change": 0.0017298208941236054,
+      "bound": 0.002899021705662935
+    },
+    "identity_error": 8.782037597132586e-18,
+    "windows": [
+      {
+        "t": 2.0,
+        "budget_error": 1.942890293094024e-16,
+        "full_sixth_with_completed_position": 6.702183889753442e-07,
+        "odd_sixth_with_completed_position": -1.2705494208814505e-21,
+        "even_sixth_self": 3.720511781233329e-06
+      },
+      {
+        "t": 8.0,
+        "budget_error": 5.551115123125783e-17,
+        "full_sixth_with_completed_position": 1.9894613946792265e-06,
+        "odd_sixth_with_completed_position": 2.3822801641527197e-22,
+        "even_sixth_self": 4.17679145409434e-06
+      }
+    ]
+  }
+]

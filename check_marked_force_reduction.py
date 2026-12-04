@@ -5,7 +5,7 @@ import functools,json
 import numpy as np
 from check_layer_momentum_return import model,powers
 from check_first_covariance import expm
-def run(N,e,nodes,d):
+def run(N,e,nodes,d,*,coordinates=False):
     q=powers(N,d);qs=np.sum(q,axis=1); I=np.eye(N);L=np.diff(I,axis=0).T@np.diff(I,axis=0)
     c=np.ones(N)*.4
     for _ in range(120):
@@ -27,10 +27,14 @@ def run(N,e,nodes,d):
         z=raw((0,)*N)
         return np.linalg.cholesky(np.array([[raw(tuple(x+y for x,y in zip(a,b)))/z for b in q] for a in q]))
     C=ch(e,np.zeros(N)).T@np.linalg.inv(ch(0.,3*e*c).T)
-    ii=np.flatnonzero(j==4); J=np.zeros((len(ii),len(ii)))
-    for mom in set(map(tuple,p[ii])):
-        ix=np.flatnonzero(np.all(p[ii]==mom,axis=1));iq=np.flatnonzero(qs==4-sum(mom))
-        J[np.ix_(ix,ix)]=C[np.ix_(iq,iq)]
+    def match(k):
+        ii=np.flatnonzero(j==k);J=np.zeros((len(ii),len(ii)))
+        for mom in set(map(tuple,p[ii])):
+            ix=np.flatnonzero(np.all(p[ii]==mom,axis=1));iq=np.flatnonzero(qs==k-sum(mom))
+            J[np.ix_(ix,ix)]=C[np.ix_(iq,iq)]
+        return ii,J
+    if coordinates:return T,H,p,j,b,match
+    ii,J=match(4)
     low=(j==2);xx=np.linalg.solve(T[np.ix_(low,low)],b[low])
     w=(T[np.ix_(ii,low)]@xx)*(p[ii].sum(1)==0)
     a=np.linalg.solve(J,w);H4=H[np.ix_(ii,ii)];tau=1/e
