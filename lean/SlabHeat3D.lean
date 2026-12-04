@@ -57,3 +57,5 @@ import SlabHeat3D.TrialPlaneWindow
 import SlabHeat3D.GibbsDegreeParity
 import SlabHeat3D.FiniteFourthReturn
 import SlabHeat3D.FourthPolynomialDrift
+import SlabHeat3D.ReturnCovarianceTail
+import SlabHeat3D.SlabCovarianceModes

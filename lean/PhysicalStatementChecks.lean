@@ -229,4 +229,33 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0<ν) (hg : 0≤g) (he : 0�
       (n:ℝ)*((48/ν^6)*(2*(∑ a,∑ b,C a b^2))) := by
   simpa [quadraticTensorPair,quadraticCoeffSq,Nat.factorial] using physical_fourth_return_diagonal_bound hv hg he hs C hc
 
+
+/-- On a two-layer slab the normal operator has one bond and no ghost
+spring at either end. -/
+example (q : Fin 2 → ℝ) : freeNormal (n:=1) q 0=q 0-q 1 ∧ freeNormal (n:=1) q 1=q 1-q 0 := by
+  simp [freeNormal]
+
+/-- At period two a Nyquist wave sees the repeated transverse bond.
+The zero wave has zero transverse stiffness. -/
+example : transverseSymbol ((1,0):Face 2)=4 ∧ transverseSymbol ((0,0):Face 2)=0 := by
+  have h1 : transverseFrequency (1:ZMod 2)=Real.pi := by
+    unfold transverseFrequency; rw [show (1:ZMod 2).val=1 by decide]; norm_num
+  have h0 : transverseFrequency (0:ZMod 2)=0 := by simp [transverseFrequency]
+  constructor <;> rw [transverse_symbol_cosine] <;> norm_num [h1,h0]
+
+/-- All four coincident slots give a factor 16 before the 4! metric.
+This test would detect omission of the three exchange contractions. -/
+example {J : Type*} [Fintype J] (a b : J → ℝ) :
+    (threeOneOrbit a a ⬝ᵥ threeOneOrbit b b)=16*(a ⬝ᵥ b)^4 := by
+  rw [three_one_orbit_pair]; ring
+
+/-- At unit pinning the old linear-in-n bound can now use the actual
+integral of the maximum of the native position covariance entries. -/
+example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
+    (X Y : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hx : ∀ a b,X a b=X b a) :
+    let U := hartreeEnergyRoot n M (ν:=1) (g:=1) (by norm_num) (by norm_num) he hs
+    |quadraticTensorPair X (physicalFourthReturn (ν:=1) (g:=1) (by norm_num) (by norm_num) he hs Y)|≤
+      (48*(quadraticTensorNorm X*quadraticTensorNorm Y))*(∫ t in (0:ℝ)..(n:ℝ),positionMaximum U U⁻¹ t) := by
+  simpa using physical_return_integrated_covariance (ν:=1) (g:=1) (by norm_num) (by norm_num) he hs X Y hx
+
 end
