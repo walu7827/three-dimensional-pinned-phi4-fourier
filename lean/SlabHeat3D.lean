@@ -103,3 +103,4 @@ import SlabHeat3D.SlotResidualEstimate
 import SlabHeat3D.PureMomentumReturn
 import SlabHeat3D.TrialGramResidual
 import SlabHeat3D.LinearGramReturn
+import SlabHeat3D.HartreeVariations

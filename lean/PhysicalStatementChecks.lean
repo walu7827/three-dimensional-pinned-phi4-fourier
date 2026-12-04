@@ -2273,3 +2273,60 @@ example {η : ℝ} (hη : (24/(ν^4*(ν^4-3*ε)))*ε^2≤η) :
   higher_expansion_iff_trials hν hg he hs _ hη
 
 end
+
+-- R21 §2 and R7 (58). The rank, labels and physical sites are independent.
+section
+open Finset
+variable {α : Type*} [DecidableEq α] (s : Finset α)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+    (hs : 3*ε<ν^4)
+local notation "I" => Site n M
+local notation "Ph" => Phase n M
+local notation "v" => hartreeProfile n M hν hg he hs
+local notation "ρ" => staticLaw ν g ε v
+local notation "J₀" => Set.Icc (0:ℝ) 1
+
+example : Fintype.card (Finpartition s)≤s.card^s.card := labelled_partition_count s
+
+example (A : Finset α) (m : Finset α → ℝ) (h : m ∅=1)
+    (ha : (s ∩ A).Nonempty) (hb : (s\A).Nonempty) :
+    partitionCumulant (splitMoments A m) s=0 := split_cumulant_zero A m h ha hb
+
+example : ρ 0=referenceGibbs (hartreeEnergyRoot n M hν hg he hs) :=
+  static_law_harmonic hν hg he hs
+
+example : ρ 1=gibbs n M ν g ε := static_law_actual _ _ _ _
+
+example (i : I) (x : Ph) : quarticInsertion v i x=x.1 i^4/4-3*v i*x.1 i^2/2 := rfl
+
+example (hne : s.Nonempty) (F : α → Ph → ℝ) (hf : ∀ i,Function.HasTemperateGrowth (F i))
+    (h : ℝ) (hh : h ∈ J₀) :
+    let A := originalLabels (I) s
+    let K := fun t => jointCumulant (ρ t) (withInsertions v F)
+    let d := fun t => -ε*∑ i : I,K t (insert (Sum.inr (Sum.inl i)) A)
+    HasDerivWithinAt (fun t => jointCumulant (ρ t) F s) (d h) J₀ h ∧
+      HasDerivWithinAt d (ε^2*∑ i : I,∑ j : I,
+        K h (insert (Sum.inr (Sum.inr j)) (insert (Sum.inr (Sum.inl i)) A))) J₀ h :=
+  (hartree_cumulant_variations hν hg he hs s hne F hf).2.2 h hh
+
+example (i : I) :
+    (insert (Sum.inr (Sum.inr i)) (insert (Sum.inr (Sum.inl i))
+      (originalLabels (I) s))).card=s.card+2 := by
+  simp [originalLabels,Finset.card_insert_of_notMem]
+
+example (F : α → Ph → ℝ) (h : ℝ) (hh : h ∈ J₀)
+    (d : α → α → ℝ) (zero : ∀ i,d i i=0) (tri : ∀ i j k,d i k≤d i j+d j k)
+    {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) (hd : 0≤d x y)
+    {B D a : ℝ} (hB : 0≤B) (hD : 0≤D)
+    (hm : ∀ t ⊆ s,|labelMoment (ρ h) F t|≤B^t.card)
+    (cov : ∀ u ⊆ s,∀ w ⊆ s,Disjoint u w → u.Nonempty → w.Nonempty →
+      ∀ L : ℝ,(∀ i ∈ u,∀ j ∈ w,L≤d i j) →
+      |labelMoment (ρ h) F (u ∪ w)-labelMoment (ρ h) F u*labelMoment (ρ h) F w|≤
+        D*Real.exp (-a*L)*B^(u.card+w.card)) :
+    |jointCumulant (ρ h) F s|≤(s.card:ℝ)^s.card*s.card.factorial*(s.card:ℝ)*
+      (D*Real.exp (-a*(d x y/s.card)))*B^s.card :=
+  static_cumulant_cluster hν hg he v
+    (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
+    hh F d zero tri hx hy hne hd hB hD hm cov
+
+end
