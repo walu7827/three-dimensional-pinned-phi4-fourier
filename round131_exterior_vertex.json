@@ -1,0 +1,74 @@
+[
+  {
+    "layers": 3,
+    "epsilon": 0.22,
+    "nodes": 100,
+    "commute_max": 2.163769163843199e-12,
+    "bulk_frobenius": 1.6395654802138098,
+    "spectators_removed_frobenius": 1.442519496722528,
+    "rows": [
+      {
+        "z": 0.0,
+        "original_heat": 0.12387331091685166,
+        "core_only_heat": 0.12387119475953129,
+        "ordinary_resolvent_difference": -2.1161573203495565e-06,
+        "pairing_error": 2.4475144065855096e-16
+      },
+      {
+        "z": 0.09,
+        "original_heat": 0.13520160333220704,
+        "core_only_heat": 0.1352004671546157,
+        "ordinary_resolvent_difference": -1.1361775913148264e-06,
+        "pairing_error": 4.583888200656097e-16
+      }
+    ]
+  },
+  {
+    "layers": 4,
+    "epsilon": 0.22,
+    "nodes": 100,
+    "commute_max": 3.2444602560133262e-12,
+    "bulk_frobenius": 2.959513582754037,
+    "spectators_removed_frobenius": 2.4694674738666547,
+    "rows": [
+      {
+        "z": 0.0,
+        "original_heat": 0.11815125150909817,
+        "core_only_heat": 0.11814458074132772,
+        "ordinary_resolvent_difference": -6.670767770424e-06,
+        "pairing_error": 5.4545533671387925e-17
+      },
+      {
+        "z": 0.09,
+        "original_heat": 0.1269505465083181,
+        "core_only_heat": 0.12694754696768373,
+        "ordinary_resolvent_difference": -2.999540634347506e-06,
+        "pairing_error": 1.9717995275838132e-16
+      }
+    ]
+  },
+  {
+    "layers": 4,
+    "epsilon": 0.22,
+    "nodes": 120,
+    "commute_max": 5.312417172831374e-14,
+    "bulk_frobenius": 2.959513582758036,
+    "spectators_removed_frobenius": 2.4694674738643942,
+    "rows": [
+      {
+        "z": 0.0,
+        "original_heat": 0.11815125150909783,
+        "core_only_heat": 0.1181445807413275,
+        "ordinary_resolvent_difference": -6.670767770345495e-06,
+        "pairing_error": 1.3062688002671644e-16
+      },
+      {
+        "z": 0.09,
+        "original_heat": 0.12695054650831783,
+        "core_only_heat": 0.12694754696768362,
+        "ordinary_resolvent_difference": -2.999540634229749e-06,
+        "pairing_error": 3.145668607865658e-16
+      }
+    ]
+  }
+]

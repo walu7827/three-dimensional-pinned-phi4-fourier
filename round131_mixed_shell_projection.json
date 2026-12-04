@@ -1,0 +1,224 @@
+[
+  {
+    "epsilon": 0.0,
+    "quadrature_nodes": 68,
+    "hartree_regression": 0.5,
+    "rows": [
+      {
+        "position_degree": 1,
+        "conditional_minus_harmonic_top": 1.5150428203434704e-15,
+        "conditional_vs_exterior": 2.1580810020153443e-15
+      },
+      {
+        "position_degree": 2,
+        "conditional_minus_harmonic_top": 9.134384695601003e-08,
+        "conditional_vs_exterior": 7.6787086657158e-15
+      },
+      {
+        "position_degree": 3,
+        "conditional_minus_harmonic_top": 7.059033555939273e-08,
+        "conditional_vs_exterior": 4.645024393952305e-15
+      },
+      {
+        "position_degree": 4,
+        "conditional_minus_harmonic_top": 8.568951734589943e-08,
+        "conditional_vs_exterior": 2.76052557535963e-14
+      },
+      {
+        "position_degree": 5,
+        "conditional_minus_harmonic_top": 1.3537410304157667e-07,
+        "conditional_vs_exterior": 2.3106820635376537e-14
+      },
+      {
+        "position_degree": 6,
+        "conditional_minus_harmonic_top": 2.6182481924871615e-07,
+        "conditional_vs_exterior": 8.530188370845357e-14
+      }
+    ]
+  },
+  {
+    "epsilon": 0.025,
+    "quadrature_nodes": 64,
+    "hartree_regression": 0.4889965328969647,
+    "rows": [
+      {
+        "position_degree": 1,
+        "conditional_minus_harmonic_top": 0.0015010842325503453,
+        "conditional_vs_exterior": 0.0015010842325189038
+      },
+      {
+        "position_degree": 2,
+        "conditional_minus_harmonic_top": 0.004980839315769031,
+        "conditional_vs_exterior": 0.004980839315771608
+      },
+      {
+        "position_degree": 3,
+        "conditional_minus_harmonic_top": 0.009298834680643622,
+        "conditional_vs_exterior": 0.009298825388312585
+      },
+      {
+        "position_degree": 4,
+        "conditional_minus_harmonic_top": 0.014026591347433743,
+        "conditional_vs_exterior": 0.014026539471953007
+      },
+      {
+        "position_degree": 5,
+        "conditional_minus_harmonic_top": 0.01911469730660066,
+        "conditional_vs_exterior": 0.01911453177493175
+      },
+      {
+        "position_degree": 6,
+        "conditional_minus_harmonic_top": 0.024501392559349956,
+        "conditional_vs_exterior": 0.02450099319306193
+      }
+    ]
+  },
+  {
+    "epsilon": 0.05,
+    "quadrature_nodes": 64,
+    "hartree_regression": 0.47904567937179005,
+    "rows": [
+      {
+        "position_degree": 1,
+        "conditional_minus_harmonic_top": 0.0025863866549941886,
+        "conditional_vs_exterior": 0.0025863866549858915
+      },
+      {
+        "position_degree": 2,
+        "conditional_minus_harmonic_top": 0.008238101552375336,
+        "conditional_vs_exterior": 0.008238101552375896
+      },
+      {
+        "position_degree": 3,
+        "conditional_minus_harmonic_top": 0.01509218131756017,
+        "conditional_vs_exterior": 0.015092138116556115
+      },
+      {
+        "position_degree": 4,
+        "conditional_minus_harmonic_top": 0.022375186099796097,
+        "conditional_vs_exterior": 0.02237496149298139
+      },
+      {
+        "position_degree": 5,
+        "conditional_minus_harmonic_top": 0.03002110447532895,
+        "conditional_vs_exterior": 0.030020430457204574
+      },
+      {
+        "position_degree": 6,
+        "conditional_minus_harmonic_top": 0.03794153241494066,
+        "conditional_vs_exterior": 0.037939993275356375
+      }
+    ]
+  },
+  {
+    "epsilon": 0.1,
+    "quadrature_nodes": 64,
+    "hartree_regression": 0.4616075714004495,
+    "rows": [
+      {
+        "position_degree": 1,
+        "conditional_minus_harmonic_top": 0.004215969763975399,
+        "conditional_vs_exterior": 0.004215969763961089
+      },
+      {
+        "position_degree": 2,
+        "conditional_minus_harmonic_top": 0.012229207458492965,
+        "conditional_vs_exterior": 0.012229207458493077
+      },
+      {
+        "position_degree": 3,
+        "conditional_minus_harmonic_top": 0.021644309831517255,
+        "conditional_vs_exterior": 0.021644168027601548
+      },
+      {
+        "position_degree": 4,
+        "conditional_minus_harmonic_top": 0.03130752621869118,
+        "conditional_vs_exterior": 0.03130685758079071
+      },
+      {
+        "position_degree": 5,
+        "conditional_minus_harmonic_top": 0.041172871546313626,
+        "conditional_vs_exterior": 0.04117101575590612
+      },
+      {
+        "position_degree": 6,
+        "conditional_minus_harmonic_top": 0.051157491809167316,
+        "conditional_vs_exterior": 0.05115352460654451
+      }
+    ]
+  },
+  {
+    "epsilon": 0.2,
+    "quadrature_nodes": 80,
+    "hartree_regression": 0.4336267186018115,
+    "rows": [
+      {
+        "position_degree": 1,
+        "conditional_minus_harmonic_top": 0.006660064333509114,
+        "conditional_vs_exterior": 0.006660064333504977
+      },
+      {
+        "position_degree": 2,
+        "conditional_minus_harmonic_top": 0.016264253238631458,
+        "conditional_vs_exterior": 0.016264253238631263
+      },
+      {
+        "position_degree": 3,
+        "conditional_minus_harmonic_top": 0.026898395196757387,
+        "conditional_vs_exterior": 0.02689809884820155
+      },
+      {
+        "position_degree": 4,
+        "conditional_minus_harmonic_top": 0.03753288229346803,
+        "conditional_vs_exterior": 0.037531638093444515
+      },
+      {
+        "position_degree": 5,
+        "conditional_minus_harmonic_top": 0.04813685466550491,
+        "conditional_vs_exterior": 0.048133682823657084
+      },
+      {
+        "position_degree": 6,
+        "conditional_minus_harmonic_top": 0.058665321611202276,
+        "conditional_vs_exterior": 0.05865898271423638
+      }
+    ]
+  },
+  {
+    "epsilon": 0.2,
+    "quadrature_nodes": 100,
+    "hartree_regression": 0.4336267186018115,
+    "rows": [
+      {
+        "position_degree": 1,
+        "conditional_minus_harmonic_top": 0.00666006433351469,
+        "conditional_vs_exterior": 0.006660064333515585
+      },
+      {
+        "position_degree": 2,
+        "conditional_minus_harmonic_top": 0.016264253238673268,
+        "conditional_vs_exterior": 0.016264253238673566
+      },
+      {
+        "position_degree": 3,
+        "conditional_minus_harmonic_top": 0.026898395197146846,
+        "conditional_vs_exterior": 0.02689809884859099
+      },
+      {
+        "position_degree": 4,
+        "conditional_minus_harmonic_top": 0.03753288229179766,
+        "conditional_vs_exterior": 0.03753163809177406
+      },
+      {
+        "position_degree": 5,
+        "conditional_minus_harmonic_top": 0.048136854627463393,
+        "conditional_vs_exterior": 0.0481336827856172
+      },
+      {
+        "position_degree": 6,
+        "conditional_minus_harmonic_top": 0.058665321768682874,
+        "conditional_vs_exterior": 0.05865898287176974
+      }
+    ]
+  }
+]

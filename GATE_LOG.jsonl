@@ -259,3 +259,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND129_SIXTH_DC_RETURN.md", "claim": "在任意物理时长和逐板直流，六次输出仍带近面动量的所有散射合计可删至小量，允许新生横模互异、后续任意高阶返回。两端薄层厚度可增长。", "evidence": ["ROUND129_SIXTH_DC_RETURN.md (2956)–(2968)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND130_POSITION_LAYER_RETURN.md","claim":"直接估计消耗最后一个近面动量后的位置出生及深处旁观腿在原直流热响应中的贡献。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND130_POSITION_LAYER_RETURN.md", "claim": "最后一个薄层动量被消耗后，真实逐板零宽及全部时长只需保留六次出生的条件平均。局域未标记顶点可用至多四次的条件矩计算。三只深处动量作旁观时，完整一类近面出生在增长穿板窗中可删。", "evidence": ["ROUND130_POSITION_LAYER_RETURN.md (2969)–(2982)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND131_INTERFACE_HEAT.md","claim":"在原直流和穿板净热中控制带外出生与条件传递，重点处理位置旁观变量及界面非线性涨落。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND131_INTERFACE_HEAT.md", "claim": "对数厚度的薄层内可在逐板零宽删去两端由真实散度控制的传递。任意位置与动量旁观腿的四至六次顶点，在 n^(1+η) 以内只需保留带外母点和全带外最高系数。", "evidence": ["ROUND131_INTERFACE_HEAT.md (2983)–(2995)"]}
