@@ -1494,3 +1494,54 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0
   rw [drive_graph_eq,field_graph_difference]
 
 end
+
+section
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
+  (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "C₀" => hartreeProfile n M hν hg he hs
+local notation "K" => hartreeMatrix ν g ε C₀
+
+-- The physical record retains the input increment, including the value at zero.
+example (z : PreparedSample n M) {t : ℝ} (ht : 0≤t) :
+    let X := referencePath U z
+    let W := fun r => bathKick (n:=n) 0 (faceRecord z.2 false r) (faceRecord z.2 true r)
+    X t=z.1+(∫ r in (0:ℝ)..t,
+      ((X r).2,fun i => -(K *ᵥ (X r).1) i-friction i*(X r).2 i))+(W t-W 0) :=
+  (reference_record hν hg he hs z t).2 t ⟨ht,le_rfl⟩
+
+example :
+    referenceGibbs U=volume.withDensity (fun x : Phase n M =>
+      ENNReal.ofReal ((U).det*((Real.sqrt (2*Real.pi))⁻¹)^(2*Fintype.card (Site n M))*
+        Real.exp (-(x.1 ⬝ᵥ (K *ᵥ x.1)+x.2 ⬝ᵥ x.2)/2))) :=
+  reference_density hν hg he hs
+
+-- Simultaneous equality uses a common event for all times and sites.
+example :
+    ∀ᵐ w ∂driveLaw n M, ∀ t i,
+      (referencePath U (physicalSample U w) t).1 i=
+        (∑ j, initialReading U t i j*w.1 j)+Real.sqrt 2*
+          ∑ o : BathPort M, ∫ r in (0:ℝ)..t,
+            ppLeg U (t-r) i (heatSite o)*bathPath o w.2 r.toNNReal :=
+  reference_projection_ae hν hg he hs
+
+-- Both legs act on the full nonlinear trajectory, with identical initial data and bath.
+example (z : PreparedSample n M) {t : ℝ} (ht : 0≤t) (i : Site n M) :
+    let X := microPath ν g ε 0 z
+    let R := referencePath U z
+    let F := fun r j => -ε*(((X r).1 j)^3-3*C₀ j*(X r).1 j)
+    (X t).1 i=(R t).1 i+(∫ r in (0:ℝ)..t, ∑ j, F r j*qpLeg U (t-r) i j) ∧
+    (X t).2 i=(R t).2 i+(∫ r in (0:ℝ)..t, ∑ j, F r j*ppLeg U (t-r) i j) :=
+  native_return hν hg he hs z ht i
+
+-- The bath law is unchanged. The full finite-volume partition factor remains.
+example (F : PreparedSample n M → ℝ) :
+    let μ := (referenceGibbs U).prod (bathLaw M)
+    let w := fun z : PreparedSample n M =>
+      (partition n M ν g ε*((U).det*((Real.sqrt (2*Real.pi))⁻¹)^(2*Fintype.card (Site n M))))⁻¹ *
+        Real.exp (∑ i, ε/4*(6*C₀ i*z.1.1 i^2-z.1.1 i^4))
+    (Integrable F (preparedLaw n M ν g ε) ↔ Integrable (fun z => w z*F z) μ) ∧
+    (∫ z, F z ∂preparedLaw n M ν g ε)=∫ z, w z*F z ∂μ :=
+  prep_transfer hν hg he hs F
+
+end
