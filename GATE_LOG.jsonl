@@ -293,3 +293,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND145_TORQUE_HEAT.md", "claim": "用真实四次力矩将全部角动量乘积转至指定深部四阶动量，费用 1/ε；纯常张量源降为 O(εδ)。穿板窗全部二、四阶交替项中，首次返回相同刚度的费用改善为 O(M⁻²ᶿ)，0<θ<4/5。", "evidence": ["ROUND145_TORQUE_HEAT.md (3159)–(3172)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND146_FOURTH_RESPONSE.md","claim":"在真实逐板稳态中检验深部四阶力矩读数与其余余力的共同传播，确定仍可能贡献净热的慢分量。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND146_FOURTH_RESPONSE.md", "claim": "逐板电导式中只有两对近等频且纯动量不能匹配的角动量输入仍需 1/ε；其有序指标比例至多 O(n⁻¹ log⁴ n)，权重未估。同一窄全频带的内截面首个力插入在穿板窗为 O(n⁻¹ log n)。", "evidence": ["ROUND146_FOURTH_RESPONSE.md (3173)–(3182)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND147_ORIENTED_HEAT.md","claim":"在两个分离的近等频对上直接求原热源的定向差与跨面传播的费用，并追踪其在逐板直流中的真实余项。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND147_ORIENTED_HEAT.md", "claim": "原位置热源不激发两对反向的首阶差；增长穿板窗的电导损失由连通四阶动量读出。两组频带的交换配对在内截面首个力插入中为 O(n⁻¹ log n)。", "evidence": ["ROUND147_ORIENTED_HEAT.md (3183)–(3193)"]}
