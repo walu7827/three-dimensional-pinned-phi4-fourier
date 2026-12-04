@@ -76,3 +76,4 @@ import SlabHeat3D.AngularChart
 import SlabHeat3D.FixedBoxReduction
 import SlabHeat3D.FixedBoxType
 import SlabHeat3D.FixedBoxIntegrals
+import SlabHeat3D.PlanarDecay

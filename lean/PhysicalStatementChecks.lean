@@ -1007,3 +1007,37 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : Sm
   exact (bound hm hab pr ht big (hu pos).1 ha hw p seg inside).2
 
 end
+
+section
+open SlabHeat3D.Dispersion
+
+/-- The actual two-dimensional phase after elimination. The cutoff can
+depend on the control and time, with only first derivatives budgeted. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
+    ∃ δ K : ℝ, 0<δ ∧ 0<K ∧ ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+      ∀ a : Direction → ℂ, ContDiff ℝ 1 a → HasCompactSupport a →
+        (∀ x ∈ tsupport a, dist (u,x) (((m,v):Control),(0:Direction))<δ) →
+        (∀ x ∈ tsupport a, ‖a x‖≤A) →
+        (∀ x ∈ tsupport a, ∀ d, coordinate d → ‖fderiv ℝ a x d‖≤A) →
+        let W := fun x => Complex.exp (((-t*planar z (u,x) : ℝ):ℂ)*Complex.I)*a x
+        Integrable W ∧ ‖∫ x, W x‖≤K*A*t^(-((2:ℝ)/3)) := by
+  obtain ⟨δ,K,hd,hk,b⟩ := uniform_planar_decay hm hv hr
+  exact ⟨δ,K,hd,hk,fun u t A ht ha a sm cp near size slope =>
+    b u t A ht ha a ⟨sm,cp,near,size,slope⟩⟩
+
+/-- The box retains its original cutoff, area and physical time. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (δ K : ℝ), Centered (planar z) (centerScale m) (m,v) c ∧
+      0<δ ∧ 0<K ∧ ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+        ∀ a, PatchAmplitude (m,v) δ u A a →
+          let R := innerRadius (planar z) (centerScale m) c u
+          coreRadius t<R →
+            R^2*‖∫ y, a (c u+R • y)*boxCut y*
+              carrier (t*R^3) (planar z (u,c u+R • y)/R^3)‖≤K*A*t^(-((2:ℝ)/3)) := by
+  obtain ⟨c,δ,K,hc,hd,hk,b⟩ := whole_box_decay hm hv hr
+  refine ⟨c,δ,K,hc,hd,hk,?_⟩
+  intro u t A ht ha a hw R big
+  apply (mul_le_mul_of_nonneg_left (b u t A ht ha a hw big) (sq_nonneg R)).trans
+  rw [mul_left_comm (R^2),(scaled_time ht big).2]
+
+end
