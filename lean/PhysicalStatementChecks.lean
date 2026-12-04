@@ -918,3 +918,92 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
   exact ⟨((g u t A ht hA a ha).2 hR).2.2,v' (lt_trans (by positivity) hR)⟩
 
 end
+
+section
+open SlabHeat3D.Dispersion Filter
+open scoped Topology
+
+/-- The constants include the two clipped tails at every step. -/
+example : oscCost 2=12 ∧ oscCost 3=28 ∧ oscCost 4=60 ∧ oscCost 6=252 := by
+  norm_num [oscCost]
+
+example {a b t M : ℝ} {f : ℝ → ℝ} {w : ℝ → ℂ}
+    (hab : a≤b) (hm : 0<M) (ht : 0<t) (h : ∀ x ∈ Icc a b, ContDiffAt ℝ ⊤ f x)
+    (l : ∀ x ∈ Icc a b, 1≤M*|deriv (deriv (deriv (deriv f))) x|)
+    (hw : ∀ x ∈ Icc a b, ContDiffAt ℝ 1 w x) :
+    ‖∫ x in a..b, Complex.exp (((-t*f x : ℝ):ℂ)*Complex.I)*w x‖≤
+      60*M^((1:ℝ)/4)*t^(-((1:ℝ)/4))*(‖w b‖+∫ x in a..b, ‖deriv w x‖) := by
+  have k := weighted_oscillation (k := 4) (by decide) hab hm ht h l hw
+  norm_num [oscRate,oscCost] at k
+  exact k
+
+example {a b c d t A B K L : ℝ} {f g : ℝ → ℝ} {w W : ℝ → ℝ → ℂ}
+    (hab : a≤b) (hcd : c≤d) (hk : 0≤K) (hl : 0≤L)
+    (hf : PrimitiveBound a b t K f) (hg : PrimitiveBound c d t L g)
+    (h : RectangleAmplitude a b c d A B w W) :
+    ‖∫ x in a..b, osc t f x*(∫ y in c..d, osc t g y*w x y)‖≤K*L*(A+(d-c)*B) :=
+  rectangle_bound hab hcd hk hl hf hg h
+
+/-- Arbitrary positive time. This includes r smaller than t to the power
+minus one third, with no large-time assumption on that comparison. -/
+example {t r M D A B : ℝ} {f : ℝ → ℝ} {w : ℝ → ℂ}
+    (ht : 0<t) (hr : 0≤r) (hm : 0<M) (hd : 0≤D) (ha : 0≤A) (hb : 0≤B)
+    (h : StationaryLine f r M D) (a : LineAmplitude w r A B) :
+    ‖(∫ x in (-r)..r, carrier t (f x)*w x)-
+      (∫ x in (-r)..r, carrier t (deriv (deriv f) 0/2*x^2))*(carrier t (f 0)*w 0)‖≤
+      (8*M*(2*A+2*r*B)+2*(B+4*M*(A*D)))*t^(-((2:ℝ)/3)) :=
+  stationary_comparison ht hr hm hd ha hb h a
+
+example {t M H K r p : ℝ} (ht : 0<t) (hm : 0<M) (hk : 1≤M*|K|)
+    (hr : 0<r) (hp : 1≤p) (eq : K*p^2=H) :
+    ‖fresnel t H r-p⁻¹ • fresnel t K r‖≤8*M/(t*r) :=
+  common_quadratic ht hm hk hr hp eq
+
+example {F : Direction → ℝ} {V : Set Direction} {s a b : ℝ}
+    {o e n : Direction} {j : Bool} {g : ℝ → ℝ} (hs : 0<s) (h : OscPatch F s V e n j)
+    (seg : LevelSegment F V o e n g 0 a b) {x : ℝ} (hx : x ∈ Icc a b) :
+    |deriv g x|≤24 ∧ 1≤8*s*|graphCurv F o e n g x| ∧
+    |deriv (graphCurv F o e n g) x|≤26/s :=
+  ⟨(graph_curvature hs h seg hx).2.1,(graph_curvature hs h seg hx).2.2.2⟩
+
+example {F : Direction → ℝ} {s t a b l u δ A B ρ : ℝ}
+    {y o e n : Direction} {j : Bool} {w : Direction → ℂ}
+    (hab : a≤b) (hlu : l≤u) (ht : 0<t) (hd : 0<δ)
+    (h : OscPatch F s (typePatch y ρ) e n j)
+    (inside : ∀ x ∈ Icc a b, ∀ z ∈ Icc l u, o+x • e+z • n ∈ typePatch y ρ)
+    (away : ∀ x ∈ Icc a b, ∀ z ∈ Icc l u, δ≤|dir F n (o+x • e+z • n)|)
+    (amp : PlaneWeight w A B) :
+    ‖∫ x in a..b, ∫ z in l..u, carrier t (F (o+x • e+z • n))*w (o+x • e+z • n)‖≤
+      4*(t*δ)⁻¹*(A+(u-l)*B)*(b-a) :=
+  (weighted_away_decay hab hlu ht hd h inside away amp).2
+
+/-- Apply the strip estimate to the exact remaining integrand, retaining
+the same center, physical time and area factor from the outer reduction. -/
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
+    ∃ (c : Control → Direction) (ρ K : ℝ) (J : Finset Direction),
+      Centered (planar z) (centerScale m) (m,v) c ∧ 0<ρ ∧ 0<K ∧
+      (∀ p : Direction, ‖p‖≤2 → ∃ y ∈ J, ‖p-y‖<ρ/2) ∧
+      ∀ᶠ u in 𝓝 ((m,v) : Control),
+        let s := centerScale m
+        let R := innerRadius (planar z) s c u
+        let F := zoomPhase (planar z) u (c u) R
+        0<R → ∀ y ∈ J, ∃ e n j, OscPatch F s (typePatch y ρ) e n j ∧
+          ∀ (t a b r A δ : ℝ) (w : Direction → ℂ) (o : Direction) (g : ℝ → ℝ),
+            0<t → coreRadius t<R → a≤b → 0<r → 0≤A → PatchAmplitude (m,v) δ u A w →
+            LevelSegment F (typePatch y ρ) o e n g 0 a b →
+            (∀ x ∈ Icc a b, ∀ q ∈ Icc (-r) r, levelPath o e n g x+q • n ∈ typePatch y ρ) →
+            ‖R^2 • (∫ x in a..b, ∫ q in (-r)..r,
+              let p := levelPath o e n g x+q • n
+              carrier (t*R^3) (F p)*(w (c u+R • p)*boxCut p))‖≤
+              stripCost s r (b-a) 1 K (25*K)*A*t^(-((2:ℝ)/3)) := by
+  obtain ⟨c,_,_,hc,_⟩ := fixed_box_reduction hm hv hr
+  obtain ⟨ρ,J,hρ,_,cover,h⟩ := fixed_oscillation_cover
+  obtain ⟨K,hk,bound⟩ := original_strip_bound
+  refine ⟨c,ρ,K,J,hc,hρ,hk,cover,?_⟩
+  filter_upwards [h hm hv hr c hc] with u hu s R F pos y hy
+  obtain ⟨e,n,j,p⟩ := (hu pos).2 y hy
+  refine ⟨e,n,j,p,?_⟩
+  intro t a b r A δ w o g ht big hab pr ha hw seg inside
+  exact (bound hm hab pr ht big (hu pos).1 ha hw p seg inside).2
+
+end
