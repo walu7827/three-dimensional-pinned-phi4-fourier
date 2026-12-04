@@ -1,0 +1,32 @@
+[
+  {
+    "epsilon": 0.05,
+    "order": 96,
+    "solenoidal_input": 0.9124282761039113,
+    "commutator": 0.5176106003399465,
+    "exterior_velocity": 0.9544385426138188,
+    "static_rotation": 0.008772254953698155,
+    "signed_error": 8.345034067195806e-16,
+    "omitting_exterior": 0.9544385426138186
+  },
+  {
+    "epsilon": 0.2,
+    "order": 98,
+    "solenoidal_input": 0.8426676285286938,
+    "commutator": 0.42052105729504996,
+    "exterior_velocity": 0.869448504105188,
+    "static_rotation": 0.019925539237540184,
+    "signed_error": 3.875061100654037e-16,
+    "omitting_exterior": 0.869448504105188
+  },
+  {
+    "epsilon": 0.2,
+    "order": 116,
+    "solenoidal_input": 0.8426676285286931,
+    "commutator": 0.4205210572950524,
+    "exterior_velocity": 0.8694485041051866,
+    "static_rotation": 0.019925539237540674,
+    "signed_error": 4.937659552521496e-16,
+    "omitting_exterior": 0.8694485041051868
+  }
+]

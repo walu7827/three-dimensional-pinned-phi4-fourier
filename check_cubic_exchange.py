@@ -6,7 +6,7 @@ import numpy as np
 from check_layer_momentum_return import powers,model
 
 
-def run(e, nodes):
+def run(e, nodes, *, return_matrices=False):
     n=4
     x,w=np.polynomial.hermite.hermgauss(nodes);x*=np.sqrt(2);w*=np.exp(-e*x**4/4)
     link=np.exp(-.5*(x[:,None]-x)**2);cell=(x[None,:]**np.arange(13)[:,None]*w)@link
@@ -87,5 +87,7 @@ def run(e, nodes):
             assert abs(diff-paid)<2e-12
             ans.append(dict(z=z,full_heat=float(.5-b@np.linalg.solve(M,b)),exchange_removed=float(.5-b@y),diff=float(diff),algebra_error=float(abs(diff-paid))))
         return dict(rank=len(s),smallest_input_singular_value=float(s[-1]),heat=ans)
+    if return_matrices:
+        return T,p,j,b,U,i4,i6,A,AH
     return dict(epsilon=e,nodes=nodes,all_spectators=[v[2] for v in data],corrected=compare(A),uncorrected=compare(AH))
 if __name__=='__main__':print(json.dumps([run(.1,98),run(.24,100),run(.24,124)],indent=2))

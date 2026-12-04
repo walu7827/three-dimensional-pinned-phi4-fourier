@@ -1,0 +1,116 @@
+[
+  {
+    "n": 3,
+    "M": 2,
+    "epsilon": 0.5773502691896257,
+    "quadratic_coefficient": 0.7488611564205999,
+    "rows": [
+      {
+        "u": 0.001,
+        "pairing": 7.473583237370663e-07,
+        "relative_to_quadratic_jet": 0.9979931758101637
+      },
+      {
+        "u": 0.002,
+        "pairing": 2.98338127385373e-06,
+        "relative_to_quadratic_jet": 0.9959727675400035
+      },
+      {
+        "u": 0.1,
+        "pairing": 0.0056043174408693715,
+        "relative_to_quadratic_jet": 0.7483787071633998
+      },
+      {
+        "u": 1.5,
+        "pairing": -0.0003160302598851551,
+        "relative_to_quadratic_jet": -0.00018756199607634956
+      },
+      {
+        "u": 3,
+        "pairing": 1.966358285747545e-05,
+        "relative_to_quadratic_jet": 2.9175535691590493e-06
+      },
+      {
+        "u": 6,
+        "pairing": -7.836335225503339e-07,
+        "relative_to_quadratic_jet": -2.9067601733631052e-08
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "epsilon": 0.4472135954999579,
+    "quadratic_coefficient": 0.27337210765846304,
+    "rows": [
+      {
+        "u": 0.001,
+        "pairing": 2.728233736820958e-07,
+        "relative_to_quadratic_jet": 0.997992721418921
+      },
+      {
+        "u": 0.002,
+        "pairing": 1.0890827154925683e-06,
+        "relative_to_quadratic_jet": 0.995970954042257
+      },
+      {
+        "u": 0.1,
+        "pairing": 0.0020363060098452096,
+        "relative_to_quadratic_jet": 0.7448843363307805
+      },
+      {
+        "u": 2.5,
+        "pairing": 3.04945525317474e-06,
+        "relative_to_quadratic_jet": 1.7847937914629224e-06
+      },
+      {
+        "u": 5,
+        "pairing": -2.2675534106542346e-08,
+        "relative_to_quadratic_jet": -3.317900176542076e-09
+      },
+      {
+        "u": 10,
+        "pairing": -3.3284843414612235e-08,
+        "relative_to_quadratic_jet": -1.2175654531733208e-09
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "M": 4,
+    "epsilon": 0.37796447300922725,
+    "quadratic_coefficient": 0.17606298367702797,
+    "rows": [
+      {
+        "u": 0.001,
+        "pairing": 1.7570956239124666e-07,
+        "relative_to_quadratic_jet": 0.9979926428690449
+      },
+      {
+        "u": 0.002,
+        "pairing": 7.014142505447254e-07,
+        "relative_to_quadratic_jet": 0.9959706405853714
+      },
+      {
+        "u": 0.1,
+        "pairing": 0.001310411254706588,
+        "relative_to_quadratic_jet": 0.7442854979161444
+      },
+      {
+        "u": 3.5,
+        "pairing": -2.9507734027599063e-08,
+        "relative_to_quadratic_jet": -1.3681436973240238e-08
+      },
+      {
+        "u": 7,
+        "pairing": 3.030594631473384e-08,
+        "relative_to_quadratic_jet": 3.512883215902178e-09
+      },
+      {
+        "u": 14,
+        "pairing": 2.3117292377603623e-09,
+        "relative_to_quadratic_jet": 6.699044104003614e-11
+      }
+    ]
+  }
+]

@@ -263,3 +263,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND131_INTERFACE_HEAT.md", "claim": "对数厚度的薄层内可在逐板零宽删去两端由真实散度控制的传递。任意位置与动量旁观腿的四至六次顶点，在 n^(1+η) 以内只需保留带外母点和全带外最高系数。", "evidence": ["ROUND131_INTERFACE_HEAT.md (2983)–(2995)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND132_EXTERIOR_HEAT.md","claim":"在原热响应中估计单个薄层误差端及带外旁观腿的返回，区分逐板全时可删部分与仍待识别的跨面传递。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND132_EXTERIOR_HEAT.md", "claim": "在原四至六次返回中确定两个近面格点的反对称入射空间，允许任意两条带外位置或动量。修正入射的返回在真正零宽可删，未经修正的谐系数入射可删至 n^(2+η) 时间窗。", "evidence": ["ROUND132_EXTERIOR_HEAT.md (2996)–(3010)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND133_SYMMETRIC_RETURN.md","claim":"直接检验对称双站出生与带外原热返回在有限板零宽的传递，保持同浴净热和真实分阶。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND133_SYMMETRIC_RETURN.md", "claim": "在原四至六次顶点同时删去位置梯度输入和输出，逐板零宽热读数严格不变，任意三角时长的误差一致可控。该结论覆盖深处母点，并把对称双站的位置旁观化为显式带外速度、刚度交换差和静态转动。", "evidence": ["ROUND133_SYMMETRIC_RETURN.md (3011)–(3023)"]}
