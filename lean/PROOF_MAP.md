@@ -347,3 +347,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 代回 R1 式 (1)，对任意 $T>0$，面积 $D=M^2$，$J_T(Q)=\partial_d\mathbb E_d Q_T|_0/(DT)=\mathbb E_0 Q_T^2/(2DT)\in[0,1/2]$。它也等于 $1/2-D^{-1}\int_0^T(1-u/T)\langle\sigma,P_u\sigma\rangle_\mu\,du$。先前的终点伴随界同时适用。没有取无限时长、板尺寸或低温极限。原文第 20 行对一般多项式测试的主张强于本轮热源结果，特别是用于截面储能 $W_j$ 时仍须验证。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 216 个声明的公理审计。75 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `c8ed28f9ead5932cac21898cf43ada90cd53e28eed45a624efe8f4b11efd0832`。公理输出逐字一致，SHA-256 为 `211ca70ea2839a316fd3e1857fb9fe69e2b59e626e5fe192a2142e3a997dfd28`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 任意截面的守恒恒等式与平衡涨落比较
+
+- 当前目标是 [response.tex 第 40–68 行](../papers/three_dimensional_fourier/sections/response.tex)的原截面储能比较，以及 [R25 式 (228)](../ROUND25_POSITIVE_WIDTH.md)的真实板恒等式。
+- 本轮关口是带号浴热和截面体流之间的精确路径差，保留原键方向、两端各半的键能与两个端时刻。
+- [SectionStorage.lean](SlabHeat3D/SectionStorage.lean) 将势能对加权动量方向的导数与加权势能对实际速度的导数逐键比较。横向键和未跨测量面的法向键全部抵消，仅剩指定截面的原电流及其符号。
+- [PlaneHeatBalance.lean](SlabHeat3D/PlaneHeatBalance.lean) 从原积分方程证明每个内点的动能变化加内力功为零。两面剩余项恰为原净热，逐条轨道给出 $Q_T-Y_j(T)=W_j(X_T)-W_j(X_0)$。[MeanSectionCurrent.lean](SlabHeat3D/MeanSectionCurrent.lean) 对每个真实测量面取平均，验证层权重 $1/2-r/n$，得到 R25 式 (228) 及唯一的 $1/n$ 系数。该式在这里针对原相互作用板。
+- [PlaneFluctuation.lean](SlabHeat3D/PlaneFluctuation.lean) 证明 $|W_j|\le H/2$，在真实 Gibbs 律下验证平方可积，并给出有限偏置下原截面热的均值恒等式。以相同 Gibbs 均值中心化两端储能，归一化均方根差至多 $2\sqrt{\mathrm{Var}_\mu(W_j)}/\sqrt{2M^2 T}$。[StorageConvexity.lean](SlabHeat3D/StorageConvexity.lean) 证明原 Hamiltonian 与任意单坐标线性倾斜的强凸不等式，动量系数为一，位置系数为 $\nu^2$，均无尺寸损失。
+- 尚须在原 Gibbs 律下证明 $\mathrm{Var}_\mu(W_j)\le C(n+1)M^2$，并将零温差 Duhamel 公式用于终点储能。上述较粗的能量界只用于有限板可积性。强凸性本身没有在 Lean 中推出 Brascamp–Lieb 方差不等式。固定板 DC、跨板极限和⑥.7的累计漂移仍分别开放。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 230 个声明的公理审计。80 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `9c38497d4f5753e844c8d24535bd4f8084b5615526e99ed58605f5cc8f7c34cf`。公理输出逐字一致，SHA-256 为 `b7c1776abc47f427bc2d06cb531c5d5e6fab061ded4723abdace97b117f61cf6`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

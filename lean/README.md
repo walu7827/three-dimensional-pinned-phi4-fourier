@@ -50,4 +50,6 @@ lake env lean Audit.lean
 
 [真实传播热源](SlabHeat3D/PropagatedSource.lean)满足上述纯浴密度的平方可积配对条件。[四条原轨道的增量估计](SlabHeat3D/FlowIncrements.lean)给出比较后续热源在偏置和零偏置短窗上的漂移校正所需的路径控制。
 
-**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。任意截面的储能差、固定板直流及穿越时间极限分别有额外的证明义务。
+**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。截面储能的路径恒等式见下文，其尺寸一致误差、固定板直流及穿越时间极限分别有额外的证明义务。
+
+[截面储能恒等式](SlabHeat3D/PlaneHeatBalance.lean)在原轨道上逐条成立。[所有实际截面的平均](SlabHeat3D/MeanSectionCurrent.lean)恢复 R25 式 (228) 的线性层权重和完整法向体流。[平衡涨落比较](SlabHeat3D/PlaneFluctuation.lean)保留真实储能方差，尺寸一致的方差估计仍须证明。

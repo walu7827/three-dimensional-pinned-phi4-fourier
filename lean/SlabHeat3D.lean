@@ -42,3 +42,4 @@ import SlabHeat3D.FirstWindowDrift
 import SlabHeat3D.WeakWindow
 import SlabHeat3D.FlowIncrements
 import SlabHeat3D.PhysicalHeatResponse
+import SlabHeat3D.StorageConvexity

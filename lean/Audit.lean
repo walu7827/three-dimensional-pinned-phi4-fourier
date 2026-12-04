@@ -217,3 +217,17 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_heat_finite_bias
 #print axioms SlabHeat3D.physical_heat_correlation_derivative
 #print axioms SlabHeat3D.physical_net_heat_response
+#print axioms SlabHeat3D.plane_potential_current
+#print axioms SlabHeat3D.interior_site_heat_zero
+#print axioms SlabHeat3D.plane_weighted_site_heat
+#print axioms SlabHeat3D.physical_plane_storage_identity
+#print axioms SlabHeat3D.planeStorage_energy_bound
+#print axioms SlabHeat3D.planeStorage_gibbs_L2
+#print axioms SlabHeat3D.physical_plane_fluctuation_bound
+#print axioms SlabHeat3D.physical_plane_mean_balance
+#print axioms SlabHeat3D.normalized_plane_fluctuation
+#print axioms SlabHeat3D.average_plane_weight
+#print axioms SlabHeat3D.average_plane_storage
+#print axioms SlabHeat3D.physical_mean_section_storage
+#print axioms SlabHeat3D.physical_energy_strong_convexity
+#print axioms SlabHeat3D.tilted_energy_strong_convexity
