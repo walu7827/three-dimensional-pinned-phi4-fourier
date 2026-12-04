@@ -477,4 +477,57 @@ example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
   simp_rw [eq] at b
   exact b
 
+
+/-- A single far layer still acts on the normalized wave after a long free flight. -/
+example (V : ℕ → ℂ) (q : ℂ) (s m : ℕ) (flat : ∀ r,s≤r → r<s+m → V r=0) :
+    waveTail V q s (m+1)=(1+q*V (s+m),q*V (s+m)) := by
+  simp [waveTail,wave_tail_flat V q s m flat]
+
+/-- A same-side pair, with a whole return already included. -/
+example :
+    let i : Fin 11 := 1
+    let j : Fin 11 := 3
+    [pathLength i j 1 false false,pathLength i j 1 true false,
+      pathLength i j 1 false true,pathLength i j 1 true true]=[22,24,36,38] := by decide
+
+/-- At the center the two once-reflected lengths agree but both terms remain. -/
+example :
+    let i : Fin 11 := 5
+    [pathLength i i 0 false false,pathLength i i 0 true false,
+      pathLength i i 0 false true,pathLength i i 0 true true]=[0,10,10,20] := by decide
+
+/-- At either double root the two column contributions cancel without division. -/
+example (V : ℕ → ℂ) (b q : ℂ) (nz : q≠0) (edge : q^2=1) (R j : ℕ) :
+    columnFactor V b q R j false+columnFactor V b q R j true=0 := by
+  have h := split_scaled_column (contrastSymbol V q) V b q nz R j (fun _ _ => rfl)
+  rw [pow_mul,edge,one_pow,one_mul,sub_self,zero_mul] at h
+  exact h.symm
+
+/-- Check the physical synthesis against the original slit reconstruction,
+including the exact transverse phase, area, angular factor and both signs. -/
+example {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
+    {n M : ℕ} [NeZero M] (i j : Site n M) (J : ℕ) (t : ℝ) :
+    siteCircleReading hν hε hs i j J t=
+      ((2*Real.pi:ℝ):ℂ)⁻¹*((∑ k : Face M,faceCharacter k (i.2-j.2)*
+        (∫ θ in -Real.pi..Real.pi,
+          angularPathSum hν hε hs k j.1 i.1 J t θ 1+
+          angularPathSum hν hε hs k j.1 i.1 J t θ (-1)))/(M:ℂ)^2) := by
+  rw [site_path_identity,←angular_site_main_eq]
+  rfl
+
+/-- A diagonal direction varies the normal angle and both transverse angles
+at once. The constants must precede all sizes and derivative orders. -/
+example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ E r L : ℝ,0<E ∧ 0<r ∧ 0<L ∧ ∃ N : ℕ,
+    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+      (i j : Fin (n+1)) (θ x y : ℝ) (d : ℕ),
+      let f := angularAmplitude (cutMassContrast hν hε hs n M) (physicalMassSq hν hε hs n M)
+        (-1) i j 0 true false
+      ‖iteratedDeriv d (fun z : ℂ => f (θ+z) (x+z) (y+z)) 0‖≤d.factorial*pathBound L r 0/r^d := by
+  obtain ⟨E,_,r,L,ep,_,_,rp,lp,_,N,_,h⟩ := weighted_angular_paths hν hb
+  refine ⟨E,r,L,ep,rp,lp,N,?_⟩
+  intro n M inst hn ε hε he hs i j θ x y d
+  simpa only [mul_one] using (h n M hn ε hε he hs).2 i j 0 true false (-1) θ x y
+    (by simp) (1,1,1) (by simp [Prod.norm_def]) d
+
 end

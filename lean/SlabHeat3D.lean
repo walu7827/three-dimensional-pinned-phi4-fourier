@@ -68,3 +68,4 @@ import SlabHeat3D.JointMirrorContour
 import SlabHeat3D.HorizontalMirrorEdges
 import SlabHeat3D.WeightedCircleError
 import SlabHeat3D.RoundTripAngles
+import SlabHeat3D.AngularPathReading
