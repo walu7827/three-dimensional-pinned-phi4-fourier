@@ -1603,3 +1603,61 @@ example (hn : 0<n) {T : ℝ≥0} (ht : 0<T) :
   heat_variation_window hν hg he hn ht
 
 end
+
+section
+open scoped Interval
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "I" => Site n M
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "C₀" => hartreeProfile n M hν hg he hs
+local notation "μ₀" => preparedLaw n M ν g ε
+
+example (c : Field n M) (x y : Phase n M) :
+    fderiv ℝ (slabDrift ν g ε) x y=referenceDrift (hartreeMatrix ν g ε c) y+
+      (0,fun i => (-3*ε)*(x.1 i^2-c i)*y.1 i) :=
+  tangent_split ν g ε c x y
+
+-- The deepest input is still the position derivative of the nonlinear path.
+example (z : PreparedSample n M) (d b : I) {T : ℝ≥0} {s : ℝ} (ht : s∈Icc 0 (T:ℝ)) :
+    let a := actualRate hν hg he hs z
+    let Q := legStep (qpLeg U) a
+    let P := legStep (ppLeg U) a
+    let v := fun r i => qpLeg U r i b
+    momentumJ ν g ε s d b z=ppLeg U s d b+P v s d+P (Q v) s d+
+      P (Q (Q (fun r => (tangentPath hν hg he z b T r).1))) s d :=
+  momentum_iteration hν hg he hs z d b ht
+
+-- Check the order and both ports without using orderedChain on the right.
+example (z : PreparedSample n M) {s : ℝ} (ht : 0≤s) (b d : BathPort M) :
+    let q := fun r i => (microPath ν g ε 0 z r).1 i
+    secondInsertion U (actualRate hν hg he hs z) (heatSite b) s (heatSite d)=
+      (3*ε)^2*∑ i, ∑ j, ∫ r in {p : ℝ × ℝ | 0<p.1 ∧ p.1<p.2 ∧ p.2<s},
+        ppLeg U (s-r.2) (heatSite d) j*qpLeg U (r.2-r.1) j i*qpLeg U r.1 i (heatSite b)*
+          (q r.1 i^2-C₀ i)*(q r.2 j^2-C₀ j) :=
+  ordered_insertion U ε C₀ (actual_field_cont hν hg he z) ht b d
+
+example {s : ℝ} (ht : 0≤s) :
+    let f := fun z : PreparedSample n M =>
+      (∑ b : BathPort M, ∑ d : BathPort M, bathParity b*bathParity d*
+        (secondInsertion U (actualRate hν hg he hs z) (heatSite b) s (heatSite d))^2)/(2*(M:ℝ)^2)
+    Integrable f μ₀ ∧ (∫ z, f z ∂μ₀)=pairedGraph U ε (actualKernel ν g ε C₀) s :=
+  actual_square_integral hν hg he U C₀ ht
+
+example {s : ℝ} (ht : 0≤s) :
+    variationCorrelation n M ν g ε s=
+      (∫ z, otherPath hν hg he hs s z ∂μ₀)+
+      (actualGraph (n:=n) (M:=M) hν hg he hs s-referenceGraph (n:=n) (M:=M) hν hg he hs s)+
+      remainingGraph (n:=n) (M:=M) hν hg he hs s+orderedGraph U ε s :=
+  physical_graph_split hν hg he hs ht
+
+-- Sign of (7) in the original measured heat, with all other terms kept.
+example (hn : 0<n) {a b z : ℝ} (ha : 0<a) (hab : a≤b) (hz : 0<z) :
+    (∫ y in a..b, (y*Real.exp (-y))*
+      (deriv (fun d => ∫ w, recordQ ν g ε (y/z).toNNReal (microPath ν g ε d w) ∂μ₀) 0/
+        ((M:ℝ)^2*(y/z))))-
+    (∫ y in a..b, (y*Real.exp (-y))*(1/2-
+      (∫ s in Ioo 0 (y/z), (1-s/(y/z))*retainedCurve (n:=n) (M:=M) hν hg he hs s)))=
+    -orderedMiddle U ε z a b :=
+  heat_middle_cross hν hg he hs hn ha hab hz
+
+end

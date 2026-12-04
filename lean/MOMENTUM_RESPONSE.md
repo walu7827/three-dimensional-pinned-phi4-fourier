@@ -55,6 +55,6 @@ $$
 
 [逐对等式](SlabHeat3D/MomentumPair.lean)取 $f=p_d(s)^2$，故 $D^2f=2(J^2+p_d Z)$。终点中心化的常数在两端带号和中抵消。两个源原有系数 $1/4$，乘上二阶求导的 2 后得 $1/2$。最后按横截面积除一次。完整的展开核对在 [PhysicalStatementChecks](PhysicalStatementChecks.lean) 末尾。
 
-## 下一步接回式 (6)
+## 式 (6) 与中窗
 
-在自洽 Hartree 条件下，要把 $DB(X)Y$ 相对于参考漂移的差写成 $-3\epsilon(q_i^2-c_i)Y_i^q$，代入同一条 $Y$ 的传播公式两次，核对 [orderedChain](SlabHeat3D/OrderedPair.lean) 的输出、输入顺序及有序时间积分。还须保留更深返回和 $pZ$，处理两条链乘积的真实期望与[同浴参考期望](REFERENCE_RECORD.md)之差及其余配对。上面的指数界只保证固定窗可积，不能推出穿越尺度上的余项趋零。至⑥.6 的其余依赖和⑥.7 累计漂移保持开放。
+[真实切向迭代](ORDERED_INSERTION.md)已在自洽 Hartree 条件下把两次插入代回 (5)，保留三次及以上回返、全部交叉项和 $pZ$。只删去参考图中的 (7) 时，原净热响应的中窗变化趋零。上述固定窗指数界没有给出其余项在穿越尺度上的极限。至⑥.6 的其余依赖和⑥.7 累计漂移保持开放。

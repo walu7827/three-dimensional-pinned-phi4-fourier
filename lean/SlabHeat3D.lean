@@ -88,3 +88,4 @@ import SlabHeat3D.DriveGraph
 import SlabHeat3D.NativeReturn
 import SlabHeat3D.GibbsReweight
 import SlabHeat3D.MomentumWindow
+import SlabHeat3D.CrossExtraction
