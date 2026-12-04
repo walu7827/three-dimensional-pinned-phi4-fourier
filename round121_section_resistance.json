@@ -1,0 +1,270 @@
+[
+  {
+    "n": 6,
+    "eps": 0.2,
+    "M": 1,
+    "order": 96,
+    "cubic_channels": true,
+    "dc_diagnostics": [
+      4.4038575824678285e-15,
+      0.0,
+      4.589434923524851e-13,
+      1.2212453270876722e-14
+    ],
+    "dimension": 163,
+    "cuts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "variance": 0.04879883037004347,
+    "dual_weights": [
+      4.716685146336078,
+      5.52946207089188,
+      5.5294620708918805,
+      4.7166851463360775
+    ],
+    "force_norm": 6.056593336291083,
+    "outer_storage_norm": 0.9391476012320277,
+    "galerkin_dc": 0.1287121716560789,
+    "max_error": 1.0781005564650321e-11,
+    "rows": [
+      {
+        "z": 0.002,
+        "common_current": 0.12751712463929893,
+        "force_memory": 7.8010993887039035,
+        "normalized_static_term": 0.04098458886891183,
+        "projected_face_increment": 1.4274635351529952e-07
+      },
+      {
+        "z": 0.02,
+        "common_current": 0.121963619689543,
+        "force_memory": 7.789320408157981,
+        "normalized_static_term": 0.40984588868911825,
+        "projected_face_increment": 1.6554256303313863e-05
+      },
+      {
+        "z": 0.1,
+        "common_current": 0.11051864230784263,
+        "force_memory": 6.999017794468873,
+        "normalized_static_term": 2.0492294434455913,
+        "projected_face_increment": 0.000495682542922038
+      }
+    ],
+    "spectral_readings": [
+      {
+        "halfwidth": 0.001,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 7.769925884497445
+      },
+      {
+        "halfwidth": 1e-05,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 7.769273084704852
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "eps": 0.2,
+    "M": 1,
+    "order": 128,
+    "cubic_channels": true,
+    "dc_diagnostics": [
+      5.536466390059935e-15,
+      1.887379141862766e-15,
+      5.485871137490373e-14,
+      2.55351295663786e-14
+    ],
+    "dimension": 163,
+    "cuts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "variance": 0.04879883037004349,
+    "dual_weights": [
+      4.716685146336075,
+      5.529462070891877,
+      5.529462070891877,
+      4.716685146336076
+    ],
+    "force_norm": 6.056593336291082,
+    "outer_storage_norm": 0.9391476012320247,
+    "galerkin_dc": 0.12871217165607884,
+    "max_error": 2.358432786555921e-11,
+    "rows": [
+      {
+        "z": 0.002,
+        "common_current": 0.12751712463929785,
+        "force_memory": 7.8010993887037055,
+        "normalized_static_term": 0.04098458886891181,
+        "projected_face_increment": 1.4274635312672146e-07
+      },
+      {
+        "z": 0.02,
+        "common_current": 0.12196361968954353,
+        "force_memory": 7.789320408157934,
+        "normalized_static_term": 0.4098458886891181,
+        "projected_face_increment": 1.6554256303369375e-05
+      },
+      {
+        "z": 0.1,
+        "common_current": 0.11051864230784343,
+        "force_memory": 6.999017794468915,
+        "normalized_static_term": 2.0492294434455904,
+        "projected_face_increment": 0.0004956825429218159
+      }
+    ],
+    "spectral_readings": [
+      {
+        "halfwidth": 0.001,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 7.769925884497193
+      },
+      {
+        "halfwidth": 1e-05,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 7.769273084704592
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "eps": 0.35,
+    "M": 1,
+    "order": 144,
+    "cubic_channels": true,
+    "dc_diagnostics": [
+      5.305265615318855e-15,
+      1.1407541578023483e-14,
+      1.321484565431616e-13,
+      2.930988785010413e-14
+    ],
+    "dimension": 263,
+    "cuts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "variance": 0.029700110738236904,
+    "dual_weights": [
+      4.959421801917291,
+      5.856624507484679,
+      6.018907755475757,
+      6.018907755475757,
+      5.856624507484679,
+      4.959421801917292
+    ],
+    "force_norm": 6.4838768737315,
+    "outer_storage_norm": 0.9320735894164474,
+    "galerkin_dc": 0.12376766548720852,
+    "max_error": 6.165282908833176e-11,
+    "rows": [
+      {
+        "z": 0.002,
+        "common_current": 0.1227733058249624,
+        "force_memory": 8.077753233738044,
+        "normalized_static_term": 0.06733981625951091,
+        "projected_face_increment": 1.7327704010527967e-07
+      },
+      {
+        "z": 0.02,
+        "common_current": 0.11573314310971662,
+        "force_memory": 7.967169034755543,
+        "normalized_static_term": 0.6733981625951091,
+        "projected_face_increment": 4.559977040896612e-05
+      },
+      {
+        "z": 0.1,
+        "common_current": 0.09488270262659446,
+        "force_memory": 7.172337982658668,
+        "normalized_static_term": 3.3669908129755455,
+        "projected_face_increment": 0.0014623450000667004
+      }
+    ],
+    "spectral_readings": [
+      {
+        "halfwidth": 0.001,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 8.079804225026754
+      },
+      {
+        "halfwidth": 1e-05,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 8.079654713549662
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "eps": 0.2,
+    "M": 1,
+    "order": 128,
+    "cubic_channels": false,
+    "dc_diagnostics": [
+      1.919969121664787e-11,
+      1.3947718469103651e-08,
+      0.0009131565494222955,
+      0.8998558774995266
+    ],
+    "dimension": 114,
+    "cuts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "variance": 0.04879883037004349,
+    "dual_weights": [
+      4.716685146336075,
+      5.529462070891877,
+      5.529462070891877,
+      4.716685146336076
+    ],
+    "force_norm": 6.056593336291069,
+    "outer_storage_norm": 0.9391476012320266,
+    "galerkin_dc": 5.3519179754601964e-08,
+    "max_error": 0.8998558774995266,
+    "rows": [
+      {
+        "z": 0.002,
+        "common_current": 0.014966353316948833,
+        "force_memory": 66.77555908228868,
+        "normalized_static_term": 0.04098458886891181,
+        "projected_face_increment": 0.0002513838020216097
+      },
+      {
+        "z": 0.02,
+        "common_current": 0.06964613292675939,
+        "force_memory": 13.94845310045296,
+        "normalized_static_term": 0.4098458886891181,
+        "projected_face_increment": 0.0005837884556318951
+      },
+      {
+        "z": 0.1,
+        "common_current": 0.09740371589021324,
+        "force_memory": 8.217319331008943,
+        "normalized_static_term": 2.0492294434455904,
+        "projected_face_increment": 0.0008216027342649035
+      }
+    ],
+    "spectral_readings": [
+      {
+        "halfwidth": 0.001,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 190.44134891770847
+      },
+      {
+        "halfwidth": 1e-05,
+        "poisson_smoothing": 1e-09,
+        "pi_times_interval_density": 5125.920333798928
+      }
+    ]
+  }
+]

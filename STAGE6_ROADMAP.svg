@@ -26,6 +26,6 @@ text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;f
 <text x="747" y="260" class="ref">R113–R114　·　混合项已有界</text></g>
 <path d="M887 282v28" stroke="#648079" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="38" y="318" width="1003" height="86" rx="12" fill="#fff1d0" stroke="#c1994c" stroke-width="1.4"/>
-<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R120 已控制全部内部转动的额外校正，两个截面可独立读取其首项</text>
-<text x="57" y="380" font-size="21" font-weight="600">仍需证明剩余传播从穿板频宽降到逐板零频时，热流读数的变化趋于零。</text>
+<text x="57" y="346" font-size="15" font-weight="700" fill="#7b5012">04　开放　·　R121 从内截面提取一个通量，已确定一段收缩频宽上的电阻力谱</text>
+<text x="57" y="380" font-size="21" font-weight="600">继续缩到每块板的零频时，力谱的平均密度是否仍给出同一个电阻？</text>
 </svg>
