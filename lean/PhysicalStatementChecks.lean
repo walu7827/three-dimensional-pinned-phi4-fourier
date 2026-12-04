@@ -1327,4 +1327,65 @@ example {ν δ B A D : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) 
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb hz.le) np.le)
     hz signedPorts (signed_ports_bound M)
 
+-- Read the two propagators and the signed lag covariance directly from
+-- the finite slab. The tuple order is (i,i',j,j',sender,receiver).
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (hs : 3*ε<ν^4) (u : ℝ) (i k j l : Site n M) (p o : BathPort M) (r t s v : ℝ) :
+    let U := hartreeEnergyRoot n M hν hg hε hs
+    let K := physicalHartree n M hν hg hε hs
+    let R := fun a (b : Site n M) => hartreeState U U⁻¹ a (0,Pi.single b 1)
+    let H := fun (a : ℝ) (b c : Site n M) =>
+      if a<0 then (hartreeState U U⁻¹ (-a) (K⁻¹.col b,0)).1 c
+      else (hartreeState U U⁻¹ a (K⁻¹.col c,0)).1 b
+    let F := fun a b (c d : Site n M) =>
+      (R (u-b) d).2 (heatSite o)*(R (b-a) c).1 d*(R a (heatSite p)).1 c
+    orderedTerm U (i,k,j,l,p,o) u r t s v=
+      (if p.1 then -1 else 1)*(if o.1 then -1 else 1)*
+        F r t i j*F s v k l*H (r-v) i l ^ 2*H (t-s) j k ^ 2 := by
+  intro U K R H F
+  have eq (x : ℝ) (b c : Site n M) : lagCov U x b c=H x b c := native_lag_cov hν hg hε hs x b c
+  simp only [orderedTerm,eq]
+  rfl
+
+-- No lag cutoff in the original two open time triangles.
+example {ν δ B A : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) :
+    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M], 1≤n → (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (z : ℝ), 0<z →
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      let G := fun u => 4*(3*ε)^4/(2*(M:ℝ)^2) *
+        ∑ w : PairIndex n M, ∫ p in {q : ℝ × ℝ × ℝ × ℝ |
+          0<q.1 ∧ q.1<q.2.1 ∧ q.2.1<u ∧ 0<q.2.2.1 ∧ q.2.2.1<q.2.2.2 ∧ q.2.2.2<u},
+          orderedTerm U w u p.1 p.2.1 p.2.2.1 p.2.2.2
+      |∫ y in z*δ*n..z*B*n, y*Real.exp (-y)*
+        (∫ u in Ioo 0 (y/z), (1-u/(y/z))*G u)|≤
+          C*(ε^4*((n:ℝ)+1)*(n:ℝ)^((5:ℝ)/6)) := by
+  obtain ⟨E,C,p,k,q,h⟩ := ordered_decay hν hd hb ha
+  exact ⟨E,C,p,k,q,fun n M _ hn a ε e f s z t => (h n M hn a ε e f s z t).1⟩
+
+-- Round 3 (21) with the closed cutoff, even when b/z exceeds L.
+example {n M : ℕ} [NeZero M] {ν g ε a b z L : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (hs : 3*ε<ν^4) (ha : 0<a) (hab : a≤b) (hz : 0<z) (hl : 0≤L) :
+    let U := hartreeEnergyRoot n M hν hg hε hs
+    ‖restrictedMiddle U ε (lagCut (Icc (-L) L ×ˢ Icc (-L) L)) z a b‖≤
+      (162*ε^4*((n:ℝ)+1)/(4*ν^4))*
+        (∫ x in -L..L, ∫ y in x..L, (y-x)*slabBubble U |x| * slabBubble U |y|) :=
+  (restricted_middle_bound hν hg hε hs ha hab hz hl (lag_square_measurable L)
+    (Or.inr (Set.Subset.refl _))).2
+
+open Filter in
+example {ν δ B A α ℓ : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B)
+    (ha : 0≤A) (hα : 0<α) (hℓ : 0<ℓ)
+    (M : ℕ → ℕ) [∀ n, NeZero (M n)] (ε : ℕ → ℝ)
+    (aspect : ∀ᶠ n in atTop, (Nat.cast n : ℝ)≤A*M n) (pos : ∀ᶠ n in atTop, 0≤ε n)
+    (scale : Tendsto (fun n => ε n ^ 2*n) atTop (nhds ℓ)) {η : ℝ} (tol : 0<η) :
+    ∀ᶠ n in atTop, ∃ (hε : 0≤ε n) (hs : 3*ε n<ν^4),
+      let U := hartreeEnergyRoot n (M n) hν (by norm_num : (0:ℝ)≤1) hε hs
+      let z := α*ε n ^ 2
+      |orderedMiddle U (ε n) z (z*δ*n) (z*B*n)|<η := by
+  filter_upwards [ordered_vanishes hν hd hb ha hα hℓ id M ε tendsto_id aspect pos scale tol]
+    with n h
+  obtain ⟨e,s,k⟩ := h
+  exact ⟨e,s,k.1⟩
+
 end

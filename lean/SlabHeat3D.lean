@@ -82,3 +82,4 @@ import SlabHeat3D.RidgeIntegral
 import SlabHeat3D.StationaryDecay
 import SlabHeat3D.BubbleTriangle
 import SlabHeat3D.MiddleCross
+import SlabHeat3D.OrderedDecay

@@ -1,6 +1,6 @@
 # 两端带号传播和四顶点配对的中窗界
 
-[第三轮式 (18)–(21)](../ROUND3_RECEIVER_PAIR.md) 中的两个延迟端面核、四格点收缩和时差坐标中的中窗积分已接到[原开板色散界](SLAB_DISPERSION.md)。最终声明是 [middle_cross_decay](SlabHeat3D/MiddleCross.lean)。从[首轮式 (7)](../ROUND1_CROSSING.md) 的两个有序单形到这里的积分等式仍待验证。下文的 \(U\) 是实际板上自洽刚度的能量坐标正根，所有 Lean 名称均在 SlabHeat3D 下。
+[第三轮式 (18)–(21)](../ROUND3_RECEIVER_PAIR.md) 中的两个延迟端面核、四格点收缩和时差坐标中的中窗积分已接到[原开板色散界](SLAB_DISPERSION.md)。时差坐标中的声明是 [middle_cross_decay](SlabHeat3D/MiddleCross.lean)。从[首轮式 (7)](../ROUND1_CROSSING.md) 的两个有序单形到这里的积分等式已在[原时间域证明](ORDERED_CROSS.md)中验证。下文的 \(U\) 是实际板上自洽刚度的能量坐标正根，所有 Lean 名称均在 SlabHeat3D 下。
 
 ## 延迟端面核
 
@@ -52,13 +52,8 @@
 \]
 此有限板界对 \(\nu>0,g\ge0,\epsilon\ge0,3\epsilon<\nu^4,L\ge0\) 成立，两端摩擦为一。再取 **键系数 \(g=1\)**，固定 \(\nu,A,B,D\)，先选耦合阈值和常数。对 \(1\le n\le AM,\ M>0,\ \epsilon\) 在阈值内、\(\epsilon^2n\le D,\ 0\le L\le Bn\)，上式至多 \(C n^{-1/6}\)。[物理命题核对](PhysicalStatementChecks.lean) 专取 \(a_0=z\delta n,b_0=zBn,L=Bn\)，展开嵌套积分、左右符号选择和 \(4(3\epsilon)^4/(2M^2)\)。
 
-## 还需证明的等式
+## 接回原式
 
-下一步从首轮 (6) 的两条传播链展开两面符号和，逐项对回 (7)。将首轮的总时间另记为 \(u\)，以免与延迟 \(s\) 混用。待验证的逆变换为
-\[
- r_1=e+r,\quad r'_1=e+s,\quad
- r_2=e+r+y-d,\quad r'_2=e+s+d-x,\quad u=e+c+h .
-\]
-由此应在原有序域证明分片保测、边界处理、截断去除和积分重排。核对系数的数值恒等式尚未证明高斯配对重数及该项在真实变分展开中的来源。[第四轮式 (27)](../ROUND4_REFLECTED_PROPAGATION.md) 对原图的结论仍待接合。
+[原有序时间域上的证明](ORDERED_CROSS.md)已将上述估计代回首轮 (7) 的两个时间单形，证明了第四轮 (27) 对该积分的结论。仍需由原变分和高斯矩识别配对及重数。
 
 本估计直接在时间域处理窗权。第三轮 (17) 的概率测度公式、由它导出的频率混合表示及原文能量积分等式仍需单独核对。真实非线性差、其他配对和后续输运结论没有由此推出。⑥.7 累计漂移保持开放。

@@ -7,7 +7,7 @@
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
 | 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（原净热有限记录恒等式及终点伴随界均已验证） | 原微观轨道、Gibbs 定态性、路径反演、对称浴热、双侧温差导数及完整有限时长公式见 [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean)、[SourceCorrelation.lean](SlabHeat3D/SourceCorrelation.lean) 和 [EndpointAdjoint.lean](SlabHeat3D/EndpointAdjoint.lean)。适用范围为任一固定正时长和正面积的有限板。 |
-| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。[横向周期化](TRANSVERSE_IMAGES.md)把 (26) 归到固定有限个连续三维积分的色散。[常振幅归约](SCALAR_DISPERSION.md)进一步缩到单符号、有界速度及单侧质量邻域。[式 (26)](SLAB_DISPERSION.md)已在原开板上证明。[带号四顶点收缩](SIGNED_CROSS.md)已在时差坐标中得到中窗衰减，原时间域识别仍开放。穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
+| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。[横向周期化](TRANSVERSE_IMAGES.md)把 (26) 归到固定有限个连续三维积分的色散。[常振幅归约](SCALAR_DISPERSION.md)进一步缩到单符号、有界速度及单侧质量邻域。[式 (26)](SLAB_DISPERSION.md)已在原开板上证明。[带号四顶点收缩](SIGNED_CROSS.md)和[原有序域](ORDERED_CROSS.md)已证明首轮 (7) 的中窗衰减，原变分中的配对来源仍开放。穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
 | ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落。储能误差已闭合。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | [原截面响应与涨落](SlabHeat3D/UniformPlaneResponse.lean)均已验证。[任意穿越次数增长的时窗](SlabHeat3D/TransitPlaneReadings.lean)上，原截面响应和未开方二阶矩对浴热读数的最大误差趋零。浴热到指定动理学电导的识别仍开放。 |
@@ -1005,3 +1005,22 @@ $\int_0^s\sum_i\|X_i U_r f\|_\mu^2\,dr\le\|f\|_\mu^2/2$
 **本地验证。** 两份 Lean 4.29.0 检出各完成 4019 项构建任务，通过 117 个物理命题和 1 个端面温度算例，各核对 13 个锁定 Git 依赖。按前述路径与 SHA-256 规则，464 项输入逐字相同，合并摘要为 `ee5180022020911cb3311cc8c51c442f38c7b81b21f8bdde5fad77cbd0415ffa`。460 个包对象逐字相同，摘要为 `e662cadab4ec70763b8889059b326058f10b60fada246c71a2261803227e2e74`。物理命题和端面算例文件的 SHA-256 分别为 `6ffe722bc36885611896515e9a351d469e9a8d514a278fd6aa5a19f12e96f261` 与 `1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。
 
 逐项输出复用已核对摘要的前 1438 项。原有 438 个模块源码和对象均未变化，聚合入口和审计清单仅追加。两处对新增 80 项运行 `#print axioms`，输出摘要均为 `67c65130b86f1fa694c5defb76b0174634debd4135fac10d1c71985240fd9778`。合并逐项输出摘要为 `55bf307dc24b44f44426e0fea9bc449f0253d55db64d2a6b959cfab129d047b3`。两处在最终包上重新遍历全部 1518 项传递依赖，只见 `propext`、`Classical.choice`、`Quot.sound`。发布检出用 leanchecker 分三组重放 21 个新增模块，逐个核对模块名，三组均正常退出。未运行托管 CI。
+
+### 原有序时间域和交叉图
+
+- 总目标为原三维板至⑥.6 的形式化，⑥.7 累计漂移保持开放。
+- 原关口是首轮式 (7) 的实际带号积分。要证明它等于已受控的时差积分。
+- 展开两端符号和，逐坐标平移或反射，核对有序域、窗权和积分次序。
+- 调用 middle_cross_decay，阈值与常数先于尺寸和弱耦合。仍须核对高斯配对在原展开中的来源。
+- 这里需要精确等式，有限轨道抽样不能判定保测或重数。
+- 已把两级界代回首轮式 (7) 的原实数积分，并证明对所有可测时差截取一致消失。
+
+**来源与正确性。** [原有序域证明与文件对照](ORDERED_CROSS.md)对应首轮 (6)–(7)、第三轮 (21)–(22) 和第四轮 (27)。SlabHeat3D 的 orderedGraph 按原实坐标定义，含两条独立有序单形、共用的端口对、负时差转置和一份面积分母。pair_at_times 核对完整格点和，clock_preserving 以逐坐标平移、反射和交换证明五维推前测度不变，clock_domain 与 clock_pullback 核对开域及窗权。term_integrable、record_integrable 和 original_middle_bound 分别验证内部时间、记录内时间和外层平均的可积性。original_middle_eq 将原中窗逐值接回已证的时差积分。
+
+**主线价值。** restricted_middle_bound 保留第三轮 (21) 的闭截取，即使截取半径小于最长记录也成立。restricted_moments 给出 (22)。取两端原符号、单位摩擦和单位键系数，ordered_decay 在首轮 (7) 的完整积分上证明第四轮 (27) 的两级界。第一常数在动力学厚度上界之前选定。ordered_vanishes 由正有限厚度极限本身推出弱耦合条件最终成立，并对每个误差给出所有可测截取共用的尾段。这里取模前已对格点求和。没有给各格点项分别取模后的同阶估计。
+
+**下一处接合。** 从首轮 (5) 平方中两条 (6) 的乘积出发，核对同浴高斯四个中心平方的联合矩、两个交叉泡的重数和原协方差，同时保留其他配对。原链的初始动量二阶变分、真实期望与谐参考的差、深层返回仍需证明。独立的第三轮 (17) 以及筛选通道识别仍开放。单图消失没有关闭完整穿越极限、后续至⑥.6 的依赖或⑥.7 累计漂移。
+
+**本地验证。** 两份 Lean 4.29.0 检出各完成 4034 项构建任务，通过 121 个物理命题和 1 个端面温度算例，各核对 13 个锁定 Git 依赖。新增核对最初未展开局部协方差记号，极限算例的板厚也有类型推断错误。显式调用 native_lag_cov 和自然数转实数后，两处完整重跑均无诊断。按前述路径与 SHA-256 规则，479 项输入逐字相同，合并摘要为 `8301fe07b746a6b11ccd59b99c3f2b36ee1dccc2bda41e598d26c62cd4cf9cbc`。475 个包对象逐字相同，摘要为 `644db5aa56b7beab5062238b27d33a7c53e40f75aedcb06247ff0e9277d5a53e`。物理命题和端面算例文件的 SHA-256 分别为 `c59bf9489b9237f5c8c54bc6d13dc044ef277a9e6049ad15f349eab16fd5c9c2` 与 `1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`。
+
+逐项输出复用已核对摘要的前 1518 项。原有 459 个模块源码和对象均未变化，聚合入口和审计清单仅追加。两处对新增 57 项运行 `#print axioms`，输出摘要均为 `fb990f0f75cfcfa4ba15cfb5894b4e1f9636c6e67bd3fd25b0e3b4b50def7f1e`。合并逐项输出摘要为 `3737edc92fb0dd9146189da3d7db564c30a6c0c06aca7d3511f2424f4420a763`。两处在最终包上重新遍历全部 1575 项传递依赖，只见 `propext`、`Classical.choice`、`Quot.sound`。发布检出用 leanchecker 分两组重放最终的 15 个新增模块，逐个核对模块名，两组均正常退出。未运行托管 CI。
