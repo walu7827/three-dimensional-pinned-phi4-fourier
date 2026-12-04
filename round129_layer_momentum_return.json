@@ -1,0 +1,179 @@
+[
+  {
+    "layers": 3,
+    "epsilon": 0.25,
+    "order": 70,
+    "values": [
+      {
+        "depth": 0,
+        "dimension": 609,
+        "rows": [
+          {
+            "width": 0.0,
+            "full_heat": 0.1225873441666473,
+            "reduced_heat": 0.12258698604349283,
+            "pairing_change": -3.5812315451751737e-07,
+            "last_shell_momentum_also_removed_change": -5.019709694052671e-06,
+            "first": 1.6572515667998776e-06,
+            "first_error": -2.015374721317395e-06,
+            "pure_six_error": 3.475539266072894e-13
+          },
+          {
+            "width": 0.08,
+            "full_heat": 0.13272315514919525,
+            "reduced_heat": 0.13272303603476632,
+            "pairing_change": -1.1911442888312193e-07,
+            "last_shell_momentum_also_removed_change": -3.1286802613343634e-06,
+            "first": 1.2622623775043573e-06,
+            "first_error": -1.3813768063874792e-06,
+            "pure_six_error": 3.832336411341492e-13
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "dimension": 609,
+        "rows": [
+          {
+            "width": 0.0,
+            "full_heat": 0.1225873441666473,
+            "reduced_heat": 0.12257445634709485,
+            "pairing_change": -1.288781955245125e-05,
+            "last_shell_momentum_also_removed_change": 9.778527398695395e-06,
+            "first": -9.859582620021008e-06,
+            "first_error": -3.0282369324302426e-06,
+            "pure_six_error": 7.346196794730557e-13
+          },
+          {
+            "width": 0.08,
+            "full_heat": 0.13272315514919525,
+            "reduced_heat": 0.13271478264504627,
+            "pairing_change": -8.372504148973713e-06,
+            "last_shell_momentum_also_removed_change": 6.569635183130269e-06,
+            "first": -6.628074687891629e-06,
+            "first_error": -1.744429461082084e-06,
+            "pure_six_error": 6.224392712134066e-13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "layers": 3,
+    "epsilon": 0.25,
+    "order": 94,
+    "values": [
+      {
+        "depth": 0,
+        "dimension": 609,
+        "rows": [
+          {
+            "width": 0.0,
+            "full_heat": 0.12258734416622785,
+            "reduced_heat": 0.12258698604285623,
+            "pairing_change": -3.581233715827998e-07,
+            "last_shell_momentum_also_removed_change": -5.019708956776505e-06,
+            "first": 1.6572513874996012e-06,
+            "first_error": -2.015374759082401e-06,
+            "pure_six_error": 4.546584869659018e-16
+          },
+          {
+            "width": 0.08,
+            "full_heat": 0.13272315514885735,
+            "reduced_heat": 0.1327230360342555,
+            "pairing_change": -1.1911460186805857e-07,
+            "last_shell_momentum_also_removed_change": -3.128679577755359e-06,
+            "first": 1.2622622305522758e-06,
+            "first_error": -1.3813768324203344e-06,
+            "pure_six_error": 6.552456297546135e-17
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "dimension": 609,
+        "rows": [
+          {
+            "width": 0.0,
+            "full_heat": 0.12258734416622785,
+            "reduced_heat": 0.12257445634678299,
+            "pairing_change": -1.288781944478216e-05,
+            "last_shell_momentum_also_removed_change": 9.778527875532474e-06,
+            "first": -9.859582759130545e-06,
+            "first_error": -3.028236685651615e-06,
+            "pure_six_error": 2.889940890760112e-16
+          },
+          {
+            "width": 0.08,
+            "full_heat": 0.13272315514885735,
+            "reduced_heat": 0.13271478264475195,
+            "pairing_change": -8.372504105403647e-06,
+            "last_shell_momentum_also_removed_change": 6.569635670094445e-06,
+            "first": -6.628074795164408e-06,
+            "first_error": -1.7444293102392398e-06,
+            "pure_six_error": 5.475534373242281e-16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "layers": 4,
+    "epsilon": 0.35,
+    "order": 90,
+    "values": [
+      {
+        "depth": 0,
+        "dimension": 2082,
+        "rows": [
+          {
+            "width": 0.0,
+            "full_heat": 0.11362438957233523,
+            "reduced_heat": 0.11361993634031564,
+            "pairing_change": -4.453232019626894e-06,
+            "last_shell_momentum_also_removed_change": -2.5557284095710294e-05,
+            "first": 2.3197692860923054e-06,
+            "first_error": -6.7730013057192e-06,
+            "pure_six_error": 2.869452180205567e-14
+          },
+          {
+            "width": 0.08,
+            "full_heat": 0.12164838383150789,
+            "reduced_heat": 0.12164676220484588,
+            "pairing_change": -1.6216266620277143e-06,
+            "last_shell_momentum_also_removed_change": -1.3069768237841716e-05,
+            "first": 2.1577611124009107e-06,
+            "first_error": -3.779387774428625e-06,
+            "pure_six_error": 4.8175111530470317e-14
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "dimension": 2082,
+        "rows": [
+          {
+            "width": 0.0,
+            "full_heat": 0.11362438957233523,
+            "reduced_heat": 0.11358205855003989,
+            "pairing_change": -4.233102229536182e-05,
+            "last_shell_momentum_also_removed_change": 3.490749200097659e-05,
+            "first": -2.771549164081652e-05,
+            "first_error": -1.4615530654545297e-05,
+            "pure_six_error": 1.0929047245108667e-13
+          },
+          {
+            "width": 0.08,
+            "full_heat": 0.12164838383150789,
+            "reduced_heat": 0.12162455646667752,
+            "pairing_change": -2.382736483040928e-05,
+            "last_shell_momentum_also_removed_change": 2.002332651034618e-05,
+            "first": -1.7364080688922698e-05,
+            "first_error": -6.46328414148658e-06,
+            "pure_six_error": 1.1018386520561009e-13
+          }
+        ]
+      }
+    ]
+  }
+]
