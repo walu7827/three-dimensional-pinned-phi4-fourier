@@ -7,7 +7,7 @@
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
 | 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（原净热有限记录恒等式及终点伴随界均已验证） | 原微观轨道、Gibbs 定态性、路径反演、对称浴热、双侧温差导数及完整有限时长公式见 [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean)、[SourceCorrelation.lean](SlabHeat3D/SourceCorrelation.lean) 和 [EndpointAdjoint.lean](SlabHeat3D/EndpointAdjoint.lean)。适用范围为任一固定正时长和正面积的有限板。 |
-| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
+| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
 | ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落。储能误差已闭合。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | [原截面响应与涨落](SlabHeat3D/UniformPlaneResponse.lean)均已验证。[任意穿越次数增长的时窗](SlabHeat3D/TransitPlaneReadings.lean)上，原截面响应和未开方二阶矩对浴热读数的最大误差趋零。浴热到指定动理学电导的识别仍开放。 |
@@ -432,4 +432,30 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 304 个声明的公理审计。107 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `b8820cb29d6276a96cf713bc03f805a23468d7c9f959dff3774e250103427b4c`。公理输出逐字一致，SHA-256 为 `610ad427191cb6bd7b0368034dc9eccccff29118d6b781029c62570aa38e452f`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
 
-本次截面结果还在两份检出分别执行了四项原物理命题核对。核对文件 SHA-256 为 `05d11ce111aecf06d6061f5f2b5ce4e4e704af3da7dd5c83ab0af4eb6d22e737`。发布检出的 Lean 内核另行重放终点导数、截面储能及增长记录三个模块，退出码为零。
+本次截面结果还在两份检出分别执行了五项原物理命题核对。核对文件 SHA-256 为 `05d11ce111aecf06d6061f5f2b5ce4e4e704af3da7dd5c83ab0af4eb6d22e737`。发布检出的 Lean 内核另行重放终点导数、截面储能及增长记录三个模块，退出码为零。
+
+取 $D=M^2$，$T=ns$，$B=\sqrt{n/D}\,\sigma$，$U_r f(x)=\mathbb E_x f(X_{nr})$。由[原转移期望的时间换元](SlabHeat3D/TransitTriangle.lean)，穿越单位下的三角公式为
+\[
+ J_{ns}(Q)=V_{ns}=\tfrac12-\int_0^s(1-r/s)\langle B,U_r B\rangle_\mu\,dr .
+\]
+公式对每块有限板、每个 $s>0$ 都成立。缩放同时作用于时间和两次出现的热源。
+
+[Gibbs 增长估计](SlabHeat3D/GibbsTemperate.lean)将光滑函数及其各阶导数的多项式增长控制化为原相互作用 Boltzmann 权重下的绝对可积性。[原生成元的分部积分](SlabHeat3D/GibbsGreen.lean)因此能直接使用未截断多项式。在 Gibbs 配对中 Hamilton 漂移的二次型为零，每个真实热浴只贡献该端面动量方向的一阶导数平方。具体地，$X_i=\sqrt n\,\partial_{p_i}$、$h_i=\eta_i p_i/(2\sqrt D)$ 时，
+\[
+ \langle f,-nL_0f\rangle_\mu=\sum_i\|X_i f\|_\mu^2,\qquad
+ \langle B,f\rangle_\mu=\sum_i\langle h_i,X_i f\rangle_\mu,\qquad
+ \sum_i\|h_i\|_\mu^2=\tfrac12 .
+\]
+[带号端面配对](SlabHeat3D/TransitSource.lean)保留两面及其符号。对 $2\langle B,f\rangle_\mu h_i-X_i f$ 求平方、积分并求和，直接给出[原热源的耗散界](SlabHeat3D/TransitSourceCost.lean)
+\[
+ 2\langle B,f\rangle_\mu^2\le\langle f,-nL_0f\rangle_\mu.
+\]
+适用对象为各阶导数具有多项式增长的光滑测试，包含非紧支撑多项式。通过固定某一阶的可积上界完成每次分部积分，中间常数可以依赖有限板。最后的系数 \(2\) 对尺寸、温差导数的观测时长及模型参数一致。独立命题核对直接以原截面储能作为非紧支撑测试。
+
+这里验证的是原微分表达式在上述测试上的耗散等式。论文中的传播耗散预算
+$\int_0^s\sum_i\|X_i U_r f\|_\mu^2\,dr\le\|f\|_\mu^2/2$
+还需要把真实转移期望与闭生成元及其耗散型接通。当前工作也未构造跨尺寸多项式校正 $p_n,z_n$，未证明 $V_{ns}$ 收敛至指定动理学电导。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 320 个声明的公理审计。112 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `0cc3bac2b65038a6b84c66d7f7594fdafda258fbe08a48b6b51e92e3af7ac067`。公理输出逐字一致，SHA-256 为 `8bddbf14b238b91812e16913373cd4312e15f320513c4b5329e299c0c300e0aa`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+两份检出分别用原物理量展开同一文件中的 7 个 Lean example，均通过。该文件 SHA-256 为 `f0239239a37aabebdb03f2b0a8fb7557a06100c8cd0ecb1536df70e39436d457`。公理审计在各自锁定的环境中分三组执行同一 Audit.lean 的全部声明，按源码顺序拼回，之前的 304 行输出保持逐字节一致。发布检出的五个新增模块另经 Lean 内核重放，退出码为零。

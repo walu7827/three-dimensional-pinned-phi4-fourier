@@ -63,4 +63,23 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
         (∫ w,planeStorage ν g ε j (microPath ν g ε 0 (x,w) u) ∂bathLaw M) ∂gibbs n M ν g ε) 0 :=
   physical_terminal_storage_response hν hg hε j T
 
+
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (j : Fin n) :
+    let W := planeStorage (M:=M) ν g ε j
+    let G := gibbs n M ν g ε
+    2*(∫ x,Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2*W x ∂G)^2 ≤
+      ∫ x,W x*(-(n:ℝ)*generator ν g ε 0 W x) ∂G :=
+  physical_transit_source_cost hν hg hε (planeStorage_temperate ν g ε j)
+
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (hn : 0<n) (s : ℝ≥0) (hs : 0<s) :
+    let T : ℝ≥0 := n*s
+    let J := deriv (fun d => ∫ z,recordQ ν g ε T (microPath ν g ε d z) ∂preparedLaw n M ν g ε) 0/
+      ((M:ℝ)^2*(T:ℝ))
+    let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
+    J=1/2-∫ r in (0:ℝ)..s,(1-r/(s:ℝ))*
+      (∫ x,B x*(∫ w,B (microPath ν g ε 0 (x,w) ((n:ℝ)*r)) ∂bathLaw M) ∂gibbs n M ν g ε) :=
+  (physical_transit_triangle hν hg hε hn (M:=M) hs).1
+
 end

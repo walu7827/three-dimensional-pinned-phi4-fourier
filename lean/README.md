@@ -67,3 +67,5 @@ lake env lean PhysicalStatementChecks.lean
  \le K(\nu,g)/\sqrt{s}.
 \]
 这里使用原二阶矩 \(F\)。即使尺寸、截面及非线性强度随序列改变，只要 \(s\to\infty\) 且最终 \(0\le\epsilon\le1\)，这个误差仍趋零。该定理保留每块板自己的 \(V_{ns}\)。它的极限是否等于预定动理学电导，仍须对原浴热另行证明。
+
+在穿越时间单位下，[原浴热的三角公式](SlabHeat3D/TransitTriangle.lean)使用 $B=\sqrt{n/M^2}\,\sigma$ 和真实时长 $nr$ 的转移期望。对原 Gibbs 板以及各阶导数至多按多项式增长的光滑测试 $f$，[端面源的耗散界](SlabHeat3D/TransitSourceCost.lean)给出 $2\langle B,f\rangle_\mu^2\le\langle f,-nL_0f\rangle_\mu$。这里包括未截断的多项式测试。对传播函数的耗散积分以及跨尺寸的碰撞算子识别尚未验证。

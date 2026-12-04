@@ -47,3 +47,5 @@ import SlabHeat3D.StorageGradient
 import SlabHeat3D.ReplicaMidpoint
 import SlabHeat3D.UniformPlaneStorage
 import SlabHeat3D.TransitPlaneReadings
+import SlabHeat3D.TransitTriangle
+import SlabHeat3D.TransitSourceCost
