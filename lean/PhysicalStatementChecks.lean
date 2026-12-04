@@ -1545,3 +1545,61 @@ example (F : PreparedSample n M → ℝ) :
   prep_transfer hν hg he hs F
 
 end
+
+section
+open scoped ContDiff
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+local notation "I" => Site n M
+local notation "μ₀" => preparedLaw n M ν g ε
+
+-- Differentiate the entire finite record, with the same bath at every initial point.
+example (T : ℝ≥0) (w : BathSample M) :
+    ContDiff ℝ ∞ (fun x : Phase n M => physicalRecord hν hg he T (x,w) 0) :=
+  initial_flow_smooth hν hg he T w
+
+example (T : ℝ≥0) (w : BathSample M) (b : I) (x : Phase n M) (t : Icc (0:ℝ) (T:ℝ)) :
+    let v : Phase n M := (0,Pi.single b 1)
+    let X := fun y => physicalRecord hν hg he T (y,w) 0
+    let Y := fun y => fderiv ℝ X y v
+    let Z := fderiv ℝ Y x v
+    let A := fun r => fderiv ℝ (slabDrift ν g ε) (microPath ν g ε 0 (x,w) r)
+    Y x t=v+(∫ r in (0:ℝ)..(t:ℝ), A r (extendRecord (Y x) r)) ∧
+    Z t=(∫ r in (0:ℝ)..(t:ℝ), A r (extendRecord Z r) -
+      (0,fun i => 6*ε*(microPath ν g ε 0 (x,w) r).1 i*
+        (extendRecord (Y x) r).1 i*(extendRecord (Y x) r).1 i)) :=
+  initial_variations hν hg he w (momentumDirection b) x t
+
+include hν hg he
+
+-- Use ordinary derivatives of a single initial momentum coordinate.
+example {t : ℝ} (ht : 0≤t) (d b : I) (z : PreparedSample n M) :
+    let f := fun u => (microPath ν g ε 0 ((z.1.1,Function.update z.1.2 b u),z.2) t).2 d
+    ContDiff ℝ ∞ f ∧ deriv f (z.1.2 b)=momentumJ ν g ε t d b z ∧
+      deriv (deriv f) (z.1.2 b)=momentumZ ν g ε t d b z :=
+  physical_momentum_slice hν hg he ht d b z
+
+example {t : ℝ} (ht : 0≤t) (d b : I) :
+    Integrable (fun z => momentumJ ν g ε t d b z^2) μ₀ ∧
+    Integrable (fun z => (microPath ν g ε 0 z t).2 d*momentumZ ν g ε t d b z) μ₀ :=
+  variation_moments hν hg he ht d b
+
+-- Round 1 (5) with both port labels, signs and the single transverse area exposed.
+example (hn : 0<n) {t : ℝ} (ht : 0≤t) :
+    (∫ x, sigma x.2*equilibriumTransition ν g ε t (fun y => sigma y.2) x
+      ∂gibbs n M ν g ε)/(M:ℝ)^2 =
+    (∑ b : BathPort M, ∑ d : BathPort M,
+      (if b.1 then (-1:ℝ) else 1)*(if d.1 then (-1:ℝ) else 1)*
+      (∫ z, (momentumJ ν g ε t (heatSite d) (heatSite b) z)^2+
+        (microPath ν g ε 0 z t).2 (heatSite d)*
+        momentumZ ν g ε t (heatSite d) (heatSite b) z ∂μ₀))/(2*(M:ℝ)^2) :=
+  transition_variation_identity hν hg he hn ht
+
+-- The derivative on the left varies the bath temperatures at fixed Gibbs preparation.
+example (hn : 0<n) {T : ℝ≥0} (ht : 0<T) :
+    let k := fun t => (1-t/(T:ℝ))*variationCorrelation n M ν g ε t
+    IntervalIntegrable k volume 0 T ∧
+    deriv (fun a => ∫ z, recordQ ν g ε T (microPath ν g ε a z) ∂μ₀) 0/((M:ℝ)^2*(T:ℝ)) =
+      1/2-(∫ t in (0:ℝ)..(T:ℝ), k t) :=
+  heat_variation_window hν hg he hn ht
+
+end
