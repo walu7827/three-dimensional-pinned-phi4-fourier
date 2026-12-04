@@ -1661,3 +1661,65 @@ example (hn : 0<n) {a b z : ℝ} (ha : 0<a) (hab : a≤b) (hz : 0<z) :
   heat_middle_cross hν hg he hs hn ha hab hz
 
 end
+
+section
+open scoped Interval
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+local notation "G" => gibbs n M ν g ε
+local notation "μ₀" => preparedLaw n M ν g ε
+local notation "H" => Lp ℂ 2 G
+
+-- On every subinterval both signs have the same variance cost, with no cutoff.
+example (p : Bool) (s t : ℝ≥0) (h : s≤t) :
+    ‖balanceVector (M:=M) hν hg he hn p t-balanceVector (M:=M) hν hg he hn p s‖^2=
+      (M:ℝ)^2*((t:ℝ)-s) :=
+  balance_distance hν hg he hn p s t h
+
+example (T : ℝ≥0) (w : ℝ → ℝ) (hw : MemLp w 2 (volume.restrict (Ioc 0 (T:ℝ)))) :
+    let Y := fun z : PreparedSample n M =>
+      ∫ u in Ioc 0 (T:ℝ), w u*sigma (microPath ν g ε 0 z u).2
+    MemLp Y 2 μ₀ ∧ (∫ z, Y z^2 ∂μ₀)≤(M:ℝ)^2*(∫ u in Ioc 0 (T:ℝ), w u^2) :=
+  weighted_path_source hν hg he hn (T:=T) (Subset.refl _) hw
+
+-- R12 (102) on the conditional transition, with the single factor M.
+example {a b : ℝ} (ha : 0≤a) {w : ℝ → ℝ} (hw : MemLp w 2 (volume.restrict (Ioc a b))) :
+    let Y := fun x : Phase n M => ∫ u in Ioc a b, w u*
+      (∫ ω, sigma (microPath ν g ε 0 (x,ω) u).2 ∂bathLaw M)
+    ∃ h : MemLp Y 2 G, ‖h.toLp Y‖≤(M:ℝ)*‖hw.toLp w‖ :=
+  weighted_source_norm hν hg he hn ha hw
+
+example {a b : ℝ} (ha : 0≤a) {w : ℝ → ℂ} (hw : MemLp w 2 (volume.restrict (Ioc a b))) :
+    let Y := fun x : Phase n M => ∫ u in Ioc a b,
+      (equilibriumTransition ν g ε u (fun y => sigma y.2) x:ℂ)*w u
+    MemLp Y 2 G ∧ (∫ x, ‖Y x‖^2 ∂G)≤(M:ℝ)^2*(∫ u in Ioc a b, ‖w u‖^2) :=
+  complex_weighted_source hν hg he hn ha hw
+
+-- Momentum reversal acts on the test. The pairing is complex bilinear.
+example {B : ℝ} (hb : 0≤B) {f : Phase n M → ℂ} (hf : MemLp f 2 G) :
+    let V := ((n:ℝ)+1)*(M:ℝ)^2
+    let k := fun r => ((n:ℝ)/V) • (∫ x, (equilibriumTransition ν g ε ((n:ℝ)*(B-r))
+      (fun y => sigma y.2) x:ℂ)*f (x.1,-x.2) ∂G)
+    Continuous k ∧ (∫ r in (0:ℝ)..B, ‖k r‖^2)≤
+      (n:ℝ)/((n:ℝ)+1)*((∫ x, ‖f x‖^2 ∂G)/V) :=
+  clock_pair_square hν hg he hn hf hb
+
+example {B : ℝ} (hb : 0≤B) {f : Phase n M → ℂ} (hf : MemLp f 2 G)
+    {u v : ℝ → ℂ} (hu : MemLp u 2 (volume.restrict (Ioc 0 B)))
+    (hv : MemLp v 2 (volume.restrict (Ioc 0 B))) :
+    let k := clockPair ν g ε B f
+    ‖(∫ r in (0:ℝ)..B, u r*k r)-(∫ r in (0:ℝ)..B, v r*k r)‖^2≤
+      (∫ r in (0:ℝ)..B, ‖u r-v r‖^2)*((∫ x, ‖f x‖^2 ∂G)/(((n:ℝ)+1)*(M:ℝ)^2)) :=
+  clock_weight_error hν hg he hn hb hf hu hv
+
+-- R24 (212), first inequality in the continuous representative of H¹.
+example {B : ℝ} (hb : 0≤B) {Z D : ℝ → H} (z : ContinuousOn Z (Icc 0 B))
+    (d : MemLp D 2 (volume.restrict (Ioc 0 B)))
+    (h : ∀ u v, 0≤u → u≤v → v≤B → (∫ r in u..v, D r)=Z v-Z u) :
+    let V := ((n:ℝ)+1)*(M:ℝ)^2
+    ‖∫ r in (0:ℝ)..B, ((n:ℝ)/V) • (∫ x,
+      (equilibriumTransition ν g ε ((n:ℝ)*(B-r)) (fun y => sigma y.2) x:ℂ)*
+        (Z r) (x.1,-x.2) ∂G)‖^2 ≤
+      2*(∫ r in (0:ℝ)..B, ‖Z r‖^2/V)+2*B^2*(∫ r in (0:ℝ)..B, ‖D r‖^2/V) :=
+  clock_test_bound hν hg he hn hb z d h
+
+end

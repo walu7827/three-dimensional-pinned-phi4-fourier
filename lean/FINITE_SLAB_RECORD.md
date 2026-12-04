@@ -11,6 +11,8 @@ $$
 $$
 该定理也覆盖端面温差 $|d|\le2$ 的生成元 $L_d$，初态仍为原 Gibbs 分布。以下时间平移只在零温差平衡过程上使用。[有限时窗的真实重启](SlabHeat3D/ThermalRestart.lean)、平衡过程的[状态分布与源配对](SlabHeat3D/SourceCorrelation.lean)、[原浴热的三角权公式](SlabHeat3D/TransitTriangle.lean)和[前缀与三角权估计](SlabHeat3D/TransitRecordCosts.lean)均有各自的 Lean 证明。
 
+[任意时间权的真实源估计](WEIGHTED_SOURCE.md)从同一热记录的子区间二阶矩出发，给出 R12 (102) 和 R24 (212) 第一式。下述固定测试的生成元公式还要接入 (212) 第二式的时间分部。
+
 ## 从初时导数到每个时刻
 
 [加权重启](SlabHeat3D/WeightedRestart.lean)、[相关函数的连续性](SlabHeat3D/StationaryTrialPair.lean)和[任意确定时刻的积分生成元公式](SlabHeat3D/TrialDynkin.lean)现均有 Lean 证明。下面给出推导，并指出机器证明使用的可积性论证。
