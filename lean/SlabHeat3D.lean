@@ -36,3 +36,4 @@ import SlabHeat3D.BiasedHeat
 import SlabHeat3D.TemperatureSource
 import SlabHeat3D.RestartEnergy
 import SlabHeat3D.ThermalEnergyTail
+import SlabHeat3D.ThermalResponse

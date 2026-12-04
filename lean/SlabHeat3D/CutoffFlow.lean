@@ -9,10 +9,13 @@ open scoped ContDiff NNReal
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-private theorem record_stability {b : E → E} {K : ℝ≥0} (hK : 0 < (K:ℝ))
-    (hb : LipschitzWith K b) {w v X Y : ℝ → E} (hw : Continuous w) (hv : Continuous v)
+/-- Comparing additive records only requires a drift bound between their two
+current states, at each time. This also applies before any spatial truncation. -/
+theorem record_stability_on_paths {b : E → E} {K : ℝ≥0} (hK : 0 < (K:ℝ))
+    (hb : Continuous b) {w v X Y : ℝ → E} (hw : Continuous w) (hv : Continuous v)
     {x y : E} {T D : ℝ} (hX : IsRecord b w x T X) (hY : IsRecord b v y T Y)
     (hd : ∀ u ∈ Icc 0 T, ‖(w u - w 0) - (v u - v 0)‖ ≤ D)
+    (hpair : ∀ u ∈ Icc 0 T, dist (b (X u)) (b (Y u)) ≤ (K:ℝ)*dist (X u) (Y u))
     {t : ℝ} (ht : t ∈ Icc 0 T) :
     dist (X t) (Y t) ≤ (dist x y + D) * Real.exp ((K:ℝ)*t) := by
   let Z := fun u => (w u - w 0) - (v u - v 0)
@@ -25,11 +28,11 @@ private theorem record_stability {b : E → E} {K : ℝ≥0} (hK : 0 < (K:ℝ))
     (hX.1.sub (hw.sub continuous_const).continuousOn).sub (hY.1.sub (hv.sub continuous_const).continuousOn)
   have hu' (u) (hu : u ∈ Ico 0 T) :
       HasDerivWithinAt U (b (X u) - b (Y u)) (Ici u) u :=
-    (hX.deriv_sub_drive hb.continuous hu).sub (hY.deriv_sub_drive hb.continuous hu)
+    (hX.deriv_sub_drive hb hu).sub (hY.deriv_sub_drive hb hu)
   have h0 : (0:ℝ) ∈ Icc 0 T := ⟨le_rfl,ht.1.trans ht.2⟩
   have hu0 : ‖U 0‖ ≤ dist x y := by simp [U,hX.2 0 h0,hY.2 0 h0,dist_eq_norm]
   have bd (u) (hu : u ∈ Ico 0 T) : ‖b (X u)-b (Y u)‖ ≤ (K:ℝ)*‖U u‖ + (K:ℝ)*D := by
-    have h := hb.dist_le_mul (X u) (Y u)
+    have h := hpair u ⟨hu.1,hu.2.le⟩
     simp only [dist_eq_norm] at h
     rw [← mul_add]
     exact h.trans (mul_le_mul_of_nonneg_left (normXY u ⟨hu.1,hu.2.le⟩) K.coe_nonneg)
@@ -100,9 +103,9 @@ theorem cutoffFlow_lipschitz : ∃ L : ℝ≥0, LipschitzWith L (cutoffFlow c ν
     rw [show (extDrive hT x v - extDrive hT x 0) - (extDrive hT y v - extDrive hT y 0) =
       (extDrive hT x v - extDrive hT y v) - (extDrive hT x 0 - extDrive hT y 0) by abel]
     exact (norm_sub_le ..).trans (by linarith [hd 0,hd v])
-  have h := record_stability hK hb (x.2.continuous.comp continuous_projIcc)
+  have h := record_stability_on_paths hK hb.continuous (x.2.continuous.comp continuous_projIcc)
     (y.2.continuous.comp continuous_projIcc) (hasFlow c ν g ε hT x).choose_spec
-    (hasFlow c ν g ε hT y).choose_spec hs u.property
+    (hasFlow c ν g ε hT y).choose_spec hs (fun _ _ => hb.dist_le_mul _ _) u.property
   have h1 : dist x.1 y.1 ≤ dist x y := le_max_left _ _
   have h2 : D ≤ dist x y := le_max_right _ _
   have he : Real.exp ((K:ℝ)*(u:ℝ)) ≤ Real.exp ((K:ℝ)*T) :=

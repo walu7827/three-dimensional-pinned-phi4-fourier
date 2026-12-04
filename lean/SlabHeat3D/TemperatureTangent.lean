@@ -23,7 +23,7 @@ private theorem unitFace_continuous (b : Bool) (z : PreparedSample n M) : Contin
   split_ifs <;> first | exact (continuous_apply i.2).comp (faceRecord_continuous z.2 b) | exact continuous_const
 
 omit [NeZero M] in
-private theorem drive_faces (d : ℝ) (z : PreparedSample n M) (t : ℝ) :
+theorem actualDrive_faces (d : ℝ) (z : PreparedSample n M) (t : ℝ) :
     actualDrive d z t = Real.sqrt (2+d) • unitFace false z t + Real.sqrt (2-d) • unitFace true z t := by
   apply Prod.ext
   · simp [actualDrive,bathKick,unitFace]
@@ -66,7 +66,7 @@ theorem bathRecord_hasDerivAt (T : ℝ≥0) (z : PreparedSample n M) :
     funext d
     ext t : 1
     change actualDrive d z t-actualDrive d z 0 = Real.sqrt (2+d) • (unitFace false z t-unitFace false z 0) + Real.sqrt (2-d) • (unitFace true z t-unitFace true z 0)
-    rw [drive_faces,drive_faces,smul_sub,smul_sub]
+    rw [actualDrive_faces,actualDrive_faces,smul_sub,smul_sub]
     abel
   rw [eq]
   exact (hl.smul_const (U false)).add (hr.smul_const (U true))

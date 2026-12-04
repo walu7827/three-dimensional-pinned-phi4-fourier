@@ -39,3 +39,5 @@ lake env lean Audit.lean
 [小窗能量估计](SlabHeat3D/RestartEnergy.lean)在同一样本上用两端面原始浴的网格内最大增量控制所有物理温差的轨道能量。固定时长下，细分网格不增加初始能量的放大因子。连续小窗内最大增量的概率尾估计仍待接入。
 
 [原浴最大值](SlabHeat3D/BathMaximum.lean) 与[平方根能量指数矩](SlabHeat3D/ThermalEnergyTail.lean)将短窗估计落实到真实样本律。任给有限时窗和指数系数，能量平方根都有一个在所有物理温差下通用的可测上界，其对应指数矩有限。
+
+[平均净热对温差的导数](SlabHeat3D/ThermalResponse.lean) 保留原来的面积、时间和左右端面符号。瞬时热源及其时间积分都可以在原 Gibbs 初态和布朗浴的联合期望下求导。与平衡二时相关函数的接合仍待证明。

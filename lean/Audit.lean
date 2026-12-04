@@ -158,3 +158,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.meshNoise_tail
 #print axioms SlabHeat3D.meshNoise_exp_square_integrable
 #print axioms SlabHeat3D.physical_sqrt_energy_exponential
+#print axioms SlabHeat3D.record_stability_on_paths
+#print axioms SlabHeat3D.slabDrift_secant_le
+#print axioms SlabHeat3D.physical_phase_temperature_difference
+#print axioms SlabHeat3D.physical_sigma_temperature_lipschitz
+#print axioms SlabHeat3D.sourceTemperatureDerivative_eq
+#print axioms SlabHeat3D.mean_integrated_source_hasDerivAt
+#print axioms SlabHeat3D.physical_heat_mean_hasDerivAt
+#print axioms SlabHeat3D.instantaneous_source_variation
+#print axioms SlabHeat3D.mean_instantaneous_source_hasDerivAt

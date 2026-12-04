@@ -154,5 +154,43 @@ theorem slabDrift_add_tangent (ν g ε a : ℝ) (x v : Phase n M) :
         a^2*(-3*ε*x.1 i*(v.1 i)^2)+a^3*(-ε*(v.1 i)^3)
     ring
 
+/-- A two-state bound on the true cubic force at the square-root energy scale.
+It controls a finite temperature difference before taking its derivative. -/
+theorem slabDrift_secant_le (ν : ℝ) {g ε U : ℝ} (hg : 0≤g) (hε : 0≤ε) (hU : 0≤U)
+    (x y : Phase n M) (hx : Real.sqrt (energy ν g ε x) ≤ U)
+    (hy : Real.sqrt (energy ν g ε y) ≤ U) :
+    dist (slabDrift ν g ε x) (slabDrift ν g ε y) ≤
+      (‖harmonicSlabDrift (n:=n) (M:=M) ν g‖+6*Real.sqrt ε*U)*dist x y := by
+  let v := x-y
+  let a := fun i : Site n M => ε*((x.1 i)^2+x.1 i*y.1 i+(y.1 i)^2)
+  let K := 6*Real.sqrt ε*U
+  have hK : 0≤K := by dsimp [K]; positivity
+  have hst (q : Phase n M) (hq : Real.sqrt (energy ν g ε q)≤U) (i : Site n M) :
+      3*ε*(q.1 i)^2≤K := (quartic_stiffness ν hg hε q i).trans
+        (mul_le_mul_of_nonneg_left hq (by positivity))
+  have ha (i) : |a i|≤K := by
+    have h0 : 0≤(x.1 i)^2+x.1 i*y.1 i+(y.1 i)^2 := by
+      nlinarith only [sq_nonneg (x.1 i+y.1 i),sq_nonneg (x.1 i),sq_nonneg (y.1 i)]
+    rw [abs_of_nonneg (mul_nonneg hε h0)]
+    nlinarith only [hst x hx i,hst y hy i,mul_nonneg hε (sq_nonneg (x.1 i-y.1 i))]
+  have he : slabDrift ν g ε x-slabDrift ν g ε y =
+      harmonicSlabDrift ν g v - ((0,fun i => a i*v.1 i) : Phase n M) := by
+    rw [drift_split,drift_split]
+    dsimp only [v]; rw [map_sub]
+    apply Prod.ext
+    · simp
+    · ext i
+      change (_-ε*(x.1 i)^3)-(_-ε*(y.1 i)^3) = (_-_)-a i*(x.1 i-y.1 i)
+      dsimp [a]; ring
+  rw [dist_eq_norm,dist_eq_norm,he,add_mul]
+  apply (norm_sub_le ..).trans (add_le_add ((harmonicSlabDrift ν g).le_opNorm v) ?_)
+  rw [Prod.norm_def,norm_zero]
+  apply max_le (mul_nonneg hK (norm_nonneg v))
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg hK (norm_nonneg v))).mpr
+  intro i
+  change ‖a i*v.1 i‖ ≤ _
+  rw [norm_mul]
+  exact mul_le_mul (ha i) (qcoord_le v i) (norm_nonneg _) hK
+
 end
 end SlabHeat3D

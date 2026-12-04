@@ -286,3 +286,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 这付清了变分增长因子所需的平方根能量尾界。尚需将其用于原热源的有限温差差商，并将所得期望导数与 Duhamel 的转移配对识别。未证明整段能量本身的指数矩或跨尺寸一致性。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 157 个声明的公理审计。58 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `f80030a16f64707deb73064ddbd765168b9632647b243ed2ac02ba5a28cf88cd`。公理输出逐字一致，SHA-256 为 `beeee0e608428531dc85371375c6cdefdd56faa1c24586b039c890a40a42f6e3`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 原净热和瞬时热源的均值在零温差处可导
+
+- 当前目标是原三维板第 ① 阶段有限时间响应，原关口是论文 response.tex 第 22–29 行中对物理净热的温差求导。初态始终服从同一个平衡 Gibbs 律，固定板、有限时窗和真实两端面浴。
+- [QuarticHessian.lean](SlabHeat3D/QuarticHessian.lean) 从两个端点状态的真实能量界控制立方力之差。[CutoffFlow.lean](SlabHeat3D/CutoffFlow.lean) 只在所比较的两条实际轨道之间使用此界。
+- [ThermalDifference.lean](SlabHeat3D/ThermalDifference.lean) 将上轮的能量平方根指数矩和原浴最大增量代入轨道差估计，得到对任意两组邻近温差及整个时窗通用的可积热源差商上界。该界依赖板和时长。
+- [ThermalResponse.lean](SlabHeat3D/ThermalResponse.lean) 将温差求导移入原联合律下的期望。瞬时热源及其时间积分均适用。积分导数的被积函数是左端面动量乘以其真实轨道变分的总和，减去右端面的同一总和。
+- 对原始未除面积的净热，在零温差处得到 $\partial_d\mathbb E Q_T= M^2T/2-\mathbb E[\partial_d S_T]$。这同时证明该导数存在并保留原端面的符号、面积和时间因子。
+- 仍须把热源导数的期望识别为平衡二时热源相关的积分。这里的支配和微分没有提供这个等式，未取长时间或体积极限。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 166 个声明的公理审计。60 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `a766ef10eae7c93c159ad805742014a6b6a8fdacc5df490f09d9adf368917a4b`。公理输出逐字一致，SHA-256 为 `0d63b5186c9c8b81454b7897b50950a3be853eb6c5b9488b8f857872e866713a`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
