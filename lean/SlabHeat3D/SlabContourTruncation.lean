@@ -37,8 +37,9 @@ def modeTruncationError (n M : ℕ) [NeZero M] (k : Face M) (i j : Fin (n+1)) (z
 /-- Static residual and absolute contour error for the original M⁻² site synthesis.
 The nonnegative integral is controlled on each vertical line. Ordinary
 absolute integrability is proved in SiteContourIntegral. -/
-theorem physical_site_contour_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+theorem physical_site_contour_truncation_on_narrow_lines {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ σ : ℝ,0<σ ∧ ∀ η : ℝ,0<η → η≤σ →
+    ∃ E K : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
     ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
     (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
     let err := fun k z => modeTruncationError hν hε hs n M k j.1 i.1 z J
@@ -47,8 +48,11 @@ theorem physical_site_contour_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) 
     (∫⁻ y : ℝ,ENNReal.ofReal ‖faceModeAverage (i.2-j.2) (fun k =>
       Complex.exp (verticalPoint x y*t)*err k (verticalPoint x y)/verticalPoint x y)‖)≤
       ENNReal.ofReal (K*Real.exp (-(n:ℝ))*Real.pi) := by
-  obtain ⟨η,E,K,ep,Ep,sm,kp,J,N,jp,bound⟩ := ballistic_mirror_error hν hb
-  refine ⟨η,E,K,ep,Ep,sm,kp,J,N,jp,?_⟩
+  obtain ⟨σ,sp,choose⟩ := ballistic_mirror_error_on_narrow_lines hν hb
+  refine ⟨σ,sp,?_⟩
+  intro η ep inside
+  obtain ⟨E,K,Ep,sm,kp,J,N,jp,bound⟩ := choose η ep inside
+  refine ⟨E,K,Ep,sm,kp,J,N,jp,?_⟩
   intro n M inst hn ε hε he hs i j t ht htime err
   have pos (k : Face M) : 0<slabBulkMass hν hε hs n M k :=
     (sq_pos_of_pos hν).trans_le (physical_background_interval hν hε he hs k).1
@@ -62,6 +66,20 @@ theorem physical_site_contour_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) 
     have xn : x≠0 := fun h => by rw [h,abs_zero] at hx; linarith only [hx,ep]
     obtain ⟨p,r,d⟩ := contour_small_root_spec (pos k) (z:=verticalPoint x y) (Or.inl xn)
     exact (bound n M hn ε hε he hs k j.1 i.1 t ht htime).2 x y hx _ p r.le d
+
+theorem physical_site_contour_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+    (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+    let err := fun k z => modeTruncationError hν hε hs n M k j.1 i.1 z J
+    ‖faceModeAverage (i.2-j.2) (fun k => err k 0)‖≤K*Real.exp (-(n:ℝ)) ∧
+    ∀ x : ℝ,|x|=η →
+    (∫⁻ y : ℝ,ENNReal.ofReal ‖faceModeAverage (i.2-j.2) (fun k =>
+      Complex.exp (verticalPoint x y*t)*err k (verticalPoint x y)/verticalPoint x y)‖)≤
+      ENNReal.ofReal (K*Real.exp (-(n:ℝ))*Real.pi) := by
+  obtain ⟨σ,sp,choose⟩ := physical_site_contour_truncation_on_narrow_lines hν hb
+  obtain ⟨E,K,data⟩ := choose σ sp le_rfl
+  exact ⟨σ,E,K,sp,data⟩
 
 end
 end SlabHeat3D

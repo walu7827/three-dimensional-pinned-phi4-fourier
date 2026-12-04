@@ -6,15 +6,20 @@ open scoped BigOperators
 noncomputable section
 
 /-- Uniform data on the two vertical lines and at z=0. The transfer bound
-holds on the entire slab, including propagation into the opposite boundary layer. -/
-theorem physical_contour_bounds {ν : ℝ} (hν : 0<ν) :
-    ∃ η E δ C U q : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<δ ∧ 0<C ∧ 0<U ∧ 0<q ∧ q<1 ∧
+holds on the entire slab, including propagation into the opposite boundary layer.
+Choose the abscissa inside the face strip before taking the radial gap.
+The coupling bound and transfer constants may depend on this choice. -/
+theorem physical_contour_bounds_on_narrow_lines {ν : ℝ} (hν : 0<ν) :
+    ∃ σ : ℝ,0<σ ∧ ∀ η : ℝ,0<η → η≤σ →
+    ∃ E δ C U q : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<δ ∧ 0<C ∧ 0<U ∧ 0<q ∧ q<1 ∧
       ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
       (k : Face M) (z ρ : ℂ), (|z.re|=η ∨ z=0) → ρ≠0 → ‖ρ‖≤1 → bulkRelation (slabBulkMass hν hε hs n M k) z ρ →
       ‖ρ‖≤q ∧ δ≤‖slabFaceA hν hε hs n M k z ρ‖ ∧
       ‖slabRoundTrip hν hε hs n M k z ρ‖≤C*q^(2*n-4*(n/5)) ∧
       ∀ j,j≤n → ‖scaledTransfer ρ (slabTransfer hν hε hs n M k z) j‖≤U := by
-  obtain ⟨η,e,δ,T,heta,ep,sm,dp,tp,bound⟩ := physical_face_scattering_strip hν
+  obtain ⟨σ,e,δ,T,sp,ep,sm,dp,tp,bound⟩ := physical_face_scattering_strip hν
+  refine ⟨σ,sp,?_⟩
+  intro η heta inside
   obtain ⟨q,hq,h1,gap⟩ := uniform_vertical_root_gap (sq_pos_of_pos hν) heta
   obtain ⟨H,hH,mass⟩ := cutoff_total_mass hν sm
   have den : 0<1-q^2 := sub_pos.mpr ((sq_lt_one_iff₀ hq.le).mpr h1)
@@ -24,13 +29,13 @@ theorem physical_contour_bounds {ν : ℝ} (hν : 0<ν) :
   let D := ν^2+3*e*(1/ν^2)+8
   let K := 1+Real.sqrt (4+D)
   have kp : 0<K := by dsimp only [K]; positivity
-  refine ⟨η,E,δ,(T/δ)^2,2*(1+K)/(1-q^2),q,heta,hE,lt_of_le_of_lt (by linarith only [Ee]) sm,
+  refine ⟨E,δ,(T/δ)^2,2*(1+K)/(1-q^2),q,hE,lt_of_le_of_lt (by linarith only [Ee]) sm,
     dp,by positivity,by positivity,hq,h1,?_⟩
   intro n M inst ε hε he hs k z ρ line hρ hr rel
   have se := he.trans Ee
   have di := physical_background_interval (n:=n) hν hε se hs k
   have strip : |z.re|≤η := line.elim Eq.le (by rintro rfl; simpa using heta.le)
-  obtain ⟨a,_,b,_⟩ := bound n M ε hε se hs k z ρ strip hρ hr rel
+  obtain ⟨a,_,b,_⟩ := bound n M ε hε se hs k z ρ (strip.trans inside) hρ hr rel
   have radial := gap _ di.1 z ρ (line.imp (fun e => e.ge) id) hr rel
   have Q := mirror_round_trip_bound (by omega : 4*(n/5)≤2*n) dp a b
   refine ⟨radial,a,Q.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg ρ) radial _) (by positivity)),?_⟩
@@ -43,6 +48,17 @@ theorem physical_contour_bounds {ν : ℝ} (hν : 0<ν) :
   intro j hj
   exact off_band_transfer_bound _ (1-z) ρ hρ hq.le h1 radial bk n V
     (fun _ h => bulk_coefficient_difference _ _ _ _ _ _ _ rel h) sumV j (by omega)
+
+theorem physical_contour_bounds {ν : ℝ} (hν : 0<ν) :
+    ∃ η E δ C U q : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<δ ∧ 0<C ∧ 0<U ∧ 0<q ∧ q<1 ∧
+      ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+      (k : Face M) (z ρ : ℂ), (|z.re|=η ∨ z=0) → ρ≠0 → ‖ρ‖≤1 → bulkRelation (slabBulkMass hν hε hs n M k) z ρ →
+      ‖ρ‖≤q ∧ δ≤‖slabFaceA hν hε hs n M k z ρ‖ ∧
+      ‖slabRoundTrip hν hε hs n M k z ρ‖≤C*q^(2*n-4*(n/5)) ∧
+      ∀ j,j≤n → ‖scaledTransfer ρ (slabTransfer hν hε hs n M k z) j‖≤U := by
+  obtain ⟨σ,sp,choose⟩ := physical_contour_bounds_on_narrow_lines hν
+  obtain ⟨E,δ,C,U,q,data⟩ := choose σ sp le_rfl
+  exact ⟨σ,E,δ,C,U,q,sp,data⟩
 
 /-- At static frequency choose the small positive-frequency root of the
 algebraically identical unshifted symbol. Negative real parts use z ↦ -z. -/

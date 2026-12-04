@@ -21,15 +21,19 @@ theorem measurable_site_contour_error {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) 
 
 /-- Ordinary absolute integrability and integral inequality for the actual
 Fourier-synthesized truncation error on each contour, with a fixed J(B). -/
-theorem physical_site_absolute_contour_integral {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+theorem physical_site_absolute_contour_integral_on_narrow_lines {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ σ : ℝ,0<σ ∧ ∀ η : ℝ,0<η → η≤σ →
+    ∃ E K : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
     ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
     (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
     ‖faceModeAverage (i.2-j.2) (fun k => modeTruncationError hν hε hs n M k j.1 i.1 0 J)‖≤K*Real.exp (-(n:ℝ)) ∧
     ∀ x : ℝ,|x|=η → let f := siteContourError hν hε hs i j J x t
       Integrable f ∧ (∫ y : ℝ,‖f y‖)≤K*Real.exp (-(n:ℝ))*Real.pi := by
-  obtain ⟨η,E,K,ep,Ep,sm,kp,J,N,jp,bound⟩ := physical_site_contour_truncation hν hb
-  refine ⟨η,E,K,ep,Ep,sm,kp,J,N,jp,?_⟩
+  obtain ⟨σ,sp,choose⟩ := physical_site_contour_truncation_on_narrow_lines hν hb
+  refine ⟨σ,sp,?_⟩
+  intro η ep inside
+  obtain ⟨E,K,Ep,sm,kp,J,N,jp,bound⟩ := choose η ep inside
+  refine ⟨E,K,Ep,sm,kp,J,N,jp,?_⟩
   intro n M inst hn ε hε he hs i j t ht htime
   obtain ⟨st,dy⟩ := bound n M hn ε hε he hs i j t ht htime
   refine ⟨st,?_⟩; intro x hx f
@@ -40,6 +44,17 @@ theorem physical_site_absolute_contour_integral {ν B : ℝ} (hν : 0<ν) (hb : 
   refine ⟨fi,?_⟩
   rw [←ofReal_integral_eq_lintegral_ofReal fi.norm (Filter.Eventually.of_forall (fun y => norm_nonneg (f y)))] at b
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp b
+
+theorem physical_site_absolute_contour_integral {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+    (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+    ‖faceModeAverage (i.2-j.2) (fun k => modeTruncationError hν hε hs n M k j.1 i.1 0 J)‖≤K*Real.exp (-(n:ℝ)) ∧
+    ∀ x : ℝ,|x|=η → let f := siteContourError hν hε hs i j J x t
+      Integrable f ∧ (∫ y : ℝ,‖f y‖)≤K*Real.exp (-(n:ℝ))*Real.pi := by
+  obtain ⟨σ,sp,choose⟩ := physical_site_absolute_contour_integral_on_narrow_lines hν hb
+  obtain ⟨E,K,data⟩ := choose σ sp le_rfl
+  exact ⟨σ,E,K,sp,data⟩
 
 end
 end SlabHeat3D

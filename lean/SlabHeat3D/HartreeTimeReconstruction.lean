@@ -29,14 +29,18 @@ theorem cut_ballistic_exponential {α B : ℝ} (ha : 0<α) (hb : 0≤B) :
 /-- The original uncut Hartree position response in the equation-(26) input
 is recovered from the finite mirror terms on the right contour to exponential
 accuracy throughout each prescribed ballistic time window. -/
-theorem physical_hartree_time_reconstruction {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ η E c D : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<c ∧ 0<D ∧ ∃ J N : ℕ,0<J ∧
+theorem physical_hartree_time_reconstruction_on_narrow_lines {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ σ : ℝ,0<σ ∧ ∀ η : ℝ,0<η → η≤σ →
+    ∃ E c D : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<c ∧ 0<D ∧ ∃ J N : ℕ,0<J ∧
     ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
       (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
       let hg : (0:ℝ)≤1 := by norm_num
       let U := hartreeEnergyRoot n M hν hg hε hs
       ‖(positionReading U U⁻¹ t i j:ℂ)-finiteRightReading hν hε hs i j J η t‖≤D*Real.exp (-c*(n:ℝ)) := by
-  obtain ⟨η,E,K,ep,Ep,sm,kp,J,N,jp,right⟩ := physical_right_line_truncation hν hb
+  obtain ⟨σ,sp,choose⟩ := physical_right_line_truncation_on_narrow_lines hν hb
+  refine ⟨σ,sp,?_⟩
+  intro η ep inside
+  obtain ⟨E,K,Ep,sm,kp,J,N,jp,right⟩ := choose η ep inside
   have hg : (0:ℝ)≤1 := by norm_num
   obtain ⟨α,ap,A,hA,cut⟩ := physical_cutoff_dynamics hν hg sm
   obtain ⟨L,lp,win⟩ := cut_ballistic_exponential ap hb
@@ -46,7 +50,7 @@ theorem physical_hartree_time_reconstruction {ν B : ℝ} (hν : 0<ν) (hb : 0�
   have cp : 0<c := lt_min zero_lt_one (by positivity)
   let D := A*E*P*L+K
   have Dp : 0<D := by dsimp only [D]; positivity
-  refine ⟨η,E,c,D,ep,Ep,sm,cp,Dp,J,N,jp,?_⟩
+  refine ⟨E,c,D,Ep,sm,cp,Dp,J,N,jp,?_⟩
   intro n M inst hn ε hε he hs i j t ht htime _ U
   let X := positionReading U U⁻¹ t i j
   let Y := cutoffPositionReading n M hν hg hε hs (n/5) t i j
@@ -69,6 +73,17 @@ theorem physical_hartree_time_reconstruction {ν B : ℝ} (hν : 0<ν) (hb : 0�
   have tr := norm_sub_le_norm_sub_add_norm_sub (X:ℂ) (Y:ℂ) F
   rw [←Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs] at tr
   exact tr.trans ((add_le_add conv r').trans_eq (by dsimp only [D]; ring))
+
+theorem physical_hartree_time_reconstruction {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ η E c D : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<c ∧ 0<D ∧ ∃ J N : ℕ,0<J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+      (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+      let hg : (0:ℝ)≤1 := by norm_num
+      let U := hartreeEnergyRoot n M hν hg hε hs
+      ‖(positionReading U U⁻¹ t i j:ℂ)-finiteRightReading hν hε hs i j J η t‖≤D*Real.exp (-c*(n:ℝ)) := by
+  obtain ⟨σ,sp,choose⟩ := physical_hartree_time_reconstruction_on_narrow_lines hν hb
+  obtain ⟨E,c,D,data⟩ := choose σ sp le_rfl
+  exact ⟨σ,E,c,D,sp,data⟩
 
 end
 end SlabHeat3D

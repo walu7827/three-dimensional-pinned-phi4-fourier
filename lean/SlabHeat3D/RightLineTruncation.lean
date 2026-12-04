@@ -19,8 +19,9 @@ def finiteRightReading {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (hε : 
   siteFiniteGreen hν hε hs i j 0 J-lineIntegral x t (fun y =>
     siteFiniteGreen hν hε hs i j (verticalPoint x y) J/verticalPoint x y)
 
-theorem physical_right_line_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+theorem physical_right_line_truncation_on_narrow_lines {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ σ : ℝ,0<σ ∧ ∀ η : ℝ,0<η → η≤σ →
+    ∃ E K : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
     ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
       (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
     let hg : (0:ℝ)≤1 := by norm_num
@@ -28,8 +29,11 @@ theorem physical_right_line_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
     Integrable (fun y => Complex.exp (verticalPoint η y*t)*g y) ∧
     ‖(cutoffPositionReading n M hν hg hε hs (n/5) t i j:ℂ)-finiteRightReading hν hε hs i j J η t‖≤
       K*Real.exp (-(n:ℝ)) := by
-  obtain ⟨η,E,K,ep,Ep,sm,kp,J,N,jp,bound⟩ := physical_site_absolute_contour_integral hν hb
-  refine ⟨η,E,3*K/2,ep,Ep,sm,by positivity,J,N,jp,?_⟩
+  obtain ⟨σ,sp,choose⟩ := physical_site_absolute_contour_integral_on_narrow_lines hν hb
+  refine ⟨σ,sp,?_⟩
+  intro η ep inside
+  obtain ⟨E,K,Ep,sm,kp,J,N,jp,bound⟩ := choose η ep inside
+  refine ⟨E,3*K/2,Ep,sm,by positivity,J,N,jp,?_⟩
   intro n M inst hn ε hε he hs i j t ht htime hg g
   let z := verticalPoint η
   let f := fun y => siteExactGreen hν hε hs i j (z y)/z y
@@ -63,6 +67,19 @@ theorem physical_right_line_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
   rw [show ∀ a b c d : ℂ,(a-b)-(c-d)=(a-c)-(b-d) by intros; ring]
   apply (norm_sub_le _ _).trans
   apply (add_le_add st hD).trans_eq; dsimp only [D]; ring
+
+theorem physical_right_line_truncation {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+      (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+    let hg : (0:ℝ)≤1 := by norm_num
+    let g := fun y => siteFiniteGreen hν hε hs i j (verticalPoint η y) J/verticalPoint η y
+    Integrable (fun y => Complex.exp (verticalPoint η y*t)*g y) ∧
+    ‖(cutoffPositionReading n M hν hg hε hs (n/5) t i j:ℂ)-finiteRightReading hν hε hs i j J η t‖≤
+      K*Real.exp (-(n:ℝ)) := by
+  obtain ⟨σ,sp,choose⟩ := physical_right_line_truncation_on_narrow_lines hν hb
+  obtain ⟨E,K,data⟩ := choose σ sp le_rfl
+  exact ⟨σ,E,K,sp,data⟩
 
 end
 end SlabHeat3D

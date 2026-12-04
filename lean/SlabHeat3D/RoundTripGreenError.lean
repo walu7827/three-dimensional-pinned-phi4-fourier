@@ -36,19 +36,23 @@ theorem mirror_numerator_bound {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3
 
 /-- Long slabs on both vertical contours and at zero. The error bound is for
 entries of the inverse physical pencil, with all sizes and modes quantified. -/
-theorem uniform_mirror_green_error {ν : ℝ} (hν : 0<ν) :
-    ∃ η E C L q : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<C ∧ 0<L ∧ 0<q ∧ q<1 ∧
+theorem uniform_mirror_green_error_on_narrow_lines {ν : ℝ} (hν : 0<ν) :
+    ∃ σ : ℝ,0<σ ∧ ∀ η : ℝ,0<η → η≤σ →
+    ∃ E C L q : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧ 0<L ∧ 0<q ∧ q<1 ∧
     ∃ N : ℕ,∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
     (k : Face M) (z ρ : ℂ), (|z.re|=η ∨ z=0) → ρ≠0 → ‖ρ‖≤1 → bulkRelation (slabBulkMass hν hε hs n M k) z ρ →
     let W := slabModePencil hν hε hs n M k z
     IsUnit W ∧ ∀ (i j : Fin (n+1)) (J : ℕ),
     (1+‖z‖)^2*‖W⁻¹ i j-finiteMirrorGreen hν hε hs n M k z ρ i j J‖≤L*(C*q^(2*n-4*(n/5)))^J := by
-  obtain ⟨η,E,δ,C,U,q,he,ep,sm,dp,cp,up,qp,q1,bound⟩ := physical_contour_bounds hν
+  obtain ⟨σ,sp,choose⟩ := physical_contour_bounds_on_narrow_lines hν
+  refine ⟨σ,sp,?_⟩
+  intro η he inside
+  obtain ⟨E,δ,C,U,q,ep,sm,dp,cp,up,qp,q1,bound⟩ := choose η he inside
   let D := ν^2+3*E*(1/ν^2)+8
   let L := (2*(5+D))*(2*U^2/δ^2)*2
   have lp : 0<L := by dsimp only [L,D]; positivity
   obtain ⟨N,hN⟩ := geometric_long_slab qp q1 cp.le
-  refine ⟨η,E,C,L,q,he,ep,sm,cp,lp,qp,q1,N+1,?_⟩
+  refine ⟨E,C,L,q,ep,sm,cp,lp,qp,q1,N+1,?_⟩
   intro n M inst hn ε hε hE hs k z ρ line hρ hr rel W
   obtain ⟨_,ha,hQ,transfer⟩ := bound n M ε hε hE hs k z ρ line hρ hr rel
   let Q := slabRoundTrip hν hε hs n M k z ρ
@@ -75,6 +79,17 @@ theorem uniform_mirror_green_error {ν : ℝ} (hν : 0<ν) :
     _ ≤ (2*(5+D))*(2*U^2/δ^2)*(2*(C*q^(2*n-4*(n/5)))^J) :=
       mul_le_mul wF (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hQ _) (by norm_num)) (by positivity) (by positivity)
     _ = _ := by dsimp only [L]; ring
+
+theorem uniform_mirror_green_error {ν : ℝ} (hν : 0<ν) :
+    ∃ η E C L q : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<C ∧ 0<L ∧ 0<q ∧ q<1 ∧
+    ∃ N : ℕ,∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+    (k : Face M) (z ρ : ℂ), (|z.re|=η ∨ z=0) → ρ≠0 → ‖ρ‖≤1 → bulkRelation (slabBulkMass hν hε hs n M k) z ρ →
+    let W := slabModePencil hν hε hs n M k z
+    IsUnit W ∧ ∀ (i j : Fin (n+1)) (J : ℕ),
+    (1+‖z‖)^2*‖W⁻¹ i j-finiteMirrorGreen hν hε hs n M k z ρ i j J‖≤L*(C*q^(2*n-4*(n/5)))^J := by
+  obtain ⟨σ,sp,choose⟩ := uniform_mirror_green_error_on_narrow_lines hν
+  obtain ⟨E,C,L,q,data⟩ := choose σ sp le_rfl
+  exact ⟨σ,E,C,L,q,sp,data⟩
 
 end
 end SlabHeat3D

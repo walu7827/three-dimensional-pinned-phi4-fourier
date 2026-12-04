@@ -27,8 +27,9 @@ def verticalPoint (x y : ℝ) : ℂ := ⟨x,y⟩
 
 /-- Ballistic truncation with J chosen before n and M. The contour estimate
 keeps the 1/z factor; the static estimate uses the undivided resolvent. -/
-theorem ballistic_mirror_error {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+theorem ballistic_mirror_error_on_narrow_lines {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ σ : ℝ,0<σ ∧ ∀ η : ℝ,0<η → η≤σ →
+    ∃ E K : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
     ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
     (k : Face M) (i j : Fin (n+1)) (t : ℝ), 0≤t → t≤B*n →
     let d := slabBulkMass hν hε hs n M k
@@ -37,13 +38,16 @@ theorem ballistic_mirror_error {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
     ∀ (x y : ℝ), |x|=η → ∀ ρ,ρ≠0 → ‖ρ‖≤1 → bulkRelation d (verticalPoint x y) ρ →
     ‖Complex.exp (verticalPoint x y*t)*err (verticalPoint x y) ρ/verticalPoint x y‖≤
       K*Real.exp (-(n:ℝ))*(1+y^2)⁻¹ := by
-  obtain ⟨η,E,C,L,q,he,hE,small,hC,hL,hq,q1,N,approx⟩ := uniform_mirror_green_error hν
+  obtain ⟨σ,sp,choose⟩ := uniform_mirror_green_error_on_narrow_lines hν
+  refine ⟨σ,sp,?_⟩
+  intro η he inside
+  obtain ⟨E,C,L,q,hE,small,hC,hL,hq,q1,N,approx⟩ := choose η he inside
   obtain ⟨J,jp,order⟩ := ballistic_round_trip_order he hq q1
   let K₀ := L*C^J
   let K := K₀*(1+η⁻¹)
   have k0 : 0<K₀ := by dsimp only [K₀]; positivity
   have kp : 0<K := by dsimp only [K]; positivity
-  refine ⟨η,E,K,he,hE,small,kp,J,N,jp,?_⟩
+  refine ⟨E,K,hE,small,kp,J,N,jp,?_⟩
   intro n M inst hn ε hε heps hs k i j t ht htime d err
   have num (z ρ : ℂ) (line : |z.re|=η ∨ z=0) (hρ : ρ≠0) (hr : ‖ρ‖≤1) (rel : bulkRelation d z ρ)
       (s : ℝ) (hs' : s≤B*n) :
@@ -88,6 +92,20 @@ theorem ballistic_mirror_error {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
       _ ≤ _ := prod
       _ ≤ (K*‖z‖)*Real.exp (-(n:ℝ)) := mul_le_mul_of_nonneg_right kk (Real.exp_pos _).le
       _ = _ := by ring
+
+theorem ballistic_mirror_error {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
+    ∃ η E K : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<K ∧ ∃ J N : ℕ,0<J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+    (k : Face M) (i j : Fin (n+1)) (t : ℝ), 0≤t → t≤B*n →
+    let d := slabBulkMass hν hε hs n M k
+    let err := fun z ρ => (slabModePencil hν hε hs n M k z)⁻¹ i j-finiteMirrorGreen hν hε hs n M k z ρ i j J
+    (∀ ρ,ρ≠0 → ‖ρ‖≤1 → bulkRelation d 0 ρ → ‖err 0 ρ‖≤K*Real.exp (-(n:ℝ))) ∧
+    ∀ (x y : ℝ), |x|=η → ∀ ρ,ρ≠0 → ‖ρ‖≤1 → bulkRelation d (verticalPoint x y) ρ →
+    ‖Complex.exp (verticalPoint x y*t)*err (verticalPoint x y) ρ/verticalPoint x y‖≤
+      K*Real.exp (-(n:ℝ))*(1+y^2)⁻¹ := by
+  obtain ⟨σ,sp,choose⟩ := ballistic_mirror_error_on_narrow_lines hν hb
+  obtain ⟨E,K,data⟩ := choose σ sp le_rfl
+  exact ⟨σ,E,K,sp,data⟩
 
 /-- A pointwise integrable majorant controls the nonnegative Lebesgue integral.
 No inverse transform or contour deformation is assumed here. -/
