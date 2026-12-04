@@ -1,0 +1,75 @@
+[
+  {
+    "n": 1,
+    "M": 1,
+    "epsilon": 1.0,
+    "physical_durations": [
+      0.23,
+      0.41,
+      0.57,
+      0.35,
+      0.29
+    ],
+    "zero_local": -0.003649500135231521,
+    "spectator_triples_overlap": -0.003649500135231521,
+    "disjoint": 0.0,
+    "by_number_of_local_pairs": [
+      -0.0036495001352315213,
+      -0.020358484368392424,
+      -0.00920940932524557,
+      0.00020549961019197403
+    ],
+    "max_error": 4.336808689942018e-19
+  },
+  {
+    "n": 1,
+    "M": 2,
+    "epsilon": 1.0,
+    "physical_durations": [
+      0.23,
+      0.41,
+      0.57,
+      0.35,
+      0.29
+    ],
+    "zero_local": -1.94319962457135e-05,
+    "spectator_triples_overlap": -1.4451484636506022e-05,
+    "disjoint": -4.980511609207637e-06,
+    "by_number_of_local_pairs": null,
+    "max_error": 6.539094352803199e-19
+  },
+  {
+    "n": 2,
+    "M": 2,
+    "epsilon": 0.7071067811865476,
+    "physical_durations": [
+      0.644,
+      1.148,
+      1.5959999999999999,
+      0.9799999999999999,
+      0.8119999999999999
+    ],
+    "zero_local": -1.5298126051463382e-07,
+    "spectator_triples_overlap": -1.368187787780841e-07,
+    "disjoint": -1.6162481736548763e-08,
+    "by_number_of_local_pairs": null,
+    "max_error": 8.470329472543003e-20
+  },
+  {
+    "n": 1,
+    "M": 3,
+    "epsilon": 1.0,
+    "physical_durations": [
+      0.18400000000000002,
+      0.328,
+      0.45599999999999996,
+      0.27999999999999997,
+      0.23199999999999998
+    ],
+    "zero_local": -7.492689315328742e-06,
+    "spectator_triples_overlap": -1.0001138573962214e-05,
+    "disjoint": 2.5084492586338485e-06,
+    "by_number_of_local_pairs": null,
+    "max_error": 3.076423664427619e-18
+  }
+]

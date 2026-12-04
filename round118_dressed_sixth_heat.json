@@ -1,0 +1,29 @@
+{
+  "n": 1,
+  "M": 1,
+  "note": "all spectator triples overlap on this board; correlation before heat loss sign",
+  "schur_max_error": 8.391472671209643e-17,
+  "rows": [
+    {
+      "strength": 0.125,
+      "time": 1.9,
+      "full": 0.2635309824323828,
+      "without_mark": 0.2635309647496445,
+      "signed_difference": 1.7682738329138914e-08
+    },
+    {
+      "strength": 0.5,
+      "time": 1.9,
+      "full": 0.262412330044078,
+      "without_mark": 0.26240274378345324,
+      "signed_difference": 9.586260624749876e-06
+    },
+    {
+      "strength": 1.0,
+      "time": 1.9,
+      "full": 0.2635849074867776,
+      "without_mark": 0.26299849344822784,
+      "signed_difference": 0.000586414038549754
+    }
+  ]
+}
