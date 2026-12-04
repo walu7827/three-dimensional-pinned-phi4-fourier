@@ -81,4 +81,4 @@ lake env lean FaceTemperatureChecks.lean
 
 [自由端 Hartree 质量与截短传播](HARTREE_BOUNDARY_LAYER.md)证明第四轮式 (28)，并在原端面摩擦下控制整个位置协方差的截断误差。取规定半径后，误差在每个固定穿越时间窗为尺寸一致的 \(O(\varepsilon(1+t)^{-2})\)。截短板本身的反射色散估计仍开放。
 
-[位置读数的预解式与两端反射](REFLECTED_NORMAL_RESOLVENT.md)在整个右半平面给出原 Hartree 读数的 Laplace 变换，并将截短板的每个格点读数写成两个镜面解的乘积，保留单面质量、两端阻尼和全部横向模。逐点非零的分母还需尺寸一致的估计，式 (26) 仍开放。
+[位置读数的预解式与两端反射](REFLECTED_NORMAL_RESOLVENT.md)在整个右半平面给出原 Hartree 读数的 Laplace 变换，并将截短板的每个格点读数写成两个镜面解的乘积，保留单面质量、两端阻尼和全部横向模。[单面分母与有限次反射](UNIFORM_MIRROR_SCATTERING.md)给出了尺寸一致下界，并在原归一化的每对格点上控制了静态与竖线截断误差。时域反演、割线贡献与色散估计仍待形式化，式 (26) 仍开放。

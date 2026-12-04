@@ -54,17 +54,14 @@ theorem physical_left_reflection_amplitudes (k : Face M) (z ρ : ℂ) (hρ : ρ�
   · congr 1; apply sum_congr rfl; intro r hr; dsimp only; rw [diff r hr]
   · congr 1; apply sum_congr rfl; intro r hr; dsimp only; rw [diff r hr]
 
-/-- The central Wronskian of the two physical mirrors, including the static
-small layer cases n=1,...,4. No quantitative bound on its size is asserted. -/
-theorem physical_central_wronskian (hn : 0<n) (k : Face M) {z : ℂ} (hz : 0<z.re)
-    (ρ : ℂ) (hρ : ρ≠0) (decay : ‖ρ‖<1) (disp : ρ+ρ⁻¹=2+(normalBackground ν ε c₀ k:ℂ)+z^2) :
+theorem physical_wronskian_identity (hn : 0<n) (k : Face M) (z : ℂ)
+    (ρ : ℂ) (hρ : ρ≠0) (disp : ρ+ρ⁻¹=2+(normalBackground ν ε c₀ k:ℂ)+z^2) :
     let R := n/5
     let a := normalCoefficient ν ε vᵣ k z
     let u := leftTransfer a (1-z)
     let A := reflectionA ρ u (R+1)
     let B := reflectionB ρ u (R+1)
-    A^2*(ρ⁻¹)^n-B^2*ρ^n≠0 ∧
-      transferDenominator a (1-z) n=(A^2*(ρ⁻¹)^n-B^2*ρ^n)/(ρ*(1-ρ^2)) := by
+    transferDenominator a (1-z) n*(ρ*(1-ρ^2))=A^2*(ρ⁻¹)^n-B^2*ρ^n := by
   intro R a u A B
   have flat {s : ℕ} (lower : R+1≤s) (upper : s≤n-R) :
       reflectionA ρ u s=A ∧ reflectionB ρ u s=B := by
@@ -87,6 +84,21 @@ theorem physical_central_wronskian (hn : 0<n) (k : Face M) {z : ℂ} (hz : 0<z.r
     reflectionA ρ u (n/2+1)*reflectionA ρ u (n-n/2)*(ρ⁻¹)^n-
     reflectionB ρ u (n/2+1)*reflectionB ρ u (n-n/2)*ρ^n at eq
   rw [lA,rA,lB,rB,←sq,←sq] at eq
+  exact eq
+
+/-- The central Wronskian of the two physical mirrors, including the static
+small layer cases n=1,...,4. No quantitative bound on its size is asserted. -/
+theorem physical_central_wronskian (hn : 0<n) (k : Face M) {z : ℂ} (hz : 0<z.re)
+    (ρ : ℂ) (hρ : ρ≠0) (decay : ‖ρ‖<1) (disp : ρ+ρ⁻¹=2+(normalBackground ν ε c₀ k:ℂ)+z^2) :
+    let R := n/5
+    let a := normalCoefficient ν ε vᵣ k z
+    let u := leftTransfer a (1-z)
+    let A := reflectionA ρ u (R+1)
+    let B := reflectionB ρ u (R+1)
+    A^2*(ρ⁻¹)^n-B^2*ρ^n≠0 ∧
+      transferDenominator a (1-z) n=(A^2*(ρ⁻¹)^n-B^2*ρ^n)/(ρ*(1-ρ^2)) := by
+  intro R a u A B
+  have eq := physical_wronskian_identity hν hε hs hn k z ρ hρ disp
   have den := mul_ne_zero hρ (decaying_root_off_threshold decay)
   have d := (physical_cutoff_reflected_resolvent (n:=n) hν hε hs (n/5) hz k 0 0).2.1
   exact ⟨eq ▸ mul_ne_zero d den,(eq_div_iff den).mpr eq⟩

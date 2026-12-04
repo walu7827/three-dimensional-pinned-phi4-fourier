@@ -316,4 +316,21 @@ example (b ρ V : ℂ) (hρ : ρ≠0) :
     reflectionA ρ u 1=1-b*ρ+V*ρ ∧ reflectionB ρ u 1=b*ρ-ρ^2-V*ρ := by
   simpa [leftTransfer] using finite_reflection_amplitudes (fun _ => ρ+ρ⁻¹+V) b ρ hρ 1
 
+/-- At the bottom of the d=1 band the unit-circle root is double, but the free face factor has modulus one. -/
+example : bulkRelation 1 Complex.I 1 ∧ ‖1-(1-Complex.I)*(1:ℂ)‖=1 := by
+  norm_num [bulkRelation,Complex.I_sq]
+
+/-- Static two-layer slab, pinning 3/2, no coupling correction and zero transverse mode.
+The free root is 1/4 and the actual round-trip coefficient is 1/256. -/
+example : slabRoundTrip (ν:=3/2) (ε:=0) (by norm_num) (by norm_num) (by norm_num) 1 1 0 0 (1/4)=1/256 := by
+  norm_num [slabRoundTrip,slabFaceA,slabFaceB,reflectionA,reflectionB,slabTransfer,leftTransfer,normalCoefficient,transverseSymbol,faceCharacter]
+
+/-- Positive-frequency division is absent at z=0. The first term of the
+two-layer static off-diagonal Green entry is 5/48. -/
+example : finiteMirrorGreen (ν:=3/2) (ε:=0) (by norm_num) (by norm_num) (by norm_num) 1 1 0 0 (1/4) 0 1 1=5/48 := by
+  norm_num [finiteMirrorGreen,slabNumerator,slabFaceA,reflectionA,slabTransfer,leftTransfer,scaledTransfer,normalCoefficient,transverseSymbol,faceCharacter]
+
+/-- The Fourier synthesis of a constant at zero transverse displacement has no area gain. -/
+example (f : ℂ) : faceModeAverage (0:Face 3) (fun _ => f)=f := by
+  norm_num [faceModeAverage,faceCharacter,card_face]
 end

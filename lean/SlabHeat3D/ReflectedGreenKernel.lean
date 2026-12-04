@@ -13,6 +13,33 @@ theorem transfer_cofactor_corner (a : ℕ → ℂ) (b : ℂ) :
     transferCofactor n a b 0 (Fin.last n)=1 := by
   simp [transferCofactor,reflectedColumn,leftTransfer]
 
+theorem transfer_cofactor_equation {W : Matrix L L ℂ} (a : ℕ → ℂ) (b : ℂ)
+    (sym : ∀ r,r≤n → a (n-r)=a r)
+    (row : ∀ (q : L → ℂ) (l : L),(W *ᵥ q) l=a l.val*q l-leftTrace b q l-rightTrace b q l) :
+    W*transferCofactor n a b=transferDenominator a b n • (1:Matrix L L ℂ) := by
+  let J := transferCofactor n a b
+  ext l j
+  let u := leftTransfer a b
+  let c := reflectedColumn u n j.val
+  have hj : j.val≤n := Nat.le_of_lt_succ j.isLt
+  obtain ⟨left,right⟩ := reflected_column_ghosts a b hj
+  have hl (r : L) : leftTrace b (J.col j) r=c r.val := by
+    induction r using Fin.cases with
+    | zero => exact left.symm
+    | succ r => rfl
+  have hr (r : L) : rightTrace b (J.col j) r=c (r.val+2) := by
+    induction r using Fin.lastCases with
+    | last => simp only [rightTrace,Fin.lastCases_last,Fin.val_last]; exact right.symm
+    | cast r => simp only [rightTrace,Fin.lastCases_castSucc]; rfl
+  change (W *ᵥ J.col j) l=_
+  rw [row,hl,hr]
+  change a l.val*c (l.val+1)-c l.val-c (l.val+2)=_
+  rw [reflected_column_jump a b hj (Nat.le_of_lt_succ l.isLt) sym]
+  by_cases h : l=j
+  · subst l; simp
+  · have h' : l.val≠j.val := fun e => h (Fin.ext e)
+    simp [h,h']
+
 /-- The explicit product is a true inverse entry. Nonvanishing of its
 Wronskian follows from invertibility and the corner cofactor one. -/
 theorem mirror_green_inverse {W : Matrix L L ℂ} (hu : IsUnit W) (a : ℕ → ℂ) (b : ℂ)
@@ -22,28 +49,7 @@ theorem mirror_green_inverse {W : Matrix L L ℂ} (hu : IsUnit W) (a : ℕ → �
       transferCofactor n a b i j/transferDenominator a b n := by
   let J := transferCofactor n a b
   let D := transferDenominator a b n
-  have prod : W*J=D • (1:Matrix L L ℂ) := by
-    ext l j
-    let u := leftTransfer a b
-    let c := reflectedColumn u n j.val
-    have hj : j.val≤n := Nat.le_of_lt_succ j.isLt
-    obtain ⟨left,right⟩ := reflected_column_ghosts a b hj
-    have hl (r : L) : leftTrace b (J.col j) r=c r.val := by
-      induction r using Fin.cases with
-      | zero => exact left.symm
-      | succ r => rfl
-    have hr (r : L) : rightTrace b (J.col j) r=c (r.val+2) := by
-      induction r using Fin.lastCases with
-      | last => simp only [rightTrace,Fin.lastCases_last,Fin.val_last]; exact right.symm
-      | cast r => simp only [rightTrace,Fin.lastCases_castSucc]; rfl
-    change (W *ᵥ J.col j) l=_
-    rw [row,hl,hr]
-    change a l.val*c (l.val+1)-c l.val-c (l.val+2)=_
-    rw [reflected_column_jump a b hj (Nat.le_of_lt_succ l.isLt) sym]
-    by_cases h : l=j
-    · subst l; simp [D]
-    · have h' : l.val≠j.val := fun e => h (Fin.ext e)
-      simp [h,h']
+  have prod : W*J=D • (1:Matrix L L ℂ) := transfer_cofactor_equation a b sym row
   have gj : J=D • W⁻¹ := by
     have e := congrArg (fun T : Matrix L L ℂ => W⁻¹*T) prod
     simpa only [Matrix.nonsing_inv_mul_cancel_left W J (W.isUnit_iff_isUnit_det.mp hu),Matrix.mul_smul,Matrix.mul_one] using e
