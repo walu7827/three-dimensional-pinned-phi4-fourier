@@ -1990,3 +1990,97 @@ example (hs : 3*ε<ν^4) {B : ℝ} (hb : 0≤B) (m : ℕ)
   physical_slot_identity hν hg he hn hs hb m D f hf
 
 end
+
+section
+open scoped Real InnerProductSpace Matrix
+variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+local notation "Idx" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "Pol" => ParityPolynomial (Phase n M)
+local notation "v" => realTrial hν hg he
+local notation "π₁" => gibbsGradeProjection (n:=n) (M:=M) hν hg he
+local notation "O" => slotObservable hν hg he
+local notation "V" => slabVolume n M
+
+example (U A : Matrix Idx Idx ℝ) (h : A*U=1) {f : Ph → ℝ} (hf : Pol (d+2) f) :
+    ∃ a : SlotArray J (d+2), ∃ r, Pol d r ∧
+      ∀ x,f x=(∑ t,a t*(∏ k,energyChart U x (t k)))+r x :=
+  energy_top_expansion U A h hf
+
+example (hs : 3*ε<ν^4) (x : gibbsNextGrade (n:=n) (M:=M) hν hg he d) :
+    ∃! a : SlotArray J (d+2), SlotSymmetric a ∧ O (hartreeEnergyRoot n M hν hg he hs) a=x :=
+  physical_unique_grade_array hν hg he hs x
+
+example (U A : Matrix Idx Idx ℝ) (h : U*A=1)
+    {a : SlotArray J (d+2)} (ha : SlotSymmetric a) (p : a≠0) :
+    0<⟪(O U a).val,(O U a).val⟫_ℝ/((n+1:ℝ)*(M:ℝ)^2) :=
+  slot_grade_positive hν hg he U A h ha p
+
+example (U : Matrix Idx Idx ℝ) (i : Idx) {b : SlotArray J (d+3)}
+    (hb : SlotSymmetric b) {f : Ph → ℝ} (hf : Pol (d+3) f) (e : v hf.temperate=(O U b).val) :
+    v (hf.derivative (momentumDirection i)).temperate=
+      (((d+2:ℕ):ℝ)+1) • (O U (fun t => b (slotCons (.inr i) t))).val :=
+  slot_momentum_lowering hν hg he U i hb hf e
+
+example (U : Matrix Idx Idx ℝ) (i : Idx) (a : SlotArray J (d+2))
+    {b : SlotArray J (d+3)} (hb : SlotSymmetric b) :
+    slotGramError hν hg he U (momentumHead i a) b=
+      (((d+2:ℕ):ℝ)+1)*slotGramError hν hg he U a (momentumSlice i b) :=
+  momentum_gram_error_step hν hg he U i a hb
+
+-- The second array may contain arbitrary position legs.
+example (U : Matrix Idx Idx ℝ) {a b : SlotArray J (d+2)}
+    (ha : ∀ t,a t≠0 → ∀ r,∃ i,t r=Sum.inr i) (hb : SlotSymmetric b) :
+    ⟪(O U a).val,(O U b).val⟫_ℝ/V=((d+2).factorial:ℝ)*(∑ t,a t*b t)/V :=
+  sub_eq_zero.mp (pure_momentum_gram hν hg he U ha hb)
+
+example (U : Matrix Idx Idx ℝ) {a : SlotArray J (d+2)}
+    (ha : ∀ t,a t≠0 → ∀ r,∃ i,t r=Sum.inr i) (s : SlotSymmetric a) :
+    ‖(O U a).val‖/√V=√(((d+2).factorial:ℝ)*(∑ t,(a t)^2)/V) := by
+  have w := pure_momentum_isometry hν hg he U ha s
+  rw [slotSize,slot_metric_self] at w
+  exact w
+
+example (hn : 0<n) (U A : Matrix Idx Idx ℝ) (h : A*U=1)
+    {b : SlotArray J (d+4)} (hb : ∀ t,b t≠0 → ∀ r,∃ i,t r=Sum.inr i)
+    {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val) :
+    π₁ d (v (physical_generator_degree ν g ε 0 hp).temperate)=0 :=
+  pure_momentum_down_zero hν hg he hn U A h hb hp e
+
+variable (hs : 3*ε<ν^4) (hn : 0<n)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "A" => (U)⁻¹
+
+example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
+    {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val)
+    {C : ℝ} (hc : 0≤C)
+    (lower : ∀ a : SlotArray J (d+2), SlotSymmetric a → slotSize V a≤2*‖(O U a).val‖/√V)
+    (high : ∀ a : SlotArray J (d+2), SlotSymmetric a →
+      |slotGramError hν hg he U (slotRaise A a) b|≤C*ε*slotSize V (slotRaise A a)*slotSize V b) :
+    ‖π₁ d (v (physical_generator_degree ν g ε 0 hp).temperate)‖/√V≤
+      2*pairCost ν (d+1)*ε*√(sameSiteSq A b/V)+2*C*raiseCost ν (d+1)*ε^2*slotSize V b :=
+  physical_downward_size hν hg he hs hn hb hp e hc
+    (fun a ha => by rw [volumeNorm,←mul_div_assoc]; exact lower a ha) high
+
+example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
+    {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val)
+    {C D : ℝ} (hc : 0≤C) (hd : 0≤D) (small : D*ε≤1/2)
+    (low : SlotGramBound hν hg he U d (D*ε)) (high : SlotGramBound hν hg he U (d+2) (C*ε)) :
+    let w := v (physical_generator_degree ν g ε 0 hp).temperate
+    ‖π₁ d w+ε • (O U (slotAdjoint A b)).val‖/√V≤
+      2*(C+D)*raiseCost ν (d+1)*ε^2*slotSize V b :=
+  physical_adjoint_second_order hν hg he hs hn hb hp e hc hd small low high
+
+example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
+    {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val)
+    {C D : ℝ} (hc : 0≤C) (small : D≤1/2)
+    (low : SlotGramBound hν hg he U d D) (high : SlotGramBound hν hg he U (d+2) (C*ε))
+    (c : SlotArray J (d+4)) :
+    let w := v (physical_generator_degree ν g ε 0 hp).temperate
+    (‖w-(O U c).val-ε • (O U (slotRaise A b)).val‖/√V)^2≤
+      (2*pairCost ν (d+1)*ε*√(sameSiteSq A b/V)+2*C*raiseCost ν (d+1)*ε^2*slotSize V b)^2+
+      (‖π₁ (d+2) w-(O U c).val‖/√V)^2 :=
+  physical_residual_estimate hν hg he hs hn hb hp e hc small low high c
+
+end

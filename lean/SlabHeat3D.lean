@@ -99,3 +99,5 @@ import SlabHeat3D.SlotIdentity
 import SlabHeat3D.SlotResidual
 import SlabHeat3D.SlotOrthogonality
 import SlabHeat3D.TwoPositionReturn
+import SlabHeat3D.SlotResidualEstimate
+import SlabHeat3D.PureMomentumReturn
