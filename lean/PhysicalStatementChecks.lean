@@ -1200,3 +1200,85 @@ example {m : ℝ} (hm : 0<m) :
   simp [Prod.ext_iff]
 
 end
+
+section
+open SlabHeat3D.Dispersion
+open scoped Real Interval
+
+/-- R4 (35) for the normalized bare kernel, all integer frequencies,
+either time sign, and the full closed interval of squared masses. -/
+example {a b : ℝ} (ha : 0<a) :
+    ∃ C : ℝ, 0<C ∧ ∀ m ∈ Icc a b, ∀ t : ℝ, 0≤t → ∀ s : ℝ, (s=1 ∨ s= -1) →
+      ∀ k : FrequencyTriple,
+        let F := fun z : RealTriple => Complex.exp
+          ((((k.1:ℝ)*z.1+(k.2.1:ℝ)*z.2.1+(k.2.2:ℝ)*z.2.2+
+            s*Real.sqrt (m+6-2*Real.cos z.1-2*Real.cos z.2.1-2*Real.cos z.2.2)*t:ℝ):ℂ)*Complex.I)
+        (1+t)^((7:ℝ)/6)*‖(((2:ℂ)*π)⁻¹)^3*(∫ z in angleCube, F z)‖≤C := by
+  obtain ⟨C,p,h⟩ := scalar_decay (b := b) ha
+  refine ⟨C,p,?_⟩
+  intro m hm t ht s sign k F
+  obtain ⟨u,rfl⟩ : ∃ u, waveSign u=s := by
+    rcases sign with rfl|rfl
+    · exact ⟨true,rfl⟩
+    · exact ⟨false,rfl⟩
+  have eq : (fun z => character3 k z*latticePhase m (waveSign u) t z)=F := by
+    funext z
+    unfold F character3 harmonic latticePhase latticeEnergy
+    rw [←Complex.exp_add,←Complex.exp_add,←Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  have c : Continuous F := eq ▸ (continuous_character3 k).mul (continuous_lattice_phase ..)
+  have q := h m hm t ht u k
+  rw [scalarKernel,eq,triple_cube c] at q
+  exact q
+
+/-- R4 (26) in native coordinates. The threshold itself supplies the
+inequality required to construct the Hartree root. -/
+example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+    ∃ E C : ℝ, 0<E ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε), ε≤E → ∃ hs : 3*ε<ν^4,
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      let H := physicalHartree n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      ∀ t ∈ Icc (0:ℝ) (B*n), ∀ i j : Site n M,
+        |(hartreeState U U⁻¹ t (H⁻¹.col i,0)).1 j|≤C*(1+t)^(-((7:ℝ)/6)) := by
+  obtain ⟨E,C,p,k,q,h⟩ := slab_covariance_decay hν hb ha
+  refine ⟨E,C,p,q,?_⟩
+  intro n M inst aspect ε hε he
+  have hs : 3*ε<ν^4 := by linarith
+  exact ⟨hs,fun t ht => h n M aspect ε hε he hs t ht.1 ht.2⟩
+
+/-- The signed tensor return uses the original [0,n] interval and
+requires symmetry only in the testing matrix. -/
+example {ν A : ℝ} (hν : 0<ν) (ha : 0≤A) :
+    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4),
+      ∀ X Y : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ, (∀ i j, X i j=X j i) →
+        |quadraticTensorPair X (physicalFourthReturn hν (by norm_num : (0:ℝ)≤1) hε hs Y)|≤
+          C*(quadraticTensorNorm X*quadraticTensorNorm Y) :=
+  slab_return_bound hν ha
+
+/-- R3 (21), right side only. Both signed time differences enter the
+nonnegative bubble through their absolute values. -/
+example {ν B A D : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M], 1≤n → (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4), ε^2*n≤D →
+    ∀ L : ℝ, 0≤L → L≤B*n →
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      let H := physicalHartree n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      let b := fun t => Real.sqrt
+        ((∑ i : Site n M, ∑ j : Site n M, ((hartreeState U U⁻¹ t (H⁻¹.col i,0)).1 j)^4)/
+          (((n:ℝ)+1)*(M:ℝ)^2))
+      (162*ε^4*((n:ℝ)+1)/(4*ν^4))*
+        (∫ x in -L..L, ∫ y in x..L, (y-x)*b |x| * b |y|)≤C*(n:ℝ)^(-((1:ℝ)/6)) := by
+  obtain ⟨E,C,p,k,q,h⟩ := slab_triangle_decay (D := D) hν hb ha
+  refine ⟨E,C,p,k,q,?_⟩
+  intro n M inst hn aspect ε hε he hs scale L l r U H b
+  have eq : slabBubble U=b := funext (fun t => bubble_native hν hε hs t)
+  rw [←eq]
+  exact h n M hn aspect ε hε he hs scale L l r
+
+end

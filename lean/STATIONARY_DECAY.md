@@ -57,8 +57,8 @@
 \]
 [RidgeSlices](SlabHeat3D/RidgeSlices.lean) 用混合导数和其 \(s\) 导数的全局上界，给内积分统一的 \(A_0t^{-1/6}\) 界。\(t\ge1\) 使用二至六阶中的一个固定阶，短时间直接按区间长度估计。[SquareBoxBound](SlabHeat3D/SquareBoxBound.lean) 和 [ridge_decay](SlabHeat3D/StationaryDecay.lean) 给出 \(4\cdot12^2 A_0t^{-7/6}\)。
 
-## 接回式 (35) 还缺什么
+## 接回式 (35)
 
 [物理命题检查](PhysicalStatementChecks.lean) 展开原频率、速度、指数符号和量词，另检验两个零余弦且发生抵消的中心，以及盒面交点 \((\pi,0,0)\)。后者是在整个提升邻域上的积分。把它直接截到原盒一侧会改变振幅正则性。
 
-下一步是非驻点的局部界。可选取方向 \(d\)，使 \(\partial_d\Phi\) 在联合邻域内非零。对振幅连续两次施加 \(a\mapsto\partial_d(a/\partial_d\Phi)\)，利用紧支撑和 mathlib 的 integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable 争取 \(t^{-2}\) 界。随后还要用整数频率的周期性拼回各面，建立有限覆盖并恢复归一化。完成这些步骤才能将[有界速度标量核](SCALAR_DISPERSION.md)接回 (26) 的传播估计。非线性输运至⑥.6及⑥.7累计漂移仍开放。
+[后续的原开板证明](SLAB_DISPERSION.md)沿非零方向分部两次，得到非驻点界。整数频率的周期性和光滑过渡函数已经拼回各面。有限覆盖和归一化也已完成，并已代入实际反射振幅和原开板式 (26)。非线性输运至⑥.6及⑥.7累计漂移仍开放。
