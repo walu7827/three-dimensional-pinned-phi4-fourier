@@ -20,11 +20,14 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 lake env lean PhysicalStatementChecks.lean
+lake env lean FaceTemperatureChecks.lean
 ```
 
 `lake build` 编译统一入口 `SlabHeat3D.lean`。首条 Lake 命令用于获取第三方的已编译缓存，可以跳过并从源码编译依赖。这个包不导入一维项目。公理审计逐个打印主要定理的传递依赖。[物理命题核对](PhysicalStatementChecks.lean)直接以原观测量检查温差导数、端面积和时长归一化，并要求同一个储能常数适用于所有尺寸及截面。
 
 证明范围和原文见[逐项对照](PROOF_MAP.md)。逐板 DC、逐时穿越响应及随后厚板极限是不同的命题。
+
+[有限板热记录](FINITE_SLAB_RECORD.md)给出了真实单步生成元的 Lean 证明入口，以及从确定时刻重启到热记录误差的纸面推导。[单端口温度核对](FaceTemperatureChecks.lean)用原浴增量直接计算极端温差下左右端口动量平方的扩散贡献。
 
 **固定板上的现有定理**
 

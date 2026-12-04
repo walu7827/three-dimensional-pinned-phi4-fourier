@@ -52,3 +52,4 @@ import SlabHeat3D.TransitSourceCost
 import SlabHeat3D.TransitRecordCosts
 import SlabHeat3D.TransitTrialDrift
 import SlabHeat3D.TrialKickTaylor
+import SlabHeat3D.WeightedGenerator

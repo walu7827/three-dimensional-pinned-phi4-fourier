@@ -334,3 +334,16 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_trial_drift_mean_square
 #print axioms SlabHeat3D.physical_frozen_bath_pair_law
 #print axioms SlabHeat3D.physical_frozen_kick_pointwise
+#print axioms SlabHeat3D.physical_kick_polynomial_bound
+#print axioms SlabHeat3D.gibbs_phase_norm_moment
+#print axioms SlabHeat3D.port_kick_norm_moment
+#print axioms SlabHeat3D.physical_kick_product_envelope
+#print axioms SlabHeat3D.physical_kick_product_mean_square
+#print axioms SlabHeat3D.physical_linear_kick_centered
+#print axioms SlabHeat3D.physical_weighted_linear_kick
+#print axioms SlabHeat3D.physical_kick_face_diffusion
+#print axioms SlabHeat3D.physical_weighted_bath_diffusion
+#print axioms SlabHeat3D.physical_trial_generator_temperate
+#print axioms SlabHeat3D.physical_trial_drift_temperate
+#print axioms SlabHeat3D.physical_trial_L2
+#print axioms SlabHeat3D.physical_weighted_generator_limit

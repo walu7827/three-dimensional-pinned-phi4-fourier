@@ -100,4 +100,24 @@ example {n M : ℕ} [NeZero M] {ν g ε d : ℝ} (hν : 0<ν) (hg : 0≤g) (hε 
       (nhdsWithin (0:ℝ) (Ioi 0)) (nhds 0) :=
   physical_trial_drift_mean_square hν hg hε hf hd
 
+attribute [local fun_prop] phase_momentum_temperate
+
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    {f : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f) :
+    let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
+    Filter.Tendsto (fun h : ℝ => ∫ z : PreparedSample n M,
+      B z.1*((f (microPath ν g ε 0 z h)-f z.1)/h) ∂preparedLaw n M ν g ε)
+      (nhdsWithin (0:ℝ) (Ioi 0)) (nhds (∫ x,B x*generator ν g ε 0 f x ∂gibbs n M ν g ε)) := by
+  intro B
+  have hB : Function.HasTemperateGrowth B := by dsimp only [B,sigma]; simp only [div_eq_mul_inv]; fun_prop
+  exact physical_weighted_generator_limit hν hg hε hf hB.1.continuous.measurable
+    (physical_trial_L2 hν hg hε hB) (by norm_num)
+
+example {n M : ℕ} [NeZero M] {f : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f)
+    (x : Phase n M) {d : ℝ} (hd : |d|≤2) (ν g ε : ℝ) :
+    let v := scaledPortKick (n:=n) (M:=M) (portAmp d)
+    (∫ w,fderiv ℝ (fun y => fderiv ℝ f y (v w)) x (v w)/2 ∂reservoirNormals M)=
+      generator ν g ε d f x-fderiv ℝ f x (slabDrift ν g ε x) :=
+  physical_kick_face_diffusion hf x hd
+
 end
