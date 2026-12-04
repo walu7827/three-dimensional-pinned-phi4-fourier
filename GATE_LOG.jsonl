@@ -257,3 +257,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND128_SIX_LINE_RETURN.md", "claim": "逐板直流分成真实二、四次矩阵和纯六次双端读数。完整原传播中精确横波数重用的热费用至多 Ctε/M；在穿板窗的六次首项里，单侧近等横向刚度也有衰减。", "evidence": ["ROUND128_SIX_LINE_RETURN.md (2943)–(2955)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND129_SIXTH_DC_RETURN.md","claim":"对同一真实六次端源的逐板零宽配对进行消去，并核算对穿板窗和预定电导的影响。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND129_SIXTH_DC_RETURN.md", "claim": "在任意物理时长和逐板直流，六次输出仍带近面动量的所有散射合计可删至小量，允许新生横模互异、后续任意高阶返回。两端薄层厚度可增长。", "evidence": ["ROUND129_SIXTH_DC_RETURN.md (2956)–(2968)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND130_POSITION_LAYER_RETURN.md","claim":"直接估计消耗最后一个近面动量后的位置出生及深处旁观腿在原直流热响应中的贡献。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND130_POSITION_LAYER_RETURN.md", "claim": "最后一个薄层动量被消耗后，真实逐板零宽及全部时长只需保留六次出生的条件平均。局域未标记顶点可用至多四次的条件矩计算。三只深处动量作旁观时，完整一类近面出生在增长穿板窗中可删。", "evidence": ["ROUND130_POSITION_LAYER_RETURN.md (2969)–(2982)"]}
