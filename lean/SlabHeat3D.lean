@@ -60,3 +60,4 @@ import SlabHeat3D.FourthPolynomialDrift
 import SlabHeat3D.ReturnCovarianceTail
 import SlabHeat3D.SlabCovarianceModes
 import SlabHeat3D.HartreeCutoffDynamics
+import SlabHeat3D.ReflectedSlabReadout

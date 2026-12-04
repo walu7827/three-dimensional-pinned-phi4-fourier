@@ -47,6 +47,19 @@ private theorem bond_mode (k h : Face M) (q : Face M → ℝ) :
   simp only [Complex.ofReal_sub,sub_mul,mul_sub,Finset.sum_sub_distrib]
   rw [diag,A,B]; dsimp only [w]; ring
 
+theorem layered_fourier_stiffness (ν g ε : ℝ) (v : Fin (n+1) → ℝ)
+    (k : Face M) (q : Field n M) (l : Fin (n+1)) :
+    faceFourier k (hartreeMatrix ν g ε (fun i : I => v i.1) *ᵥ q) l=
+      ((ν^2+3*ε*v l:ℝ):ℂ)*faceFourier k q l+
+        (g:ℂ)*(freeNormal (faceFourier k q) l+transverseSymbol k*faceFourier k q l) := by
+  unfold faceFourier
+  rw [complex_layer_stiffness]
+  have y (x : Face M) : shiftY x=x+(1,0) := by ext <;> simp [shiftY]
+  have z (x : Face M) : shiftZ x=x+(0,1) := by ext <;> simp [shiftZ]
+  simp_rw [y,z]
+  rw [bond_mode k (1,0) (fun x => q (l,x)),bond_mode k (0,1) (fun x => q (l,x))]
+  unfold transverseSymbol complexLayerPair; ring
+
 theorem physical_transverse_stiffness {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hs : 3*ε<ν^4)
     (k : Face M) (q : Field n M) (l : Fin (n+1)) :
     let v := hartreeProfile n M hν hg hε hs
@@ -55,15 +68,9 @@ theorem physical_transverse_stiffness {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) 
         (g:ℂ)*(freeNormal (faceFourier k q) l+transverseSymbol k*faceFourier k q l) := by
   intro v
   have eq : v=fun i : I => v (i.1,0) := funext (fun i => physical_hartree_constant_on_layer hν hg hε hs i.1 i.2 0)
-  unfold physicalHartree
-  change complexLayerPair (faceCharacter k) (hartreeMatrix ν g ε v *ᵥ q) l=_
+  change faceFourier k (hartreeMatrix ν g ε v *ᵥ q) l=_
   conv_lhs => rw [eq]
-  rw [complex_layer_stiffness ν g ε (fun j => v (j,0)) (faceCharacter k) q l]
-  have y (x : Face M) : shiftY x=x+(1,0) := by ext <;> simp [shiftY]
-  have z (x : Face M) : shiftZ x=x+(0,1) := by ext <;> simp [shiftZ]
-  simp_rw [y,z]
-  rw [bond_mode k (1,0) (fun x => q (l,x)),bond_mode k (0,1) (fun x => q (l,x))]
-  unfold transverseSymbol faceFourier complexLayerPair; ring
+  exact layered_fourier_stiffness ν g ε (fun j => v (j,0)) k q l
 
 end
 end SlabHeat3D

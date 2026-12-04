@@ -283,4 +283,37 @@ example {n M : ℕ} [NeZero M] (t : ℝ) (ht : 0≤t) (i j : Site n M) :
   obtain ⟨α,_,C,_,h⟩ := physical_cutoff_dynamics (ν:=1) (g:=1) (e:=1/6) (by norm_num) (by norm_num) (by norm_num)
   exact sub_eq_zero.mp (by simpa using h n M 0 (by norm_num) (by norm_num) (n/5) t ht i j)
 
+/-- With one site, unit pinning and both baths on it, q(t) is the critically
+damped response. Its Laplace transform at z=1 must equal 3/4. -/
+example : timeLaplace 1 (fun t => (cutoffPositionReading 0 1 (ν:=1) (g:=1) (ε:=0)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0 t 0 0:ℂ))=3/4 := by
+  have h := physical_cutoff_reflected_synthesis (n:=0) (M:=1) (ν:=1) (ε:=0)
+    (by norm_num) (by norm_num) (by norm_num) 0 (z:=1) (by norm_num) 0 0
+  have only (f : Face 1 → ℂ) : (∑ k,f k)=f 0 := by
+    rw [Finset.sum_eq_single 0]
+    · intro j _ hj; exact (hj (Subsingleton.elim _ _)).elim
+    · simp
+  dsimp only at h
+  simp only [only] at h
+  norm_num [reflectedGreenValue,transferDenominator,leftTransfer,normalCoefficient,transverseSymbol,
+    faceCharacter] at h ⊢
+  exact h
+
+/-- Off-diagonal Green entry of the unit two-layer chain. At z=1 its
+diagonal is four and its off-diagonal is minus one. -/
+example (v : Fin 2 → ℝ) :
+    reflectedGreenValue (n:=1) (M:=1) 1 0 v 0 1 0 1=1/15 := by
+  norm_num [reflectedGreenValue,transferDenominator,leftTransfer,normalCoefficient,transverseSymbol,faceCharacter]
+
+/-- At a double characteristic root, the division-free recurrence
+still yields the linearly growing solution in a constant medium. -/
+example : leftTransfer (fun _ => 2) 0 4=4 := by norm_num [leftTransfer]
+
+/-- A single nonzero mass defect changes the two scattering coefficients with
+opposite signs. This checks the power of the root on the first physical site. -/
+example (b ρ V : ℂ) (hρ : ρ≠0) :
+    let u := leftTransfer (fun _ => ρ+ρ⁻¹+V) b
+    reflectionA ρ u 1=1-b*ρ+V*ρ ∧ reflectionB ρ u 1=b*ρ-ρ^2-V*ρ := by
+  simpa [leftTransfer] using finite_reflection_amplitudes (fun _ => ρ+ρ⁻¹+V) b ρ hρ 1
+
 end

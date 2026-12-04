@@ -80,3 +80,5 @@ lake env lean FaceTemperatureChecks.lean
 [位置协方差与横向模](POSITION_COVARIANCE_RETURN.md)将含 \(n\) 的估计改进为 \(48\nu^{-4}\|X\|_2\|Y\|_2\int_0^n m(t)\,dt\)，其中 \(m(t)\) 是原坐标 \(E^{qq}(t)H_*^{-1}\) 的最大绝对矩阵元。证明保留同位置配对和三项交叉配对。源码还给出自由端法向链对每个横向模的方程、初始 Green 列及 \(M^2\) 归一化的重建。对 \(m(t)\) 的跨尺寸色散估计和真实 Gibbs 有效逆仍开放。
 
 [自由端 Hartree 质量与截短传播](HARTREE_BOUNDARY_LAYER.md)证明第四轮式 (28)，并在原端面摩擦下控制整个位置协方差的截断误差。取规定半径后，误差在每个固定穿越时间窗为尺寸一致的 \(O(\varepsilon(1+t)^{-2})\)。截短板本身的反射色散估计仍开放。
+
+[位置读数的预解式与两端反射](REFLECTED_NORMAL_RESOLVENT.md)在整个右半平面给出原 Hartree 读数的 Laplace 变换，并将截短板的每个格点读数写成两个镜面解的乘积，保留单面质量、两端阻尼和全部横向模。逐点非零的分母还需尺寸一致的估计，式 (26) 仍开放。
