@@ -10,7 +10,7 @@
 | ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | 穿越时间收敛尚无 Lean 定理。R24 (212) 采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 的订正，两端配对之差整体乘 n。 |
 | ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
-| ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落，还需储能误差。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | 尚未形式化。 |
+| ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落，还需储能误差。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | 固定板上所有截面的路径恒等式、按真实储能方差计的涨落比较及梯度平方期望的线性体积界均已验证。储能方差的[直接纸面证明](PLANE_STORAGE_VARIANCE.md)已给出，完整 Lean 接合、终点储能响应与增长时窗结论仍开放。 |
 | ⑤ 动理学厚板系数 | [R27 (251)–(262)](../ROUND27_KINETIC_DC.md) 与[论文接触修正](../papers/three_dimensional_fourier/sections/contact.tex)。依赖三维碰撞不变量、奇部逆矩、边界变分式与两端接触费用。 | [016][arc016]（碰撞核与逆矩），[017][arc017]（边界变分式），[018][arc018]（厚板首项及有界接触费用）。论文定理 2.2 的两守恒流接触展开另见本行所引论文原文 | 尚未形式化。 |
 | ⑥.1 固定尺寸稳态导数 | R50 (867)。真实稳态的截面热流导数等于同一固定板的准备 DC。 | [015][arc015]（准备直流），[022][arc022]（固定板导数，同③） | 依赖③，尚未形式化。 |
 | ⑥.2 增长观测窗 | R56、R99 (2463)。将比较的早端与指定动力学厚度的读数接合。 | [027][arc027]（增长时窗），[071][arc071]（扩展上限，同④） | 依赖①④，尚未形式化。 |
@@ -358,3 +358,14 @@ $$A_\# P=(R\circ A)_\#(e^{-D_N} P).$$
 - 尚须在原 Gibbs 律下证明 $\mathrm{Var}_\mu(W_j)\le C(n+1)M^2$，并将零温差 Duhamel 公式用于终点储能。上述较粗的能量界只用于有限板可积性。强凸性本身没有在 Lean 中推出 Brascamp–Lieb 方差不等式。固定板 DC、跨板极限和⑥.7的累计漂移仍分别开放。
 
 两份本地检出均通过 Lean 4.29.0 聚合构建及 230 个声明的公理审计。80 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `9c38497d4f5753e844c8d24535bd4f8084b5615526e99ed58605f5cc8f7c34cf`。公理输出逐字一致，SHA-256 为 `b7c1776abc47f427bc2d06cb531c5d5e6fab061ded4723abdace97b117f61cf6`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。
+
+### 原 Gibbs 位移尾界与截面储能梯度
+
+- 当前目标是论文[截面储能命题](../papers/three_dimensional_fourier/sections/response.tex)中的尺寸一致误差。本轮处理每个截面的 $\mathbb E_\mu|\nabla W_j|^2$。
+- 在归一化的三维 Gibbs 律中，[GibbsPositions.lean](SlabHeat3D/GibbsPositions.lean) 对指定格点的奇次幂做坐标分部积分。原密度的多项式加权导数绝对可积，两端边界项消失。
+- [SummedPositionMoments.lean](SlabHeat3D/SummedPositionMoments.lean)按键合并相邻格点的力，奇次幂的单调性给出总偶矩递推。[SitePositionMoments.lean](SlabHeat3D/SitePositionMoments.lean)在所考察阶的偶矩最大点应用同一分部积分式和偶次幂的凸性，得到每个格点的 $\nu^{2k}\mathbb E_\mu q_i^{2k}\le\prod_{r=0}^{k-1}(2r+1)$。两个端面也满足此界。
+- [SiteDisplacementTail.lean](SlabHeat3D/SiteDisplacementTail.lean)对正项级数取积分，得到 $\mathbb E_\mu e^{\nu^2 q_i^2/4}\le2$，故对 $R\ge0$ 有 $\mu(|q_i|\ge R)\le2e^{-\nu^2R^2/4}$。取 $\nu>0,\ g,\epsilon\ge0$，对固定的钉扎强度 $\nu$，该界与板尺寸、格点、$g$ 和 $\epsilon$ 无关。
+- [StorageGradient.lean](SlabHeat3D/StorageGradient.lean)按自由法向端点和周期横向键计数，证明 $\sum_b (v_{b^+}-v_{b^-})^2\le12\sum_i v_i^2$。对 $0\le\epsilon\le1$，把二阶、六阶位移矩与动量二阶矩代入真实 $W_j$ 的微分，得到 $\mathbb E_\mu|\nabla W_j|^2\le (n+1)M^2[1+(8\nu^4+384g^2)/\nu^2+120/\nu^6]$，对每个截面成立。
+- 回到原误差式，仍需证明 $\mathrm{Var}_\mu(W_j)\le C(n+1)M^2$，并核对温差导数对终点 $W_j$ 的作用。已核对一维仓库的 [scaledPoincareProperty](https://github.com/walu7827/pinned-phi4-kinetic-bridge/blob/2bcd9573ad9d561f328a2455b5e086e1d9a25063/lean/PinnedPhi4/B1/GibbsWeakCaccioppoli.lean#L1300) 与其定义。该证明使用一维周期链的位置边缘律。若复用它，需将生成元的紧支撑光滑函数稠密性及相应 Bochner 估计落实到三维板的 Gibbs 律，并包含动量贡献。这里的位移偶矩与梯度界直接来自原 Gibbs 律，没有调用这个一维结论。
+
+两份本地检出均通过 Lean 4.29.0 聚合构建及 244 个声明的公理审计。85 个包输入逐字节比对，按上文方式计算的综合 SHA-256 为 `4b0668bdba5360bdda43a85e53753041aba77741077e474d31cc10290d717971`。公理输出逐字一致，SHA-256 为 `0c4a70e40f99636befaa70d1119606779c0c82dadf9e76c9f3650abccdcd0566`，只含 `propext`、`Classical.choice`、`Quot.sound`。发布检出中 13 个依赖的版本符合锁文件。本次未运行托管 CI。

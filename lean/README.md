@@ -53,3 +53,5 @@ lake env lean Audit.lean
 **原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。截面储能的路径恒等式见下文，其尺寸一致误差、固定板直流及穿越时间极限分别有额外的证明义务。
 
 [截面储能恒等式](SlabHeat3D/PlaneHeatBalance.lean)在原轨道上逐条成立。[所有实际截面的平均](SlabHeat3D/MeanSectionCurrent.lean)恢复 R25 式 (228) 的线性层权重和完整法向体流。[平衡涨落比较](SlabHeat3D/PlaneFluctuation.lean)保留真实储能方差，尺寸一致的方差估计仍须证明。
+
+[单格点位移尾界](SlabHeat3D/SiteDisplacementTail.lean)对真实三维 Gibbs 板的内点和端面均成立。[截面储能梯度](SlabHeat3D/StorageGradient.lean)满足 $\mathbb E_\mu|\nabla W_j|^2\le C(\nu,g)(n+1)M^2$，适用于 $0\le\epsilon\le1$，常数与截面无关。[双样本直接证明](PLANE_STORAGE_VARIANCE.md)给出截面储能方差的线性体积界。完整方差定理尚未在 Lean 中接合，终点储能的温差导数也仍待证明。

@@ -85,5 +85,37 @@ theorem plane_potential_current (ν g ε : ℝ) (j : Fin n) (q p : Field n M) :
     unfold sectionCurrent; rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro f _; dsimp only [b]; ring
   rw [hj]; linear_combination (g/2)*hsum
 
+
+/-- Work of the true potential along an arbitrary position direction,
+expanded with every free and periodic bond at its original multiplicity. -/
+theorem potential_direction_explicit (ν g ε : ℝ) (q w : Field n M) :
+    fderiv ℝ (potential ν g ε) q w =
+      (∑ i,(ν^2*q i*w i+ε*q i^3*w i))+
+      g*((∑ k : Fin n,∑ f : Face M,(q (k.succ,f)-q (k.castSucc,f))*(w (k.succ,f)-w (k.castSucc,f)))+
+        ∑ i : Site n M,((q (i.1,shiftY i.2)-q i)*(w (i.1,shiftY i.2)-w i)+(q (i.1,shiftZ i.2)-q i)*(w (i.1,shiftZ i.2)-w i))) := by
+  rw [←layerPotential_one (n:=n) (M:=M) ν g ε,layer_direction]
+  simp only [layerWork,pinWork,edgeWork,one_mul,one_add_one_eq_two,div_self (by norm_num : (2:ℝ)≠0)]
+  simp_rw [mul_assoc,←mul_add,←Finset.mul_sum]; ring
+
+
+
+/-- Sum over all undirected spring records with the multiplicities of the
+Hamiltonian (one forward edge per transverse direction and site). -/
+def springSum (F : Site n M → Site n M → ℝ) :=
+  (∑ k : Fin n, ∑ b : Face M,F (k.castSucc,b) (k.succ,b))+
+    ∑ i : Site n M,(F i (i.1,shiftY i.2)+F i (i.1,shiftZ i.2))
+
+theorem layerPotential_work_explicit (ν g ε : ℝ) (a : Fin (n+1) → ℝ) (q w : Field n M) :
+    fderiv ℝ (layerPotential ν g ε a) q w =
+      (∑ i,a i.1*(ν^2*q i*w i+ε*q i^3*w i))+
+      springSum (fun i j => g*((a i.1+a j.1)/2)*(q j-q i)*(w j-w i)) := by
+  rw [layer_direction]; dsimp only [layerWork,pinWork,edgeWork,springSum]
+  congr 1
+  simp only [mul_add,Finset.mul_sum,Finset.sum_add_distrib]
+  repeat' apply congrArg₂ (·+·)
+  all_goals apply Finset.sum_congr rfl; intro i _; try (apply Finset.sum_congr rfl; intro b _)
+  all_goals ring
+
+
 end
 end SlabHeat3D

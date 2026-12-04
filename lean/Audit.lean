@@ -231,3 +231,17 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_mean_section_storage
 #print axioms SlabHeat3D.physical_energy_strong_convexity
 #print axioms SlabHeat3D.tilted_energy_strong_convexity
+#print axioms SlabHeat3D.potential_direction_explicit
+#print axioms SlabHeat3D.layerPotential_work_explicit
+#print axioms SlabHeat3D.weighted_poly_integrable
+#print axioms SlabHeat3D.gibbs_position_power_ibp
+#print axioms SlabHeat3D.power_force_lower
+#print axioms SlabHeat3D.gibbs_even_position_step
+#print axioms SlabHeat3D.gibbs_even_position_sum
+#print axioms SlabHeat3D.gibbs_site_even_moment
+#print axioms SlabHeat3D.gibbs_site_exp_square
+#print axioms SlabHeat3D.gibbs_site_displacement_tail
+#print axioms SlabHeat3D.slab_bond_square_le
+#print axioms SlabHeat3D.plane_position_gradient_bound
+#print axioms SlabHeat3D.planeStorage_partials
+#print axioms SlabHeat3D.physical_storage_gradient_mean
