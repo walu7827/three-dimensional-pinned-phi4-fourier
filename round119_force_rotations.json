@@ -1,0 +1,98 @@
+[
+  {
+    "n": 6,
+    "M": 1,
+    "eps": 0.2,
+    "order": 96,
+    "dimension": 56,
+    "rotations": 2,
+    "sixth_coefficient_error": 0.0,
+    "max_error": 8.116906983657512e-12,
+    "rows": [
+      {
+        "z": 0.001,
+        "original": 0.44287496255887876,
+        "exact_compression": 0.44287496255888065,
+        "odd_increment": 3.181663183597676e-05
+      },
+      {
+        "z": 0.02,
+        "original": 0.38864728252414293,
+        "exact_compression": 0.3886472825241429,
+        "odd_increment": 0.002209317701767877
+      },
+      {
+        "z": 0.1,
+        "original": 0.38253222863165115,
+        "exact_compression": 0.38253222863165104,
+        "odd_increment": 0.006078781536614297
+      }
+    ],
+    "bath_cross_norm": 0.24834432879096602,
+    "offdiagonal_between_gradient_and_rotation": 1.0784802131381996
+  },
+  {
+    "n": 6,
+    "M": 1,
+    "eps": 0.2,
+    "order": 128,
+    "dimension": 56,
+    "rotations": 2,
+    "sixth_coefficient_error": 0.0,
+    "max_error": 1.928858585493018e-12,
+    "rows": [
+      {
+        "z": 0.001,
+        "original": 0.4428749625695516,
+        "exact_compression": 0.4428749625695516,
+        "odd_increment": 3.181663182350034e-05
+      },
+      {
+        "z": 0.02,
+        "original": 0.3886472825242128,
+        "exact_compression": 0.3886472825242127,
+        "odd_increment": 0.0022093177017641586
+      },
+      {
+        "z": 0.1,
+        "original": 0.3825322286316508,
+        "exact_compression": 0.3825322286316508,
+        "odd_increment": 0.006078781536614088
+      }
+    ],
+    "bath_cross_norm": 0.24834432879096596,
+    "offdiagonal_between_gradient_and_rotation": 1.078480213138199
+  },
+  {
+    "n": 7,
+    "M": 1,
+    "eps": 0.35,
+    "order": 144,
+    "dimension": 78,
+    "rotations": 4,
+    "sixth_coefficient_error": 0.0,
+    "max_error": 1.3401690511646787e-11,
+    "rows": [
+      {
+        "z": 0.001,
+        "original": 0.4628065292283674,
+        "exact_compression": 0.46280652922836774,
+        "odd_increment": 2.199606841425004e-05
+      },
+      {
+        "z": 0.02,
+        "original": 0.39735165927737714,
+        "exact_compression": 0.39735165927737737,
+        "odd_increment": 0.0030521269280923266
+      },
+      {
+        "z": 0.1,
+        "original": 0.3887423424217514,
+        "exact_compression": 0.38874234242175143,
+        "odd_increment": 0.008412029814149742
+      }
+    ],
+    "bath_cross_norm": 0.23599948866634732,
+    "offdiagonal_between_gradient_and_rotation": 1.1155657504576513
+  }
+]

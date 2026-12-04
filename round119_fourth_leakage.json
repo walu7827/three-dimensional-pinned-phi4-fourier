@@ -1,0 +1,149 @@
+{
+  "kernel": [
+    {
+      "sites": 2,
+      "quartics": 35,
+      "active_sixth_monomials": 39,
+      "zero_dimension": 6,
+      "pure_position": 5,
+      "skew_dimension": 1,
+      "first_nonzero_singular": 3.4641016151377544,
+      "dense_check": [
+        6,
+        3.4641016151377544
+      ]
+    },
+    {
+      "sites": 3,
+      "quartics": 126,
+      "active_sixth_monomials": 165,
+      "zero_dimension": 18,
+      "pure_position": 15,
+      "skew_dimension": 3,
+      "first_nonzero_singular": 2.449489742783178,
+      "dense_check": [
+        18,
+        2.449489742783178
+      ]
+    },
+    {
+      "sites": 4,
+      "quartics": 330,
+      "active_sixth_monomials": 474,
+      "zero_dimension": 41,
+      "pure_position": 35,
+      "skew_dimension": 6,
+      "first_nonzero_singular": 2.449489742783178,
+      "dense_check": [
+        41,
+        2.449489742783178
+      ]
+    },
+    {
+      "sites": 8,
+      "quartics": 3876,
+      "active_sixth_monomials": 6500,
+      "zero_dimension": 358,
+      "pure_position": 330,
+      "skew_dimension": 28,
+      "first_nonzero_singular": 2.449489742783178,
+      "dense_check": null
+    },
+    {
+      "sites": 12,
+      "quartics": 17550,
+      "active_sixth_monomials": 31134,
+      "zero_dimension": 1431,
+      "pure_position": 1365,
+      "skew_dimension": 66,
+      "first_nonzero_singular": 2.449489742783178,
+      "dense_check": null
+    }
+  ],
+  "axial_count": [
+    {
+      "n": 8,
+      "dimension": 6,
+      "per_transverse_mode": [
+        {
+          "threshold": 0.1,
+          "small": 0,
+          "available_pairs": 0
+        },
+        {
+          "threshold": 0.25,
+          "small": 0,
+          "available_pairs": 1
+        },
+        {
+          "threshold": 0.5,
+          "small": 0,
+          "available_pairs": 3
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "dimension": 42,
+      "per_transverse_mode": [
+        {
+          "threshold": 0.1,
+          "small": 0,
+          "available_pairs": 1
+        },
+        {
+          "threshold": 0.25,
+          "small": 2,
+          "available_pairs": 7
+        },
+        {
+          "threshold": 0.5,
+          "small": 6,
+          "available_pairs": 19
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "dimension": 110,
+      "per_transverse_mode": [
+        {
+          "threshold": 0.1,
+          "small": 0,
+          "available_pairs": 5
+        },
+        {
+          "threshold": 0.25,
+          "small": 6,
+          "available_pairs": 26
+        },
+        {
+          "threshold": 0.5,
+          "small": 19,
+          "available_pairs": 34
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "dimension": 342,
+      "per_transverse_mode": [
+        {
+          "threshold": 0.1,
+          "small": 6,
+          "available_pairs": 20
+        },
+        {
+          "threshold": 0.25,
+          "small": 30,
+          "available_pairs": 56
+        },
+        {
+          "threshold": 0.5,
+          "small": 66,
+          "available_pairs": 97
+        }
+      ]
+    }
+  ]
+}
