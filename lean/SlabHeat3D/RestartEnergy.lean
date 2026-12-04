@@ -181,7 +181,7 @@ theorem drive_cost_quartic_envelope (ν : ℝ) {g ε : ℝ} (hg : 0≤g) (hε : 
   ring
 
 omit [NeZero M] in
-private theorem cell_bath_bound {r d a t : ℝ} (hr : 0≤r) (hd : |d|≤2)
+theorem cell_bath_bound {r d a t : ℝ} (hr : 0≤r) (hd : |d|≤2)
     (z : PreparedSample n M)
     (hw : ∀ (b : Bool) (j : Face M), |faceRecord z.2 b t j-faceRecord z.2 b a j|≤r)
     (i : Site n M) : |cellDrive d z a t i| ≤ 4*r := by

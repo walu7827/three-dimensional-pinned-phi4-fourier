@@ -32,20 +32,22 @@ lake env lean Audit.lean
 - [初态归一化](SlabHeat3D/InitialHeat.lean) 给出等温准备时，使用未经截断的初始动量保持一个时步 $h$ 所得随机项的二阶矩 $hM^2$。
 - [网格误差](SlabHeat3D/HeatMesh.lean)、[均方极限](SlabHeat3D/HeatRefinement.lean) 和[固定终点等距式](SlabHeat3D/HeatIsometry.lean) 构造每个 $R,T$ 下的局部化随机热，并算出均值与二阶矩。半径 $R$ 只限制积分权重，轨道始终遵守原动力学。
 
-[物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 已将终点条件期望识别为 Gibbs 空间中的唯一弱伴随积分，范数至多为 $\sqrt{M^2T}$。真实温差响应、固定板 DC 与阶段①的穿越时间极限仍待接合。
+[物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 已将终点条件期望识别为 Gibbs 空间中的唯一弱伴随积分，范数至多为 $\sqrt{M^2T}$。真实温差响应已在下方有限记录定理接合。固定板 DC 与阶段①的穿越时间极限仍开放。
 
 [非零温差的平均浴热](SlabHeat3D/BiasedHeat.lean)满足 $\mathbb E_d Q_T=M^2dT/2-\mathbb E_d S_T$。[轨道温差导数](SlabHeat3D/TemperatureFlow.lean)在固定板、固定时窗上一致成立。[积分热源的导数](SlabHeat3D/TemperatureSource.lean)等于两端面动量乘以动量变分的左右差在时间上的积分。要得到平均净热的线性响应，尚须处理概率期望与温差求导的接合。
 
-[小窗能量估计](SlabHeat3D/RestartEnergy.lean)在同一样本上用两端面原始浴的网格内最大增量控制所有物理温差的轨道能量。固定时长下，细分网格不增加初始能量的放大因子。连续小窗内最大增量的概率尾估计仍待接入。
+[小窗能量估计](SlabHeat3D/RestartEnergy.lean)在同一样本上用两端面原始浴的网格内最大增量控制所有物理温差的轨道能量。固定时长下，细分网格不增加初始能量的放大因子。对应的原浴最大值与指数矩证明见下文。
 
 [原浴最大值](SlabHeat3D/BathMaximum.lean) 与[平方根能量指数矩](SlabHeat3D/ThermalEnergyTail.lean)将短窗估计落实到真实样本律。任给有限时窗和指数系数，能量平方根都有一个在所有物理温差下通用的可测上界，其对应指数矩有限。
 
-[平均净热对温差的导数](SlabHeat3D/ThermalResponse.lean) 保留原来的面积、时间和左右端面符号。瞬时热源及其时间积分都可以在原 Gibbs 初态和布朗浴的联合期望下求导。与平衡二时相关函数的接合仍待证明。
+[平均净热对温差的导数](SlabHeat3D/ThermalResponse.lean) 保留原来的面积、时间和左右端面符号。瞬时热源及其时间积分都可以在原 Gibbs 初态和布朗浴的联合期望下求导。与平衡两时相关函数的接合见下方有限记录定理。
 
 [真实轨道重启](SlabHeat3D/ThermalRestart.lean)给出任一确定时刻后的偏置转移律。[有限热源网格公式](SlabHeat3D/SourceWindows.lean)将原热源均值的变化写成短窗分布变化的传播和。[短窗漂移估计](SlabHeat3D/FirstWindowDrift.lean)证明，对紧支撑 C¹ 测试，同一初态的确定性漂移在偏置与零偏置比较中首阶相消。
 
-[从短窗纯浴密度到三维原净热的有限时间响应](FIRST_WINDOW_GAUSSIAN.md)给出相应的纸面推导，逐项区分已形式化的步骤和仍待写入 Lean 的高斯密度极限、初态导数及时间积分。
+[从短窗纯浴密度到三维原净热的有限时间响应](FIRST_WINDOW_GAUSSIAN.md)给出相应的纸面推导，给出高斯密度、首阶漂移与时间积分的推导，末节列出已编译的热源结论和一般测试的范围。
 
 [原浴增量的精确密度](SlabHeat3D/BathKickLaw.lean)与[均方收敛](SlabHeat3D/KickScore.lean)给出带号源 $d\sigma$。[真实出窗律的一阶式](SlabHeat3D/WeakWindow.lean)已适用于全部紧支撑 $C^1$ 测试。
 
 [真实传播热源](SlabHeat3D/PropagatedSource.lean)满足上述纯浴密度的平方可积配对条件。[四条原轨道的增量估计](SlabHeat3D/FlowIncrements.lean)给出比较后续热源在偏置和零偏置短窗上的漂移校正所需的路径控制。
+
+**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。任意截面的储能差、固定板直流及穿越时间极限分别有额外的证明义务。

@@ -69,10 +69,10 @@ theorem physical_first_drift_variation (d : ℝ) (z : PreparedSample n M) {f : P
 
 /-- The original microscopic drift has a common integrable envelope on a fixed
 time interval, for every pair of nonnegative face temperatures. -/
-theorem physical_drift_envelope (T : ℝ≥0) :
-    ∃ B : PreparedSample n M → ℝ, Integrable B (preparedLaw n M ν g ε) ∧ (∀ z,0≤B z) ∧
+theorem physical_drift_L2_envelope (T : ℝ≥0) :
+    ∃ B : PreparedSample n M → ℝ, MemLp B 2 (preparedLaw n M ν g ε) ∧ (∀ z,0≤B z) ∧
       ∀ z (d : ℝ), |d|≤2 → ∀ t ∈ Icc (0:ℝ) T, ‖slabDrift ν g ε (microPath ν g ε d z t)‖ ≤ B z := by
-  obtain ⟨U,_,hu,hi,hU⟩ := physical_sqrt_energy_exponential (n:=n) (M:=M) hν hg hε T (p:=2) (by norm_num)
+  obtain ⟨U,hm,hu,hi,hU⟩ := physical_sqrt_energy_exponential (n:=n) (M:=M) hν hg hε T (p:=4) (by norm_num)
   let A := ‖harmonicSlabDrift (n:=n) (M:=M) ν g‖
   let a := 6*Real.sqrt ε
   let C := max (Real.sqrt 2/ν) (Real.sqrt 2)
@@ -80,7 +80,12 @@ theorem physical_drift_envelope (T : ℝ≥0) :
   let K := L + (A+a)*C
   have hC : 0≤C := (Real.sqrt_nonneg _).trans (le_max_right ..)
   have hK : 0≤K := by dsimp [K,L,A,a]; positivity
-  refine ⟨fun z => K*Real.exp (2*U z),hi.const_mul K,fun z => mul_nonneg hK (Real.exp_pos _).le,?_⟩
+  have hL2 : MemLp (fun z => K*Real.exp (2*U z)) 2 (preparedLaw n M ν g ε) := by
+    apply (memLp_two_iff_integrable_sq (((hm.const_mul 2).exp.const_mul K).aestronglyMeasurable)).mpr
+    apply (hi.const_mul (K^2)).congr; apply ae_of_all; intro z
+    change K^2*Real.exp (4*U z)=(K*Real.exp (2*U z))^2
+    rw [mul_pow,←Real.exp_nat_mul]; push_cast; congr 2; ring
+  refine ⟨fun z => K*Real.exp (2*U z),hL2,fun z => mul_nonneg hK (Real.exp_pos _).le,?_⟩
   intro z d hd t ht
   let x := microPath ν g ε d z t
   have hx := hU z d hd t ht
@@ -112,8 +117,15 @@ theorem physical_drift_envelope (T : ℝ≥0) :
 
 
 
+theorem physical_drift_envelope (T : ℝ≥0) :
+    ∃ B : PreparedSample n M → ℝ, Integrable B (preparedLaw n M ν g ε) ∧ (∀ z,0≤B z) ∧
+      ∀ z (d : ℝ), |d|≤2 → ∀ t ∈ Icc (0:ℝ) T, ‖slabDrift ν g ε (microPath ν g ε d z t)‖ ≤ B z := by
+  letI := prepared_probability (n:=n) (M:=M) hν hg hε
+  obtain ⟨B,hB,h0,h⟩ := physical_drift_L2_envelope (n:=n) (M:=M) hν hg hε T
+  exact ⟨B,hB.integrable (by norm_num),h0,h⟩
+
 omit hν hg hε in
-private theorem bathOnlyState_measurable (d t : ℝ) : Measurable (fun z : PreparedSample n M => bathOnlyState d z t) := by
+theorem bathOnlyState_measurable (d t : ℝ) : Measurable (fun z : PreparedSample n M => bathOnlyState d z t) := by
   have hm (r : ℝ) (i : BathPort M) : Measurable (fun z : PreparedSample n M => bathPath i z.2 r.toNNReal) :=
     (measurable_brownian _).comp ((measurable_pi_apply i).comp measurable_snd)
   have hw (r : ℝ) : Measurable (fun z : PreparedSample n M => actualDrive d z r) := by

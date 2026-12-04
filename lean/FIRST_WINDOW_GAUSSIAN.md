@@ -102,3 +102,5 @@ $$
 **形式化边界。** 已编译的是原净热对温差可导、重启恒等式、原热源的有限网格传播式以及紧支撑 $C^1$ 测试的短窗漂移相消。纯浴密度的 $L^2$ 极限及紧支撑测试的真实弱导数也已形式化。带初态依赖的传播测试 $C^1$ 估计、该类测试的漂移支配与末尾时间积分接合仍须分别写成 Lean 证明。本文不增加任何已审计声明，也不改变六阶段的完成标签。
 
 **传播热源的 Lean 进展。** 对本文所需的端面源 $f=\sigma$，propagated_source_control 和 propagated_bathOnly_score 已在原 Gibbs 律下验证后续测试的平方可积性与纯浴配对。针对剩余漂移项，microscopic_source_four_points 直接比较同一未来浴下的四条轨道，可以避免先证明一般多项式传播测试处处可微。该四点估计的随机常数只承担逐路径极限，取期望另需可积控制。
+
+**原净热公式的最终接合。** 上述时间积分与零温差极限，已对实际所需的二次端面源写入 [FiniteSourceResponse.lean](SlabHeat3D/FiniteSourceResponse.lean) 和 [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean)。逐路径归一化的漂移位移有相同极限；[MeanWindow.lean](SlabHeat3D/MeanWindow.lean) 的两次支配收敛对原律证明传播热源的剩余漂移相消。由此得到全文开头所述净热公式、正确符号、面积与时间归一化，以及响应在 $[0,1/2]$ 内。独立的截面储能测试及一般多项式版本仍开放。
