@@ -30,7 +30,7 @@
 - 按[单列展开](SlabHeat3D/PointSlots.lean)迭代，若 \(a\) 仅在全部标签均为动量的列上有支撑，则对任意同阶对称 \(b\)，[真实误差](SlabHeat3D/PureMomentumGram.lean) \(E_j(a,b)=0\)。若 \(a\) 也对称，则 \(q(O_ja)=s_j(a)\)。这些结论对所有 \(\epsilon\ge0\) 和 \(j\ge2\) 成立。
 - 升阶至少插入三个位置标签，纯动量列上为零。用真实相邻块反对称和覆盖定理，[纯动量下降](SlabHeat3D/PureMomentumReturn.lean)满足 \(\Pi_{j-2}L O_j b=0\)（\(b\) 纯动量，\(j\ge4,\ n>0,\ AU=1\)）。这里没有用尺寸一致 Gram 假设。
 
-递推保留剩余位置腿的真实相关性。对一般混合输入还须控制位置块，并在全部槽和格点上以算子范数求和。纸面依据为 [R15 §3](../ROUND15_SIXTH_WINDOW.md) 的生成式与 [R17 (147)](../ROUND17_RIGHT_SOURCE.md) 附近的跨槽论证。(147) 本身只列三组异阶配对。
+递推保留剩余位置腿的真实相关性。[按动量腿数求和](POSITION_GRAM_REDUCTION.md)已把全体混合输入的算子界等价归约到纯位置最小平方误差，仍须证明位置块本身的界。纸面依据为 [R15 §3](../ROUND15_SIXTH_WINDOW.md) 的生成式与 [R17 (147)](../ROUND17_RIGHT_SOURCE.md) 附近的跨槽论证。(147) 本身只列三组异阶配对。
 
 ## 一般输入需要的精确估计
 

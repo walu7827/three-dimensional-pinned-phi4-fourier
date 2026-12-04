@@ -2084,3 +2084,117 @@ example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
   physical_residual_estimate hν hg he hs hn hb hp e hc small low high c
 
 end
+
+section
+open scoped Real InnerProductSpace Matrix
+variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+local notation "Idx" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "Conf" => Field n M
+local notation "μq" => slabPositions n M ν g ε
+local notation "V" => slabVolume n M
+local notation "Y" => gradeValue hν hg he
+local notation "O" => slotObservable hν hg he
+local notation "v" => realTrial hν hg he
+local notation "π₁" => gibbsGradeProjection (n:=n) (M:=M) hν hg he
+
+-- Each selected momentum leg is counted once, even for repeated labels.
+example (w : ℕ → ℝ) {a : SlotArray J (d+1)} (ha : SlotSymmetric a) :
+    (∑ t,w (momentumCount t)*(a t)^2)=w 0*slotSq (positionPart a)+
+      ((d:ℝ)+1)*∑ i : Idx,∑ t,w (momentumCount t+1)/((momentumCount t:ℝ)+1)*
+        (a (slotCons (.inr i) t))^2 :=
+  count_square_split w ha
+
+example (U : Matrix Idx Idx ℝ) {a b : SlotArray J (d+1)}
+    (hb : SlotSymmetric b) (pb : PositionOnly b) (pa : positionPart a=0) :
+    ⟪Y U d a,Y U d b⟫_ℝ=0 :=
+  gram_no_position_cross hν hg he U hb pb pa
+
+example (U : Matrix Idx Idx ℝ) {δ : ℝ} (hd : 0≤δ)
+    (p : ∀ k≤d,PositionGramBound hν hg he U k δ)
+    {a : SlotArray J (d+1)} (ha : SlotSymmetric a) (m : ℕ) :
+    countSquare (fun k => if k=m then 1 else 0) (gramDefect hν hg he U d a)≤
+      δ^2*countSquare (fun k => if k=m then 1 else 0) a :=
+  gram_sector_square hν hg he hd p ha _ (fun _ => by split <;> norm_num)
+
+example (A : Matrix Idx Idx ℝ) (i : Idx) (b : SlotArray J (d+1)) (t : Fin d → J) :
+    pairAction A b (slotCons (.inr i) t)=pairAction A (momentumSlice i b) t :=
+  pair_action_slice A b i t
+
+-- Four legs give six unordered choices, with all untouched labels retained.
+example (A : Matrix Idx Idx ℝ) {a b : SlotArray J 4} (ha : SlotSymmetric a) (hb : SlotSymmetric b) :
+    (∑ t,a t*pairAction A b t)=6*(∑ t,∑ i,pairRead A a t i*pairRead A b t i) := by
+  have e := pair_action_form (d:=2) A ha hb
+  norm_num at e
+  exact e
+
+example (A : Matrix Idx Idx ℝ) {a : SlotArray J (d+3)} (ha : SlotSymmetric a) :
+    slotPair a (pairAction A a)=
+      (((((d+1:ℕ):ℝ)+2)*(((d+1:ℕ):ℝ)+1))/2)*sameSiteSq A a := by
+  rw [pair_action_form A ha ha]
+  simp only [←sq,pair_read_same_site]
+
+include hν hg he in
+example (U : Matrix Idx Idx ℝ) {a : SlotArray J (d+1)} (ha : SlotSymmetric a) (pa : PositionOnly a) :
+    ∃! f,PositionNormal ν g ε U d a f := by
+  obtain ⟨f,p,_⟩ := position_normal_exists hν hg he U ha pa
+  exact ⟨f,p,fun _ q => position_normal_unique hν hg he U q p⟩
+
+example (U : Matrix Idx Idx ℝ) {a b : SlotArray J (d+1)}
+    (ha : SlotSymmetric a) (hb : SlotSymmetric b) (pa : PositionOnly a) (pb : PositionOnly b)
+    {f r : Conf → ℝ} (p : PositionNormal ν g ε U d a f) (s : PositionNormal ν g ε U d b r) :
+    ⟪Y U d a,Y U d b⟫_ℝ=∫ q,f q*r q ∂μq :=
+  position_law_gram hν hg he U ha hb pa pb p s
+
+include hν hg he in
+example (U : Matrix Idx Idx ℝ) {a : SlotArray J (d+2)} {f : Conf → ℝ}
+    (p : PositionNormal ν g ε U (d+1) a f) :
+    IsLeast {c : ℝ | ∃ r : Conf → ℝ,ParityPolynomial Conf d (fun q => positionTop U a q-r q) ∧
+      c=(∫ q,(r q)^2 ∂μq)/((n+1:ℝ)*(M:ℝ)^2)}
+      ((∫ q,(f q)^2 ∂μq)/V) :=
+  position_trial_minimum hν hg he p
+
+example (U A : Matrix Idx Idx ℝ) {δ : ℝ} (hd : 0≤δ) :
+    (∀ k≤d,PositionTrialBounds ν g ε U A k 0 δ) ↔
+    ∀ k≤d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
+      |⟪Y U k a,Y U k b⟫_ℝ/V-((k+1).factorial:ℝ)*(∑ t,a t*b t)/V|≤
+        δ*slotSize V a*slotSize V b :=
+  full_gram_iff_trials hν hg he U A hd
+
+example (U A : Matrix Idx Idx ℝ) {C : ℝ} (hc : 0≤C) :
+    (∀ k≤d,PositionTrialBounds ν g ε U A k (3*ε) (C*ε^2)) ↔
+    ∀ k≤d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
+      |⟪Y U k a,Y U k b⟫_ℝ/V-slotMetric V a b+3*ε*slotMetric V a (pairAction A b)|≤
+        C*ε^2*slotSize V a*slotSize V b :=
+  full_expansion_iff_trials hν hg he U A (by positivity)
+
+variable (hs : 3*ε<ν^4) (hn : 0<n)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "A" => (U)⁻¹
+
+example {a b : SlotArray J (d+2)} (ha : SlotSymmetric a) (hb : SlotSymmetric b) :
+    |slotMetric V a (pairAction A b)|≤
+      ((((d:ℝ)+2)*((d:ℝ)+1)/2)*(1/ν^2)^2)*slotSize V a*slotSize V b :=
+  physical_pair_metric hν hg he hs ha hb
+
+example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
+    {p : Ph → ℝ} (hp : ParityPolynomial Ph (d+4) p) (e : v hp.temperate=(O U b).val)
+    {C : ℝ} (hc : 0≤C) (bounds : ∀ k≤d+3,PositionTrialBounds ν g ε U A k 0 (C*ε))
+    (small : C*ε≤1/2) :
+    ‖π₁ d (v (physical_generator_degree ν g ε 0 hp).temperate)‖/√V≤
+      2*pairCost ν (d+1)*ε*√(sameSiteSq A b/V)+2*C*raiseCost ν (d+1)*ε^2*slotSize V b :=
+  trial_downward_size hν hg he hs hn hb hp e hc bounds small
+
+example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
+    {p : Ph → ℝ} (hp : ParityPolynomial Ph (d+4) p) (e : v hp.temperate=(O U b).val)
+    {C : ℝ} (hc : 0≤C) (bounds : ∀ k≤d+3,PositionTrialBounds ν g ε U A k (3*ε) (C*ε^2))
+    (small : (C*ε+3*pairPrice ν d)*ε≤1/2) (c : SlotArray J (d+4)) :
+    let w := v (physical_generator_degree ν g ε 0 hp).temperate
+    (‖w-(O U c).val-ε • (O U (slotRaise A b)).val‖/√V)^2≤
+      (2*pairCost ν (d+1)*ε*√(sameSiteSq A b/V)+
+        2*(C*ε+3*pairPrice ν (d+2))*raiseCost ν (d+1)*ε^2*slotSize V b)^2+
+      (‖π₁ (d+2) w-(O U c).val‖/√V)^2 :=
+  trial_residual_estimate hν hg he hs hn hb hp e hc bounds small c
+
+end
