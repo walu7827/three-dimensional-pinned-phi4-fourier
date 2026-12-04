@@ -297,3 +297,5 @@
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND147_ORIENTED_HEAT.md", "claim": "原位置热源不激发两对反向的首阶差；增长穿板窗的电导损失由连通四阶动量读出。两组频带的交换配对在内截面首个力插入中为 O(n⁻¹ log n)。", "evidence": ["ROUND147_ORIENTED_HEAT.md (3183)–(3193)"]}
 {"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND148_SIGNED_HEAT.md","claim":"直接计算四阶动量与真实净热的同浴首项及两对频带的直接配对，估计从穿板窗到逐板直流仍可能保留的返回。"}
 {"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND148_SIGNED_HEAT.md", "claim": "原板穿板与逐板直流都只需同一连通位置四点响应，协方差导数和外部高次余力已消去。两组频带的直接配对给出原净热及内截面的完整首个力系数极限，三角净热首系数必变号。", "evidence": ["ROUND148_SIGNED_HEAT.md (3194)–(3213)"]}
+{"gate":"3D-HEAT","kind":"gate_step","plan_step":"S2","phase":"started","record":"ROUND149_INTERIOR_CUMULANT.md","claim":"在逐板零频直接消去四点权的远程修正，检验能否只用确定空间范围内的连通四点量估计穿板后的带号差。"}
+{"gate": "3D-HEAT", "kind": "gate_step", "plan_step": "S2", "phase": "completed", "record": "ROUND149_INTERIOR_CUMULANT.md", "claim": "逐板直流可用指数集中在面附近的四点修正；在 n≤t=o(n²) 可省此修正。已识别穿板端完整方向向量，掠射角宽 d 对早晚电导差的贡献至多 O(d³ᐟ²)+o(1)。", "evidence": ["ROUND149_INTERIOR_CUMULANT.md (3214)–(3237)"]}
