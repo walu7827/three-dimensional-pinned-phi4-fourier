@@ -79,3 +79,4 @@ import SlabHeat3D.FixedBoxIntegrals
 import SlabHeat3D.PlanarDecay
 import SlabHeat3D.CornerReduction
 import SlabHeat3D.RidgeIntegral
+import SlabHeat3D.StationaryDecay

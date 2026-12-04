@@ -1147,3 +1147,56 @@ example :
   norm_num [m]
 
 end
+
+section
+open SlabHeat3D.Dispersion
+open scoped Real
+
+/-- The center uses the physical group velocity. The moving mass and
+velocity are quantified after both the neighborhood and the constant. -/
+example {m : ℝ} (hm : 0<m) (z : RealTriple) :
+    let W := fun (q : ℝ) (y : RealTriple) =>
+      Real.sqrt (q+6-2*Real.cos y.1-2*Real.cos y.2.1-2*Real.cos y.2.2)
+    let v := (Real.sin z.1/W m z,Real.sin z.2.1/W m z,Real.sin z.2.2/W m z)
+    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
+      tsupport a ⊆ Metric.ball ((m,v),z) η →
+      ∃ C : ℝ, 0<C ∧ ∀ (q : ℝ) (u : RealTriple) (t : ℝ), 0<t →
+        let F := fun y : RealTriple =>
+          Complex.exp (((-t*(W q y-(u.1*y.1+u.2.1*y.2.1+u.2.2*y.2.2)):ℝ):ℂ)*Complex.I)*a ((q,u),y)
+        Integrable F ∧ ‖∫ y, F y‖≤C*t^(-((7:ℝ)/6)) := by
+  intro W v
+  obtain ⟨η,p,h⟩ := stationary_angle_decay hm ((stationary_iff m v z).mpr rfl)
+  refine ⟨η,p,?_⟩
+  intro a ha sub
+  obtain ⟨C,k,bound⟩ := h a ha sub
+  exact ⟨C,k,fun q u => bound (q,u)⟩
+
+/-- At the cancellation center the full integral has the same bound. -/
+example :
+    let m : ℝ := 17/8
+    let z : RealTriple := (π/2,π/2,Real.arccos (1/8))
+    let v : RealTriple := (Real.sin z.1/wave m z,Real.sin z.2.1/wave m z,Real.sin z.2.2/wave m z)
+    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
+      tsupport a ⊆ Metric.ball ((m,v),z) η →
+      ∃ C : ℝ, 0<C ∧ ∀ u t, 0<t →
+        ‖∫ y, angleWave u t a y‖≤C*t^(-((7:ℝ)/6)) := by
+  intro m z v
+  obtain ⟨η,p,h⟩ := stationary_angle_decay (by norm_num [m] : 0<m)
+    ((stationary_iff m v z).mpr rfl)
+  refine ⟨η,p,?_⟩
+  intro a ha sub
+  obtain ⟨C,k,bound⟩ := h a ha sub
+  exact ⟨C,k,fun u t ht => (bound u t ht).2⟩
+
+/-- A lifted neighborhood across three box faces with mixed curvature.
+No restriction to a one-sided part of the neighborhood occurs here. -/
+example {m : ℝ} (hm : 0<m) :
+    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
+      tsupport a ⊆ Metric.ball ((m,0),(π,0,0)) η →
+      ∃ C : ℝ, 0<C ∧ ∀ u t, 0<t →
+        Integrable (angleWave u t a) ∧ ‖∫ y, angleWave u t a y‖≤C*t^(-((7:ℝ)/6)) := by
+  apply stationary_angle_decay hm
+  rw [stationary_iff]
+  simp [Prod.ext_iff]
+
+end
