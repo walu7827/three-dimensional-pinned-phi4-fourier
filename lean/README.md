@@ -37,3 +37,5 @@ lake env lean Audit.lean
 [非零温差的平均浴热](SlabHeat3D/BiasedHeat.lean)满足 $\mathbb E_d Q_T=M^2dT/2-\mathbb E_d S_T$。[轨道温差导数](SlabHeat3D/TemperatureFlow.lean)在固定板、固定时窗上一致成立。[积分热源的导数](SlabHeat3D/TemperatureSource.lean)等于两端面动量乘以动量变分的左右差在时间上的积分。要得到平均净热的线性响应，尚须处理概率期望与温差求导的接合。
 
 [小窗能量估计](SlabHeat3D/RestartEnergy.lean)在同一样本上用两端面原始浴的网格内最大增量控制所有物理温差的轨道能量。固定时长下，细分网格不增加初始能量的放大因子。连续小窗内最大增量的概率尾估计仍待接入。
+
+[原浴最大值](SlabHeat3D/BathMaximum.lean) 与[平方根能量指数矩](SlabHeat3D/ThermalEnergyTail.lean)将短窗估计落实到真实样本律。任给有限时窗和指数系数，能量平方根都有一个在所有物理温差下通用的可测上界，其对应指数矩有限。

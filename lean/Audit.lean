@@ -154,3 +154,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_uniform_mesh_energy
 #print axioms SlabHeat3D.meshNoise_measurable
 #print axioms SlabHeat3D.physical_oscillation_energy
+#print axioms SlabHeat3D.bath_continuous_crossing
+#print axioms SlabHeat3D.meshNoise_tail
+#print axioms SlabHeat3D.meshNoise_exp_square_integrable
+#print axioms SlabHeat3D.physical_sqrt_energy_exponential
