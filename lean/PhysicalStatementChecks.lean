@@ -2970,3 +2970,69 @@ example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
           (ε^2*R)^2*∑ a,‖K a‖^2 :=
   orthogonal_degree_gram hν hg he hs hb hc small
 end
+
+-- R20 (174) and the single connected insertion, with the original
+-- normalization and all unordered pairs of distinct occurrence labels.
+section
+open scoped ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    {k L b : ℕ} {C : ℝ}
+local notation "I" => Site n M
+local notation "J" => SlabCoord I
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "v" => hartreeProfile n M hν hg he hs
+local notation "ρ" => referenceGibbs U
+local notation "γ" => gibbs n M ν g ε
+local notation "X" => Fin (L+1) → J
+
+example (i : I) (x : Phase n M) :
+    (∑ j,chartEntry U⁻¹ (.inl i) j*energyChart U x j)=x.1 i :=
+  site_vector_position hν hg he hs i x
+
+example {α : Type*} [DecidableEq α] [Fintype α] (a : α → J) (s : Finset α)
+    (hne : s.Nonempty) (i : I) :
+    insertedOnce v ρ (fun j x => energyChart U x (a j)) s i=
+      if s.card=4 then 6*∏ j ∈ s,chartEntry U⁻¹ (.inl i) (a j) else 0 :=
+  energy_quartic_cumulant hν hg he hs a hne i
+
+example (s : LegPair k) :
+    (k.choose 2:ℝ)*((k-2).factorial:ℝ)/(k.factorial:ℝ)=1/2 := by
+  have h := chosen_pair_factor s
+  have e : Fintype.card (LegPair k)=k.choose 2 := by simp [LegPair]
+  rw [e] at h
+  have p : (k.factorial:ℝ)≠0 := by positivity
+  rw [div_eq_iff p] at h ⊢
+  linarith
+
+example (s : LegPair k) (a : Fin k → J) (b : Fin 2 → J) (j : Fin k) (hj : j ∉ s.val) :
+    fillLegs s b (a ∘ restLegs s) j=a j := untouched_leg s b a hj
+
+example (s : LegPair k) (K : (Fin k → J) → ℂ) (a : Fin k → J) :
+    let p := s.val.orderEmbOfFin (leg_pair_card s)
+    let r := fun (i : I) (j : J) => chartEntry U⁻¹ (.inl i) j
+    twoLegAction U⁻¹ s K a=
+      ∑ b : Fin 2 → J,((∑ i,(r i (a (p 0))*r i (a (p 1)))*(r i (b 0)*r i (b 1)):ℝ):ℂ)*
+        K (fillLegs s b (a ∘ restLegs s)) := rfl
+
+example (s : LegPair k) (K : (Fin k → J) → ℂ) :
+    (∑ a,‖twoLegAction U⁻¹ s K a‖^2)≤((1+1/ν)^4)^2*∑ a,‖K a‖^2 :=
+  two_leg_bound hν hg he hs s K
+
+example (hp : 0<ε) (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) (a : X) :
+    topFirstAction hν hg he hs K a=
+      -(3:ℂ)*∑ s : LegPair (L+1),twoLegAction U⁻¹ s K a :=
+  top_first_identified hν hg he hs hp K hk a
+
+example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
+    ∃ G : (X → ℂ) →ₗ[ℂ] (X → ℂ),
+      (∀ K p t,G K (slotPerm p t)=G K t) ∧
+      (∀ H K f g',IsGibbsGrade U γ H f → IsGibbsGrade U γ K g' →
+        Integrable (fun x => conj (f x)*g' x) γ ∧
+        (∫ x,conj (f x)*g' x ∂γ)=((L+1).factorial:ℂ)*∑ a,conj (H a)*G K a) ∧
+      ∀ K,(∀ p t,K (slotPerm p t)=K t) →
+        (∑ a,‖G K a-K a+3*(ε:ℂ)*∑ s : LegPair (L+1),twoLegAction U⁻¹ s K a‖^2)≤
+          (ε^2*Real.exp (C*((b:ℝ)+1)^4))^2*∑ a,‖K a‖^2 :=
+  orthogonal_two_leg_expansion hν hg he hs hb hc small
+end

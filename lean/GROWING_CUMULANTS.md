@@ -516,8 +516,63 @@ $\epsilon R\le1/10,\ R=\exp(C(J+1)^4)$ 下对每个 $1\le j\le J$ 给出唯一�
 $O_jK$、(173) 两个误差界 $\epsilon R$ 及上述未化简一阶项的余项界 $\epsilon^2 R$。
 这也覆盖零耦合。对每一个固定次数，原文所需的小耦合范围随即得到。
 
-**第 4 步仍缺什么。** $\mathcal H_{jj}$ 仍是第 3 步的谐端插入和。
-下一步按 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 和 [R20 (174)](../ROUND20_TRUE_ENDPOINT.md#L28)
-识别二点和更高块的一阶消去、四点块及选腿因子，证明
-$\mathcal H_{jj}=-3\sum_{r<l}\mathsf D_{rl}$。还须接合动量反演和镜像相容性、
-生成元分部、(175)–(176)、增长阶代入与①的穿越极限。
+## R20 (174) 已验证，含指定两腿算子与二阶余项
+
+按 [R20 (174)](../ROUND20_TRUE_ENDPOINT.md#L27-L33)、
+[R17 (147)](../ROUND17_RIGHT_SOURCE.md#L28) 和 R21 第二节第 4 步，
+以下只取插值的一次微分。最高次数 $J$ 任意，所有标签都按出现位置计数。
+
+**单次插入。** [标记累积量](SlabHeat3D/MarkedAppellIntegral.lean)等于标记观测量
+与其余标签的 Appell 系数的积分。这是 R15 归一化生成式的有限系数恒等式。
+[谐端分部](SlabHeat3D/HarmonicDirections.lean)沿线性函数 $l$ 对应的协方差方向
+$u_l$ 进行。自洽条件给 $q_i(u_{q_i})=v_i$。
+[对 Appell 系数求导](SlabHeat3D/AppellDirection.lean)每次删除一个标签，故
+$$
+ \mu_H[(lP-\partial_{u_l}P)\mathcal A_s]
+ =\sum_{a\in s}F_a(u_l)\,\mu_H[P\mathcal A_{s\setminus\{a\}}].
+$$
+这就是谐端 Wick 配对中扣掉内部配对的递推。空系数为一，非空系数均值为零。
+[四次顶点](SlabHeat3D/WickVertex.lean)的四条腿依次取走四个不同的外部标签，
+在任意标签集上只留下 $|s|=4$ 的 $4!$ 种配对。
+真实插入势 $q_i^4/4-3v_iq_i^2/2$ 与 Wick 四次式的四分之一只差常数，
+常数对非空连通块无贡献。[单块结论](SlabHeat3D/HarmonicVertexCumulant.lean)
+因此同时给出普通块只剩配对、插入块只剩四点。结合 R7 (58) 的负号，
+[谐端插值导数](SlabHeat3D/EnergyVertexDerivative.lean)为
+$$
+ -6\epsilon\,{\bf1}_{|s|=4}\sum_i\prod_{a\in s}(a_i)_{\lambda(a)}.
+$$
+这里 $\lambda$ 是标签的能量坐标，$a_i$ 是解码原位置 $q_i$ 的行。
+这也验证了本式所用的二点一阶消去。
+
+**两槽选腿。** 从每个跨槽分拆中[删去被微分的块](SlabHeat3D/MarkedCrossingSum.lean)，
+对补集上的所有跨槽分拆求和，恰好恢复补集的谐端 Gram。
+两槽原本同阶，剩余次数必须相等。结合被删块大小为四，
+[每槽只能取两个标签](SlabHeat3D/TwoPairSelection.lean)。
+[同一导数](SlabHeat3D/TwoPairSlope.lean)一边由原坐标变分换基得到，
+另一边直接用能量坐标的跨槽展开计算。两边等同后，原有整块 Taylor 预算仍然适用。
+
+固定一侧无序标签对 $s$。另一侧每种二元选择都可用置换对齐到 $s$，
+其余位置的系数仍对称。[剩余配对和](SlabHeat3D/TwoLegContraction.lean)
+由谐端 Gram 给出 $(j-2)!$。[两侧归一与选腿合并](SlabHeat3D/TwoLegFactor.lean)给
+$$
+ -6\,\binom j2 (j-2)!/j!=-3.
+$$
+只有存在标签对时才使用这个等式。一阶没有标签对，零阶沿用常数恒等式。
+
+**算子与预算。** 每个无序标签对恰对应一个 $r<l$。在这两腿上，
+矩阵为 $\sum_i(a_i\otimes a_i)(a_i\otimes a_i)^T$，其余位置原样保留。
+[两腿算子界](SlabHeat3D/TwoLegBound.lean)按原文限制逆坐标矩阵张量平方的同点位置行，
+再作用其转置，得到 $\|\mathsf D_{rl}\|\le(1+1/\nu)^4$，独立于板体积和次数。
+[orthogonal_two_leg_expansion](SlabHeat3D/OrthogonalTwoLegExpansion.lean)对表示真实
+$O_j$ 配对的同一个 $M_j$ 给出
+$$
+ \left\|M_j-I+3\epsilon\sum_{r<l}\mathsf D_{rl}\right\|
+ \le \epsilon^2 R,\qquad R=\exp(C(J+1)^4).
+$$
+条件与 (173) 相同，$1\le j\le J$，$\epsilon R\le1/10$。
+复对称输入使用通常平方和范数。正耦合下另有去掉 $\epsilon$ 的一阶系数恒等式。
+零耦合下直接使用带 $\epsilon$ 的等式，未以零作除数。
+
+**第 4 步仍缺什么。** 接下来按 [R20 第二节](../ROUND20_TRUE_ENDPOINT.md#L35-L66)
+接合动量反演和镜像、真实生成元分部、逐腿梯度与低阶投影，证明 (175)–(176)。
+后续仍须代入随尺寸增长的次数并完成①的穿越极限。

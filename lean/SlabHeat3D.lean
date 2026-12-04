@@ -115,3 +115,4 @@ import SlabHeat3D.HarmonicInsertion
 import SlabHeat3D.DegreeBudget
 import SlabHeat3D.LowDegreeOrthogonality
 import SlabHeat3D.OrthogonalDegreeBudget
+import SlabHeat3D.OrthogonalTwoLegExpansion
