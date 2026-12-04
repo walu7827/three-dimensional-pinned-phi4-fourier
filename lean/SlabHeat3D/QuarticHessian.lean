@@ -46,7 +46,7 @@ def harmonicSlabDrift (ν g : ℝ) : Phase n M →L[ℝ] Phase n M :=
   let P₂ := ContinuousLinearMap.snd ℝ (Field n M) (Field n M)
   P₂.prod (ContinuousLinearMap.pi (fun i => -((harmonicGrad ν g (Pi.single i 1)).comp P₁) - (friction i) • ((ev i).comp P₂)))
 
-private theorem drift_split (ν g ε : ℝ) (x : Phase n M) :
+theorem physical_drift_split (ν g ε : ℝ) (x : Phase n M) :
     slabDrift ν g ε x = harmonicSlabDrift ν g x - (0,fun i => ε*(x.1 i)^3) := by
   apply Prod.ext
   · simp [slabDrift,harmonicSlabDrift]
@@ -72,7 +72,7 @@ theorem slabDrift_tangent (ν g ε : ℝ) (x v : Phase n M) :
   have hh := ((harmonicSlabDrift ν g).hasFDerivAt.comp_hasDerivAt 0 hd).sub ((hasDerivAt_const (0:ℝ) (0:Field n M)).prodMk hn)
   have hD := ((smooth_slabDrift (n:=n) (M:=M) ν g ε).differentiable (by simp) (γ 0)).hasFDerivAt.comp_hasDerivAt 0 hd
   have eq : slabDrift ν g ε ∘ γ = (harmonicSlabDrift ν g) ∘ γ - (fun t => ((0,fun i => ε*((γ t).1 i)^3) : Phase n M)) :=
-    funext (fun t => drift_split ν g ε (γ t))
+    funext (fun t => physical_drift_split ν g ε (γ t))
   rw [eq] at hD
   simpa [γ] using hD.unique hh
 
@@ -145,7 +145,7 @@ theorem slabDrift_add_tangent (ν g ε a : ℝ) (x v : Phase n M) :
     slabDrift ν g ε (x+a • v) = slabDrift ν g ε x + a • (fderiv ℝ (slabDrift ν g ε) x v) +
       a^2 • ((0,fun i => -3*ε*x.1 i*(v.1 i)^2) : Phase n M) +
       a^3 • ((0,fun i => -ε*(v.1 i)^3) : Phase n M) := by
-  rw [drift_split,drift_split,slabDrift_tangent,map_add,map_smul]
+  rw [physical_drift_split,physical_drift_split,slabDrift_tangent,map_add,map_smul]
   apply Prod.ext
   · simp
   · ext i
@@ -175,7 +175,7 @@ theorem slabDrift_secant_le (ν : ℝ) {g ε U : ℝ} (hg : 0≤g) (hε : 0≤ε
     nlinarith only [hst x hx i,hst y hy i,mul_nonneg hε (sq_nonneg (x.1 i-y.1 i))]
   have he : slabDrift ν g ε x-slabDrift ν g ε y =
       harmonicSlabDrift ν g v - ((0,fun i => a i*v.1 i) : Phase n M) := by
-    rw [drift_split,drift_split]
+    rw [physical_drift_split,physical_drift_split]
     dsimp only [v]; rw [map_sub]
     apply Prod.ext
     · simp

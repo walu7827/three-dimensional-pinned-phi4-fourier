@@ -156,4 +156,38 @@ example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε a b : ℝ} (hν : 0<ν) (hg :
       |(∫ z,(Y 0 z)^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))-I|≤C :=
   physical_finite_slab_plane_window hν hg hε hε1 hn hp ha s hs.1 hs.2 j
 
+/-- The source used in the effective quadratic inverse grows like sqrt(n),
+even though its face representation has squared norm one half. -/
+example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) :
+    (∫ x : Phase n M,(Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2)^2 ∂gibbs n M ν g ε)=(n:ℝ) :=
+  physical_transit_source_norm_sq hn hν hg hε
+
+/-- Read both signs and both faces directly on the original source. -/
+example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    {u : Phase n M → ℝ} (hu : GibbsEvenGrade ν g ε 2 u) :
+    let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
+    let W := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*
+      ((∑ a : Face M,x.2 (left a)*x.1 (left a)^3)-∑ a : Face M,x.2 (right a)*x.1 (right a)^3)
+    let b := ((n:ℝ)*ε)*(∫ x,u x*W x ∂gibbs n M ν g ε)
+    (∫ x,u x*(-(n:ℝ)*generator ν g ε 0 B x) ∂gibbs n M ν g ε)=b ∧
+      (∫ x,B x*(-(n:ℝ)*generator ν g ε 0 u x) ∂gibbs n M ν g ε)= -b := by
+  have h := physical_quadratic_fourth_pairings hν hg hε hn transit_source_polynomial hu
+  dsimp only at h; rw [physical_boundary_quartic_source] at h; exact h
+
+/-- The polynomial cutoff fixes the unmodified microscopic residual in
+interacting Gibbs L²; equality of projected matrix entries is weaker. -/
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    {k : ℕ} {p : Phase n M → ℝ} (hp : ParityPolynomial (Phase n M) (2*k) p) :
+    let z := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2+(n:ℝ)*generator ν g ε 0 p x
+    let Z := (physical_trial_L2 hν hg hε (transit_trial_residual_temperate ν g ε hp.temperate)).toLp z
+    gibbsPolynomialCutoff hν hg hε (2*k+2) Z=Z := by
+  simpa only [Nat.mul_succ] using physical_full_residual_cutoff hν hg hε hp
+
+/-- The early ascent test has no hidden sign restriction on epsilon in
+the differential expression and retains every physical site. -/
+example {n M : ℕ} [NeZero M] (ν g ε bias : ℝ) (p : Phase n M → ℝ) (x : Phase n M) :
+    generator ν g ε bias p x=generator ν g 0 bias p x-
+      ε*∑ i : Site n M,(x.1 i)^3*momentumD i p x :=
+  physical_generator_quartic_split ν g ε bias p x
+
 end
