@@ -91,3 +91,5 @@ import SlabHeat3D.MomentumWindow
 import SlabHeat3D.CrossExtraction
 import SlabHeat3D.ClockWeights
 import SlabHeat3D.ClockTesting
+import SlabHeat3D.MovingTrials
+import SlabHeat3D.ReadReplacement

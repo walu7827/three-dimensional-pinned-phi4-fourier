@@ -59,8 +59,4 @@
 
 证明把测试时间 \(r\) 和传播时间参数 \(t\) 分开。[sourceFunctional](SlabHeat3D/SourceFunctional.lean) 将真实反演配对表示成连续线性泛函，并证明测试与时间共同变化时配对连续。[时间点估计](SlabHeat3D/TimeTraceBound.lean)用子区间积分和 Cauchy–Schwarz 控制对角值。[diagonal_square](SlabHeat3D/DiagonalTesting.lean)先证两个时间变量上的可积性，再交换积分，对固定 \(Z(r)\) 和 \(Z'(r)\) 分别应用前述换元界。这一步没有对 \(P_t\sigma\) 求导。
 
-[物理命题核对](PhysicalStatementChecks.lean)展开实际浴期望、动量反演、时钟和体积分母。以上结果给出真实源的读数代价。还需把生成元作用到论文测试上，证明 (212) 第二式
-\[
- \mathcal F((\partial_r-nL)Z)=n\big([Z(B),\sigma]-[Z(0),P_{nB}\sigma]\big)
-\]
-并接入分阶估计。右侧的整体 \(n\) 依照 [R101 第五节](../ROUND101_SLOW_DRIFT.md)。当前没有由有界性推出 (211) 的消失或完整穿越极限。⑥.7 累计漂移保持开放。
+[物理命题核对](PhysicalStatementChecks.lean)展开实际浴期望、动量反演、时钟和体积分母。[生成元分部与端点](GENERATOR_PARTS.md)接着证明 (212) 对可微真实测试的第二式，并用本页的第一式控制替换误差。(213) 所需的分阶适配仍待证明。⑥.7 累计漂移保持开放。

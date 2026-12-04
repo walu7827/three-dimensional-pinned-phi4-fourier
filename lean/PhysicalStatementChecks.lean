@@ -1723,3 +1723,63 @@ example {B : ℝ} (hb : 0≤B) {Z D : ℝ → H} (z : ContinuousOn Z (Icc 0 B))
   clock_test_bound hν hg he hn hb z d h
 
 end
+
+section
+open scoped Interval
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+local notation "G" => gibbs n M ν g ε
+local notation "μ₀" => preparedLaw n M ν g ε
+local notation "H" => Lp ℂ 2 G
+
+-- The endpoint swap includes t = 0, with both momenta reversed.
+example {t : ℝ} (ht : 0≤t) :
+    let X := fun z : PreparedSample n M => microPath ν g ε 0 z t
+    IdentDistrib (fun z => (z.1,X z))
+      (fun z => (((X z).1,-(X z).2),(z.1.1,-z.1.2))) μ₀ μ₀ :=
+  reverse_endpoints hν hg he hn ht
+
+example {t : ℝ} (ht : 0≤t) {f : Phase n M → ℝ} (m : Measurable f) (i : MemLp f 2 G) :
+    (∫ x, equilibriumTransition ν g ε t (fun y => sigma y.2) x*f (x.1,-x.2) ∂G)=
+      ∫ z, sigma z.1.2*f (microPath ν g ε 0 z t) ∂μ₀ :=
+  reversed_real_pair hν hg he hn m i ht
+
+example : (∫ x, (sigma x.2)^2 ∂G)=(M:ℝ)^2 := gibbs_source_power hν hg he hn
+
+example (t : ℝ) :
+    (∫ x, (equilibriumTransition ν g ε t (fun y => sigma y.2) x)^2 ∂G)≤(M:ℝ)^2 :=
+  propagated_power_le hν hg he hn t
+
+-- R101 corrects the entire endpoint difference in R24 (212).
+example {B : ℝ} (hb : 0≤B) {Z D W : ℝ → H}
+    (z : ContinuousOn Z (Icc 0 B)) (d : ContinuousOn D (Icc 0 B)) (w : ContinuousOn W (Icc 0 B))
+    (dz : ∀ r ∈ Ioo 0 B, HasDerivAt Z (D r) r)
+    (p : ∀ r ∈ Ioo 0 B, OnGenerator ν g ε (Z r) (W r)) :
+    let V := ((n:ℝ)+1)*(M:ℝ)^2
+    let R := fun t => equilibriumTransition ν g ε t (fun y : Phase n M => sigma y.2)
+    (∫ r in (0:ℝ)..B, ((n:ℝ)/V) • (∫ x,
+      (R ((n:ℝ)*(B-r)) x:ℂ)*(D r-(n:ℝ) • W r : H) (x.1,-x.2) ∂G))=
+      (n:ℝ) • (V⁻¹ • (∫ x, (sigma x.2:ℂ)*(Z B) (x.1,-x.2) ∂G)-
+        V⁻¹ • (∫ x, (R ((n:ℝ)*B) x:ℂ)*(Z 0) (x.1,-x.2) ∂G)) :=
+  clock_parts_expanded hν hg he hn hb z d w dz p
+
+example {B : ℝ} (hb : 0<B) {Z D W : ℝ → H}
+    (z : ContinuousOn Z (Icc 0 B)) (d : ContinuousOn D (Icc 0 B)) (w : ContinuousOn W (Icc 0 B))
+    (dz : ∀ r ∈ Ioo 0 B, HasDerivAt Z (D r) r)
+    (p : ∀ r ∈ Ioo 0 B, OnGenerator ν g ε (Z r) (W r)) :
+    let V := ((n:ℝ)+1)*(M:ℝ)^2
+    let q := fun f : ℝ → H => (∫ r in (0:ℝ)..B, ‖f r‖^2)/V
+    ‖∫ r in (0:ℝ)..B, ((n:ℝ)/V) • (∫ x,
+      (equilibriumTransition ν g ε ((n:ℝ)*(B-r)) (fun y => sigma y.2) x:ℂ)*
+        (W r) (x.1,-x.2) ∂G)‖^2 ≤
+      3*(B*q D+2*((2*q Z+2*B^2*q D)/B))/((n:ℝ)+1) :=
+  generator_h1_bound hν hg he hn hb z d w dz p
+
+-- The second vector uses the actual zero-bias generator on each profile.
+example {ι : Type*} (s : Finset ι) (c : ι → ℂ) {a : ι → Phase n M → ℝ}
+    (h : ∀ i, Function.HasTemperateGrowth (a i)) :
+    OnGenerator ν g ε (∑ i ∈ s, c i • trialVector hν hg he (h i))
+      (∑ i ∈ s, c i • trialVector hν hg he (a:=generator ν g ε 0 (a i))
+        (physical_trial_generator_temperate ν g ε 0 (h i))) :=
+  trial_on_generator hν hg he s c h
+
+end
