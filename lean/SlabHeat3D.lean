@@ -71,3 +71,4 @@ import SlabHeat3D.RoundTripAngles
 import SlabHeat3D.AngularPathReading
 import SlabHeat3D.HartreeImages
 import SlabHeat3D.LocalScalarDispersion
+import SlabHeat3D.CornerStrength

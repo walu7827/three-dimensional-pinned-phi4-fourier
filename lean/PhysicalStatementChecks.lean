@@ -638,3 +638,56 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A)
   position_decay_of_local_scalar hν hb ha h
 
 end
+
+section
+open SlabHeat3D.Dispersion Filter
+open scoped Topology Real
+
+example (m : ℝ) (k : FrequencyTriple) {t : ℝ} (ht : 1≤t) :
+    scalarKernel m (-1) t k = tripleAverage (fun z =>
+      Complex.exp (((-t*phase m (k.1/t,k.2.1/t,k.2.2/t) z : ℝ):ℂ)*Complex.I)) :=
+  kernel_phase m k (by linarith)
+
+example {m : ℝ} (hm : 0<m) (z : RealTriple) :
+    (∀ u d a b, second m z u a * second m z d b = second m z u b * second m z d a) ↔
+      Real.cos z.1=0 ∧ Real.cos z.2.1=0 ∧ Real.cos z.2.2=0 :=
+  small_rank_iff hm z
+
+/-- Mixed sine signs and a non-unit full squared pinning. -/
+example :
+    let z : RealTriple := (π/2,-(π/2),π/2)
+    let v : RealTriple := (1/Real.sqrt 10,-1/Real.sqrt 10,1/Real.sqrt 10)
+    let f := reducedRay 4 v z 1 1
+    deriv (deriv (deriv f)) 0 = -12/Real.sqrt 10 := by
+  intro z v f
+  have hm : (0:ℝ)<4 := by norm_num
+  have c : Corner z := by simp [Corner,z]
+  have s : Stationary 4 v z := by
+    rw [stationary_iff]
+    norm_num [wave,latticeEnergy,v,z]
+  have e := (reduced_ray_jet hm s ((small_rank_iff hm z).mpr c) 1 1).2.2.deriv
+  norm_num [harmonicCubic] at e
+  exact e
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z) :
+    let p := base m v z
+    ∃ inv : ChartPoint → ChartPoint, ContDiffAt ℝ ⊤ inv (p,0) ∧
+      ∀ᶠ q in 𝓝 ((p,0) : ChartPoint), (inv q).1=q.1 ∧
+        ∀ w : RealTriple, w.1=q.1.2.1 →
+          phase q.1.1 w (shifted z.1 (inv q))=phase q.1.1 w (graph z.1 q.1)-q.2^2 := by
+  obtain ⟨inv,sm,_,_,split⟩ := (corner_split hm s h).2.1
+  exact ⟨inv,sm,split.mono fun _ e => e.2⟩
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z)
+    (x y : ℝ) :
+    deriv (deriv (deriv (reducedRay m v z x y))) 0 =
+      6*(x^3-3*x*y^2)/Real.sqrt (m+6) :=
+  (reduced_ray_jet hm s h x y).2.2.deriv
+
+example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z) :
+    ∀ᶠ q in 𝓝 ((m,v,z.2) : Moving), ∀ x y : ℝ, x^2+y^2=1 →
+      0 < |third z q (x,y)|+|third z q (-y,x)| :=
+  (uniform_corner_strength hm s h).mono fun _ e x y hu =>
+    lt_trans (by positivity) (e x y hu)
+
+end
