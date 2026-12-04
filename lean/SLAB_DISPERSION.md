@@ -4,7 +4,7 @@
 
 ## 未截短的开板
 
-取 \(\nu>0\)、固定 \(A,B\ge0\)，端面摩擦系数为一。[slab_covariance_decay](SlabHeat3D/SlabPositionDecay.lean) 给出 \(E,C>0,\ 3E<\nu^4\)。对所有 \(M>0,\ n\le AM,\ 0\le\epsilon\le E,\ 0\le t\le Bn\)，
+取 \(\nu>0\)、固定 \(A,B\ge0\)，端面摩擦系数和键系数均为一。[slab_covariance_decay](SlabHeat3D/SlabPositionDecay.lean) 给出 \(E,C>0,\ 3E<\nu^4\)。对所有 \(M>0,\ n\le AM,\ 0\le\epsilon\le E,\ 0\le t\le Bn\)，
 \[
  \max_{i,j}\left|(E^{qq}(t)K_H^{-1})_{ji}\right|
  \le C(1+t)^{-7/6}.
@@ -62,6 +62,6 @@
  \le \frac{162\epsilon^4(n+1)}{\nu^4}I_0 I_1
  \le C_D n^{-1/6}.
 \]
-这里的偶延拓按绝对时差定义。还需将真实带号图接到这个正上界，核对负时差的协方差次序、式 (17)–(20) 的外腿与格点收缩、时间域和窗权。式 (27) 的图本身仍开放。其他配对、非线性余项、至⑥.6的剩余依赖及⑥.7累计漂移均未由此关闭。
+这里的偶延拓按绝对时差定义。[带号收缩与中窗](SIGNED_CROSS.md)已核对负时差的转置、式 (18)–(20) 和两层窗权，在时差坐标中达到同阶上界。式 (27) 仍需接回原有序时间域和原图。式 (17) 的独立公式也待核对。其他配对、非线性余项、至⑥.6的剩余依赖及⑥.7累计漂移均未由此关闭。
 
 [物理命题核对](PhysicalStatementChecks.lean) 展开原核符号和归一化，检验阈值足以构造实际刚度，并将三角积分直接写成未截短开板的原坐标列。构建与审计见[证明对照表](PROOF_MAP.md)。

@@ -81,3 +81,4 @@ import SlabHeat3D.CornerReduction
 import SlabHeat3D.RidgeIntegral
 import SlabHeat3D.StationaryDecay
 import SlabHeat3D.BubbleTriangle
+import SlabHeat3D.MiddleCross

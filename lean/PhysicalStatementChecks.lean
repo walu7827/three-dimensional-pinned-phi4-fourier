@@ -1281,4 +1281,50 @@ example {ν B A D : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
   rw [←eq]
   exact h n M hn aspect ε hε he hs scale L l r
 
+-- Both signs of the physical baths, with independent delays at the two ends.
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (hs : 3*ε<ν^4) {r s l k : ℝ} (hr : 0≤r) (hs' : 0≤s) (hl : 0≤l) (hk : 0≤k)
+    (ξ : ℝ) :
+    let U := hartreeEnergyRoot n M hν hg hε hs
+    let Q := fun t i (o : BathPort M) =>
+      (hartreeState U U⁻¹ t (0,Pi.single (heatSite o) 1)).1 i
+    let P := fun t i (o : BathPort M) =>
+      (hartreeState U U⁻¹ t (0,Pi.single i 1)).2 (heatSite o)
+    PairBound (portKernel Q signedPorts r s ξ) (1/(2*ν^2)) ∧
+    PairBound (portKernel P signedPorts l k ξ) (1/2) :=
+  physical_port_bounds hν hg hε hs signedPorts (signed_ports_bound M) hr hs' hl hk ξ
+
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+    (hs : 3*ε<ν^4) {T x y d : ℝ} (ht : 0<T) (hx : x≤d) (hy : d≤y) :
+    let U := hartreeEnergyRoot n M hν hg hε hs
+    let f := windowDensity U signedPorts T x y d
+    Integrable f outerTimes ∧
+      (∫ z, ‖f z‖ ∂outerTimes)≤
+        (((n:ℝ)+1)*(M:ℝ)^2)/(4*ν^4)*slabBubble U |x| * slabBubble U |y| :=
+  window_integral hν hg hε hs (signed_ports_bound M) ht hx hy
+
+-- Round 1 coefficient and middle window, in the transformed coordinates.
+example {ν δ B A D : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) :
+    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M], 1≤n → (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4), ε^2*n≤D →
+    ∀ z : ℝ, 0<z →
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
+      let L := B*(n:ℝ)
+      ‖∫ v in z*δ*n..z*B*n, ((v*Real.exp (-v):ℝ):ℂ)*
+        (((4*(3*ε)^4/(2*(M:ℝ)^2):ℝ):ℂ)*
+          (∫ x in -L..L, ∫ y in x..L, ∫ d in x..y,
+            ∫ p, windowDensity U signedPorts (v/z) x y d p ∂outerTimes))‖≤
+        C*(n:ℝ)^(-((1:ℝ)/6)) := by
+  obtain ⟨E,C,p,k,q,h⟩ := middle_cross_decay (D := D) hν (hd.le.trans hb) ha
+  refine ⟨E,C,p,k,q,?_⟩
+  intro n M inst hn aspect ε hε he hs scale z hz U L
+  have np : 0<(n:ℝ) := by exact_mod_cast (show 0<n from hn)
+  have eq : 4*(3*ε)^4/(2*(M:ℝ)^2)=162*ε^4/(M:ℝ)^2 := by ring
+  simp only [eq]
+  exact h n M hn aspect ε hε he hs scale L (mul_nonneg (hd.le.trans hb) np.le) le_rfl
+    _ _ z (mul_pos (mul_pos hz hd) np)
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb hz.le) np.le)
+    hz signedPorts (signed_ports_bound M)
+
 end
