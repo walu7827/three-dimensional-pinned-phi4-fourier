@@ -2389,3 +2389,73 @@ example (flow : GradientCovarianceBound ν g ρ)
   static_rank_cluster hν hg he c hc hh hd loc F hf s flow d dz ha hC green tri hx hy hne hxy
 
 end
+
+-- R4 proof of (28), R7 (58) and R21 §2. The graph and inverse use
+-- the open slab. The sole spatial premise below is stated explicitly.
+section
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+local notation "I" => Site n M
+local notation "Conf" => SlabHeat3D.Field n M
+
+example (i j : I) : IsLeast {k | BondWalk i j k} (slabSteps i j) :=
+  shortest_bond_walk i j
+
+example (b : SlabBond n M) : slabSteps (slabBondEnds b).1 (slabBondEnds b).2≤1 :=
+  slab_bond_step b
+
+example (i : Site 0 1) : slabSteps i i=0 := slab_steps_self i
+
+example (v : Conf) (hv : ∀ i,0≤v i) (i : I) :
+    (∑ j,greenStep 1 1 ε v i j)≤6/7 := by
+  rw [green_step_mass (by norm_num : (0:ℝ)<1) (by norm_num : (0:ℝ)≤1) he hv]
+  have a := green_denom_lower he hv (ν:=1) (g:=1) i
+  norm_num at a ⊢
+  exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) a
+
+example (v : Conf) (hv : ∀ i,0≤v i) (k : ℕ) :
+    (hartreeMatrix ν g ε v)⁻¹=
+      (∑ l ∈ Finset.range k,greenStep ν g ε v^l*greenDiagonal ν g ε v)+
+      greenStep ν g ε v^k*(hartreeMatrix ν g ε v)⁻¹ :=
+  slab_green_expansion hν hg he hv k
+
+example : ∃ a C : ℝ,0<a ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M] (ε : ℝ),0≤ε → ∀ v : SlabHeat3D.Field n M,(∀ i,0≤v i) →
+    ∀ i,(∑ j,(hartreeMatrix ν g ε v)⁻¹ i j*Real.exp (a*slabDistance i j))≤C :=
+  ⟨slabDecayRate ν g,slabGreenBound ν g,slab_decay_pos hν hg,slab_green_bound_pos hν hg,
+    fun _ _ _ _ hε _ hv => slab_green_weighted_row hν hg hε hv⟩
+
+example (i : I) {t : ℝ} (ht : 0<t) :
+    (∑ j,Real.exp (-t*slabDistance i j))≤(2*(1+1/t))^3 :=
+  slab_exponential_sum i ht
+
+variable {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype β]
+variable (hs : 3*ε<ν^4) {h : ℝ} (hh : h ∈ Icc 0 1) {D : ℝ} (hd : 0≤D)
+variable (s : Finset α) (x : α) (e : β ↪ α)
+    (labels : s.erase x=Finset.univ.map e) (hx : x ∈ s)
+    (p : Site n M) (loc : (β → Site n M) → α → Site n M)
+    (fixed : ∀ z,loc z x=p) (free : ∀ z j,loc z (e j)=z j)
+    (F : (β → Site n M) → α → Phase n M → ℝ)
+    (hf : ∀ z i,SiteTest (loc z i) D (F z i))
+local notation "v" => hartreeProfile n M hν hg he hs
+local notation "ρ" => staticLaw ν g ε v
+
+example (flow : GradientCovarianceBound ν g (ρ h)) :
+    (∑ z,∑ i,|insertedOnce v (ρ h) (F z) s i|)≤
+      summedRankCost ν g (max D (1+6*(1/ν^2))) (s.card+1) :=
+  pinned_first_sum hν hg he hs hh hd s x e labels hx p loc fixed free F hf flow
+
+example (flow : GradientCovarianceBound ν g (ρ h)) :
+    (∑ z,∑ i,∑ j,|insertedTwice v (ρ h) (F z) s i j|)≤
+      summedRankCost ν g (max D (1+6*(1/ν^2))) (s.card+2) :=
+  pinned_second_sum hν hg he hs hh hd s x e labels hx p loc fixed free F hf flow
+
+example (flow : GradientCovarianceBound ν g (ρ h)) {y : α} (hy : y ∈ s) (hne : x≠y) :
+    let f := fun z t => jointCumulant (ρ t) (F z) s
+    let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
+    let E := max D (1+6*(1/ν^2))
+    (∑ z,|f z h|)≤cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+  pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf flow hy hne
+
+end

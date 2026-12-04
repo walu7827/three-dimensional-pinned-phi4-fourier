@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-## 第 1 步已验证统一矩与乘积估计，仍缺空间协方差的两个输入
+## 第 1 步已验证统一矩与乘积估计，仍缺 R7 辅助流协方差不等式
 
 [R7 第二节](../ROUND7_STATIC_GIBBS.md#L29-L49) 固定自洽的 $c$，令
 $W_i=q_i^4/4-3c_iq_i^2/2$，势能为 $U_H+h\epsilon\sum_i W_i$。
@@ -54,17 +54,33 @@ $$
 若 $m_u(i)$ 是 $i$ 在 $u$ 中的出现次数，[位置及动量偏导的二范数](SlabHeat3D/SubsetGradients.lean)
 各至多 $m_u(i) B_r^{|u|}$，空集与支撑外也成立。
 
+### R4 证明 (28) 所用的自由板行和已验证
+
+按 [R4 第二节](../ROUND4_REFLECTED_PROPAGATION.md#L33-L40) 展开。令
+$H=K+3\epsilon\,\mathrm{diag}(v)$，$v_i\ge0$，$L_i=\nu^2+3\epsilon v_i+6g$，
+$D_*=\mathrm{diag}(1/L_i)$，$T=1-D_*H$。
+[板距离](SlabHeat3D/SlabDistance.lean)等于法向差的绝对值加两条横向的最短周期距离。
+[最短路证明](SlabHeat3D/SlabPaths.lean)只用原板的键。
+由[刚度的行和、符号与支撑](SlabHeat3D/SlabStiffnessRows.lean)，
+[一步矩阵](SlabHeat3D/SlabGreenStep.lean)非负，至多跨一条键，行和为
+$6g/L_i\le6g/(\nu^2+6g)$。在原文参数下即 $6/7$ 的上界。
+自由端缺少的方向留在对角线上，横向短周期的重边和自环按原模型计算。
+
+取 $a=\log(1+\nu^2/(1+6g))>0$，$q=6g e^a/(\nu^2+6g)<1$。
+按[加权行和乘法](SlabHeat3D/WeightedRows.lean)和[有限展开](SlabHeat3D/WeightedNeumann.lean)，
+$$H^{-1}=\sum_{\ell<k}T^\ell D_*+T^k H^{-1}.$$
+先在每块固定板上令 $k\to\infty$。余项由 $q^k$ 乘该板逆矩阵全部加权行和控制。
+留下的[一致估计](SlabHeat3D/SlabWeightedGreen.lean)为
+$$\sum_j (H^{-1})_{ij}e^{a d(i,j)}\le C=\frac{1}{(\nu^2+6g)(1-q)}.$$
+取零增量就得到这里需要的 $K^{-1}$ 估计。本步只处理 (28) 证明中的自由板行和。
+
 [支撑计数](SlabHeat3D/SupportPairs.lean)和[两组界](SlabHeat3D/StaticPairBound.lean)
-将剩余两个物理输入精确列为
-
-1. R7 辅助梯度流给出的协方差不等式 `GradientCovarianceBound`。位置偏导二范数按 $K^{-1}_{ij}$ 配对，动量按 $\delta_{ij}$ 配对。仍需按原文证明平稳性、收缩、导数比较、去截断和协方差积分。辅助流仅用于静态估计。
-2. [R4 证明 (28) 所用的行和](../ROUND4_REFLECTED_PROPAGATION.md#L33-L40)，即
-   $\sum_j K^{-1}_{ij} e^{a d(i,j)}\le C$。仍需按原文的对角与邻接矩阵 Neumann 展开落实板图距离和尺寸一致的 $a>0,C$。已有到端面的权重估计没有给出任意两点距离。
-
-给定这两个输入，若两组相距至少 $L$，Lean 已推出协方差绝对值至多
+现在只缺 R7 的 *GradientCovarianceBound*。它以 $K^{-1}_{ij}$ 配对位置偏导二范数，以
+$\delta_{ij}$ 配对动量偏导二范数。还需证明辅助梯度流的平稳性、收缩、导数比较、协方差积分和去截断。
+该流只用于静态估计。给定此输入，相距至少 $L$ 的两组乘积的协方差绝对值至多
 $(C+1)r^2 e^{-aL}B_r^{|u|+|v|}$。其中 $r^2$ 来自对两个标签的计数，未乘体积。
 
-## 第 2 步已验证分组消去和两次插值微分，尚缺空间求和
+## 第 2 步已验证分组消去和插值微分，空间求和仍依赖 R7
 
 - [矩分拆](SlabHeat3D/MomentPartitions.lean)按出现位置给标签。不同标签可取同一观测量。
   分拆数至多 $r^r$，系数为 $(-1)^{b-1}(b-1)!$，其中 $b$ 是块数。
@@ -88,15 +104,38 @@ $(C+1)r^2 e^{-aL}B_r^{|u|+|v|}$。其中 $r^2$ 来自对两个标签的计数，
   Lean 对原函数和显式一阶导数分别给出闭区间内导数，端点为单侧。两个新增标签来自不同副本，$i=j$ 的项完整保留。
 
 [代回任意阶累积量](SlabHeat3D/StaticRankCluster.lean)已消去上面单独假设的子集矩及两组界。
-给定第 1 步末尾两项输入，取 $B=B_r$ 和 $D_0=(C+1)r^2$，
+代入第 1 步的自由板行和，并假设 R7 梯度协方差界。取 $B=B_r$ 和 $D_0=(C+1)r^2$，
 [合并次数费用](SlabHeat3D/RankCost.lean)后得到
 $$
  |\kappa_h|\le (A r^7)^r e^{-a d(x,y)/r},\qquad
  A=(C+1)3D[9(1+\nu^{-2})]^2 .
 $$
-这里的 $A$ 只记静态上界系数。该结论仍以梯度协方差和加权行和为前提。
-补齐这两项后，还须固定一点并按直径分配指数，
-对其余坐标及至多两个新增点求和，把分拆、分量和三维格点费用合并到 $(Cr)^{Cr}$。
+这里的 $A=A(D)$ 只记静态上界系数。
+
+### 固定一个标签后的绝对求和
+
+[选取距该标签最远的点](SlabHeat3D/SlabRankDecay.lean)，用最大距离控制到固定点的距离之和除以 $r$。
+于是每个自由位置可分到指数率 $a/r^2$。
+[三维格点求和](SlabHeat3D/SlabExponentialSum.lean)把三个坐标分别单射到整数，
+每个位置的费用至多 $[2(1+r^2/a)]^3$。
+[对所有赋值求和](SlabHeat3D/AnchoredSum.lean)允许不同标签重合。
+[一次与两次插入](SlabHeat3D/InsertedDecay.lean)、
+[位置重排](SlabHeat3D/InsertedSums.lean)和[绝对和](SlabHeat3D/PinnedCumulantSums.lean)
+把绝对值放在新增位置的求和之内，保留 $i=j$。按[次数合并](SlabHeat3D/SummedRankCost.lean)
+可取 $A'(D)=A(D)[2(1+1/a)]^3$。
+
+在前述自洽插值上，固定原来的 $m\ge2$ 个标签中的一个位置。令 $z$ 遍历其余位置的全部赋值。
+每个赋值可选满足同一 [SiteTest](SlabHeat3D/SiteTests.lean) 界 $D$ 且不随 $h$ 改变的测试。
+若在所求的 $h\in[0,1]$ 成立 R7 梯度协方差不等式，
+则 [pinned_variation_bounds](SlabHeat3D/PinnedVariations.lean) 给出
+$$
+ \sum_z |\partial_h^p\kappa_h(P(z))|
+ \le \epsilon^p\big(A'(D_p)\,r^{13}\big)^r,\qquad
+ p=0,1,2,\quad r=m+p,
+$$
+其中 $D_0=D$，$D_1=D_2=\max(D,1+6/\nu^2)$，端点取单侧导数。
+这里 $p$ 只数插值微分，$m$ 可随板尺寸增长。位置和已包含所有新增点。
+另对离散分量选择求和及其在整块矩阵中的费用仍须核对。
 
 ## 第 3、4 步仍待形式化
 
