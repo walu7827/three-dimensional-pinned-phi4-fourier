@@ -1879,3 +1879,114 @@ example (hb : 0≤B) (m : ℕ) (b : ∀ i, Frame (k+i))
   solved_tower_identity hν hg he hn hb m b D f hf
 
 end
+
+section
+open scoped Interval InnerProductSpace Matrix
+variable {n M d k : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+local notation "Idx" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "G" => gibbs n M ν g ε
+local notation "Pol" => ParityPolynomial (Phase n M)
+local notation "v" => realTrial hν hg he
+local notation "π₁" => gibbsGradeProjection (n:=n) (M:=M) hν hg he
+local notation "O" => slotObservable hν hg he
+local notation "Y" => complexObservable hν hg he
+local notation "N" => (n:ℝ)
+
+-- No factorial multiplies the diagonal polynomial. Every momentum slot contributes once.
+example (U : Matrix Idx Idx ℝ) {a : SlotArray J (d+1)} (ha : SlotSymmetric a)
+    (i : Idx) (x : Ph) :
+    momentumD i (fun y => ∑ t, a t*(∏ r, energyChart U y (t r))) x=
+      ((d:ℝ)+1)*∑ t, a (slotCons (.inr i) t)*(∏ r, energyChart U x (t r)) :=
+  symmetric_slots_momentum U ha i x
+
+example (U A : Matrix Idx Idx ℝ) (h : A*U=1) (a : SlotArray J (d+1)) (x : Ph) :
+    (∑ t, slotRaise A a t*(∏ r, energyChart U x (t r)))=
+      -(∑ i : Idx, x.1 i^3*momentumD i (energySlots U a) x) :=
+  congrFun (energy_insert_exact U A h a) x
+
+example (U : Matrix Idx Idx ℝ) (a : SlotArray J (2*k+2)) :
+    ∃ b : Ph → ℝ, ∃ hb : Pol (2*k) b,
+      v ((energy_slots_degree U a).sub hb.pad).temperate=(O U a).val ∧
+      ∀ j<2*k+2, ∀ f, Pol j f → (∫ x, f x*(energySlots U a x-b x) ∂G)=0 :=
+  energy_observable_realization hν hg he U a
+
+example (U A : Matrix Idx Idx ℝ) (h : A*U=1) (a : SlotArray J (d+2))
+    {p : Ph → ℝ} (hp : Pol (d+2) p) (e : v hp.temperate=(O U a).val) :
+    π₁ (d+2) (v (physical_generator_degree ν g ε 0 hp).temperate)=
+      ε • (O U (slotRaise A a)).val :=
+  slot_projected_upper hν hg he hn U A h a hp e
+
+-- The coefficient adjoint carries the ratio (j+2)!/j!.
+example (A : Matrix Idx Idx ℝ) {a : SlotArray J (d+1)} {b : SlotArray J (d+3)}
+    (ha : SlotSymmetric a) (hb : SlotSymmetric b) :
+    ((d+3).factorial:ℝ)*(∑ t, slotRaise A a t*b t)/slabVolume n M=
+      ((d+1).factorial:ℝ)*(∑ t, a t*slotAdjoint A b t)/slabVolume n M :=
+  slot_metric_adjoint A _ ha hb
+
+example (hs : 3*ε<ν^4) (a : ComplexSlots J (d+1)) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    let V := (N+1)*(M:ℝ)^2
+    ((d+3).factorial:ℝ)*(∑ t, ‖complexRaise U⁻¹ a t‖^2)/V≤
+      (((d:ℝ)+1)^2*(d+2:ℝ)*(d+3:ℝ)/ν^6)*
+        (((d+1).factorial:ℝ)*(∑ t, ‖a t‖^2)/V) :=
+  physical_complex_raise_bound hν hg he hs a
+
+example (hs : 3*ε<ν^4) (a : ComplexSlots J 2) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    complexSlotPower (slabVolume n M) (complexRaise U⁻¹ a)≤
+      (48/ν^6)*complexSlotPower (slabVolume n M) a := by
+  have e := physical_complex_raise_bound (d:=1) hν hg he hs a
+  norm_num at e
+  exact e
+
+example (hs : 3*ε<ν^4) (b : SlotArray J (d+3)) :
+    let A := (hartreeEnergyRoot n M hν hg he hs)⁻¹
+    let V := (N+1)*(M:ℝ)^2
+    (∑ t, (slotAdjoint A b t)^2)/V≤
+      ((((d:ℝ)+1)*(d+2:ℝ)*(d+3:ℝ))^2/ν^2)*
+        ((∑ t, ∑ i : Idx, ∑ z : J, (sameSitePair A b i z t)^2)/V) :=
+  physical_slot_return_bound hν hg he hs b
+
+example (U A : Matrix Idx Idx ℝ) (h : A*U=1)
+    {a : SlotArray J (d+2)} {b : SlotArray J (d+4)} (ha : SlotSymmetric a) (hb : SlotSymmetric b)
+    {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val) :
+    ⟪(O U a).val,π₁ d (v (physical_generator_degree ν g ε 0 hp).temperate)+
+      ε • (O U (slotAdjoint A b)).val⟫_ℝ/slabVolume n M=
+      ε*(slotGramError hν hg he U a (slotAdjoint A b)-slotGramError hν hg he U (slotRaise A a) b) :=
+  slot_descent_error hν hg he hn U A h ha hb hp e
+
+example (U A : Matrix Idx Idx ℝ) (h : A*U=1) (a c : SlotArray J (d+4))
+    {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U a).val) :
+    let w := v (physical_generator_degree ν g ε 0 hp).temperate
+    ‖w-(O U c).val-ε • (O U (slotRaise A a)).val‖^2=
+      ‖π₁ d w‖^2+‖π₁ (d+2) w-(O U c).val‖^2 :=
+  slot_residual_square hν hg he hn U A h a c hp e
+
+example (b : GradeFrame (n:=n) (M:=M) hν hg he k) (c : GradeFrame hν hg he (k+1) (n:=n) (M:=M))
+    (U A : Matrix Idx Idx ℝ) (h : A*U=1) (a : ComplexSlots J (2*k+4)) :
+    frameAscent hν hg he b c (complexCoordinates hν hg he b U a)=
+      ε • complexCoordinates hν hg he c U (complexRaise A a) :=
+  complex_frame_ascent hν hg he hn b c U A h a
+
+-- The coefficient system itself now drives the original nonlinear clock.
+set_option maxHeartbeats 900000 in
+example (hs : 3*ε<ν^4) {B : ℝ} (hb : 0≤B) (m : ℕ)
+    (D : ∀ i, SlotLevel n M k i →L[ℝ] SlotLevel n M k i)
+    (f : ℝ → SlotLevel n M k 0) (hf : Continuous f) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    let A := U⁻¹
+    let z := slotTower hν hg he B U A D f hf
+    let a := fun i t => Y U (D i (slotState A ε D f i t))
+    let read := fun u : ℝ → Lp ℂ 2 G => ∫ r in (0:ℝ)..B,
+      (N/((N+1)*(M:ℝ)^2)) • (∫ x, (equilibriumTransition ν g ε (N*(B-r))
+        (fun y => sigma y.2) x:ℂ)*(u r) (x.1,-x.2) ∂G)
+    0=read (fun t => Y U (f t))-N • read (layerDown hν hg he (z 0))+
+      (∑ i ∈ Finset.range m, read (a i-N • layerSame hν hg he (z i)-
+        N • layerDown hν hg he (z (i+1))))+
+      read (a m-N • layerSame hν hg he (z m))-
+      (N*ε) • read (fun t => Y U (complexRaise A (slotState A ε D f m t))) :=
+  physical_slot_identity hν hg he hn hs hb m D f hf
+
+end

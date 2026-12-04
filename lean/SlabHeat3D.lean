@@ -95,3 +95,7 @@ import SlabHeat3D.MovingTrials
 import SlabHeat3D.ReadReplacement
 import SlabHeat3D.TowerIdentity
 import SlabHeat3D.ProjectedLegs
+import SlabHeat3D.SlotIdentity
+import SlabHeat3D.SlotResidual
+import SlabHeat3D.SlotOrthogonality
+import SlabHeat3D.TwoPositionReturn
