@@ -1,0 +1,134 @@
+[
+  {
+    "n": 3,
+    "M": 2,
+    "epsilon": 0.5773502691896257,
+    "seed": 210134,
+    "train": 16384,
+    "holdout": 16384,
+    "marked_pairs": 10,
+    "total_pairs": 16,
+    "harmonic_exact_marked": 0.07627267006257303,
+    "harmonic_exact_total": 0.08186003924359751,
+    "records": [
+      {
+        "measure": "harmonic",
+        "marked_variance": {
+          "mean": 0.0728995072977221,
+          "se": 0.0031955444186959206
+        },
+        "cross": {
+          "mean": 0.00012305844187753456,
+          "se": 0.0003454694809740956
+        },
+        "removed_from_both_ends": {
+          "mean": 0.07314562418147717,
+          "se": 0.0033732477303302813
+        }
+      },
+      {
+        "measure": "original",
+        "marked_variance": {
+          "mean": 0.060734559234093925,
+          "se": 0.002446310878470846
+        },
+        "cross": {
+          "mean": -0.001194799061841083,
+          "se": 0.0003022167446213308
+        },
+        "removed_from_both_ends": {
+          "mean": 0.058344961110411764,
+          "se": 0.0024308621000149818
+        }
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "M": 3,
+    "epsilon": 0.4472135954999579,
+    "seed": 310134,
+    "train": 16384,
+    "holdout": 16384,
+    "marked_pairs": 25,
+    "total_pairs": 81,
+    "harmonic_exact_marked": 0.03518784514472937,
+    "harmonic_exact_total": 0.05156843334429731,
+    "records": [
+      {
+        "measure": "harmonic",
+        "marked_variance": {
+          "mean": 0.033266373698329986,
+          "se": 0.0012052785742712423
+        },
+        "cross": {
+          "mean": -0.0002261736661113259,
+          "se": 0.0002909003277649619
+        },
+        "removed_from_both_ends": {
+          "mean": 0.032814026366107335,
+          "se": 0.0012817592202186306
+        }
+      },
+      {
+        "measure": "original",
+        "marked_variance": {
+          "mean": 0.031510231970194,
+          "se": 0.001019964852100594
+        },
+        "cross": {
+          "mean": -0.0008092099342636126,
+          "se": 0.0002912529258512264
+        },
+        "removed_from_both_ends": {
+          "mean": 0.029891812101666776,
+          "se": 0.0011602525695854995
+        }
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "M": 4,
+    "epsilon": 0.408248290463863,
+    "seed": 410134,
+    "train": 16384,
+    "holdout": 16384,
+    "marked_pairs": 46,
+    "total_pairs": 256,
+    "harmonic_exact_marked": 0.021276851034042955,
+    "harmonic_exact_total": 0.04559615024976577,
+    "records": [
+      {
+        "measure": "harmonic",
+        "marked_variance": {
+          "mean": 0.02104384859566665,
+          "se": 0.0007661855199985597
+        },
+        "cross": {
+          "mean": 0.00017578351269628256,
+          "se": 0.00027981532422805027
+        },
+        "removed_from_both_ends": {
+          "mean": 0.021395415621059212,
+          "se": 0.000982996551532703
+        }
+      },
+      {
+        "measure": "original",
+        "marked_variance": {
+          "mean": 0.019896511164077996,
+          "se": 0.0005654895839092051
+        },
+        "cross": {
+          "mean": -0.00040312079898482836,
+          "se": 0.00023024055705752694
+        },
+        "removed_from_both_ends": {
+          "mean": 0.01909026956610834,
+          "se": 0.000701618189486562
+        }
+      }
+    ]
+  }
+]
