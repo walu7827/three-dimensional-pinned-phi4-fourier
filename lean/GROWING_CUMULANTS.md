@@ -1546,4 +1546,25 @@ $$
 
 对原文固定非掠射射线、内点起始中心、收敛的横向网格点和 $n\epsilon^2\to\ell$，取固定 $J$，停止点满足 $|V|T<L+J$。代入时间零比较及完整源项极限，得 $d_n\to0$。[全段两种极限](SlabHeat3D/PhysicalPropagation.lean)都覆盖碰壁时段。[物理命题检查](PhysicalStatementChecks.lean)核对实部、虚部与原状态流，并把端面误差写成 (44) 的输出减去 (46) 在原端点的时间导数。
 
-若 $a_n/n\to T$ 且 $0<L+j-|V|T<1$，取略晚但仍早于下一次碰壁的固定停止点，令 $J=j$。由上述比较和构造解的单包识别，[正向传播](SlabHeat3D/ForwardImage.lean)满足 $\|S(a_n)v_n-\psi_{j,n}\|_2\to0$，保留原复反射振幅。这里只在识别单包时避开碰壁。(49) 仍须按原文做动量翻转和返程，再识别 $R^j$。(50) 还须分别控制每次碰壁的两面信号及尾项。②至⑥未变。
+若 $a_n/n\to T$ 且 $0<L+j-|V|T<1$，取略晚但仍早于下一次碰壁的固定停止点，令 $J=j$。由上述比较和构造解的单包识别，[正向传播](SlabHeat3D/ForwardImage.lean)满足 $\|S(a_n)v_n-\psi_{j,n}\|_2\to0$，保留原复反射振幅。这里只在识别单包时避开碰壁。
+
+## R6 往返与剩余能量
+
+对应 [R6 第三节 (49)](../ROUND6_FIRST_COLLISION.md#L78-L85)。沿原板序列，固定非掠射载波和 $j$，取内点初始中心 $b_0/n\to X$、收敛横波、单位 Schwartz 包络和紧支 Fourier 变换。设 $a_n\ge0$ 最终成立，$a_n/n\to T$ 且 $0<L+j-|V|T<1$。这里 $L$ 是起点到第一面的宏观距离。令 $S=S(a_n)$，$R$ 是极限能量反射率。[机器结论](SlabHeat3D/PhysicalRoundTrip.lean)为
+$$
+ \|S^*Sv_n-R^jv_n\|_2\longrightarrow0,\qquad
+ \|Sv_n\|_2^2\longrightarrow R^j .
+$$
+
+1. **伴随。** 对实际能量漂移 $B$，两块分别乘 $+1,-1$ 的 $\Theta$ 满足 $B^*=\Theta B\Theta$。用 [转置核的导数](SlabHeat3D/ReversedKernel.lean)让两个漂移项相消，得到 [$S^*=\Theta S\Theta$](SlabHeat3D/SlabAdjoint.lean)。同时核对复内积的共轭方向。
+2. **返程输入。** 记正向单包为 $\psi_{j,n}$。[翻转动量](SlabHeat3D/ReturnPhase.lean)后，$\Theta\psi_{j,n}=c_n u_n$。其中 $c_n$ 是复反射乘积与中心处相位的乘积。$u_n$ 以实际中心为起点，极化为 $-s$，载波为 $(-1)^jk_1$，[包络](SlabHeat3D/ReturnEnvelope.lean)为 $g((-1)^j\,\cdot)$，横波保持原样。镜像包络仍有单位范数和紧支 Fourier 变换。
+3. **返回原中心。** [返程几何](SlabHeat3D/ReturnGeometry.lean)给出返程结束时到下一面的宏观距离 $1-L\in(0,1)$，故返程也碰壁 $j$ 次。对每块正长度的板，用其自身的质量、速度和时间代回相同的距离恒等式，中心精确回到 $b_0$，包络和载波的两次反转相消。这里无需横向网格点的收敛速率。[返程传播](SlabHeat3D/PhysicalReturnLeg.lean)直接复用正向定理。
+4. **共线误差。** 设返程的中心相位与反射乘积为 $c'_n$。由[收缩及最后一次动量翻转](SlabHeat3D/RoundTripBound.lean)，$\|S^*Sv_n-c_nc'_nv_n\|_2$ 至多为正向单包误差加 $|c_n|$ 乘返程单包误差。两项均趋零，且 $|c_n|^2\to R^j$。因 $\|u_n\|_2\to1$，正向近似给出剩余能量极限。
+5. **内积定系数。** [用原输入测试](SlabHeat3D/ReturnCoefficient.lean)，得到
+$$
+ \left|\|Sv_n\|_2^2-c_nc'_n\|v_n\|_2^2\right|
+ \le \|v_n\|_2\,\|S^*Sv_n-c_nc'_nv_n\|_2=o(1).
+$$
+只除以趋于一的初始质量，故 $c_nc'_n\to R^j$。收缩估计在反射振幅为零时同样成立。[物理命题检查](PhysicalStatementChecks.lean)将原输入、核转置和 $R$ 展开，分别检查能量和整向量极限。
+
+[下一式 (50)](../ROUND6_FIRST_COLLISION.md#L87-L91) 还须用 (47) 和全段输出误差分离各次碰壁及两个面。随后把 (44) 用在区间两端，代入 (49) 并控制相位替换与截尾，才能得到带号算子作用。②至⑥未变。

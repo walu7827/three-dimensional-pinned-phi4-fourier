@@ -4439,3 +4439,50 @@ example {t : ℕ → ℝ} (ht : Tendsto (fun n => t n/n) atTop (𝓝 T))
       atTop (𝓝 0) :=
   physical_forward_image hν he hs scale p hy hz g hg s hk hx hb ht hf j gap
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real ComplexConjugate
+
+-- Check the adjoint convention against the ordinary complex energy pairing.
+example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
+    (t : ℝ) (x y : SlabCoord (Site n M) → ℂ) :
+    (∑ i,conj (x i)*slabAdjoint U t y i)=∑ i,conj (slabEvolution U t x i)*y i :=
+  slab_adjoint_pair U t x y
+
+open PacketTopology
+variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (p : ∀ n,Face (m n)) {y z : WaveCircle}
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+    (g : 𝓢(ℝ,ℂ)) (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
+    (s : Bool) {k : ℝ} (hk : Real.sin k≠0)
+    {b : ℕ → ℝ} (hx : X ∈ Set.Ioo (0:ℝ) 1) (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+local notation "D" => limitingNormalMass ν y z
+local notation "P" => (fun n => slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g)
+include scale hy hz hg hk hx hb
+variable {t : ℕ → ℝ} (ht : Tendsto (fun n => t n/n) atTop (𝓝 T))
+    (hf : ∀ᶠ n in atTop,0≤t n) (j : ℕ)
+    (gap : firstSpan (firstWall s k) X+j-normalTravel (limitingNormalMass ν y z) k*T ∈ Set.Ioo (0:ℝ) 1)
+    (hn : (∫ x,‖g x‖^2)=1)
+include ht hf gap hn
+
+-- R6 (49) and the surviving energy used in (50). Write the input at
+-- its real centre and apply the transpose of the real propagation kernel
+-- to S(t)v. The coefficient is the j-th power of energy reflectivity.
+example :
+    let v := fun n => polarLift (p n) s (fun r : Fin (n+1) => openPacket g n (b n) r*
+      Complex.exp (((r.val:ℂ)-b n)*k*Complex.I))
+    let w := fun n => slabEvolution (U n) (t n) (v n)
+    let ω := bandFrequency D k
+    let R := ((1-Real.cos k)^2+(ω-|Real.sin k|)^2)/((1-Real.cos k)^2+(ω+|Real.sin k|)^2)
+    Tendsto (fun n => ∑ i,‖w n i‖^2) atTop (𝓝 (R^j)) ∧
+    Tendsto (fun n => cLength ((fun i => ∑ a,w n a*(coefficientEntry (U n) (t n) i a:ℂ))-
+      ((R^j:ℝ):ℂ) • v n)) atTop (𝓝 0) :=
+  ⟨physical_forward_mass hν he hs scale p hy hz g hg s hk hx hb ht hf j gap hn,
+    physical_round_trip hν he hs scale p hy hz g hg s hk hx hb ht hf j gap hn⟩
+end

@@ -139,3 +139,4 @@ import SlabHeat3D.FlightChart
 import SlabHeat3D.PhysicalForcingLimit
 import SlabHeat3D.FrameImageEnergy
 import SlabHeat3D.ForwardImage
+import SlabHeat3D.PhysicalRoundTrip
