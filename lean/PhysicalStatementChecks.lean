@@ -6696,3 +6696,99 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact ⟨s,max_lt_iff.mp u⟩
 
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ComplexConjugate
+set_option maxHeartbeats 800000
+
+-- The quantified approximations exist at every positive accuracy,
+-- even when the physical time window has zero length.
+example {ν B L δ : ℝ} (hν : 0<ν) (hb : 0≤B) (hl : 0≤L) (d : 0<δ) :
+    ∃ (ι : Type) (_ : Fintype ι) (D Z : SpatialPolynomial)
+      (X : ι → SpatialPolynomial) (w : ι → ℝ → ℝ),
+      ShiftRule ν (if B=0 then 0 else L) δ D Z X w :=
+  shift_rule_exists hν (shift_span_eventually hb hl).1 d
+
+-- Wrapped displacement coincidences are retained at each finite size.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] (hm : Tendsto m atTop atTop)
+    (s t : RowTerm) (n : ℕ) (a b : Site n (m n)) :
+    rowEntry (matchedRow hm s t) a b=rowEntry s a b*rowEntry t a b ∧
+    (matchedRow hm s t).limit=(if s.step=t.step then s.limit*t.limit else 0) :=
+  ⟨matched_entry hm s t n a b,rfl⟩
+
+-- At fixed slow position the convolution uses the full reversed difference.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] (hm : Tendsto m atTop atTop)
+    (s t : RowTerm) (X : ℝ) (k : SlabWave) :
+    (∫ q,rowSymbol s (X,q)*rowSymbol t (X,k-q) ∂waveLaw)=
+      rowSymbol (matchedRow hm s t) (X,k) :=
+  matched_symbol_term hm s t (X,k)
+
+-- R13 (115), face input. The polynomial is fixed before the size limit.
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (r : ℝ) (rp : 0<r) :
+    ∀ᶠ j in atTop,∀ᶠ δ in 𝓝[>] (0:ℝ),
+      ∀ {ι : Type} [Fintype ι] {D Z : SpatialPolynomial}
+        {X : ι → SpatialPolynomial} {w : ι → ℝ → ℝ},
+        ShiftRule ν (if B=0 then 0 else L) δ D Z X w →
+        ∃ (κ : Type) (_ : Fintype κ) (Q : κ → SlabMode),
+          (∀ x a b,slabSymbol Q x a b=
+            ∑ i,(∫ t in Ioc 0 (if B=0 then 0 else L),(w i t:ℂ))*
+              shiftOutputSymbol D (X i) Z
+                (fun z => slabSymbol (faceFejer ν ℓ η ℓ j) z) x a b) ∧
+          ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+            let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+            let A := faceHessian U (η/n)
+            let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
+            let V := ((n:ℝ)+1)*area (m n)
+            let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+            let μ := gibbs n (m n) ν 1 (ε n)
+            Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+            ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
+              (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+  have h := face_frozen_return hν he scale hm hl hb p η
+  unfold FrozenReturn at h
+  filter_upwards [h r rp] with j a
+  filter_upwards [a] with δ b
+  intro ι fi D Z X w rule
+  obtain ⟨κ,fk,Q,s,_,g₀⟩ := b rule
+  exact ⟨κ,fk,Q,s,g₀⟩
+
+-- R13 (115), reflected smooth input. The polynomial is fixed before the size limit.
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    (r : ℝ) (rp : 0<r) :
+    ∀ᶠ j in atTop,∀ᶠ δ in 𝓝[>] (0:ℝ),
+      ∀ {ι : Type} [Fintype ι] {D Z : SpatialPolynomial}
+        {X : ι → SpatialPolynomial} {w : ι → ℝ → ℝ},
+        ShiftRule ν (if B=0 then 0 else L) δ D Z X w →
+        ∃ (κ : Type) (_ : Fintype κ) (Q : κ → SlabMode),
+          (∀ x a b,slabSymbol Q x a b=
+            ∑ i,(∫ t in Ioc 0 (if B=0 then 0 else L),(w i t:ℂ))*
+              shiftOutputSymbol D (X i) Z
+                (fun z => slabSymbol (bulkFejer ν B η f j) z) x a b) ∧
+          ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+            let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+            let A := bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n)
+            let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
+            let V := ((n:ℝ)+1)*area (m n)
+            let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+            let μ := gibbs n (m n) ν 1 (ε n)
+            Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+            ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
+              (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+  have h := packet_frozen_return hν he scale hm hb p η g hg f hf
+  unfold FrozenReturn at h
+  filter_upwards [h r rp] with j a
+  filter_upwards [a] with δ b
+  intro ι fi D Z X w rule
+  obtain ⟨κ,fk,Q,s,_,g₀⟩ := b rule
+  exact ⟨κ,fk,Q,s,g₀⟩
+
+end

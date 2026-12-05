@@ -184,3 +184,4 @@ import SlabHeat3D.FaceShortReturn
 import SlabHeat3D.PacketShortReturn
 import SlabHeat3D.FacePeriodicReturn
 import SlabHeat3D.PacketPeriodicReturn
+import SlabHeat3D.FrozenShortReturn

@@ -2583,4 +2583,23 @@ $$
 
 [相位误差](SlabHeat3D/ShortPhaseRows.lean)在短区间付 $|\eta|L/n$。[积分估计](SlabHeat3D/ShortIntegratedGap.lean)保留同一体积。[真实源估计](SlabHeat3D/ShortReadHS.lean)用中心化及 (102)–(103) 将 HS 误差传给配对。[合并](SlabHeat3D/ShortPeriodicRead.lean)后按[尺寸在先的次序](SlabHeat3D/ShortPeriodicLimit.lean)取极限。
 
-**仍缺。** $Y_{jn}$ 中的裸周期乘子还要换成有限平移，冻结慢位置并处理接缝。随后才能用 (77)–(80) 识别 $-A_3 f$。非对角极化、镜像消去、撤近似与频率积分尚待证明。上节对 $P-P_L$ 的积分控制只支付时间截断，不能直接用于这里的替换。②至⑥未变。
+此处留下的有限平移和冻结见下节。上节对 $P-P_L$ 的积分控制只支付时间截断。
+
+## R13 有限平移冻结
+
+**① 本轮推进 [R13 (115) 第二项](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 引用的 [R9 第三节](../ROUND9_SECOND_COLLISION.md#L65-L74)。** 上节已把原板短时输出接到裸周期板。现在 [端面与一般测试](SlabHeat3D/FrozenShortReturn.lean) 都得到固定有限平移多项式 $Q$，它的矩阵符号可逐项计算，保留全部极化。写 $T=Bn$，$V=(n+1)M^2$，$X_n$ 沿用上节含内相位的原板短时 Hessian。令 $Q_n$ 表示这个多项式在同一块板上的量子化。对固定 $\eta,L$ 和任意 $r>0$，已证
+$$
+ V^{-1/2}\|X_n-Q_n\|_{\rm HS}<r,\qquad
+ \left|[\mathcal W_2(X_n),S_\eta]-[\mathcal W_2(Q_n),S_\eta]\right|<r .
+$$
+[量词和代回](SlabHeat3D/ShiftReturnLimit.lean)为充分大的输入 Fejér 阶数 $j$，再取充分小的乘子误差 $\delta>0$，对每组满足精度的近似，存在固定 $Q$ 使两式对充分大 $n$ 同时成立。故取极限时尺寸在先。$Q$ 可依赖前面选定的数据。$S_\eta$ 仍取真实 Gibbs、全时钟 $T$ 和 $\eta/n$。[原式检查](PhysicalStatementChecks.lean)另验近似存在性、有限板位移重合、波数差和两种输入的归一化。
+
+**从固定时刻到短时积分。** [乘子近似](SlabHeat3D/ShiftShortRows.lean)分别处理能量坐标、时刻零和时刻 $u$ 的协方差。沿用同一板上的网格算子界与逐腿 HS 界。[时间覆盖](SlabHeat3D/ShiftTimeCover.lean)用三维波数环面上的一致连续性和短区间紧性，在选板尺寸之前取有限组乘子。连续非负权 $w_i(u)$ 在区间内和为一，每项只在其误差受控处使用。[积分](SlabHeat3D/ShiftTimeIntegral.lean)前先对整块输出加权，避免把权重分别插入非线性收缩。[有限和](SlabHeat3D/ShiftShortIntegral.lean)的系数为 $\int_0^l w_i(u)\,du$。当 $B>0$ 时最终 $l=L$，当 $B=0$ 时 $l=0$。
+
+**冻结与接缝。** 输入和乘子都用有限 Fourier 模式。复用[平移字符恒等式](SlabHeat3D/RowTranslation.lean)，跨过周期接缝时仍精确保留相位，固定偏移的附加相位随尺寸趋于一。[逐元乘积](SlabHeat3D/ShiftMatchedRows.lean)保留所有在有限板上落到同一格点的位移。对固定的有限位移集合，板足够大时只有相同的整数位移才重合。故冻结到同一慢位置时，逐元乘积变成
+$$
+ (f*g)(X,k)=\int f(X,q)g(X,k-q)\,dq
+$$
+其中 $dq$ 为归一化 Haar 测度。[单项](SlabHeat3D/ShiftFrozenMode.lean)保留有限群上的平移，只将标量权换成极限。[整块重组](SlabHeat3D/ShiftFrozenBlocks.lean)得到一个固定多项式，符号精确，量子化的归一化 HS 误差趋零。这里用原 Fejér 字符的周期性处理接缝，没有对一般非周期系数作额外断言。
+
+**符号交给 (77)。** [三项收缩](SlabHeat3D/ShiftProductSymbol.lean)保留 $18,36,18$，转置同时取全波数负号。[短时积分符号](SlabHeat3D/ShiftIntegralSymbol.lean)在同一 $X$ 上使用这些卷积，两个自由行仍在。下一步须在符号侧撤去乘子近似、读取两极化对角项，并按 [R9 (77)–(80)](../ROUND9_SECOND_COLLISION.md#L100-L131) 证明强误差和负号。还缺 [R12 的非对角极化与量子化](../ROUND12_TRUE_QUADRATIC.md#L87-L128) 在 R13 中的适配、镜像消去和频率积分。完整 (115) 未闭合。②至⑥未变。
