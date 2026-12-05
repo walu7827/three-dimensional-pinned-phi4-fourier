@@ -2237,3 +2237,29 @@ $$
    此处 $F_{H,n}$ 指 (111) 换入 $H$ 后的 Hessian，$Q_n(P)$ 指比较矩阵 slabQuantize。矩阵误差含两个极化方向及交叉项。
 
 常数可依赖固定 $H,P$。已有[输入替换](SlabHeat3D/PhysicalPacketReplacement.lean)处理原板矩阵一侧。还需在同一逼近列上控制反射符号，撤去输入逼近，按 (51) 用具有统一上界的 Fejér 多项式取得任意小的比较误差，并将充分大板上的结论与原测试矩阵界接合，供 [R13 (119)](../ROUND13_WEAK_TRANSPORT.md#L151-L164) 使用。完整 (113) 和①均未闭合。
+
+## R13 式 (113) 撤去输入逼近
+
+① 本轮把 [R13 (111)](../ROUND13_WEAK_TRANSPORT.md#L15-L29) 中的原 $\mathcal Q_n(g)$ 接回 [(113)](../ROUND13_WEAK_TRANSPORT.md#L52-L58)。[packet_bulk_input](SlabHeat3D/PacketDensityInput.lean) 已把原谐半群积分识别为同一 Hessian 的 Wick 二次式。以下 $g$ 表示纸面的测试，Lean 中名为 $f$，代码参数 $g$ 是归一化帧包络。镜像奇、横向各反射偶的光滑测试满足这里用到的连续性和镜像奇性。保留 $X=x/\ell$、$T=Bn$、$\xi=\eta/n$ 与 $V_n=(n+1)M_n^2$。
+
+**撤去输入。** 按 [R12 (106) 前](../ROUND12_TRUE_QUADRATIC.md#L106-L114) 和 [R6 (51)](../ROUND6_FIRST_COLLISION.md#L93-L101)，[取同一列](SlabHeat3D/StripInput.lean)有统一界的三角逼近 $T_r$。位置在板内取 Fejér 极限，允许周期接缝跳跃。板外延拓只用来给积分选有界代表。证明同时给出 $T_r\to g$ 在 $L^2(dX\,dk)$ 中成立，以及镜像奇部在每个板内点收敛到 $g$。
+
+- [原板矩阵](SlabHeat3D/BulkInputComparison.lean)用两腿收缩。固定 $r$ 时，归一化距离有收敛的上界列，极限为 $B\sqrt2\|g-T_r\|_2$。同一个比较矩阵的两次三角不等式控制上下两侧。
+- [反射读数](SlabHeat3D/EndpointInput.lean)在每条非掠射射线上略去零测撞壁时刻，$R^j\le1$ 给出与 $r$ 无关的时间支配。[帧误差](SlabHeat3D/ReflectedEnergyLimit.lean)保留全部矩阵元，用两支投影的能量恒等式再取极限。
+- 因而对每个固定比较多项式 $P$，[smooth_bulk_hs](SlabHeat3D/SmoothBulkHS.lean) 给出
+  $$
+  \lim_n V_n^{-1}\|F_{g,n}(\eta/n)-\operatorname{Op}_n(P)\|_{\rm HS}^2
+    =\int\sum_{i,j}|L_g(X,k)_{ij}-P(X,k)_{ij}|^2\,dX\,dk .
+  $$
+  这里 $F_{g,n}$ 表示 (111) 的 Hessian。$L_g$ 的正支是沿正向反射射线走到时间 $\ell a$ 后读取 $g$、乘 $R^j$、再以 $e^{i\eta a}$ 在 $(0,B]$ 上积分的结果。负支反转全部波数。
+
+**撤去输出比较。** [固定段连续性](SlabHeat3D/EndpointContinuity.lean)来自起点附近第一面不变且段内距离严格在 $(0,1)$。除去撞壁时刻并对时间作支配收敛，得到[非掠射内点的连续性](SlabHeat3D/BulkRegularity.lean)。只在构造 [Fejér 多项式](SlabHeat3D/BulkFejer.lean) 时将零测例外和板外值设为零。由此取得有统一上界的 $P_j$，其两支整块矩阵平方误差趋零。[smooth_bulk_approximation](SlabHeat3D/SmoothBulkApproximation.lean) 证明
+$$
+ \lim_j\limsup_n V_n^{-1/2}
+ \|F_{g,n}(\eta/n)-\operatorname{Op}_n(P_j)\|_{\rm HS}=0 .
+$$
+每个固定 $j$ 的内层极限实际存在。[算子界](SlabHeat3D/SmoothBulkBounds.lean)对原测试使用帧量化界与传播收缩，对同一列 $P_j$ 使用 (51) 后的滑动区间估计。
+
+**原序列与使用边界。** [smooth_bulk_tail](SlabHeat3D/SmoothBulkTail.lean) 由 $n\epsilon_n^2\to\ell$ 和最终 $n\le L M_n$ 回到原序列，允许有限前缀不满足 Hartree 小量条件。对给定 $g,B$，实际矩阵、比较符号和充分大板上的量化矩阵有与 $\eta,j$ 无关的共同上界。比较矩阵的尺寸门槛可依赖固定 $\eta,j$。误差趋零按固定 $\eta$ 和原极限次序证明，未交换极限。
+
+这支付 [(115)](../ROUND13_WEAK_TRANSPORT.md#L86-L102) 调用的 (113) 强矩阵输入。$V_0$ 此处取纸面指定的正向射线公式。后续在输运空间移动配对时还须证明 $V_0=U_0^*$，并核对空间与归一化。[(113) 后的谐源项](../ROUND13_WEAK_TRANSPORT.md#L60-L65)、(114)–(119) 及真实返回均未因此闭合。

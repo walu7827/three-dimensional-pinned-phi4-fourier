@@ -5788,3 +5788,68 @@ example {a : ∀ n,Fin (n+1)}
   endpoint_frame_read hν he hs scale p hy hz g hg s hk hx ht hf j gap ha hn H
 
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped Real Topology SchwartzMap
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1200000
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+
+-- Check (111) on the original harmonic transition, including the Wick factor.
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (u : Fin (n+1) → ℂ) (f : C(PacketPoint,ℂ)) (B η : ℝ) (x : Phase n M) :
+    let W := hartreeEnergyRoot n M hν unitSpring he hs
+    (n:ℂ)⁻¹*(∫ t in Ioc (0:ℝ) (B*n),
+      portPhase (η/n) t*harmonicTransition W t (packetTest W u f) x)=
+      energyAppellTensor W (referenceGibbs W)
+        (halfSlots (bulkHessian W (packetHessian u f) B (η/n))) x :=
+  (packet_bulk_input hν unitSpring he hs u f B η x).2
+
+-- Fixed comparison in (113), with both matrix indices, actual volume and time.
+example {ν ℓ B : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (hb : 0≤B) (η : ℝ)
+    {ι : Type*} [Fintype ι] (P : ι → SlabMode) :
+    Tendsto (fun n : ℕ =>
+      let W := hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n)
+      (∑ i,∑ j,‖(∫ t in Ioc (0:ℝ) (B*n),portPhase (η/n) t*
+        ((n:ℂ)⁻¹*transportedHessian W (packetHessian (wrappedWindow g n) f) t i j))-
+          slabQuantize P i j‖^2)/(((n:ℝ)+1)*(m n:ℝ)^2))
+      atTop (𝓝 (∫ q,∑ i,∑ j,‖branchMatrix (reflectedBulkSymbol ν B η f) (framePoint q) i j-
+        slabSymbol P (framePoint q) i j‖^2 ∂frameLaw)) :=
+  (smooth_bulk_hs hν he hs scale hm g hg f hf hb η P).2
+
+-- The two limits in (51) are ordered, with the original input held fixed.
+example {ν ℓ B : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (hb : 0≤B) (η : ℝ) :
+    Tendsto (fun j => limsup (fun n =>
+      hsDistance (bulkHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+        (packetHessian (wrappedWindow g n) f) B (η/n))
+        (slabQuantize (bulkFejer ν B η f j))) atTop) atTop (𝓝 0) :=
+  (smooth_bulk_approximation hν he hs scale hm g hg f hf hb η).2
+
+-- No all-board Hartree smallness assumption, and no frequency or
+-- order dependence in the operator bound.
+example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0≤L) (hb : 0≤B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    ∃ K : ℝ,(∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,∀ η : ℝ,
+      ‖energyOp (bulkHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) hs)
+        (packetHessian (wrappedWindow g n) f) B (η/n))‖≤K) ∧
+      ∀ η : ℝ,(∀ j,∀ᶠ n in atTop,
+        ‖energyOp (slabQuantize (n:=n) (M:=m n) (bulkFejer ν B η f j))‖≤K) ∧
+        ∀ δ : ℝ,0<δ → ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+          hsDistance (bulkHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) hs)
+            (packetHessian (wrappedWindow g n) f) B (η/n)) (slabQuantize (bulkFejer ν B η f j))<δ := by
+  obtain ⟨K,_,a,b⟩ := smooth_bulk_tail hν hl hb ε m he scale aspect g hg f hf
+  exact ⟨K,a,fun η => ⟨(b η).2.1,(b η).2.2.2⟩⟩
+
+end
