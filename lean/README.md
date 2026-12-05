@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径与六阶段进度](PROOF_MAP.md)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已完成 [R6 的单元积分](SlabHeat3D/FrameMassIntegral.lean)和[固定多项式的归一化 HS 极限](SlabHeat3D/PolynomialHS.lean)。[R6 (51) 的两重极限](SlabHeat3D/FaceHSApproximation.lean)仍需原传播 (50) 和矩阵 $L^2$ 逼近。按 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L102-L108)，已从标量三角多项式构造两支矩阵，证明[投影前的归一化 HS 配对趋于两支总能量，归一化平方差趋零](SlabHeat3D/BranchPolynomial.lean)。下一步识别转置和镜像后的符号，接上已有保实恒等式，再做所需的 $L^2$ 延拓。见[逐式对照](GROWING_CUMULANTS.md)。
+①已完成 [R12 第五节 (106) 前](../ROUND12_TRUE_QUADRATIC.md#L102-L108)的对称投影、保实和[任意 $L^2$ 输入的两支符号逼近](SlabHeat3D/ProjectedSymbolLimit.lean)。在 [R13 (113)](../ROUND13_WEAK_TRANSPORT.md#L52-L58) 中，已证明[同一列有限平移矩阵可以替换原测试](SlabHeat3D/PhysicalPacketReplacement.lean)，包括 (111) 的时间积分。仍须识别传播后的符号。下一步回到两处共用的 [R6 反射波包 (46)–(49)](../ROUND6_FIRST_COLLISION.md#L44-L85)。见[逐式对照](GROWING_CUMULANTS.md#r12-投影和延拓)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
@@ -18,7 +18,7 @@
 
 例如 [001 的有限记录等式](../papers/three_dimensional_fourier/sections/response.tex#L15-L37) 对每个固定终点成立。可直接沿温差导数与平衡涨落两侧推导它。若采用更强的跨时刻鞅或整段时窗估计，说明它给原文哪一步提供了固定终点结论尚未提供的输入。
 
-本会话在应用内保留原 active Goal。以上工作要求和[逐行对照](PROOF_MAP.md)是该 Goal 的持久执行补充。已复查固定终点等距式的依赖：原文第 31–36 行的二阶矩计算可以直接使用它；本轮不把任意两个时刻的鞅接合列为前置条件。原浴热的固定终点等距式和路径反演已在实际同浴过程上接合。同一两时刻联合律已给出论文的带权相关积分。真实偏置热浴的[净热平均漂移](SlabHeat3D/BiasedHeat.lean) 已经验证。[原净热响应定理](SlabHeat3D/PhysicalHeatResponse.lean)已在同一 Gibbs 初态、同一原浴下完成积分源与零温差导数的接合。
+本会话在应用内保留原 active Goal。以上工作要求和[逐行对照](PROOF_MAP.md)是该 Goal 的持久执行补充。原文第 31–36 行的二阶矩计算可直接使用固定终点等距式。原浴热的固定终点等距式和路径反演已在实际同浴过程上接合。同一两时刻联合律已给出论文的带权相关积分。真实偏置热浴的[净热平均漂移](SlabHeat3D/BiasedHeat.lean) 已经验证。[原净热响应定理](SlabHeat3D/PhysicalHeatResponse.lean)已在同一 Gibbs 初态、同一原浴下完成积分源与零温差导数的接合。
 
 ## 构建与验证
 

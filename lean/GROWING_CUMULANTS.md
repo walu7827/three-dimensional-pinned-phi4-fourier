@@ -1421,3 +1421,44 @@ $$
 - 由[两支反演与能量](SlabHeat3D/BranchSymbolEnergy.lean)，[复配对](SlabHeat3D/BranchPairLimit.lean)与 $V^{-1}\|B_n\|_{\rm HS}^2$ 都趋于 $2\|a\|_2^2$。已有 Jensen 界给 $V^{-1}\|Q_n^0\|_{\rm HS}^2\le2\|a\|_2^2$，故[归一化平方差](SlabHeat3D/BranchMatrixLimit.lean)趋零。
 
 这部分只用原单位 Schwartz 包络和网格增长，适用于原序列。实际使用时仍按原文先取镜像奇部。[保实共轭恒等式](SlabHeat3D/PacketReality.lean)已有证明。仍须识别转置和镜像投影后的符号，并完成所需的 $L^2$ 延拓。
+
+## R12 投影和延拓
+
+[R12 第五节 (106) 前](../ROUND12_TRUE_QUADRATIC.md#L102-L108)要识别实际谐 Wick 测试的 Hessian。记 $N=n+1$、$V=NM^2$，$d_n(A,D)=V^{-1/2}\|A-D\|_{\rm HS}$。先令
+$$
+ a^-=\tfrac12(a-a\circ\rho),\qquad
+ \rho(X,k_1,k_2,k_3)=(1-X,-k_1,k_2,k_3).
+$$
+[奇部多项式](SlabHeat3D/OddPolynomial.lean)同时反转位置频率和法向偏移。以下对 $a^-$ 做两支构造。
+
+### 固定多项式经过投影
+
+- [位置字符](SlabHeat3D/RowCharacter.lean)在循环网格上平移 $h$ 格，精确乘以 $\exp(2\pi i hp/N)$，其中 $p$ 是位置频率。跨接缝时也成立。对每个固定项，该相位趋于一。
+- [矩阵元计算](SlabHeat3D/PolarModePhase.lean)给出转置的偏移 $h=-d_1$，其中 $d_1$ 是原项的有号法向平移。三个平移都取负，输入与输出指标交换。整板镜像把 $r$ 送到 $n-r$，相对 $1-X$ 的偏移为 $h=-1$，只反转法向平移。镜像奇投影中的负号已放在 [oddMirrorMode](SlabHeat3D/ModeSymmetries.lean) 中。
+- [两支符号](SlabHeat3D/BranchSymmetries.lean)满足 $P(X,-k)^t=P(X,k)$，因为极化共轭互换。又有 $-P\circ\rho=P$。固定项的归一化 HS 范数有极限，故上面的相位误差趋零。对相同符号的两种表示，把差写成同一个有限多项式，代入上轮平方极限，得到[矩阵差趋零](SlabHeat3D/SymbolComparison.lean)。这一步允许重复平移。
+- 由转置和整板反射的等距性及平均的收缩性，[两次投影后](SlabHeat3D/BranchProjection.lean)与原两支有限平移矩阵的距离仍趋零。已有共轭恒等式表明保实平均与所得矩阵逐板相等。这里一直允许复测试。
+
+### 原测度上的延拓
+
+[符号空间](SlabHeat3D/SymbolSpace.lean)取精确帧使用的乘积概率测度。法向载波取归一 Haar，位置与两横波取单位区间，横波读数换为弧度。已核对连续输入的范数平方就是原来的逐层平均。极化仍求和。
+
+将位置也暂时换为圆坐标。四个一阶字符分离四维环面上的点。有限和对乘法、加法、共轭封闭，故由 Stone–Weierstrass 得到[一致稠密性](SlabHeat3D/SymbolAlgebra.lean)。对原测度的推前，连续函数在 $L^2$ 稠密。[半开区间逆映射](SlabHeat3D/FrameTorus.lean)几乎处处恢复三个单位坐标，拉回是满的等距映射。这就给出[每个原输入的逼近列](SlabHeat3D/SymbolDensity.lean)，没有要求两个墙面取值相同。
+
+[镜像与反演](SlabHeat3D/FrameReflections.lean)保测度。标量奇投影收缩。用原单元平均的 Jensen 界和矩阵投影界，按稠密性得到[复线性延拓](SlabHeat3D/PacketExtension.lean)，对单位帧满足
+$$
+ d_n(Q_n(a),Q_n(b))^2\le 2\|a-b\|_2^2 .
+$$
+延拓与连续输入的原公式相等，[共轭恒等式](SlabHeat3D/PacketExtensionReality.lean)也延拓。对只在物理区间上已为奇的连续输入，[逐板相等](SlabHeat3D/PhysicalPacketClass.lean)允许直接使用 R13 的原测试。这里 $Q_n$ 记 Hessian，Wick 多项式本身仍带 $1/2$。
+
+令 $a_j\to a$ 为上述三角多项式，$B_{n,j}$ 为 $a_j^-$ 的两支有限平移矩阵。由三角不等式，距离至多为 $\sqrt 2\|a-a_j\|_2+d_n(Q_n(a_j),B_{n,j})$。固定 $j$ 后第二项趋零。代码先给出上界以保证实数上极限有界。[同一列同时满足](SlabHeat3D/ProjectedSymbolLimit.lean)
+$$
+ a_j^-\to a^-,\qquad a_j^-(X,-k)\to a^-(X,-k)\quad\text{于 }L^2,\qquad
+ \lim_j\limsup_n d_n(Q_n(a),B_{n,j})=0 .
+$$
+原包络的单位条件在充分大尺寸成立。每板的延拓由连续输入的实际平均确定。没有给任意 $L^2$ 代表元指定逐点网格值。
+
+### 代回 R13 的位置
+
+[R13 (113) 后第一步](../ROUND13_WEAK_TRANSPORT.md#L52-L58)把原矩阵换成有限平移矩阵。[两侧传播](SlabHeat3D/TransportHS.lean)用实际能量流的两腿收缩，适用于尚未对称的逼近矩阵。对 $t\ge0$，误差至多原来的 $d_n$。[时间积分](SlabHeat3D/BulkHS.lean)保留 [(111)](../ROUND13_WEAK_TRANSPORT.md#L25-L29) 中的 $1/n$、区间 $(0,Bn]$ 和相位，误差至多 $B d_n$。所以对原连续镜像奇测试，[同一逼近列](SlabHeat3D/PhysicalPacketReplacement.lean)既能用于 $S(na)^*Q_n S(na)$，也能用于频率 $\eta/n$ 的体内输入。
+
+这里只替换了传播内的测试。仍须由 [R6 (46)–(49)](../ROUND6_FIRST_COLLISION.md#L44-L85) 证明到达终点和反向返回，带上每次碰壁的能量权重，才能在 (113) 中读出 $V_0(\ell a)g$。真实响应 (106)–(107)、端面 (50)–(51) 和 R21 后续带号消去也未因此完成。

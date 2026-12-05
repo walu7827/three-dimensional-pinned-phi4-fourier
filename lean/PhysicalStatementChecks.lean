@@ -4116,3 +4116,94 @@ example (f : PacketPoint → Bool → ℂ) (h50 : FacePacketPropagation g F f)
   face_hs_approximation g hg hm (Eventually.of_forall fun n : ℕ =>
     face_hessian_bound hν (by norm_num : (0:ℝ)≤1) (x n).he (x n).hs (ξ n)) h50 P hP
 end
+
+section
+open Filter Finset PacketTopology
+open scoped SchwartzMap Topology Real ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ι : Type*} [Fintype ι]
+local notation "J" => SlabCoord (Site n M)
+
+-- A cyclic offset and the extra grid step in a reflected output row.
+example (t : ScalarMode) (s i j : Bool) (r l : J) :
+    let P := polarMode t s i j
+    modeMatrix P l r=rowPhase t.position (-P.normal) n*modeMatrix (transposeMode P) r l ∧
+    (-modeMatrix P (packetMirror r) (packetMirror l))=
+      rowPhase t.position (-1) n*modeMatrix (oddMirrorMode P) r l :=
+  ⟨polar_mode_transpose t s i j r l,polar_mode_mirror t s i j r l⟩
+
+example (p h : ℤ) : Tendsto (rowPhase p h) atTop (𝓝 1) := row_phase_limit p h
+
+example (f : C(PacketPoint,ℂ)) :
+    ‖symbolClass f‖^2=(∫ k,unitMean (fun x => unitMean (fun y => unitMean (fun z =>
+      ‖f (x,k,unitAngle y,unitAngle z)‖^2))) ∂waveHaar) :=
+  symbol_class_energy f
+
+variable {u : Fin (n+1) → ℂ} (hu : cMass u=1)
+
+example (a b : SymbolSpace) :
+    (∑ i : J,∑ j,‖packetHessianL2 u a i j-packetHessianL2 u b i j‖^2)/
+      (((n:ℝ)+1)*M^2)≤2*‖a-b‖^2 :=
+  packet_L2_difference hu a b
+
+example (a : SymbolSpace) (i j : J) :
+    packetHessianL2 u (star a) i j=conj (packetHessianL2 u a i j) :=
+  packet_L2_conjugate hu a i j
+
+-- Check the Wick observable itself, including the scalar odd projection.
+example (V : Matrix (Site n M) (Site n M) ℝ) (a : C(PacketPoint,ℂ)) (y : Phase n M) :
+    wickTwo (packetHessianL2 u (symbolClass a)) (energyChart V y)=
+      packetTest V u (fun x => (a x-a (1-x.1,-x.2.1,x.2.2))/2) y := by
+  rw [packet_L2_continuous_input hu]
+  rfl
+
+variable (g : 𝓢(ℝ, ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] (hm : Tendsto m atTop atTop)
+
+-- Both matrix projections are inside the norm.
+example (T : ι → ScalarMode) (h : MirrorOddSymbol (scalarPolynomial T)) :
+    Tendsto (fun n : ℕ => (∑ i,∑ j,‖packetOdd
+      (packetMatrix (wrappedWindow g n) (packetSample (M:=m n) (scalarPolynomial T))) i j-
+        slabQuantize (branchPolynomial T) i j‖^2)/(((n:ℝ)+1)*(m n:ℝ)^2)) atTop (𝓝 0) :=
+  projected_polynomial_limit g hg hm T h
+
+example (T : ScalarPolynomialData) :
+    ∀ᵐ q ∂frameLaw,∀ i j,
+      slabSymbol (branchPolynomial (oddPolynomial T.terms)) (framePoint q) i j=
+        ∑ s,(if s then comparisonClass T q else reverseClass (comparisonClass T) q)*
+          energyPolar s i*conj (energyPolar s j) :=
+  comparison_branches T
+
+-- R12 before (106), with no polynomial approximation premise.
+example (a : SymbolSpace) :
+    ∃ T : ℕ → ScalarPolynomialData,
+      Tendsto (fun j => comparisonClass (T j)) atTop (𝓝 ((1/2:ℂ) • (a-mirrorClass a))) ∧
+      Tendsto (fun j => reverseClass (comparisonClass (T j))) atTop
+        (𝓝 (reverseClass ((1/2:ℂ) • (a-mirrorClass a)))) ∧
+      Tendsto (fun j => limsup (fun n : ℕ =>
+        (Real.sqrt (((n:ℝ)+1)*(m n:ℝ)^2))⁻¹*
+          Real.sqrt (∑ r,∑ l,‖packetHessianL2 (M:=m n) (wrappedWindow g n) a r l-
+            oddTranslation (T j) r l‖^2)) atTop) atTop (𝓝 0) := by
+  obtain ⟨T,_,p,r,h⟩ := projected_symbol_limit g hg hm a
+  refine ⟨T,p,r,?_⟩
+  simp only [hs_distance_formula,cLength,hs_entries_mass] at h
+  exact h
+
+variable {ν A H : ℝ} (hν : 0<ν) (x : ∀ n,InputBoard ν A H n (m n))
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν
+  (by norm_num : (0:ℝ)≤1) (InputBoard.he (x n)) (InputBoard.hs (x n)))
+
+-- The same translations work inside S(na)* H S(na) and the (111) integral.
+example (f : C(PacketPoint,ℂ))
+    (hf : ∀ y : PacketPoint,y.1 ∈ Set.Icc (0:ℝ) 1 → f (1-y.1,-y.2.1,y.2.2)= -f y) :
+    ∃ T : ℕ → ScalarPolynomialData,
+      Tendsto (fun j => comparisonClass (T j)) atTop (𝓝 (symbolClass f)) ∧
+      Tendsto (fun j => reverseClass (comparisonClass (T j))) atTop
+        (𝓝 (reverseClass (symbolClass f))) ∧
+      (∀ a : ℝ,0≤a → Tendsto (fun j => limsup (fun n : ℕ =>
+        hsDistance (transportedHessian (U n) (packetHessian (wrappedWindow g n) f) (n*a))
+          (transportedHessian (U n) (oddTranslation (T j)) (n*a))) atTop) atTop (𝓝 0)) ∧
+      (∀ B : ℝ,0≤B → ∀ η : ℝ,Tendsto (fun j => limsup (fun n : ℕ =>
+        hsDistance (bulkHessian (U n) (packetHessian (wrappedWindow g n) f) B (η/n))
+          (bulkHessian (U n) (oddTranslation (T j)) B (η/n))) atTop) atTop (𝓝 0)) :=
+  physical_packet_replacement g hg hm hν x f hf
+end
