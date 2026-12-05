@@ -7435,3 +7435,74 @@ example (p : 0<ν) :
   ⟨bareCollisionOperator ν p,fun _ _ u v => bare_operator_form p u v,bare_physical_strong p⟩
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 1400000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+local notation "S₀" => (fun n => Site n (m n))
+local notation "E₀" => (fun n => SlabCoord (S₀ n))
+
+private def checkJoint80 (p : 0<ν) (C : ℝ) (f : PacketPoint → ℂ) : Prop :=
+  ∃ u : MemLp f 2 (cellLaw.prod waveLaw),∃ z : JointH,
+    (∀ᵐ X ∂cellLaw,∃ v : MemLp (fun k => f (X,k)) 2 waveLaw,
+      (fun k => z (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (v.toLp _))) ∧
+    ∀ L : ℝ,0≤L → ∃ d : MemLp (fun x => ∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t x)
+      2 (cellLaw.prod waveLaw),‖d.toLp _+z‖≤C*(1+L)^(-(1:ℝ)/6)*‖u.toLp _‖
+
+example (p : 0<ν) :
+    ∃ C : ℝ,0<C ∧
+      (∀ ℓ η : ℝ,checkJoint80 p C (fun x => faceImpactSymbol ν ℓ η ℓ x true)) ∧
+      (∀ b : ℝ,0≤b → ∀ (η : ℝ) (f : C(PacketPoint,ℂ)),
+        checkJoint80 p C (reflectedBulkSymbol ν b η f)) :=
+  bare_physical_position p
+
+-- Expand the actual bracket difference. The source lasts Bn even when
+-- the fourth output is cut at L. The last term has not been discarded.
+private def checkCut115 (p : 0<ν) (he : ∀ n,0≤ε n) (B η : ℝ)
+    (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → Matrix (E₀ n) (E₀ n) ℂ)
+    (f : PacketPoint → ℂ) (g : 𝓢(ℝ,ℂ)) : Prop :=
+  ∃ z : JointH,BarePositionAction ν p f z ∧ ∀ δ : ℝ,0<δ → ∀ᶠ L in atTop,
+    ∃ (κ : ℕ → Type) (_ : ∀ j,Fintype (κ j)) (Q : ∀ j,κ j → SlabMode),
+      (∀ j a,∃ b : ℤ,∃ c : ℂ,∀ y,(Q j a).coeff y=c*fourier b (unitAngle y)) ∧
+      (∀ j x i k,slabSymbol (Q j) (reverseWave x) k i=slabSymbol (Q j) x i k) ∧
+      RayFrozenRead m ν (shiftSpan B L) (branchMatrix f) Q ∧
+      (∀ j,RaySourceError p he B L η F (Q j) (1/((j:ℝ)+1))) ∧
+      ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
+        let u := wrappedWindow g n
+        let r := sourceRead (n:=n) (M:=m n) ν 1 (ε n) (B*n) (η/n)
+        let d := barePolarRead (slabSymbol (Q j)) true
+        let w := Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law z
+        ‖r (cutReturn U (F n U) (min L (B*n)) 0 (η/n))+
+          r (fourthWick U (packetHessianL2 u w))-
+          r (fourthWick U (slabQuantize (Q j)-packetHessian u (oddSymbol d)))‖<δ
+
+example (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (η : ℝ)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    checkCut115 (m:=m) p he B η (fun n U => faceHessian U (η/n))
+      (fun x => faceImpactSymbol ν ℓ η ℓ x true) g ∧
+    checkCut115 (m:=m) p he B η
+      (fun n U => bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n))
+      (reflectedBulkSymbol ν B η f) g :=
+  ⟨face_diagonal_return p he scale hm hl hb η g hg,
+    packet_diagonal_return p he scale hm hb η g hg f hf⟩
+
+example (p : 0<ν) {κ : Type} [Fintype κ] (Q : κ → SlabMode)
+    (s : ∀ x i j,slabSymbol Q (reverseWave x) j i=slabSymbol Q x i j) :
+    let A := bareOddMatrix (slabSymbol Q)
+    let D := fun x => 2*(Complex.I*bareFrequency ν x)
+    let R := fun x => (D x)⁻¹ •
+      (bareProjector true*A x*bareProjector false-bareProjector false*A x*bareProjector true)
+    Continuous R ∧ ∀ x,2*ν≤‖D x‖ ∧ (R (reverseWave x))ᵀ=R x ∧ R (reflectWave x)= -R x ∧
+      (barePolarDrift ν x)ᴴ*R x+R x*barePolarDrift ν x=
+        A x-Matrix.of (branchMatrix (oddSymbol (barePolarRead (slabSymbol Q) true)) x) :=
+  ⟨(bare_frozen_commutator p Q s).1,fun x =>
+    ⟨bare_polar_gap p x,(bare_frozen_commutator p Q s).2 x⟩⟩
+
+end

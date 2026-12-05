@@ -195,3 +195,4 @@ import SlabHeat3D.BareSpatialPair
 import SlabHeat3D.BareVolumeRead
 import SlabHeat3D.BareRayTail
 import SlabHeat3D.BareStrongRead
+import SlabHeat3D.BareFrozenCommutator

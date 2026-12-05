@@ -2824,4 +2824,35 @@ $$
 $$
 同一常数覆盖端面和反射波包。每个固定 $L\ge0$、固定输入有一个满测位置集。这里的范数只对波数取。
 
-**余项。** 在 R13 (115) 中还要接回位置积分、两支量化与真实逐板返回。非对角极化按 [R9 的交换方程](../ROUND9_SECOND_COLLISION.md#L86-L92) 和 [R12 (105)](../ROUND12_TRUE_QUADRATIC.md#L87-L100) 处理，保留 R13 的真实温差源、镜像消去和频率支配。(115) 尚未闭合。
+**当时余项。** 在 R13 (115) 中还要接回位置积分、两支量化与真实逐板返回。非对角极化按 [R9 的交换方程](../ROUND9_SECOND_COLLISION.md#L86-L92) 和 [R12 (105)](../ROUND12_TRUE_QUADRATIC.md#L87-L100) 处理，保留 R13 的真实温差源、镜像消去和频率支配。(115) 尚未闭合。
+
+## R13 逐板对角替换与冻结交换方程
+
+对应 [R13 (115) 第二、三项](../ROUND13_WEAK_TRANSPORT.md#L85-L102)，调用 [R9 (80)](../ROUND9_SECOND_COLLISION.md#L123-L130) 和 [R12 (106) 前及 (108) 后的量化步骤](../ROUND12_TRUE_QUADRATIC.md#L104-L128)。
+
+**按位置积分。** 记 $D_L=\int_0^L d_s\,ds$。对同一输入的两个窗口，在切片上相减消去 $A_3 f$，按 $dX\,dk$ [积分平方误差](SlabHeat3D/BarePositionEnergy.lean)。于是整数窗口的 $D_j$ 在联合空间是 Cauchy 列。[取联合极限](SlabHeat3D/BarePositionLimit.lean)后，用几乎处处收敛的子列、Fubini 和每条好切片上的依测度极限唯一性，[识别负极限](SlabHeat3D/BarePositionAction.lean)为逐位置作用的原 $A_3 f$。整数只用于取得联合可测代表。对两种输入和每个实 $L\ge0$，[同一常数给出](SlabHeat3D/BarePositionRead.lean)
+$$
+ \|D_L+A_3 f\|_{L^2(dX\,dk)}
+ \le C_\nu(1+L)^{-1/6}\|f\|_{L^2(dX\,dk)} .
+$$
+
+**实际板。** 固定 $\eta$，令 $T=Bn,\ \xi=\eta/n$。沿用 [RayShortReturn](SlabHeat3D/RayReturnLimit.lean) 的同一有限平移近似，记其符号为 $T_j$，逐板矩阵为 $M_{n,j}$，正支为 $a_j=e_+^*T_j e_+$。转置条件给负支 $a_j(X,-k)$。[按帧测度拉回](SlabHeat3D/BareFrameDiagonal.lean)是等距的，$a_j$ 在该空间趋于 $D_{L'}$，其中 $B>0$ 时 $L'=L$，$B=0$ 时 $L'=0$。以 $P_n$ 表示 R12 两支 Hessian 量化，包含镜像奇投影。逐板保留
+$$
+ E_{n,j}=M_{n,j}-P_n(a_j).
+$$
+令 $r_n$ 为能量坐标谐 Wick 二次式与真实 $S_\eta$ 的原归一化配对，$v_n$ 为四次输入短段二次输出与同一源的配对。由 R12 的 $\sqrt2$ 界和 (102)–(103)，[逐板误差](SlabHeat3D/BareFrameSource.lean)满足
+$$
+ |v_n+r_n(P_n(A_3 f))-r_n(E_{n,j})|
+ \le |v_n-r_n(M_{n,j})|+
+ K_{\nu,B}\sqrt2\,\|a_j+A_3 f\|_2 .
+$$
+源始终积分到 $Bn$。第一项在固定 $j$ 后对充分大的板小于 $1/(j+1)$。第二项先令 $j$ 增大再用 (80)。当 $B=0$，$K_{\nu,0}=0$。因此对任意容差，[先选充分大的实短窗，再选充分大的近似指标，最后对所有充分大的板](SlabHeat3D/BareCutComparison.lean)，左边小于该容差。[端面和反射波包](SlabHeat3D/BareDiagonalReturn.lean)均已代入。负号对角项移到左侧后取加号。
+
+**冻结交换方程。** 对同一 $T_j$ 取镜像奇部 $A$。[两支投影恒等式](SlabHeat3D/BareProjector.lean)给出 $A$ 减去 $a_j$ 镜像奇部的两支矩阵恰等于两个非对角块之和。依 [R9 (75) 后](../ROUND9_SECOND_COLLISION.md#L86-L92)，[令](SlabHeat3D/BarePolarEquation.lean)
+$$
+ R=\frac{P_+ A P_- -P_- A P_+}{2i\Omega},\qquad
+ C=-i\Omega(P_+-P_-).
+$$
+已证分母模至少为 $2\nu$，$R$ 连续、反波数转置对称且镜像奇，[同时满足](SlabHeat3D/BareFrozenCommutator.lean) $C^*R+RC=P_+ A P_-+P_- A P_+$。
+
+**仍缺。** $E_{n,j}$ 在有限板上的配对还没有消失。须将其接到上述镜像奇符号，用固定有限平移近似和实际漂移控制归一化 HS 误差，计入端阻尼。再按 [R12 (105)](../ROUND12_TRUE_QUADRATIC.md#L87-L100) 的 R13 版本，用真实温差源的详细平衡、非线性差估计、常数投影消去和频率支配完成 (115)。当前结论逐频率成立。
