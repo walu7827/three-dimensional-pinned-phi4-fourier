@@ -5440,3 +5440,25 @@ example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l τ : ℝ) :
       (𝓝 (∫ u in Set.Ioi (0:ℝ),∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X)) :=
   resonance_time_limit p h l τ
 end
+
+open scoped Real
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 800000
+
+-- R6 before (54). Keep the time exponent, momentum constraint and Haar normalization visible.
+example {ν : ℝ} (p : 0<ν) :
+    ∃ C : ℝ,0<C ∧ ∀ a : SlabWave,∀ u : ℝ,0≤u →
+      ‖∫ z : SlabWave × SlabWave,(Real.cos (u*collisionPhase ν (a,z)):ℂ)
+        ∂waveLaw.prod waveLaw‖≤C*(1+u)^(-(7/6:ℝ)) :=
+  fixed_cosine_decay p
+
+example {ν : ℝ} (p : 0<ν) :
+    ∃ K : ℝ,0≤K ∧ ∀ η : ℝ,0<η → ∀ i : Fin 4,
+      Measure.map (fun k : FreeWaves => ![k.1,k.2.1,k.2.2,k.1+k.2.1-k.2.2] i)
+        ((waveLaw.prod (waveLaw.prod waveLaw)).withDensity (fun k =>
+          let ω := fun w => bareFrequency ν (0,w)
+          let Φ := ω k.1+ω k.2.1-ω k.2.2-ω (k.1+k.2.1-k.2.2)
+          ENNReal.ofReal (η/(π*(η^2+Φ^2)))))≤ENNReal.ofReal K • waveLaw := by
+  have t := resonance_marginals p
+  simp only [resonanceMeasure,freeLaw,poissonWidth,phase_four,collisionWaves] at t
+  exact t

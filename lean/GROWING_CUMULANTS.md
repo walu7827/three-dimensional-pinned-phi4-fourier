@@ -2018,4 +2018,43 @@ $$
 $$
 三个自由波数均使用归一 Haar。两个差的乘积保留原双线性约定。[物理命题检查](PhysicalStatementChecks.lean) 独立展开符号、波数、分母、宽度、系数和积分次序。
 
-该极限的存在已由时间侧证明。[式 (54)](../ROUND6_FIRST_COLLISION.md#L127-L134) 还要求它等于预定正则面上的带号形式。须先取得与宽度无关的单腿边际界，再排除临界质量，识别正则面测度并恢复端面振幅。外层记录时钟到 (43) 仍待接合。
+该极限的存在已由时间侧证明。[式 (54)](../ROUND6_FIRST_COLLISION.md#L127-L134) 还要求它等于预定正则面上的带号形式。下一节给出与宽度无关的单腿边际界。还须排除临界质量，识别正则面测度并恢复端面振幅。外层记录时钟到 (43) 仍待接合。
+
+## R6 正宽测度的单腿边际
+
+[R6 撤宽核对第一段](../ROUND6_FIRST_COLLISION.md#L127-L134) 调用
+[R1 三核估计](../ROUND1_CROSSING.md#L136-L146)。记 $dk$ 为归一 Haar，
+$k_3=k_0+k_1-k_2$，$\Phi=\Omega_0+\Omega_1-\Omega_2-\Omega_3$，
+$d\mu_\eta=\eta\,dk_0dk_1dk_2/[\pi(\eta^2+\Phi^2)]$。
+[resonance_marginals](SlabHeat3D/ResonanceMarginals.lean) 证明，对每个 $\nu>0$
+存在 $K_\nu\ge0$，使所有 $\eta>0$、$i=0,1,2,3$ 和可测 $E$ 同时满足
+$$
+  \mu_\eta\{k_i\in E\}\le K_\nu\int_E dk .
+$$
+
+固定 $k_0=a$。在 $u\ge0$ 上取 $f=e^{iu\Omega}$，$g=r=e^{-iu\Omega}$。
+除去模一因子，所需相位平均为 $\int f(b)g(c)r(a+b-c)\,db\,dc$。
+[字符与积分归一化](SlabHeat3D/HaarScalarKernel.lean) 将
+$\int f\chi_h\,dk$ 逐项识别为 [R4 (35)](../ROUND4_REFLECTED_PROPAGATION.md#L121-L129)
+中质量平方为 $\nu^2$ 的核。
+
+[有限平方和](SlabHeat3D/LegFourierSquares.lean) 和
+[三核乘积](SlabHeat3D/ThreeLegConvolution.lean) 实现原文中两次 Parseval 所需的不等式。
+只将依赖腿 $r$ 一致逼近为误差至多 $\delta$ 的三角多项式 $R$，先合并相同频率。
+对有限和
+$$
+ \sum_h\chi_h(a)\left(\int f\chi_h\,dk\right)\widehat g(h)\widehat R(h)
+$$
+用 (35) 控制括号，另两份平方和开方分别至多 $1$ 和 $1+\delta$。
+积分替换误差至多 $\delta$。令 $\delta\downarrow0$ 后取实部，
+[固定腿余弦平均](SlabHeat3D/FixedLegDecay.lean) 的绝对值至多
+$C_\nu(1+u)^{-7/6}$，与 $a$ 无关。
+
+[半轴余弦变换](SlabHeat3D/FixedLegWidth.lean) 乘 $e^{-\eta u}/\pi$ 积分，
+得到第一腿的密度界。[换腿](SlabHeat3D/ResonantLegCycle.lean) 将
+$(a,b,c,d)$ 送到 $(c,d,b,a)$，保持自由 Haar 积，翻转相位符号，保持
+[正宽测度](SlabHeat3D/ResonanceDensity.lean)。因此四条边际相同。
+[命题检查](PhysicalStatementChecks.lean) 展开了原动量约束、相位和 Poisson 分母。
+
+此处控制无权正测度。下一步要将界传给弱极限，排除退化腿及其余临界集的质量，
+识别正则面测度，再用单腿逼近恢复 (53) 的振幅。尚未得到 (54) 的 $q_3$ 等式。
