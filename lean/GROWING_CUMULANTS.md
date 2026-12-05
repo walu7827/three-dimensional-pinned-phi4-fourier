@@ -2602,4 +2602,27 @@ $$
 $$
 其中 $dq$ 为归一化 Haar 测度。[单项](SlabHeat3D/ShiftFrozenMode.lean)保留有限群上的平移，只将标量权换成极限。[整块重组](SlabHeat3D/ShiftFrozenBlocks.lean)得到一个固定多项式，符号精确，量子化的归一化 HS 误差趋零。这里用原 Fejér 字符的周期性处理接缝，没有对一般非周期系数作额外断言。
 
-**符号交给 (77)。** [三项收缩](SlabHeat3D/ShiftProductSymbol.lean)保留 $18,36,18$，转置同时取全波数负号。[短时积分符号](SlabHeat3D/ShiftIntegralSymbol.lean)在同一 $X$ 上使用这些卷积，两个自由行仍在。下一步须在符号侧撤去乘子近似、读取两极化对角项，并按 [R9 (77)–(80)](../ROUND9_SECOND_COLLISION.md#L100-L131) 证明强误差和负号。还缺 [R12 的非对角极化与量子化](../ROUND12_TRUE_QUADRATIC.md#L87-L128) 在 R13 中的适配、镜像消去和频率积分。完整 (115) 未闭合。②至⑥未变。
+**符号交给 (77)。** [三项收缩](SlabHeat3D/ShiftProductSymbol.lean)保留 $18,36,18$，转置同时取全波数负号。[短时积分符号](SlabHeat3D/ShiftIntegralSymbol.lean)在同一 $X$ 上使用这些卷积，两个自由行仍在。此处留下符号侧撤去乘子近似、读取两极化对角项的任务。下节处理固定输入阶的情形。还须按 [R9 (77)–(80)](../ROUND9_SECOND_COLLISION.md#L100-L131) 证明强误差和负号。还缺 [R12 的非对角极化与量子化](../ROUND12_TRUE_QUADRATIC.md#L87-L128) 在 R13 中的适配、镜像消去和频率积分。完整 (115) 未闭合。②至⑥未变。
+
+## R9 冻结二次配对
+
+**① 的调用位置。** [R13 (115) 第二项](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 要用 [R9 (77)](../ROUND9_SECOND_COLLISION.md#L100-L107) 识别两种射线输入的碰撞项。本步固定频率 $\eta$ 和短时截断 $L$。记 $T=Bn$，$\xi=\eta/n$，$l=L$（若 $B=0$ 则 $l=0$）。以下 $f_j$ 表示端面或反射波包的输入矩阵 Fejér 多项式。$j$ 在撤去裸乘子近似时固定。
+
+**撤乘子近似。** [一致逼近](SlabHeat3D/BareSymbolApprox.lean)在 $[0,L]\times[0,1]\times\mathbb T^3$ 上同时处理裸能量坐标、两时线和零时线。[Haar 卷积](SlabHeat3D/BareMatchedApprox.lean)与[乘积和反演](SlabHeat3D/BareProductApprox.lean)把误差传到[完整矩阵](SlabHeat3D/BareOutputSymbol.lean) $D_{s,j}$，保留三项收缩 $18,36,18$。[时间权](SlabHeat3D/BareTimeApprox.lean)与[积分符号](SlabHeat3D/BareIntegralSymbol.lean)给出对 $\int_0^lD_{s,j}\,ds$ 的逐元一致逼近和转置反演关系。
+
+**配对的系数。** 在固定位置 $X$ 的周期板上取标准能量高斯。[两次交叉收缩](SlabHeat3D/BareNormalPair.lean)给出[有限板恒等式](SlabHeat3D/BareWickTrace.lean)
+$$
+ V^{-1}\mathbb E_0[Q_A Q_C]
+ =\frac{\operatorname{Tr}(AC)+\operatorname{Tr}(AC^{\mathsf T})}{4V},
+ \qquad V=(n+1)M^2.
+$$
+两个槽双线性，有限尺寸保留两迹。[冻结位置](SlabHeat3D/BareFixedPosition.lean)后，每个对角格点读同一零位移系数。[每格点迹](SlabHeat3D/BareFixedTrace.lean)在尺寸极限给出归一化 Haar 积分。转置对应全部波数同时反号，两迹在极限相等，留下 $1/2$。[极化读数](SlabHeat3D/BarePolarRead.lean)只共轭左极化向量。[正支对角](SlabHeat3D/BareDiagonalTime.lean)为 $d_{s,j}=e_+^*D_{s,j}e_+$，负支为 $d_{s,j}(X,-k)$。对测试的两支 $h(X,k),h(X,-k)$ 换元，两项相等，恰好抵消余下的 $1/2$。见[固定多项式极限](SlabHeat3D/BareWickLimit.lean)。
+
+**代回两类原输入。** [端面与波包](SlabHeat3D/BareShortReturn.lean)共用[以下量词](SlabHeat3D/BareReturnLimit.lean)。给定 $r>0$，对充分大的 $j$ 和任意 $\tau>0$，可先选定同一个输出多项式 $Q$，其符号与积分矩阵的逐元一致误差小于 $\tau$。
+
+- 充分大尺寸下，原板短时输出与该量子化的归一化 HS 误差，以及代回真实温差源的配对误差，均小于 $r$。内积分保留 $\min(L,T)$ 和相位，外源保留整段 $T$、真实 Gibbs、动量反转和每格点归一化。
+- 另在固定 $X\in[0,1]$ 的周期板上，对任一标量三角多项式 $h$，充分大尺寸下，[同一多项式的二次 Wick 配对](SlabHeat3D/BareWickRead.lean)与
+  $\int h(X,k)\int_0^l d_{s,j}(X,k)\,ds\,dk$
+  的差小于 $\tau(1+4\int|h(X,k)|\,dk)$。尺寸阈值可依赖 $h,X,Q$。因此可在尺寸之后令 $\tau$ 趋零。
+
+两个配对各有用途，未把真实源换成高斯。下一步可复用[端面](SlabHeat3D/FaceFejer.lean)和[波包](SlabHeat3D/BulkFejer.lean)已有的统一界与几乎处处收敛。须把它们传过冻结卷积和短时积分，按原式所需范数撤去输入近似。不能由几乎处处收敛推出对所有 $X$ 一致。随后还要核对 $W_f=BQ_f$ 纯四次，并将上述矩阵接回原谐力 $B P_s^0 W_f$。还缺推广测试、[(78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 的分部、端点和强 $L^2$ 界。固定测试下的读数尚不能给出 $-A_3f$。非对角极化、镜像与频率积分未消去。(77) 和 (115) 均未完成机器验证，②至⑥未变。

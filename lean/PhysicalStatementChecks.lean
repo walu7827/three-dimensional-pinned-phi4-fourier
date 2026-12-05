@@ -6792,3 +6792,101 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact ⟨κ,fk,Q,s,g₀⟩
 
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ComplexConjugate
+set_option maxHeartbeats 800000
+
+-- Per site, with both contractions retained on the finite board.
+example {n M : ℕ} [NeZero M] (A B : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) :
+    (∫ z : EuclideanSpace ℝ (SlabCoord (Site n M)),
+      wickTwo A (fun i => z i)*wickTwo B (fun i => z i) ∂energyNormal (SlabCoord (Site n M)))/
+        ((((n:ℝ)+1)*area M:ℝ):ℂ)=(1/4:ℂ)*(perSiteTrace (A*B)+perSiteTrace (A*Bᵀ)) :=
+  normal_wick_trace A B
+
+example (ν : ℝ) (f : PacketPoint → Matrix Bool Bool ℂ) (t : ℝ) (x : PacketPoint) :
+    barePolarRead (bareOutputSymbol ν f t) false x=
+      bareDiagonal ν f t (x.1,-x.2.1,-x.2.2.1,-x.2.2.2) :=
+  bare_diagonal_negative ν f t x
+
+example {ν : ℝ} (hν : 0<ν) {f : PacketPoint → Matrix Bool Bool ℂ}
+    (hf : ∀ i j,Continuous (fun x => f x i j)) (t X : ℝ)
+    {h : PacketPoint → ℂ} (c : Continuous h) :
+    (1/2:ℂ)*(∫ k : SlabWave,(∑ i,∑ j,branchMatrix h (X,k) i j*
+      bareOutputSymbol ν f t (X,k) j i) ∂waveLaw)=
+        ∫ k,h (X,k)*bareDiagonal ν f t (X,k) ∂waveLaw :=
+  bare_diagonal_trace hν hf t X c
+
+-- R13 (115), face input. The polynomial is fixed before the size limit.
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (r : ℝ) (rp : 0<r) :
+    ∀ᶠ j in atTop,∀ τ : ℝ,0<τ →
+      ∃ (κ : Type) (_ : Fintype κ) (Q : κ → SlabMode),
+        (∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → ∀ i k,
+          ‖bareIntegralSymbol ν (if B=0 then 0 else L) (fun z => slabSymbol (faceFejer ν ℓ η ℓ j) z) x i k-
+            slabSymbol Q x i k‖<τ) ∧
+        (∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode) (X : ℝ),X ∈ Icc (0:ℝ) 1 →
+          ∀ᶠ n in atTop,
+            ‖normalWickPair (n:=n) (M:=m n) (fixedBoard (branchPolynomial T) X) (fixedBoard Q X)-
+              (∫ k : SlabWave,scalarPolynomial T (X,k)*
+                (∫ t in Ioc 0 (if B=0 then 0 else L),
+                  bareDiagonal ν (fun z => slabSymbol (faceFejer ν ℓ η ℓ j) z) t (X,k)) ∂waveLaw)‖<
+              τ+(∫ k : SlabWave,‖scalarPolynomial T (X,k)‖ ∂waveLaw)*(4*τ)) ∧
+        ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+          let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+          let A := faceHessian U (η/n)
+          let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
+          let V := ((n:ℝ)+1)*area (m n)
+          let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+          let μ := gibbs n (m n) ν 1 (ε n)
+          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+          ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
+            (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+  have h := face_bare_return hν he scale hm hl hb p η
+  unfold BareReturn at h
+  filter_upwards [h r rp] with j u
+  intro τ tp
+  obtain ⟨κ,fk,Q,_,_,gap,read,actual⟩ := u τ tp
+  exact ⟨κ,fk,Q,gap,read,actual⟩
+
+-- R13 (115), reflected smooth input. The polynomial is fixed before the size limit.
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    (r : ℝ) (rp : 0<r) :
+    ∀ᶠ j in atTop,∀ τ : ℝ,0<τ →
+      ∃ (κ : Type) (_ : Fintype κ) (Q : κ → SlabMode),
+        (∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → ∀ i k,
+          ‖bareIntegralSymbol ν (if B=0 then 0 else L) (fun z => slabSymbol (bulkFejer ν B η f j) z) x i k-
+            slabSymbol Q x i k‖<τ) ∧
+        (∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode) (X : ℝ),X ∈ Icc (0:ℝ) 1 →
+          ∀ᶠ n in atTop,
+            ‖normalWickPair (n:=n) (M:=m n) (fixedBoard (branchPolynomial T) X) (fixedBoard Q X)-
+              (∫ k : SlabWave,scalarPolynomial T (X,k)*
+                (∫ t in Ioc 0 (if B=0 then 0 else L),
+                  bareDiagonal ν (fun z => slabSymbol (bulkFejer ν B η f j) z) t (X,k)) ∂waveLaw)‖<
+              τ+(∫ k : SlabWave,‖scalarPolynomial T (X,k)‖ ∂waveLaw)*(4*τ)) ∧
+        ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+          let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+          let A := bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n)
+          let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
+          let V := ((n:ℝ)+1)*area (m n)
+          let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+          let μ := gibbs n (m n) ν 1 (ε n)
+          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+          ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
+            (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+  have h := packet_bare_return hν he scale hm hb p η g hg f hf
+  unfold BareReturn at h
+  filter_upwards [h r rp] with j u
+  intro τ tp
+  obtain ⟨κ,fk,Q,_,_,gap,read,actual⟩ := u τ tp
+  exact ⟨κ,fk,Q,gap,read,actual⟩
+
+end
