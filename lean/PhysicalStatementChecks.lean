@@ -3801,3 +3801,55 @@ example {t : ℝ} (ht : 0≤t) {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a)
       energyAppellTensor U ρ (-symSlots (∑ i,rowTensor (fourLabelRows U H t i))) :=
   harmonic_fourth_input hν hg he hs ht sym
 end
+
+section
+open Finset
+open scoped ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "J" => SlabCoord (Site n M)
+local notation "ρ" => referenceGibbs U
+local notation "cH" => hartreeProfile n M hν hg he hs
+
+-- R1 uses B itself in (110), with no extra factor ε.
+example (f : Phase n M → ℂ) (x : Phase n M) :
+    hartreePerturbation cH f x=
+      -∑ i,((x.1 i^3-3*cH i*x.1 i:ℝ):ℂ)*fderiv ℝ f x (momentumDirection i) := by
+  rw [hartreePerturbation,←sum_neg_distrib]
+  exact sum_congr rfl fun i _ => by rw [←neg_sub,Complex.ofReal_neg,neg_mul]
+
+example {s : ℝ} (h : 0≤s) (η : ℝ) :
+    IsTopWickProjection U (secondCollision U cH (fun x =>
+      ∫ t in Ioi 0,portPhase (η/n) t*harmonicTransition U t (fun y => (sigma y.2:ℂ)) x) s)
+      (symSlots (labelledSixth U (faceHessian U (η/n)) s)) :=
+  face_sixth_projection hν hg he hs h η
+
+example {s : ℝ} (h : 0≤s) {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a) (B η : ℝ) :
+    IsTopWickProjection U (secondCollision U cH (fun x =>
+      (n:ℂ)⁻¹*(∫ t in Ioc 0 (B*n),portPhase (η/n) t*
+        harmonicTransition U t (fun y => wickTwo H (energyChart U y)) x)) s)
+      (symSlots (labelledSixth U (bulkHessian U H B (η/n)) s)) :=
+  bulk_sixth_projection hν hg he hs h sym B η
+
+-- Direct normal equations for the sixth part of (110).
+example {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a) (T ξ : ℝ) (L : ComplexSlots J 6) :
+    let r := fun x =>
+      (∫ t in Icc 0 T,portPhase ξ t*hartreePerturbation cH
+        (harmonicTransition U t (hartreePerturbation cH (energyAppellTensor U ρ (halfSlots H)))) x)-
+      energyAppellTensor U ρ (∫ t in Icc 0 T,portPhase ξ t • symSlots (labelledSixth U H t)) x
+    r ∈ phasePolys n M 5 ∧ Integrable (fun x => conj (r x)*energyAppellTensor U ρ L x) ρ ∧
+      (∫ x,conj (r x)*energyAppellTensor U ρ L x ∂ρ)=0 := by
+  have h := harmonic_D_sixth hν hg he hs T ξ sym
+  exact ⟨h.1,(h.2 L).1,(h.2 L).2⟩
+
+example (D : ℕ → ℝ) (ξ : ℝ) {w : ℝ → ℂ}
+    (hw : MemLp w 2 (volume.restrict (Icc 0 (D 0)))) (K : ComplexSlots J 2) :
+    (∀ x,Integrable (fun t => w t*portPhase ξ t*
+      secondCollision U cH (energyAppellTensor U ρ K) t x) (volume.restrict (Icc 0 (D 0)))) ∧
+    IsTopWickProjection U
+      (weightedSecondCollision U cH (D 0) (fun t => w t*portPhase ξ t) (energyAppellTensor U ρ K))
+      (nextLayerX U D (paperWeights D w ξ) K 1) :=
+  ⟨(integrated_sixth_projection hν hg he hs (paper_weight_mem ξ hw 0) K).1,
+    first_layer_projection hν hg he hs D ξ hw K⟩
+end

@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。原力的最高谐投影仍待识别。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。仍缺原帧、时钟、镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1289,3 +1289,29 @@ $$
 
 * [二次系数](SlabHeat3D/QuadraticWickChart.lean)的收缩是 $\delta_{ab}$。代回 [R13 (111)](SlabHeat3D/HarmonicQuadraticInput.lean) 后，原 $P_s^H\sigma$ 的半轴积分恰为端面 Hessian 对应的 Wick 多项式。一般二次测试同样成立，保留 $1/n$、上限 $Bn$ 和 $\xi=\eta/n$。两种时间积分均已证绝对可积。仍需 R12 的具体初始帧矩阵。
 * [四次传播](SlabHeat3D/HarmonicFourthInput.lean)从第一次升阶给出的 Wick 张量得到 R14 的三条 $a_i$ 和一条 $b_i$，保留第一次负号。这一步只使用已给出的升阶系数。下一步按 R9 的原力作用证明这两次升阶各自等于最高谐投影，才可把 R15 (130) 的系数等式读成原 $D_{64}$。不把谐参考律替换到 R21 的真实源上。
+
+## 从 R1 原力到 R13 (110) 的六次谐投影
+
+设 $U=K_H^{1/2}$，$\rho=\mu_H$。本节用 $:K:_H$ 表示能量坐标的谐 Wick 多项式。固定同一块板、同一自洽 $c_i=(K_H^{-1})_{ii}$ 和同一对原浴。两次作用都用 [R1 的定义](../ROUND1_CROSSING.md#L36)
+$$
+ Bf=-\sum_i(q_i^3-3c_iq_i)\partial_{p_i}f .
+$$
+$\epsilon$ 在 $B$ 外。无需除以 $\epsilon$。
+
+1. [最高投影的检验](SlabHeat3D/HarmonicTopProjection.lean)按 [R9 第三节](../ROUND9_SECOND_COLLISION.md#L60-L65) 的 Gaussian 配对，对每个低次标签列递推到空列，再用归一 Wick 列张成整个低次多项式空间。对 $k+1$ 阶候选 $:K:_H$，证明余项 $r$ 次数至多 $k$，且对每个同阶复张量 $L$，$\overline r:L:_H$ 可积、积分为零。这给出了原谐测度下的正交投影。这里的共轭只用于正交性检验。(110) 的源配对仍按双线性取值。
+2. [原力](SlabHeat3D/HartreePerturbation.lean)用原相空间的动量方向导数。线性修正保持次数上界，三次乘子和一次微分合计至多升两阶。最高齐次项由既有的三条位置腿插入公式给出，包含负号、被微分腿的重数及对称化。[升阶与传播](SlabHeat3D/HarmonicRise.lean)由此对任意输入次数证明最高投影的规则，所有收缩余项留在低次空间。[原谐转移](SlabHeat3D/WickFiltration.lean)保持该空间，逐初态的浴积分绝对收敛。
+3. 对 $F=:\tfrac12 H:_H$，第一次力留下至多三次的余项，传播后再施力至多五次。于是对所有 $s\ge0$，
+$$
+ \Pi_6^H B P_s^H B F
+ =:\operatorname{Sym} X(s):_H=D_{64}(s).
+$$
+[逐时命题](SlabHeat3D/HarmonicSixthProjection.lean)已代入 (111) 的端面半轴积分和带 $1/n$ 的一般体内二次积分。$H$ 对称时 $X(s)$ 正是 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L20-L28) 的四个带标签选择之和，两次负号相消。一般体内输入仍需指定 R12 的帧。
+4. [带权积分](SlabHeat3D/IntegratedWickForce.lean)把每个相点处的 $B:K:_H$ 写成有限维系数的连续线性函数。[低次余项](SlabHeat3D/IntegratedForceLower.lean)用同一个积分规则处理。因此对每个 $w\in L^2[0,T]$ 和固定频率 $\xi$，下式左边的被投影积分在每个初态绝对收敛，右边的系数积分也绝对收敛，
+$$
+ \Pi_6^H\int_0^T w(s)e^{i\xi s}B P_s^H B F\,ds
+ =:X_1:_H,\qquad
+ X_1=\int_0^T w(s)e^{i\xi s}\operatorname{Sym} X(s)\,ds .
+$$
+[积分投影](SlabHeat3D/IntegratedSixthProjection.lean)中 $w=1$ 给 (110) 的六次部分及 (129) 的截窗输入。一般权得到 R20 迭代的同一个 nextLayerX 在第 1 层的值。故 [R21 (181)](../ROUND21_MACRO_DENSITY.md#L17-L25) 的真实源读数使用 $\mathcal A_6(X_1)$，保留原 Gibbs 律、频率积分、时钟权与原 $S_\eta$。
+
+**未付依赖。** 同一系数在两种测度下定义不同多项式。仍需 [R17 (146)、(154)](../ROUND17_RIGHT_SOURCE.md#L15-L23) 的实际替换控制、[R14 (128)](../ROUND14_FOURTH_RETURN.md#L126-L132) 的四次项消去以及 [R13 (119)](../ROUND13_WEAK_TRANSPORT.md#L156-L165)。目前没有据此取得 (190) 或其宏观带号积分的消失。

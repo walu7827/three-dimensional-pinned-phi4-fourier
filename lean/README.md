@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径与六阶段进度](PROOF_MAP.md)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已从原谐轨道证明 [R9 第三节任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)，代回 [R13 (111)](SlabHeat3D/HarmonicQuadraticInput.lean) 的两族积分与 [R15 (130) 的四次传播](SlabHeat3D/HarmonicFourthInput.lean)。下一步核对原力的最高谐投影，将标签系数接回原六次读数。见[逐式对照](GROWING_CUMULANTS.md)。
+①已从 R1 原力证明 [R15 (130) 的逐时六次谐投影](SlabHeat3D/HarmonicSixthProjection.lean)。[时间积分](SlabHeat3D/IntegratedSixthProjection.lean)给出 R13 (110) 的六次部分，允许 R21 (181) 的平方可积权，所得系数正是第一层真实 Appell 读数使用的 $X_1$。仍缺四次项和 R17 (154) 的替换估计。下一步按 R6 (51) 构造 R12 的原帧，具体化 (111) 的体内输入。见[逐式对照](GROWING_CUMULANTS.md)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
