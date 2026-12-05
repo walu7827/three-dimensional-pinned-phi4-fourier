@@ -3591,3 +3591,93 @@ example {ν B A H L G : ℝ} (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (hp : 1≤H) (
     Tendsto (fun p => limsup (fun j => ‖∫ η,signedTail hν (x j) p η‖) atTop)
       atTop (𝓝 0) := signed_tail_limit hν hb ha hp gp hn x
 end
+
+section
+open Filter
+open scoped Topology ComplexConjugate
+
+-- R21 (181). Keep both raises, the untruncated true source and η/n.
+example {n M : ℕ} [NeZero M] {ν g ε T : ℝ} (hν : 0<ν) (hg : 0≤g)
+    (he : 0≤ε) (hs : 3*ε<ν^4) (b : ℝ → ℂ)
+    (K : ℝ → ComplexSlots (SlabCoord (Site n M)) 2) (s : ℝ) :
+    let U := hartreeEnergyRoot n M hν hg he hs
+    signedTimeDensity hν hg he hs b K T s=
+      ∫ η,b η*(portPhase (η/n) s*sourceRead ν g ε T (η/n)
+        (energyAppellTensor U (gibbs n M ν g ε)
+          (complexRaise U⁻¹ (propagateSlots U s (complexRaise U⁻¹ (K η)))))) := rfl
+
+example {n M : ℕ} [NeZero M] {ν g ε T : ℝ} (hν : 0<ν) (hg : 0≤g)
+    (he : 0≤ε) (hn : 0<n) (hs : 3*ε<ν^4) (ht : 0≤T) (b : ℝ → ℂ)
+    (K : ℝ → ComplexSlots (SlabCoord (Site n M)) 2)
+    (h : ∀ v,LatePhaseZero b n T (fun η => K η v)) {w : ℝ → ℂ}
+    (hw : MemLp w 2 (volume.restrict (Icc (0:ℝ) T))) :
+    (∫ η,densityFrequency hν hg he hs T w b K η)=
+      ∫ s in Icc (0:ℝ) T,w s*signedTimeDensity hν hg he hs b K T s :=
+  (time_density_identity hν hg he hn hs b K ht h hw).2.2
+
+example (δ : ℝ) (n : ℕ) : shortEnd δ n=(n:ℝ)^(1-δ) ∧
+    shortDuration δ n=(n:ℝ)^(1-δ/2) := ⟨rfl,rfl⟩
+
+example (z : ℂ) : conj z/‖z‖*z=(‖z‖:ℂ) := cancelling_phase_mul z
+
+example {n : ℕ} (hn : 0<n) {T : ℝ} (le : (n:ℝ)^((9:ℝ)/10)≤T) :
+    Real.sqrt (∫ t in Icc ((n:ℝ)^((9:ℝ)/10)) T,markDecay t^2)≤1/Real.sqrt n :=
+  long_decay_scale hn le
+
+example (n : ℕ) (j : ℝ → ℂ) (x : ℝ) :
+    macroLong n j x=if (n:ℝ)^((9:ℝ)/10)≤n*x then (n:ℂ)*j ((n:ℝ)*x) else 0 := by
+  by_cases h : (n:ℝ)^((9:ℝ)/10)≤n*x <;> simp [macroLong,densityCut,Set.indicator,h]
+
+variable {ν B A H L G : ℝ}
+
+example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
+    (lp : 0≤L) (gp : 0≤G) (hp : 0≤H) {δ : ℝ} (hd : 0<δ) (lt : δ<1)
+    {m : ℕ} (depth : (1-δ)/2<δ/4*m) :
+    ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      ∀ x : DensityInput ν B A H L G n,
+      (∫ t in Icc 0 (shortEnd δ n),‖x.density hν t‖)≤e n :=
+  short_density_mass hν hb ha lp gp hp hd lt depth
+
+example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
+    (lp : 0≤L) (gp : 0≤G) (hp : 1≤H) :
+    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      ∀ y : DensityInput ν B A H L G n,
+      let j := y.density hν
+      let g := macroLong n j
+      let m := volume.restrict (Icc (0:ℝ) B)
+      (∫ t in Icc (densityCut n) (B*n),‖j t‖^2)≤C^2/n ∧
+      MemLp g 2 m ∧ (∫ x,‖g x‖^2 ∂m)≤C^2 ∧
+      Integrable (fun x => (n:ℂ)*j ((n:ℝ)*x)-g x) m ∧
+      (∫ x,‖(n:ℂ)*j ((n:ℝ)*x)-g x‖ ∂m)≤e n ∧
+      ∀ E : Set ℝ,MeasurableSet E → E ⊆ Icc 0 (B*n) →
+        (∫ t in E,‖j t‖)≤e n+C*Real.sqrt (volume.real E/n) :=
+  macro_density_conclusion hν hb ha lp gp hp
+
+example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
+    (lp : 0≤L) (gp : 0≤G) (hp : 1≤H)
+    {N : ℕ → ℕ} (hn : Tendsto N atTop atTop)
+    (y : ∀ i,DensityInput ν B A H L G (N i)) (E : ℕ → Set ℝ)
+    (ms : ∀ᶠ i in atTop,MeasurableSet (E i) ∧ E i ⊆ Icc 0 (B*N i))
+    (small : Tendsto (fun i => volume.real (E i)/N i) atTop (𝓝 0)) :
+    Tendsto (fun i => ∫ t in E i,‖(y i).density hν t‖) atTop (𝓝 0) :=
+  sublinear_density_mass hν hb ha lp gp hp hn y E ms small
+
+example (ι : Type*) [Fintype ι]
+    (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (lp : 0≤L) (gp : 0≤G) (hp : 1≤H)
+    {K : ℝ} (kp : 0≤K) :
+    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      ∀ y : ι → DensityInput ν B A H L G n,∀ z : ι → ℂ,(∀ i,‖z i‖≤K) →
+      TimeDensityBounds B n C (e n) (fun t => ∑ i,z i*(y i).density hν t) :=
+  finite_input_density ι hν hb ha lp gp hp kp
+
+example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
+    (lp : 0≤L) (gp : 0≤G) (hp : 1≤H)
+    {N : ℕ → ℕ} (hn : Tendsto N atTop atTop)
+    (y : ∀ i,DensityInput ν B A H L G (N i)) (limit : (ℝ → ℂ) → ℂ)
+    (conv : ∀ a : ℝ → ℂ,Continuous a →
+      Tendsto (fun i => ∫ x in Icc (0:ℝ) B,a x*((N i:ℂ)*(y i).density hν ((N i:ℝ)*x)))
+        atTop (𝓝 (limit a))) :
+    ∃ v : ℝ → ℂ,MemLp v 2 (volume.restrict (Icc (0:ℝ) B)) ∧
+      ∀ a : ℝ → ℂ,Continuous a → limit a=∫ x in Icc (0:ℝ) B,a x*v x :=
+  weak_input_density hν hb ha lp gp hp hn y limit conv
+end

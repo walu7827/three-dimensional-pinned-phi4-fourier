@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。末节列出原测试族、时钟核与时间密度尚缺的步骤。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。本轮接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。末节列出原测试族、时钟核和中窗接合尚缺的步骤。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1102,10 +1102,88 @@ $\epsilon\exp(C(J+1)^4)\le1/10$，并可满足任一固定的正小耦合阈值�
 signed_tail_limit 允许任意趋于无穷的尺寸序列。SignedInput 中的 $3\epsilon<\nu^4$ 用于定义能量根，
 由上述尺度条件最终满足，可以从该处开始取序列。结论没有把任何保留项中的真实源换成谐源。
 
-### 距离原测试的宏观密度结论
+## R21 (181) 的带号密度和第五节
 
-上述频率结论还需要上一节列出的 R13、R15 系数与空间镜像对应、矩阵界、两种时钟核的实际验证。
-还要证明 [(181)](../ROUND21_MACRO_DENSITY.md#L15-L30) 的第二个等号并识别带号时间密度。
-[第五节](../ROUND21_MACRO_DENSITY.md#L110-L131)在 $u_n=n^{9/10}$ 处分开。
-短段需按 R20 (179) 保留任意单位有界权，排除零时差点质量。
-长段需用 (182) 和 $L^2$ 对偶得到 (187)，再缩放到 (188) 并推出 (189)。这些步骤尚未验证。
+### 原式中已经接上的输入
+
+[DensityInput](SlabHeat3D/DensityInput.lean)把上一节的板、耦合、二次系数和时钟条件与时间权分开。
+固定 $\nu,B>0$、$g=1$，取 $n\le AM$、$\epsilon\ge0$、$\epsilon\sqrt n\le H$、$H\ge1$，
+并在能量根有定义的范围 $3\epsilon<\nu^4$ 内工作。令 $T=Bn$、$\xi=\eta/n$。
+$K(\eta)$ 由非负时间集上的逐坐标可积系数乘 $e^{i\xi t}$ 积分产生，矩阵界记作 $G$。
+时钟密度满足 $\|b\|_1\le L$，其 Fourier 核在 $[B,\infty)$ 为零。
+这里的 $A,H,L,G$ 固定在尺寸之前。时间密度、短段小量和长段平方界均为下述证明的结论。
+
+### (181) 第二个等号
+
+在能量坐标记升阶为 $R$，四阶谐系数传播为 $P_s^{(4)}$。
+[signedTimeDensity](SlabHeat3D/SignedTimeDensity.lean)直接定义
+\[
+ j_n(s)=\int b(\eta)e^{i\xi s}
+  [\mathcal A_6(RP_s^{(4)}RK(\eta)),S_\eta]\,d\eta .
+\]
+这里的配对保留整板体积除数、动量反演和完整真实源。$s$ 是左时间，源的积分上限始终为 $T$。
+[Appell 读数](SlabHeat3D/AppellReadMap.lean)在固定频率上按系数展开为复线性映射。
+[传播的坐标展开](SlabHeat3D/PropagatedSection.lean)把每项写成 $a(s)e^{i\xi s}f(\eta)$。
+其中 $a$ 连续，$f$ 含时钟、输入和真实源。$f$ 的可积性由上节对实际配对的延迟积分结论给出。
+对任意 $w\in L^2[0,T]$，$wa$ 可积。
+[支配收敛与 Fubini](SlabHeat3D/DensityFubini.lean)给出 $j_n$ 连续且加权双重积分绝对可积。
+这里的有限坐标分解只在固定尺寸验证交换。
+[time_density_identity](SlabHeat3D/TimeDensityIdentity.lean)遂得
+$I_n(w)=\int_0^T w(s)j_n(s)\,ds$，再将此前尺寸一致的 (182) 用于同一个 $j_n$。
+
+### 短段按 R20 (179) 消去
+
+[原证明](../ROUND20_TRUE_ENDPOINT.md#L100-L133)取 $0<\delta<1$、
+$U=n^{1-\delta}$、$R=n^{1-\delta/2}$。在首个 $[0,T]$ 上将单位有界权延零，
+故 $D\le\sqrt U$、$A_w\le13$。这保留 (178) 消去末端所需的 $T$。
+后续使用相等的时长 $R$。[时长与固定次数检查](SlabHeat3D/ShortLayerSchedule.lean)
+给出任意固定 $m=k-1$ 时最终 $mR\le n$，并满足第二节预算。
+记 $z=n^{-\delta/4}$，则 $\sqrt{U/R}=z$、$\epsilon\sqrt R\le Hz$。
+[逐层和](SlabHeat3D/ShortLayerSum.lean)把 (184) 在该选择下的初项及有限和控制到趋零，
+末项保留 $H^m n^{(1-\delta)/2-m\delta/4}$，只要 $m>2(1-\delta)/\delta$ 就趋零。
+[short_weighted_estimate](SlabHeat3D/ShortWeightedEstimate.lean)在完整源上实现这一估计。
+
+[消相位测试](SlabHeat3D/ShortPhaseTest.lean)在短段取 $\overline{j_n}/|j_n|$，零点定义为零。
+它与 $\eta$ 无关，故可用于原来的末端抵消。得到 $\int_0^U|j_n|\to0$。
+按 [R21 第五节](../ROUND21_MACRO_DENSITY.md#L110-L131)取 $\delta=1/10$，
+实现中用 $m=19$、$k=20$，满足原文严格不等式，末项的幂次为 $-1/40$。
+这里的固定层数只用于短段。长段沿用第四节随尺寸增长的层数。
+
+### 长段 (187)、缩放 (188) 与任意集合 (189)
+
+写 $u=n^{9/10}$。[衰减平方积分](SlabHeat3D/LongDecayMass.lean)给出
+$\int_u^T d(s)^2ds\le(13/15)u^{-15/13}$，所以其平方根至多 $1/\sqrt n$。
+由 Cauchy–Schwarz，长段权满足 $A_w\le D/\sqrt n$。
+[对偶](SlabHeat3D/LongDensityDual.lean)取 $w={\bf1}_{[u,T]}\overline{j_n}$。
+连续性保证固定板上可用此权，代入 (182) 得
+$\int_u^T|j_n|^2\le C^2/n$，包括范数为零的情形。
+
+[缩放恒等式](SlabHeat3D/DensityRescaling.lean)取
+$g_n(x)=n j_n(nx){\bf1}_{nx\ge u}$，证明
+\[
+ \int_0^B |g_n|^2=n\int_u^T |j_n|^2,\qquad
+ \int_0^B|n j_n(nx)-g_n(x)|\,dx=\int_0^u|j_n|.
+\]
+[任意集合估计](SlabHeat3D/DensityOnSets.lean)把可测 $E\subset[0,T]$ 划为两段，
+长段再用 Cauchy–Schwarz。[统一结论](SlabHeat3D/MacroDensityConclusion.lean)
+给出同一 $C$ 和 $e_n\to0$，使短段误差至多 $e_n$，且
+$\int_E|j_n|\le e_n+C\sqrt{|E|/n}$。特别地，沿任意趋于无穷的尺寸序列，
+即使 $E_n$ 不连通，$|E_n|/n\to0$ 也推出其上的绝对积分趋零。
+
+### 弱极限、有限合并和仍缺的接合
+
+原文由 (188) 得出弱子列测度极限有平方可积密度。
+[闭球紧性](SlabHeat3D/DensityDualBall.lean)用 Hilbert 空间表示和弱星紧性取共同聚点。
+[连续测试](SlabHeat3D/WeakDensityRepresentation.lean)上的短段误差由一致范数乘 $e_n$ 控制。
+因此若一条子列在每个连续测试上有极限，则同一个 $L^2[0,B]$ 函数表示全部极限值。
+这是以测试积分表达的密度结论，不要求整列收敛。
+
+[有限合并](SlabHeat3D/FiniteDensitySum.lean)先对短段用三角不等式，对长段用有限和平方界。
+[实际输入的结论](SlabHeat3D/MacroDensityLimits.lean)允许固定有限多个输入和一致有界的尺寸相关系数，
+可容纳 $n/N$。常数可随测试数改变。尚未把原式 (119) 的具体组合和归一化代入。
+
+上述结论仍需构造 [R13 (111)](../ROUND13_WEAK_TRANSPORT.md#L24-L37) 两族输入并验证时间表示、
+矩阵与时钟核条件。还要核对 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L18-L27) 四个带标签选择、
+两次力的符号、Wick 系数和空间镜像。[(190)](../ROUND21_MACRO_DENSITY.md#L133-L146)
+需要 (119)、(128)、(154) 与真实中窗的接合，仍待验证。密度平方可积允许非零带号积分。
+在其他表示上删除时间集时还须核对分部端点。
