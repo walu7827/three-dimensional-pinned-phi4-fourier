@@ -3362,3 +3362,96 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
           (layerIntegral U R w (rawRise U⁻¹ K ∘ slotPerm p)) z‖^2)/Real.sqrt (slabVolume n M)≤
           L*Real.sqrt R*H :=
   uniform_inherited_read hν hb ha
+
+-- R10 (83), R20 (177) and R21 (183). Check the actual momentum
+-- sign, degree, normalization, phase and time windows.
+section
+variable {n M j : ℕ} [NeZero M] {ν g ε : ℝ}
+  (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "I" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "V" => slabVolume n M
+
+example (i j : I) (u : ℝ) :
+    deriv (fun s => positionReading U U⁻¹ (u-s) j i) 0=
+      oneCoefficientFlow U u (energyPositionRow U⁻¹ i) (.inr j) := by
+  have e := backward_initial_momentum hν hg he hs i j u
+  rw [momentum_row_dot] at e
+  exact e
+
+example {D C t h : ℝ} (ht : 0≤t) (hp : 0≤h) (win : t+h≤D) (hc : 0<C)
+    (decay : ∀ r ∈ Icc (0:ℝ) D,positionMaximum U U⁻¹ r≤C*(1+r)^(-((7:ℝ)/6)))
+    (p : Bool) (i j : I) :
+    |readingRowAt U h p j ⬝ᵥ initialReading U t i|≤newLegCost ν g C*(1+(t+h))^(-((14:ℝ)/13)) := by
+  rw [new_leg_shift]
+  exact new_leg_entry_bound hν hg he hs (add_nonneg ht hp) hc.le
+    (fun r hr => decay r ⟨hr.1,hr.2.trans win⟩) p i j
+
+example (K : ComplexSlots J 2) {G : ℝ} (p : 0≤G)
+    (op : ∀ z : J → ℂ,(∑ y,‖∑ x,z x*K ![x,y]‖^2)≤G^2*∑ x,‖z x‖^2) :
+    Real.sqrt (∑ v,‖K v‖^2)/Real.sqrt V≤Real.sqrt 2*G :=
+  quadratic_matrix_size K p op
+
+example (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (K : ComplexSlots J 2) :
+    layerPred j+1=2*j+2 ∧
+    layerY U R w K (j+1)=
+      ∫ t in Icc (0:ℝ) (R j),w j t • NormedSpace.exp
+        (t • harmonicOperator U (layerPred (j+1)))
+        (complexRaise U⁻¹ (layerY U R w K j)) :=
+  ⟨layer_degree j,layer_recursion U R w K j⟩
+
+example {D c : ℝ} (control : LayerControl U D c) (K : ComplexSlots J 2) (hj : 0<j)
+    (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (dur : ∀ i<j,1≤R i)
+    (mem : ∀ i<j,MemLp (w i) 2 (volume.restrict (Icc (0:ℝ) (R i))))
+    (unit : ∀ i<j,∀ᵐ t ∂volume.restrict (Icc (0:ℝ) (R i)),‖w i t‖≤1)
+    (win : (∑ i ∈ Finset.range j,R i)≤D) :
+    let m := ∏ i ∈ Finset.range j,Real.sqrt (R i)
+    let r := ((Finset.range j).image R).min'
+      ((Finset.nonempty_range_iff.mpr hj.ne').image R)
+    layerSize (layerY U R w K j)+layerSize (complexRaise U⁻¹ (layerY U R w K j))≤
+      Real.exp (c*((j:ℝ)+1)^6)*m*layerSize K ∧
+    ∀ h ∈ Icc (0:ℝ) (D-∑ i ∈ Finset.range j,R i),
+      pairAtTime U h (layerY U R w K j)≤
+        13*Real.exp (c*((j:ℝ)+1)^6)*m/Real.sqrt r*layerSize K :=
+  minimum_windows control K hj dur mem unit win
+
+example {D c C r : ℝ} (hn : 0<n) (control : LayerControl U D c) (K : ComplexSlots J 2)
+    (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (hj : 0<j) (hr : 0<r)
+    (windows : layerWindows R w r j) (win : (∑ i ∈ Finset.range j,R i)≤D)
+    (hc : fullGradeExponent ν g≤C) (small : ε*Real.exp (C*((2:ℝ)*j+3)^4)≤1/10) :
+    let S := symmetricTensors J (layerPred j+1)
+    ∃ (Y : S) (O : S →ₗ[ℂ] (Phase n M → ℂ)) (u : Phase n M → ℂ),
+      Y.val=layerY U R w K j ∧ IsGibbsGrade U (gibbs n M ν g ε) (complexRaise U⁻¹ Y.val) u ∧
+      Real.sqrt (testPower ν g ε (equilibriumAction ν g ε (O Y)-
+        O (harmonicTensor U Y)-(ε:ℂ) • u))≤
+        Real.exp (C*((2:ℝ)*j+3)^4)*
+          (layerFactor c j*laterProduct R j*layerSize K)*ε*
+          ((if j=1 then markIntegral (R 0) (w 0)
+            else markIntegral (R 0) (w 0)+timeSize (R 0) (w 0)/Real.sqrt r)+
+            ε*timeSize (R 0) (w 0)) := by
+  obtain ⟨Y,O,_,_,eq,_,u,⟨p,_,b⟩,_⟩ :=
+    layer_grade_error hν hg he hs hn control K hj hr windows win hc small
+  exact ⟨Y,O,u,eq,by rw [eq]; exact p,b⟩
+end
+
+example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+    ∃ E c : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<c ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (he : 0≤ε),ε≤E → ∀ hs : 3*ε<ν^4,
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
+      ∀ (K : ComplexSlots (SlabCoord (Site n M)) 2) (j : ℕ) (R : ℕ → ℝ)
+        (w : ℝ → ℂ) (ξ : ℝ),0<j → 0<R 0 → R 0≤B*n →
+        (∑ i ∈ (Finset.range j).erase 0,R i)≤n →
+        (∀ i ∈ Set.Ico 1 j,1≤R i) → AntitoneOn R (Set.Ico 1 j) →
+        MemLp w 2 (volume.restrict (Icc (0:ℝ) (R 0))) →
+        let Y := layerY U R (paperWeights R w ξ) K j
+        let P := laterProduct R j
+        let a := ∫ t in Icc (0:ℝ) (R 0),‖w t‖*(1+t)^(-((14:ℝ)/13))
+        let d := Real.sqrt (∫ t in Icc (0:ℝ) (R 0),‖w t‖^2)
+        layerSize Y+layerSize (complexRaise U⁻¹ Y)≤
+          Real.exp (c*((j:ℝ)+1)^6)*(P*(d*layerSize K)) ∧
+        ∀ h ∈ Icc (0:ℝ) ((B+1)*n-∑ i ∈ Finset.range j,R i),
+          pairAtTime U h Y≤Real.exp (c*((j:ℝ)+1)^6)*
+            (P*((if j=1 then a else a+d/Real.sqrt (R (j-1)))*layerSize K)) :=
+  macro_layer_estimate hν hb ha

@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 已按上述预算验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。下文末节给出 (177)、(183) 两条标记腿都来自旧层时的[单项时间界](SlabHeat3D/UniformInheritedRead.lean)。碰到新腿的情形、完整迭代和穿越极限仍待完成。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。末节列出原物理测试和 (178)、(184) 尚缺的接合。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -871,7 +871,77 @@ $C(1/\nu^2)^2(1+|s-t|)^{-7/6}$ 控制。
 若 $|w|\le1$ 几乎处处，则归一化读取至多 $L_0\sqrt R\,H$。
 允许对升阶单项及其标记一起作任意置换。
 
-**尚缺。** 上式仅处理未平均升阶的一项和指定旧腿。要取完整最大值，还需任意标记布局的分类、
-至少一条新腿时的衰减与行堆叠估计，并接入首层 $W_F$。还须接合全张量范数、
-真实升阶的负号、次数因子及对称平均，按层归纳 (177)、(183)，保留 R21 的逐层常数。
-增长阶尾、穿越极限及空间镜像相容性继续开放。
+上式只处理指定旧腿。下节将它与碰到新腿的情形合并，再按原文迭代。
+
+## 新腿、升阶平均与任意层的 (177)、(183)
+
+**原文与记号。** 依次使用 [R10 (83)](../ROUND10_LONG_STATIC.md#L25-L30)、
+[R20 (177)](../ROUND20_TRUE_ENDPOINT.md#L69-L98) 和
+[R21 (183)](../ROUND21_MACRO_DENSITY.md#L50-L65)。
+在 [LayerSequence](SlabHeat3D/LayerSequence.lean) 中，数组从零开始，R 0 是纸面的首段。
+$Y_0=K$ 是二次系数，$X_1=\mathsf R_2 K$，第 $l$ 次时间积分给 $Y_l$，
+$X_{l+1}=\mathsf R_{2l+2}Y_l$。已核对指数中的生成元、次数 $2l+2$ 及下一次升阶。
+下文 $|K|_V=\|K\|_{\rm HS}/\sqrt V$ 不含阶乘。首层的一条旧腿来自二次输入的动量切片。
+
+### (83) 在 (177) 中用到的读数
+
+对出生点 $i$ 和读取点 $j$，记 $u=t+h$。[新腿矩阵元](SlabHeat3D/NewLegCovariance.lean)
+正是 $a_j^TS(u)^Ta_i$ 或 $b_j^TS(u)^Ta_i$。前者用 (26)。
+后者取 $f(s)=a_j^TS(u-s)^Ta_i$ 在 $s=0$ 的导数。
+[后向导数](SlabHeat3D/BackwardRowBound.lean)逐次把负漂移作用于读取行，
+第一次给 $b_j$，因为 $Ca_j=-b_j$。这对应原文 $E^{qp}=-H'(u)$。
+对 $0\le s\le u$，第十三次导数由能量漂移界的十三次方乘 $1/\nu^2$ 控制。
+这里只调用 (83) 的动量列，未另证该式物理坐标下所有位置列的界。
+
+按原节点取 $\delta=(1+u)^{-7/78}$。当 $u\ge24$，$0\le j\le12$ 时的所有采样时差
+$u-j\delta$ 都在 $[0,u]$，且 $1+u-j\delta\ge(1+u)/2$。
+[固定 Vandermonde 逆](SlabHeat3D/BackwardNodes.lean)提取十二次 Taylor 多项式的线性系数。
+[余项](SlabHeat3D/NodeRemainder.lean)除以步长后至多为常数乘 $\delta^{12}$。
+[步长平衡](SlabHeat3D/MarkedTimeScale.lean)精确给出
+\[
+ \delta^{12}=\delta^{-1}(1+u)^{-7/6}=d(u)=(1+u)^{-14/13}.
+\]
+小时间直接用一次导数的统一界。常数只依赖固定参数和 (26) 的常数。
+
+### 任意标记和对称升阶
+
+- [坐标选择](SlabHeat3D/FreshCoordinates.lean)在标记碰到新腿时取一条已标记新腿及一条未标记新腿。余下坐标的[单射](SlabHeat3D/FreshRemainder.lean)保留第三条新腿和所有旧腿。另一条标记可来自其中任一处。
+- [逐项恒等式](SlabHeat3D/NewTripleRead.lean)把出生点 $i$ 留到自由新腿的求和。该求和与另一标记在 $j$ 上的平方和分别用[传播行矩阵界](SlabHeat3D/ReadingFrame.lean)。已标记新腿贡献 $C d(t+h)$，未读旧腿收缩。[绝对时间积分](SlabHeat3D/FreshTimeCost.lean)因而只付 $\int |w|d$。模至多一时这项至多 13。
+- [旧腿重排](SlabHeat3D/MatchOldLayout.lean)证明未碰到新腿的每种布局都可调用上一节的时间平方界。[两种情形](SlabHeat3D/BothMarkedCases.lean)取最大，覆盖全部位置、动量及交换标记。首层只有一条旧腿，所以始终可用第一种界。
+- [真实升阶](SlabHeat3D/RaiseAverage.lean)精确等于对输入先平均、插入三腿、对输出再平均并乘负的输入次数。两次平均对[两腿最大值](SlabHeat3D/AverageReading.lean)和完整范数均收缩，且[与时间积分交换](SlabHeat3D/AverageLayer.lean)。[全张量平方界](SlabHeat3D/FullTripleIntegral.lean)再用 (167)，这次所有旧腿都留在自由标签内。
+
+设前层系数为 $Y$、次数为 $j$，其剩余窗读取界为 $H$。
+[完整单层估计](SlabHeat3D/RaisedPair.lean)与[全范数界](SlabHeat3D/LayerSize.lean)
+对本层 $Y'$ 给出
+\[
+ |Y'|_V\le j C_3\|w\|_2 |Y|_V,\qquad
+ p_2(Y';h)\le j\max\left\{C_f\!\int |w|d\,|Y|_V,\ C_3\sqrt R\,H\right\}
+\]
+（第二式的后续层取 $|w|\le1$）。下一次直接升阶的范数也有当前次数乘固定常数的界。
+这些常数都在板尺寸、次数和时间序列之前选取。
+
+### 逐层预算与代回真实分阶
+
+[联合归纳](SlabHeat3D/AllLayerBudget.lean)允许 $r>0$ 是后续各段长度的任一下界，
+首段仅要求平方可积。读取时间始终满足 $0\le h\le D_0-\sum_{b\le l}R_b$。
+新腿项用 $D\le\sqrt{R_l}\max(A,D/\sqrt r)$，旧腿项继承前层的实际界。
+[逐层常数](SlabHeat3D/LayerBudget.lean)用 $\exp((L+6)l^2)$ 支付各次升阶，
+其中 $L$ 汇总单层常数。加上 $X_{l+1}$ 后可按 R21 取 $C_l=\exp(c(l+1)^6)$。
+[原板统一量词](SlabHeat3D/LayerConclusion.lean)来自 (26)，保留 $g=1$、$n\le A_{\rm aspect}M$、
+非负小耦合及固定倍数的穿越时间。以下结论都允许层数随尺寸变化。
+
+- [R20 (177)](SlabHeat3D/MinimumWindows.lean)取全部时长的实际最小值，首段也用单位模上界。已得 $|Y_l|_V+|X_{l+1}|_V\le C_l M(l)|K|_V$，读取至多 $13 C_l M(l)|K|_V/\sqrt{r(l)}$。这里 $M(l)=\prod_{b\le l}\sqrt{R_b}$。
+- [R21 (183)](SlabHeat3D/MacroLayerEstimate.lean)取 $r=R_l$，使用[原三角权和相位](SlabHeat3D/TriangularLayerWeights.lean)。首段不超过 $Bn$，其余非增时长至少为一且总和不超过 $n$。全范数和至多 $C_lP_lD|K|_V$。读取首层至多 $C_1 A|K|_V$，以后至多 $C_lP_l(A+D/\sqrt{R_l})|K|_V$。这里 $P_l$ 略去首段，$A,D$ 保留原时间权且与相位无关。
+- [代回 (176)](SlabHeat3D/LayerGradeError.lean)验证每层 $Y_l$ 对称，下一真实正交观测量的首项恰为同一 $X_{l+1}$。在 $n>0$ 且 $\epsilon\exp(C(2l+3)^4)\le1/10$ 和原指数下界成立时，真实生成元减去谐项与真实升阶项的归一化平方积分开方至多
+\[
+ e^{C(2l+3)^4}C_l P_l |K|_V\,\epsilon
+ \left(G_l+\epsilon D\right),
+ \qquad G_1=A,\qquad G_l=A+D/\sqrt r\quad(l\ge2).
+\]
+这里按本层最高次数 $2l+2$ 调用 Gram 估计。系数迭代本身只需 (26) 的耦合范围，代回真实分阶才用增长阶小量条件。
+
+**尚缺的物理依赖。** [二次矩阵输入](SlabHeat3D/QuadraticLayerInput.lean)已经证明算子范数至多 $G$ 时 $|K|_V\le\sqrt2 G$。
+仍需对 [R13 (110)–(111)](../ROUND13_WEAK_TRANSPORT.md#L17-L28) 的具体测试识别能量系数、谐 Wick 四次输入及统一矩阵界。
+[R20 (178)](../ROUND20_TRUE_ENDPOINT.md#L100-L119) 的三角积分分部、真实源配对和两个端点仍待接合。
+末端须先保留频率权和相位再消去，不能提前取范数。
+[R21 (184)](../ROUND21_MACRO_DENSITY.md#L66-L81) 的求和、实际选层和末端、空间镜像及穿越极限仍未完成。
