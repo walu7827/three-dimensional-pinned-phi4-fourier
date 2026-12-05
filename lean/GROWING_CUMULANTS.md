@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。现已核对原包络的归一化、[体内向量比较](SlabHeat3D/PhysicalEnvelope.lean)及[固定法向平移](SlabHeat3D/NormalTranslation.lean)。仍缺完整符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。现已核对原包络的归一化、[体内向量比较](SlabHeat3D/PhysicalEnvelope.lean)及[固定法向平移](SlabHeat3D/NormalTranslation.lean)。已证[固定矩阵三角多项式的作用](SlabHeat3D/PolynomialPacketAction.lean)和两极化求和的逐点计算。仍缺端面传播、单元积分、完整符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1364,3 +1364,27 @@ $$
    $h$ 固定，$k_{1,n}$ 可随板变化。
 
 还须处理输出位置、横向字符和两支矩阵，按原文对固定三角多项式取极限。R6 的端面传播、(50) 和 (51) 的 HS 逼近，以及 R12 投影后的符号识别和 $L^2$ 延拓尚未验证。
+
+## R6 固定多项式的波包作用
+
+对应 [R6 第三节 (50)–(51)](../ROUND6_FIRST_COLLISION.md#L77-L102) 和 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L102-L108)。本步先固定整个多项式 $P$。用 $N=n+1$，令 $b_n/n\to X\in(0,1)$，法向载波 $k_1$ 固定，两横向网格的角坐标趋于 $k_2,k_3$。
+
+[矩阵的每一项](SlabHeat3D/SlabPolynomial.lean)由一个输入分量 $j$、输出分量 $i$、三维整数偏移 $h$ 和位置系数 $a$ 给出。允许同一偏移重复出现。符号是 $a(X)e^{ih\cdot k}E_{ij}$，对应板上输出为
+$$
+ a(r/N)v_j(r+h_1,\alpha+(h_2,h_3))
+$$
+放在第 $i$ 分量，三坐标均作周期加法。位置三角字符由 $a(X)=c e^{2\pi i dX}$ 代入，本步只用其连续性。全过程允许任意有限项和全部四种矩阵元。
+
+- [位置局域](SlabHeat3D/PacketConcentration.lean)用原卷绕误差和远处样本平方和界，得到任意固定中心邻域外质量趋零。[输出位置系数](SlabHeat3D/PacketPosition.lean)在邻域内用连续性，在外用有界性，故可换为 $a(X)$。
+- [两维横向平移](SlabHeat3D/TransverseTranslation.lean)在原合成平面波上精确给出正号字符。先在实际网格取值，再令角坐标收敛。和[法向平移及位置系数](SlabHeat3D/PacketShiftCoefficient.lean)合并，得到[单项向量误差](SlabHeat3D/ModePacketAction.lean)。
+- [完整有限和](SlabHeat3D/PolynomialPacketAction.lean)满足 $\|\operatorname{Op}_n(P)V_{n,s}-\psi_n P(X,k)e_s\|_2\to0$。这里 $V_{n,s}=\psi_n e_s$ 是原周期帧，$\psi_n$ 包含归一法向包、载波和归一横波。周期平移是置换，分量选择不增加范数，故[整矩阵算子界](SlabHeat3D/SlabPolynomialBound.lean)的常数 $C_P$ 可先于两个尺寸选定。
+- [两极化求和](SlabHeat3D/PolarSymbolMass.lean)给出 $\sum_s\|D e_s\|^2=\sum_{ij}|D_{ij}|^2$。取 $D=P(X,k)$ 即得 [R12 所需的多项式逐点平方极限](SlabHeat3D/PacketSymbolLimit.lean)，这一步不依赖 (50)。
+- 对 $L_n$，由 (44) 已证的 $1/2$ 算子界，原包换成帧向量对 (50) 残差的影响至多是 $(1/2+|f_s|)$ 乘以去掉整体相位后的向量误差。因此**若原向量满足 (50)**，就有[逐点差值极限](SlabHeat3D/FacePolynomialError.lean)
+  $$
+  \sum_s\|(L_n-\operatorname{Op}_n(P))V_{n,s}\|^2
+  \longrightarrow\sum_{ij}|(L(X,k)-P(X,k))_{ij}|^2,\qquad
+  L=\sum_s f_s e_s e_s^* .
+  $$
+  左端对每个单位帧由 $2(1/2+C_P)^2$ 支配，支配界本身无需 (50)，也不排除墙边或掠射。该结论已在真实双面能量 Hessian 上核对，频率可代入 $\lambda/t$。
+
+还须按 $V=NM^2$ 将求和改写为单元积分，处理零测例外并取极限。传播 (50)、随多项式逼近的误差控制和 R12 的 HS 内积识别均有独立证明义务。

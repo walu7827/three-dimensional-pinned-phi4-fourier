@@ -130,3 +130,4 @@ import SlabHeat3D.HarmonicFourthInput
 import SlabHeat3D.IntegratedSixthProjection
 import SlabHeat3D.PacketDensityInput
 import SlabHeat3D.PhysicalEnvelope
+import SlabHeat3D.FacePolynomialError

@@ -3963,3 +3963,79 @@ example {ν B A H L G : ℝ} (hν : 0<ν) (hp : 0<B) (ha : 0≤A) (lp : 0≤L)
   filter_upwards [t,wrapped_unit g hg] with n a u
   exact ⟨a.1,fun M _ x c => a.2 M x c _ u⟩
 end
+
+section
+open Filter Finset Fin.CommRing PacketTopology
+open scoped SchwartzMap Topology Real ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ι : Type*} [Fintype ι]
+local notation "J" => SlabCoord (Site n M)
+
+-- Position is evaluated on the output row. All three lattice shifts are positive.
+example (i j : Bool) (d h l r : ℤ) (c : ℂ) (v : J → ℂ) (a : J) :
+    let t : SlabMode := ⟨i,j,h,l,r,fun x => c*fourier d (unitAngle x),by fun_prop⟩
+    (∑ b,modeMatrix t a b*v b)=if packetMomentum a=i then
+      c*fourier d (unitAngle (((packetSite a).1.val:ℝ)/((n:ℝ)+1)))*
+      v (energyIndex j (packetSite a+((h:Fin (n+1)),(l:ZMod M),(r:ZMod M)))) else 0 := by
+  intro t
+  exact mode_matrix_action t v a
+
+example (p a : Face M) (h l : ℤ) :
+    transverseWave p (a+((h:ZMod M),(l:ZMod M)))=
+      (fourier h (unitAngle ((p.1.val:ℝ)/M))*fourier l (unitAngle ((p.2.val:ℝ)/M)))*
+        transverseWave p a :=
+  transverse_translation p a h l
+
+example (P : ι → SlabMode) :
+    ∃ C : ℝ,0≤C ∧ ∀ n M : ℕ,∀ [NeZero M],∀ v : SlabCoord (Site n M) → ℂ,
+      cLength (fun i => ∑ j,slabQuantize P i j*v j)≤C*cLength v :=
+  slab_quantize_bound P
+
+variable (g : 𝓢(ℝ, ℂ)) {b : ∀ n,Fin (n+1)} {X : ℝ}
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {p : ∀ n,Face (m n)} {y z : WaveCircle}
+variable (hg : (∫ x,‖g x‖^2)=1) (hx : X ∈ Ioo (0:ℝ) 1)
+    (hb : Tendsto (fun n : ℕ => ((b n).val:ℝ)/(n:ℝ)) atTop (𝓝 X))
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+
+example (s : Bool) (k : WaveCircle) (P : ι → SlabMode) :
+    Tendsto (fun n => cLength (fun a =>
+      (∑ j,slabQuantize P a j*slabPacket (wrappedWindow g n) ((b n,p n,s),k) j)-
+      normalPacket (wrappedWindow g n) (b n) k (packetSite a).1*
+      transverseWave (p n) (packetSite a).2*
+      (∑ j,slabSymbol P (X,k,y,z) (packetMomentum a) j*energyPolar s j)))
+      atTop (𝓝 0) :=
+  polynomial_packet_limit g hg hx hb hy hz s k P
+
+example (k : WaveCircle) (P : ι → SlabMode) :
+    Tendsto (fun n => ∑ s,cMass (fun a =>
+      packetRow (wrappedWindow g n) (slabQuantize P a) ((b n,p n,s),k)))
+      atTop (𝓝 (∑ i,∑ j,‖slabSymbol P (X,k,y,z) i j‖^2)) :=
+  polynomial_packet_mass_limit g hg hx hb hy hz k P
+
+-- Use the actual two-face energy Hessian of (44) and the unwrapped
+-- initial vector in (50). The latter propagation limit is still an input.
+variable {ν A H : ℝ} (hν : 0<ν) (x : ∀ n,InputBoard ν A H n (m n)) (ξ : ℕ → ℝ)
+local notation "F" => (fun t : ℕ => faceHessian
+  (hartreeEnergyRoot t (m t) hν (by norm_num : (0:ℝ)≤1) (InputBoard.he (x t)) (InputBoard.hs (x t))) (ξ t))
+
+example (k : ℝ) (P : ι → SlabMode) (f : Bool → ℂ)
+    (h50 : ∀ s,Tendsto (fun n => cLength (fun i =>
+      (∑ j,F n i j*initialSlabPacket g (b n) (p n) s k j)-
+      f s*initialSlabPacket g (b n) (p n) s k i)) atTop (𝓝 0)) :
+    Tendsto (fun n => ∑ s,cMass (fun a => packetRow (wrappedWindow g n)
+      (fun j => F n a j-slabQuantize P a j) ((b n,p n,s),(k:WaveCircle))))
+      atTop (𝓝 (∑ i,∑ j,‖(∑ s,f s*energyPolar s i*conj (energyPolar s j))-
+        slabSymbol P (X,(k:WaveCircle),y,z) i j‖^2)) := by
+  apply face_polynomial_error_limit g hg hx hb hy hz k P f (A:=F) _ h50
+  exact Eventually.of_forall fun n =>
+    face_hessian_bound hν (by norm_num : (0:ℝ)≤1) (x n).he (x n).hs (ξ n)
+
+example (P : ι → SlabMode) :
+    ∃ C : ℝ,∀ᶠ n in atTop,∀ b : Fin (n+1),∀ p : Face (m n),∀ k : WaveCircle,
+      (∑ s,cMass (fun a => packetRow (wrappedWindow g n)
+        (fun j => F n a j-slabQuantize P a j) ((b,p,s),k)))≤C := by
+  obtain ⟨C,h⟩ := face_polynomial_domination P
+  refine ⟨C,?_⟩
+  filter_upwards [wrapped_unit g hg] with n hn
+  exact h n (m n) _ hn _ (face_hessian_bound hν (by norm_num : (0:ℝ)≤1) (x n).he (x n).hs (ξ n))
+end
