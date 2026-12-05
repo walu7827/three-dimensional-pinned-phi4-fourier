@@ -1646,4 +1646,36 @@ $$
  \lim_{j\to\infty}\limsup_n V^{-1/2}
  \|L_n(\lambda/t)-\operatorname{Op}_n(P_j)\|_{\rm HS}=0.
 $$
-[物理命题检查](PhysicalStatementChecks.lean)展开了极化矩阵、记录时间和双重极限。另已证明 $\|P_j(x)v\|_2\le2\|v\|_2$，供 (51) 后调用。仍须按原文用滑动区间控制 $\operatorname{Op}_n(P_j)$，再处理刚度平方根和 (52) 的矩阵乘积。
+[物理命题检查](PhysicalStatementChecks.lean)展开了极化矩阵、记录时间和双重极限。另已证明 $\|P_j(x)v\|_2\le2\|v\|_2$，供 (51) 后调用。下一节给出板上算子范数界。刚度平方根和 (52) 的矩阵乘积仍待处理。
+
+## R6 滑动区间与量化算子
+
+[R6 第三节](../ROUND6_FIRST_COLLISION.md#L101-L109)在 (51) 之后需要控制两条长外腿同时出现时的乘积。固定 $P_j$，令 $N=n+1$，$1\le L\le N$。对每个起点 $b$ 取
+$$
+ w_b(r)=L^{-1/2}{\bf1}_{(r-b)\bmod N<L}.
+$$
+[周期计数](SlabHeat3D/SlidingCount.lean)从单步的两个端点出发，对有符号的整数平移求和。[平方和](SlabHeat3D/SlidingPartition.lean)满足
+$$
+ \sum_b|w_b(r)|^2=1,\qquad
+ \sum_b|w_b(r)-w_b(r+h)|^2\le 2|h|/L.
+$$
+
+**冻结后的主项。** 在 $b/N$ 冻结位置系数，以局部化输入 $w_bv$ 作常系数卷积。[三维周期字符](SlabHeat3D/SlabCharacters.lean)把正向平移变成 (51) 的正号乘子。[离散 Fourier 能量](SlabHeat3D/SlabGridEnergy.lean)在输入和输出两侧都带体积因子 $V=NM^2$。[逐个频率作用于两个极化组成的向量](SlabHeat3D/FrozenSlab.lean)，再对频率和区间起点求平方和，主项的范数至多为 $\sup_x\|P_j(x)\|\|v\|$。
+
+**误差。** 对一个位置系数 $a(X)=c e^{2\pi i p X}$、法向步长 $h$ 的平移，[精确差项](SlabHeat3D/SlidingError.lean)的系数是
+$$
+ w_b(r)(a(r/N)-a(b/N))+a(b/N)(w_b(r)-w_b(r+h)).
+$$
+第一项在窗口内使用[周期字符的相位差](SlabHeat3D/SlidingRows.lean)，跨缝时仍只走小于 $L$ 的正向距离。第二项用上述交换子界。[对起点和原板坐标同时求平方和](SlabHeat3D/SlidingEnergy.lean)，再用三角不等式[合并有限个平移](SlabHeat3D/SlidingQuantization.lean)，得到
+$$
+ \|\operatorname{Op}_n(P_j)\|\le\sup_x\|P_j(x)\|
+ +\sum_{i\in P_j}|c_i|
+ \left(2\pi |p_i|L/N+\sqrt{2|h_i|/L}\right).
+$$
+这里 $i$ 遍历有重数的全部矩阵模式。[取 $L=\lfloor\sqrt N\rfloor$](SlabHeat3D/SlidingScale.lean)，两类误差对固定 $j$ 同时消失。该选择只用于实现原文的 $L\to\infty,\ L/N\to0$。
+
+**代回原式。** 使用[欧氏算子范数](SlabHeat3D/SlabOperatorNorm.lean)和[收敛的上界](SlabHeat3D/QuantizedLimit.lean)，对 (51) 的同一族多项式已验证
+$$
+ \limsup_n\|\operatorname{Op}_n(P_j)\|\le\sup_x\|P_j(x)\|\le2.
+$$
+[原板定理](SlabHeat3D/PhysicalQuantizedBound.lean)还给出逐向量形式。任取 $C>2$，对每个固定 $j$，充分大尺寸时该 $C$ 可用于所有输入。尺寸阈值可以依赖 $j$。[物理命题检查](PhysicalStatementChecks.lean)核对了这一顺序。后续须证明 $D_H$ 的归一化 HS 替换，再将这些界代入 [R5 的乘积估计](../ROUND5_SIGNED_PAIR.md#L65-L70)和 R6 (52)。

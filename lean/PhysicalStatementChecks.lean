@@ -4684,3 +4684,39 @@ example (hm : Tendsto m atTop atTop) (l q : ℝ) :
   simp only [div_div_eq_mul_div]
   exact physical_face_hs_approximation hν he hs scale hm l q
 end
+
+section
+open Filter Fin.CommRing SlabHeat3D.PacketTopology
+open scoped Topology Real
+
+-- The periodic seam is included for both signs of the integer shift.
+example {n L : ℕ} (p : 0<L) (h : L≤n+1) (r : Fin (n+1)) (k : ℤ) :
+    (∑ b,‖slideWeight L b r‖^2)=1 ∧
+    (∑ b,‖slideWeight L b r-slideWeight L b (r+(k:Fin (n+1)))‖^2)≤2*|(k:ℝ)|/L :=
+  ⟨slide_partition p h r,slide_commutator p h r k⟩
+
+-- With counting measure on the physical energy coordinates the exact
+-- Fourier mass factor must be the volume, including the end row.
+example {n M : ℕ} [NeZero M] (v : SlabCoord (Site n M) → ℂ) :
+    ∑ k,∑ i,‖gridPair v k i‖^2=((n:ℝ)+1)*(M:ℝ)^2*(∑ a,‖v a‖^2) :=
+  grid_pair_energy v
+
+variable {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)]
+include hν
+
+-- Use the matrix of (51) itself in the Euclidean operator norm.
+example (j : ℕ) :
+    let P := faceFejer ν ℓ l q j
+    limsup (fun n =>
+      ‖(Matrix.toEuclideanLin (slabQuantize (n:=n) (M:=m n) P :
+        Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ)).toContinuousLinearMap‖)
+      atTop≤(⨆ x,‖energyOp (slabSymbol P x)‖) ∧
+      (⨆ x,‖energyOp (slabSymbol P x)‖)≤2 :=
+  physical_quantized_bound hν ℓ l q j m
+
+-- A common constant for the products in (52), with the size threshold
+-- inside the quantifier over j.
+example : ∃ C : ℝ,∀ j,∀ᶠ n in atTop,∀ v : SlabCoord (Site n (m n)) → ℂ,
+    cLength (fun a => ∑ b,slabQuantize (faceFejer ν ℓ l q j) a b*v b)≤C*cLength v :=
+  ⟨3,fun j => physical_quantized_eventually hν ℓ l q j m (by norm_num)⟩
+end

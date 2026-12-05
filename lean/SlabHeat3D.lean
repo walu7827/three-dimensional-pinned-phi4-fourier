@@ -143,3 +143,4 @@ import SlabHeat3D.PhysicalRoundTrip
 import SlabHeat3D.PhysicalImpact
 import SlabHeat3D.PhysicalFacePolynomial
 import SlabHeat3D.PhysicalFaceHS
+import SlabHeat3D.PhysicalQuantizedBound
