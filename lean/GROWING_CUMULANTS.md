@@ -2561,4 +2561,26 @@ $$
 $$
 尺寸阈值可依赖截断。[物理命题检查](PhysicalStatementChecks.lean)展开原始两种输入、时间区间、反转、体积和相位。
 
-**尚缺。** 对固定 $\eta$，可复用[端面](SlabHeat3D/SourceFaceFrame.lean)和[一般测试](SlabHeat3D/SmoothBulkHS.lean)在 $\eta/n$ 的矩阵比较。[短时协方差](SlabHeat3D/ShortComparison.lean)和[普通矩阵乘积的 HS 估计](SlabHeat3D/ProductDistance.lean)已有，仍需对接到这里的逐元积和自由行。按 [R9 第三节](../ROUND9_SECOND_COLLISION.md#L58-L76) 将 (113) 的归一化 HS 逼近传过短时收缩，冻结后接 (77)–(80)。$-A_3 f$、非对角极化、撤近似及镜像消去仍待证。完整 (115) 尚未闭合。
+此处留下的短时行替换见下节。
+
+## R13 固定短时的周期板逼近
+
+**① 本轮改变了 [R13 (115) 第二项](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 中代入 (113) 的一步。** 延用上节的 $L$ 表示短时截断，写 $T=Bn$，端面取相应的原穿越倍数。固定 $\eta,L$，令 $s=\min(L,T)$，$V=(n+1)M^2$。记 $A$ 为两种原输入之一，$D_j$ 为该输入在 (113) 中同一个 Fejér 多项式的板量子化。令
+$$
+ X_n=\int_0^s e^{i\eta u/n}K_A(u)\,du,\qquad
+ Y_{jn}=\int_0^s K^{\rm per}_{D_j}(u)\,du.
+$$
+这里周期板与原板尺寸相同。[端面定理](SlabHeat3D/FacePeriodicReturn.lean)和[一般测试定理](SlabHeat3D/PacketPeriodicReturn.lean)均已证明，对每个 $r>0$，充分大 $j$ 下，对充分大 $n$ 同时有
+$$
+ V^{-1/2}\|X_n-Y_{jn}\|_{\rm HS}<r,\qquad
+ \left|[\mathcal W_2(X_n),S_\eta]-[\mathcal W_2(Y_{jn}),S_\eta]\right|<r.
+$$
+尺寸阈值可以依赖 $j$。两侧使用同一个原板 Wick 映射和真实 Gibbs，$S_\eta$ 保留 $T$ 与 $\eta/n$。[原式检查](PhysicalStatementChecks.lean)展开体积、动量反转、源和两类输入。小耦合条件由尺度极限在尾部推出，有限前缀对原序列没有新增限制。
+
+**[R9 第三节](../ROUND9_SECOND_COLLISION.md#L65-L76) 的逐腿替换。** 只取这里需要的二次输出。[矩形行矩阵](SlabHeat3D/ShortRowGap.lean)统一除以 $\sqrt V$，包括位置子块和动量子块。对[收缩](SlabHeat3D/ShortRowJoin.lean)及[逐元积](SlabHeat3D/ShortRowProduct.lean)，若两组行的算子界为 $K,L'$、误差为 $e,f$，则误差至多 $L'e+Kf$。这是将差分放在一条腿上，其余腿沿用算子界。[对称化](SlabHeat3D/ShortRowSymmetric.lean)和[三项收缩](SlabHeat3D/ShortOutputRows.lean)保留 $18,36,18$ 与所有自由行。
+
+[原板恒等式](SlabHeat3D/ShortNativeBoard.lean)把传播写成[同一行公式](SlabHeat3D/ShortBoardRows.lean)。设 $D$ 是能量坐标矩阵，$C(u)$ 是两时矩阵，取 $C(u)D,C(0)D$ 的位置行和 $AD(C(u)D)$ 的动量行。[周期替换](SlabHeat3D/ShortPeriodicGap.lean)仅将 $D,C$ 换成裸周期版本。固定 $j$ 时，坐标和传播误差随尺寸消失。关键是先估计[输入差](SlabHeat3D/ShortInputRows.lean)，它只出现在一个动量行，故该项的系数与 $j$ 无关。
+
+[相位误差](SlabHeat3D/ShortPhaseRows.lean)在短区间付 $|\eta|L/n$。[积分估计](SlabHeat3D/ShortIntegratedGap.lean)保留同一体积。[真实源估计](SlabHeat3D/ShortReadHS.lean)用中心化及 (102)–(103) 将 HS 误差传给配对。[合并](SlabHeat3D/ShortPeriodicRead.lean)后按[尺寸在先的次序](SlabHeat3D/ShortPeriodicLimit.lean)取极限。
+
+**仍缺。** $Y_{jn}$ 中的裸周期乘子还要换成有限平移，冻结慢位置并处理接缝。随后才能用 (77)–(80) 识别 $-A_3 f$。非对角极化、镜像消去、撤近似与频率积分尚待证明。上节对 $P-P_L$ 的积分控制只支付时间截断，不能直接用于这里的替换。②至⑥未变。

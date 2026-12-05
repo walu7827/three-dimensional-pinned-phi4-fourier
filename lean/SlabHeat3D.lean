@@ -182,3 +182,5 @@ import SlabHeat3D.FourthBlock
 import SlabHeat3D.FourthReduction
 import SlabHeat3D.FaceShortReturn
 import SlabHeat3D.PacketShortReturn
+import SlabHeat3D.FacePeriodicReturn
+import SlabHeat3D.PacketPeriodicReturn

@@ -6630,3 +6630,69 @@ example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
   exact h
 
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap
+set_option maxHeartbeats 800000
+
+-- R9 §3, in the native chart before any periodic approximation.
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (s : 3*ε<ν^4)
+    (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) (t : ℝ) :
+    let H := hartreeEnergyRoot n M hν zero_le_one he s
+    let D := complexChart H
+    let X := nativeTwoTime H (physicalHartree n M hν zero_le_one he s)⁻¹
+    fourthOutput H A t=returnProducts (fun i => (X t*D) (.inl i))
+      (fun i => (X 0*D) (.inl i)) (fun i => (A*(D*(X t*D))) (.inr i)) :=
+  short_native_board hν he s A t
+
+-- R13 (115). Check the two errors separately with the full physical clock,
+-- the volume in each norm, the native Wick map and the original time reversal.
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (r : ℝ) (rp : 0<r) :
+    ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let H := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+      let A := faceHessian H (η/n)
+      let D : Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ :=
+        slabQuantize (faceFejer ν ℓ η ℓ j)
+      let X := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput H A t a b
+      let Y := fun a b => ∫ t in Ioc 0 (min L (B*n)),periodicOutput ν D t a b
+      let V := ((n:ℝ)+1)*area (m n)
+      let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+      let μ := gibbs n (m n) ν 1 (ε n)
+      Real.sqrt ((∑ a,∑ b,‖X a b-Y a b‖^2)/V)<r ∧
+      ‖(∫ x,S x*cutReturn H A (min L (B*n)) 0 (η/n) (momentumReverse x) ∂μ)/(V:ℂ)-
+        (∫ x,S x*fourthWick H Y (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+  filter_upwards [face_periodic_return hν he scale hm hl hb p η r rp] with j q
+  filter_upwards [q] with n h
+  obtain ⟨s,u⟩ := h
+  exact ⟨s,max_lt_iff.mp u⟩
+
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    (r : ℝ) (rp : 0<r) :
+    ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let H := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+      let A := bulkHessian H (packetHessian (wrappedWindow g n) f) B (η/n)
+      let D : Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ :=
+        slabQuantize (bulkFejer ν B η f j)
+      let X := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput H A t a b
+      let Y := fun a b => ∫ t in Ioc 0 (min L (B*n)),periodicOutput ν D t a b
+      let V := ((n:ℝ)+1)*area (m n)
+      let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+      let μ := gibbs n (m n) ν 1 (ε n)
+      Real.sqrt ((∑ a,∑ b,‖X a b-Y a b‖^2)/V)<r ∧
+      ‖(∫ x,S x*cutReturn H A (min L (B*n)) 0 (η/n) (momentumReverse x) ∂μ)/(V:ℂ)-
+        (∫ x,S x*fourthWick H Y (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+  filter_upwards [packet_periodic_return hν he scale hm hb p η g hg f hf r rp] with j q
+  filter_upwards [q] with n h
+  obtain ⟨s,u⟩ := h
+  exact ⟨s,max_lt_iff.mp u⟩
+
+end
