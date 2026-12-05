@@ -1960,3 +1960,27 @@ $$
 \longrightarrow \int_0^1 \mathcal F_{\rm loc}(X;C,DLD)\,dX .
 $$
 这里 $\xi_n=\lambda\epsilon_n^2/\tau$，左侧正是 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L74-L80) 中按板体积归一的两项收缩。右侧 $C$ 是裸周期两时线的极限符号。[命题检查](PhysicalStatementChecks.lean) 展开有限板的 $6,18$ 两项及体积分母，并核对 $DLD$ 两侧的能量因子。板尺寸没有取子列。尚须按 (53) 化到零总动量面，核对两槽极化比、负号与配对系数，随后处理 (54) 和外层时钟积分到 (43)。
+
+## R6 四腿收缩
+
+[式 (53)](../ROUND6_FIRST_COLLISION.md#L111-L123) 需要 [式 (52)](SlabHeat3D/LocalRecordLimit.lean) 中两项收缩在**同一内部位置** $0<X<1$ 的值。记 $k_0,k_1,k_2$ 独立服从三向归一 Haar，$k_3=-(k_0+k_1+k_2)$，所有波数都在环面上。下式的 $dk$ 表示这三个自由波数的乘积测度。
+
+**从共同格距到零总波数。** [ClosedWaves](SlabHeat3D/ClosedWaves.lean) 用平移与反演不变性核对第四个波数也有归一 Haar 边际。对四个局部行符号 $a,b,c,d$，略去共同的 $X$，有
+$$
+ \sum_h a_h b_h c_h d_h
+ =\int a(k_0)b(k_1)c(k_2)d(k_3)\,dk .
+$$
+[ClosedCharacter](SlabHeat3D/ClosedCharacter.lean) 把第四个平移字符拆成前三个波数上同一格距字符的共轭乘积。[ClosedFinite](SlabHeat3D/ClosedFinite.lean) 用字符正交性逐项相加，允许多个平移项有同一格距。[ClosedLimit](SlabHeat3D/ClosedLimit.lean) 在左边用 (52) 的平方和连续性，在右边用四个边际和一致逐元界作支配收敛。[RecordRows](SlabHeat3D/RecordRows.lean) 在每个内部位置使用上节的光滑多项式与端面 Fejér 逼近。只需去掉零测的掠射波数。
+
+**两槽与符号。** [PairAverage](SlabHeat3D/PairAverage.lean) 在共同格距的和中平均两槽各自的换腿位置。相同位置有四种，不同位置有十二种。乘 $4!/4^2$ 后分别给出原来的 $6,18$。这样每一种位置选择都可用上面的同一个三重积分。
+
+[ImpactReversal](SlabHeat3D/ImpactReversal.lean) 直接核对反向波数下的碰壁序列，得到 $f_s(X,-k)=f_{-s}(X,k)$，包括掠射处的零约定。[SlotRead](SlabHeat3D/SlotRead.lean) 用 $L$ 的极化作用及 $D$ 与 $D^{-1}$ 的消去，得到原位移读取 $1/(\sqrt2\,\Omega)$。换腿时左槽多乘 $-is\Omega f_s$，右槽的 $\Theta$ 将共轭极化换回原极化，故右槽多乘 $-is\Omega f_{-s}$。右槽的记录相位保持原值。[PolarLine](SlabHeat3D/PolarLine.lean) 将两个读数同时代回原两时线。
+
+设 $\Phi_s=\sum_i s_i\Omega_i$，$D_\pm=\sum_i s_i\Omega_i f_{\pm s_i}(X,k_i)$。[FourPolarProduct](SlabHeat3D/FourPolarProduct.lean) 展开四条线的极化和。[SignedFourAverage](SlabHeat3D/SignedFourAverage.lean) 保留两个 $-i$ 的乘积以及四个 $1/2$，给出 $-4!/(4^2 2^4)=-3/32$。[FourWaveRegularity](SlabHeat3D/FourWaveRegularity.lean) 与 [FourIntegrable](SlabHeat3D/FourIntegrable.lean) 用正质量、紧性和非掠射处的连续性核对每个符号项可积。因此 [four_leg_formula](SlabHeat3D/FourLegFormula.lean) 在每个 $0<X<1$ 给出
+$$
+ \mathcal F_{\rm loc}(X)=-\frac3{32}\sum_{s\in\{\pm1\}^4}
+ \int e^{-iu\Phi_s}\frac{D_+D_-}{\prod_i\Omega_i^2}\,dk .
+$$
+[FourCosine](SlabHeat3D/FourCosine.lean) 同时翻转全部符号，使 $\Phi_s$ 变号且 $(D_+,D_-)$ 变为 $(-D_-,-D_+)$。故可将上式指数换为余弦，对复值记录也成立。
+
+**代回与边界。** [four_record_limit](SlabHeat3D/FourRecordLimit.lean) 将 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L74-L80) 中的原体积归一收缩送到上式余弦形式的 $X$ 积分，保留 (52) 的全部允许序列和固定的 $u,\lambda,\tau$。[物理命题检查](PhysicalStatementChecks.lean) 展开零总波数、两槽符号、分母、Haar 测度及有限板原和。这里没有取半轴时间积分。[原文下一段](../ROUND6_FIRST_COLLISION.md#L125-L134) 先对位置平均再用 (41) 的时间界，还要处理共振测度撤宽与临界集，才能识别 (54) 的预定形式。

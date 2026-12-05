@@ -5326,3 +5326,64 @@ example {ν u ℓ : ℝ} (p : 0<ν) (hu : 0≤u)
   rw [signed_contraction_formula] at r
   exact r
 end
+
+-- R6 (53). Expand both slots, the three Haar measures, the
+-- denominator and the sign in the physical formula.
+section
+open Filter PacketTopology
+open scoped Topology
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 800000
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+example (k : FreeWaves) :
+    closedWaves k=![k.1,k.2.1,k.2.2,-(k.1+(k.2.1+k.2.2))] ∧
+    (∑ i,closedWaves k i)=0 := ⟨rfl,closed_wave_sum k⟩
+
+example : Measure.map lastWave (waveLaw.prod (waveLaw.prod waveLaw))=waveLaw :=
+  last_wave_law.map_eq
+
+example (ν ℓ l τ X : ℝ) (k : SlabWave) (s : Bool) :
+    faceImpactSymbol ν ℓ l τ (X,-k) s=faceImpactSymbol ν ℓ l τ (X,k) (!s) :=
+  reverse_impact ν ℓ l τ (X,k) s
+
+example {ν X : ℝ} (p : 0<ν) (h : X ∈ Ioo (0:ℝ) 1) (u ℓ l τ : ℝ) :
+    localContraction (lineSymbol ν u) (physicalRecordSymbol ν ℓ l τ) X=
+    (-3/32:ℂ)*∑ s : Fin 4 → Bool,
+      ∫ k : FreeWaves,
+        let x := fun i => (X,closedWaves k i)
+        let ω := fun i => bareFrequency ν (x i)
+        let Dp := ∑ i,(waveSign (s i):ℂ)*ω i*faceImpactSymbol ν ℓ l τ (x i) (s i)
+        let Dm := ∑ i,(waveSign (s i):ℂ)*ω i*faceImpactSymbol ν ℓ l τ (x i) (!(s i))
+        Complex.exp (-Complex.I*u*((∑ i,waveSign (s i)*ω i : ℝ):ℂ))*
+          (Dp*Dm/(∏ i,(ω i:ℂ)^2)) ∂(waveLaw.prod (waveLaw.prod waveLaw)) := by
+  rw [four_leg_formula p u ℓ l τ h]
+  rfl
+
+example {ν : ℝ} (p : 0<ν) (u ℓ l τ X : ℝ) :
+    fourPhaseIntegral ν u ℓ l τ X=
+    (-3/32:ℂ)*∑ s,∫ k,(Real.cos (u*wavePhase ν X k s):ℂ)*
+      fourAmplitude ν ℓ l τ X k s ∂freeLaw :=
+  phase_eq_cos p u ℓ l τ X
+
+example {ν u ℓ : ℝ} (p : 0<ν) (hu : 0≤u)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (l τ : ℝ) :
+    Integrable (fourCosIntegral ν u ℓ l τ) cellLaw ∧
+    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
+      let R := recordBracket (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))
+      let Q := R false false
+      ‖(∑ z,(6*Q z^3*R true true z+18*Q z^2*R false true z*R true false z))/
+          (slabVolume n (m n):ℂ)-
+        (∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X)‖<η := by
+  obtain ⟨g,h⟩ := four_record_limit p hu ε m he scale hm l τ
+  refine ⟨g,fun η e => ?_⟩
+  filter_upwards [h η e] with n hn
+  obtain ⟨hs,r⟩ := hn
+  refine ⟨hs,?_⟩
+  dsimp only at r ⊢
+  rw [signed_contraction_formula] at r
+  exact r
+end
