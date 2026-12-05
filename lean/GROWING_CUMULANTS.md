@@ -2220,3 +2220,20 @@ $$
 [时间卷积](SlabHeat3D/HistoryCollision.lean)把 $\ell\,dX$ 换成 $dx$，保留 $-1/\tau$、前向槽的 $\tau-r$ 和反向槽的 $r$。[位置与时间积分](SlabHeat3D/CollisionStepIntegral.lean)均可积，$\mathcal L_1$ 对正时间有界且可测，故外层中窗也可积。[物理命题检查](PhysicalStatementChecks.lean)展开原板、法向反演、积分端点与归一化，并核对入射规则。
 
 **实际使用范围。** [R12 (99)](../ROUND12_TRUE_QUADRATIC.md#L22-L28) 现在可直接调用 (43)。本次只识别双力谐项。真实传播差、其余阶及 DC 仍在后续原式中。下一步按 [R13 (113)](../ROUND13_WEAK_TRANSPORT.md#L52-L58) 识别有限平移测试在终点极化包上的读数，供 (119) 使用。②至⑥未变。
+
+## R13 式 (113) 的固定平移比较
+
+本轮只推进①。按 [R13 §2](../ROUND13_WEAK_TRANSPORT.md#L52-L58) 最后一句，先对起点包积分 $a$，再应用 [R6 (51)](../ROUND6_FIRST_COLLISION.md#L93-L101) 的帧比较。输入是 [R12 (106) 前](../ROUND12_TRUE_QUADRATIC.md#L106-L114)替换得到的固定有限平移 $H$，符号为 $h$（取镜像奇部）。另取固定三角多项式 $P$ 比较输出。这两次逼近的作用不同。
+
+1. [移动中心](SlabHeat3D/MovingCentreFrame.lean)取距真实中心不足一格的内点行，仅对包络估计平移误差，保留载波的完整相位。[终点作用](SlabHeat3D/PhysicalEndpointRead.lean)使用 (47)–(49) 的实际横模、镜像包络、反射复振幅和 $(-1)^j k_1$。两支分别在终点读取标量，剩余向量的范数趋零。
+2. [伴随返回](SlabHeat3D/EndpointReturnRead.lean)由收缩和 (49) 回到同一起点包，得到能量权重 $R^j$，无需除以反射振幅。[段号](SlabHeat3D/EndpointLeg.lean)在撞壁时取出射段。每条非掠射内点射线的撞壁时刻至多可数，足以在时间积分中去掉。掠射与端点起始帧在帧积分中排除。
+3. 对 [R13 (111)](../ROUND13_WEAK_TRANSPORT.md#L24-L29)，[逐项换元](SlabHeat3D/BulkPacketIntegral.lean)令 $t=na$，消去 $1/n$ 并把频率 $\eta/n$ 化成相位 $e^{i\eta a}$。位置为 $X=x/\ell$，对应射线经过物理动理学时间 $\ell a$。[先积分向量误差](SlabHeat3D/EndpointTimeRead.lean)，由固定 $H$ 的作用界支配。[负支](SlabHeat3D/EndpointBranches.lean)反转三维波数，保持位置和 Fourier 相位。
+4. [帧比较](SlabHeat3D/BulkFrameComparison.lean)对整个矩阵使用统一支配，再按帧积分。[reflected_translation_hs](SlabHeat3D/ReflectedTranslationHS.lean)在 $\nu>0$、$\epsilon_n\ge0$、$3\epsilon_n<\nu^4$、$n\epsilon_n^2\to\ell$、$M_n\to\infty$ 下，对固定 $B\ge0,\eta,H,P$ 证明右端可积且
+   $$
+   V_n^{-1}\|F_{H,n}(\eta/n)-Q_n(P)\|_{\rm HS}^2
+   \longrightarrow \int\sum_{i,j}\left|[\mathrm{branchMatrix}(f_h)]_{ij}-P_{ij}\right|^2\,dX\,dk,
+   \qquad f_h=\int_0^B e^{i\eta a}V_0(\ell a)h\,da .
+   $$
+   此处 $F_{H,n}$ 指 (111) 换入 $H$ 后的 Hessian，$Q_n(P)$ 指比较矩阵 slabQuantize。矩阵误差含两个极化方向及交叉项。
+
+常数可依赖固定 $H,P$。已有[输入替换](SlabHeat3D/PhysicalPacketReplacement.lean)处理原板矩阵一侧。还需在同一逼近列上控制反射符号，撤去输入逼近，按 (51) 用具有统一上界的 Fejér 多项式取得任意小的比较误差，并将充分大板上的结论与原测试矩阵界接合，供 [R13 (119)](../ROUND13_WEAK_TRANSPORT.md#L151-L164) 使用。完整 (113) 和①均未闭合。

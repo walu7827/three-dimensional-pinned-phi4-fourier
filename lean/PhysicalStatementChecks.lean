@@ -5722,3 +5722,69 @@ example {ν α δ b A ℓ : ℝ}
   reference_single_collision p hα hd hb ha hl ε m he scale aspect
 
 end
+
+section
+open SlabHeat3D.PacketTopology
+open scoped Real Topology SchwartzMap FourierTransform
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1000000
+
+-- R13 (111) with the original time scale, and (113) on both branches.
+example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
+    (H : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
+    (hn : 0<n) {B : ℝ} (hb : 0≤B) (η : ℝ) (i j : SlabCoord (Site n M)) :
+    bulkHessian U H B (η/n) i j=
+      ∫ a in Set.Ioc (0:ℝ) B,portPhase η a*transportedHessian U H (n*a) i j :=
+  bulk_entry_rescale U H hn hb η i j
+
+example (ν B η : ℝ) (F : PacketPoint → ℂ) (X k : ℝ) (y z : WaveCircle) (s : Bool) :
+    branchAmplitude (reflectedBulkSymbol ν B η F) (X,(k:WaveCircle),y,z) s=
+      ∫ a in Set.Ioc (0:ℝ) B,portPhase η a*(
+        let d := limitingNormalMass ν y z
+        let j := endpointLeg d X s k a
+        ((wallReflectivity d k ^ j : ℝ):ℂ)*branchAmplitude F (rayEndpoint d X a s k j y z) s) :=
+  reflected_bulk_branch ν B η F X k y z s
+
+example {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop)
+    (H : ScalarPolynomialData) {B : ℝ} (hb : 0≤B) (η : ℝ)
+    {ι : Type*} [Fintype ι] (P : ι → SlabMode) :
+    let f := reflectedBulkSymbol ν B η (oddSymbol (scalarPolynomial H.terms))
+    let D := fun x i j => branchMatrix f x i j-slabSymbol P x i j
+    Integrable (fun q => ∑ i,∑ j,‖D (framePoint q) i j‖^2) frameLaw ∧
+      Tendsto (fun n => normalizedHSSq (fun i j =>
+        bulkHessian (hartreeEnergyRoot n (m n) hν (by norm_num : (0:ℝ)≤1) (he n) (hs n))
+          (oddTranslation H) B (η/n) i j-slabQuantize P i j))
+        atTop (𝓝 (∫ q,∑ i,∑ j,‖D (framePoint q) i j‖^2 ∂frameLaw)) :=
+  reflected_translation_hs hν he hs scale hm H hb η P
+
+variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (p : ∀ n,Face (m n)) {y z : WaveCircle}
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+    (g : 𝓢(ℝ,ℂ)) (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
+    (s : Bool) {k : ℝ} (hk : Real.sin k≠0)
+    (hx : X ∈ Set.Ioo (0:ℝ) 1)
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+local notation "D" => limitingNormalMass ν y z
+variable {t : ℕ → ℝ} (ht : Tendsto (fun n => t n/n) atTop (𝓝 T))
+    (hf : ∀ᶠ n in atTop,0≤t n) (j : ℕ)
+    (gap : rayGap (limitingNormalMass ν y z) X T s k j ∈ Set.Ioo (0:ℝ) 1)
+local notation "R" => (wallReflectivity D k)^j
+include scale hy hz ht hf gap hx hg hk
+
+example {a : ∀ n,Fin (n+1)}
+    (ha : Tendsto (fun n : ℕ => ((a n).val:ℝ)/n) atTop (𝓝 X))
+    (hn : (∫ x,‖g x‖^2)=1) (H : ScalarPolynomialData) :
+    Tendsto (fun n => cLength (packetResidual
+      (transportedHessian (U n) (oddTranslation H) (t n))
+      (((R:ℝ):ℂ)*translationValue H (rayEndpoint D X T s k j y z) s)
+      (slabPacket (wrappedWindow g n) ((a n,p n,s),(k:WaveCircle))))) atTop (𝓝 0) :=
+  endpoint_frame_read hν he hs scale p hy hz g hg s hk hx ht hf j gap ha hn H
+
+end
