@@ -3036,4 +3036,29 @@ $$
 $$
 [机器命题](SlabHeat3D/PhysicalForwardReturn.lean)保留原窗、尺度和横向尺寸条件。对固定测试及任意正容差，沿允许序列最终误差小于该容差。右侧保留 (110) 的四、六次投影、动量反演、真实源与体积除数。[独立检查](PhysicalStatementChecks.lean)展开了这些读数和时间积分。
 
-**未付步骤。** 上式仍把正向传播放在测试槽。须证明它是 [R1 原齐次反射输运](../ROUND1_CROSSING.md#L154-L155)的伴随，核对 [R13 指定的对称闭子空间](../ROUND13_WEAK_TRANSPORT.md#L29)和响应投影，再把时间积分写成 $\mathcal K h_n$。尚未证明 (116) 的完整算子形式、(117) 的端面核或高阶返回消失。
+**当时余项。** 上式仍把正向传播放在测试槽。须证明它是 [R1 原齐次反射输运](../ROUND1_CROSSING.md#L154-L155)的伴随，核对 [R13 指定的对称闭子空间](../ROUND13_WEAK_TRANSPORT.md#L29)和响应投影，再把时间积分写成 $\mathcal K h_n$。尚未证明 (116) 的完整算子形式、(117) 的端面核或高阶返回消失。
+
+## R13 反射输运伴随与时空弱式
+
+① 本轮完成 [R13 §2](../ROUND13_WEAK_TRANSPORT.md#L52-L59) 的伴随识别和 [(116) 最后的移槽](../ROUND13_WEAK_TRANSPORT.md#L104-L124)。先在 $H=L^2(dX\,dk)$ 上计算。保留 $X=x/\ell$、原归一化波数测度和 $a=w/\ell$。下式中的 $h_n$ 暂取全空间响应。
+
+**同一条特征线。** 按 [R1 齐次反射输运](../ROUND1_CROSSING.md#L154-L155)，[正反射线](SlabHeat3D/SlabRay.lean)沿用原来的段号、终点和能量权 $R^j$。[段号及终点联合可测](SlabHeat3D/SlabRayMeas.lean)。固定 $a\ge0$，从终点按相反方向走相同时间，[几乎处处返回起点](SlabHeat3D/SlabRayReverse.lean)，撞墙次数与能量权不变。固定 $j$ 的[仿射位置变换和法向波数反射](SlabHeat3D/SlabLegLaw.lean)保持整条位置轴上的乘积测度。回到板内，将目标集按反走时的次数分拆。各段的原像由相应整轴变换的原像覆盖，目标分块互不相交，故推前测度至多为原测度。两者总质量相等，得到[板内无权射线保测](SlabHeat3D/SlabRayLaw.lean)。
+
+乘 $0\le R^j\le1$ 得到[两个方向的收缩](SlabHeat3D/RayTransport.lean)。变元替换和反走时权重相同给出[伴随与双线性等式](SlabHeat3D/RayAdjoint.lean)
+$$
+ V_0(w)=U_0(w)^*,\qquad (V_0(w)g,z)_X=(g,U_0(w)z)_X .
+$$
+第二式直接使用原文的复双线性延拓。固定时刻的端点由保测性知几乎处处在板内，因而[局部段号固定](SlabHeat3D/RayTimeLeg.lean)。先对[有界连续函数](SlabHeat3D/RayTimeBounded.lean)用支配收敛，再用稠密性和收缩得到[强连续性](SlabHeat3D/RayStrongContinuity.lean)。Lean 将负的历时参数延拓为零时刻的取值，所有物理积分只读非负历时。
+
+**代回原式。** 对连续的实际响应，[时间积分](SlabHeat3D/SlabVolterra.lean)在 $H$ 中给出
+$$
+ (\mathcal K h_n)(t)=\int_0^t U_0(w)A_3 h_n(t-w)\,dw .
+$$
+[零碰撞项](SlabHeat3D/ZeroCollisionVector.lean)仍按 $x=\ell X$ 读取原反向撞击累积。三项均在 $L^2((0,\ell B);H)$ 中。[时空配对](SlabHeat3D/SlabTimePair.lean)用 $(0,\ell B]$，单点不影响积分。[逐项代回](SlabHeat3D/SlabWeakPair.lean)后，[机器命题](SlabHeat3D/PhysicalWeakReturn.lean)给出
+$$
+ (\psi g,(I+\mathcal K)h_n-h_0)_{L^2((0,\ell B);H)}
+ =\epsilon_n^2 n\int \beta_\psi(\eta)\mathcal R_n(F_g;\eta)\,d\eta+o(1).
+$$
+对每个连续镜像奇符号和原时间测试，沿允许序列，误差最终小于任给正数。[独立检查](PhysicalStatementChecks.lean)展开能量权、双线性移槽、零碰撞、卷积和原返回积分，保留动量反演、Gibbs 测度及体积除数。右侧的返回仍在。
+
+**还差什么。** [原文](../ROUND13_WEAK_TRANSPORT.md#L29)取镜像奇、横向各反射偶的光滑测试闭包 $\mathscr X$，随后在 $\mathscr Y=L^2((0,\ell B);\mathscr X)$ 使用 (118)–(119)。须识别该闭包，核对输运、$h_0$ 的对称性和 [R12 所用的共振共同反射不变性](../ROUND12_TRUE_QUADRATIC.md#L102-L106)，证明投影可移过 $A_3$ 和输运。上式尚未给出一般时空输入的逆算子，也未给出 [(117) 端面权](../ROUND13_WEAK_TRANSPORT.md#L126-L137)。后者仍按 [R12 的原三角核](../ROUND12_TRUE_QUADRATIC.md#L138-L144)处理，保留从 $dx$ 换到 $dX$ 的 $\ell$。
