@@ -5164,3 +5164,63 @@ example {δ b A ℓ R : ℝ} (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ)
             T/n*Real.log (2+n))) :=
   reference_approximation p hd hb ha hl
 end
+
+-- R6 (52). Check the physical line against the signed polarizations,
+-- with both inverse energy factors, and the order of the two limits.
+section
+open Filter Matrix PacketTopology
+open scoped Topology ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ν : ℝ} (p : 0<ν)
+local notation "J" => SlabCoord (Site n M)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+example (u : ℝ) (v : J → ℂ) (k : SlabGrid n M) (i : Bool) :
+    let w := (bareFrequency ν (gridPoint 0 k):ℂ)
+    let a := fun b : Bool => if b then 1 else w⁻¹
+    let e := fun s b : Bool =>
+      (if b then (if s then -Complex.I else Complex.I) else 1)/(Real.sqrt 2:ℂ)
+    gridPair (complexStiffness
+      (shortProp (shortDrift (barePeriodic ν n M) 0) u *
+        shortChart (barePeriodic ν n M)⁻¹) *ᵥ v) k i=
+      ∑ j,(a i*(∑ s : Bool,Complex.exp
+        (-Complex.I*(if s then 1 else -1)*w*u)*e s i*conj (e s j))*a j)*gridPair v k j := by
+  simpa only [periodicTwoTime,shortCov,lineSymbol,inverseScale,polarSymbol,lineRate,
+    waveSign,energyPolar,apply_ite Complex.ofReal,Complex.ofReal_one,Complex.ofReal_neg]
+    using periodic_line_action p u v k i
+
+example (C : SpatialPolynomial) (a b : J) :
+    C.matrix a b=∑ t,if packetMomentum a=(C.terms t).output ∧
+      b=energyIndex (C.terms t).input (packetSite a+modeStep (C.terms t) n M)
+      then (C.terms t).coeff 0 else 0 := by
+  unfold SpatialPolynomial.matrix slabQuantize
+  apply Finset.sum_congr rfl
+  intro t _
+  rw [modeMatrix,C.fixed,←ite_and]
+
+example {u η : ℝ} (hu : 0≤u) (hη : 0<η) :
+    ∃ C D : SpatialPolynomial,
+      (∀ x i j,‖lineSymbol ν u x i j-slabSymbol C.terms x i j‖≤η) ∧
+      (∀ x i j,‖bareSymbol ν x i j-slabSymbol D.terms x i j‖≤η) ∧
+      ∀ {ℓ : ℝ} (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n),
+        Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ) →
+        Tendsto m atTop atTop → ∀ l τ : ℝ,
+        ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+          let U := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
+          let L : Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ :=
+            slabQuantize (faceFejer ν ℓ l τ j)
+          let R := recordBracket C.matrix (D.matrix*L*D.matrix)
+          let Q := R false false
+          ‖signedContraction (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))-
+            (∑ z, (6*Q z^3*R true true z+18*Q z^2*R false true z*R true false z))/
+              (slabVolume n (m n):ℂ)‖≤η := by
+  obtain ⟨C,D,c,d,h⟩ := finite_shift_reduction p hu hη
+  refine ⟨C,D,c,d,?_⟩
+  intro ℓ ε m inst he scale hm l τ
+  filter_upwards [h ε m he scale hm l τ] with j hj
+  filter_upwards [hj] with n hn
+  obtain ⟨hs,r⟩ := hn
+  refine ⟨hs,?_⟩
+  dsimp only at r ⊢
+  rw [signed_contraction_formula C.matrix] at r
+  exact r
+end

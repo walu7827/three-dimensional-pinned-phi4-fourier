@@ -1879,3 +1879,28 @@ $$
              +\frac U n\log(2+n)\right].
 $$
 这保留先固定 $U$ 取尺寸极限再令 $U$ 增大的次序，也覆盖最终落在此范围的移动正宽。[独立命题检查](PhysicalStatementChecks.lean)展开初态、导数、卷积分段、面积和 (42) 的主项。周期替换只作用于内部两时矩阵。两条端面腿仍来自原开板，仍须按 (52) 同时取极限。真实 Gibbs 与传播的差项也仍待处理。
+
+## R6 周期两时乘子与有限平移
+
+[R6 (52)](../ROUND6_FIRST_COLLISION.md#L101-L114) 在固定内部时差 $u$ 下处理 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L73-L87) 的两项收缩。此处验证到把三个矩阵都写成固定有限平移，供 (43) 和 R12 (99) 使用。
+
+**两时线。** [周期网格方程](SlabHeat3D/PeriodicGridDrift.lean)从实际无阻尼漂移和初态矩阵 $\operatorname{diag}(K_0^{-1},1)$ 得到 $\dot q=p,\ \dot p=-\Omega^2 q$，这里 $q,p$ 是每个波数上的列分量。按[原极化](../ROUND6_FIRST_COLLISION.md#L36-L40)投影，$e_s=(1,-is)^T/\sqrt2$，$D=\operatorname{diag}(\Omega,1)$。[投影分量](SlabHeat3D/PeriodicPolarFlow.lean) $e_s^*D(q,p)^T$ 的时间因子为 $e^{-isu\Omega}$。重构并代入初态后，[复矩阵作用](SlabHeat3D/PeriodicLineAction.lean)在每个网格点的乘子恰为
+
+$$
+ C_u^0(k)=D(k)^{-1}\left(\sum_{s=\pm1}e^{-isu\Omega(k)}e_s e_s^*\right)D(k)^{-1}.
+$$
+
+这里的共轭只来自极化投影。两条长腿之间仍按 R5 的双线性转置收缩。
+
+**三角多项式逼近。** $\nu>0$ 保证逆频率连续。对固定 $u$，[一致逼近](SlabHeat3D/SpatialInputs.lean)同时处理 $C_u^0$ 和 $D$ 的全部矩阵元。利用已有的环面三角多项式稠密性，在位置坐标取零得到常系数有限平移，利用了这两个乘子与位置无关。若逐元误差至多 $\delta$，[离散 Parseval](SlabHeat3D/SpatialGridError.lean)给算子误差至多 $2\delta$，[归一化 HS 误差](SlabHeat3D/SpatialDistance.lean)至多 $\sqrt2\,2\delta$。分母为 $\sqrt V$，分子计入两种坐标。对端面矩阵中间的 (51) 多项式，只在固定次数后使用滑动区间给出的最终一致算子界。
+
+**代回 (42)。** 令 $\xi=\lambda\epsilon^2/\tau$，$\tau=y/\alpha>0$ 固定。[原端面逼近](SlabHeat3D/NativePolynomialNear.lean)从 (51) 和两侧能量变换得到归一化 HS 误差。只在证明中延拓不满足 Hartree 小量条件的有限前缀，尾部的原耦合、频率和矩阵全部一致。[两侧替换](SlabHeat3D/SpatialReplacement.lean)分别估计两个 $D$ 因子，再用 R5 的整块矩阵连续性同时控制两条端面腿。
+
+具体地，[finite_shift_reduction](SlabHeat3D/FiniteShiftReduction.lean)先给定 $u\ge0$ 和任意 $\eta>0$，选出固定有限平移 $C_*,D_*$。对每条允许序列和固定 $\lambda,\tau$，对充分大的端面逼近阶 $j$，再对依赖于 $j$ 的充分大尺寸，令 $F_*=D_*\operatorname{Op}_n(P_j)D_*$，有
+
+$$
+ \left|\mathcal F(C_n^0(u),P_pF_n(\xi),P_pF_n(\xi)\Theta)
+ -\mathcal F(C_*,P_pF_*,P_pF_*\Theta)\right|\le\eta .
+$$
+
+两个常系数多项式的符号也分别在 $\eta$ 内一致逼近 $C_u^0,D$。[独立命题检查](PhysicalStatementChecks.lean)展开了原漂移、两个极化的符号、平移支撑和 $6,18$ 两项的体积归一化。尺寸阈值可依赖于固定参数。尚未证明对 $u$ 或 $\tau$ 变化的一致极限。下步须对固定多项式冻结位置、取和并在极限端撤去逼近，才可进入 (53) 和后续积分。
