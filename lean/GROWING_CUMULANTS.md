@@ -3061,4 +3061,28 @@ $$
 $$
 对每个连续镜像奇符号和原时间测试，沿允许序列，误差最终小于任给正数。[独立检查](PhysicalStatementChecks.lean)展开能量权、双线性移槽、零碰撞、卷积和原返回积分，保留动量反演、Gibbs 测度及体积除数。右侧的返回仍在。
 
-**还差什么。** [原文](../ROUND13_WEAK_TRANSPORT.md#L29)取镜像奇、横向各反射偶的光滑测试闭包 $\mathscr X$，随后在 $\mathscr Y=L^2((0,\ell B);\mathscr X)$ 使用 (118)–(119)。须识别该闭包，核对输运、$h_0$ 的对称性和 [R12 所用的共振共同反射不变性](../ROUND12_TRUE_QUADRATIC.md#L102-L106)，证明投影可移过 $A_3$ 和输运。上式尚未给出一般时空输入的逆算子，也未给出 [(117) 端面权](../ROUND13_WEAK_TRANSPORT.md#L126-L137)。后者仍按 [R12 的原三角核](../ROUND12_TRUE_QUADRATIC.md#L138-L144)处理，保留从 $dx$ 换到 $dX$ 的 $\ell$。
+**当时余项。** [原文](../ROUND13_WEAK_TRANSPORT.md#L29)取镜像奇、横向各反射偶的光滑测试闭包 $\mathscr X$，随后在 $\mathscr Y=L^2((0,\ell B);\mathscr X)$ 使用 (118)–(119)。须识别该闭包，核对输运、$h_0$ 的对称性和 [R12 所用的共振共同反射不变性](../ROUND12_TRUE_QUADRATIC.md#L102-L106)，证明投影可移过 $A_3$ 和输运。上式尚未给出一般时空输入的逆算子，也未给出 [(117) 端面权](../ROUND13_WEAK_TRANSPORT.md#L126-L137)。后者仍按 [R12 的原三角核](../ROUND12_TRUE_QUADRATIC.md#L138-L144)处理，保留从 $dx$ 换到 $dX$ 的 $\ell$。
+
+## R13 对称空间与响应投影
+
+① 本轮完成 [R13 (116)](../ROUND13_WEAK_TRANSPORT.md#L104-L124) 对[原测试空间](../ROUND13_WEAK_TRANSPORT.md#L29)的要求。记 $H=L^2(dX\,dk)$，$P$ 为到 $\mathscr X$ 的正交投影。以下 $h_n$ 表示全空间响应，原文只读 $P h_n$。
+
+**共同反射。** 按 [R12 §5](../ROUND12_TRUE_QUADRATIC.md#L102-L106)，[三个反射](SlabHeat3D/SlabAxes.lean)分别为 $(X,k_1)\mapsto(1-X,-k_1)$、$k_2\mapsto-k_2$、$k_3\mapsto-k_3$。[共振测度](SlabHeat3D/AxisResonance.lean)中三个自由波数同时作相同反射，动量约束给出的第四个波数也作该反射。频率不变，故正宽密度与归一化 Haar 乘积测度均不变。连续推前保持已证的有限测度弱极限，得到原正则共振测度的不变性。[原双线性碰撞形式](SlabHeat3D/AxisCollision.lean)因此给出波数算子与反射交换，逐位置作用后同样成立。
+
+**墙与投影。** [原射线](SlabHeat3D/AxisRay.lean)在镜像下交换每次所撞的墙，撞击时间、次数和能量权不变，带号源变号。两个横向反射分别保持源。[输运与零碰撞项](SlabHeat3D/AxisTransport.lean)据此满足原对称关系。[三个拉回](SlabHeat3D/AxisPull.lean)是互相交换的等距对合。[正交投影](SlabHeat3D/SlabProjection.lean)等于镜像取奇和两横向各取偶的复合。该空间对复共轭封闭，故原双线性配对也能移过投影。
+
+**光滑闭包。** 按 [R13 §6](../ROUND13_WEAK_TRANSPORT.md#L139-L151) 将已有的四变量三角多项式逼近经帧等距映射读回 $H$，再[逐点投影](SlabHeat3D/ParitySymbols.lean)。[投影后的多项式](SlabHeat3D/SmoothParity.lean)在真实角变量的提升下光滑，在紧板上有界，并稠密于整个对称子空间。反向包含由逐点对称和闭性给出。故该空间恰为 $\mathscr X$。这一步处理空间变量，(118) 的时间测试逼近尚待接入。
+
+**代回。** [算子交换](SlabHeat3D/ProjectedTransport.lean)和 $P h_0=h_0$ 给出
+$$
+ P\big(h_n(t)+(\mathcal K h_n)(t)-h_0(t)\big)
+ =P h_n(t)+\int_0^t U_0(w)A_3 P h_n(t-w)\,dw-h_0(t).
+$$
+[投影后的响应](SlabHeat3D/ParityResponse.lean)保留 (106) 的真实读数、固定板连续导数和 [(107)](../ROUND12_TRUE_QUADRATIC.md#L116-L121) 的原尺寸统一常数。没有使用尺寸一致的导数界。在[取值于该子空间的时空积分](SlabHeat3D/ParityTime.lean)中，对原积测试 $\phi=\psi g$，[已证](SlabHeat3D/PhysicalParityReturn.lean)
+$$
+ (\phi,(I+\mathcal K)P h_n-h_0)_{\mathscr Y}
+ =\epsilon_n^2 n\int\beta_\psi(\eta)\mathcal R_n(F_g;\eta)\,d\eta+o(1).
+$$
+沿用上轮的半开时间窗，单点不影响积分。误差对每个固定测试沿允许序列趋零。[独立命题检查](PhysicalStatementChecks.lean)分别写出三个反射、卷积内的投影和右侧原 Gibbs 积分。原四、六次返回没有消去。下一步由[端面频率式](SlabHeat3D/PhysicalResponseReturn.lean)按 [R12 §6 第三项](../ROUND12_TRUE_QUADRATIC.md#L138-L144)计算 (117) 的三角核，再接 (118)–(119)。
+
+**(117) 的具体接合。** 已有[角频率反演](SlabHeat3D/FaceAngularInversion.lean)、[三角核分解](SlabHeat3D/FaceRecordClock.lean)、[撞击读数的积分交换](SlabHeat3D/SourceHitIntegral.lean)和[法向反演](SlabHeat3D/FaceHistory.lean)。仍须把响应时刻 $b$ 的相位与正向撞击时刻 $d$ 的相位合并，在 $(d+b)/\ell$ 读取原核。再对固定板的 $dh_n(b)$ 分部积分并替换移动权，才得到原式中的 $p$。原返回前的 $\epsilon^2 N$ 保留。

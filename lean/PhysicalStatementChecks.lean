@@ -7986,3 +7986,77 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
   packet_weak_return p he scale hl hr aspect hb g hg f hf cp sp
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+open scoped ContDiff
+set_option maxHeartbeats 2000000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+-- R12 §5 and R13 §1. Test the actual limiting measure and the full operators.
+example (p : 0<ν) (i : Option Bool) (f : JointH) (hl : 0<ℓ) (t : ℝ)
+    (s : Bool) {a : ℝ} (ha : 0≤a) :
+    MeasurePreserving (fun k : FreeWaves =>
+      (axisWave i k.1,axisWave i k.2.1,axisWave i k.2.2))
+      (regularResonance ν p : Measure FreeWaves) (regularResonance ν p : Measure FreeWaves) ∧
+    slabParity.starProjection (jointCollision p f)=jointCollision p (slabParity.starProjection f) ∧
+    slabParity.starProjection (rayTransport p s a f)=rayTransport p s a (slabParity.starProjection f) ∧
+    slabParity.starProjection (zeroCollisionVector ν ℓ t)=zeroCollisionVector ν ℓ t :=
+  ⟨axis_resonance_law p i,project_collision p f,project_transport p s ha f,project_zero_collision p hl t⟩
+
+example : closure {f : JointH | ∃ g : C(PacketPoint,ℂ),SlabTestParity g ∧
+    ContDiffOn ℝ ∞ (fun x : ℝ × RealTriple => g (x.1,torusAngles x.2))
+      (Icc (0:ℝ) 1 ×ˢ univ) ∧ (response_test_mem g).toLp _=f}=(slabParity : Set JointH) := by
+  simpa only [SmoothSlabTest,slabChart,Function.comp_def,and_assoc] using smooth_slab_closure
+
+example {n M : ℕ} [NeZero M] {U : Matrix (Site n M) (Site n M) ℝ}
+    {e : ℝ} {u : Fin (n+1) → ℂ} {h v : ℝ → JointH} (a : IsSlabResponse U ν e ℓ u h v) :
+    ∀ b c : ℝ,0≤b → 0≤c →
+      ‖slabParity.orthogonalProjection (h c)-slabParity.orthogonalProjection (h b)‖≤
+        responseCost ν ℓ*Real.sqrt |c-b| :=
+  (parity_response a).2.2.2.2.1
+
+-- Check (116) in the closed space with the projected response inside the time integral.
+variable (p : 0<ν) (he : ∀ n,0≤ε n)
+local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+
+example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hm : MirrorOddSymbol f)
+    (hy : ∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → f (x.1,x.2.1,-x.2.2.1,x.2.2.2)=f x)
+    (hz : ∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → f (x.1,x.2.1,x.2.2.1,-x.2.2.2)=f x)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
+    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+        let u := wrappedWindow g n
+        let h := responseVector (M:=m n) p (he n) s hn hl hu
+        let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s u
+        let W := U₀ n s
+        let A := fun η : ℝ => bulkHessian W (packetHessian u f) B (η/n)
+        let D := fun η => duhamelForce W (c₀ n s) (B*n) (η/n) (fourthWick W (A η))-
+          fourthWick W (fullReturnHessian W (A η) (B*n) (η/n))
+        let high := fun η => β η*((∫ x,oscillatorySource ν 1 (ε n) (B*n) (η/n) x*
+          D η (momentumReverse x) ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ))
+        let φ := parityProduct (ℓ*B) cp.continuous f
+        let y := parityWeakVector p ℓ B (response_vector_cont (M:=m n) p (he n) s hn hl hu)
+        let h' := slabParity.starProjection ∘ h
+        IsSlabResponse W ν (ε n) ℓ u h v ∧
+        (∀ η,ReturnProjection W (c₀ n s) (A η) (B*n) (η/n)) ∧ Integrable high ∧
+        ((fun t => (y t : JointH)) =ᵐ[volume.restrict (Ioc 0 (ℓ*B))] fun t =>
+          h' t+(∫ w in Ioc 0 t,rayTransport p false (w/ℓ) (jointCollision p (h' (t-w))))-
+            zeroCollisionVector ν ℓ t) ∧
+        dist (∫ t in Ioc 0 (ℓ*B),∫ x,(φ t : JointH) x*(y t : JointH) x ∂cellLaw.prod waveLaw)
+          ((ε n:ℂ)^2*n*(∫ η,high η))<r := by
+  have hf : SlabTestParity f := by
+    rintro (_|(_|_)) x hx
+    · exact (hm x hx).trans (neg_one_mul _).symm
+    · exact (hz x hx).trans (one_mul _).symm
+    · exact (hy x hx).trans (one_mul _).symm
+  exact packet_parity_return p he scale hl hr aspect hb g hg f hf cp sp
+
+end
