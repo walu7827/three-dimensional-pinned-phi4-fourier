@@ -4207,3 +4207,51 @@ example (f : C(PacketPoint,ℂ))
           (bulkHessian (U n) (oddTranslation (T j)) B (η/n))) atTop) atTop (𝓝 0)) :=
   physical_packet_replacement g hg hm hν x f hf
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (p : Face M) (s : Bool) (k b : ℝ) (g : 𝓢(ℝ,ℂ))
+    (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
+local notation "W" => (slabFlight (n:=n) hν he hs p s k b g)
+local notation "hu" => (by norm_num : (0:ℝ)≤1)
+
+-- Restore the angular measure and each successive wall factor in (46).
+example (hn : 0<n) (j : ℕ) (t r : ℝ) :
+    flightPacket W j 0 t r=∫ h,angularFlight W j t r h :=
+  flight_packet_angular hn W j t r
+
+include hg in
+example (J : ℕ) (t : ℝ) (i : Site n M) :
+    HasDerivAt (fun a => siteFlight W p J 0 a i) (siteFlight W p J 1 t i) t ∧
+    HasDerivAt (fun a => siteFlight W p J 1 a i) (siteFlight W p J 2 t i) t :=
+  ⟨site_flight_deriv hν he hs p s k b g hg J 0 t i,
+    site_flight_deriv hν he hs p s k b g hg J 1 t i⟩
+
+-- Test the original equation with actual friction, full potential and 1/M wave.
+include hg in
+example (J : ℕ) (t : ℝ) (i : Site n M) :
+    siteFlight W p J 2 t i+(friction i:ℂ)*siteFlight W p J 1 t i+
+      (complexStiffness (physicalHartree n M hν hu he hs) *ᵥ siteFlight W p J 0 t) i=
+    ((3*ε*(hartreeProfile n M hν hu he hs i-periodicHartreeValue hν hu he n M hs):ℝ):ℂ)*
+      siteFlight W p J 0 t i+
+    ((if i.1=0 then unpairedGhost W J t false else 0)+
+      (if i.1=Fin.last n then unpairedGhost W J t true else 0))*
+        (faceCharacter p (-i.2)/(M:ℂ)) := by
+  have e := physical_flight_equation hν he hs p s k b g hg J t i
+  rw [openLayerContrast,layerContrast,dif_pos (Nat.le_of_lt_succ i.1.isLt)] at e
+  have a : hartreeProfile n M hν hu he hs i=hartreeProfile n M hν hu he hs (i.1,0) :=
+    physical_hartree_constant_on_layer hν hu he hs i.1 i.2 0
+  rw [a]
+  exact e
+
+example {m : ℕ → ℕ} [∀ i,NeZero (m i)] {e : ℕ → ℝ}
+    (ha : ∀ i,0≤e i) (hc : ∀ i,3*e i<ν^4) (hz : Tendsto e atTop (𝓝 0))
+    {q : ∀ i,Face (m i)} {y z : WaveCircle}
+    (hy : Tendsto (fun i => gridAngle (q i).1) atTop (𝓝 y))
+    (hw : Tendsto (fun i => gridAngle (q i).2) atTop (𝓝 z)) (hk : Real.sin k≠0) :
+    Tendsto (fun i => ‖wallAmplitude (slabBulkMass hν (ha i) (hc i) i (m i) (q i))
+      s (firstWall s k) k‖^2) atTop (𝓝 (wallReflectivity (limitingNormalMass ν y z) k)) := by
+  simpa only [pow_one] using (physical_reflection_limit hν ha hc hz hy hw s hk 1).2
+end

@@ -1462,3 +1462,21 @@ $$
 [R13 (113) 后第一步](../ROUND13_WEAK_TRANSPORT.md#L52-L58)把原矩阵换成有限平移矩阵。[两侧传播](SlabHeat3D/TransportHS.lean)用实际能量流的两腿收缩，适用于尚未对称的逼近矩阵。对 $t\ge0$，误差至多原来的 $d_n$。[时间积分](SlabHeat3D/BulkHS.lean)保留 [(111)](../ROUND13_WEAK_TRANSPORT.md#L25-L29) 中的 $1/n$、区间 $(0,Bn]$ 和相位，误差至多 $B d_n$。所以对原连续镜像奇测试，[同一逼近列](SlabHeat3D/PhysicalPacketReplacement.lean)既能用于 $S(na)^*Q_n S(na)$，也能用于频率 $\eta/n$ 的体内输入。
 
 这里只替换了传播内的测试。仍须由 [R6 (46)–(49)](../ROUND6_FIRST_COLLISION.md#L44-L85) 证明到达终点和反向返回，带上每次碰壁的能量权重，才能在 (113) 中读出 $V_0(\ell a)g$。真实响应 (106)–(107)、端面 (50)–(51) 和 R21 后续带号消去也未因此完成。
+
+## R6 反射波包
+
+①本轮推进 [R6 第二节 (46)](../ROUND6_FIRST_COLLISION.md#L44-L63)。[R13 (113)](../ROUND13_WEAK_TRANSPORT.md#L52-L58) 中，已经可以在传播内换入有限平移。下一步要把起点包送到终点再送回。这里核对这一步与 R6 (50) 共用的构造。
+
+[积分换元](SlabHeat3D/FlightChart.lean)保留原文角频率积分。设 $u=w(h-k_1)/(2\pi)$，则 $\widehat g(w(h-k_1))$ 是 Lean 的 Fourier 变换在 $u$ 的值，$\sqrt w\,dh/(2\pi)=du/\sqrt w$。在实坐标积分，允许跨过圆的接缝。$n>0$ 时已证与 (46) 的逐墙乘积积分相等。[位移和时间导数](SlabHeat3D/FlightIntegral.lean)保留逐板周期 Hartree 背景、$1/(\sqrt2\,\omega_m)$ 和两种极化。紧支保证可在积分内求导。
+
+[镜像](SlabHeat3D/FlightImages.lean)以实际层 $0,n$ 为墙。每次法向和镜像波数同时换号，所以各次反射因子相同。[墙上振幅](SlabHeat3D/WallAmplitude.lean)的分母非零。[常质量方程与相邻抵消](SlabHeat3D/FlightEquation.lean)先在被积函数中成立，积分后仍精确成立。[有限和](SlabHeat3D/FlightTrain.lean)保留所有反射次数 $0,\ldots,J$。对固定非掠射载波，$\epsilon\to0$ 且横向网格点在圆上收敛时，[载波处乘积的模平方](SlabHeat3D/FlightReflectivity.lean)趋于 $R(k)^J$，其中 $R(k)<1$。这只识别振幅，(49) 还需要真实传播。
+
+[逐层限制](SlabHeat3D/FlightLayers.lean)和[横向平面波](SlabHeat3D/FlightLift.lean)给出[原板残差](SlabHeat3D/PhysicalFlight.lean)。记 $Q$ 为 (46) 的和乘归一化横波 $\psi_p$，$E_v$ 为墙 $v$ 上未配对的虚点误差。对每个格点 $(r,x)$ 已证
+$$
+ (\ddot Q+\Gamma\dot Q+K_H Q)_{r,x}
+ =3\epsilon(c_r-\bar c)Q_{r,x}
+ +(\mathbf1_{r=0}E_L+\mathbf1_{r=n}E_R)\psi_p(x).
+$$
+这里 $c_r$ 为实际层值，$\bar c$ 为同尺寸周期值。每面只计初包背后和末包前方属于该面的项，两项同面时相加。每项均为虚点位移减墙上位移再加墙上速度。横波带 $1/M$。全板层势均保留，未提前替换相位中的质量。
+
+还缺 [(47)–(48)](../ROUND6_FIRST_COLLISION.md#L64-L76)。要从缩放后余相位的导数界得到移动包络，证明初始能量向量的逼近和整段源的积分小量，再以 (44) 和 Duhamel 控制端面输出及能量误差。此后才可用反向极化证明 (49)，接 (50)–(51) 和 (113)。②至⑥未变。

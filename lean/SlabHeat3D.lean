@@ -134,3 +134,5 @@ import SlabHeat3D.FacePolynomialError
 import SlabHeat3D.BranchPolynomial
 import SlabHeat3D.PhysicalPacketReplacement
 import SlabHeat3D.PacketExtensionReality
+import SlabHeat3D.PhysicalFlight
+import SlabHeat3D.FlightChart
