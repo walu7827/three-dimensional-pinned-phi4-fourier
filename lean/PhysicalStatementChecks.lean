@@ -6137,3 +6137,69 @@ example {z δ L : ℝ} (hz : 0<z) (hd : 0<δ) (hl : δ≤L) :
   simp_rw [u]
   exact face_middle_frequency hν he hs hn hz hd hl
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1500000
+
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
+  (hs : 3*ε<ν^4)
+local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "Ph" => Phase n M
+
+-- R13 before (114). Differentiate the original time integral in physical momentum.
+example (η : ℝ) (i : Site n M) :
+    let F := fun x : Ph => ∫ s in Ioi 0,portPhase (η/n) s*
+      harmonicTransition W s (fun y => (sigma y.2:ℂ)) x
+    ‖∫ x : Ph,(x.1 i:ℂ)*fderiv ℝ F x (momentumDirection i) ∂referenceGibbs W‖≤
+      (1/2*(1/ν)+1/(2*ν^2))*min 1 (|η|/n) := by
+  intro F
+  have e : F=energyAppellTensor W (referenceGibbs W) (halfSlots (faceHessian W (η/n))) :=
+    funext fun x => (harmonic_face_input hν zero_le_one he hs η x).2
+  rw [e]
+  exact force_face_bound hν he hs η i
+
+-- The packet constant is chosen before the slab, coupling, site and frequency.
+example {ν L : ℝ} (hv : 0<ν) (hl : 0≤L) (g : PacketPoint → ℂ) (cg : Continuous g)
+    (w : 𝓢(ℝ,ℂ)) (hw : (∫ x,‖w x‖^2)=1) :
+    ∃ D : ℝ,0≤D ∧ ∀ᶠ k : ℕ in atTop,∀ (m : ℕ) [NeZero m] (e : ℝ)
+      (pe : 0≤e) (se : 3*e<ν^4) (i : Site k m) (η : ℝ),
+      let U := hartreeEnergyRoot k m hv (zero_le_one : (0:ℝ)≤1) pe se
+      let F := fun x => (k:ℂ)⁻¹*(∫ s in Ioc 0 (L*k),portPhase (η/k) s*
+        harmonicTransition U s (packetTest U (wrappedWindow w k) g) x)
+      ‖∫ x : Phase k m,(x.1 i:ℂ)*fderiv ℝ F x (momentumDirection i) ∂referenceGibbs U‖≤
+        D*min 1 ((1+|η|)/k) := by
+  obtain ⟨K,b⟩ := packet_symbol_bounded cg
+  refine ⟨L*|K| *(1/ν)+(2+L)*(|K| *(1/ν)*(1/ν)),by positivity,?_⟩
+  filter_upwards [wrapped_unit w hw,eventually_gt_atTop 0] with k u hk
+  intro m _ e pe se i η U F
+  have a : F=energyAppellTensor U (referenceGibbs U)
+      (halfSlots (bulkHessian U (packetHessian (wrappedWindow w k) g) L (η/k))) :=
+    funext fun x => (harmonic_bulk_input hv zero_le_one pe se _ L η x).2
+  rw [a]
+  exact force_packet_bound hv pe se hl (abs_nonneg K) u cg
+    (fun x h => (b x h).trans (le_abs_self _)) hk η i
+
+-- Both faces, both physical components, the original volume and time cutoff.
+example (L : ℝ) :
+    (∫ t in Ioc 0 (L*n), (∑ i : Site n M,
+      ((∑ o : BathPort M,((hartreeState W W⁻¹ t (0,Pi.single (heatSite o) 1)).1 i)^2)+
+       (∑ o : BathPort M,((hartreeState W W⁻¹ t (0,Pi.single (heatSite o) 1)).2 i)^2)))/
+       (((n:ℝ)+1)*M^2))≤(1/ν^2+1)/2 := by
+  have v : slabVolume n M=((n:ℝ)+1)*M^2 := by simp [slabVolume,area]
+  rw [←v]
+  exact (force_port_normalized hν he hs _).2
+
+-- These limits concern the right side of (114) only.
+example {α δ L ℓ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L)
+    (e : ℕ → ℝ) (p : ∀ k,0≤e k)
+    (s : Tendsto (fun k : ℕ => (k:ℝ)*e k^2) atTop (𝓝 ℓ)) (β : 𝓢(ℝ,ℂ)) :
+    Tendsto (fun k : ℕ => ((k:ℝ)+1)*e k*(∫ η,‖faceAngularDensity k (α*e k^2) δ L η‖*
+      (min 1 (|η|/k)+e k^2))) atTop (𝓝 0) ∧
+    Tendsto (fun k : ℕ => (k:ℝ)*e k*(∫ η,‖β η‖*
+      (min 1 ((1+|η|)/k)+e k^2))) atTop (𝓝 0) := by
+  exact ⟨by simpa only [forceWeight,zero_add] using (force_face_average ha hd hl e p s).2,
+    (force_packet_average e p s β).2⟩
+end

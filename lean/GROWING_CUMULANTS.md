@@ -2380,3 +2380,30 @@ $$
 并证明右侧绝对可积。这里使用 [R1](../ROUND1_CROSSING.md#L34-L40) 给出的相关函数形式，$F_\partial$ 仍积到正无穷，$J_n$ 为上节完整表达式。此步没有另证谐热记录方差表示或无限时 DC。
 
 **剩余。** 仍需按 [R13 (114)](../ROUND13_WEAK_TRANSPORT.md#L66-L83) 消去一次力项，再按 (115) 识别二次投影，才能推进 (116)、(117)。
+
+## R13 一次力的频率界与端面耗散
+
+[R13 第三节](../ROUND13_WEAK_TRANSPORT.md#L66-L83) 在 (112) 中要消去一次力。以下三步已在 Lean 中验证，尚缺把真实配对放到同一个上界之下的逐时估计。
+
+**两个输入的对角收缩。** [物理动量行](SlabHeat3D/ForceDiagonalRead.lean)把 $d_{Fi}=\mu_H[q_i\partial_{p_i}F]$ 识别为原能量 Hessian 在动量单位行和物理位置行上的双线性收缩。半系数由两条对称腿抵消。[逐点界](SlabHeat3D/ForceDiagonal.lean)使用 (44) 和 (113) 已有的矩阵算子界。
+
+令 $\xi=\eta/n$。端面按 [R8 (68) 后](../ROUND8_TRUE_RETURN.md#L72-L78) 用 $x_i(0)=0$、原函数的半轴绝对积分界和 $x_i'=-2d_i$。[半轴分部](SlabHeat3D/ForceFaceFrequency.lean)中原函数乘相位后自身及其导数可积，因此无穷远项消失，得到 $|d_{Fi}|\le C\min(1,|\eta|/n)$，包括零频。
+
+一般测试中，[原谐 Wick 位置平方](SlabHeat3D/ForcePositionRead.lean)的配对是传播矩阵在两条位置行上的收缩。[反演导数](SlabHeat3D/ForceBulkDrift.lean)将其中每一条换成负动量行。[时间分部](SlabHeat3D/ForceClockParts.lean)在[原有限窗](SlabHeat3D/ForceBulkParts.lean)给出
+$$
+ 2d_{Fi}=n^{-1}\left[x_i(0)-e^{i\xi Bn}x_i(Bn)
+       +i\xi\int_0^{Bn} e^{i\xi s}x_i(s)\,ds\right].
+$$
+[原波包测试](SlabHeat3D/ForceBulkFrequency.lean)于是满足 $|d_{Fi}|\le C_g\min(1,(1+|\eta|)/n)$。固定符号、窗和 pinning 后，常数独立于尺寸、格点、频率和允许的耦合。原包络沿尺寸序列最终具有所用的单位质量。
+
+**端面矩阵的时间积分。** 按 [R6 (44)](../ROUND6_FIRST_COLLISION.md#L26-L36) 和 $S^*=\Theta S\Theta$ 将[每条输入行转成输出耗散](SlabHeat3D/ForcePortReversal.lean)。两端动量的列都保留。对每个格点，物理位置行的平方长度至多 $\nu^{-2}$，动量行为一。[求和并恢复体积分母](SlabHeat3D/ForcePortMass.lean)得到
+$$
+ V^{-1}\int_0^T\|E(u)P_p^T\Gamma\|_{\rm HS}^2\,du
+ \le (1+\nu^{-2})/2,\qquad V=(n+1)M^2 .
+$$
+
+**右端的频率平均。** 令 $r=N=n+1$ 或 $n$，密度分别是 (88) 中随尺寸变化的 $b_n$ 和固定的 $\beta_\psi$。[原尺度估计](SlabHeat3D/ForceAverage.lean)使用
+$r\epsilon(m_F+\epsilon^2)\le 2\epsilon(1+n\epsilon^2)(1+|\eta|)$。
+[两类密度](SlabHeat3D/ForceDensityLimits.lean)乘 $1+|\eta|$ 后分别由统一三次衰减和 Schwartz 性质控制，故 $r\epsilon\int |b|(m_F+\epsilon^2)\to0$。
+
+**尚缺的接合。** 仍需在真实 Gibbs 期望中对两个端面的动量分部两次。二次 Wick 项要读出上述 $d_{Fi}$，四次项留下的两腿要用 [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 的自洽协方差差界，再对所取的两条腿按格点和端点用 Cauchy–Schwarz。只有得到含同一端面矩阵平方的逐时上界，才能用上述时间与频率积分从 (112) 中消去一次项，供 [(116)–(117)](../ROUND13_WEAK_TRANSPORT.md#L104-L136) 使用。

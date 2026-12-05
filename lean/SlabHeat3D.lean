@@ -169,3 +169,8 @@ import SlabHeat3D.WeakSourceLeft
 import SlabHeat3D.PhysicalSourceDuhamel
 import SlabHeat3D.WeakSourceFrequency
 import SlabHeat3D.FaceMiddleFrequency
+import SlabHeat3D.ForcePositionRead
+import SlabHeat3D.ForceBulkFrequency
+import SlabHeat3D.ForceFaceFrequency
+import SlabHeat3D.ForcePortMass
+import SlabHeat3D.ForceDensityLimits
