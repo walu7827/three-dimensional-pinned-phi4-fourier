@@ -3910,3 +3910,56 @@ example (u : Fin (n+1) → ℂ) (a : PacketPoint → ℂ) (B η : ℝ) (x : Phas
         (halfSlots (bulkHessian U (packetHessian u a) B (η/n))) x :=
   (packet_bulk_input hν hg he hs u a B η x).2
 end
+
+section
+open Filter Fin.CommRing PacketTopology
+open scoped SchwartzMap Topology Real
+variable (g : 𝓢(ℝ, ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+variable {b : ∀ n,Fin (n+1)} {X : ℝ} (hx : X ∈ Ioo (0:ℝ) 1)
+    (hb : Tendsto (fun n : ℕ => ((b n).val:ℝ)/(n:ℝ)) atTop (𝓝 X))
+
+-- Width and period are different scales. The raw samples carry w^(-1/2).
+example (n : ℕ) (x : ℝ) :
+    layerSample g n x=g (x/(n:ℝ)^(3/4:ℝ))/(Real.sqrt ((n:ℝ)^(3/4:ℝ)):ℂ) := rfl
+
+example (n : ℕ) (hn : 0<n) (r : Fin (n+1)) :
+    HasSum (fun j : ℤ => layerSample g n ((r.val:ℝ)+((n:ℝ)+1)*j)) (wrapped g n r) :=
+  (wrapped_summable g hn r).hasSum
+
+example : Tendsto (fun n => Real.sqrt (∑ r,‖wrapped g n r‖^2)) atTop (𝓝 1) :=
+  wrapped_length g hg
+
+example : ∀ᶠ n in atTop,∀ M : ℕ,∀ [NeZero M],∀ z : PacketIndex n M × WaveCircle,
+    (∑ a,‖slabPacket (wrappedWindow g n) z a‖^2)=1 := by
+  filter_upwards [wrapped_unit g hg] with n h
+  exact fun _ _ z => packet_unit h z
+
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] (p : ∀ n,Face (m n)) (s : Bool) (k : ℝ) :
+    Tendsto (fun n => cLength (slabPacket (wrappedWindow g n) ((b n,p n,s),(k:WaveCircle))-
+      Complex.exp (((b n).val:ℂ)*k*Complex.I) • initialSlabPacket g (b n) (p n) s k))
+      atTop (𝓝 0) := by
+  simpa only [normal_carrier] using frame_initial_limit g hg hx hb p s k
+
+example (h : ℤ) (k : ℕ → WaveCircle) :
+    Tendsto (fun n => cLength (fun r : Fin (n+1) =>
+      normalPacket (wrappedWindow g n) (b n) (k n) (r+h)-
+      fourier h (k n)*normalPacket (wrappedWindow g n) (b n) (k n) r))
+      atTop (𝓝 0) :=
+  normal_translation g hg hx hb h k
+
+-- The actual R6 window discharges the normalization premise of the R21 bound.
+example {ν B A H L G : ℝ} (hν : 0<ν) (hp : 0<B) (ha : 0≤A) (lp : 0≤L)
+    (gp : 0≤G) (hh : 1≤H) :
+    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      densityCut n≤B*n ∧ ∀ M : ℕ,∀ [NeZero M],∀ x : InputBoard ν A H n M,∀ c : InputClock B L,
+        ∀ a : PacketPoint → ℂ,Continuous a →
+          (∀ p : PacketPoint,p.1 ∈ Icc (0:ℝ) 1 → ‖a p‖≤G) →
+          TimeDensityBounds B n C (e n)
+            (labelledDensity hν x c (bulkHessian
+              (hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) x.he x.hs)
+              (packetHessian (wrappedWindow g n) a) B)) := by
+  obtain ⟨C,cp,e,z,t⟩ := packet_density_bounds hν hp ha lp gp hh
+  refine ⟨C,cp,e,z,?_⟩
+  filter_upwards [t,wrapped_unit g hg] with n a u
+  exact ⟨a.1,fun M _ x c => a.2 M x c _ u⟩
+end

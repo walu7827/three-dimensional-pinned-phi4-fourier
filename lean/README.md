@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径与六阶段进度](PROOF_MAP.md)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已证明 [R6 (51) 后的精确单位分解](SlabHeat3D/SlabPacket.lean)与 [R12 第五节的两项矩阵界](SlabHeat3D/PacketQuantization.lean)。对归一周期包络和连续测试符号，已把原板镜像奇二次测试接入 [R13 (111) 及 R21 (181)、(187)](SlabHeat3D/PacketDensityInput.lean)。还要取原文宽度的卷绕包络，证明有限平移下的符号识别和所需的 $L^2$ 延拓。见[逐式对照](GROWING_CUMULANTS.md)。
+①已从 [R6 第二节的原波包](../ROUND6_FIRST_COLLISION.md#L44-L46)证明[一周期归一化](SlabHeat3D/WrappedWindow.lean)、[体内完整向量比较](SlabHeat3D/PhysicalEnvelope.lean)和[固定法向平移极限](SlabHeat3D/NormalTranslation.lean)。原宽度 $n^{3/4}$ 的包络已可用于精确帧和 R21 体内密度界。下一步按 (51) 处理位置系数和横向平移，接入固定三角多项式。端面传播、(50)、完整 HS 极限和 R12 所需的 $L^2$ 延拓均未完成。见[逐式对照](GROWING_CUMULANTS.md)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

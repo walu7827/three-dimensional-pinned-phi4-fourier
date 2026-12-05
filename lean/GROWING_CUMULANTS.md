@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。仍缺原包络的极限、符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。现已核对原包络的归一化、[体内向量比较](SlabHeat3D/PhysicalEnvelope.lean)及[固定法向平移](SlabHeat3D/NormalTranslation.lean)。仍缺完整符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1348,3 +1348,19 @@ $$
 [代回 (111)、(130)、(181)](SlabHeat3D/PacketDensityInput.lean)保留 $1/n$、$Bn$、$\eta/n$、真实源及原 Gibbs Appell。对 (187) 的密度界，只需给定标量上界 $G$。常数与趋零序列的选择先于板、归一包络、连续测试和满足原条件的时钟。实际时钟及其条件仍须验证。
 
 以上只完成 (51) 后的精确帧计算。要得到 (51) 本身，仍需 [R6 原宽度](../ROUND6_FIRST_COLLISION.md#L44-L46)的周期卷绕估计、移动包的端面作用、(50)、有限平移近似和相应极限。R12 也须验证量化矩阵的符号，处理转置和镜像下的有限偏移，再按原文延拓到所需的 $L^2$ 符号。未把一般归一包络或连续输入当作这些极限的证明。初始二次测试的镜像奇性尚须传到传播、力和分阶配对中。
+
+## R6 原包络与固定法向平移
+
+对应 [R6 第二节](../ROUND6_FIRST_COLLISION.md#L44-L46) 和 [(51) 前后](../ROUND6_FIRST_COLLISION.md#L93-L101)，下游是 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L102-L108) 的归一化 HS 配对。记 $N=n+1,\ w=n^{3/4}$，取 $\int|g|^2=1$。以下各步适用于原文的 Schwartz 包络。传播时仍需原文的 Fourier 支集条件。
+
+1. [原宽度](SlabHeat3D/PacketWidth.lean)与[格点求和](SlabHeat3D/PacketMesh.lean)。沿任意 $b_n/n\to X\in(0,1)$，两端在包坐标中趋于负、正无穷。[未卷绕样本](SlabHeat3D/EnvelopeSample.lean) $f_n(r-b_n)$ 的平方和趋一，其中 $f_n(y)=g(y/w)/\sqrt w$。用 $|g|^2$ 的导数界逐格比较，误差至多 $C N/w^2$。
+2. [非零卷绕](SlabHeat3D/EnvelopeDecay.lean)。若 $|y|\le(1-\delta)N$，则 $|y+Nj|\ge\delta N|j|$ 对 $j\ne0$ 成立。Schwartz 二次衰减与 $\sum_{j\ne0}j^{-2}<\infty$ 给出尾的逐点界 $C_{g,\delta}(w/N)^2/\sqrt w$。[全板平方和](SlabHeat3D/PacketLengthLimit.lean)至多 $C_{g,\delta}^2(w/N)^3\to0$。每条体内序列最终有共同的 $\delta>0$，不要求中心收敛速度。
+3. [周期代表元](SlabHeat3D/CyclicEnvelope.lean)与[一周期归一化](SlabHeat3D/WrappedWindow.lean)。逐个剩余类取靠近零的代表元保证绝对可和。平移是置换，故只须用中点序列确定归一因子趋一。对充分大的 $n$，归一后的 $u_n$ 精确满足 $\sum|u_n|^2=1$，可直接代回单位帧、连续符号界和 (181)、(187) 的体内密度估计。这里没有断言小板的离散样本必非零。
+4. [完整初始向量](SlabHeat3D/PhysicalEnvelope.lean)。横向单位平面波和 $e_s$ 的乘积保持法向向量范数。设 $v_n$ 是第二节用 $e^{ik_1(r-b_n)}$ 的原向量，$V_n$ 是 (51) 后用 $e^{ik_1r}$ 的归一帧向量，则 $\|V_n-e^{ik_1 b_n}v_n\|\to0$。这一步允许任意非零横向尺寸序列。
+5. [固定整数平移](SlabHeat3D/InteriorWindow.lean)。包络平移 $h$ 后，中心换为 $b_n-h$，未卷绕样本的逐点变化至多 $\|g'\|_\infty |h|/w^{3/2}$。连续载波在周期边界可能跳相，[跨端误差](SlabHeat3D/CarrierSeam.lean)只涉及 $|r-b_n|\ge\delta N/2$ 的尾。故对 $z_n(r)=u_n(r-b_n)e^{ik_{1,n}r}$，[法向作用](SlabHeat3D/NormalTranslation.lean)满足
+   $$
+   \|z_n(\cdot+h\bmod N)-e^{ik_{1,n}h}z_n\|_{\ell^2}\longrightarrow0 .
+   $$
+   $h$ 固定，$k_{1,n}$ 可随板变化。
+
+还须处理输出位置、横向字符和两支矩阵，按原文对固定三角多项式取极限。R6 的端面传播、(50) 和 (51) 的 HS 逼近，以及 R12 投影后的符号识别和 $L^2$ 延拓尚未验证。
