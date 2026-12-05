@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。仍缺原帧、时钟、镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。仍缺原包络的极限、符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1315,3 +1315,36 @@ $$
 [积分投影](SlabHeat3D/IntegratedSixthProjection.lean)中 $w=1$ 给 (110) 的六次部分及 (129) 的截窗输入。一般权得到 R20 迭代的同一个 nextLayerX 在第 1 层的值。故 [R21 (181)](../ROUND21_MACRO_DENSITY.md#L17-L25) 的真实源读数使用 $\mathcal A_6(X_1)$，保留原 Gibbs 律、频率积分、时钟权与原 $S_\eta$。
 
 **未付依赖。** 同一系数在两种测度下定义不同多项式。仍需 [R17 (146)、(154)](../ROUND17_RIGHT_SOURCE.md#L15-L23) 的实际替换控制、[R14 (128)](../ROUND14_FOURTH_RETURN.md#L126-L132) 的四次项消去以及 [R13 (119)](../ROUND13_WEAK_TRANSPORT.md#L156-L165)。目前没有据此取得 (190) 或其宏观带号积分的消失。
+
+## R6 (51) 的固定板帧与 R12 第五节的体内测试
+
+### 精确帧
+
+取 $N=n+1$，$V=NM^2$。对一个周期满足 $\sum_{r=0}^{n}|u(r)|^2=1$ 的包络，在能量坐标的格点 $(r,a)$ 上使用 [R6 (51) 后的波包](../ROUND6_FIRST_COLLISION.md#L93-L99)
+$$
+ v_{b,p,s,k_1}(r,a)
+ =u((r-b)\bmod N)e^{ik_1r}
+ \frac{e^{2\pi i p\cdot a/M}}{M}\frac{(1,-is)^T}{\sqrt2}.
+$$
+$k_1$ 取周长 $2\pi$ 的圆上的概率 Haar 测度。整数中心、两维横波网格和 $s=\pm1$ 各取计数测度，合记 $\nu_n$。[三个因子](SlabHeat3D/PacketFactors.lean)分别使用连续 Fourier 正交、原横向离散 Fourier 反演和两极化相消。法向积分先消掉不同层，再对中心求和得一。因此[逐坐标单位分解](SlabHeat3D/SlabPacket.lean)和[归一化 HS 平均](SlabHeat3D/PacketParseval.lean)对每块板精确成立，
+$$
+ \|v\|=1,\qquad \int vv^*d\nu_n=I,\qquad
+ V^{-1}\int\|Av\|^2d\nu_n=V^{-1}\|A\|_{\rm HS}^2 .
+$$
+没有对极化再除以二。帧计算包括掠射频率。
+
+### R12 的矩阵界
+
+* 按 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L102-L108)，输入取已投到镜像奇部的标量测试，如 (111) 的 $g$。当前证明覆盖定义在实位置坐标与三个角圆上的连续函数，位置只读取 $[0,1]$。正支读 $g(X,k)$，负支读 $g(X,-k)$。原文未指定单元端点。此处取位置中心 $b$ 对应 $[b/N,(b+1)/N]$，横向频率 $p_j$ 对应 $2\pi[p_j/M,(p_j+1)/M]$，端点零测。法向频率保持连续。用[逐单元 Jensen](SlabHeat3D/PacketCell.lean)及[三次求和](SlabHeat3D/PacketCellEnergy.lean)，再由 $y\mapsto1-y$ 与 Haar 反演证明[两支贡献相等](SlabHeat3D/PacketSymbol.lean)。于是 $\int |g_v|^2d\nu_n\le 2V\|g\|_2^2$，其中 $\|g\|_2^2$ 在 Lean 中用归一角坐标写成 symbolEnergy。
+* 令 $A=\int g_v vv^*d\nu_n$。[帧合成收缩](SlabHeat3D/PacketSynthesis.lean)逐列给 $\|A\|_{\rm HS}^2\le\int|g_v|^2d\nu_n$，因为每个 $v$ 范数为一。[双线性测试](SlabHeat3D/PacketMatrix.lean)给算子界。[取转置对称、整板镜像奇部](SlabHeat3D/PacketProjections.lean)均不增大这两个范数。所得 Hessian $H_n(g)$ 满足[尺寸一致界](SlabHeat3D/PacketQuantization.lean)
+$$
+ V^{-1}\|H_n(g)\|_{\rm HS}^2\le 2\|g\|_2^2,\qquad
+ \|H_n(g)\|_{\rm op}\le G\quad (|g|\le G).
+$$
+* 原矩阵对共轭符号取伴随。因此转置对称后，原文保实化的两个加数相等。已验证[共轭相容和复线性](SlabHeat3D/PacketReality.lean)。由自洽剖面的镜像不变和非负平方根的唯一性，真正的 $D_H$ 与整板反射相容。[原相空间测试](SlabHeat3D/PacketMirrorTest.lean) $\mathcal Q_n(g)=\tfrac12:Z'^T H_n(g)Z':_H$ 在反射下变号。
+
+### 下游与边界
+
+[代回 (111)、(130)、(181)](SlabHeat3D/PacketDensityInput.lean)保留 $1/n$、$Bn$、$\eta/n$、真实源及原 Gibbs Appell。对 (187) 的密度界，只需给定标量上界 $G$。常数与趋零序列的选择先于板、归一包络、连续测试和满足原条件的时钟。实际时钟及其条件仍须验证。
+
+以上只完成 (51) 后的精确帧计算。要得到 (51) 本身，仍需 [R6 原宽度](../ROUND6_FIRST_COLLISION.md#L44-L46)的周期卷绕估计、移动包的端面作用、(50)、有限平移近似和相应极限。R12 也须验证量化矩阵的符号，处理转置和镜像下的有限偏移，再按原文延拓到所需的 $L^2$ 符号。未把一般归一包络或连续输入当作这些极限的证明。初始二次测试的镜像奇性尚须传到传播、力和分阶配对中。

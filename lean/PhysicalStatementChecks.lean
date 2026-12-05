@@ -3853,3 +3853,60 @@ example (D : ℕ → ℝ) (ξ : ℝ) {w : ℝ → ℂ}
   ⟨(integrated_sixth_projection hν hg he hs (paper_weight_mem ξ hw 0) K).1,
     first_layer_projection hν hg he hs D ξ hw K⟩
 end
+
+section
+open Finset PacketTopology
+open scoped Real ComplexConjugate
+variable {n M : ℕ} [NeZero M] {u : Fin (n+1) → ℂ}
+local notation "J" => SlabCoord (Site n M)
+local notation "Ω" => PacketIndex n M × WaveCircle
+
+-- Counting measure on the three discrete labels, probability Haar on k₁.
+example (hu : cMass u=1) (a b : J) :
+    (∑ r : Fin (n+1),∑ p : Face M,∑ s : Bool,∫ k,
+      slabPacket u ((r,p,s),k) a*conj (slabPacket u ((r,p,s),k) b) ∂waveHaar)=
+      if a=b then 1 else 0 := by
+  have h := slab_packet_identity hu a b
+  have i : Integrable (fun z : Ω => slabPacket u z a*conj (slabPacket u z b)) (packetMeasure n M) :=
+    (packet_mem (p:=2) ((packet_continuous u a).mul
+    (Complex.continuous_conj.comp (packet_continuous u b)))).integrable (by norm_num)
+  unfold packetMeasure at h i
+  rw [integral_prod _ i,integral_count,Fintype.sum_prod_type] at h
+  simp_rw [Fintype.sum_prod_type (α₁:=Face M) (α₂:=Bool)] at h
+  exact h
+
+example (hu : cMass u=1) (z : Ω) : (∑ a,‖slabPacket u z a‖^2)=1 := packet_unit hu z
+
+example (hu : cMass u=1) (A : J → J → ℂ) :
+    (∫ z,∑ i,‖∑ j,A i j*slabPacket u z j‖^2 ∂packetMeasure n M)/(((n:ℝ)+1)*M^2)=
+      (∑ i,∑ j,‖A i j‖^2)/(((n:ℝ)+1)*M^2) :=
+  packet_hs_average hu A
+
+example (hu : cMass u=1) {a : PacketPoint → ℂ} (ha : Continuous a) {G : ℝ} (gp : 0≤G)
+    (h : ∀ p : PacketPoint,p.1 ∈ Icc (0:ℝ) 1 → ‖a p‖≤G) :
+    PairBound (packetHessian (M:=M) u a) G ∧
+    (∑ i : J,∑ j,‖packetHessian u a i j‖^2)/(((n:ℝ)+1)*M^2)≤
+      2*(∫ k,unitMean (fun X => unitMean (fun y => unitMean (fun z =>
+        ‖a (X,k,unitAngle y,unitAngle z)‖^2))) ∂waveHaar) :=
+  ⟨packet_hessian_bound hu ha gp h,packet_hessian_hs hu ha⟩
+
+example (u : Fin (n+1) → ℂ) {a b : PacketPoint → ℂ} (ha : Continuous a) (hb : Continuous b)
+    (c : ℂ) (i j : J) :
+    packetHessian u (fun x => c*a x+b x) i j=c*packetHessian u a i j+packetHessian u b i j ∧
+    packetHessian u (fun x => conj (a x)) i j=conj (packetHessian u a i j) ∧
+    packetHessian u a i j=packetHessian u a j i :=
+  ⟨packet_hessian_linear u ha hb c i j,packet_hessian_conjugate u a i j,packet_odd_symmetric _ i j⟩
+
+variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+example (u : Fin (n+1) → ℂ) (a : PacketPoint → ℂ) (x : Phase n M) :
+    packetTest U u a (x.1 ∘ mirrorSite,x.2 ∘ mirrorSite)= -packetTest U u a x :=
+  packet_test_mirror hν hg he hs u a x
+
+example (u : Fin (n+1) → ℂ) (a : PacketPoint → ℂ) (B η : ℝ) (x : Phase n M) :
+    (n:ℂ)⁻¹*(∫ t in Ioc 0 (B*n),portPhase (η/n) t*
+      harmonicTransition U t (packetTest U u a) x)=
+      energyAppellTensor U (referenceGibbs U)
+        (halfSlots (bulkHessian U (packetHessian u a) B (η/n))) x :=
+  (packet_bulk_input hν hg he hs u a B η x).2
+end

@@ -128,3 +128,4 @@ import SlabHeat3D.MacroDensityLimits
 import SlabHeat3D.LabelledDensityBounds
 import SlabHeat3D.HarmonicFourthInput
 import SlabHeat3D.IntegratedSixthProjection
+import SlabHeat3D.PacketDensityInput
