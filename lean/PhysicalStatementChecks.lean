@@ -3036,3 +3036,72 @@ example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
           (ε^2*Real.exp (C*((b:ℝ)+1)^4))^2*∑ a,‖K a‖^2 :=
   orthogonal_two_leg_expansion hν hg he hs hb hc small
 end
+
+section
+-- R20 §2 between (174) and (175), R21 §2 step 4.
+open scoped ComplexConjugate
+open Finset
+variable {n M L b : ℕ} [NeZero M] {ν g ε C : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "γ" => gibbs n M ν g ε
+local notation "V" => slabVolume n M
+local notation "X" => Fin (L+1) → J
+
+example {H K : X → ℂ} {a f : Ph → ℂ} (ha : IsGibbsGrade U γ H a) (hf : IsGibbsGrade U γ K f) :
+    (∫ x,conj (a x)*((generator ν g ε 0 (Complex.re ∘ f) x:ℂ)+
+        (generator ν g ε 0 (Complex.im ∘ f) x:ℂ)*Complex.I) ∂γ)=
+      ∫ x,∑ j,∑ i,(energyDriftMatrix U j i:ℂ)*
+        (conj (energyPartial U⁻¹ i a x)*energyPartial U⁻¹ j f x) ∂γ :=
+  (orthogonal_generator_pair hν hg he hs ha hf).2.2
+
+example (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) (i : J) (x : Ph) :
+    fderiv ℝ (energyAppellTensor U γ K) x (decodeEnergy U⁻¹ (Pi.single i 1)) =
+      ((L+1:ℕ):ℂ)*energyAppellTensor U γ (fun t => K (slotCons i t)) x := by
+  letI := gibbs_probability (n:=n) (M:=M) hν hg he
+  exact energy_tensor_gradient hν hg he hs γ K hk i x
+
+example (z : symmetricDegrees J (L+1)) :
+    (∑ i,∑ a,‖(lowerSlice z i).val a‖^2)=(∑ a,(a.1.val:ℝ)*‖z.val a‖^2) :=
+  lower_slice_square z
+
+example (hb : L+1≤b) (hc : max 0 (degreeExponent ν g)≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
+    (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t)
+    {f : Ph → ℂ} (hf : IsGibbsGrade U γ K f) :
+    let e := fun i x => ((L+1:ℕ):ℂ)*energyAppellTensor U γ (fun t => K (slotCons i t)) x -
+      energyPartial U⁻¹ i f x
+    (∀ i,e i ∈ phasePolys n M (L-1) ∧ (L=0 → e i=0) ∧
+      Integrable (fun x => ‖e i x‖^2) γ) ∧
+    (∑ i,∫ x,‖e i x‖^2 ∂γ)/V ≤
+      (L:ℝ)*(ε*Real.exp (gradeExponent ν g*(((L+1:ℕ):ℝ)+1)^2))^2*
+        ((∑ a,‖K a‖^2)/V) :=
+  grade_gradient_error hν hg he hs hb hc small K hk hf
+
+local notation "d" => (L+1+1:ℕ)
+example (hb : d≤b) (hc : max 0 (degreeExponent ν g)≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
+    {H K : (Fin d → J) → ℂ} (hh : ∀ p t,H (slotPerm p t)=H t)
+    (hk : ∀ p t,K (slotPerm p t)=K t)
+    {a f p q : Ph → ℂ} (ha : IsGibbsGrade U γ H a) (hf : IsGibbsGrade U γ K f)
+    (i r : J) (hp : IsGibbsGrade U γ (fun t => H (slotCons i t)) p)
+    (hq : IsGibbsGrade U γ (fun t => K (slotCons r t)) q) :
+    (∫ x,conj (energyPartial U⁻¹ i a x)*energyPartial U⁻¹ r f x ∂γ) =
+      (d:ℂ)^2*(∫ x,conj (p x)*q x ∂γ)+
+      ∫ x,conj (energyPartial U⁻¹ i a x-d*p x)*(energyPartial U⁻¹ r f x-d*q x) ∂γ :=
+  (orthogonal_gradient_split hν hg he hs hb hc small hh hk ha hf i r hp hq).2.2
+
+example (hb : d≤b) (hc : max 0 (degreeExponent ν g)≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
+    {K : (Fin d → J) → ℂ} (hk : ∀ p t,K (slotPerm p t)=K t)
+    {f : Ph → ℂ} (hf : IsGibbsGrade U γ K f) :
+    ∃ p : J → Ph → ℂ,
+      (∀ i,IsGibbsGrade U γ (fun t => K (slotCons i t)) (p i) ∧
+        Integrable (fun x => ‖energyPartial U⁻¹ i f x-d*p i x‖^2) γ) ∧
+      (∑ i,(∫ x,‖energyPartial U⁻¹ i f x-d*p i x‖^2 ∂γ)/V) ≤
+        (2*(d:ℝ)^2+2*((L+1:ℕ):ℝ))*
+        (ε*Real.exp (gradeExponent ν g*((d:ℝ)+1)^2))^2*((∑ t,‖K t‖^2)/V) :=
+  orthogonal_gradient_power hν hg he hs hb hc small hk hf
+end

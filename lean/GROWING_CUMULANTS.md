@@ -573,6 +573,53 @@ $$
 复对称输入使用通常平方和范数。正耦合下另有去掉 $\epsilon$ 的一阶系数恒等式。
 零耦合下直接使用带 $\epsilon$ 的等式，未以零作除数。
 
-**第 4 步仍缺什么。** 接下来按 [R20 第二节](../ROUND20_TRUE_ENDPOINT.md#L35-L66)
-接合动量反演和镜像、真实生成元分部、逐腿梯度与低阶投影，证明 (175)–(176)。
-后续仍须代入随尺寸增长的次数并完成①的穿越极限。
+## R20 (175) 前的分部、逐腿求导和低阶投影
+
+按 [R20 第二节](../ROUND20_TRUE_ENDPOINT.md#L39-L56) 继续 R21 第二节第 4 步。
+这里的 $L$ 是原微观时间的零偏置生成元。对两个不同的测试函数，
+[真实分部](SlabHeat3D/InteractingGreen.lean)分别沿动量和位置积分。
+混合二阶导数抵消，位置导数作用在真实能量上。两个浴各保留一次摩擦项。
+[能量换基](SlabHeat3D/EnergyGreenMatrix.lean)用原自洽能量根及其逆。
+[多项式增长](SlabHeat3D/GradeGrowth.lean)与[复数分部](SlabHeat3D/GradeGreen.lean)
+给出左右次数可以不同的可积配对
+$$
+ \langle a,Lf\rangle_\mu
+ =\int\sum_{r,i}C_{ri}\overline{\partial_i a}\,\partial_r f\,d\mu .
+$$
+$\partial_i$ 沿解码后的第 $i$ 个能量单位向量。右槽上的矩阵为 $C^T$。
+
+令 $K_i(t)=K(i,t)$，$B_j=\exp(c_g(j+1)^2)$，其中 $c_g$ 为
+`gradeExponent ν g`。仍取 $1\le j\le J$ 和原小量条件。
+[逐腿求导](SlabHeat3D/EnergyAppellGradient.lean)先删去一个标签，再对称化，
+得到 $\partial_i\mathcal A_jK=j\mathcal A_{j-1}K_i$，重复坐标保留全部重数。
+[归一化低阶展开](SlabHeat3D/LowerAppellGradient.lean)把 $r$ 阶系数变成
+$\sqrt r\,z_r(i,\cdot)$。由[精确平方和](SlabHeat3D/LowerSlicePower.lean)，
+对所有 $i$ 和剩余腿求和后恰为 $\sum_r r\|z_r\|_2^2$。
+因此[梯度误差](SlabHeat3D/GradeGradientPower.lean)
+$e_i=j\mathcal A_{j-1}K_i-\partial_i O_jK$ 的次数至多为 $j-2$，且
+$$
+ \frac1V\sum_i\mu |e_i|^2\le (j-1)(\epsilon B_j)^2 |K|_V^2 .
+$$
+$j=1$ 时误差恒为零。这里 $|K|_V^2=V^{-1}\sum_t|K(t)|^2$。
+
+$j\ge2$ 时，令 $P_i=O_{j-1}K_i$。
+[低阶投影](SlabHeat3D/SliceProjection.lean)证明两侧低阶测试都只读到
+$\mathcal A_{j-1}K_i-P_i$，并将 (173) 的估计对全部切片求和。
+置 $u_i(K)=\partial_i O_j K-jP_i$。它是两项低阶投影贡献之差。
+[向量余项](SlabHeat3D/OrthogonalGradientPower.lean)满足
+$$
+ V^{-1}\sum_i\mu |u_i(K)|^2
+ \le (2j^2+2(j-1))(\epsilon B_j)^2 |K|_V^2 .
+$$
+[正交消去](SlabHeat3D/OrthogonalGradient.lean)给出
+$$
+ \langle\partial_i O_jH,\partial_r O_jK\rangle_\mu
+ =j^2\langle O_{j-1}H_i,O_{j-1}K_r\rangle_\mu
+  +\langle u_i(H),u_r(K)\rangle_\mu .
+$$
+这样两个小因子的来源和求和范围都已明确。
+
+**第 4 步仍缺什么。** 尚须乘回 $C_{ri}$ 并对整块余项给出算子界，
+把 (174) 用于剩下的 $j-1$ 腿，核对所选两腿均排除微分腿，
+再左乘 $M_j^{-1}$ 得到 (175) 第二行。还要接合动量反演和镜像、(176) 的下降项，
+最后代入随尺寸增长的次数并完成①的穿越极限。
