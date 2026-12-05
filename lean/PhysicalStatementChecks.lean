@@ -5853,3 +5853,48 @@ example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0≤L) (hb : 0≤B)
   exact ⟨K,a,fun η => ⟨(b η).2.1,(b η).2.2.2⟩⟩
 
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped Real Topology SchwartzMap FourierTransform
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1000000
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+
+-- R13 after (113). Check the signed bilinear trace, volume and branch
+-- against the original packet test at the physical frequency η/n.
+example {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) (hm : Tendsto m atTop atTop)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    {f : PacketPoint → ℂ} (c : Continuous f) (η : ℝ) :
+    Tendsto (fun n =>
+      let A := faceHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n)) (η/n)
+      let H := packetHessian (wrappedWindow g n) f
+      (1/2:ℂ)*(((1:ℝ)/(((n:ℝ)+1)*(m n:ℝ)^2)) •
+        (∑ i,∑ j,((momentumSign i:ℂ)*(momentumSign j:ℂ)*A i j)*H i j))) atTop
+      (𝓝 (∫ q,f (framePoint q)*faceRead ν ℓ (framePoint q).1 (framePoint q).2 false
+        (portPhase (η/ℓ)) ∂frameLaw)) := by
+  simp only [face_read_phase,Prod.mk.eta]
+  exact source_trace_limit hν he hs scale hl hm g hg c η
+
+-- Keep the Fourier weight explicit until it is constructed from ψ.
+example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
+    {β ψ : ℝ → ℂ} (ib : Integrable β) (ip : IntegrableOn ψ (Ioc 0 (ℓ*B)))
+    (fourierWeight : ∀ a : ℝ,0≤a → (∫ η,β η*portPhase η a)=
+      ∫ r in Ioc 0 (ℓ*B),ψ r*(if ℓ*a≤r then 1 else 0))
+    (δ : ℝ) (hd : 0<δ) :
+    ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      dist (∫ η,β η*reversedQuadraticTrace
+        (faceHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) hs) (η/n))
+        (packetHessian (wrappedWindow g n) f))
+        (∫ r in Ioc 0 (ℓ*B),ψ r*(∫ q,f (framePoint q)*
+          zeroCollisionStep ν ℓ (ℓ*(framePoint q).1) r (framePoint q).2 ∂frameLaw))<δ :=
+  source_cumulative_tail hν hl hL ε m he scale aspect g hg c ib ip fourierWeight δ hd
+
+end

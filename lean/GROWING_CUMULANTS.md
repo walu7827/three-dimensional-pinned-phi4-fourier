@@ -2263,3 +2263,26 @@ $$
 **原序列与使用边界。** [smooth_bulk_tail](SlabHeat3D/SmoothBulkTail.lean) 由 $n\epsilon_n^2\to\ell$ 和最终 $n\le L M_n$ 回到原序列，允许有限前缀不满足 Hartree 小量条件。对给定 $g,B$，实际矩阵、比较符号和充分大板上的量化矩阵有与 $\eta,j$ 无关的共同上界。比较矩阵的尺寸门槛可依赖固定 $\eta,j$。误差趋零按固定 $\eta$ 和原极限次序证明，未交换极限。
 
 这支付 [(115)](../ROUND13_WEAK_TRANSPORT.md#L86-L102) 调用的 (113) 强矩阵输入。$V_0$ 此处取纸面指定的正向射线公式。后续在输运空间移动配对时还须证明 $V_0=U_0^*$，并核对空间与归一化。[(113) 后的谐源项](../ROUND13_WEAK_TRANSPORT.md#L60-L65)、(114)–(119) 及真实返回均未因此闭合。
+
+## R13 谐源的频率积分
+
+**①的变化。** [R13 第二节末](../ROUND13_WEAK_TRANSPORT.md#L60-L65)在 [(116)](../ROUND13_WEAK_TRANSPORT.md#L104-L123) 中给出 $h_0$。本轮从移槽后的频率二次迹开始。记 $H_n(g)$ 为 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L102-L114) 的原帧测试矩阵，$\Theta$ 保留位置并翻转动量，$V=(n+1)M^2$。对每个固定 $\eta$ 已证
+
+$$
+ T_n(\eta)=\frac1{2V}\sum_{ij}(\Theta L_n(\eta/n)\Theta)_{ij}H_n(g)_{ij}
+ \longrightarrow \int g(X,k) f_-(\eta;X,k)\,dX\,dk .
+$$
+
+1. [R6 (44)](../ROUND6_FIRST_COLLISION.md#L27-L34) 的两面耗散界给出[停时换频估计](SlabHeat3D/StoppedFrequency.lean)。作用在 $v$ 上的差至多为 $b|\xi-\zeta|\|v\|+\|S(b)v\|$。取 $\xi=\eta/n,\ \zeta=\eta\epsilon_n^2/\ell$。在固定非掠射的射线上，取 $b=nT$ 落在第 $J$ 次和下一次撞击之间。先令尺寸增长，第一项趋零，第二项趋于 $R^{J/2}$。再令 $J$ 增长。这给出[原频率的 (50)](SlabHeat3D/SourceFrequency.lean)，保留 $e^{i\eta d_j/\ell}$。
+2. 按 [R6 (50)–(51)](../ROUND6_FIRST_COLLISION.md#L86-L101) 先固定矩阵三角多项式。[整板归一化误差](SlabHeat3D/SourceFaceFrame.lean)和[原测试帧中的多项式误差](SlabHeat3D/SourcePolynomialError.lean)有同一符号能量极限。再用同一列 Fejér 逼近，得到[原帧上的两支均方误差趋零](SlabHeat3D/SourceFrameLimit.lean)。这一步允许传播证明中的辅助包络与定义测试的包络不同。
+3. [整板镜像](SlabHeat3D/SourceMirror.lean)交换两面。[逐板迹公式](SlabHeat3D/SourceTraceFrame.lean)利用对称性和镜像奇性保留原配对。动量反演交换极化，双线性配对中的相位保持原号。对全部波数取负，两个分支积分相等，恰好抵消 Wick 因子 $1/2$。由帧误差与单元平均收敛得[逐频率极限](SlabHeat3D/SourceTraceLimit.lean)，且 $|T_n|\le\|g\|_\infty/2$，可对可积的 $\beta$ [作支配收敛](SlabHeat3D/SourceFrequencyIntegral.lean)。
+4. [逐次撞击的带号质量](SlabHeat3D/SourceHitIntegral.lean)在非掠射射线上绝对和为 $1/2$，允许交换求和与积分。对 $a\ge0$，若 $\int\beta(\eta)e^{i\eta a}\,d\eta=\int_0^{\ell B}\psi(b)\mathbf1_{\ell a\le b}\,db$，则对 $a=d_j/\ell$ 代入，得到[累积配对](SlabHeat3D/SourceCumulative.lean)。[原板序列上的结论](SlabHeat3D/SourceCumulativeTail.lean)为
+
+$$
+ \int\beta(\eta)T_n(\eta)\,d\eta\ \longrightarrow\
+ \int_0^{\ell B}\psi(b)\int g(X,k)h_0(\ell X,b,k)\,dX\,dk\,db .
+$$
+
+这里 $dX\,dk$ 用帧概率测度表示，$h_0$ 用原反向零碰撞历史表示。尺寸条件只用 $n\epsilon_n^2\to\ell>0$ 和最终 $n\le L M_n$，覆盖原允许序列。辅助序列对有限前缀作补值，结论回到原板。
+
+**仍缺的接合。** [原文的权](../ROUND13_WEAK_TRANSPORT.md#L29-L37)要对每个指定的 $\psi$ 构造并证明上述恒等式。还须按 [(112) 后的原文](../ROUND13_WEAK_TRANSPORT.md#L47-L65)核对源只读动量二阶导数、在谐态下移槽和逐板交换时间与频率积分，才能把左端写成原微观时间配对。右端还须接到 $\mathscr X$ 上的原配对。故本轮未完成整条谐源公式或 (116)。

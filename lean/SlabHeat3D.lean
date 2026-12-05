@@ -164,3 +164,4 @@ import SlabHeat3D.ReferenceClockAverage
 import SlabHeat3D.ReferenceSingleCollision
 import SlabHeat3D.ReflectedTranslationHS
 import SlabHeat3D.SmoothBulkTail
+import SlabHeat3D.SourceCumulativeTail
