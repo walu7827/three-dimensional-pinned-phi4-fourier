@@ -4863,3 +4863,97 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (fun n => nativeTwoTime (U n) (K n)⁻¹ u)
     (fun n => native_two_time_bound hν (he n) (hs n) hu)
 end
+
+section
+open Matrix Filter
+open scoped Topology Real
+variable {n M : ℕ} [NeZero M]
+local notation "I" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+variable {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M hν oneSpring he hs
+local notation "K" => physicalHartree n M hν oneSpring he hs
+local notation "D" => torusHartree ν 1 0 (0 : Field n M)
+
+-- Check the actual periodic initialization and undamped generator.
+example : periodicTwoTime (n:=n) (M:=M) ν 0=
+    complexStiffness (Matrix.fromBlocks D⁻¹ 0 0 (1 : Matrix I I ℝ)) := by
+  rw [periodicTwoTime,shortCov,short_prop_zero,Matrix.one_mul]
+  rfl
+
+example (x : J → ℝ) (t : ℝ) :
+    let y := fun r => shortProp (shortDrift D 0) r *ᵥ x
+    HasDerivAt y (Sum.elim (fun i => y t (.inr i))
+      (fun i => -(D *ᵥ (fun j => y t (.inl j))) i)) t := by
+  intro y
+  apply (short_prop_deriv (shortDrift D 0) x t).congr_deriv
+  funext a
+  cases a with
+  | inl i => exact short_drift_q _ _ _ _
+  | inr i => simp only [short_drift_p,Pi.zero_apply,zero_mul,sub_zero,Sum.elim_inr,y]
+
+-- The damped board on the left is the native E(u)Σ. Both coordinate
+-- types enter the sum. Divide by sites, including both end layers.
+example {u : ℝ} (hu : 0≤u) :
+    Real.sqrt ((∑ i : J,∑ j : J,‖nativeTwoTime U K⁻¹ u i j-periodicTwoTime ν u i j‖^2)/
+      (((n:ℝ)+1)*(M:ℝ)^2))≤shortCovarianceCost ν*(1+u)*(ε+Real.sqrt (1/((n:ℝ)+1))) :=
+  short_covariance_distance hν he hs hu
+
+example (l t : ℝ) {T : ℝ} (ht : 0≤T) :
+    let P := nativeFace U (l/t)
+    ‖(∫ u in (0:ℝ)..T,signedContraction (nativeTwoTime U K⁻¹ u) P)-
+      (∫ u in (0:ℝ)..T,signedContraction (periodicTwoTime ν u) P)‖≤
+      shortContractionCost ν*(T+T^2)*(ε+Real.sqrt (1/((n:ℝ)+1))) :=
+  short_integral_comparison hν he hs _ ht
+end
+
+section
+open Filter Matrix
+open scoped Topology Real
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+-- R5 (41), with both exponents and no restriction on record frequency.
+example {ν b A : ℝ} (p : 0<ν) (hb : 0≤b) (ha : 0≤A) :
+    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (s : 3*ε<ν^4) (ξ u : ℝ), 0≤u → u≤b*n →
+      let W := hartreeEnergyRoot n M p oneSpring hε s
+      let H := physicalHartree n M p oneSpring hε s
+      ‖signedContraction (nativeTwoTime W H⁻¹ u) (nativeFace W ξ)‖≤
+        C*((1+u)^(-(7/6):ℝ)+(1+u)^(-(7/3):ℝ)) :=
+  native_record_decay p hb ha
+
+-- Unfold the exponential, time limits and the sole internal covariance
+-- replacement. This is still before integration in l and t.
+example {ν b A : ℝ} (p : 0<ν) (hb : 0≤b) (ha : 0≤A) :
+    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (s : 3*ε<ν^4) (l t T : ℝ),
+      0≤T → T≤t → t≤b*n →
+      let W := hartreeEnergyRoot n M p oneSpring hε s
+      let H := physicalHartree n M p oneSpring hε s
+      ‖(∫ u in (0:ℝ)..t,Complex.exp (((l/t*u:ℝ):ℂ)*Complex.I)*
+        signedContraction (nativeTwoTime W H⁻¹ u) (nativeFace W (l/t)))-
+        (∫ u in (0:ℝ)..T,signedContraction (periodicTwoTime ν u) (nativeFace W (l/t)))‖≤
+        12*C*((1+T)^(-(1/6):ℝ)+min 2 (|l/t| *T))+
+          shortContractionCost ν*(T+T^2)*(ε+Real.sqrt (1/((n:ℝ)+1))) :=
+  native_inner_comparison p hb ha
+
+variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν oneSpring (he n) (hs n))
+local notation "B" => (fun n => bareRoot ν n (m n))
+
+-- The (42) covariance now enters the ordered approximation near (52)
+-- without a supplied covariance bound.
+example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (l q : ℝ) {u : ℝ} (hu : 0≤u) :
+    Tendsto (fun j => limsup (fun n =>
+      ‖signedContraction (periodicTwoTime ν u) (nativeFace (U n) (l/(q/ε n^2)))-
+        signedContraction (periodicTwoTime ν u)
+          (complexChart (B n)*Matrix.of (slabQuantize (faceFejer ν ℓ l q j))*complexChart (B n))‖)
+      atTop) atTop (𝓝 0) := by
+  simp only [div_div_eq_mul_div]
+  exact periodic_record_limit hν he hs scale hm l q hu
+end

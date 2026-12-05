@@ -1744,3 +1744,45 @@ $$
 这里 $C$ 随板变化。[上极限证明](SlabHeat3D/RecordApproximation.lean)用两类坐标共 $2V$ 行的平方和控制归一化距离，显式验证有界性。近似矩阵共同算子界的尺寸起点可依赖 $j$。原板 $C_n(u)$ 的实例已核验。
 
 **仍须接入原式。** 上式只处理被积函数中的两条长记录。R5 (40) 的完整积分接合、(41) 的时间尾和 (42) 的总误差仍须核对。按原文先支付短时相位替换，再对内部两时矩阵作周期比较。须用逆矩阵恒等式和一次 Duhamel 得到 $\epsilon+N^{-1/2}$ 的误差尺度及周期算子界，才能把上式用于 (42) 中的 $C_n^0(u)$。R6 (52) 还需有限平移、同一位置的冻结求和、转置反转波数及极限端撤去逼近。此处没有推出 (43) 或穿越极限。
+
+## R5 短时周期比较与内积分误差
+
+本轮只改①。目标是 [R5 (40)–(42)](../ROUND5_SIGNED_PAIR.md#L43-L89) 在 [R6 (52)](../ROUND6_FIRST_COLLISION.md#L101-L109) 的使用。下文 $N=n+1$，$D=M^2$，$V=ND$，$U$ 是内部时差截断。记 $d_V(A,B)=\|A-B\|_{\rm HS}/\sqrt V$。用 $T(C,P)$ 记前节两项收缩，$P=F_n(\lambda/t)$ 始终是原板的同一个端面记录。
+
+**先在原板截尾并估计相位。** [位置块](SlabHeat3D/NativeRecordDecay.lean)的第 $ij$ 元是以 $(K_H^{-1}e_j,0)$ 为初态传播到 $u$ 后在 $i$ 读取的位置。故可直接使用 [R4 (26)](SlabHeat3D/SlabPositionDecay.lean)。[两项分别估计](SlabHeat3D/RecordDecayBound.lean)时，第一项对一个位置因子取逐元上界，对另两个位置因子取 HS 界，剩余括号逐元有界。第二项对两个位置因子取逐元上界，对两个混合括号取 HS 界。得到 (41)
+$$
+ |T(C_n(u),P)|\le C\big((1+u)^{-7/6}+(1+u)^{-7/3}\big).
+$$
+固定 $\nu>0,B,A\ge0$，在 $n\le AM$、原文小耦合范围及 $0\le u\le Bn$ 内，同一个 $C$ 对两种尺寸和一切实频率适用。由[原板截断](SlabHeat3D/RecordTimeCut.lean)，$U\le u\le t$ 的费用至多 $12C(1+U)^{-1/6}$。在 $[0,U]$ 上先将相位换为一，用 $|e^{i\lambda u/t}-1|\le\min(2,|\lambda/t|U)$ 和 (41) 的时间可积性。此步未使用周期板的衰减。
+
+**内部短时差。** [原坐标传播](SlabHeat3D/ShortPropagator.lean)取漂移
+$$
+ A(H,g)=\begin{pmatrix}0&I\\-H&-\operatorname{diag}g\end{pmatrix}.
+$$
+[两时矩阵](SlabHeat3D/ShortCovariance.lean)为 $E(u)\Sigma$，其中 $E(u)=\exp(uA)$，$\Sigma=\operatorname{diag}(H^{-1},I)$。原板用 $K_H$ 和真实端面阻尼，已与前节原坐标定义逐列核对。周期板用同尺寸、三方向周期的裸刚度 $K_0$ 和零阻尼。[能量导数](SlabHeat3D/ShortEnergy.lean)为 $-2\sum_i g_i p_i^2$。[强制性与正根上界](SlabHeat3D/ShortEnergyBounds.lean)给出[两套传播、初态及两时矩阵的统一算子界](SlabHeat3D/ShortOperator.lean)。
+
+[初态差](SlabHeat3D/ShortInverse.lean)使用 $K_0^{-1}-K_H^{-1}=K_0^{-1}(K_H-K_0)K_H^{-1}$。动量块抵消。[漂移差](SlabHeat3D/ShortBoundary.lean)中刚度沿用前节的质量与跨端键界，阻尼平方和至多 $4D$，含两面重合的情形。故
+$$
+ d_V(A_0,A_H)\le 3\epsilon/\nu^2+4/\sqrt N.
+$$
+[一次 Duhamel](SlabHeat3D/ShortDuhamel.lean)沿 $X(s)=E_H(u-s)C_n^0(s)$ 求导，得到
+$$
+ X'(s)=E_H(u-s)(A_0-A_H)C_n^0(s).
+$$
+Lean 对整块矩阵与固定端点差的实内积使用[中值定理](SlabHeat3D/ShortHSPath.lean)，即对上述一次积分取长度乘上界。两端分别为 $E_H(u)\Sigma_0$ 和 $C_n^0(u)$。再加初态差，得到[原式](SlabHeat3D/ShortComparison.lean)
+$$
+ d_V(C_n(u),C_n^0(u))\le C_\nu(1+u)(\epsilon+N^{-1/2}),\qquad u\ge0.
+$$
+
+**代回两项收缩。** [逐因子界](SlabHeat3D/ShortContraction.lean)中两条长记录的差均为零。[连续性](SlabHeat3D/ShortContinuity.lean)保证有限时段积分存在。[积分到截断点](SlabHeat3D/ShortIntegral.lean)后，[实际内积分](SlabHeat3D/NativeInnerComparison.lean)满足
+$$
+ \begin{aligned}
+ &\left|\int_0^t e^{i\lambda u/t}T(C_n(u),P)\,du
+       -\int_0^U T(C_n^0(u),P)\,du\right|\\
+ &\quad\le 12C\big((1+U)^{-1/6}+\min(2,|\lambda/t|U)\big)
+       +C'_\nu(U+U^2)(\epsilon+N^{-1/2}).
+ \end{aligned}
+$$
+这里 $0\le U\le t\le Bn$。对右侧目标中的周期协方差，已将上轮的共同算子界前提消去。[周期板记录替换](SlabHeat3D/PeriodicRecordLimit.lean)给固定 $u,\lambda,\tau$ 下先取尺寸上极限、再撤去端面多项式逼近的误差为零。此处 $\xi_n=\lambda\epsilon_n^2/\tau$。
+
+**边界。** 下一步按 [R3 (17)](../ROUND3_RECEIVER_PAIR.md#L30-L36) 做实频率平均，再接 $z^2t e^{-zt}dt$ 及 $\epsilon^2N$。尚未得到 (42) 的对数误差和总误差，仍须从原配对得到完整 (40)，支付 (37)–(38) 的二次项。(52) 的局部平移不变极限和 (43) 未闭合。
