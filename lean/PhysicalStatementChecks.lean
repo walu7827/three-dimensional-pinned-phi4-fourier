@@ -8060,3 +8060,74 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
   exact packet_parity_return p he scale hl hr aspect hb g hg f hf cp sp
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+open scoped ContDiff
+set_option maxHeartbeats 2000000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+
+variable {δ α z : ℝ}
+
+-- R12 §6 item 3, in the original variables and with the entire dX dk pairing.
+example (p : 0<ν) (hl : 0<ℓ) (n : ℕ) (hz : 0≤z) (hd : 0<δ) (hB : δ≤B)
+    {Z y v : ℝ → JointH} (c : Continuous Z) (k : ∃ C : ℝ,0≤C ∧ ∀ η,‖Z η‖≤C)
+    (action : ∀ η,BarePositionAction ν p (fun x => faceImpactSymbol ν ℓ η ℓ x true) (Z η))
+    (o : y 0=0) (cy : Continuous y) (d : Continuous v)
+    (g : ∀ b,0≤b → HasDerivWithinAt y (v b) (Ici 0) b) :
+    (∫ η,faceAngularDensity n z δ B η*responseTransform ℓ B η v (Z η))=
+      ∫ h in Ioc δ B,(((z*n)^2*h*Real.exp (-(z*n)*h)/(ℓ*h):ℝ):ℂ)*
+        (∫ b in Ioc 0 (ℓ*h),responsePair (forwardCumulative ν ℓ (ℓ*h-b)) (jointCollision p (y b))) := by
+  rw [face_fixed_triangle p hl n hz hd hB c k action o cy d g]
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with h hh
+  rw [tent_slope_weight _ _ (hd.trans hh.1)]
+  simp only [recordWeight,faceTimeRead,faceDrive,joint_collision_exchange]
+
+example (p : 0<ν) (hl : 0<ℓ) (t : ℝ) :
+    ⇑(forwardCumulative ν ℓ t) =ᵐ[cellLaw.prod waveLaw] fun x =>
+      zeroCollisionStep ν ℓ (ℓ*x.1) t (-x.2.1,x.2.2) :=
+  forward_cumulative_reverse p hl t
+
+-- R13 (117), including the minus sign, the Jacobian and the actual time space.
+example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B) :
+    let W := fun b y : ℝ => if b≤y/α then
+      ((y*Real.exp (-y)/(y/α):ℝ):ℂ) • jointCollision p (forwardCumulative ν ℓ (y/α-b)) else 0
+    (∀ b,IntegrableOn (W b) (Ioc (α*δ*ℓ) (α*B*ℓ))) ∧
+    ((fun b => (faceWeightVector p ℓ α δ B b : JointH)) =ᵐ[volume.restrict (Ioc 0 (ℓ*B))]
+      fun b => (-(ℓ:ℂ)) • ∫ y in Ioc (α*δ*ℓ) (α*B*ℓ),W b y) :=
+  ⟨face_weight_integrable p hl ha hd hB,(face_weight_ae p ℓ α δ B).trans
+    (ae_of_all _ (face_weight_formula p hl ha hd hB))⟩
+
+variable (p : 0<ν) (he : ∀ n,0≤ε n)
+local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+
+example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (ha : 0<α) (hd : 0<δ) (hB : δ≤B)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
+    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+      let u := wrappedWindow g n
+      let h := responseVector (M:=m n) p (he n) s hn hl hu
+      let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s u
+      let W := U₀ n s
+      let A := fun η : ℝ => faceHessian W (η/n)
+      let D := fun η => duhamelForce W (c₀ n s) (B*n) (η/n) (fourthWick W (A η))-
+        fourthWick W (fullReturnHessian W (A η) (B*n) (η/n))
+      let high := fun η => faceAngularDensity n (α*ε n^2) δ B η*
+        ((∫ x,oscillatorySource ν 1 (ε n) (B*n) (η/n) x*D η (momentumReverse x)
+          ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ))
+      let y := parityTimeResponse (ℓ*B) (response_vector_cont (M:=m n) p (he n) s hn hl hu)
+      IsSlabResponse W ν (ε n) ℓ u h v ∧
+      (∀ η,ReturnProjection W (c₀ n s) (A η) (B*n) (η/n)) ∧ Integrable high ∧
+      dist (middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap W ν (ε n)))
+        ((∫ b in Ioc 0 (ℓ*B),∫ x,(faceWeightVector p ℓ α δ B b : JointH) x*
+          (y b : JointH) x ∂cellLaw.prod waveLaw)+(ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,high η))<r :=
+  face_weak_return p he scale hl hr aspect ha hd hB g hg
+
+end

@@ -204,3 +204,4 @@ import SlabHeat3D.PhysicalResponseReturn
 import SlabHeat3D.PhysicalForwardReturn
 import SlabHeat3D.PhysicalWeakReturn
 import SlabHeat3D.PhysicalParityReturn
+import SlabHeat3D.PhysicalFaceWeak

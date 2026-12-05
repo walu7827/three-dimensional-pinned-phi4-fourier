@@ -3085,4 +3085,38 @@ $$
 $$
 沿用上轮的半开时间窗，单点不影响积分。误差对每个固定测试沿允许序列趋零。[独立命题检查](PhysicalStatementChecks.lean)分别写出三个反射、卷积内的投影和右侧原 Gibbs 积分。原四、六次返回没有消去。下一步由[端面频率式](SlabHeat3D/PhysicalResponseReturn.lean)按 [R12 §6 第三项](../ROUND12_TRUE_QUADRATIC.md#L138-L144)计算 (117) 的三角核，再接 (118)–(119)。
 
-**(117) 的具体接合。** 已有[角频率反演](SlabHeat3D/FaceAngularInversion.lean)、[三角核分解](SlabHeat3D/FaceRecordClock.lean)、[撞击读数的积分交换](SlabHeat3D/SourceHitIntegral.lean)和[法向反演](SlabHeat3D/FaceHistory.lean)。仍须把响应时刻 $b$ 的相位与正向撞击时刻 $d$ 的相位合并，在 $(d+b)/\ell$ 读取原核。再对固定板的 $dh_n(b)$ 分部积分并替换移动权，才得到原式中的 $p$。原返回前的 $\epsilon^2 N$ 保留。
+**当时待接的 (117)。** 已有[角频率反演](SlabHeat3D/FaceAngularInversion.lean)、[三角核分解](SlabHeat3D/FaceRecordClock.lean)、[撞击读数的积分交换](SlabHeat3D/SourceHitIntegral.lean)和[法向反演](SlabHeat3D/FaceHistory.lean)。仍须把响应时刻 $b$ 的相位与正向撞击时刻 $d$ 的相位合并，在 $(d+b)/\ell$ 读取原核。再对固定板的 $dh_n(b)$ 分部积分并替换移动权，才得到原式中的 $p$。原返回前的 $\epsilon^2 N$ 保留。
+
+## R13 端面三角核与真实响应
+
+① 本轮完成 [R13 (117)](../ROUND13_WEAK_TRANSPORT.md#L126-L137)。起点为[原板端面频率式](SlabHeat3D/PhysicalResponseReturn.lean)。记 $N=n+1$，$z=\alpha\epsilon_n^2$，$\rho_n(h)=(zn)^2h e^{-znh}$。位置仍用 $X=x/\ell$，积分测度为 $dX\,dk$。以下按 [R12 §6 第三项](../ROUND12_TRUE_QUADRATIC.md#L138-L144) 明列的指示函数分解先积 $dh_n$。
+
+**先积频率。** 对撞击物理时刻 $d$ 和响应时刻 $b$，两个正相位相乘，在 $(d+b)/\ell$ 读取 (88)。令
+$$
+ W_n(t)=\int_\delta^B\frac{\rho_n(h)}{\ell h}{\bf1}_{t\le\ell h}\,dh .
+$$
+[权重](SlabHeat3D/FaceTentWeight.lean)在 $h>0$ 上正是原系数，代码约去 $h$ 以便连续延拓到零。[三角核恒等式](SlabHeat3D/FaceTailClock.lean)给出
+$k_n((d+b)/\ell)=\int_0^{\ell B}W_n(r+b){\bf1}_{d\le r}\,dr$。
+[法向反演](SlabHeat3D/ForwardHistory.lean)把正向累计撞击识别为 $\vartheta h_0(r)$，保留每次撞击的符号和权重。它属于 $\mathscr X$，范数至多 $1/2$。[逐条射线反演](SlabHeat3D/FaceShiftRead.lean)、[联合配对换序](SlabHeat3D/FacePairRead.lean)和[固定板时间积分](SlabHeat3D/FaceResponseClock.lean)将二次项写为含 $W_n(b+r)(A_3\vartheta h_0(r),h_n'(b))_X$ 的双积分。
+
+**固定板等式。** [对指示函数积分](SlabHeat3D/FacePrefix.lean)时，$r\le\ell h$ 给出 $h_n(\ell h-r)-h_n(0)$，其余为零。因 $h_n(0)=0$，没有端点余项。[三角区域换序](SlabHeat3D/FaceTriangleSwap.lean)并取 $b=\ell h-r$，得到[精确的二次贡献](SlabHeat3D/FaceTimeWindow.lean)
+$$
+ -\epsilon_n^2N\int_\delta^B\frac{\rho_n(h)}{\ell h}
+ \int_0^{\ell h}(\vartheta h_0(\ell h-b),A_3h_n(b))_X\,db\,dh .
+$$
+此步只用逐板连续导数。
+
+**尺寸极限和端面权。** [紧窗上系数一致收敛](SlabHeat3D/FaceSlopeLimit.lean)，其中 $\epsilon_n^2N\to\ell$，$zn\to\alpha\ell$。由 (107) 得 $\|h_n(b)\|\le C_{\nu,\ell}\sqrt{\ell B}$，故[替换误差](SlabHeat3D/FaceWindowLimit.lean)对所有满足该界的原响应趋零。将 $A_3$ 移到正向累计撞击后，[端面权](SlabHeat3D/FaceWeight.lean)取值于 $\mathscr X$ 且在时间上平方可积。[换元](SlabHeat3D/FaceWeightScale.lean) $y=\alpha\ell h$ 后已证原积分可积，且
+$$
+ p(b)=-\ell\int_{\alpha\delta\ell}^{\alpha B\ell}
+ y e^{-y}\frac{{\bf1}_{b\le\tau}}{\tau} A_3\vartheta h_0(\tau-b)\,dy,
+ \qquad \tau=y/\alpha .
+$$
+[时空配对](SlabHeat3D/FaceWeightPair.lean)因此只读 (116) 的同一投影响应。回代得[原弱式](SlabHeat3D/PhysicalFaceWeak.lean)
+$$
+ L_{\rm mid}=(p,h_n)_{\mathscr Y}
+  +\epsilon_n^2 N\int b_n(\eta)\mathcal R_n(F_\partial;\eta)\,d\eta+o(1).
+$$
+[独立检查](PhysicalStatementChecks.lean)展开固定板权、反演、时空积分及含动量反演和原体积除数的真实 Gibbs 返回。误差对任给正容差沿允许序列最终小于该容差。高阶返回前的 $\epsilon_n^2 N$ 未替换，也未证明该返回趋零。
+
+**下游。** (116) 与 (117) 已可使用同一板、同一窗和同一响应。仍须按 [R13 (118)–(119)](../ROUND13_WEAK_TRANSPORT.md#L139-L168) 在整个时空空间构造预定伴随测试，按 [R1 (11)](../ROUND1_CROSSING.md#L154-L161) 识别目标，先对固定有限和合并两式，再撤去测试逼近。合并后的真实返回仍须另证。
