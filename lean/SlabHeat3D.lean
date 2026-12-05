@@ -174,3 +174,5 @@ import SlabHeat3D.ForceBulkFrequency
 import SlabHeat3D.ForceFaceFrequency
 import SlabHeat3D.ForcePortMass
 import SlabHeat3D.ForceDensityLimits
+import SlabHeat3D.FaceSecondReturn
+import SlabHeat3D.PacketSecondReturn

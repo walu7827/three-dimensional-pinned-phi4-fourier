@@ -2406,4 +2406,42 @@ $$
 $r\epsilon(m_F+\epsilon^2)\le 2\epsilon(1+n\epsilon^2)(1+|\eta|)$。
 [两类密度](SlabHeat3D/ForceDensityLimits.lean)乘 $1+|\eta|$ 后分别由统一三次衰减和 Schwartz 性质控制，故 $r\epsilon\int |b|(m_F+\epsilon^2)\to0$。
 
-**尚缺的接合。** 仍需在真实 Gibbs 期望中对两个端面的动量分部两次。二次 Wick 项要读出上述 $d_{Fi}$，四次项留下的两腿要用 [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 的自洽协方差差界，再对所取的两条腿按格点和端点用 Cauchy–Schwarz。只有得到含同一端面矩阵平方的逐时上界，才能用上述时间与频率积分从 (112) 中消去一次项，供 [(116)–(117)](../ROUND13_WEAK_TRANSPORT.md#L104-L136) 使用。
+**当时尚缺的接合，见下一节的证明。** 仍需在真实 Gibbs 期望中对两个端面的动量分部两次。二次 Wick 项要读出上述 $d_{Fi}$，四次项留下的两腿要用 [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 的自洽协方差差界，再对所取的两条腿按格点和端点用 Cauchy–Schwarz。只有得到含同一端面矩阵平方的逐时上界，才能用上述时间与频率积分从 (112) 中消去一次项，供 [(116)–(117)](../ROUND13_WEAK_TRANSPORT.md#L104-L136) 使用。
+
+## R13 一次力项消去
+
+① 本步证明 [R13 (114)](../ROUND13_WEAK_TRANSPORT.md#L66-L83)，并把它代回同一篇的 (112)。“一次力项”指 (112) 中带一个 $\epsilon$ 的项。带 $\epsilon^2$ 的二次返回 $D_F$ 仍保留全部 Wick 分量。
+
+### 真实期望中留下的两条腿
+
+在固定浴噪声下，对真实初态的同一个端面 Gaussian 动量[分部两次](SlabHeat3D/ForceMomentumParts.lean)。[切片矩](SlabHeat3D/ForceSliceMoments.lean)和[乘积空间积分](SlabHeat3D/ForceSample.lean)保证可积性。对仿射终点的两行乘积，比较真实初态和定态谐初态，中心噪声项抵消，见[终点协方差差](SlabHeat3D/ForcePairGap.lean)。全过程在真实初态下计算其配对，无 Gibbs 密度转移。
+
+在能量坐标记 $a_i,b_i$ 为 $P_q E(u),Y_F E(u)$ 的第 $i$ 行，$A_{io},B_{io}$ 为两行在端面动量 $o$ 上的分量，$J_o$ 为该端符号。设 $\Delta(a,b)$ 为两行乘积的真实期望减谐期望，对复行双线性延拓。[取两腿](SlabHeat3D/ForceTwoLegRead.lean)后，两种取法各有六项。与源的带号权重合并，再[按整个矩阵行收缩](SlabHeat3D/ForceSourceRows.lean)，精确得到
+$$
+ [G_F(u),\sigma]=-\frac{3}{V}\sum_o J_o\sum_i
+ \left[A_{io}^2\{d_{Fi}+\Delta(a_i,b_i)\}
+       +A_{io}B_{io}\Delta(a_i,a_i)\right].
+$$
+
+### (84) 在这里用到的部分
+
+令 $W=K_H^{1/2}$，$\chi_i=q_i^3-3c_iq_i$，$M_{ij}=(\mu-\mu_H)(\chi_i q_j)$。对实能量行 $v,w$，沿逆能量坐标方向[分部积分](SlabHeat3D/ForceHartreeScore.lean)。动量反演使混合项为零，自洽使 $\mu_H(\chi_iq_j)=0$，得到[恒等式](SlabHeat3D/ForceStaticDifference.lean)
+$$
+ \Delta(v,w)=-\epsilon (W^{-1}v_q)^T M (Ww_q).
+$$
+真实与谐 Gibbs 测度下，位置奇函数的均值都为零，故可将 $M$ 写成[两标签累积量之差](SlabHeat3D/ForceStaticLabels.lean)。复用 [R7 (58)](../ROUND7_STATIC_GIBBS.md#L41) 在 R21 中已证的固定标签求和界。在同一插值参数插入四次项，固定任一标签，对另一格点求和，包含重合标签。积分一阶变化后，[绝对行和及列和](SlabHeat3D/ForceStaticRows.lean)均为 $O(\epsilon)$。结合钉扎给出的坐标变换界，[任意两实能量行](SlabHeat3D/ForceCovarianceBound.lean)满足
+$|\Delta(v,w)|\le C\epsilon^2\|v\|_2\|w\|_2$。这是本步所需的 [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 部分。
+
+### 代回两种原输入
+
+对已收缩的行使用上界，对取走的两腿按格点和端面用 Cauchy–Schwarz。[逐时界](SlabHeat3D/ForceTimeBound.lean)为
+$$
+ |[G_F(u),\sigma]|\le
+ C(m_F+\epsilon^2)V^{-1}\|E(u)P_p^T\Gamma\|_{\rm HS}^2.
+$$
+接上节由 (44) 得到的时间积分，分别得到[两种 (114)](SlabHeat3D/ForceIntegralEstimate.lean)。先证明[一次项的频率可积性](SlabHeat3D/ForceFrequencyRead.lean)，再[拆开 (112)](SlabHeat3D/ForceRemoval.lean)。由 $n\epsilon^2\to\ell>0$ 及 $\epsilon\ge0$ 得到最终严格正，故余项的频率可积性也成立。用原频率权重的绝对积分界消去一次项，得到
+
+- [端面中窗](SlabHeat3D/FaceSecondReturn.lean)等于 $N\epsilon^2\int b_n(\eta)[D_{F_\partial},S_\eta]\,d\eta+o(1)$，其中 $N=n+1$。
+- [一般测试](SlabHeat3D/PacketSecondReturn.lean)下真实响应减谐极限等于 $n\epsilon^2\int\beta_\psi(\eta)[D_{F_g},S_\eta]\,d\eta+o(1)$。
+
+两式都保留原温差源。下一步按 [R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 和 [R12 第三节](../ROUND12_TRUE_QUADRATIC.md#L73-L85) 求二次投影。四次输入须将三条行逐元相乘，再乘余行并对称化，用 (83) 得 $C(1+u)^{-14/13}$。二次输入须读出 $-9\sum_{il}d_{Fi}\partial_u(H_{il}^2):q_l^2:_H$，以 $Cm_F\min(T,1+|\xi|T)$ 控制积分系数，与真实源按 (102) 配对。短时还须按 (113) 的归一化 HS 逼近接 (77)–(80) 得 $-A_3 f$，处理非对角极化和镜像常数项。(115)–(117) 均未闭合。

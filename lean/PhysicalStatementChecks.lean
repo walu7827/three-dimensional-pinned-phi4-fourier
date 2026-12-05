@@ -6203,3 +6203,125 @@ example {α δ L ℓ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L)
   exact ⟨by simpa only [forceWeight,zero_add] using (force_face_average ha hd hl e p s).2,
     (force_packet_average e p s β).2⟩
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ContDiff
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 2000000
+
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
+  (hs : 3*ε<ν^4) (hn : 0<n)
+local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "cH" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "H" => harmonicTransition W
+local notation "B" => hartreePerturbation cH
+local notation "Ph" => Phase n M
+local notation "J" => SlabCoord (Site n M)
+
+-- The R10 (84) estimate used in (114) has a constant fixed before
+-- both energy rows, the coupling and the two slab dimensions.
+example (p q : J → ℝ) :
+    |(∫ x,(p ⬝ᵥ energyChart W x)*(q ⬝ᵥ energyChart W x) ∂gibbs n M ν 1 ε)-
+      (∫ x,(p ⬝ᵥ energyChart W x)*(q ⬝ᵥ energyChart W x) ∂referenceGibbs W)|≤
+      forceGapCost ν*ε^2*Real.sqrt (∑ a,p a^2)*Real.sqrt (∑ a,q a^2) := by
+  have h := force_covariance_bound (n:=n) (M:=M) hν he hs p q
+  rw [forceGap,←chart_read_pair hν he hs] at h
+  simpa only [chart_read_value,legMass] using h
+
+-- Both instances of (114) read the interacting preparation and the
+-- unprojected first force. The original 1/V is inside the time norm.
+example (L η : ℝ) :
+    let Q := fun x : Ph => (sigma x.2:ℂ)
+    let F := fun x => ∫ s in Ioi 0,portPhase (η/n) s*H s Q x
+    (∫ t in Ioc 0 (L*n),‖((1/(((n:ℝ)+1)*M^2)):ℝ) •
+      (∫ x,H t (B F) x*Q (momentumReverse x) ∂gibbs n M ν 1 ε)‖)≤
+        forceIntegralCost ν (1/2) (1/2*(1/ν)+1/(2*ν^2))*(min 1 (|η|/n)+ε^2) := by
+  intro Q F
+  have e : F=energyAppellTensor W (referenceGibbs W) (halfSlots (faceHessian W (η/n))) :=
+    funext fun x => (harmonic_face_input hν zero_le_one he hs η x).2
+  rw [e]
+  exact force_face_integral hν he hs hn L η
+
+example {L K : ℝ} (hl : 0≤L) (hk : 0≤K)
+    {u : Fin (n+1) → ℂ} (hu : cMass u=1) {g : PacketPoint → ℂ} (cg : Continuous g)
+    (bg : ∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → ‖g x‖≤K) (η : ℝ) :
+    let F := fun x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (L*n),portPhase (η/n) s*H s (packetTest W u g) x)
+    (∫ t in Ioc 0 (L*n),‖((1/(((n:ℝ)+1)*M^2)):ℝ) •
+      (∫ x,H t (B F) x*(sigma (momentumReverse x).2:ℂ) ∂gibbs n M ν 1 ε)‖)≤
+        forceIntegralCost ν (L*K) (L*K*(1/ν)+(2+L)*(K*(1/ν)*(1/ν)))*
+          (min 1 ((1+|η|)/n)+ε^2) := by
+  intro F
+  have e : F=energyAppellTensor W (referenceGibbs W)
+      (halfSlots (bulkHessian W (packetHessian u g) L (η/n))) :=
+    funext fun x => (harmonic_bulk_input hν zero_le_one he hs _ L η x).2
+  rw [e]
+  exact force_packet_integral hν he hs hn hl hk hu cg bg η
+end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ContDiff
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 2000000
+
+-- Expand the complete second return in both limits. In particular
+-- there is no projection, no harmonic replacement of S, and no conjugation.
+example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
+    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+      let B := hartreePerturbation (hartreeProfile n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs)
+      let H := harmonicTransition U
+      let z := α*ε n^2
+      let Q := fun x : Phase n (m n) => (sigma x.2:ℂ)
+      let F := fun (η : ℝ) x => ∫ s in Ioi 0,portPhase (η/n) s*H s Q x
+      let D := fun η x => ∫ u in Ioc 0 (L*n),portPhase (η/n) u*B (H u (B (F η))) x
+      let S := fun (η : ℝ) x => ∫ v in Ioc 0 (L*n),(trueSource ν 1 (ε n) v x:ℂ)*portPhase (η/n) v
+      let d := fun η => faceAngularDensity n z δ L η*
+        ((∫ x,S η x*D η (momentumReverse x) ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ))
+      Integrable d ∧ dist (middleReading z (δ*n) (L*n) (faceCorrelationGap U ν (ε n)))
+        ((ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,d η))<r := by
+  intro r hr
+  filter_upwards [face_second_return_tail hν hl ha hd hL ε m he scale r hr] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U B H z Q F
+  have e : F=fun η => energyAppellTensor U (referenceGibbs U) (halfSlots (faceHessian U (η/n))) :=
+    funext fun η => funext fun x => (harmonic_face_input hν zero_le_one (he n) hs η x).2
+  rw [e]
+  exact h
+
+example {ν ℓ L T : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L) (ht : 0≤T)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*T)) :
+    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ T ψ a) ∧
+      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+        let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+        let B := hartreePerturbation (hartreeProfile n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs)
+        let H := harmonicTransition U
+        let Q := packetTest U (wrappedWindow g n) f
+        let F := fun (η : ℝ) x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (T*n),portPhase (η/n) s*H s Q x)
+        let D := fun η x => ∫ u in Ioc 0 (T*n),portPhase (η/n) u*B (H u (B (F η))) x
+        let S := fun (η : ℝ) x => ∫ v in Ioc 0 (T*n),(trueSource ν 1 (ε n) v x:ℂ)*portPhase (η/n) v
+        let d := fun η => β η*((∫ x,S η x*D η (momentumReverse x)
+          ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ))
+        Integrable d ∧ dist ((ε n:ℂ)^2*n*∫ η,d η)
+          (∫ t in Ioc 0 (ℓ*T),ψ t*(responseAtTest ν (ε n) ℓ Q t-zeroCollisionPair ν ℓ t f))<r := by
+  obtain ⟨β,inv,b⟩ := packet_second_return_tail hν hl hL ht ε m he scale aspect g hg c cp sp
+  refine ⟨β,inv,?_⟩
+  intro r hr
+  filter_upwards [b r hr] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U B H Q F
+  have e : F=fun η => energyAppellTensor U (referenceGibbs U)
+      (halfSlots (bulkHessian U (packetHessian (wrappedWindow g n) f) T (η/n))) :=
+    funext fun η => funext fun x => (harmonic_bulk_input hν zero_le_one (he n) hs _ T η x).2
+  rw [e]
+  exact h
+end
