@@ -2,7 +2,7 @@
 
 **六阶段进度见[逐行总图](PROOF_MAP.md)。本轮只推进①。** ①和④部分验证，②、③、⑤与⑥.1至⑥.6的目标结论仍待形式化，⑥.7累计漂移开放。后续每轮按[项目指令](AGENTS.md)逐行报告。
 
-①本轮将 R21 [(181) 的频率积分写成带号时间密度](SlabHeat3D/TimeDensityIdentity.lean)，按 R20 (179) 和 R21 第五节证明 [(187)–(189)](SlabHeat3D/MacroDensityConclusion.lean)。已覆盖[弱极限与固定有限合并](SlabHeat3D/MacroDensityLimits.lean)。这些结论仍有[具体输入条件](SlabHeat3D/DensityInput.lean)，包括两族测试的时间表示、统一矩阵界和时钟核。还须完成 R15 (130) 的系数对应、空间镜像及 (190) 的接合。宏观密度的带号积分趋零和逐时穿越极限仍待证明。见[逐式对照](GROWING_CUMULANTS.md)。
+①本轮按 R13 (111) 构造[端面与一般二次矩阵输入](SlabHeat3D/QuadraticDensityInput.lean)，核对 R15 (130) 的[四个标签和两次力的符号](SlabHeat3D/LabelledSixth.lean)，代入 R21 (181) 得到[短段与长段估计](SlabHeat3D/LabelledDensityBounds.lean)。一般测试还需验证原帧矩阵，两族还需具体时钟核、谐 Wick 传播与投影对应、空间镜像。中窗 (190)、带号积分趋零和逐时穿越极限仍待证明。见[六阶段总图](PROOF_MAP.md)和[逐式对照](GROWING_CUMULANTS.md)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

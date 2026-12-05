@@ -125,3 +125,4 @@ import SlabHeat3D.MacroLayerEstimate
 import SlabHeat3D.MacroDensitySum
 import SlabHeat3D.SignedTailLimit
 import SlabHeat3D.MacroDensityLimits
+import SlabHeat3D.LabelledDensityBounds

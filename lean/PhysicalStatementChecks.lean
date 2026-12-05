@@ -3681,3 +3681,76 @@ example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
       ∀ a : ℝ → ℂ,Continuous a → limit a=∫ x in Icc (0:ℝ) B,a x*v x :=
   weak_input_density hν hb ha lp gp hp hn y limit conv
 end
+
+-- R13 (111) and R15 (130) inside R21 (181).
+section
+open Finset Filter
+open scoped Topology
+variable {ν g ε A B H L G : ℝ} {n M : ℕ} [NeZero M]
+local notation "J" => SlabCoord (Site n M)
+local notation "Mat" => Matrix (Site n M) (Site n M) ℝ
+
+example (V : Mat) (x : Phase n M) :
+    (1/2:ℂ)*(∑ a,∑ b,faceInitial a b*
+      ((energyChart V x a:ℂ)*energyChart V x b-if a=b then 1 else 0))=(sigma x.2:ℂ) :=
+  face_initial_sigma V x
+
+example (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (ξ : ℝ) :
+    PairBound (faceHessian (hartreeEnergyRoot n M hν hg he hs) ξ) (1/2) :=
+  face_hessian_bound hν hg he hs ξ
+
+example (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (η : ℝ) (z : J → ℝ) :
+    let V := hartreeEnergyRoot n M hν hg he hs
+    wickTwo (faceHessian V (η/n)) z=
+      ∫ t in Ioi 0,portPhase (η/n) t*wickTwo (transportedHessian V faceInitial t) z :=
+  face_wick_integral hν hg he hs _ z
+
+example (V : Mat) (F : J → J → ℂ) (η : ℝ) (z : J → ℝ) :
+    wickTwo (bulkHessian V F B (η/n)) z=
+      (n:ℂ)⁻¹*∫ t in Ioc 0 (B*n),portPhase (η/n) t*wickTwo (transportedHessian V F t) z :=
+  bulk_wick_integral V F B _ z
+
+example (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n) (hs : 3*ε<ν^4)
+    (hb : 0≤B) (gp : 0≤G) (F : J → J → ℂ) (op : PairBound F G) (ξ : ℝ) :
+    PairBound (bulkHessian (hartreeEnergyRoot n M hν hg he hs) F B ξ) (B*G) :=
+  bulk_hessian_bound hν hg he hn hs hb gp op ξ
+
+example (V : Mat) (F : J → J → ℂ) (sym : ∀ a b,F a b=F b a) (t : ℝ) :
+    complexRaise V⁻¹ (propagateSlots V t (complexRaise V⁻¹
+      (fun v => (1/2:ℂ)*F (v 0) (v 1) : ComplexSlots J 2)))=
+      symSlots (∑ i,∑ l,∑ d : Fin 4,
+        fourLabelRows V F t i d (.inr l) • attachThree (energyPositionRow V⁻¹ l)
+          (rowTensor (fun r : Fin 3 => fourLabelRows V F t i (Equiv.swap 0 d r.succ)))) :=
+  labelled_sixth_eq V sym t
+
+example (hν : 0<ν) (x : InputBoard ν A H n M) (c : InputClock B L) (s : ℝ) :
+    let V := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) x.he x.hs
+    (faceDensityInput hν x c).density hν s=
+      ∫ η,c.b η*(portPhase (η/n) s*sourceRead ν 1 x.ε (B*n) (η/n)
+        (energyAppellTensor V (gibbs n M ν 1 x.ε)
+          (symSlots (labelledSixth V (faceHessian V (η/n)) s)))) :=
+  congrFun (face_density_labelled hν x c) s
+
+example (hν : 0<ν) (hn : 0<n) (hb : 0≤B) (x : InputBoard ν A H n M) (c : InputClock B L)
+    (F : J → J → ℂ) (sym : ∀ a b,F a b=F b a) (gp : 0≤G) (op : PairBound F G) :
+    let V := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) x.he x.hs
+    (bulkDensityInput hν x c hn hb F gp op).density hν=
+      labelledDensity hν x c (bulkHessian V F B) :=
+  bulk_density_labelled hν hn x c hb F sym gp op
+
+example (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (lp : 0≤L) (hp : 1≤H) :
+    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ k : ℕ in atTop,
+      densityCut k≤B*k ∧ ∀ m : ℕ,∀ [NeZero m],∀ x : InputBoard ν A H k m,∀ c : InputClock B L,
+        let V := hartreeEnergyRoot k m hν (by norm_num : (0:ℝ)≤1) x.he x.hs
+        TimeDensityBounds B k C (e k) (labelledDensity hν x c (faceHessian V)) :=
+  face_labelled_bounds hν hb ha lp hp
+
+example (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (lp : 0≤L) (gp : 0≤G) (hp : 1≤H) :
+    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ k : ℕ in atTop,
+      densityCut k≤B*k ∧ ∀ m : ℕ,∀ [NeZero m],∀ x : InputBoard ν A H k m,∀ c : InputClock B L,
+        ∀ F : SlabCoord (Site k m) → SlabCoord (Site k m) → ℂ,
+          (∀ a b,F a b=F b a) → PairBound F G →
+          let V := hartreeEnergyRoot k m hν (by norm_num : (0:ℝ)≤1) x.he x.hs
+          TimeDensityBounds B k C (e k) (labelledDensity hν x c (bulkHessian V F B)) :=
+  bulk_labelled_bounds hν hb ha lp gp hp
+end

@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。本轮接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。末节列出原测试族、时钟核和中窗接合尚缺的步骤。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。本轮按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。末节区分已经构造的系数与仍需证明的物理对应。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1182,8 +1182,64 @@ $\int_E|j_n|\le e_n+C\sqrt{|E|/n}$。特别地，沿任意趋于无穷的尺寸�
 [实际输入的结论](SlabHeat3D/MacroDensityLimits.lean)允许固定有限多个输入和一致有界的尺寸相关系数，
 可容纳 $n/N$。常数可随测试数改变。尚未把原式 (119) 的具体组合和归一化代入。
 
-上述结论仍需构造 [R13 (111)](../ROUND13_WEAK_TRANSPORT.md#L24-L37) 两族输入并验证时间表示、
+在这一步，应用上述结论仍需构造 [R13 (111)](../ROUND13_WEAK_TRANSPORT.md#L24-L37) 两族输入并验证时间表示、
 矩阵与时钟核条件。还要核对 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L18-L27) 四个带标签选择、
 两次力的符号、Wick 系数和空间镜像。[(190)](../ROUND21_MACRO_DENSITY.md#L133-L146)
 需要 (119)、(128)、(154) 与真实中窗的接合，仍待验证。密度平方可积允许非零带号积分。
 在其他表示上删除时间集时还须核对分部端点。
+
+## R13 (111) 与 R15 (130) 代入 R21 (181)
+
+这一步只改变①。沿用上文对任意最高次数和增长阶的估计。这里的四个标签来自原式指定的两次力作用，决定送入该估计的六次系数。
+
+### 二次输入的积分和矩阵界
+
+按 [R9 的二次约定](../ROUND9_SECOND_COLLISION.md#L77-L83)，在能量坐标写
+$W_2(F,z)=\frac12\sum_{ab}F_{ab}(z_a z_b-\delta_{ab})$，取转置对称的复矩阵。
+[系数传播](SlabHeat3D/QuadraticTransport.lean)把两个槽同时作用的结果写为
+$\frac12 S(t)^T F S(t)$。这里 $S$ 作用在状态上，系数行按其转置传播。
+[频率积分](SlabHeat3D/IntegratedHessian.lean)保留 $\xi=\eta/n$。
+[二次 Wick 积分等式](SlabHeat3D/WickHessianIntegral.lean)逐项处理常数收缩和可积性。
+
+* [端面](SlabHeat3D/FaceQuadraticInput.lean)的初始矩阵是两面动量上的带号对角和，左正右负。代入 $W_2$ 恰为原 $\sigma$。
+  按 [R5 (39)](../ROUND5_SIGNED_PAIR.md#L32-L40) 和 [R6 (44)](../ROUND6_FIRST_COLLISION.md#L26-L34)，
+  [两端耗散](SlabHeat3D/FullFaceTrace.lean)在全部能量坐标上给出半轴积分的逐项绝对可积性和
+  $\|\int_0^\infty e^{i\xi t}T(t)^*JT(t)\,dt\|\le1/2$。
+  这个 $1/2$ 来自耗散。再乘 $W_2$ 的 $1/2$ 才得到二次槽矩阵的界。
+* [一般测试](SlabHeat3D/BulkQuadraticInput.lean)从初始对称矩阵 $F$ 和 $\|F\|\le G$ 出发。
+  收缩性给 $\|n^{-1}\int_0^{Bn} e^{i\xi t} S(t)^T F S(t)\,dt\|\le BG$。
+  Lean 用 $(0,Bn]$ 和 $(0,\infty)$，零端点为零测集。
+  [双线性界转算子界](SlabHeat3D/InputPairBound.lean)只在选对偶向量时取共轭。原输入保持复线性。
+
+所以对满足原尺度的板和给定时钟，[两种 DensityInput](SlabHeat3D/QuadraticDensityInput.lean)
+已分别给出槽界 $(1/2)/2$ 和 $BG/2$，无需另假设频率积分后的矩阵界。
+一般测试的 $G$ 仍须在原 $\mathcal Q_n(g)$ 上证明。
+
+### 两次力的符号与四个标签
+
+按 [R14 第一节](../ROUND14_FOURTH_RETURN.md#L16-L26) 在能量坐标取位置行 $e_i$，
+取 $Y_i$ 为积分 Hessian 的动量行。第一次升阶的系数为
+$-\operatorname{Sym}\sum_i e_i^{\otimes3}\otimes Y_i$。
+[第一次求导](SlabHeat3D/FirstLabelRise.lean)的重数二消去二次约定中的二分之一。
+[传播各行](SlabHeat3D/FourLabelRows.lean)得到 $f_i=(a_i,a_i,a_i,b_i)$，其中
+$a_i=e_i S(s)$，$b_i=Y_i S(s)$。
+
+[按标签拆排列](SlabHeat3D/LabelSlice.lean)把首槽的平均乘以槽数，得到所有被选标签上剩余槽平均的和。
+[外层对称化](SlabHeat3D/AttachSymmetry.lean)吸收余槽的排列，故可把所选标签与首位互换来排列余行。
+第二次求导对每个 $d\in\{0,1,2,3\}$ 取 $f_{i,d}$ 在 $l$ 的动量分量，留下另外三行，再接 $e_l^{\otimes3}$。
+两次负号相消。[系数等式](SlabHeat3D/LabelledSixth.lean)正是 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L20-L28)
+的对称张量，三次相同的位置行各算一次。
+
+### 代回真实源后还缺什么
+
+[逐频等式与积分](SlabHeat3D/LabelledDensity.lean)把该张量放进真实 Gibbs 的六次 Appell 读数。
+保留完整源、同一 $\eta$、相位和 $Bn$。对固定 $\nu,B>0$、$A,L\ge0$、$H\ge1$，一般测试另固定 $G\ge0$，
+[两族估计](SlabHeat3D/LabelledDensityBounds.lean)各自先给出 $C\ge0$、$e_n\to0$，再对所有充分大的 $n$、
+$n\le AM$、$0\le\epsilon$、$\epsilon\sqrt n\le H$、$3\epsilon<\nu^4$ 的板和允许的时钟给出
+$j_n$ 连续、短段绝对积分至多 $e_n$、长段平方积分至多 $C^2/n$。
+分界沿用 $u_n=n^{9/10}$。由[原缩放结论](SlabHeat3D/TimeDensityBounds.lean)可取 (188)–(189)。
+
+1. 上述等式已核对能量坐标中的系数。还要把谐转移作用在 Wick 多项式上的等式、两次力的谐投影以及坐标变换接回原 $P^H$ 和 $D_{64}$。
+2. 按 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L104-L108)构造单位帧和单元平均，验证转置对称、整板镜像奇、保实版本和初始界。还要追踪镜像在后续读数上的作用。
+3. 时钟输入要求 $b$ 可积、$\int |b|\le L$ 且 $\int e^{i\eta t}b(\eta)\,d\eta=0$ 对 $t\ge B$ 成立。须分别用 [R11 (88)](../ROUND11_TWO_TIMES.md#L16-L28) 的 $b_n$ 和 [R13](../ROUND13_WEAK_TRANSPORT.md#L31-L36) 的 $\beta_\psi$ 构造并验证。
+4. [R21 (190)](../ROUND21_MACRO_DENSITY.md#L133-L146) 仍需 [R13 (119)](../ROUND13_WEAK_TRANSPORT.md#L149-L166)、[R14 (128)](../ROUND14_FOURTH_RETURN.md#L126-L133)、[R17 (154)](../ROUND17_RIGHT_SOURCE.md#L114-L121) 对中窗的接合，保留合并中的 $n/N$、外部 $\epsilon^2N$ 和先尺寸后测试近似的次序。宏观带号积分趋零另需原文后续论证。
