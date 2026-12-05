@@ -2133,4 +2133,39 @@ $\mu_\eta=\delta_\eta(\Phi)\,dk_0\,dk_1\,dk_2$，其中每个角用归一 Haar�
 5. [光滑截断](SlabHeat3D/CollisionSmoothCutoff.lean)和[弱极限](SlabHeat3D/CollisionWeakCutoff.lean)。在角增量上取固定外截断，乘以三维平方坐标中半径为 $r$ 的截断。外支撑投影位于代表映射连续的区域，故拉回到环面后仍是连续测试。对每个固定 $r$，该测试在同一个较小邻域 $V_k$ 的临界点上等于一，取值在 $[0,1]$，非零处落在 $R^{-1}A_r$。先取弱极限，得到 $\rho(V_k\cap\mathrm{Crit}\,\Phi)\le C_k r$，再令 $r\downarrow0$。
 6. [可数覆盖](SlabHeat3D/WeakRegularCollision.lean)。第四腿 Hessian 非退化的临界点可由上述邻域可数覆盖。剩余集合由[已证的四条腿结论](SlabHeat3D/WeakRegularLegs.lean)给出零质量。各点的邻域和常数可以不同。
 
-[物理命题检查](PhysicalStatementChecks.lean)展开核的归一化、任意符号与平移、局部界的量词次序，以及原三条自由波数上的临界集。下一步在微分非零处识别带正确密度的正则共振面测度，再按原文以单腿 $L^1$ 逼近恢复 (53) 的有限乘积。式 (54) 和回到 (43) 的时钟仍待证。
+[物理命题检查](PhysicalStatementChecks.lean)展开核的归一化、任意符号与平移、局部界的量词次序，以及原三条自由波数上的临界集。下节在微分非零处识别正则共振面测度，再按原文以单腿 $L^1$ 逼近恢复 (53) 的有限乘积。
+
+## R6 正则共振面与式 (54)
+
+本轮完成[原文 (53) 到 (54)](../ROUND6_FIRST_COLLISION.md#L115-L134)的余下步骤。对 $\nu>0,\ell\ge0$ 和固定记录参数，代回[半轴时间积分](SlabHeat3D/ResonanceTimeLimit.lean)后，[first_collision_local_form](SlabHeat3D/FirstCollisionLocalForm.lean) 给出
+\[
+ \int_0^\infty du\int_0^1 dX\,\text{式 (53) 的收缩}
+   =-\int_0^1 q_3(f_+(X,\cdot),f_-(X,\cdot))\,dX.
+\]
+左侧用已验证的余弦表示，保留先作位置平均再积时间的次序。右侧沿用 [R1 的预定形式](../ROUND1_CROSSING.md#L137-L146)和 [R6 对两槽的约定](../ROUND6_FIRST_COLLISION.md#L13-L22)。
+
+### 正则面如何定义和识别
+
+[IsRegularCoarea](SlabHeat3D/RegularCoareaLaw.lean) 用两条性质刻画测度。临界集质量为零。在每张正则图中，对支撑紧含于图内、取值在 $[0,1]$ 的连续测试 $h$，有
+\[
+ (2\pi)^9\int h\,d\rho
+ =\int_{\{z:(0,z)\text{ 在图内}\}}
+   \frac{h(k+E x(0,z))}{|\partial_1\phi(x(0,z))|}\,dz.
+\]
+这里 $E$ 把选出的角和其余八角排入原九个角，$\phi(x)=\Phi(k+Ex)$，$x(a,z)$ 是 $(\phi(x),x_{2:9})$ 的局部逆。加法按角取模，第四腿始终为 $k_0+k_1-k_2$。
+
+这就是正则 delta 的图坐标写法。对实际选出的坐标置换，若第一个角在零面上为 $t(z)$，则 $\partial_j t=-\partial_{z_j}\phi/\partial_1\phi$，故欧氏图面积因子为 $\sqrt{1+|\nabla t|^2}=|\nabla\phi|/|\partial_1\phi|$。因此 $dz/|\partial_1\phi|$ 对应 $dS/|\nabla\Phi|$。Lean 直接用图积分定义并证明唯一性，上述欧氏面积解释未另行形式化为对独立 Hausdorff 测度定义的等价定理。下游只调用图积分。
+
+1. [归一化](SlabHeat3D/CollisionAngularVolume.lean)。每个角的半开基本区间经平移投到圆上，实长度测度推为 $2\pi$ 倍概率 Haar。九个角相乘给出准确因子。
+2. [选角](SlabHeat3D/CollisionGraphAxes.lean)、[相位作坐标](SlabHeat3D/CollisionPhaseGraph.lean)和[原环面图](SlabHeat3D/RegularCollisionChart.lean)。正则点总能通过置换选出一个非零偏导。逆函数定理给局部逆，缩小到不跨基本区间边界的邻域。选角保持体积。
+3. [逐纤维换元](SlabHeat3D/CollisionGraphJacobian.lean)。固定其余八角，在实际图的截面上做一维换元，导数取绝对值。[测试函数除以该因子](SlabHeat3D/CollisionGraphTest.lean)后移到相位坐标，在图外延为零，仍连续且紧支撑。[正宽积分等式](SlabHeat3D/CollisionGraphIntegral.lean)同时保留归一化和 Jacobian。
+4. [撤宽](SlabHeat3D/CollisionPoissonSlice.lean)。代入 $a=\eta t$ 得到总质量一的标准 Cauchy 核。测试的统一界与支撑在其余八角上的紧投影提供可积支配，故极限只取 $a=0$。
+5. [唯一性](SlabHeat3D/RegularCoareaUnique.lean)。每张图内用连续截断和测度正则性确定限制测度。可数覆盖正则集，补集由上一节给零质量。结合弱紧性，[整族正宽测度弱收敛](SlabHeat3D/RegularResonance.lean)到唯一满足图公式的有限测度。图公式本身不含展宽、微观电流或待定系数。
+
+### 从连续测试恢复原振幅
+
+[共同单腿上界](SlabHeat3D/CollisionLegControl.lean)给出有限测度 $\sigma=K\,dk$，同时控制所有正宽及正则面测度的每条边际。掠射集合在 $\sigma$ 下为零。取其开邻域 $U$，使 $\sigma(U)$ 任意小。[单腿连续截断](SlabHeat3D/CollisionLegApproximation.lean)在掠射附近为零，在 $U$ 外为一，值域在 $[0,1]$。四条腿各乘同一截断。对模长至多 $M$ 的原振幅，替换误差只在某腿进入 $U$ 时出现，积分误差至多 $8M\sigma(U)$。这实现了原文所需的单腿 $L^1$ 逼近及一致上界。
+
+[两槽乘积](SlabHeat3D/CollisionTestLimit.lean)在四腿均不掠射处连续，已有原模型界对位置和记录参数一致。[位置平均](SlabHeat3D/CollisionAmplitudeLimit.lean)用总质量界支配，得到原振幅在正则面上的可积性和撤宽极限。[物理命题检查](PhysicalStatementChecks.lean)展开了九角因子、图权重、动量约束、两个带号和、四个频率平方的分母及 $-9\pi/16$。复延拓按双线性配对，第二槽不取共轭。这里验证了实际端面输入的积分，不主张对任意不可积输入的双线性定理。
+
+**尚缺的接合。** [R6 第五节](../ROUND6_FIRST_COLLISION.md#L137-L145)还要把固定参数的 (54) 接回 R5 (42) 的尺寸极限与同一记录时钟，恢复 (43)。本轮没有改变②至⑥。

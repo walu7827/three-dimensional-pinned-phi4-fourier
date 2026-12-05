@@ -5574,3 +5574,45 @@ example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
       collisionPhase ν (k.1+torusAngles u.1,k.2.1+torusAngles u.2.1,
         k.2.2+torusAngles u.2.2)) 0=0}=0 := by
   simpa [ae_iff,collisionChart] using weak_regular_collision p l t
+
+-- R6 (54). Check the independent regular graph prescription, including
+-- the nine Haar factors, the selected partial derivative and the zero slice.
+section
+open scoped ENNReal
+example {ν : ℝ} (p : 0<ν) (k : FreeWaves) (C : RegularCollisionChart ν k)
+    (K : Set FreeWaves) (b : IsCompact K) (s : K ⊆ graphWave k C.E '' C.e.source)
+    (f : FreeWaves → ℝ) (c : Continuous f) (u : Function.support f ⊆ K)
+    (v : ∀ w,f w ∈ Set.Icc (0:ℝ) 1) :
+    (ENNReal.ofReal (2*π))^9 *
+      (∫⁻ w,ENNReal.ofReal (f w) ∂(regularResonance ν p : Measure FreeWaves))=
+    ∫⁻ z : (ℝ × ℝ) × RealTriple × RealTriple,ENNReal.ofReal
+      (C.e.target.indicator (fun y =>
+        f (shiftWaves k (C.E (C.e.symm y))) /
+        |fderiv ℝ (collisionChart ν k ∘ C.E) (C.e.symm y) (1,0)|) (0,z)) :=
+  (regular_resonance_coarea p).2 k C K b s f c u v
+end
+
+example {ν : ℝ} (p : 0<ν) :
+    (∃! ρ : FiniteMeasure FreeWaves,IsRegularCoarea ν ρ) ∧
+    Tendsto (finiteResonance ν p) (𝓝[>] 0) (𝓝 (regularResonance ν p)) :=
+  ⟨⟨_,regular_resonance_coarea p,fun _ a =>
+    regular_coarea_unique p a (regular_resonance_coarea p)⟩,tendsto_regular_resonance p⟩
+
+-- Both original impact slots are integrable as a product on the regular surface.
+example {ν : ℝ} (p : 0<ν) (ℓ l q X : ℝ) :
+    Integrable (collisionAmplitude ν ℓ l q X) (regularResonance ν p : Measure FreeWaves) :=
+  regular_amplitude_integrable p ℓ l q X
+
+-- Expand the position average, the momentum constraint, the two signed
+-- sums and the coefficient. The second sum has no complex conjugation.
+example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l q : ℝ) :
+    let w := fun k : FreeWaves => ![k.1,k.2.1,k.2.2,k.1+k.2.1-k.2.2]
+    let D := fun X k s => ∑ i : Fin 4,(waveSign (collisionSigns i):ℂ)*
+      bareFrequency ν (0,w k i)*faceImpactSymbol ν ℓ l q (X,w k i) s
+    let Q := fun X => (9*(π:ℂ)/16)*(∫ k,D X k true*D X k false/
+      (∏ i : Fin 4,(bareFrequency ν (0,w k i):ℂ)^2)
+      ∂(regularResonance ν p : Measure FreeWaves))
+    Integrable Q cellLaw ∧
+      (∫ u in Set.Ioi (0:ℝ),∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l q X)=
+        -(∫ X in (0:ℝ)..1,Q X) :=
+  first_collision_local_form p h l q

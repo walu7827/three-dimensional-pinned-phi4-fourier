@@ -159,3 +159,4 @@ import SlabHeat3D.ResonanceMarginals
 import SlabHeat3D.WeakCollisionRank
 import SlabHeat3D.CollisionMorseSplitting
 import SlabHeat3D.WeakRegularCollision
+import SlabHeat3D.FirstCollisionLocalForm
