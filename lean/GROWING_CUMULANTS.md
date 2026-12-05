@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 已按上述预算验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。下文末节给出反演、升降阶、指数预算及剩余依赖。带额外时间的 (177)、(183) 与穿越极限仍待完成。
+**当前边界。** 已按上述预算验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。下文末节给出 (177)、(183) 两条标记腿都来自旧层时的[单项时间界](SlabHeat3D/UniformInheritedRead.lean)。碰到新腿的情形、完整迭代和穿越极限仍待完成。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -813,6 +813,65 @@ $$
 **尚缺的接合。** R20 第一节另述的空间镜像相容性仍待验证。
 [R20 (177)](../ROUND20_TRUE_ENDPOINT.md#L69-L98) 与
 [R21 (183)](../ROUND21_MACRO_DENSITY.md#L50-L65) 需要剩余时间内全部 $h$ 的 $p_2(Y_l;h)$。
-两条标记腿都来自旧层时要把读取延长到 $t+h$，还要保留新三腿用于 (167) 的时间平方估计。
+下节验证两条标记腿都来自旧层时的单项界。
 当前 (176) 仅在生成元误差中使用 $p_2(K;0)$。
 后续须按层累计常数，接入实际选层、真实末端、增长阶尾与穿越极限。
+
+## R20 (177)、R21 (183) 中两条标记腿都来自旧层
+
+原文用 [R19 (167)](../ROUND19_FIRST_FULL_RETURN.md#L41-L48) 的三腿时间平方估计。
+下面按 [R20 第三节](../ROUND20_TRUE_ENDPOINT.md#L69-L98) 的次序，先读旧腿，再把新三腿投影回初态。
+[R21 第三节](../ROUND21_MACRO_DENSITY.md#L50-L65) 正是在这里继承前层的实际常数。
+本节用 $D_0$ 表示前层剩余时间，以区别于 R21 中首层时间权的 $L^2$ 范数 $D$。
+
+**传播和读取。** [逐腿传播](SlabHeat3D/SlotPropagation.lean)等于 (175) 的谐系数生成元指数。
+[两腿读取](SlabHeat3D/TimedReading.lean)在同一格点分别选位置或动量，允许任意两条不同的腿。
+[最大值](SlabHeat3D/TimedPairMaximum.lean)在 $h=0$ 精确等于 (176) 的读取量。
+[传播后读取](SlabHeat3D/ReadPropagation.lean)等于先在 $t+h$ 读两腿，再对余腿传播 $t$。
+[置换](SlabHeat3D/TimedPermutations.lean)保持最大值，正时间的未读腿在能量坐标收缩。
+这里没有假设张量已经对称。
+
+**保留两种格点标签。** [未平均升阶](SlabHeat3D/UnaveragedRise.lean)取
+$X=\sum_i a_i^{\otimes3}\otimes K_{b_i}$。实部、虚部分别等于原升阶中的插入项。
+对 $0\le t\le R$、$0\le h\le D_0-R$，在旧腿上同点读取后，
+[逐时恒等式](SlabHeat3D/InheritedRead.lean)给出
+$\sum_i(S(t)^Ta_i)^{\otimes3}\otimes T_{ij}(t,h)$，其中 $j$ 是读取点。
+若 $\sup_{0\le u\le D_0}p_2(K;u)\le H$，则
+[旧腿平方和](SlabHeat3D/InheritedMass.lean)满足
+$\sum_{ij}\|T_{ij}(t,h)\|^2/V\le H^2$。
+选升阶动量坐标只限制已有自由标签的求和，两个点都保留，体积只除一次。
+
+**(167) 的平稳路径投影。** 在任意有限时点与格点上，记平稳两时 Gram 为 $L$，
+初态行的 Gram 为 $G$。[初态投影余项](SlabHeat3D/InitialTriple.lean)用原板的
+lag_form_lower 证明 $L-G$ 半正定。三腿张量积对应逐元积 $\circ$。
+[三腿投影](SlabHeat3D/TripleGram.lean)用
+$(L-G)\circ(L\circ L+L\circ G+G\circ G)$
+证明逐元立方的差仍半正定。这在 Gram 上实现原文投影，保留两时协方差的符号。
+
+[积分非负性](SlabHeat3D/GramIntegralPositive.lean)把上述有限和传到时间积分。
+对归一化时间测度积分 $N$ 个标签，得到 $N$ 个对角项和 $N(N-1)$ 个非对角项。
+令 $N$ 任意大即得双重积分非负。[路径投影积分式](SlabHeat3D/PathTripleIntegral.lean)
+核对对角、乘积和各行可积，允许每个格点有独立的实 $L^2$ 时间系数。
+[行列估计](SlabHeat3D/CubeRows.lean)保留两种时间次序，负时差取转置。
+由位置行列平方和及 (26)，逐元立方的时间核受
+$C(1/\nu^2)^2(1+|s-t|)^{-7/6}$ 控制。
+[时间 Schur 估计](SlabHeat3D/CrossingQuadratic.lean)用该权在两侧的可积性。
+[复系数和全部自由标签](SlabHeat3D/ThreeFreeLabels.lean)逐坐标相加，代价不含自由标签数。
+这里验证了 (177) 调用的 (167) 形式，其他旧腿已经传播并作为固定空间中的系数。
+
+**代回原积分。** 写 $Y=\int_0^R w(t)e^{t\mathsf C}X\,dt$，令 $P_h$ 为上述指定旧腿的读取。
+[积分恒等式](SlabHeat3D/InheritedSignal.lean)与[平方界](SlabHeat3D/InheritedTimeCost.lean)给出
+\[
+ \frac{\|P_hY\|^2}{V}\le
+ 12C(1/\nu^2)^2\,H^2\int_0^R |w(t)|^2\,dt .
+\]
+[统一旧腿估计](SlabHeat3D/UniformInheritedRead.lean)调用已验证的原板 (26)。
+固定 $\nu>0,A,B\ge0$ 后先取正的阈值和常数，再量化 $n,M,\epsilon$、次数、标记与置换。
+在原板 $g=1$、$n\le AM$、非负小耦合和 $0<R\le Bn$ 下，
+若 $|w|\le1$ 几乎处处，则归一化读取至多 $L_0\sqrt R\,H$。
+允许对升阶单项及其标记一起作任意置换。
+
+**尚缺。** 上式仅处理未平均升阶的一项和指定旧腿。要取完整最大值，还需任意标记布局的分类、
+至少一条新腿时的衰减与行堆叠估计，并接入首层 $W_F$。还须接合全张量范数、
+真实升阶的负号、次数因子及对称平均，按层归纳 (177)、(183)，保留 R21 的逐层常数。
+增长阶尾、穿越极限及空间镜像相容性继续开放。

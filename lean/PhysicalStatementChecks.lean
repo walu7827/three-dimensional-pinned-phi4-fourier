@@ -3309,3 +3309,56 @@ example (hn : 0<n) (hb : k+1≤b) (hc : fullGradeExponent ν g≤C) (small : ε*
   obtain ⟨u,p,i,e⟩ := (t K).exists
   exact ⟨u,p,i,e⟩
 end
+
+-- R19 (167), R20 (177) and R21 (183), both marked legs inherited.
+section
+variable {n M k d : ℕ} [NeZero M] {ν g ε : ℝ}
+  (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "I" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "V" => slabVolume n M
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+
+example (K : ComplexSlots J k) : pairAtTime U 0 K=pairAtZero U⁻¹ K :=
+  pair_time_zero _ _
+
+example (K : ComplexSlots J k) (h t : ℝ) (ht : 0≤t) (p : Equiv.Perm (Fin k)) :
+    pairAtTime U h (propagateSlots U t (K ∘ slotPerm p))≤pairAtTime U (t+h) K := by
+  rw [propagate_perm,pair_time_perm]
+  exact pair_time_propagate hν hg he hs ht h K
+
+example {R : ℝ} (hR : 0<R) (b : I → ℝ → ℝ)
+    (hb : ∀ i,MemLp (b i) 2 (volume.restrict (Icc (0:ℝ) R))) :
+    (∑ x : J × J × J,(∫ t in Icc (0:ℝ) R,∑ i,b i t*
+      (initialReading U t i x.1*initialReading U t i x.2.1*initialReading U t i x.2.2))^2)≤
+    ∫ z,∑ i,∑ j,(b i z.1*b j z.2)*lagCov U (z.1-z.2) i j ^ 3
+      ∂(volume.restrict (Icc (0:ℝ) R)).prod (volume.restrict (Icc (0:ℝ) R)) :=
+  stationary_three_integral hν hg he hs hR hb
+
+example {R C D H h : ℝ} (hR : 0<R) (hc : 0≤C)
+    (decay : ∀ t ∈ Icc (0:ℝ) R,positionMaximum U U⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)))
+    (w : ℝ → ℂ) (hw : MemLp w 2 (volume.restrict (Icc (0:ℝ) R)))
+    (hp : 0≤h) (hr : h≤D-R) (e : MarkLayout k d) (c : Fin 2 → Bool)
+    (K : ComplexSlots J (k+1)) (prev : ∀ u ∈ Icc (0:ℝ) D,pairAtTime U u K≤H) :
+    (∑ z,‖timedRead U h (skipMark (skipMark (skipMark e))) c
+      (∫ t in Icc (0:ℝ) R,w t • NormedSpace.exp (t • harmonicOperator U (k+2))
+        (rawRise U⁻¹ K)) z‖^2)/V≤12*(C*(1/ν^2)^2)*(∫ t in Icc (0:ℝ) R,‖w t‖^2)*H^2 := by
+  rw [←layer_exponential]
+  exact inherited_time_square hν hg he hs hR hc decay hw hp hr e c K prev
+end
+
+example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+    ∃ E L : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<L ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (he : 0≤ε),ε≤E → ∀ hs : 3*ε<ν^4,
+      let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
+      ∀ R D H h : ℝ,0<R → R≤B*n → 0≤h → h≤D-R →
+      ∀ w : ℝ → ℂ,MemLp w 2 (volume.restrict (Icc (0:ℝ) R)) →
+        (∀ᵐ t ∂volume.restrict (Icc (0:ℝ) R),‖w t‖≤1) →
+      ∀ (k d : ℕ) (e : MarkLayout k d) (p : Equiv.Perm (Fin (k+3))) (c : Fin 2 → Bool)
+        (K : ComplexSlots (SlabCoord (Site n M)) (k+1)),
+        (∀ u ∈ Icc (0:ℝ) D,pairAtTime U u K≤H) →
+        Real.sqrt (∑ z,‖timedRead U h ((skipMark (skipMark (skipMark e))).trans p) c
+          (layerIntegral U R w (rawRise U⁻¹ K ∘ slotPerm p)) z‖^2)/Real.sqrt (slabVolume n M)≤
+          L*Real.sqrt R*H :=
+  uniform_inherited_read hν hb ha

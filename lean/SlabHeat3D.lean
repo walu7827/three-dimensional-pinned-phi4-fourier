@@ -120,3 +120,4 @@ import SlabHeat3D.OrthogonalGradientPower
 import SlabHeat3D.DiagonalDriftFirstLine
 import SlabHeat3D.DiagonalStarComparison
 import SlabHeat3D.FullGradeComparison
+import SlabHeat3D.UniformInheritedRead
