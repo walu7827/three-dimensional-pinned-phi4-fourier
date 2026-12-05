@@ -117,3 +117,4 @@ import SlabHeat3D.LowDegreeOrthogonality
 import SlabHeat3D.OrthogonalDegreeBudget
 import SlabHeat3D.OrthogonalTwoLegExpansion
 import SlabHeat3D.OrthogonalGradientPower
+import SlabHeat3D.DiagonalDriftFirstLine

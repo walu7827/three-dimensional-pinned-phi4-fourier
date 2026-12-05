@@ -619,7 +619,57 @@ $$
 $$
 这样两个小因子的来源和求和范围都已明确。
 
-**第 4 步仍缺什么。** 尚须乘回 $C_{ri}$ 并对整块余项给出算子界，
-把 (174) 用于剩下的 $j-1$ 腿，核对所选两腿均排除微分腿，
-再左乘 $M_j^{-1}$ 得到 (175) 第二行。还要接合动量反演和镜像、(176) 的下降项，
-最后代入随尺寸增长的次数并完成①的穿越极限。
+## R20 (175) 第一行已在 R21 第 4 步的增长阶范围内验证
+
+[最终命题](SlabHeat3D/DiagonalDriftFirstLine.lean)为
+`diagonal_drift_first_line`。在原板、原 Gibbs 律和原微观时间下，
+对任意 $1\le j\le J$ 及复对称张量 $K$，同一组线性映射
+$O_j,M_j,\mathsf L_{jj}$ 满足 (173) 的 Gram 估计、(174) 和
+$$
+ \left\|M_j\mathsf L_{jj}K-
+ \left(\sum_h(C^T)_h K
+ -3\epsilon\sum_{r<l}\mathsf D_{rl}
+     \sum_{h\notin\{r,l\}}(C^T)_h K\right)\right\|_2
+ \le\epsilon^2 e^{c(J+1)^4}\|K\|_2 .
+$$
+这里 $c\ge$ `driftExponent ν g` 且 $\epsilon e^{c(J+1)^4}\le1/10$。
+这是普通系数平方和范数。两边同时除以 $\sqrt V$ 即为原体积归一。
+以下对应 [R20 第二节](../ROUND20_TRUE_ENDPOINT.md#L39-L56) 的具体步骤。
+
+1. [漂移矩阵](SlabHeat3D/DriftMatrixBound.lean)由能量根和两个端面摩擦得到
+   $\|C\|\le F=4(1+4\nu^2+12g)$。[积分配对](SlabHeat3D/IntegratedDrift.lean)
+   在每个相点先作用整个矩阵，再取模并对两侧向量用柯西不等式。
+   [真实生成元配对](SlabHeat3D/GeneratorSlices.lean)据此控制上节的双低阶项。
+   在除以 $j!$ 之前，其误差至多
+   $F\epsilon^2(2j^2+2(j-1))B_j^2\|H\|_2\|K\|_2$。
+
+2. 对剩余 $j-1$ 腿使用同一 (174) 的算子界。
+   [切片求和](SlabHeat3D/TailDriftForm.lean)恢复完整张量范数。
+   [阶乘换算](SlabHeat3D/TailGramError.lean)给出 $j^2(j-1)!/j!=j$。
+   若求导后没有剩余腿，常数 Gram 精确，选对之和为空。
+   [统一预算](SlabHeat3D/DriftBudget.lean)在指数中保留 $2c_g+6F$，
+   同时吸收两项误差和次数因子，得到[指定一条微分腿的估计](SlabHeat3D/SlicedDriftEstimate.lean)。
+
+3. [插回标签](SlabHeat3D/UndifferentiatedPair.lean)按原顺序把尾部的两条腿
+   映到避开 $h$ 的全部无序对，一一对应。[两腿替换](SlabHeat3D/LiftTailPair.lean)
+   保持 $h$ 和其余未选择标签。[交换有限求和](SlabHeat3D/ExcludedDriftLeg.lean)
+   把 $j$ 倍首腿配对还原成上式的求和。矩阵下标为 $C_{ri}$，即右槽系数上的 $C^T$。
+   [双槽估计](SlabHeat3D/DiagonalDriftForm.lean)对独立的 $H,K$ 成立。
+   [置换选对](SlabHeat3D/PermutedLegPair.lean)同时处理两条腿次序翻转，
+   保证[显式主项保持对称](SlabHeat3D/SymmetricDrift.lean)。
+
+4. [线性分阶](SlabHeat3D/LinearGibbsGrade.lean)和[生成元配对](SlabHeat3D/GeneratorDual.lean)
+   在真实相空间定义有限阶对偶泛函。由 (173) 的小量条件，
+   [对称系数空间的 Gram 配对](SlabHeat3D/SymmetricTensorDual.lean)非退化。
+   因此存在唯一的[对角系数输出](SlabHeat3D/DiagonalCoefficient.lean)，满足对每个 $H$
+   $$
+     \langle O_jH,L O_jK\rangle_\mu
+       =\langle O_jH,O_j\mathsf L_{jj}K\rangle_\mu
+       =j!\langle H,M_j\mathsf L_{jj}K\rangle .
+   $$
+   两侧可积性已验证。以对称误差本身测试得到上述算子界。这里只用有限阶投影。
+
+**第 4 步仍缺什么。** (175) 第二行须按原文左乘 $M_j^{-1}$，
+用同一个 (174) 消去未选腿上的一阶项，保留两条已选腿上的正号修正并控制全部二阶余项。
+还要验证 $C a_i=-b_i$ 的读取方向、反演与镜像、(176) 的下降项，
+再接增长阶动力学尾和①的穿越极限。

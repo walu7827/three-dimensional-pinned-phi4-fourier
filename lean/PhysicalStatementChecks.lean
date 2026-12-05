@@ -3105,3 +3105,66 @@ example (hb : d≤b) (hc : max 0 (degreeExponent ν g)≤C)
         (ε*Real.exp (gradeExponent ν g*((d:ℝ)+1)^2))^2*((∑ t,‖K t‖^2)/V) :=
   orthogonal_gradient_power hν hg he hs hb hc small hk hf
 end
+
+section
+-- R20 (175), first line, under the common highest-degree condition.
+open scoped ComplexConjugate
+open Finset
+variable {n M k b : ℕ} [NeZero M] {ν g ε C : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "γ" => gibbs n M ν g ε
+local notation "X" => Fin (k+1) → J
+local notation "S" => symmetricTensors J (k+1)
+
+example (x : J → ℝ) :
+    (∑ i,((energyDriftMatrix U *ᵥ x) i)^2)≤(4*forwardCost ν g)^2*∑ i,x i^2 :=
+  energy_drift_bound hν hg he hs x
+
+example (h : Fin (k+1)) (f : LegPair (k+1) → ℂ) :
+    (∑ s : LegPair (k+1) with h ∉ s.val,f s)=∑ t : LegPair k,f (skipPair h t) :=
+  sum_skip_pairs h f
+
+example (K : X → ℂ) (a : X) :
+    diagonalDriftApprox U U⁻¹ ε K a=
+      (∑ h,∑ r,(energyDriftMatrix U r (a h):ℂ)*K (Function.update a h r))-
+      3*(ε:ℂ)*∑ s : LegPair (k+1),twoLegAction U⁻¹ s
+        (fun t => ∑ h : Fin (k+1) with h ∉ s.val,
+          ∑ r,(energyDriftMatrix U r (t h):ℂ)*K (Function.update t h r)) a := rfl
+
+example (H K : S) :
+    (∑ a,conj (H.val a)*diagonalDriftApprox U U⁻¹ ε K.val a)=
+      ((k+1:ℕ):ℂ)*∑ r,∑ i,(energyDriftMatrix U r i:ℂ)*
+        (∑ t,conj (H.val (slotCons i t))*tailApprox U⁻¹ ε K.val r t) :=
+  diagonal_drift_pair U U⁻¹ ε H.property K.property
+
+example (hb : k+1≤b) (hc : driftExponent ν g≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
+    {H K : X → ℂ} (hh : ∀ p t,H (slotPerm p t)=H t) (hk : ∀ p t,K (slotPerm p t)=K t)
+    {a f : Ph → ℂ} (ha : IsGibbsGrade U γ H a) (hf : IsGibbsGrade U γ K f) :
+    ‖(∫ x,conj (a x)*equilibriumAction ν g ε f x ∂γ)/((k+1).factorial:ℂ)-
+      ∑ t,conj (H t)*diagonalDriftApprox U U⁻¹ ε K t‖≤
+      ε^2*Real.exp (C*((b:ℝ)+1)^4)*
+        (Real.sqrt (∑ t,‖H t‖^2)*Real.sqrt (∑ t,‖K t‖^2)) :=
+  (diagonal_drift_form hν hg he hs hb hc small hh hk ha hf).2
+
+-- Read off the genuine diagonal projection, the Gram normalization,
+-- and the uniform coefficient estimate from the very same maps.
+example (hb : k+1≤b) (hc : driftExponent ν g≤C)
+    (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
+    ∃ (O : S →ₗ[ℂ] (Ph → ℂ)) (A : (X → ℂ) →ₗ[ℂ] (X → ℂ)) (Q : S →ₗ[ℂ] S),
+      (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
+      (∀ H K : S,(∫ x,conj (O H x)*O K x ∂γ)=
+        ((k+1).factorial:ℂ)*∑ t,conj (H.val t)*A K.val t) ∧
+      (∀ K P,(∀ H : S,Integrable (fun x => conj (O H x)*equilibriumAction ν g ε (O K) x) γ ∧
+        Integrable (fun x => conj (O H x)*O P x) γ ∧
+        (∫ x,conj (O H x)*equilibriumAction ν g ε (O K) x ∂γ)=
+          (∫ x,conj (O H x)*O P x ∂γ)) ↔ P=Q K) ∧
+      ∀ K : S,Real.sqrt (∑ t,‖A (Q K).val t-diagonalDriftApprox U U⁻¹ ε K.val t‖^2)≤
+        ε^2*Real.exp (C*((b:ℝ)+1)^4)*Real.sqrt (∑ t,‖K.val t‖^2) := by
+  obtain ⟨O,A,Q,ho,_,pair,proj,bound⟩ :=
+    diagonal_drift_first_line (n:=n) (M:=M) hν hg he hs hb hc small
+  exact ⟨O,A,Q,ho,fun H K => (pair H K).2,proj,fun K => (bound K).2.2⟩
+end
