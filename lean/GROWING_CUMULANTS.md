@@ -1595,3 +1595,32 @@ $$
 时给出一个趋于 $|\lambda/\tau|\,|\ell|\rho$ 的误差上界。这个界保留了先取尺寸极限、再缩区间的次序。
 
 尚须把括号用 (44)、(49) 归到 $\tfrac12(1-R)R^{j-1}$ 对该向量的作用，分割原积分，控制停止点之后的尾项并按原文取极限。(50) 和 (51) 仍待完成。
+
+## R6 带号向量极限与固定多项式
+
+本轮只改①。[R6 (44)、(45)](../ROUND6_FIRST_COLLISION.md#L27-L41) 中 $J$ 表示面号算子，以下用 $J_0$ 记保留的碰壁次数。取固定非掠射射线和体内中心。板的频率是 $\xi_n=\lambda\epsilon_n^2/\tau$，$\tau=y/\alpha$。Lean 中分别以 l、q 表示 $\lambda,\tau$。
+
+**区间的无权贡献。** 对实际能量流作[实配对耗散微分](SlabHeat3D/StatePairLoss.lean)，取基向量后按复输入求和并积分。[both_read_interval](SlabHeat3D/IntervalLoss.lean) 在每个有限区间 $[a,b]$ 给出 (44) 的向量恒等式
+$$
+ \int_a^b T^*T\,v_n\,dt
+ =\tfrac12\bigl(S(a)^*S(a)-S(b)^*S(b)\bigr)v_n .
+$$
+两端分别位于第 $j-1$ 和第 $j$ 次反射后。用 [(49)](SlabHeat3D/PhysicalRoundTrip.lean) 得到[相邻幂之差](SlabHeat3D/ImpactWeight.lean)，即 $\tfrac12(1-R)R^{j-1}v_n+o(1)$，包括零反射率。接上前一轮面号与相位替换，[每次贡献](SlabHeat3D/PhysicalImpactTerm.lean) 对应 (45) 的第 $j$ 项，固定区间半宽 $\rho$ 时仍计入相位误差。
+
+**停止点和完整求和。** [原积分分割](SlabHeat3D/ImpactPartition.lean)保留停止点前区间外部分、所有互离区间及整个半直线尾部。对停止点 $b=nT$，[尾积分](SlabHeat3D/StoppedRead.lean) 平移时间后带一个单位相位。第一端面测试保留延迟 $b$，第二个信号用半群性质从 $S(b)v_n$ 重新演化。两因子的 (44) 能量界给出尾向量范数至多 $\|S(b)v_n\|/2$，故上极限至多 $R^{J_0/2}/2$。
+
+以 $F_{J_0}$ 表示 [(45) 带号级数](SlabHeat3D/ImpactSeries.lean)的前 $J_0$ 项之和。[整向量误差](SlabHeat3D/StoppedError.lean)由[一个逐板上界](SlabHeat3D/ImpactMajorant.lean)控制，该上界在固定 $J_0,\rho$ 下趋于
+$$
+ J_0|\lambda/\tau|\,|\ell|\rho
+ +\tfrac12\sqrt{R^{J_0}}+|F_{J_0}-f_s|.
+$$
+先取尺寸极限，再缩区间，最后增加碰壁次数。每条非掠射射线上 $0\le R<1$，故级数绝对收敛且余项趋零。无需统一停止次数。[physical_face_packet_limit](SlabHeat3D/PhysicalFaceLimit.lean) 由此完成 [R6 (50)](../ROUND6_FIRST_COLLISION.md#L79-L91)，在原能量范数中作用于原波包。
+
+**代回 (51)。** [角变量上的符号](SlabHeat3D/CircleImpact.lean)由周期性定义，在掠射零测集取零。[physical_face_propagation](SlabHeat3D/PhysicalFacePropagation.lean) 已给出帧公式要求的 (50)，保留两个极化、实际中心和任意收敛的横向网格。[包络构造](SlabHeat3D/FrameEnvelope.lean)取光滑紧支频域函数，归一化后逆变换，由 Plancherel 得单位质量。
+
+对 $M\to\infty$ 和原尺寸耦合，任一固定矩阵三角多项式 $P$ 均有[真实板极限](SlabHeat3D/PhysicalFacePolynomial.lean)
+$$
+ V^{-1}\|L_n(\xi_n)-\operatorname{Op}_n(P)\|_{\rm HS}^2
+ \longrightarrow \int\sum_{a,b}|L_{ab}-P_{ab}|^2\,dq_{\rm frame}.
+$$
+[物理命题检查](PhysicalStatementChecks.lean)展开 (50) 的级数、原记录时间和载波，并核对现有 (51) 推导可直接调用。要完成 [(51)](../ROUND6_FIRST_COLLISION.md#L93-L101)，仍需按原文构造位置周期延拓后的 Fejér 多项式，证明矩阵误差趋零。保留统一上界供后续算子范数估计。后面的滑动区间局部化、刚度平方根替换和矩阵乘积仍待验证。

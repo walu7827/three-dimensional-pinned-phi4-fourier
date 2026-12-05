@@ -4546,3 +4546,93 @@ example (hg1 : (∫ u,‖g u‖^2)=1) (l q : ℝ) (i : ℕ) (hi : i<J) :
           faceAction (U n) (x n) true (fun _ => 1) (W n)))≤err n :=
   physical_impact_freeze hν he hs scale p hy hz g hg s hk hx hb hT J gap hw hg1 l q i hi
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real
+
+-- R6 (44) on a finite interval, and the stopped part of the same
+-- signed half-line integral. In particular both constants are 1/2.
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (v : SlabCoord (Site n M) → ℂ) {a b : ℝ} (ha : 0≤a) (hab : a≤b) (ξ : ℝ) :
+    let A := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
+    let B := fun t => slabAdjoint A t (slabEvolution A t v)
+    faceAction A v false (fun _ => 1) (Set.Icc a b)+
+      faceAction A v true (fun _ => 1) (Set.Icc a b)=(1/2:ℂ) • (B a-B b) ∧
+    cLength (signedRead A v ξ (Set.Ioi b))≤(1/2)*cLength (slabEvolution A b v) :=
+  ⟨both_read_interval hν he hs v hab,signed_read_tail hν he hs v ξ (ha.trans hab)⟩
+
+open PacketTopology
+variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (p : ∀ n,Face (m n)) {y z : WaveCircle}
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+    (g : 𝓢(ℝ,ℂ)) (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
+    (s : Bool) {k : ℝ} (hk : Real.sin k≠0)
+    {b : ℕ → ℝ} (hx : X ∈ Set.Ioo (0:ℝ) 1) (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+local notation "D" => limitingNormalMass ν y z
+local notation "P" => (fun n => slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g)
+local notation "τ" => impactTime D X s k
+local notation "x" => (fun n => flightInput (P n) (p n))
+local notation "R" => wallReflectivity D k
+variable (hg1 : (∫ u,‖g u‖^2)=1)
+include scale hy hz hg hk hx hb hg1
+
+-- R6 (50), with the original record time q/ε². Expand the full signed
+-- series, with i=j-1, the hit distance, and the input at its actual centre.
+example (l q : ℝ) :
+    let v := fun n => polarLift (p n) s (fun r : Fin (n+1) => openPacket g n (b n) r*
+      Complex.exp (((r.val:ℂ)-b n)*k*Complex.I))
+    let d := fun i : ℕ => ℓ*((firstSpan (firstWall s k) X+i)/normalTravel D k)
+    let f := ∑' i : ℕ,((if imageWall (firstWall s k) i then (-1:ℂ) else 1)*
+      Complex.exp (((l/q*d i:ℝ):ℂ)*Complex.I))*(((1-R)*R^i/2:ℝ):ℂ)
+    Tendsto (fun n => cLength ((fun a => ∑ j,faceHessian (U n) (l/(q/ε n^2)) a j*v n j)-
+      f • v n)) atTop (𝓝 0) := by
+  simp only [div_div_eq_mul_div]
+  exact physical_face_packet_limit hν he hs scale p hy hz g hg s hk hx hb hg1 l q
+end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real
+open PacketTopology
+variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+include scale
+
+-- Check the precise (50) interface used by the original frame.
+example (l q : ℝ) :
+    ∃ g : 𝓢(ℝ,ℂ),HasCompactSupport (fun u : ℝ => (𝓕 g) u) ∧ (∫ u,‖g u‖^2)=1 ∧
+      FacePacketPropagation g (fun n => faceHessian (U n) (l*ε n^2/q)) (faceImpactSymbol ν ℓ l q) := by
+  obtain ⟨g,a,b⟩ := frame_envelope_exists
+  exact ⟨g,a,b,physical_face_propagation hν he hs scale g a b l q⟩
+
+-- Inner limit of (51) at fixed P, with the volume normalization expanded.
+example (hm : Tendsto m atTop atTop) (l q : ℝ) {ι : Type*} [Fintype ι] (P : ι → SlabMode) :
+    Tendsto (fun n => (∑ a,∑ b,‖faceHessian (U n) (l*ε n^2/q) a b-
+      slabQuantize P a b‖^2)/slabVolume n (m n)) atTop
+      (𝓝 (matrixSymbolEnergy (faceSymbolDifference (faceImpactSymbol ν ℓ l q) P))) :=
+  (physical_face_polynomial_limit hν he hs scale hm l q P).2
+
+-- The outer limit still needs the matrix approximation. Verify that this
+-- is now the only missing input to the existing two-limit implication.
+example (hm : Tendsto m atTop atTop) (l q : ℝ)
+    {ι : ℕ → Type*} [∀ j,Fintype (ι j)] (P : ∀ j,ι j → SlabMode)
+    (hp : Tendsto (fun j => matrixSymbolEnergy
+      (faceSymbolDifference (faceImpactSymbol ν ℓ l q) (P j))) atTop (𝓝 0)) :
+    Tendsto (fun j => limsup (fun n =>
+      (Real.sqrt (slabVolume n (m n)))⁻¹*
+        Real.sqrt (∑ a,∑ b,‖faceHessian (U n) (l*ε n^2/q) a b-
+          slabQuantize (P j) a b‖^2)) atTop) atTop (𝓝 0) := by
+  obtain ⟨g,a,b⟩ := frame_envelope_exists
+  exact face_hs_approximation g b hm
+    (Eventually.of_forall fun n => face_hessian_bound hν unitSpring (he n) (hs n) _)
+    (physical_face_propagation hν he hs scale g a b l q) P hp
+end
