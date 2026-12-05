@@ -1904,3 +1904,36 @@ $$
 $$
 
 两个常系数多项式的符号也分别在 $\eta$ 内一致逼近 $C_u^0,D$。[独立命题检查](PhysicalStatementChecks.lean)展开了原漂移、两个极化的符号、平移支撑和 $6,18$ 两项的体积归一化。尺寸阈值可依赖于固定参数。尚未证明对 $u$ 或 $\tau$ 变化的一致极限。下步须对固定多项式冻结位置、取和并在极限端撤去逼近，才可进入 (53) 和后续积分。
+
+## R6 固定平移的局部收缩
+
+[R6 (52)](../ROUND6_FIRST_COLLISION.md#L103-L114) 在固定 $u$ 下先取尺寸极限。本步从上节的有限平移归约出发，证明固定多项式的极限并代回 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L73-L87)。
+
+**位置冻结。** 常系数平移和端面 Fejér 多项式都由如下[单项](SlabHeat3D/RowTranslation.lean)组成，其中 $N=n+1$，$X_a=a_1/N$，$h\in\mathbb Z^3$，$p\in\mathbb Z$，
+
+$$
+ A_n(a,b)=\mathbf 1_{b=a+h\bmod(N,M,M)}
+          c_n e^{2\pi i p X_a},\qquad c_n\to c .
+$$
+
+两项相乘时，第二项的位置频率 $p'$ 在第一项位移 $h$ 后读出，产生精确因子 $e^{2\pi i p'h_1/N}$。转置把位移换为 $-h$，同时产生 $e^{-2\pi i p h_1/N}$。跨端卷绕也满足这两个等式。固定多项式后相位趋于一，所以[乘积和转置](SlabHeat3D/RowExpansion.lean)可以在同一 $X$ 读系数。转置在符号上还交换矩阵指标并反转全部三个波数，不取复共轭。
+
+**同一格距与体积归一化。** [局部系数](SlabHeat3D/LocalCoefficient.lean)用三个角变量的归一化 Haar 乘积测度，
+$$
+ [f]_h(X)=\int f(X,k)e^{-ih\cdot k}\,dk .
+$$
+在有限和中，字符正交把位移恰为 $h$ 的全部项相加。固定有限支撑后，[不同整数位移最终在网格上分开](SlabHeat3D/SeparateSteps.lean)。对共同的一对格点 $a,b$，四条线必须使用相同相对格距。沿位置单元的左端点，[原条目逐点趋于局部系数](SlabHeat3D/FrozenEntry.lean)。每格的权重是 $1/V$，横截面求和后位置权重为 $1/N$。[Riemann 求和](SlabHeat3D/FourRowsLimit.lean)通过单元常值函数和支配收敛实现。支配界只用于固定多项式，可以依赖其系数和支撑。
+
+**原两项收缩。** 记 $F=D_*P_jD_*$，$C=C_*$。对位置或动量指标 $s,t$，令 $A_q=B_q=I$，$A_p=F$，$B_p=F\Theta$。代码中 [localBracket](SlabHeat3D/LocalContraction.lean) 对应
+$$
+ R_{st}(X,k)=\big[A_s(X,k)C(X,k)B_t(X,-k)^T\big]_{st},
+ \qquad Q=R_{qq}.
+$$
+[fixed_shift_limit](SlabHeat3D/FixedShiftLimit.lean) 将上节固定多项式的真实板收缩送到
+$$
+ \int_0^1\!\left(6\sum_h[Q]_h^3[R_{pp}]_h+
+       18\sum_h[Q]_h^2[R_{qp}]_h[R_{pq}]_h\right)dX .
+$$
+每个局部系数都在同一 $X$ 取值。这里的两个和有有限支撑。右腿的动量反演在转置之前，系数定义中的共轭只作用于 Fourier 字符。
+
+**代回 (42)。** 同文件的 local_polynomial_reduction 先给定 $u\ge0$ 和 $\eta>0$，选取 $C_*,D_*$ 同时逼近原两时线和能量因子。沿每条允许序列，对固定 $\lambda,\tau$，充分大的端面阶 $j$ 和随后充分大的尺寸，原被积量与上述局部积分的差至多 $\eta$。阈值允许依赖 $j$。[独立命题检查](PhysicalStatementChecks.lean)展开了测度、右腿符号、两项系数、体积平均和代回后的量词。仍须在极限端用 Parseval 和逐元上界控制撤去逼近的误差，才得到真实符号下的 (52)。本步尚未执行 (53) 或记录窗的外层极限。

@@ -5224,3 +5224,64 @@ example {u η : ℝ} (hu : 0≤u) (hη : 0<η) :
   rw [signed_contraction_formula C.matrix] at r
   exact r
 end
+
+-- R6 (52). Check displacement orientation, the nonconjugated right
+-- row at minus k, and the full volume average for fixed polynomials.
+section
+open Filter Matrix PacketTopology
+open scoped Topology ComplexConjugate
+local notation "Sym" => PacketPoint → Matrix Bool Bool ℂ
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+example (f : PacketPoint → ℂ) (X : ℝ) (h : ℤ × ℤ × ℤ) :
+    localCoefficient f X h=
+      ∫ k : WaveCircle × WaveCircle × WaveCircle,
+        f (X,k)*conj (fourier h.1 k.1*(fourier h.2.1 k.2.1*fourier h.2.2 k.2.2))
+          ∂waveHaar.prod (waveHaar.prod waveHaar) := rfl
+
+example (C F : Sym) (s t : Bool) (X : ℝ) (k : SlabWave) :
+    localBracket C F s t (X,k)=
+      ∑ b,∑ a,(if s then F (X,k) s a else (1 : Matrix Bool Bool ℂ) s a)*
+        C (X,k) a b*(if t then F (X,-k) t b*(if b then -1 else 1)
+          else (1 : Matrix Bool Bool ℂ) t b) := by
+  cases s <;> cases t <;>
+    simp only [localBracket,if_true,Bool.false_eq_true,if_false,Matrix.mul_apply,
+      Matrix.transpose_apply,turnSymbol,reverseWave,Finset.sum_mul] <;> rfl
+
+example (C F : Sym) (X : ℝ) :
+    let R := fun s t => localCoefficient (localBracket C F s t) X
+    let Q := R false false
+    localContraction C F X=
+      6*(∑' h,Q h^3*R true true h)+18*(∑' h,Q h^2*R false true h*R true false h) := by
+  dsimp only [localContraction,localFour]
+  simp only [pow_succ,pow_zero,one_mul]
+
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] (hm : Tendsto m atTop atTop)
+    (C D : SpatialPolynomial) (ν ℓ l τ : ℝ) (j : ℕ) :
+    Tendsto (fun n =>
+      let L : Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ :=
+        slabQuantize (faceFejer ν ℓ l τ j)
+      let R := recordBracket C.matrix (D.matrix*L*D.matrix)
+      let Q := R false false
+      (∑ z,(6*Q z^3*R true true z+18*Q z^2*R false true z*R true false z))/
+        (slabVolume n (m n):ℂ)) atTop
+      (𝓝 (∫ X in (0:ℝ)..1,localContraction (spatialSymbol C)
+        (fun x => spatialSymbol D x*
+          (show Matrix Bool Bool ℂ from slabSymbol (faceFejer ν ℓ l τ j) x)*spatialSymbol D x) X)) := by
+  refine (fixed_shift_limit hm C D ν ℓ l τ j).congr fun n => ?_
+  exact signed_contraction_formula _ _
+
+example {ν u η : ℝ} (p : 0<ν) (hu : 0≤u) (e : 0<η) :
+    ∃ C D : SpatialPolynomial,
+      (∀ x i j,‖lineSymbol ν u x i j-spatialSymbol C x i j‖≤η) ∧
+      (∀ x i j,‖bareSymbol ν x i j-spatialSymbol D x i j‖≤η) ∧
+      ∀ {ℓ : ℝ} (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤ε n),
+        Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ) →
+        Tendsto m atTop atTop → ∀ l τ : ℝ,
+        ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+          let U := hartreeEnergyRoot n (m n) p oneSpring (h n) hs
+          ‖signedContraction (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))-
+            (∫ X in (0:ℝ)..1,localContraction (spatialSymbol C)
+              (finiteRecordSymbol D ν ℓ l τ j) X)‖≤η :=
+  local_polynomial_reduction p hu e
+end
