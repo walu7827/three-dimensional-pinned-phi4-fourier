@@ -2111,4 +2111,26 @@ $$
 
 [物理命题检查](PhysicalStatementChecks.lean)展开了原角平移、参数维数、双向逆、平方和与临界集包含关系，并用四腿零质量结论核对每个弱极限几乎处处的适用性。
 
-该包含关系还不能排除弱极限集中在零截面上。下一步须在有界局部坐标中证明对正宽一致的 $Cr$ 邻域界，再排除临界质量。正则面 coarea 识别、恢复 (53) 振幅及 (54) 仍待证。
+单凭包含关系仍允许弱极限集中在零截面上。下节通过对正宽一致的 $Cr$ 邻域界排除这种可能。
+
+## R6 临界质量排除
+
+对应[撤宽的测度核对](../ROUND6_FIRST_COLLISION.md#L127-L134)。令
+$\mu_\eta=\delta_\eta(\Phi)\,dk_0\,dk_1\,dk_2$，其中每个角用归一 Haar，第四腿由动量确定。
+[weak_regular_collision](SlabHeat3D/WeakRegularCollision.lean) 证明，对任意 $\nu>0$ 和沿 $\eta\to0^+$ 的任一有限测度弱极限 $\rho$，
+\[
+  \rho\{k:D_u\Phi(k+u)|_{u=0}=0\}=0.
+\]
+这里在九个实角增量上取微分。弱极限的存在性沿用此前的弱紧性结果。此处允许任意收敛子网，尚未用到唯一性。
+
+1. [同号平面](SlabHeat3D/CollisionPolarWidth.lean)。将原核与实线上的 Cauchy 密度核对，总质量为一。对同号 $s=\pm1$ 和任意平移 $b$，极坐标下令 $a=st^2+b$。在 $t>0$ 上单射，$t\le |da/dt|$，故径向积分至多一。角度积分给出与 $\eta,b$ 无关的界。
+2. [三维积分](SlabHeat3D/CollisionSquareWidth.lean)和[六参数积分](SlabHeat3D/CollisionParameterWidth.lean)。选出两个同号平方，将剩余一项和 $c(z)$ 并入 $b$。只保留第三维的区间 $(-r,r)$ 就得到 $Cr$。Lean 使用积空间的最大范数，球包含原文的欧氏球。六参数在一个固定有界邻域内积分，常数不随 $r,\eta$ 变化。这也覆盖不定号情形。
+3. [局部换元](SlabHeat3D/CollisionChartJacobian.lean)和[角增量邻域](SlabHeat3D/CollisionOffsetTube.lean)。在 Morse 逆映射有效的固定邻域内，体积变换的绝对行列式有界。为使用同一空间内的换元公式，先线性识别两种九维坐标，保留这一固定识别的 Haar 比例。对每个 $r>0$ 得到可测集 $A_r$，覆盖邻域内 $|y|<r$ 的部分，且对所有 $\eta>0$ 有
+   \[
+      \int_{A_r}\delta_\eta(\Phi(k+u))\,du\le C_k r.
+   \]
+4. [归一 Haar](SlabHeat3D/CollisionAngleSection.lean)。以 $k$ 为中心，在每个角选 $(-\pi,\pi]$ 代表。归一因子 $1/(2\pi)\le1$，故九角代表映射 $R$ 推出的测度受实角体积控制。该比较只用于零质量上界。平移后的相位在原点的微分等于原相位在相应增量处的微分。
+5. [光滑截断](SlabHeat3D/CollisionSmoothCutoff.lean)和[弱极限](SlabHeat3D/CollisionWeakCutoff.lean)。在角增量上取固定外截断，乘以三维平方坐标中半径为 $r$ 的截断。外支撑投影位于代表映射连续的区域，故拉回到环面后仍是连续测试。对每个固定 $r$，该测试在同一个较小邻域 $V_k$ 的临界点上等于一，取值在 $[0,1]$，非零处落在 $R^{-1}A_r$。先取弱极限，得到 $\rho(V_k\cap\mathrm{Crit}\,\Phi)\le C_k r$，再令 $r\downarrow0$。
+6. [可数覆盖](SlabHeat3D/WeakRegularCollision.lean)。第四腿 Hessian 非退化的临界点可由上述邻域可数覆盖。剩余集合由[已证的四条腿结论](SlabHeat3D/WeakRegularLegs.lean)给出零质量。各点的邻域和常数可以不同。
+
+[物理命题检查](PhysicalStatementChecks.lean)展开核的归一化、任意符号与平移、局部界的量词次序，以及原三条自由波数上的临界集。下一步在微分非零处识别带正确密度的正则共振面测度，再按原文以单腿 $L^1$ 逼近恢复 (53) 的有限乘积。式 (54) 和回到 (43) 的时钟仍待证。

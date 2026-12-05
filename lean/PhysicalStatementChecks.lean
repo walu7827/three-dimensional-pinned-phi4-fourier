@@ -5547,3 +5547,30 @@ example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
       Nonempty (CollisionMorseChart ν k) := by
   filter_upwards [weak_regular_legs p l t] with k hk
   exact collision_morse_splitting p k (hk 3)
+
+-- R6 before (54). Positive width, arbitrary residual and all sign patterns.
+example {η r : ℝ} (h : 0<η) (hr : 0<r) (s : Fin 3 → ℝ) (hs : ∀ i,s i^2=1) (b : ℝ) :
+    (∫⁻ y in Metric.ball (0:Fin 3 → ℝ) r,
+      ENNReal.ofReal (η/(π*(η^2+((∑ i,s i*(y i)^2)+b)^2))))≤
+      (ENNReal.ofReal (π- -π)*2)*ENNReal.ofReal r :=
+  collision_square_width h hr s hs b
+
+-- A fixed patch and a finite constant work simultaneously for all r and η.
+open scoped ENNReal in
+example {ν : ℝ} {k : FreeWaves} (C : CollisionMorseChart ν k) :
+    ∃ U : Set WaveOffsets,IsOpen U ∧ 0 ∈ U ∧
+      (∀ u ∈ U,fderiv ℝ (collisionChart ν k) u=0 → (C.fromOffset u).2=0) ∧
+      ∃ K : ℝ≥0∞,K≠∞ ∧ ∀ r : ℝ,0<r → ∃ A : Set WaveOffsets,MeasurableSet A ∧
+        (∀ u ∈ U,‖(C.fromOffset u).2‖<r → u ∈ A) ∧
+        ∀ η : ℝ,0<η →
+          (∫⁻ u in A,ENNReal.ofReal (η/(π*(η^2+collisionChart ν k u^2))))≤
+            K*ENNReal.ofReal r :=
+  collision_offset_tube C
+
+-- Test the original three independent waves, with the fourth fixed by momentum.
+example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+    {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
+    (ρ : Measure FreeWaves) {k | fderiv ℝ (fun u : WaveOffsets =>
+      collisionPhase ν (k.1+torusAngles u.1,k.2.1+torusAngles u.2.1,
+        k.2.2+torusAngles u.2.2)) 0=0}=0 := by
+  simpa [ae_iff,collisionChart] using weak_regular_collision p l t

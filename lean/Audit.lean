@@ -5308,3 +5308,17 @@ import SlabHeat3D
 #print axioms SlabHeat3D.centered_critical
 #print axioms SlabHeat3D.CollisionMorseChart
 #print axioms SlabHeat3D.collision_morse_splitting
+#print axioms SlabHeat3D.poissonWidth_continuous
+#print axioms SlabHeat3D.collision_plane_width
+#print axioms SlabHeat3D.collision_square_width
+#print axioms SlabHeat3D.collision_parameter_width
+#print axioms SlabHeat3D.collision_chart_jacobian
+#print axioms SlabHeat3D.shiftWaves
+#print axioms SlabHeat3D.shiftWaves_continuous
+#print axioms SlabHeat3D.shifted_collision_derivative
+#print axioms SlabHeat3D.collision_angle_section
+#print axioms SlabHeat3D.collision_offset_tube
+#print axioms SlabHeat3D.collision_smooth_cutoff
+#print axioms SlabHeat3D.resonance_angle_bound
+#print axioms SlabHeat3D.weak_critical_patch
+#print axioms SlabHeat3D.weak_regular_collision
