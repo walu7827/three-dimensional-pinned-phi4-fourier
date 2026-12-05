@@ -5657,3 +5657,68 @@ example {ν α δ b A ℓ : ℝ}
   reference_clock_average p hα hd hb ha hl ε m he scale aspect
 
 end
+
+-- R6 (45) and §5, including the closed overlap at coincident endpoints.
+example {t d e : ℝ} (ht : 0<t) (hd : 0≤d) (he : 0≤e) :
+    (∫ l,portPhase (l/t) d*portPhase (l/t) e ∂recordFrequency 1)=
+      (t:ℂ)⁻¹*(∫ r in Set.Icc 0 t,(if d≤t-r then (1:ℂ) else 0)*(if e≤r then 1 else 0)) :=
+  impact_overlap ht hd he
+
+-- The R1 trace starts at zero and reads the bath sign with probability
+-- 1-R. Only the normal mode is reflected in the returning term.
+example {ν ℓ x : ℝ} (p : 0<ν) (h : x ∈ Set.Ioo (0:ℝ) ℓ) (w : SlabWave) :
+    zeroCollisionStep ν ℓ x 0 w=0 :=
+  zero_collision_initial p h w
+
+example {ν ℓ k : ℝ} (p : 0<ν) (hl : 0<ℓ) (hk : Real.sin k≠0)
+    (x r : ℝ) (y z : WaveCircle) :
+    let d := limitingNormalMass ν y z
+    let w := firstWall false k
+    let D := ℓ*impactTime d (x/ℓ) false k 0
+    zeroCollisionStep ν ℓ x r ((k:WaveCircle),y,z)=
+      if D≤r then (if w then (-1:ℂ) else 1)*((1-wallReflectivity d k)/2:ℝ)+
+        (wallReflectivity d k:ℂ)*zeroCollisionStep ν ℓ (if w then ℓ else 0) (r-D)
+          (-(k:WaveCircle),y,z)
+      else 0 :=
+  zero_collision_characteristic p hl hk x r y z
+
+example {ℓ : ℝ} (hl : 0<ℓ) (ν X r : ℝ) (w : SlabWave) :
+    zeroCollisionStep ν ℓ (ℓ*X) r (-w.1,w.2)=
+      faceRead ν ℓ X w true (fun d => if d≤r then 1 else 0) ∧
+    zeroCollisionStep ν ℓ (ℓ*X) r w=
+      faceRead ν ℓ X w false (fun d => if d≤r then 1 else 0) :=
+  step_slots hl ν X r w
+
+example {ν ℓ t : ℝ} (p : 0<ν) (hl : 0<ℓ) (ht : 0<t) :
+    let Q := fun r x => regularCollisionForm ν p
+      (fun w => zeroCollisionStep ν ℓ x (t-r) (-w.1,w.2)) (zeroCollisionStep ν ℓ x r)
+    (∀ r,IntervalIntegrable (Q r) volume 0 ℓ) ∧
+      IntervalIntegrable (fun r => ∫ x in (0:ℝ)..ℓ,Q r x) volume 0 t :=
+  step_integrals p hl ht
+
+example {ν α a b : ℝ} (p : 0<ν) (hα : 0<α) (ha : 0<a) (hab : a≤b) (ℓ : ℝ) :
+    IntervalIntegrable (fun y => ((y*Real.exp (-y):ℝ):ℂ)*singleCollisionReading ν p ℓ (y/α))
+      volume a b :=
+  single_collision_window_integrable p hα ha hab ℓ
+
+-- R6 (43) with the actual middle reading, two physical integration
+-- intervals, normalized time and normal reversal displayed together.
+section
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+example {ν α δ b A ℓ : ℝ}
+    (p : 0<ν) (hα : 0<α) (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) :
+    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
+      let c := hartreeProfile n (m n) p oneSpring (he n) hs
+      let L := fun t : ℝ => -((t:ℂ)⁻¹)*(∫ r in (0:ℝ)..t,∫ x in (0:ℝ)..ℓ,
+        regularCollisionForm ν p (fun w => zeroCollisionStep ν ℓ x (t-r) (-w.1,w.2))
+          (zeroCollisionStep ν ℓ x r))
+      ‖((ε n:ℂ)^2)*middleReading (α*ε n^2) (δ*n) (b*n) (referenceSimplex W c)-
+        (∫ y in (α*δ*ℓ)..(α*b*ℓ),((y*Real.exp (-y):ℝ):ℂ)*L (y/α))‖<η :=
+  reference_single_collision p hα hd hb ha hl ε m he scale aspect
+
+end

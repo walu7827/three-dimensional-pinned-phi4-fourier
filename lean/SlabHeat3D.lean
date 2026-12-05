@@ -161,3 +161,4 @@ import SlabHeat3D.CollisionMorseSplitting
 import SlabHeat3D.WeakRegularCollision
 import SlabHeat3D.FirstCollisionLocalForm
 import SlabHeat3D.ReferenceClockAverage
+import SlabHeat3D.ReferenceSingleCollision

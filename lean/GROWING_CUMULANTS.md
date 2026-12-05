@@ -2189,3 +2189,34 @@ $$
 3. [(42) 的误差上界](SlabHeat3D/ClockWindowError.lean)在固定 $U$ 时趋于 $C U^{-1/6}$，其中 $U\log(2+n)/n$ 也趋零。[撤去截断](SlabHeat3D/ClockRemoveShort.lean)用 (41) 控制位置平均后的时间积分，得到对正整数截断、频率和记录时间一致的支配界。令截断趋于无穷，(54) 给出上式内层负号和正则面形式。对给定容差先选足够大的固定截断，再取充分大的板，此时 $U\le\delta n$ 且总误差落入容差。
 
 **与下游的距离。** [物理命题检查](PhysicalStatementChecks.lean)展开了误差预算、两端点、长度因子和两个频率参数。[R12 (99)](../ROUND12_TRUE_QUADRATIC.md#L9-L28) 需要完整的 (43)。仍须按 R6 第五节后半段交换正则面积分和两份 (45) 撞击历史，用同一时钟恢复 $\vartheta h_0(x,\tau-r)$ 与 $h_0(x,r)$，并将 $\ell\,dX$ 换成 $dx$。本步固定 $\alpha$，②所需的移动参数和两端截断仍待证。
+
+## R6 式 43 的两段撞击历史
+
+①完成 [R6 (43)](../ROUND6_FIRST_COLLISION.md#L13-L22)。[reference_single_collision](SlabHeat3D/ReferenceSingleCollision.lean) 在上一节相同的板序列、固定正 $\alpha$ 和中窗下给出
+
+$$
+\lim_n\epsilon_n^2\mathcal W H_{H,P^H}
+=\int_{\alpha\delta\ell}^{\alpha B\ell}y e^{-y}\,\mathcal L_1(y/\alpha)\,dy,\qquad
+\mathcal L_1(\tau)=-\frac1\tau\int_0^\tau dr\int_0^\ell dx\
+q_3\bigl(\vartheta h_0(x,\tau-r),h_0(x,r)\bigr).
+$$
+
+### 从同一频率到两段时间
+
+沿 [R6 第五节](../ROUND6_FIRST_COLLISION.md#L137-L145)，两个原子在同一个 $\lambda$ 下给出时长之和。[重叠公式](SlabHeat3D/ImpactOverlap.lean)用此前的傅里叶反演，把帐篷核写成 $[0,\tau]$ 内区间 $[d',\tau-d]$ 的长度除以 $\tau$。两个不等号都含等号，空交和单点均给零。
+
+[带号质量](SlabHeat3D/RayHistoryRead.lean)按 [(45)](../ROUND6_FIRST_COLLISION.md#L33-L41) 取 $i=j-1$，保留 $\eta_j(1-R)R^i/2$。非掠射时各项绝对值的和为 $1/2$。[绝对收敛换序](SlabHeat3D/ImpactExchange.lean)据此展开[完整的两份历史](SlabHeat3D/RayOverlap.lean)，两个波矢可不同。掠射时按原文取零。[波矢环面上的公式](SlabHeat3D/HistoryOverlap.lean)因此对每一对波矢成立。
+
+### 识别零碰撞解
+
+[零碰撞阶跃](SlabHeat3D/FaceHistory.lean)采用 [R1 (11)](../ROUND1_CROSSING.md#L149-L161) 的反向特征线表示，在 $X=x/\ell$ 读出截至 $r$ 的全部入射值。逐项反演法向动量会互换前后历史，横向动量和 (46) 的能量反射率不变。
+
+[首次撞壁递推](SlabHeat3D/StepReflection.lean)验证了这个表示与原边界数据的关系。若首撞时刻 $D>r$，读数为零，尤其板内初值为零。否则读数等于 $\eta(1-R)/2$ 加上 $R$ 乘反射方向从该壁出发、剩余时间 $r-D$ 的读数。证明将首项从绝对收敛级数分离，逐项核对之后每一撞的面号、时间平移和权重。这里按特征线定义 $h_0$，未另证抽象输运半群的一般存在唯一性。
+
+### 代回正则面和原板
+
+[联合可测性](SlabHeat3D/HistoryMeasurable.lean)由非掠射部分和的逐点极限得到，允许阶跃跳变。[正则面被积函数](SlabHeat3D/HistoryKernel.lean)由紧波矢空间和正 pinning 得到统一界。[两槽展开](SlabHeat3D/HistoryKernelOverlap.lean)保留所有四腿交叉项和原分母。[换序](SlabHeat3D/HistoryFubini.lean)分别用于概率时钟和有限时间区间，在同一个有限正则面测度、位置区间和两槽振幅上交换积分。沿用 (54) 已验证的图坐标正则面定义。
+
+[时间卷积](SlabHeat3D/HistoryCollision.lean)把 $\ell\,dX$ 换成 $dx$，保留 $-1/\tau$、前向槽的 $\tau-r$ 和反向槽的 $r$。[位置与时间积分](SlabHeat3D/CollisionStepIntegral.lean)均可积，$\mathcal L_1$ 对正时间有界且可测，故外层中窗也可积。[物理命题检查](PhysicalStatementChecks.lean)展开原板、法向反演、积分端点与归一化，并核对入射规则。
+
+**实际使用范围。** [R12 (99)](../ROUND12_TRUE_QUADRATIC.md#L22-L28) 现在可直接调用 (43)。本次只识别双力谐项。真实传播差、其余阶及 DC 仍在后续原式中。下一步按 [R13 (113)](../ROUND13_WEAK_TRANSPORT.md#L52-L58) 识别有限平移测试在终点极化包上的读数，供 (119) 使用。②至⑥未变。
