@@ -1812,3 +1812,42 @@ $$
 [独立命题检查](PhysicalStatementChecks.lean)从面积归一化左端直接核对该式。端面记录始终使用原板。
 
 **还缺的接合。** 从原 $H_{H,P^H}$ 出发，仍要在平稳 OU 下识别 $Y_{ai}=\partial_{p_i} f_a$、两时协方差及全部 Wick 配对，核对原单纯形和 $y=zt$ 换元。另须按 [R5 (37)–(38)](../ROUND5_SIGNED_PAIR.md#L14-L28) 对第三项做两次分部积分和记录时长平均。上述误差不含该项的 $O(n^{-1})$。完整 (42)、(52) 的局部求和和撤去逼近仍待验证。
+
+## R1 原配对与中窗换元
+
+①中，[R1 (4)](../ROUND1_CROSSING.md#L34-L69) 是 [R5 (37)–(42)](../ROUND5_SIGNED_PAIR.md#L14-L89) 的输入。上轮从两个四次收缩写成矩阵之后开始。本轮把该结果接回原来的
+$\langle\Theta P^H_u B f_a,B f_b\rangle_H$，再接到 $\mathcal W H_{H,P^H}$。这里 $B$ 是不含 $\epsilon$ 的原扰动，$f_a=P_a^H\sigma$。
+
+**原导数与反演。** [RecordDerivative](SlabHeat3D/RecordDerivative.lean) 对已证的端面源演化取动量导数。Hessian 对称，动量导数作用于两个因子所得的两项相等，抵消二次式前的 $1/2$。[NativeRecordRow](SlabHeat3D/NativeRecordRow.lean) 换回原坐标，所得行正是
+$P_p E(a)^T P_p^T J P_p E(a)$ 的第 $i$ 行。左右端口分别保留符号。[RecordReversal](SlabHeat3D/RecordReversal.lean) 用参考律的动量对称性将反演移到右槽。[RecordSiteSource](SlabHeat3D/RecordSiteSource.lean) 把两侧 $B f$ 写为格点和，并识别反演前后相同的内部收缩 $d_{ai}$。
+
+**原平稳 OU 的 Wick 配对。** [RecordStationary](SlabHeat3D/RecordStationary.lean) 在原初态与浴噪声的乘积测度上证明端点代表与实际路径几乎处处一致。初态和噪声的协方差按耗散恒等式相加，恢复能量坐标的单位协方差，由正态律得到平稳性。[RecordAffine](SlabHeat3D/RecordAffine.lean) 固定噪声后，端点行对初态的导数正是原传播转置。[RecordCovariance](SlabHeat3D/RecordCovariance.lean) 把跨槽收缩还原为 $E(u)\Sigma$ 上的双线性配对。
+
+原文用 Wick 正交和配对数。Lean 通过同一高斯配对递推计算这些数。[WickTransfer](SlabHeat3D/WickTransfer.lean) 用参考律分部积分逐个收缩右侧 $:Z^3:$ 的三个标号。记 $X,Y,Z,U$ 如原文，$a_*=c_{XZ}$、$b_*=c_{YZ}$，$D_Z$ 表示与 $Z$ 收缩。[RecordWickSlice](SlabHeat3D/RecordWickSlice.lean) 中 $D_Z^3(:X^3:Y\,U)$ 的两类贡献为
+
+$$
+ (6a_*^3Y+18a_*^2 b_*X)U
+ +3d_{bj}\bigl(6a_*^2XY+6a_*b_*(X^2-c_{XX})\bigr).
+$$
+
+第一括号再与 $U$ 收缩。第二括号按平稳性取均值，中心平方消失，保留 $18d_{ai}d_{bj}a_*^2$。[StationaryWickPair](SlabHeat3D/StationaryWickPair.lean) 和 [ReferenceRecordPair](SlabHeat3D/ReferenceRecordPair.lean) 给出原被积量的可积性与三项恒等式。两次 $B$ 的负号相消，系数依次是 6、18、18。换腿项完整保留。
+
+**回到原中窗。** [RecordSimplex](SlabHeat3D/RecordSimplex.lean) 用保测度变换 $(u,a,b)\mapsto(u+a+b,a,b)$。单纯形以 $a,b>0$、$a+b<s$ 的二维 Lebesgue 积分表示，边界为零测集。三角窗在 $s>t$ 消失。[ReferenceSimplex](SlabHeat3D/ReferenceSimplex.lean) 按原文除以一次 $D=M^2$，并以 $y=zt$ 换回记录时长。[QuadraticWindow](SlabHeat3D/QuadraticWindow.lean) 从两条内部收缩的逐板绝对可积性得到二次项在正时长紧窗的可积性。
+
+[reference_window_error](SlabHeat3D/ReferenceWindow.lean) 现在直接给出
+
+$$
+ \left|\epsilon^2\bigl(\mathcal W H_{H,P^H}-Q_n\bigr)-P_{n,U}\right|
+ \le C\left[U^{-1/6}+(U+U^2)(\epsilon+N^{-1/2})
+          +\frac U n\log(2+n)\right].
+$$
+
+$P_{n,U}$ 是 (42) 的周期主项。$Q_n$ 是代码中的 `quadraticWindow`，即
+
+$$
+ \frac{18}{D}\int_{\delta n}^{Bn}z^2t e^{-zt}\,dt
+ \int_0^t du\sum_{ij}H_{ij}(u)^2
+ \int_{a,b>0}(1-(a+b+u)/t)_+ d_{ai}d_{bj}\,da\,db .
+$$
+
+常数先于允许序列、$z>0$ 和 $1\le U\le\delta n$ 选取。原窗口、三项收缩和剩余积分在[独立检查](PhysicalStatementChecks.lean)中展开核对。下一步按 (37)–(38) 证明 $\epsilon^2 Q_n=O(n^{-1})$，此处须恢复 $z=\alpha\epsilon^2$ 的宽度尺度。完整 (42) 仍待这一步。R1 (2) 中真实 Gibbs 与传播的差项、R6 (52) 的局部极限也未由本步解决。

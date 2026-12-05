@@ -5019,3 +5019,80 @@ example {ν δ b A ℓ : ℝ} (p : 0<ν) (hd : 0<δ)
     (mul_le_mul_of_nonneg_right hb (Nat.cast_nonneg n)) z] at c
   exact c
 end
+
+-- R1 (4) back in the original middle window. Check the momentum row,
+-- reversal, both crossed terms, the internal term and the y-variable.
+section
+open Filter
+open scoped Topology
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "W" => hartreeEnergyRoot n M p oneSpring he hs
+local notation "H" => physicalHartree n M p oneSpring he hs
+local notation "cH" => hartreeProfile n M p oneSpring he hs
+local notation "I" => Site n M
+local notation "J" => SlabCoord (Site n M)
+
+example {t : ℝ} (ht : 0≤t) :
+    MeasurePreserving (recordEndpoint W t)
+      ((referenceGibbs W).prod (bathLaw M)) (referenceGibbs W) ∧
+    (fun z => referencePath W z t)=ᵐ[(referenceGibbs W).prod (bathLaw M)] recordEndpoint W t :=
+  ⟨record_endpoint_law p he hs ht,record_path_ae p he hs t⟩
+
+example {a : ℝ} (ha : 0≤a) (i : I) (x : Phase n M) :
+    fderiv ℝ (harmonicTransition W a (fun y => (sigma y.2:ℂ))) x (momentumDirection i)=
+      ∑ j : J,instantRecord W a (.inr i) j*(energyChart 1 x j:ℂ) := by
+  rw [←show recordSource W a=harmonicTransition W a (fun y => (sigma y.2:ℂ)) from rfl,
+    record_momentum_native p he hs ha]
+  simp only [dotProduct,Complex.ofReal_sum,Complex.ofReal_mul,record_row_cast]
+
+example {a : ℝ} (ha : 0≤a) (i : I) :
+    (∫ x : Phase n M,(x.1 i:ℂ)*fderiv ℝ (recordSource W a) x (momentumDirection i)
+      ∂referenceGibbs W)=∑ j,(H⁻¹ i j:ℂ)*instantRecord W a (.inr i) (.inl j) :=
+  record_d_native p he hs ha i
+
+example {a b u : ℝ} (ha : 0≤a) (hb : 0≤b) (hu : 0≤u) :
+    let C := nativeTwoTime W H⁻¹ u
+    let P := instantRecord W a
+    let R := (reverseColumns (instantRecord W b))ᵀ
+    let F := fun t => hartreePerturbation cH (harmonicTransition W t (fun x => (sigma x.2:ℂ)))
+    (∫ x,harmonicTransition W u (F a) (momentumReverse x)*F b x ∂referenceGibbs W)=
+      ∑ ij : I × I, (6*C (.inl ij.1) (.inl ij.2)^3*(P*C*R) (.inr ij.1) (.inr ij.2)+
+        18*C (.inl ij.1) (.inl ij.2)^2*(C*R) (.inl ij.1) (.inr ij.2)*
+          (P*C) (.inr ij.1) (.inl ij.2)+
+        18*recordD W a ij.1*recordD W b ij.2*C (.inl ij.1) (.inl ij.2)^2) := by
+  intro C P R F
+  rw [Finset.sum_add_distrib]
+  exact (reference_record_pair p he hs ha hb hu).2
+
+example {z : ℝ} (a b : ℝ) :
+    middleReading z a b (referenceSimplex W cH)=
+      ∫ y in z*a..z*b,((y*Real.exp (-y):ℝ):ℂ)*
+        (∫ s in (0:ℝ)..(y/z),((1-z*s/y:ℝ):ℂ)*
+          ((∫ v : ℝ × ℝ,if v.1+v.2<s then
+            referenceRecordPair W cH v.1 v.2 (s-(v.1+v.2)) else 0 ∂outerTimes)/
+              ((M:ℂ)^2))) := by
+  have e (s y : ℝ) : s/(y/z)=z*s/y := by
+    rw [div_div_eq_mul_div,mul_comm s z]
+  simp only [middleReading,tentReading,referenceSimplex,simplexSlice,area,
+    Complex.ofReal_pow,Complex.ofReal_natCast,e]
+
+example {δ b A ℓ : ℝ} (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ) :
+    ∃ C : ℝ,0<C ∧
+    ∀ (e : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤e n),
+      Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
+      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
+      ∀ᶠ n : ℕ in atTop,∃ s : 3*e n<ν^4,∀ z T : ℝ,0<z → 1≤T → T≤δ*n →
+        let U := hartreeEnergyRoot n (m n) p oneSpring (h n) s
+        let K := physicalHartree n (m n) p oneSpring (h n) s
+        let c := hartreeProfile n (m n) p oneSpring (h n) s
+        ‖(e n:ℂ)^2*(middleReading z (δ*n) (b*n) (referenceSimplex U c)-
+            (∫ t in δ*n..b*n,(recordWeight z t:ℂ)*
+              (∫ v,recordTimeWeight t v*
+                quadraticSiteSum U (nativeTwoTime U K⁻¹ v.1) v.2.1 v.2.2 ∂quarticTimes t))/
+                (area (m n):ℂ))-
+          ((e n^2*((n:ℝ)+1):ℝ):ℂ)*recordAverage z (δ*n) (b*n) (periodicInner ν U T)‖≤
+          C*(T^(-(1/6):ℝ)+(T+T^2)*(e n+Real.sqrt (1/((n:ℝ)+1)))+
+            T/n*Real.log (2+n)) :=
+  reference_window_error p hd hb ha hl
+end
