@@ -6325,3 +6325,110 @@ example {ν ℓ L T : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L) (ht : 0≤T)
   rw [e]
   exact h
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ContDiff
+set_option maxHeartbeats 800000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "ρ" => referenceGibbs W
+
+-- Which input was removed from the exact D_F, and against which tests?
+example {A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ}
+    (sym : ∀ a b,A a b=A b a) (T ξ : ℝ) :
+    let F := energyAppellTensor W ρ (halfSlots A)
+    let d := fun i => ∫ x : Phase n M,(x.1 i:ℂ)*fderiv ℝ F x (momentumDirection i) ∂ρ
+    let Q := fun x : Phase n M => ∑ i,(-3*d i)*((x.1 i^2-C i:ℝ):ℂ)
+    let R := hartreePerturbation C F-Q
+    let B := fun x => ∫ t in Ioc 0 T,portPhase ξ t*
+      hartreePerturbation C (harmonicTransition W t R) x
+    let Z := fun x : Phase n M => ∑ l,returnDiagonal W d T ξ l*((x.1 l^2-C l:ℝ):ℂ)
+    IsHarmonicTwo W (hartreePerturbation C F) Q ∧
+      (∃ K : ComplexSlots (SlabCoord (Site n M)) 2,Z=energyAppellTensor W ρ K) ∧
+      ∀ L : ComplexSlots (SlabCoord (Site n M)) 2,
+        duhamelForce W C T ξ F-B-Z ∈ orthogonalTests ρ (energyAppellTensor W ρ L) := by
+  intro F d Q R B Z
+  obtain ⟨p,a,_,b⟩ := return_separation hν he hs sym T ξ
+  have q : Q=energyAppellTensor W ρ (halfSlots (returnInputMatrix W d)) :=
+    funext fun x => (return_site_wick hν he hs _ x).symm
+  have z : Z=energyAppellTensor W ρ (halfSlots (returnSiteMatrix W (returnDiagonal W d T ξ))) :=
+    funext fun x => (return_site_wick hν he hs _ x).symm
+  change IsHarmonicTwo W (hartreePerturbation C F) Q ∧
+    IsHarmonicTwo W (duhamelForce W C T ξ F-returnClock W C T ξ (hartreePerturbation C F-Q)) Z
+  rw [q,z]
+  refine ⟨p,?_⟩
+  rw [←sub_eq_of_eq_add a] at b
+  exact b
+
+-- The covariance starts in column l of the inverse physical stiffness.
+example (d : Site n M → ℂ) {m T : ℝ} (hm : 0≤m) (hd : ∀ i,‖d i‖≤m)
+    (ht : 0≤T) (ξ : ℝ) (l : Site n M) :
+    let K := physicalHartree n M hν (zero_le_one : (0:ℝ)≤1) he hs
+    let H := fun i t => (hartreeState W W⁻¹ t (K⁻¹.col l,0)).1 i
+    returnDiagonal W d T ξ l=(∫ t in Ioc 0 T,portPhase ξ t*
+      (-9*∑ i,d i*((deriv (fun s => H i s^2) t:ℝ):ℂ))) ∧
+      ‖returnDiagonal W d T ξ l‖≤returnTimeCost ν*m*min T (1+|ξ| *T) := by
+  refine ⟨?_,return_diagonal_bound hν he hs hm hd ht ξ l⟩
+  simp only [returnDiagonal,return_rate_deriv hν he hs,returnPosition,
+    physical_native_position_covariance hν zero_le_one he hs]
+
+-- Keep the true source, momentum reversal and volume in both frequency limits.
+example (L η : ℝ) (A : ℝ → SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
+    (b : ℝ → ℂ) :
+    let F := energyAppellTensor W ρ (halfSlots (A η))
+    let d := returnDiagonal W (forceDiagonal W F) (L*n) (η/n)
+    returnContribution W ν ε L A b η=b η*((∫ x : Phase n M,
+      oscillatorySource ν 1 ε (L*n) (η/n) x*
+        (∑ l,d l*(((momentumReverse x).1 l^2-C l:ℝ):ℂ)) ∂gibbs n M ν 1 ε)/(slabVolume n M:ℂ)) := by
+  simp only [returnContribution,returnRead,sourceRead,return_site_wick hν he hs]
+
+end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ContDiff
+example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
+    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+      let F := fun η x => ∫ s in Ioi 0,portPhase (η/n) s*
+        harmonicTransition U s (fun y => (sigma y.2:ℂ)) x
+      let a := fun η => faceAngularDensity n (α*ε n^2) δ L η*
+        returnRead U ν (ε n) (L*n) (η/n) (forceDiagonal U (F η))
+      Integrable a ∧ (∫ η,‖a η‖)<r := by
+  intro r hr
+  filter_upwards [face_quadratic_return_tail hν hl ha hd hL ε m he scale r hr] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U F
+  have eq : F=fun η => energyAppellTensor U (referenceGibbs U) (halfSlots (faceHessian U (η/n))) :=
+    funext fun η => funext fun x => (harmonic_face_input hν zero_le_one (he n) hs η x).2
+  rw [eq]
+  exact h
+
+example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
+    (β : 𝓢(ℝ,ℂ)) :
+    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+      let Q := packetHessian (M:=m n) (wrappedWindow g n) f
+      let F := fun η x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (B*n),portPhase (η/n) s*
+        harmonicTransition U s (fun y => wickTwo Q (energyChart U y)) x)
+      let a := fun η => β η*returnRead U ν (ε n) (B*n) (η/n) (forceDiagonal U (F η))
+      Integrable a ∧ (∫ η,‖a η‖)<r := by
+  intro r hr
+  filter_upwards [packet_quadratic_return_tail hν hl hb ε m he scale g hg c β r hr] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U Q F
+  have eq : F=fun η => energyAppellTensor U (referenceGibbs U) (halfSlots (bulkHessian U Q B (η/n))) :=
+    funext fun η => funext fun x => (harmonic_bulk_input hν zero_le_one (he n) hs Q B η x).2
+  rw [eq]
+  exact h
+end

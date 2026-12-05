@@ -2444,4 +2444,42 @@ $$
 - [端面中窗](SlabHeat3D/FaceSecondReturn.lean)等于 $N\epsilon^2\int b_n(\eta)[D_{F_\partial},S_\eta]\,d\eta+o(1)$，其中 $N=n+1$。
 - [一般测试](SlabHeat3D/PacketSecondReturn.lean)下真实响应减谐极限等于 $n\epsilon^2\int\beta_\psi(\eta)[D_{F_g},S_\eta]\,d\eta+o(1)$。
 
-两式都保留原温差源。下一步按 [R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 和 [R12 第三节](../ROUND12_TRUE_QUADRATIC.md#L73-L85) 求二次投影。四次输入须将三条行逐元相乘，再乘余行并对称化，用 (83) 得 $C(1+u)^{-14/13}$。二次输入须读出 $-9\sum_{il}d_{Fi}\partial_u(H_{il}^2):q_l^2:_H$，以 $Cm_F\min(T,1+|\xi|T)$ 控制积分系数，与真实源按 (102) 配对。短时还须按 (113) 的归一化 HS 逼近接 (77)–(80) 得 $-A_3 f$，处理非对角极化和镜像常数项。(115)–(117) 均未闭合。
+两式都保留原温差源。此处留下的任务是按 [R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 和 [R12 第三节](../ROUND12_TRUE_QUADRATIC.md#L73-L85) 求二次投影。四次输入须将三条行逐元相乘，再乘余行并对称化，用 (83) 得 $C(1+u)^{-14/13}$。二次输入须读出 $-9\sum_{il}d_{Fi}\partial_u(H_{il}^2):q_l^2:_H$，以 $Cm_F\min(T,1+|\xi|T)$ 控制积分系数，与真实源按 (102) 配对。短时还须按 (113) 的归一化 HS 逼近接 (77)–(80) 得 $-A_3 f$，处理非对角极化和镜像常数项。(115)–(117) 均未闭合。
+
+## R13 二次输入的返回
+
+① 本步对应 [R13 (115) 第一项](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 和 [R12 第三节](../ROUND12_TRUE_QUADRATIC.md#L73-L85)。两种外部测试是端面 $F_\partial$ 和一般测试 $F_g$。每种测试的第一次扰动 $BF$ 又分成二次、四次 Wick 输入。本步只从 $\Pi_2^H D_F$ 的频率配对中消去二次输入的贡献。
+
+### 从完整返回分出所求项
+
+设 $X$ 是位置行，$Y$ 是物理动量导数的一行，冒号均按自洽谐测度。对 $:X^3:Y$ 减去 $3\mu_H(XY):X^2:$ 后，[对两个任意外部标签分部](SlabHeat3D/ReturnPairTest.lean)，混合导数只含中心化的 $XY$ 和 $X^2$。因此余项与[全部谐二次张量正交](SlabHeat3D/ReturnOrthogonal.lean)。这里的投影同时验证像属于二次 Wick 空间、每个测试的配对可积和正交等式。
+
+[第一次扰动](SlabHeat3D/ReturnFirstProjection.lean)给
+$$
+ BF=R+Q,\qquad Q=-3\sum_i d_{Fi}:q_i^2:_H .
+$$
+$R$ 保留上述四次 Wick 行及原 Hessian 的全部系数。记 $J(P)=\int_0^T e^{i\xi u} B P_u^H P\,du$。[多项式积分](SlabHeat3D/ReturnClock.lean)允许在有限板上先积分谐二次矩阵再施加外层扰动。[原式分解](SlabHeat3D/ReturnSeparation.lean)证明 $D_F=J(R)+J(Q)$，并直接给出 $D_F-J(R)$ 的二次投影。
+
+### 时间导数和长段
+
+[位置协方差](SlabHeat3D/ReturnPosition.lean)用初始列 $l$、终点行 $i$，满足 $H'_{il}=-E^{qp}_{il}$。再次应用同一个扰动投影，[对角系数](SlabHeat3D/ReturnDiagonal.lean)为
+$$
+ \Pi_2^H J(Q)=\sum_l z_l:q_l^2:_H,\quad
+ z_l=\int_0^T e^{i\xi u}
+ 18\sum_i d_{Fi} E^{qp}_{il}(u) H_{il}(u)\,du
+ =\int_0^T e^{i\xi u}(-9)\sum_i d_{Fi}\partial_u(H_{il}(u)^2)\,du .
+$$
+由[整列平方和](SlabHeat3D/ReturnColumnBound.lean)控制被积项和原函数。对相位分部时保留两个端点，故[时间积分](SlabHeat3D/ReturnTimeBound.lean)满足
+$|z_l|\le C_\nu\max_i|d_{Fi}|\min(T,1+|\xi|T)$。允许 $T$ 达到原穿越时间。
+
+### 与真实温差源配对
+
+[常数项的配对为零](SlabHeat3D/ReturnSourceConstant.lean)，由真实平衡反转和端面动量单位方差得到。因此可把谐中心改成真实中心。复用 R7 (58) 的固定标签求和界，在真实端点对两个位置平方标签取累积量，得到[协方差的绝对行和界](SlabHeat3D/ReturnStaticPair.lean)，包含同点。求和并除以原体积后，[中心化二次和的均方](SlabHeat3D/ReturnPower.lean)至多 $C_\nu\max_l|z_l|^2$。接 [R12 (102)](../ROUND12_TRUE_QUADRATIC.md#L39-L46) 的振荡权实例，[真实配对](SlabHeat3D/ReturnSourceBound.lean)只再付 $\sqrt{T/(n+1)}$，保留动量反演和原非线性半群。
+
+端面取 $T=Ln$，一般测试取 $T=Bn$，两者均取 $\xi=\eta/n$。代入 (114) 前的两种 $d_{Fi}$ 界，配对上界为 $C(1+|\eta|)\min(1,(1+|\eta|)/n)$。核对[频率可测性](SlabHeat3D/ReturnMeasurable.lean)后，按[共同可积支配](SlabHeat3D/ReturnEnvelopeLimit.lean)得到
+$$
+ \int |b(\eta)[\Pi_2^H J(Q),S_\eta]|\,d\eta\longrightarrow0 .
+$$
+[端面](SlabHeat3D/FaceQuadraticReturn.lean)使用 (88) 的移动密度 $b_n$，[一般测试](SlabHeat3D/PacketQuadraticReturn.lean)使用同一个 Schwartz 权 $\beta_\psi$。因此 (115) 左侧只需处理 $J(R)$ 的二次投影。因 $n\epsilon^2\to\ell$ 且 $N=n+1$，乘回 (112) 的两个外因子后，这部分误差仍趋零。(112) 中更高阶的投影全部保留。
+
+**尚缺的原文步骤。** 已有[四标签张量的谐传播](SlabHeat3D/HarmonicFourthInput.lean)，还需将这里保留的 $R$ 与该张量逐项识别。对 $J(R)$ 提取三条逐元相乘的行和剩余一行，接 [R10 (83)](../ROUND10_LONG_STATIC.md#L23-L35) 给出 $C(1+u)^{-14/13}$ 与时间尾界。可复用[已有位置协方差和动量列估计](#83-在-177-中用到的读数)，须核对三个因子中实际使用的列及时间区间。固定短时还要用 (113) 和 [R9 (77)–(80)](../ROUND9_SECOND_COLLISION.md#L99) 识别 $-A_3 f$，处理非对角极化及镜像常数项。完整 (115)、(116)、(117) 仍待证。

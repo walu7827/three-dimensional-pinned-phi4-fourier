@@ -176,3 +176,5 @@ import SlabHeat3D.ForcePortMass
 import SlabHeat3D.ForceDensityLimits
 import SlabHeat3D.FaceSecondReturn
 import SlabHeat3D.PacketSecondReturn
+import SlabHeat3D.FaceQuadraticReturn
+import SlabHeat3D.PacketQuadraticReturn
