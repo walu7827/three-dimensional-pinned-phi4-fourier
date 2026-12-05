@@ -1851,3 +1851,31 @@ $$
 $$
 
 常数先于允许序列、$z>0$ 和 $1\le U\le\delta n$ 选取。原窗口、三项收缩和剩余积分在[独立检查](PhysicalStatementChecks.lean)中展开核对。下一步按 (37)–(38) 证明 $\epsilon^2 Q_n=O(n^{-1})$，此处须恢复 $z=\alpha\epsilon^2$ 的宽度尺度。完整 (42) 仍待这一步。R1 (2) 中真实 Gibbs 与传播的差项、R6 (52) 的局部极限也未由本步解决。
+
+## R5 带号卷积与完整中窗误差
+
+本步只处理 [R1 (4)](../ROUND1_CROSSING.md#L52-L69) 已出现的第三项。它与前两项合起来给出 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L73-L87)，供 [R6 (43)](../ROUND6_FIRST_COLLISION.md#L13-L22) 和 [R12 (99)](../ROUND12_TRUE_QUADRATIC.md#L9-L28) 使用。
+
+**原配对与伴随。** [中心化高斯分部](SlabHeat3D/CenteredRead.lean)和[端面配对](SlabHeat3D/ContactPair.lean)把
+$x_i(a)=\langle q_i^2-c_i,P_a^H\sigma\rangle_H$
+写成确定性端面动量平方的带号和。[初态解码](SlabHeat3D/InternalPrimitive.lean)给出 $(K_H^{-1}e_i,0)$，故 $x_i(0)=0$。[伴随作用](SlabHeat3D/ContactDrift.lean)在这两个协方差行上计算，每次求导将一条位置行换成负动量行。两项相加正是 $-2q_ip_i$ 的配对。[动量分部](SlabHeat3D/ContactMomentum.lean)给出 $x_i'=-2d_{ai}$。[端面耗散](SlabHeat3D/InternalMass.lean)给出正半轴积分界 $c_i/2\le 1/(2\nu^2)$。求导使用光滑延拓，只有卷积使用负时间零延拓。
+
+**[R5 (37)–(38)](../ROUND5_SIGNED_PAIR.md#L14-L28)。** 在 $t-u>0$ 的三角形上[两次分部积分](SlabHeat3D/TentParts.lean)，先得到[带号等式](SlabHeat3D/SignedTentPair.lean)
+$$
+ \int (1-(a+b+u)/t)_+d_{ai}d_{bj}\,da\,db
+ = (x_i*x_j)(t-u)/(4t).
+$$
+$u\ge t$ 时两边都为零。此后才取绝对值。时长权中的 $t$ 消去分母的 $t$，指数因子至多为一。[卷积积分界](SlabHeat3D/FoldMass.lean)对每个平移仍成立。[整块平方和](SlabHeat3D/PositionSquareMass.lean)给 $\sum_{ij}|H_{ij}(u)|^2\le C_\nu V$。[换序](SlabHeat3D/FoldCharge.lean)把绝对值上界中的时长扩到整条实线，内部时差仍只积到 $Bn$。由 $V/D=N=n+1$，[时长积分](SlabHeat3D/QuadraticWindowCost.lean)给
+$$
+ |\epsilon^2 Q_n|\le C_\nu\epsilon^2z^2 N Bn
+ \le 2C_\nu B R^2(\ell+1)^3/n
+$$
+对 $z=\alpha\epsilon^2,\ 0<\alpha\le R,\ 0<n\epsilon^2\le\ell+1,\ n\ge1$ 成立。此界只用于时长积分后的量。
+
+**代回原式。** [reference_approximation](SlabHeat3D/ReferenceApproximation.lean)对任意固定宽度上界 $R$，先取常数，再沿 $n\epsilon^2\to\ell>0$、最终 $n\le A M$ 的序列，在充分大尺寸上同时对上述宽度和 $1\le U\le\delta n$ 给出
+$$
+ |\epsilon^2\mathcal W H_{H,P^H}-P_{n,U}|
+ \le C\left[n^{-1}+U^{-1/6}+(U+U^2)(\epsilon+N^{-1/2})
+             +\frac U n\log(2+n)\right].
+$$
+这保留先固定 $U$ 取尺寸极限再令 $U$ 增大的次序，也覆盖最终落在此范围的移动正宽。[独立命题检查](PhysicalStatementChecks.lean)展开初态、导数、卷积分段、面积和 (42) 的主项。周期替换只作用于内部两时矩阵。两条端面腿仍来自原开板，仍须按 (52) 同时取极限。真实 Gibbs 与传播的差项也仍待处理。

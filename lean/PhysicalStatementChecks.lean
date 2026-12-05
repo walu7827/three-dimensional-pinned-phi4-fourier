@@ -5096,3 +5096,71 @@ example {δ b A ℓ : ℝ} (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ) :
             T/n*Real.log (2+n)) :=
   reference_window_error p hd hb ha hl
 end
+
+-- R1 covariance column, signed R5 (37), duration cost (38), and (42).
+
+section
+open Filter
+open scoped Topology
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "W" => hartreeEnergyRoot n M p oneSpring he hs
+local notation "H" => physicalHartree n M p oneSpring he hs
+local notation "cH" => hartreeProfile n M p oneSpring he hs
+local notation "I" => Site n M
+local notation "J" => SlabCoord (Site n M)
+
+example (i : I) :
+    decodeEnergy W⁻¹ (energyTestRow W (siteTestRow i))=((fun j => H⁻¹ j i),0) :=
+  internal_initial p he hs i
+
+example (i : I) {a : ℝ} (ha : 0≤a) :
+    internalPrimitive W i a=
+      (∫ x : Phase n M,((x.1 i^2-cH i:ℝ):ℂ)*recordSource W a x ∂referenceGibbs W) ∧
+    HasDerivAt (internalPrimitive W i)
+      (-2*(∫ x : Phase n M,(x.1 i:ℂ)*fderiv ℝ (recordSource W a) x
+        (momentumDirection i) ∂referenceGibbs W)) a ∧
+    internalPrimitive W i 0=0 ∧
+    (∫ t,‖internalPrimitive W i t‖ ∂positiveTimes)≤1/(2*ν^2) :=
+  ⟨internal_primitive_pair p he hs i ha,
+    (internal_adjoint p he hs i ha).2 ▸ internal_derivative p he hs i a,
+    internal_zero p he hs i,(internal_primitive_mass p he hs i).2⟩
+
+example (i j : I) {t u : ℝ} (ht : 0<t) (hu : 0≤u) :
+    (∫ v : ℝ × ℝ,((max 0 (1-|u+(v.1+v.2)|/t):ℝ):ℂ)*
+      (recordD W v.1 i*recordD W v.2 j) ∂outerTimes)=
+    (if 0<t-u then ∫ a in (0:ℝ)..(t-u),
+      internalPrimitive W i a*internalPrimitive W j (t-u-a) else 0)/(4*(t:ℂ)) := by
+  refine (signed_tent_fold p he hs i j ht hu).trans ?_
+  rw [positiveFold,posConvolution,Set.indicator]
+  change (if t-u ∈ Set.Ioi 0 then _ else _) / _ = _
+  simp only [Set.mem_Ioi]
+  split <;> rfl
+
+example {δ b α R L : ℝ} (hd : 0<δ) (hb : δ≤b)
+    (ha : 0<α) (hr : α≤R) (hn : 0<(n:ℝ))
+    (hl : 0<(n:ℝ)*ε^2) (hu : (n:ℝ)*ε^2≤L) :
+    let z := α*ε^2
+    ‖(ε:ℂ)^2*((∫ t in δ*n..b*n,((z^2*t*Real.exp (-z*t):ℝ):ℂ)*
+      timeQuadratic W H t)/((M:ℂ)^2))‖≤
+    (2*quadraticCost ν*b*R^2*L^3)*(1/(n:ℝ)) := by
+  simpa only [quadraticWindow,recordWeight,area,Complex.ofReal_pow,Complex.ofReal_natCast]
+    using quadratic_scaled_le (M:=M) p he hs hd hb ha hr hn hl hu
+
+example {δ b A ℓ R : ℝ} (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ) :
+    ∃ C : ℝ,0<C ∧
+    ∀ (e : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤e n),
+      Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
+      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
+      ∀ᶠ n : ℕ in atTop,∃ s : 3*e n<ν^4,∀ α T : ℝ,0<α → α≤R → 1≤T → T≤δ*n →
+        let z := α*e n^2
+        let U := hartreeEnergyRoot n (m n) p oneSpring (h n) s
+        let c := hartreeProfile n (m n) p oneSpring (h n) s
+        ‖(e n:ℂ)^2*middleReading z (δ*n) (b*n) (referenceSimplex U c)-
+          ((e n^2*((n:ℝ)+1):ℝ):ℂ)*(∫ t in δ*n..b*n,((z^2*t*Real.exp (-z*t):ℝ):ℂ)*
+            frequencyMean (fun r l => ∫ u in (0:ℝ)..T,
+              signedContraction (periodicTwoTime ν u) (nativeFace U (l/r))) t)‖≤
+          C*(1/(n:ℝ)+(T^(-(1/6):ℝ)+(T+T^2)*(e n+Real.sqrt (1/((n:ℝ)+1)))+
+            T/n*Real.log (2+n))) :=
+  reference_approximation p hd hb ha hl
+end
