@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。末节列出原物理测试和 (178)、(184) 尚缺的接合。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。本轮已证明 (178) 的真实源等式和 (184) 在明确输入条件下的估计。末节列出两个原测试族、时钟核与增长阶尾尚缺的步骤。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -940,8 +940,96 @@ $u-j\delta$ 都在 $[0,u]$，且 $1+u-j\delta\ge(1+u)/2$。
 \]
 这里按本层最高次数 $2l+2$ 调用 Gram 估计。系数迭代本身只需 (26) 的耦合范围，代回真实分阶才用增长阶小量条件。
 
-**尚缺的物理依赖。** [二次矩阵输入](SlabHeat3D/QuadraticLayerInput.lean)已经证明算子范数至多 $G$ 时 $|K|_V\le\sqrt2 G$。
-仍需对 [R13 (110)–(111)](../ROUND13_WEAK_TRANSPORT.md#L17-L28) 的具体测试识别能量系数、谐 Wick 四次输入及统一矩阵界。
-[R20 (178)](../ROUND20_TRUE_ENDPOINT.md#L100-L119) 的三角积分分部、真实源配对和两个端点仍待接合。
-末端须先保留频率权和相位再消去，不能提前取范数。
-[R21 (184)](../ROUND21_MACRO_DENSITY.md#L66-L81) 的求和、实际选层和末端、空间镜像及穿越极限仍未完成。
+[二次矩阵输入](SlabHeat3D/QuadraticLayerInput.lean)已经证明算子范数至多 $G$ 时 $|K|_V\le\sqrt2 G$。
+以下保留此因子，直至具体物理测试的统一界得到验证。
+
+## R20 (178) 与 R21 (184) 的真实源、端点和逐层求和
+
+### 真实源与带号等式
+
+采用 [R13 (110)](../ROUND13_WEAK_TRANSPORT.md#L17-L24) 的 $T=Bn,\ \xi=\eta/n$。
+[oscillatorySource 与 sourceRead](SlabHeat3D/OscillatorySource.lean) 使用原非线性转移及反演，
+\[
+ S_\eta(x)=\int_0^T e^{i\xi t}P_t\sigma(x)\,dt,\qquad
+ F(f)=[f,S_\eta]=V^{-1}\int S_\eta(x)f(\Theta x)\,d\mu(x).
+\]
+两槽均线性。由已验证的 (102)、反演保测度和 Cauchy–Schwarz，
+$|F(f)|\le\sqrt{T/(n+1)}\|f\|_*$。这里 $V=(n+1)M^2$。
+[交换积分](SlabHeat3D/SourceReadTime.lean)用固定板、固定时间的可积支配函数。
+对温和增长的光滑复测试，以真实详细平衡求导，得到
+\[
+ F(Lf)+i\xi F(f)=e^{i\xi T}[f,P_T\sigma]-[f,\sigma].
+\]
+[初端](SlabHeat3D/PhysicalGradeRead.lean)在次数大于二时精确为零。
+具体地，动量反演仍在同一真实正交阶内，而 $\sigma$ 属于至多二次的低阶测试。
+
+[三角权分部](SlabHeat3D/TriangleGenerator.lean)对每个张量次数验证
+$(\mathsf C_j+i\xi)Y_l=\overline Y_l-X_l$。
+这里 $\overline Y_l$ 是保留相位并除以 $R_l$ 的平均。上限处三角权为零，下限处为一。
+把它与 (176) 代入同一 $O_jY_l$ 的真实分部，得到 [R20 (178)](SlabHeat3D/LayerSourceIdentity.lean)
+\[
+ F(O_j X_l)=F(O_j\overline Y_l)-e^{i\xi T}[O_jY_l,P_T\sigma]
+     +\epsilon F(O_{j+2}X_{l+1})+E_l,
+\quad
+ E_l=F(LO_jY_l-O_j\mathsf C_jY_l-\epsilon O_{j+2}X_{l+1}).
+\]
+程序的传入下标 $i=l-1\ge1$，物理次数 $j=2l+2$。每次都按真实最高项与正交性唯一确定观测量，
+因此改变本层预算不会改变下一次调用中的 $O_{j+2}X_{l+1}$。
+
+### 末端为何在频率积分后消失
+
+[LatePhaseZero](SlabHeat3D/LatePhaseZero.lean) 对每个标量系数 $f(\eta)$ 同时记录
+$b f\in L^1$ 及所有 $s\ge T$ 上的
+$\int e^{i\eta s/n} b(\eta) f(\eta)\,d\eta=0$。
+若 $u$ 可积且只用非负时刻，乘以 $\int e^{i\eta t/n}u(t)\,dt$ 保持这一性质。
+交换积分前的绝对积分至多 $\|bf\|_1\|u\|_1$，交换后用 $s+t\ge T$。
+
+1. [输入](SlabHeat3D/FrequencyInputs.lean)从时钟核在 $[B,\infty)$ 为零开始。
+   每个二次坐标取非负时刻可积系数的 Fourier 积分，时域允许半轴或有限窗。
+2. [升阶和逐层积分](SlabHeat3D/LateLayer.lean)逐坐标保留该性质。
+   对称化、带符号的三腿插入和每个固定时间的传播均为有限和。
+   首层权 $w$ 只需在固定有限窗平方可积，且不依赖频率。
+3. [真实投影与末端配对](SlabHeat3D/LinearGradeEndpoint.lean)对输入复线性，
+   包括全部低阶修正。在固定板和固定次数上将该泛函按坐标展开，
+   由额外的 $e^{i\xi T}$ 在 $s=T$ 处得到[末端的零积分](SlabHeat3D/TerminalCancellation.lean)。
+   整个有限带号和同样可积且积分为零。
+4. 对左侧的六次 Appell 读数也[单独证明可积性](SlabHeat3D/AppellFrequencyRead.lean)。
+   此处新增的时延来自完整的真实传播源。
+
+### (184) 的实际量词
+
+[首项与余项](SlabHeat3D/SourceStepCosts.lean)分别使用 (173) 的六次 Appell 校正和最后一个真实正交读数。
+[平均项](SlabHeat3D/AverageWindowSize.lean)仅把最后一段的三角权换成单位相位，再除以该段长度，
+所以获得 $1/\sqrt{R_l}$。真实范数由同一 Gram 估计还原阶乘。
+[带号迭代](SlabHeat3D/BeforeFrequencyIntegration.lean)把全部末端移到左侧与首项相加。
+[频率积分](SlabHeat3D/IntegratedLayerBound.lean)消掉这整个末端和。
+[逐层常数](SlabHeat3D/LocalLayerConstants.lean)按本层吸收阶乘和 Gram 误差。
+
+[macro_density_sum](SlabHeat3D/MacroDensitySum.lean)先固定 $\nu>0,B>0$ 和长宽上界，再选小耦合阈值及常数。
+取 $g=1,\ n,M>0,\ n\le A_{\rm aspect}M$ 和原非负小耦合。
+允许 $k\ge1$ 随尺寸变化，需 $\epsilon e^{C(2k+5)^4}\le1/10$。
+首段为 $T$，其余段非增、至少为一且总长不超过 $n$。
+设二次输入的算子范数至多 $G$，保留上面的时间表示、可积性和时钟核支撑条件。
+记 $q_l=\epsilon\sqrt{R_l}$，$C_l=\exp(c(l+1)^6)$，$A,D$ 同 (183)。
+对由该二次输入两次升阶形成的六次 Appell 读数，已证明其频率积分的绝对值至多
+\[
+ \|b\|_1\sqrt{T/(n+1)}\,\sqrt2 G
+ \left[
+ C_1\epsilon D+
+ \sum_{l=2}^k C_l\left(
+ \frac{D}{\sqrt{R_l}}\prod_{h=2}^{l-1}q_h+
+ (A+D/\sqrt{R_l}+\epsilon D)\prod_{h=2}^l q_h
+ \right)+C_{k+1}D\prod_{h=2}^k q_h
+ \right].
+\]
+只在最高阶检查小量范围。上式中每个 $C_l$ 都按该层编号取。
+[乘积与下标](SlabHeat3D/MacroSumCost.lean)包含 $k=1$ 时的空和、空积。
+
+**还缺原对象的哪些步骤。** 需从 [R13 (111)](../ROUND13_WEAK_TRANSPORT.md#L24-L37) 的
+$F_\partial$ 与 $F_g$ 得到具体能量坐标系数，保留后者的 $1/n$，证明时间可积性和一致矩阵界。
+还要把第一次升阶与 $W_F$ 的谐 Wick 四次系数、第二次与 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L18-L27)
+的全部选择、符号及空间镜像对应起来。对 [R11 (88)](../ROUND11_TWO_TIMES.md#L17-L27) 的 $b_n$
+和 R13 的 $\beta_\psi$，需构造并验证实际核、支撑及一致 $L^1$ 界。
+因此对原式 (181) 的两类测试，(184) 仍有上述输入待付。
+[R21 §4](../ROUND21_MACRO_DENSITY.md#L82-L108) 的实际选层、可求和控制、(185) 末项和 (186) 带号尾，
+以及后续密度与穿越识别仍待验证。

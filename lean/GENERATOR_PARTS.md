@@ -55,6 +55,6 @@
 \[
  |\mathcal F(Y)-\mathcal F(W)|^2\le 2Q(E)+2B^2 Q(E').
 \]
-两项趋零即可传递上面的极限。对 (213)，取 \(Z=O_j\operatorname{Sym}K,\ W=LZ,\ Y=O_j\operatorname{Sym}\mathsf C_j K\)。[R20 (176)](../ROUND20_TRUE_ENDPOINT.md) 估计的是扣除升阶后的差。[能量张量证明](ENERGY_SLOT_TOWER.md)已识别升阶并给出其系数界。仍要在真实 Gibbs 分阶上证明 (176) 的误差界，控制同点读取和时间导数，并把系数范数转到 \(Q\)。一般 \(H^1\) 系数还需延拓或直接的弱分部。(213) 的三条指定腿平均另需衰减。
+两项趋零即可传递上面的极限。对 (213)，取 \(Z=O_j\operatorname{Sym}K,\ W=LZ,\ Y=O_j\operatorname{Sym}\mathsf C_j K\)。[R20 (176)](../ROUND20_TRUE_ENDPOINT.md) 估计的是扣除升阶后的差。[能量张量证明](ENERGY_SLOT_TOWER.md)已识别升阶并给出其系数界。[真实分阶的 (176) 误差界](SlabHeat3D/FullGradeComparison.lean)已经验证，并已用于 [R20 (178) 及 R21 (184)](GROWING_CUMULANTS.md)。对这里的 (213)，仍要控制其指定测试的同点读取和时间导数，并把系数范数转到 \(Q\)。一般 \(H^1\) 系数还需延拓或直接的弱分部。(213) 的三条指定腿平均另需衰减。
 
 (221) 所需的两个精确零端点已在[真实分阶与有限层恒等式](GRADED_TOWER.md)中证明。该推导保留首层下降和末层上升。随阶增长的尾项、完整穿越结论及后续阶段仍须沿[证明图](PROOF_MAP.md)核对。⑥.7 累计漂移保持开放。

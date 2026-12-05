@@ -2,7 +2,7 @@
 
 **六阶段进度见[逐行总图](PROOF_MAP.md)。本轮只推进①。** ①和④部分验证，②、③、⑤与⑥.1至⑥.6的目标结论仍待形式化，⑥.7累计漂移开放。后续每轮按[项目指令](AGENTS.md)逐行报告。
 
-①已按[R21 原证明](GROWING_CUMULANTS.md)从 (176) 和旧腿单项推进到 [R20 (177)](SlabHeat3D/MinimumWindows.lean)、[R21 (183)](SlabHeat3D/MacroLayerEstimate.lean) 的任意层系数界，并[代回真实生成元误差](SlabHeat3D/LayerGradeError.lean)。二次输入的归一化范数显式保留。还须识别原测试族并验证其统一界，接合 (178) 的真实源和端点、(184) 的累计估计、增长阶尾及穿越极限。
+①本轮由 (177)、(183) 的任意层系数界推进到 [R20 (178) 的真实源等式](SlabHeat3D/LayerSourceIdentity.lean)和 [R21 (184) 的频率积分估计](SlabHeat3D/MacroDensitySum.lean)。已按原文先保留相位再消去末端。具体测试族的系数识别、矩阵统一界和两种时钟核仍需验证。选层、增长阶尾和逐时穿越极限仍开放。见[逐式对照](GROWING_CUMULANTS.md)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

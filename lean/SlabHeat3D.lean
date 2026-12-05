@@ -122,3 +122,4 @@ import SlabHeat3D.DiagonalStarComparison
 import SlabHeat3D.FullGradeComparison
 import SlabHeat3D.UniformInheritedRead
 import SlabHeat3D.MacroLayerEstimate
+import SlabHeat3D.MacroDensitySum

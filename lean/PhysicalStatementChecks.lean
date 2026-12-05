@@ -3455,3 +3455,69 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
           pairAtTime U h Y≤Real.exp (c*((j:ℝ)+1)^6)*
             (P*((if j=1 then a else a+d/Real.sqrt (R (j-1)))*layerSize K)) :=
   macro_layer_estimate hν hb ha
+
+-- R20 (178) and R21 (181), (184). Check the sign of the phase,
+-- the physical volume, the reversed bracket, both endpoints, the
+-- actual generator remainder, and the products at unequal depths.
+section
+variable {n M k : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ}
+  (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (ξ T : ℝ)
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "V" => slabVolume n M
+local notation "γ" => gibbs n M ν g ε
+local notation "O" => physicalGrade hν hg he U
+local notation "F" => sourceRead ν g ε T ξ
+
+example (f : Phase n M → ℂ) :
+    F f=(∫ x,(∫ t in Ioc (0:ℝ) T,(trueSource ν g ε t x:ℂ)*
+      Complex.exp (((ξ*t:ℝ):ℂ)*Complex.I))*f (momentumReverse x) ∂γ)/(V:ℂ) := rfl
+
+example {r : ℝ} (hr : 0<r) (x : ComplexSlots J (k+1)) :
+    let y := ∫ t in Icc (0:ℝ) r,(((1-t/r:ℝ):ℂ)*portPhase ξ t) • propagateSlots U t x
+    harmonicAction U y+((ξ:ℂ)*Complex.I) • y=
+      (r:ℂ)⁻¹ • (∫ t in Icc (0:ℝ) r,portPhase ξ t • propagateSlots U t x)-x :=
+  triangle_generator U hr ξ x
+
+example (ht : 0≤T) {f : Phase n M → ℂ} (hf : Function.HasTemperateGrowth f) :
+    F (equilibriumAction ν g ε f)+((ξ:ℂ)*Complex.I)*F f=
+      (portPhase ξ T*truePair ν g ε f T-truePair ν g ε f 0)/(V:ℂ) :=
+  source_read_parts hν hg he hn ξ ht hf
+
+example (hk : 2≤k) (y : symmetricTensors J (k+1)) :
+    truePair ν g ε (O y.val) 0=0 :=
+  grade_initial_pair hν hg he hk (physical_grade_spec hν hg he U y.val)
+
+example (ht : 0≤T) {f : Phase n M → ℂ} (hf : MemLp f 2 γ) :
+    ‖F f‖≤Real.sqrt (T/((n:ℝ)+1))*Real.sqrt ((∫ x,‖f x‖^2 ∂γ)/V) :=
+  source_read_bound hν hg he hn ξ ht hf
+
+example (R : ℕ → ℝ) (w : ℝ → ℂ) (K : ComplexSlots J 2) (j : ℕ) :
+    let a := paperWeights R w ξ
+    let y := layerY U R a K (j+1)
+    remainderRead hν hg he ξ hs R w K T j=
+      F (equilibriumAction ν g ε (O y)-O (harmonicAction U y)-
+        (ε:ℂ) • O (complexRaise U⁻¹ y)) := rfl
+
+example {B : ℝ} {b w : ℝ → ℂ} (R : ℕ → ℝ)
+    (hw : MemLp w 2 (volume.restrict (Icc (0:ℝ) (R 0))))
+    (hb : Integrable b) (hk : ∀ r,B≤r → (∫ η : ℝ,portPhase η r*b η)=0)
+    {v : ℝ → ComplexSlots J 2} (hv : ∀ i,IntegrableOn (fun t => v t i) (Ioi 0)) :
+    let z := fun η => b η*terminalSum hν hg he (η/n) hs R w
+      (frequencyInput n M (Ioi 0) v η) (B*n) k
+    Integrable z ∧ (∫ η,z η)=0 :=
+  terminal_sum_cancellation hν hg he hn hs R hw
+    (late_frequency_input hn hb hk measurableSet_Ioi (fun _ h => le_of_lt h) hv) k
+
+example (c a d : ℝ) (R : ℕ → ℝ) :
+    let q := fun j => ∏ i ∈ Finset.range j,if i=0 then 1 else ε*Real.sqrt (R i)
+    let C := fun j : ℕ => Real.exp (c*((j:ℝ)+1)^6)
+    macroSumCost c ε R a d k=C 1*ε*d+
+      (∑ i ∈ Finset.range (k-1),C (i+2)*(d/Real.sqrt (R (i+1))*q (i+1)+
+        (a+d/Real.sqrt (R (i+1))+ε*d)*q (i+2)))+C (k+1)*d*q k := rfl
+
+example (R : ℕ → ℝ) (w : ℝ → ℂ) (K : ComplexSlots J 2) :
+    appellStart hν hg he ξ hs R w K T=
+      F (energyAppellTensor U γ (complexRaise U⁻¹
+        (layerIntegral U (R 0) (fun t => w t*portPhase ξ t) (complexRaise U⁻¹ K)))) := rfl
+end
