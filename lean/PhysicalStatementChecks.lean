@@ -6076,3 +6076,64 @@ example (z : ℝ) {δ L : ℝ} (hd : 0<δ) (h : δ≤L) {b : ℝ → ℂ} (ib : 
   rw [e]
   exact face_source_frequency hν he hs hn z hd h ib a
 end
+
+section
+open Filter
+open scoped Real Topology Interval
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1500000
+
+-- R11 (88). The choice of C precedes the slab and the frequency.
+example {α δ L ℓ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L)
+    (ε : ℕ → ℝ) (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
+    ∃ C : ℝ,0≤C ∧ ∀ n : ℕ,
+      let z := α*ε n^2
+      let b := faceAngularDensity n z δ L
+      Integrable b ∧ (∀ x,0≤x → (∫ η,b η*portPhase η x)=
+        ∫ h in δ..L,(((z*n)^2*h*Real.exp (-(z*n)*h)*max 0 (1-x/h):ℝ):ℂ)) ∧
+        ∀ η,‖b η‖≤C/(1+|η|)^3 := by
+  obtain ⟨C,p,q⟩ := face_density_sequence ha hd hl ε scale
+  refine ⟨C,p,fun n => ⟨(q n).1,?_,(q n).2.2⟩⟩
+  intro x hx
+  exact ((q n).2.1 x hx).trans (face_record_clock_tent n _ hd hl x)
+
+example (n : ℕ) (z δ L η : ℝ) :
+    faceAngularDensity n z δ L η=((2*π)⁻¹:ℝ) •
+      (∫ x,portPhase (-η) x*((Real.smoothTransition (x+2):ℂ)*faceRecordClock n z δ L x)) :=
+  face_angular_formula n z δ L η
+
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
+  (hs : 3*ε<ν^4) (hn : 0<n)
+local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "cH" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "H" => harmonicTransition W
+local notation "B" => hartreePerturbation cH
+local notation "Ph" => Phase n M
+
+-- R1 and R13 after (112). Check both laws, M², N, the original
+-- middle window in y, and the full face half-line without inversion premises.
+example {z δ L : ℝ} (hz : 0<z) (hd : 0<δ) (hl : δ≤L) :
+    let Q := fun x : Ph => (sigma x.2:ℂ)
+    let gap := fun t => ((sourceCorrelation n M ν 1 ε t:ℂ)-
+      ∫ x,Q x*H t Q x ∂referenceGibbs W)/(((M:ℝ)^2:ℝ):ℂ)
+    let F := fun (η : ℝ) (x : Ph) => ∫ s in Ioi 0,portPhase (η/n) s*H s Q x
+    let D := fun (η : ℝ) (x : Ph) =>
+      ∫ u in Ioc 0 (L*n),portPhase (η/n) u*B (H u (B (F η))) x
+    let S := fun (η : ℝ) (x : Ph) =>
+      ∫ v in Ioc 0 (L*n),(trueSource ν 1 ε v x:ℂ)*portPhase (η/n) v
+    let r := fun η => faceAngularDensity n z δ L η*
+      ((ε:ℂ)*(∫ u in 0..L*n,portPhase (η/n) u*harmonicSourcePair ν ε W (B (F η)) u)+
+        (ε:ℂ)^2*((∫ x,S η x*D η (momentumReverse x) ∂gibbs n M ν 1 ε)/(slabVolume n M:ℂ)))
+    Integrable r ∧
+      (∫ y in z*δ*n..z*L*n,((y*Real.exp (-y):ℝ):ℂ)*
+        ∫ t in 0..y/z,((1-z*t/y:ℝ):ℂ)*gap t)=((n:ℂ)+1)*∫ η,r η := by
+  intro Q gap F
+  have e : F=fun η => energyAppellTensor W (referenceGibbs W)
+      (halfSlots (faceHessian W (η/n))) :=
+    funext fun η => funext fun x =>
+      (harmonic_face_input hν (zero_le_one : (0:ℝ)≤1) he hs η x).2
+  have u (t y : ℝ) : z*t/y=t/(y/z) := by simp only [div_eq_mul_inv, mul_inv_rev,inv_inv]; ring
+  rw [e,mul_assoc z δ,mul_assoc z L]
+  simp_rw [u]
+  exact face_middle_frequency hν he hs hn hz hd hl
+end

@@ -168,3 +168,4 @@ import SlabHeat3D.SourceCumulativeTail
 import SlabHeat3D.WeakSourceLeft
 import SlabHeat3D.PhysicalSourceDuhamel
 import SlabHeat3D.WeakSourceFrequency
+import SlabHeat3D.FaceMiddleFrequency

@@ -2353,3 +2353,30 @@ $$
 1. [两时换元](SlabHeat3D/SourceTimeShear.lean)后再次应用同一公式处理[三时单纯形](SlabHeat3D/SourceTimeSimplex.lean)。权只看 $s+u$ 或 $s+u+v$。[延伸积分区间](SlabHeat3D/SourceTimeBoxes.lean)时，超出 $T$ 的合成时间由该权消去。[原板代入](SlabHeat3D/PhysicalTimeBoxes.lean)使用[非负时钟上的连续性](SlabHeat3D/SourceReturnClocks.lean)。证明中用 $\max(u,0)$ 给出连续延伸，在实际积分域上等于 $u$。
 2. [傅里叶反演](SlabHeat3D/SourceFourierMeasure.lean)与[交换首个时间](SlabHeat3D/SourceBoxFourier.lean)用逐板绝对可积性。[二次系数的有限和](SlabHeat3D/QuadraticBoxRead.lean)将所需乘积测度界归结为首个时间上各系数的可积性及其余紧窗上的连续性。端面依赖已证的正半轴系数可积性。没有在单个频率上删去合成时间超过 $T$ 的部分。
 3. [Wick 系数积分](SlabHeat3D/WickTimeAverage.lean)与[全多项式上的时间积分](SlabHeat3D/HarmonicTimeAverage.lean)保留第二次力作用后的所有次数。[原源配对](SlabHeat3D/SourceFrequencyBrackets.lean)先把 $v$ 积入 $S_\eta$，再把 $u$ 积入 $D_F$。[合并两项](SlabHeat3D/SourceFrequencySum.lean)时保留加权频率可积性。这里的逐板界尚不足以直接取尺寸极限。
+
+## R11 端面密度与中窗损失
+
+①已消去上节端面分支保留的 [R11 (88)](../ROUND11_TWO_TIMES.md#L16-L26) 前提。取 $0<\delta\le B$，$a=zn$，$z=\alpha\epsilon^2$。在零附近照原斜率延伸，以固定的光滑函数 $\chi(x)=\mathrm{smoothTransition}(x+2)$ 截断负轴。它在 $x\le-2$ 为零，在 $x\ge-1$ 为一。令
+$$
+ K_n(x)=\chi(x)\int_\delta^B a^2 e^{-ah}(h-x)_+\,dh,\qquad
+ b_n(\eta)=\frac1{2\pi}\int_{\mathbb R} e^{-i\eta x}K_n(x)\,dx .
+$$
+当 $x<\delta$ 时，积分内的正部就是 $h-x$，故这给出原文的仿射延伸。[截断](SlabHeat3D/FaceExtension.lean)保留全部非负时间的原权。[角频率系数](SlabHeat3D/FaceAngularDensity.lean)将以周为单位的傅里叶变换在 $\eta/(2\pi)$ 处取值，再除以 $2\pi$。
+
+**三阶分布导数的估计。** Lean 直接验证该导数作用于傅里叶相位时的分部积分恒等式。写 $r_h(x)=\chi(x)(h-x)$，$p=-i\eta$，$w(h)=a^2e^{-ah}$。[交换有限窗积分](SlabHeat3D/FaceClockTransform.lean)后，在 $[-3,h]$ 上[分部三次](SlabHeat3D/FaceRampParts.lean)。左端的函数值和前两阶导数都为零，右端分别为 $0,-1,0$，见[截断斜坡](SlabHeat3D/FaceRamp.lean)。再对 $h$ 分部一次，得到[原三阶项](SlabHeat3D/FaceThirdDerivative.lean)
+$$
+ p^3\,2\pi b_n(\eta)
+ =e^{pB}w(B)-e^{p\delta}w(\delta)
+ -\int_\delta^B e^{ph}w'(h)\,dh
+ -\int_\delta^B w(h)\int_{-3}^h e^{px}r_h'''(x)\,dx\,dh .
+$$
+这里显式保留正轴两个端点。最后一项来自负轴截断。[紧窗导数界](SlabHeat3D/FaceRampBound.lean)与[两端和窗内变差界](SlabHeat3D/FaceThirdBound.lean)只依赖固定窗和 $a$ 的上界。低频直接估计原积分，包含 $\eta=0$。沿 $n\epsilon_n^2\to\ell$，上界可在选择 $n,\eta$ 之前固定。[face_density_sequence](SlabHeat3D/FaceAngularInversion.lean) 给出同一密度的绝对可积性、$\lvert b_n(\eta)\rvert\le C/(1+|\eta|)^3$ 和非负轴反演。此处只形式化原文实际使用的变差估计及其傅里叶后果。
+
+**接回原中窗。** 按 [R13 (112) 后的识别](../ROUND13_WEAK_TRANSPORT.md#L38-L50)，[两次动量分部](SlabHeat3D/FaceHarmonicMoment.lean)表明谐与真实 Gibbs 初态对二次式给出[同一个带号源读数](SlabHeat3D/FaceLawRead.lean)。[面积换算](SlabHeat3D/FaceCorrelationGap.lean)给出 $C(t)-C_H(t)=N[(P_t-P_t^H)\sigma,\sigma]$，其中 $V=NM^2$、$N=n+1$。再[还原原记录窗](SlabHeat3D/FaceMiddleClock.lean)的 $y=zt$ 与端点 $z\delta n,zBn$。[face_middle_frequency](SlabHeat3D/FaceMiddleFrequency.lean) 因而给出
+$$
+ L_{\rm mid}=\mathcal W(C-C_H)
+ =N\int b_n(\eta)J_n(F_\partial,\eta)\,d\eta ,
+$$
+并证明右侧绝对可积。这里使用 [R1](../ROUND1_CROSSING.md#L34-L40) 给出的相关函数形式，$F_\partial$ 仍积到正无穷，$J_n$ 为上节完整表达式。此步没有另证谐热记录方差表示或无限时 DC。
+
+**剩余。** 仍需按 [R13 (114)](../ROUND13_WEAK_TRANSPORT.md#L66-L83) 消去一次力项，再按 (115) 识别二次投影，才能推进 (116)、(117)。
