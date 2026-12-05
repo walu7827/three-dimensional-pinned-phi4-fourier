@@ -7179,3 +7179,85 @@ example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
   checkBareParts_of (bare_packet_parts_limit hν p hm hb η g)
 
 end
+
+-- R9 after (78). Check the coefficient one directly against the
+-- physical upper endpoint, including the unmodified evolved force.
+section
+open Filter
+open scoped Topology
+set_option maxHeartbeats 1200000
+variable {ν L : ℝ} {n M : ℕ} [NeZero M]
+local notation "Sites₀" => Site n M
+local notation "Legs₀" => SlabCoord Sites₀
+
+example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+    let U := bareRoot ν n M
+    let a := fun i => energyTestRow U (siteTestRow i)
+    let H : Matrix Legs₀ Legs₀ ℂ := bareBranchBoard h X
+    let proj := fun x => ∑ i,∑ b,(∑ c,(a i c:ℂ)*H c b)*
+      (returnFourth U (a i) (Pi.single b 1) x:ℂ)
+    let V := ((((n:ℝ)+1)*area M:ℝ):ℂ)
+    (∫ x : Phase n M,bareQuartic ν x*(bareQuadratic ν h X x*
+      bareForce ν f X (bareState ν t x)) ∂bareLaw ν)/V=
+      (∫ x : Phase n M,proj x*bareForce ν f X (bareState ν t x) ∂bareLaw ν)/V :=
+  bare_endpoint_projection hν h f X t
+
+-- Both 6/18 pairings, with a shared displacement, inverse grid factor
+-- on every line and reversed wave in the second row. No extra volume.
+private noncomputable def checkSpatial (n M : ℕ) [NeZero M] (ν X t : ℝ) (f : PacketPoint → ℂ)
+    (V : PacketPoint → Bool → ℂ) :=
+  let P := barePositionSide ν 0
+  let R := barePositionSide ν t
+  let S := bareWorkSide ν f t
+  let line := fun (d : Site n M) (a b : PacketPoint → Bool → ℂ) =>
+    (∑ k : SlabGrid n M,slabChar k d*
+      (∑ j,a (gridPoint X k) j*b (reverseWave (gridPoint X k)) j))/
+        ((((n:ℝ)+1)*area M:ℝ):ℂ)
+  ∑ d : Site n M,(6*line d P R^3*line d V S+18*line d P R^2*line d V R*line d P S)
+
+example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+    bareWorkPair ν h f X t n M=
+      checkSpatial n M ν X t f (fun z j => -branchMatrix h z true j) ∧
+    bareEndpointPair ν h f X t n M=
+      checkSpatial n M ν X t f (fun z j =>
+        ∑ b,barePositionSymbol ν 0 z false b*branchMatrix h z b j) :=
+  ⟨bare_work_spatial hν h f X t,bare_end_spatial hν h f X t⟩
+
+example (hν : 0<ν) (p : 0≤L) (h f : PacketPoint → ℂ) (X : ℝ) :
+    (∫ t in Ioc 0 L,(∫ z,bareForceIntegrand ν h f X t z ∂energyNormal Legs₀)/
+      ((((n:ℝ)+1)*area M:ℝ):ℂ))=
+    -(∫ t in Ioc 0 L,checkSpatial n M ν X t f (bareInitialSide h))+
+      checkSpatial n M ν X L f (bareEndSide ν h) :=
+  bare_spatial_integral hν h f X p
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+
+private def checkSpatialLimit (m : ℕ → ℕ) [∀ n,NeZero (m n)] (ν L : ℝ)
+    (F : Bool → Bool → PacketPoint → ℂ) (f : PacketPoint → ℂ) : Prop :=
+  ∀ᵐ X ∂cellLaw,∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode),
+    let h := scalarPolynomial T
+    ∃ v : ℕ → ℂ,
+      (∀ j,let g := scalarPolynomial (bareRayModes F j)
+           Tendsto (fun n => -(∫ s in Ioc 0 L,checkSpatial n (m n) ν X s g (bareInitialSide h))+
+             checkSpatial n (m n) ν X L g (bareEndSide ν h)) atTop (𝓝 (v j))) ∧
+      Tendsto v atTop (𝓝 (∫ k : SlabWave,h (X,k)*
+        (∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t (X,k)) ∂waveLaw))
+
+private theorem checkSpatialLimit_of (hν : 0<ν)
+    {F : Bool → Bool → PacketPoint → ℂ} {f : PacketPoint → ℂ}
+    (a : BarePartsLimit m ν L F f) : checkSpatialLimit m ν L F f := by
+  unfold checkSpatialLimit
+  filter_upwards [bare_spatial_ray_limit hν a] with X b
+  intro ι fi T
+  exact ⟨_,(b T).1,(b T).2⟩
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+    checkSpatialLimit m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
+  checkSpatialLimit_of hν (bare_face_parts_limit hν p hm ℓ η)
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+    checkSpatialLimit m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
+  checkSpatialLimit_of hν (bare_packet_parts_limit hν p hm hb η g)
+
+end

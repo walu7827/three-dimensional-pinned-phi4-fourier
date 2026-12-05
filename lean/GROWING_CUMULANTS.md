@@ -2714,4 +2714,38 @@ $$
 $$
 在右边代入上节的 $f_j$。对[端面和波包两类输入](SlabHeat3D/BarePartsLimit.lean)，几乎每个 $X$ 上对所有三角多项式测试 $h$，右边整体先取 $n,M(n)\to\infty$，再令 $j\to\infty$，即为 $\int h(X,k)\int_0^L d_s(f)(X,k)\,ds\,dk$。
 
-**余项。** 两项各自的极限仍须证明。按原文下一步计算上端点中 $Q_hD_4$ 的四阶投影，再用两类收缩证明无限体 (79)。有限板的可积支配不提供长时衰减。一般 $L^2$ 测试、碰撞形式与强估计 (80) 以及 (115) 尚未闭合。
+**当时余项。** 两项各自的极限仍须证明。按原文下一步计算上端点中 $Q_hD_4$ 的四阶投影，再用两类收缩证明无限体 (79)。有限板的可积支配不提供长时衰减。一般 $L^2$ 测试、碰撞形式与强估计 (80) 以及 (115) 尚未闭合。
+
+## R9 上端点四阶投影和两类收缩
+
+[R9 第五节](../ROUND9_SECOND_COLLISION.md#L113-L122) 在 (78) 后要分别控制两个配对。[R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 对端面与波包调用同一个计算。记 $Z'$ 为裸能量高斯坐标，$q_i=a_i^T Z'$，$T(h)$ 为两支组装的对称矩阵。
+
+**四阶投影。** 对任意传播后的纯四阶行 $F=:\!r^3s\!:$，把 $Q_h$ 中的中心化二次因子写成 $:\!vw\!:$。[逐腿分部](SlabHeat3D/BareSingleLeg.lean)实现原文的[单收缩](SlabHeat3D/BareSingleContraction.lean)，得到
+$$
+ \mathbb E_0[:\!vw\!:\,:\!a^4\!:\,F]
+ =4(a\cdot v)\mathbb E_0[:\!a^3w\!:\,F]
+ +4(a\cdot w)\mathbb E_0[:\!a^3v\!:\,F].
+$$
+这里字母在 Wick 括号内代表相应的线性读数。二阶与四阶正交，故双收缩项为零。[按矩阵求和](SlabHeat3D/BareRowSum.lean)时两项由转置对称性合并。乘上 $Q_h$ 的 $1/2$ 与 $D_4$ 的 $1/4$ 后系数为 1。[投影等式](SlabHeat3D/BareQuarticProjection.lean)逐行成立。换回[原板坐标](SlabHeat3D/BarePhysicalRows.lean)和原高斯律，[实际上端点](SlabHeat3D/BareEndpointProjection.lean)中可将 $Q_hD_4$ 替换为
+$$
+ \sum_i :q_i^3(a_i^T T(h) Z'): .
+$$
+证明的强度正好允许与 $P_t^0 W_f$ 配对。上端点的正号保留。
+
+**两类收缩。** 记 $P,R$ 为初始和传播后的位置行，$V,S$ 为两边各自的特殊行。力配对的 $V$ 取 $-T(h)$ 的动量行，上端点的 $V$ 取 $a_i^T T(h)$。两种情形的 $S$ 均为传播后的负动量行。两边都是纯四次 Wick 行。[跨槽配对](SlabHeat3D/BareContractedRows.lean)给出
+$$
+ 6(P\cdot R)^3(V\cdot S)
+ +18(P\cdot R)^2(V\cdot R)(P\cdot S).
+$$
+首项两条特殊腿互配。次项各自与对面的位置腿配对。内积按复双线性延拓，(78) 在整个力配对之外另有一个负号。
+
+**每格点公式。** [有限 Fourier 反演](SlabHeat3D/BareGridLine.lean)和[两时乘子](SlabHeat3D/BareGridAction.lean)将任一条线写成同一位移 $d=y-x$ 的函数。若两行的符号为 $A,B$，这条线就是
+$$
+ L_{AB}(d)=\frac{1}{(n+1)M^2}\sum_k\chi_k(d)
+ \sum_j A_j(X,k) B_j(X,-k).
+$$
+第二个波数取反，配对中没有复共轭。把上式代入两类收缩后，平移不变性使两格点求和中的起点求和正好消去配对的体积除数。于是[只剩一次位移求和](SlabHeat3D/BareDisplacement.lean)，每条线内部仍各有完整网格平均。所有等式在有限板上精确成立。
+
+[代回原积分](SlabHeat3D/BareSpatialPair.lean)后，对两类输入和三角多项式测试，负的力配对时间积分加上端点的整体仍有上节的两层极限。先固定短时长度和输入近似阶取尺寸极限，再撤 Fejér 近似。原可测输入没有直接在有限网格上抽样。
+
+**余项。** 还要分别将这两个位移和送到无限体，并处理固定区间上的时间积分。只有此后才按 (35) 和空间平方和证明 (79)，使长端点在对偶范数中消失。(80) 与 (115) 尚未闭合。
