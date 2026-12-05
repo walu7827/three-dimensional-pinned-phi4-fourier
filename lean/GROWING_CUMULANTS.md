@@ -1937,3 +1937,26 @@ $$
 每个局部系数都在同一 $X$ 取值。这里的两个和有有限支撑。右腿的动量反演在转置之前，系数定义中的共轭只作用于 Fourier 字符。
 
 **代回 (42)。** 同文件的 local_polynomial_reduction 先给定 $u\ge0$ 和 $\eta>0$，选取 $C_*,D_*$ 同时逼近原两时线和能量因子。沿每条允许序列，对固定 $\lambda,\tau$，充分大的端面阶 $j$ 和随后充分大的尺寸，原被积量与上述局部积分的差至多 $\eta$。阈值允许依赖 $j$。[独立命题检查](PhysicalStatementChecks.lean)展开了测度、右腿符号、两项系数、体积平均和代回后的量词。仍须在极限端用 Parseval 和逐元上界控制撤去逼近的误差，才得到真实符号下的 (52)。本步尚未执行 (53) 或记录窗的外层极限。
+
+## R6 撤去局部收缩中的多项式逼近
+
+[原文 (52) 最后一步](../ROUND6_FIRST_COLLISION.md#L103-L109)用 Parseval 与逐元界撤去固定平移逼近。下游 [式 (53)](../ROUND6_FIRST_COLLISION.md#L111-L122) 需要两条长腿同时恢复，并保留两个收缩项的符号。下面固定 $u\ge0,\lambda,\tau$。
+
+**平方和。** 固定 $X$，记 $a_h$ 为角变量函数 $a$ 对相对格距 $h\in\mathbb Z^3$ 的 Fourier 系数，测度是三个归一 Haar 的乘积。[LocalBessel](SlabHeat3D/LocalBessel.lean) 从字符正交性证明这里用到的 Parseval 上界
+$\sum_{h\in H}|a_h|^2\le\|a\|_2^2$
+对每个有限 $H$ 成立。单点给出逐元界。对前两因子用 Cauchy–Schwarz，后两因子用逐元界，得到
+$$
+\sum_h |a_h b_h c_h d_h|\le\|a\|_2\|b\|_2\|c\|_2\|d\|_2 .
+$$
+[WaveFourBound](SlabHeat3D/WaveFourBound.lean) 对带号和逐因子作差，从同一上界推出四个角函数在平方范数中同时收敛时的连续性。[LocalFourLimit](SlabHeat3D/LocalFourLimit.lean) 将它用于上节共同格距的和。
+
+**同一位置和两条长腿。** [WaveFrameLaw](SlabHeat3D/WaveFrameLaw.lean) 验证帧测度在 framePoint 下正好给出 $dX\,dk$。由原有的端面连续点结果，几乎每个 $X$ 上 Fejér 逼近对几乎所有 $k$ 收敛。反演保持三向 Haar，故可以在同一位置同时使用 $k$ 与 $-k$ 的结论。[BracketControl](SlabHeat3D/BracketControl.lean) 将 $DLD$ 放回左槽，右槽仍取反向波数、乘 $\Theta$ 后作普通转置。局部括号按动量行读取。这里没有对换腿振幅取模。
+
+[SpatialRemoval](SlabHeat3D/SpatialRemoval.lean) 对两种光滑乘子用紧性和一致逼近，对端面多项式用原有逐元界。矩阵相乘后仍有独立于阶数、位置和波数的上界。[WaveSlice](SlabHeat3D/WaveSlice.lean) 对平方差用支配收敛，给出上述角函数的平方范数收敛。再用四因子上界支配 $X$ 积分。[ContractionDominated](SlabHeat3D/ContractionDominated.lean) 和 [RemoveLocalPolynomials](SlabHeat3D/RemoveLocalPolynomials.lean) 因而同时给出真实局部收缩的可积性和两项带号积分的极限。
+
+**代回原式。** [local_record_limit](SlabHeat3D/LocalRecordLimit.lean) 令第 $r$ 次光滑逼近误差至多 $1/(r+1)$，选 $j(r)\ge r$ 满足上节的端面逼近阈值。先选定使局部积分误差和有限板逼近容差均小于给定半误差的 $r$，再取充分大的板。这样对每条 $n\epsilon_n^2\to\ell,\ M_n\to\infty$ 的允许序列都有
+$$
+\mathcal F(C_n^0(u),P_pF_n(\xi_n),P_pF_n(\xi_n)\Theta)
+\longrightarrow \int_0^1 \mathcal F_{\rm loc}(X;C,DLD)\,dX .
+$$
+这里 $\xi_n=\lambda\epsilon_n^2/\tau$，左侧正是 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L74-L80) 中按板体积归一的两项收缩。右侧 $C$ 是裸周期两时线的极限符号。[命题检查](PhysicalStatementChecks.lean) 展开有限板的 $6,18$ 两项及体积分母，并核对 $DLD$ 两侧的能量因子。板尺寸没有取子列。尚须按 (53) 化到零总动量面，核对两槽极化比、负号与配对系数，随后处理 (54) 和外层时钟积分到 (43)。

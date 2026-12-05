@@ -5285,3 +5285,44 @@ example {ν u η : ℝ} (p : 0<ν) (hu : 0≤u) (e : 0<η) :
               (finiteRecordSymbol D ν ℓ l τ j) X)‖≤η :=
   local_polynomial_reduction p hu e
 end
+
+-- R6 (52) after removal of both spatial and face approximations.
+section
+open Filter Matrix PacketTopology
+open scoped Topology
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+example : Measure.map framePoint frameLaw =
+    cellLaw.prod (waveHaar.prod (waveHaar.prod waveHaar)) := frame_point_law.map_eq
+
+example : Measure.map (fun k : SlabWave => -k) waveLaw=waveLaw := reverse_wave_law.map_eq
+
+example (ν ℓ l τ : ℝ) (x : PacketPoint) (i j : Bool) :
+    physicalRecordSymbol ν ℓ l τ x i j =
+      (if i then 1 else (bareFrequency ν x:ℂ))*faceMatrixEntry ν ℓ l τ i j x*
+      (if j then 1 else (bareFrequency ν x:ℂ)) := by
+  cases i <;> cases j <;>
+    simp [physicalRecordSymbol,Matrix.mul_apply,bareSymbol]
+
+example {ν u ℓ : ℝ} (p : 0<ν) (hu : 0≤u)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (l τ : ℝ) :
+    Integrable (localContraction (lineSymbol ν u) (physicalRecordSymbol ν ℓ l τ)) cellLaw ∧
+    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
+      let R := recordBracket (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))
+      let Q := R false false
+      ‖(∑ z,(6*Q z^3*R true true z+18*Q z^2*R false true z*R true false z))/
+          (slabVolume n (m n):ℂ)-
+        (∫ X in (0:ℝ)..1,localContraction (lineSymbol ν u)
+          (physicalRecordSymbol ν ℓ l τ) X)‖<η := by
+  obtain ⟨g,h⟩ := local_record_limit p hu ε m he scale hm l τ
+  refine ⟨g,fun η e => ?_⟩
+  filter_upwards [h η e] with n hn
+  obtain ⟨hs,r⟩ := hn
+  refine ⟨hs,?_⟩
+  dsimp only at r ⊢
+  rw [signed_contraction_formula] at r
+  exact r
+end
