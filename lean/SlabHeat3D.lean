@@ -198,3 +198,4 @@ import SlabHeat3D.BareStrongRead
 import SlabHeat3D.BareFrozenCommutator
 import SlabHeat3D.PolarPhysicalBalance
 import SlabHeat3D.TrueForceRays
+import SlabHeat3D.FrequencyPhysicalProjection

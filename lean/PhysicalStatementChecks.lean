@@ -7622,3 +7622,60 @@ example (p : 0<ν) (he : ∀ n,0≤ε n)
   packet_true_fourth_limit p he scale hr aspect hb η g hg f hf
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 1400000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+local notation "S₀" => (fun n => Site n (m n))
+local notation "E₀" => (fun n => SlabCoord (S₀ n))
+
+-- R13 (115). Specify the original pairing, time, momentum reversal,
+-- volume, projection, slice action, sign and frequency integrals.
+private def checkReturn115 (p : 0<ν) (he : ∀ n,0≤ε n) (B : ℝ)
+    (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → ℝ → Matrix (E₀ n) (E₀ n) ℂ)
+    (g : 𝓢(ℝ,ℂ)) (z : ℝ → JointH) (b : ℕ → ℝ → ℂ) : Prop :=
+  ∀ d : ℝ,0<d → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
+    let c := hartreeProfile n (m n) p zero_le_one (he n) s
+    let h := fun η => fourthWick U (fullReturnHessian U (F n U η) (B*n) (η/n))
+    let r := fun (η : ℝ) (a : Phase n (m n) → ℂ) =>
+      (∫ x,oscillatorySource ν 1 (ε n) (B*n) (η/n) x*a (momentumReverse x)
+        ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ)
+    let l := fun η => b n η*r η (h η)
+    let v := fun η => b n η*r η (fourthWick U (packetHessianL2 (wrappedWindow g n)
+      (Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law (z η))))
+    (∀ η,IsHarmonicTwo U (duhamelForce U c (B*n) (η/n) (fourthWick U (F n U η))) (h η)) ∧
+      Integrable l ∧ Integrable v ∧ (∫ η,‖l η+v η‖)<d ∧ ‖(∫ η,l η)+(∫ η,v η)‖<d
+
+private def checkAction115 (p : 0<ν) (f : ℝ → PacketPoint → ℂ) (z : ℝ → JointH) : Prop :=
+  Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+    ∀ η,∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => f η (X,k)) 2 waveLaw,
+      (fun k => z η (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (u.toLp _))
+
+example (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hb : δ≤B)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
+    ∃ z,checkAction115 p (fun η x => faceImpactSymbol ν ℓ η ℓ x true) z ∧
+      checkReturn115 (m:=m) p he B (fun n U η => faceHessian U (η/n)) g z
+        (fun n => faceAngularDensity n (α*ε n^2) δ B) := by
+  obtain ⟨z,c,k,a,h⟩ := face_frequency_projection p he scale hl hr aspect ha hd hb g hg
+  exact ⟨z,⟨c,k,a⟩,h⟩
+
+example (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    ∃ z,checkAction115 p (fun η => reflectedBulkSymbol ν B η f) z ∧
+      ∀ β : 𝓢(ℝ,ℂ),checkReturn115 (m:=m) p he B
+        (fun n U η => bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n)) g z
+        (fun _ => β) := by
+  obtain ⟨z,c,k,a,h⟩ := packet_frequency_projection p he scale hl hr aspect hb g hg f hf
+  exact ⟨z,⟨c,k,a⟩,h⟩
+
+end

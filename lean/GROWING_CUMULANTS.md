@@ -6,7 +6,9 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。现已核对原包络的归一化、[体内向量比较](SlabHeat3D/PhysicalEnvelope.lean)及[固定法向平移](SlabHeat3D/NormalTranslation.lean)。已证[固定矩阵三角多项式的作用](SlabHeat3D/PolynomialPacketAction.lean)和两极化求和的逐点计算。已将单元积分代回，完成 [R12 投影前矩阵与有限平移的 HS 比较](SlabHeat3D/BranchPolynomial.lean)。仍缺端面传播、逼近、投影后符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
+**进度入口。** ①的当前进度和其余五行见[六阶段总图](PROOF_MAP.md#本轮按六阶段核对)。本节以下按验证顺序记录，各处待办对应当时的证明位置。
+
+**早期验证范围。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。现已核对原包络的归一化、[体内向量比较](SlabHeat3D/PhysicalEnvelope.lean)及[固定法向平移](SlabHeat3D/NormalTranslation.lean)。已证[固定矩阵三角多项式的作用](SlabHeat3D/PolynomialPacketAction.lean)和两极化求和的逐点计算。已将单元积分代回，完成 [R12 投影前矩阵与有限平移的 HS 比较](SlabHeat3D/BranchPolynomial.lean)。仍缺端面传播、逼近、投影后符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -2920,4 +2922,26 @@ $$
 $$
 两处时钟都到 $Bn$，波包输入保留 $1/n$。$A_3$ 在几乎每个位置切片上就是已识别的波数算子。
 
-**剩余。** 上式逐频率成立。还需选择随 $\eta$ 可测的碰撞读数并证明积分支配，对端面用 (88) 的移动权，对波包用 Schwartz 权，合并[二次输入的积分误差](SlabHeat3D/FourthReduction.lean)才得到完整 (115)。本节的镜像中心化针对真实 Gibbs 中的 $\mathcal B U_Q$。原返回 $D_F$ 的谐常数投影仍需按原文另行消去。
+**当时余项。** 上式逐频率成立。还需选择随 $\eta$ 可测的碰撞读数并证明积分支配，对端面用 (88) 的移动权，对波包用 Schwartz 权，合并[二次输入的积分误差](SlabHeat3D/FourthReduction.lean)才得到完整 (115)。本节的镜像中心化针对真实 Gibbs 中的 $\mathcal B U_Q$。原返回 $D_F$ 的谐常数投影仍需按原文另行消去。
+
+## R13 两类输入的完整二次投影
+
+**调用。** [R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 在 (112) 中替换二次投影，反射波包用于 (116)，端面用于 (117)。沿 $n\epsilon_n^2\to\ell>0$、最终 $n\le R M_n$ 的原序列取极限。时钟仍为 $T=Bn$，频率为 $\xi=\eta/n$。保留 (111) 中端面的无限时积分和波包的 $1/n$，以及真实源配对中的动量反演、体积除数与复双线性约定。
+
+**碰撞项随频率可测。** 对[两类射线](SlabHeat3D/FrequencyRays.lean)，在共同的满测度非掠射集合上，端面碰撞级数由几何级数控制，反射波包由有限时积分控制，故 $f_\eta$ 逐点随 $\eta$ 连续。记 $z_\eta$ 为上节逐频率得到的联合 $L^2(dX\,dk)$ 类。几乎每个位置上它等于 $A_3 f_\eta(X,\cdot)$。[对切片算子界积分](SlabHeat3D/FrequencySlice.lean)给出
+$$
+ \|z_\eta-z_\zeta\|_2^2
+ \le \|A_3\|^2\int |f_\eta-f_\zeta|^2\,dX\,dk .
+$$
+由射线一致界和支配收敛，[联合类连续且有界](SlabHeat3D/FrequencyCollision.lean)。这里的几乎处处等式只需对每对频率成立。[原源对波包的读数](SlabHeat3D/FrequencyPacketRead.lean)因此可测，借 (102) 和波包矩阵界得到与尺寸、频率无关的上界。
+
+**在原权下积分。** [四次输入返回](SlabHeat3D/FrequencyProjection.lean)在整个时间区间的界取自已有时间尾估计的 $L=0$ 情形。将它与碰撞读数相加，逐频率趋零。端面保留 (88) 的 $b_n$，用 $C(1+|\eta|)^{-3}$ 共同支配。波包用 $|\beta|$ 支配，包含 (116) 所用的 $\beta_\psi$。[对带权误差的模用支配收敛](SlabHeat3D/FrequencyDomination.lean)，无需假设 $b_n$ 固定或误差在频率上一致趋零。再[合并](SlabHeat3D/FrequencyReturnLimit.lean)已在同一权下控制的[二次输入](SlabHeat3D/FourthReduction.lean)。
+
+**代回 (115)。** 记 $l_n=b_n[\Pi_2^H D_F,S_\eta]$，$r_n=b_n[\mathcal Q_n(z_\eta),S_\eta]$，波包情形取 $b_n=\beta$。[端面与波包两条定理](SlabHeat3D/FrequencyPhysicalProjection.lean)逐板给出原 $D_F$ 的二次投影身份（对充分大的板成立），并证明两项各自可积和
+$$
+ \left|\int l_n+\int r_n\right|
+ \le \int |l_n+r_n|\longrightarrow0 .
+$$
+相加对应原式右侧的负号。波包情形同一个 $z$ 适用于全部 Schwartz 权。[物理命题检查](PhysicalStatementChecks.lean)展开了归一化和波数切片作用。
+
+**余项。** (115) 到此已验证。R13 §4 另用镜像奇性消去 $\Pi_0^H D_F$，这一步待证。之后仍须在 (112) 中留下 (110) 的真实四、六次配对，按原核积分和分部积分得到 (116)、(117)。
