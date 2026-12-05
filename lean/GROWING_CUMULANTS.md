@@ -3120,3 +3120,24 @@ $$
 [独立检查](PhysicalStatementChecks.lean)展开固定板权、反演、时空积分及含动量反演和原体积除数的真实 Gibbs 返回。误差对任给正容差沿允许序列最终小于该容差。高阶返回前的 $\epsilon_n^2 N$ 未替换，也未证明该返回趋零。
 
 **下游。** (116) 与 (117) 已可使用同一板、同一窗和同一响应。仍须按 [R13 (118)–(119)](../ROUND13_WEAK_TRANSPORT.md#L139-L168) 在整个时空空间构造预定伴随测试，按 [R1 (11)](../ROUND1_CROSSING.md#L154-L161) 识别目标，先对固定有限和合并两式，再撤去测试逼近。合并后的真实返回仍须另证。
+
+## R13 预定伴随测试
+
+**① 的本轮变化。** 对照 [R13 §§5–6](../ROUND13_WEAK_TRANSPORT.md#L104-L168)。令 $T=\ell B$，保留 $dX\,dk$ 的空间配对及其实双线性形式的复延拓。以下命题在原对称空间取值的 $\mathscr Y=L^2((0,T);\mathscr X)$ 上成立。
+
+**时间平移与伴随。** [零延拓](SlabHeat3D/WindowShift.lean)后，平移保持全线平方积分，限制回原窗是收缩。[空间因子](SlabHeat3D/TimeFlight.lean)正向为 $U_0(w)A_3$，反向为 $A_3 V_0(w)$，其中原射线参数为 $w/\ell$。在非负时滞，二者保持原对称空间。将其作用在 $t-w$ 或 $t+w$ 的延拓值，[每个时滞的范数](SlabHeat3D/LagSection.lean)至多为 $\|A_3\|\|f\|$。用到稠密序列的距离平方证明[强可测与可积](SlabHeat3D/LagMeasurable.lean)，得到[时空算子](SlabHeat3D/TimeVolterra.lean)。
+
+[在任意可测时间子集上积分](SlabHeat3D/WindowIntegral.lean)并用 [Fubini](SlabHeat3D/TimeFubini.lean) 识别代表元，得到[原式的两个积分](SlabHeat3D/TimeFields.lean)，几乎处处成立。正向上限为 $t$，反向上限为 $T-t$。由空间交换律与全线平移换元，[双线性配对](SlabHeat3D/TimeDual.lean)满足[原伴随等式](SlabHeat3D/TimeExchange.lean)。这一步没有给测试加复共轭。
+
+**有序时间单纯形。** 设 $M=\|A_3\|$。若[剩余时间](SlabHeat3D/LagRoom.lean)最多为 $r$，即正向输入支撑于 $T-t<r$ 或反向输入支撑于 $t\le r$，一次时滞 $w$ 后最多剩 $r-w$。当 $w\ge r$ 时该向量为零。把首个时滞积分移过其余 $j$ 次有界算子，[递推](SlabHeat3D/TimeSimplex.lean)只需[原单纯形积分](SlabHeat3D/OrderedLagVolume.lean)
+$$
+ \int_0^r \frac{((r-w)M)^j}{j!}M\|f\|\,dw
+ =\frac{(rM)^{j+1}}{(j+1)!}\|f\|.
+$$
+取 $r=T$ 即得两方向的任意次幂界。与指数级数比较，[交错 Neumann 级数](SlabHeat3D/TimeResolvent.lean)在算子范数下收敛并给出左右逆。无须 $TM<1$。
+
+**代回原式。** [原弱向量](SlabHeat3D/TimeWeak.lean)正是 $(I+\mathcal K)h_n-h_0$，其中 $h_n$ 与 (117) 完全相同。取原端面权 $p$，按 (118) 构造 $\phi_*$，令 $h_1=(I+\mathcal K)^{-1}h_0$。[消去恒等式](SlabHeat3D/PrescribedTimeTest.lean)给出
+$$
+ (\phi_*,(I+\mathcal K)h_n-h_0)=(p,h_n)-(p,h_1).
+$$
+[独立命题检查](PhysicalStatementChecks.lean)展开两方向的传播、配对、任意次幂界、求逆和代回。这里仅在时空配对中使用 $\phi_*$。[R1 (11)](../ROUND1_CROSSING.md#L154-L161) 的边界读数识别仍待证。真实微观返回只对固定光滑积测试已有 (116)，还须按 (119) 逼近、控制误差并保留 $n/N$。高阶返回的消去也仍待证。

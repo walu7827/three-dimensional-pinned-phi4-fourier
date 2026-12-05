@@ -8131,3 +8131,51 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
   face_weak_return p he scale hl hr aspect ha hd hB g hg
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+open scoped ContDiff
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
+variable {ν ℓ B : ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+-- R13 (118), with the physical time variable in both directions.
+example (p : 0<ν) (hl : 0<ℓ) (f : ParityTimeSpace (ℓ*B)) :
+    ∀ᵐ t ∂volume.restrict (Ioc 0 (ℓ*B)), (timeVolterra p ℓ (ℓ*B) true f t : JointH)=
+      ∫ w in Ioc 0 (ℓ*B-t),jointCollision p (rayTransport p true (w/ℓ) (f (t+w))) :=
+  time_volterra_backward p hl f
+
+example (p : 0<ν) (hl : 0<ℓ) (f : ParityTimeSpace (ℓ*B)) :
+    ∀ᵐ t ∂volume.restrict (Ioc 0 (ℓ*B)), (timeVolterra p ℓ (ℓ*B) false f t : JointH)=
+      ∫ w in Ioc 0 t,rayTransport p false (w/ℓ) (jointCollision p (f (t-w))) :=
+  time_volterra_forward p hl f (y:=fun t => (f t : JointH)) (Filter.EventuallyEq.refl _ _)
+
+example (p : 0<ν) (hl : 0<ℓ) (f g : ParityTimeSpace (ℓ*B)) :
+    (∫ t in Ioc 0 (ℓ*B),responsePair (timeVolterra p ℓ (ℓ*B) true f t) (g t))=
+      ∫ t in Ioc 0 (ℓ*B),responsePair (f t) (timeVolterra p ℓ (ℓ*B) false g t) :=
+  time_volterra_pair p hl f g
+
+example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) (s : Bool) (j : ℕ) :
+    ‖timeVolterra p ℓ (ℓ*B) s ^ j‖ ≤ (ℓ*B*‖jointCollision p‖)^j / (j.factorial:ℝ) :=
+  time_volterra_power p ℓ (mul_nonneg hl.le hb) s j
+
+example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) (s : Bool) :
+    let K := timeVolterra p ℓ (ℓ*B) s
+    Summable (fun j : ℕ => (-K)^j) ∧
+    (1+K)*(∑' j : ℕ,(-K)^j)=1 ∧ (∑' j : ℕ,(-K)^j)*(1+K)=1 :=
+  ⟨time_neumann p ℓ (mul_nonneg hl.le hb) s,time_resolvent_right p ℓ (mul_nonneg hl.le hb) s,
+    time_resolvent_left p ℓ (mul_nonneg hl.le hb) s⟩
+
+example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) (α δ : ℝ) {y : ℝ → JointH}
+    (c : ContinuousOn y (Ici 0)) :
+    let P := faceWeightVector p ℓ α δ B
+    let φ := (∑' j : ℕ,(-timeVolterra p ℓ (ℓ*B) true)^j) P
+    let h := (∑' j : ℕ,(-timeVolterra p ℓ (ℓ*B) false)^j) (timeFree p ℓ B)
+    parityTimePair φ (parityWeakVector p ℓ B c)=
+      parityTimePair P (parityTimeResponse (ℓ*B) c)-parityTimePair P h :=
+  prescribed_test_cancel p hl hb α δ c
+
+end
