@@ -2980,4 +2980,32 @@ $$
 $$
 左侧在 Lean 中分别使用原中窗差和原波包响应读数。端面保留 (88) 的移动权，波包保留同一个 $\psi$ 的 Fourier 反演。$H_n$ 中的四、六次之和作为整体可积。[物理命题检查](PhysicalStatementChecks.lean)展开了六次标签、四次正交条件、真实配对和两个外系数。
 
-**尚缺的原步骤。** [R13 §5](../ROUND13_WEAK_TRANSPORT.md#L104-L137) 还要对 $C_n$ 用 [R12 (106)、(107)](../ROUND12_TRUE_QUADRATIC.md#L110-L121)。波包由 $k_\psi(a+b/\ell)$ 分部积分得到 $\mathcal K h_n$。端面由[三角核](../ROUND12_TRUE_QUADRATIC.md#L130-L144)得到含 $\ell$ 的 $p$。这两个响应配对及 (116)、(117) 仍待验证，真实四、六次返回的消失也未证明。
+**当时余项。** [R13 §5](../ROUND13_WEAK_TRANSPORT.md#L104-L137) 还要对 $C_n$ 用 [R12 (106)、(107)](../ROUND12_TRUE_QUADRATIC.md#L110-L121)。波包由 $k_\psi(a+b/\ell)$ 分部积分得到 $\mathcal K h_n$。端面由[三角核](../ROUND12_TRUE_QUADRATIC.md#L130-L144)得到含 $\ell$ 的 $p$。这两个响应配对及 (116)、(117) 仍待验证，真实四、六次返回的消失也未证明。
+
+## R12 真实响应与时间增量
+
+① 的直接调用处是 [R13 §5](../ROUND13_WEAK_TRANSPORT.md#L104-L137)。此前已把两类 (112) 化成四、六次返回减碰撞读数。现在可在两式中用同一条真实响应读取碰撞项。
+
+**(106) 和 (107)。** 固定板和单位窗，在两个观察时刻之间用 [(102) 的原区间估计](SlabHeat3D/ResponseSourceGap.lean)。对 $0\le c\le b$，微观区间是 $[nc/\ell,nb/\ell]$。源增量的二次矩至多为端面面积乘区间长度。[真实 Gibbs 配对](SlabHeat3D/ResponseReadGap.lean)保留动量反演和 $1/V$，两端都可换成真实中心化。接 (103) 的整块估计和[原帧量化](SlabHeat3D/ResponseSymbol.lean)的归一化 HS 界，得到[线性泛函增量](SlabHeat3D/ResponseFormGap.lean)。由 [Riesz 表示](SlabHeat3D/ResponseVector.lean)并对表示向量取共轭，得到原文的复双线性配对
+$$
+ (f,h_n(b))_X=V^{-1}\int \mathcal Q_n(f)(\Theta x)
+    \left(\int_0^{nb/\ell}P_t\sigma(x)\,dt\right)d\mu(x),\qquad
+ h_n(0)=0,\qquad
+ \|h_n(b)-h_n(c)\|_2\le C_{\nu,\ell}\sqrt{|b-c|}.
+$$
+这里 $\mu$ 是原板的真实 Gibbs 测度。符号配对用 $dX\,dk$。常数与板尺寸、允许的耦合和单位窗无关。Lean 为定义全实轴函数，在负时间沿用零时刻值。原式和导数结论只用非负时间。
+
+固定板时，[有限槽的连续泛函](SlabHeat3D/ResponseRateDual.lean)通过[实线性 Riesz 映射](SlabHeat3D/ResponseRiesz.lean)给出[连续范数导数](SlabHeat3D/ResponseDerivative.lean)，零点取右导数。未使用导数的尺寸一致界。[时钟换元](SlabHeat3D/ResponseClock.lean)保留导数中的 $n/\ell$。于是对任意联合符号有
+$$
+ [\mathcal Q_n(f),S_\eta]
+   =\int_0^{\ell B}e^{i\eta b/\ell}(f,h'_n(b))_X\,db.
+$$
+[原波包测试](SlabHeat3D/ResponsePacket.lean)的左槽也已识别为同一 $h_n$ 的读数。[逐板等式](SlabHeat3D/ResponseTransform.lean)和[代回](SlabHeat3D/ResponseReturn.lean)用于[两类原积分](SlabHeat3D/PhysicalResponseReturn.lean)。波包保留 $\epsilon_n^2 n$，端面保留 $\epsilon_n^2(n+1)$，括号内均为四、六次返回减上述碰撞读数的加权积分。
+
+**(116) 的核计算。** 若 $Y$ 在 $(0,B]$ 上可积，取 $z_\eta^Y=\int_0^B e^{i\eta a}Y(a)\,da$。由[频率泛函界](SlabHeat3D/ResponseFourierDual.lean)可在 Bochner 积分中换序。[频率平均和分部积分](SlabHeat3D/ResponseTimeKernel.lean)使用两个正相位，得到 $k_\psi(a+b/\ell)$。右端由支撑消失，左端由 $h_n(0)=0$ 消失。将[固定传播时间等式](SlabHeat3D/ResponseShift.lean)对 $a$ 积分，得[双时间公式](SlabHeat3D/ResponsePacketKernel.lean)
+$$
+ \int\beta_\psi(\eta)[\mathcal Q_n(z_\eta^Y),S_\eta]\,d\eta
+ =\int_0^B da\int_0^{\ell B}\psi(\ell a+b)(Y(a),h_n(b))_X\,db .
+$$
+
+**仍缺的接合。** 这里的 $Y$ 尚须按 (113) 取成 $A_3 V_0(\ell a)g$，并在联合空间证明 $z_\eta^Y$ 就是已代回的逐位置碰撞符号。还须限制到 R13 的镜像奇、横向反射偶测试空间，移槽并用 $\epsilon_n^2 n/\ell\to1$ 和 (107) 接 $\mathcal K h_n$。端面按 [R12 §6 第三项](../ROUND12_TRUE_QUADRATIC.md#L130-L144)处理移动权、撞击测度和三角核，接带 $\ell$ 的 $p$。两条弱方程与后面的真实高阶返回估计仍待证。

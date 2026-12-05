@@ -7754,3 +7754,100 @@ example (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
   packet_weighted_return p he scale hl hr aspect hb g hg f hf cp sp
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+open scoped ContDiff
+set_option maxHeartbeats 2000000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+-- R12 (106)–(107), with the original reversal, volume and both clocks.
+example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
+    (hn : 0<n) (hl : 0<ℓ) {u : Fin (n+1) → ℂ} (hu : cMass u=1) :
+    let W := hartreeEnergyRoot n M p zero_le_one he s
+    let Q := fun f => fourthWick W (packetHessianL2 u (bareFrameClass f))
+    let h := responseVector (M:=M) p he s hn hl hu
+    let v := responseVelocity (M:=M) (ℓ:=ℓ) p he s u
+    h 0=0 ∧ ContinuousOn h (Ici 0) ∧ Continuous v ∧
+    (∀ t,0≤t → HasDerivWithinAt h (v t) (Ici 0) t) ∧
+    (∀ a b : ℝ,0≤a → 0≤b → ‖h b-h a‖≤
+      shortSourceCost ν (1/ℓ)*Real.sqrt 2*Real.sqrt |b-a|) ∧
+    (∀ b : ℝ,0≤b → ∀ f : JointH,(∫ x,f x*h b x ∂cellLaw.prod waveLaw)=
+      (∫ x,oscillatorySource ν 1 e (n*b/ℓ) 0 x*Q f (momentumReverse x)
+        ∂gibbs n M ν 1 e)/(slabVolume n M:ℂ)) ∧
+    (∀ b : ℝ,∀ f : JointH,(∫ x,f x*v b x ∂cellLaw.prod waveLaw)=
+      ((n:ℝ)/ℓ) • ((∫ x,(trueSource ν 1 e ((n:ℝ)/ℓ*b) x:ℂ)*Q f (momentumReverse x)
+        ∂gibbs n M ν 1 e)/(slabVolume n M:ℂ))) :=
+  slab_response p he s hn hl hu
+
+-- R13 (116), before substituting the propagated collision symbol.
+example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
+    (hn : 0<n) (hl : 0<ℓ) (hb : 0≤B) {u : Fin (n+1) → ℂ} (hu : cMass u=1)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B))
+    {β : 𝓢(ℝ,ℂ)} (inv : ∀ t,0≤t → (∫ η,β η*portPhase η t)=sourceTimeTest ℓ B ψ t)
+    {Y : ℝ → JointH} (iY : IntegrableOn Y (Ioc 0 B)) :
+    let v := responseVelocity (M:=M) (ℓ:=ℓ) p he s u
+    let h := responseVector (M:=M) p he s hn hl hu
+    let z := fun η => ∫ a in Ioc 0 B,portPhase η a • Y a
+    let x := fun η => β η*(∫ b in Ioc 0 (ℓ*B),portPhase (η/ℓ) b*
+      (∫ q,z η q*v b q ∂cellLaw.prod waveLaw))
+    let y := fun a => ∫ b in Ioc 0 (ℓ*B),ψ (ℓ*a+b)*(∫ q,Y a q*h b q ∂cellLaw.prod waveLaw)
+    Integrable x ∧ IntegrableOn y (Ioc 0 B) ∧ (∫ η,x η)=∫ a in Ioc 0 B,y a :=
+  response_packet_kernel p he s hn hl hb hu cp sp inv iY
+
+-- Both actual integrals retain the high return and the sign of the collision term.
+private def checkResponse116 {n M : ℕ} [NeZero M] (W : Matrix (Site n M) (Site n M) ℝ)
+    (c : Field n M) (ν e ℓ B : ℝ) (A : ℝ → SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
+    (b : ℝ → ℂ) (u : Fin (n+1) → ℂ) (z : ℝ → JointH) (h₀ v₀ : ℝ → JointH) (a y : ℂ) (r : ℝ) : Prop :=
+  let read := fun (η : ℝ) (f : Phase n M → ℂ) =>
+    (∫ x,oscillatorySource ν 1 e (B*n) (η/n) x*f (momentumReverse x)
+      ∂gibbs n M ν 1 e)/(slabVolume n M:ℂ)
+  let h := fun η => b η*read η
+    (duhamelForce W c (B*n) (η/n) (fourthWick W (A η))-
+      fourthWick W (fullReturnHessian W (A η) (B*n) (η/n)))
+  let v := fun η => b η*(∫ t in Ioc 0 (ℓ*B),portPhase (η/ℓ) t*
+    (∫ x,z η x*v₀ t x ∂cellLaw.prod waveLaw))
+  IsSlabResponse W ν e ℓ u h₀ v₀ ∧ (∀ η,ReturnProjection W c (A η) (B*n) (η/n)) ∧ Integrable h ∧ Integrable v ∧
+    dist y (a*((∫ η,h η)-(∫ η,v η)))<r
+
+variable (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+include scale hl hr aspect
+local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+
+example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hb : δ≤B)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+      (∀ η,BarePositionAction ν p (fun x => faceImpactSymbol ν ℓ η ℓ x true) (z η)) ∧
+      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+        let h := responseVector (M:=m n) p (he n) s hn hl hu
+        let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s (wrappedWindow g n)
+        checkResponse116 (U₀ n s) (c₀ n s) ν (ε n) ℓ B
+          (fun η => faceHessian (U₀ n s) (η/n)) (faceAngularDensity n (α*ε n^2) δ B)
+          (wrappedWindow g n) z h v ((ε n:ℂ)^2*((n:ℂ)+1))
+          (middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (U₀ n s) ν (ε n))) r :=
+  face_response_return p he scale hl hr aspect ha hd hb g hg
+
+example (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+      (∀ η,BarePositionAction ν p (reflectedBulkSymbol ν B η f) (z η)) ∧
+      ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+        let h := responseVector (M:=m n) p (he n) s hn hl hu
+        let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s (wrappedWindow g n)
+        let u := wrappedWindow g n
+        checkResponse116 (U₀ n s) (c₀ n s) ν (ε n) ℓ B
+          (fun η => bulkHessian (U₀ n s) (packetHessian u f) B (η/n)) β u z h v ((ε n:ℂ)^2*n)
+          (∫ t in Ioc 0 (ℓ*B),ψ t*((∫ x,f x*h t x ∂cellLaw.prod waveLaw)-
+            zeroCollisionPair ν ℓ t f)) r :=
+  packet_response_return p he scale hl hr aspect hb g hg f hf cp sp
+
+end
