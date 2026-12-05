@@ -4788,3 +4788,78 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
   simp only [div_div_eq_mul_div]
   exact physical_product_limit hν he hs scale hm l q
 end
+
+section
+open Filter Matrix
+open scoped Topology Real
+variable {n M : ℕ} [NeZero M]
+local notation "I" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "Mat" => Matrix J J ℂ
+
+-- In original coordinates, each Y row reads momentum. The sign on
+-- the right acts on its input, even for off-diagonal covariance.
+example (C F : Mat) (i j : I) :
+    recordBracket C F true true (i,j) =
+      ∑ b,∑ a,F (.inr i) a*C a b*(F (.inr j) b*
+        (Sum.elim (fun _ => (1:ℂ)) (fun _ => -1) b)) := by
+  rw [record_bracket_entry]
+  apply Finset.sum_congr rfl
+  intro b _
+  cases b <;> simp [reverseColumns,energyIndex,momentumSign]
+
+example (C F : Mat) (i j : I) :
+    recordBracket C F false false (i,j)=C (.inl i) (.inl j) := by
+  simp [recordBracket,pairSlice,energyIndex]
+
+-- Spell out the two cross contractions on the same site pair.
+example (C F : Mat) :
+    let R := recordBracket C F
+    signedContraction C F =
+      (∑ i : I,∑ j : I,
+        (6*C (.inl i) (.inl j)^3*R true true (i,j)+
+          18*C (.inl i) (.inl j)^2*R false true (i,j)*R true false (i,j)))/
+        (slabVolume n M:ℂ) := by
+  rw [signed_contraction_formula]
+  simp [Fintype.sum_prod_type,recordBracket,pairSlice,energyIndex]
+
+variable {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => hartreeEnergyRoot n M hν oneSpring he hs
+local notation "K" => physicalHartree n M hν oneSpring he hs
+
+example (ξ : ℝ) (a b : J) :
+    IntegrableOn (nativeIntegrand U ξ a b) (Ioi 0) ∧
+      (∫ t in Ioi (0:ℝ),nativeIntegrand U ξ a b t)=
+        (complexChart U*Matrix.of (faceHessian U ξ)*complexChart U) a b :=
+  ⟨(native_face_identification hν he hs ξ).1 a b,
+    congrFun (congrFun (native_face_identification (n:=n) (M:=M) hν he hs ξ).2 a) b⟩
+
+example {u : ℝ} (hu : 0≤u) :
+    PairBound (nativeTwoTime U K⁻¹ u) ((1+1/ν)^2) :=
+  native_two_time_bound hν he hs hu
+end
+
+section
+open Filter Matrix
+open scoped Topology Real
+variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν oneSpring (he n) (hs n))
+local notation "B" => (fun n => bareRoot ν n (m n))
+local notation "K" => (fun n => physicalHartree n (m n) hν oneSpring (he n) (hs n))
+
+-- At t=q/ε², both long legs have the same λ/t. Keep E(u)Σ.
+example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (l q : ℝ) {u : ℝ} (hu : 0≤u) :
+    Tendsto (fun j => limsup (fun n =>
+      ‖signedContraction (nativeTwoTime (U n) (K n)⁻¹ u) (nativeFace (U n) (l/(q/ε n^2)))-
+        signedContraction (nativeTwoTime (U n) (K n)⁻¹ u)
+          (complexChart (B n)*Matrix.of (slabQuantize (faceFejer ν ℓ l q j))*complexChart (B n))‖)
+      atTop) atTop (𝓝 0) := by
+  simp only [div_div_eq_mul_div]
+  exact native_record_limit hν he hs scale hm l q
+    (fun n => nativeTwoTime (U n) (K n)⁻¹ u)
+    (fun n => native_two_time_bound hν (he n) (hs n) hu)
+end

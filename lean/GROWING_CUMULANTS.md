@@ -1710,3 +1710,37 @@ $$
 [原记录频率下的定理](SlabHeat3D/PhysicalProductLimit.lean)给左端先取尺寸上极限、再令 $j\to\infty$ 的结果为零。原矩阵有统一算子界，近似矩阵对每个固定 $j$ 在充分大尺寸也有共同算子界。[物理检查](PhysicalStatementChecks.lean)展开了两个乘积和 $\xi=\lambda/(q/\epsilon^2)$。
 
 **余下接合。** 这里的原矩阵按 (44) 右端定义。要回到 [R5 (39)–(40)](../ROUND5_SIGNED_PAIR.md#L30-L54)，仍须核对原传播积分、取动量行、右乘符号，并控制两项收缩。固定短时间的周期比较、有限平移求和与极限端识别仍待完成。该步骤服务于 R6 (43) 和 [R12 (99)](../ROUND12_TRUE_QUADRATIC.md#L9-L28)。它也提供 [R9](../ROUND9_SECOND_COLLISION.md#L67) 调用的正根比较，逆矩阵和传播的比较另计。
+
+## R5 两项收缩中的端面矩阵替换
+
+本轮只改①。对应 [R5 (39)–(40)](../ROUND5_SIGNED_PAIR.md#L30-L54)、[第三节](../ROUND5_SIGNED_PAIR.md#L63-L89)、[R6 (44)](../ROUND6_FIRST_COLLISION.md#L27-L36) 和 [(52) 前后的逼近](../ROUND6_FIRST_COLLISION.md#L101-L109)。下游是 R6 (43) 在 R12 (99) 的使用。
+
+**原传播。** [原坐标积分](SlabHeat3D/NativeFaceIntegral.lean)逐列取 $E(a)$ 在两面的动量输出。两列输出相乘后只乘一次相位 $e^{i\xi a}$，两面分别带正负号。用已证的输出耗散和双线性积分界得到半轴绝对可积性。换到能量坐标并用正根对称性得到 $F_n(\xi)=D_H L_n(\xi)D_H$。另将[两时矩阵](SlabHeat3D/NativeTwoTime.lean)定义为原传播作用于 $\operatorname{diag}(K_H^{-1},I)$ 的各列。由 $K_H^{1/2}K_H^{-1}=K_H^{-1/2}$ 得
+$$
+ C_n(u)=D_H^{-1}S(u)D_H^{-1},\qquad
+ \|C_n(u)\|\le (1+1/\nu)^2\quad(u\ge0).
+$$
+
+**两个收缩。** [读取矩阵行](SlabHeat3D/SignedContraction.lean)时，位置直接取 $P_q$，动量左侧取 $Y=P_pF$，右侧取 $Z=P_pF\Theta$。[反演](SlabHeat3D/PairMatrixBounds.lean)只改变输入动量列的符号。记 $[A,B]=ACB^T$，$Q=[P_q,P_q]$。在同一对格点上逐元相乘，得到
+$$
+ T(C,F)=\frac1V\sum_{ij}
+ \left(6Q_{ij}^3[Y,Z]_{ij}
+ +18Q_{ij}^2[P_q,Z]_{ij}[Y,P_q]_{ij}\right).
+$$
+右侧用普通转置。两个记录使用相同的 $\xi$。[物理命题检查](PhysicalStatementChecks.lean)展开了动量输入的符号、位置块、双和与 $\xi=\lambda/(\tau/\epsilon^2)$。
+
+**误差。** 写 $d_V(A,B)=\|A-B\|_{\rm HS}/\sqrt V$。若 $C,F,C',F'$ 的算子范数都至多 $G\ge1$，[逐个矩阵乘积相减](SlabHeat3D/BracketDistance.lean)控制每个括号的差。[取子块](SlabHeat3D/PairSlice.lean)后每块逐元至多 $G^3$，HS 范数至多 $\sqrt V G^3$。[四因子相减](SlabHeat3D/FourEntryMean.lean)后，对差因子和另一个因子用 Cauchy–Schwarz，余下两项用逐元界。两个 $\sqrt V$ 和分母 $V$ 相消。因此
+$$
+ |T(C,F)-T(C',F')|
+ \le 96G^{11}\big(2d_V(F,F')+d_V(C,C')\big).
+$$
+这里的常数直接来自四项相减及原来的两种重数。
+
+**代入记录。** 固定时间参数 $\tau>0$ 和频率参数 $\lambda\in\mathbb R$。令 $\xi_n=\lambda\epsilon_n^2/\tau$，$H_{nj}=D_0\operatorname{Op}_n(P_j)D_0$。对有共同算子界的两时矩阵 $C$，[原记录替换](SlabHeat3D/NativeRecordLimit.lean)给
+$$
+ \lim_{j\to\infty}\limsup_{n\to\infty}
+ |T(C,F_n(\xi_n))-T(C,H_{nj})|=0 .
+$$
+这里 $C$ 随板变化。[上极限证明](SlabHeat3D/RecordApproximation.lean)用两类坐标共 $2V$ 行的平方和控制归一化距离，显式验证有界性。近似矩阵共同算子界的尺寸起点可依赖 $j$。原板 $C_n(u)$ 的实例已核验。
+
+**仍须接入原式。** 上式只处理被积函数中的两条长记录。R5 (40) 的完整积分接合、(41) 的时间尾和 (42) 的总误差仍须核对。按原文先支付短时相位替换，再对内部两时矩阵作周期比较。须用逆矩阵恒等式和一次 Duhamel 得到 $\epsilon+N^{-1/2}$ 的误差尺度及周期算子界，才能把上式用于 (42) 中的 $C_n^0(u)$。R6 (52) 还需有限平移、同一位置的冻结求和、转置反转波数及极限端撤去逼近。此处没有推出 (43) 或穿越极限。
