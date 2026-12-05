@@ -4374,3 +4374,68 @@ example (hn : (∫ x,‖g x‖^2)=1) (hx : X ∈ Set.Ioo (0:ℝ) 1) {b : ∀ n,F
       atTop (𝓝 0) :=
   frame_image_initial hν he hs scale p hy hz g hg s k hn hx hb J
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real
+
+-- Identify S on both real components using the actual state flow,
+-- with the transpose in the coefficient kernel accounted for.
+example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
+    (v : SlabCoord (Site n M) → ℂ) (t : ℝ) (i : SlabCoord (Site n M)) :
+    (slabEvolution U t v i).re=oneStateFlow U t (fun a => (v a).re) i ∧
+    (slabEvolution U t v i).im=oneStateFlow U t (fun a => (v a).im) i := by
+  constructor
+  · have e := congrArg Complex.re (slab_evolution_real U t (fun a => (v a).re) i)
+    simpa [slabEvolution,Complex.re_sum,Complex.mul_re] using e
+  · have e := congrArg Complex.re (slab_evolution_real U t (fun a => (v a).im) i)
+    simpa [slabEvolution,Complex.re_sum,Complex.im_sum,Complex.mul_re,Complex.mul_im] using e
+
+open PacketTopology
+variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (p : ∀ n,Face (m n)) {y z : WaveCircle}
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+    (g : 𝓢(ℝ,ℂ)) (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
+    (s : Bool) {k : ℝ} (hk : Real.sin k≠0)
+    {b : ℕ → ℝ} (hx : X ∈ Set.Ioo (0:ℝ) 1) (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+local notation "D" => limitingNormalMass ν y z
+local notation "P" => (fun n => slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g)
+include scale hy hz hg hk hx hb
+
+-- R6 after (48). Check the full closed time window in energy and the
+-- actual time derivative at every bath port against the output in (44).
+example (hT : 0≤T) (J : ℕ)
+    (stop : normalTravel D k*T<firstSpan (firstWall s k) X+J) :
+    Tendsto (fun n : ℕ => sSup ((fun t => cLength
+      (slabEvolution (U n) t (flightInput (P n) (p n))-
+        Sum.elim (complexStiffness (U n) *ᵥ siteFlight (P n) (p n) J 0 t)
+          (siteFlight (P n) (p n) J 1 t))) '' Set.Icc 0 (T*n))) atTop (𝓝 0) ∧
+    Tendsto (fun n : ℕ => Real.sqrt (∫ t in Set.Icc 0 (T*n),
+      ∑ o : BathPort (m n),‖complexTrace (fullFaceTrace (U n)) (flightInput (P n) (p n)) t o-
+        deriv (fun a => siteFlight (P n) (p n) J 0 a (heatSite o)) t‖^2)) atTop (𝓝 0) := by
+  have h := physical_propagation_limit hν he hs scale p hy hz g hg s hk hx hb hT J stop
+  refine ⟨h.1,h.2.congr fun n => ?_⟩
+  have d (o : BathPort (m n)) (t : ℝ) :
+      deriv (fun a => siteFlight (P n) (p n) J 0 a (heatSite o)) t=
+      siteFlight (P n) (p n) J 1 t (heatSite o) :=
+    (site_flight_deriv hν (he n) (hs n) (p n) s k (b n) g hg J 0 t (heatSite o)).deriv
+  simp_rw [d,c_length_sq]
+  rfl
+
+-- The first step of (49) uses the entire complex reflected amplitude.
+example {t : ℕ → ℝ} (ht : Tendsto (fun n => t n/n) atTop (𝓝 T))
+    (hf : ∀ᶠ n in atTop,0≤t n) (j : ℕ)
+    (gap : firstSpan (firstWall s k) X+j-normalTravel D k*T ∈ Set.Ioo (0:ℝ) 1) :
+    Tendsto (fun n => cLength (slabEvolution (U n) (t n)
+      (polarLift (p n) s (fun r : Fin (n+1) => openPacket g n (b n) r*
+        Complex.exp (((r.val:ℂ)-b n)*k*Complex.I)))-
+      wallAmplitude (P n).d s (firstWall s k) k^j •
+        polarLift (p n) s (fun r : Fin (n+1) => reflectedProfile (P n) j (t n) r.val)))
+      atTop (𝓝 0) :=
+  physical_forward_image hν he hs scale p hy hz g hg s hk hx hb ht hf j gap
+end

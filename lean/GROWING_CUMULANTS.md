@@ -1528,4 +1528,22 @@ $$
 
 时间零取 $j=0$、$X\in(0,1)$，即得原初始向量 $v_n$。中心可为实数，供 (49) 的返程使用。格点中心和单位包络下，[周期帧比较](SlabHeat3D/FrameImageEnergy.lean)还保留 $e^{ik_1 b_0}$，可用于 [R13 (113)](../ROUND13_WEAK_TRANSPORT.md#L52-L58) 的输入。[物理命题检查](PhysicalStatementChecks.lean)展开核对上述整板向量、原初值和周期帧相位。
 
-真实传播还需 R6 (48) 后的 Duhamel 比较。用收缩与 (44) 分别估计初值误差以及每个时刻注入的源项，再用 Minkowski 合并端面输出。此步要覆盖整段，包括碰壁时刻。随后才可用于 (49) 的往返及 (50)–(51)。②至⑥未变。
+## R6 真实传播与端面误差
+
+对应 [R6 (48) 后最后一句及 (49) 的正向传播](../ROUND6_FIRST_COLLISION.md#L71-L85)。取 $Y(a)=(K_H^{1/2}Q(a),\dot Q(a))$，记 $F=\ddot Q+\Gamma\dot Q+K_H Q$，$e(a)=S(a)v_n-Y(a)$。$P_{\partial}$ 读取左右两端全部动量。对 $B=nT$ 记
+$$
+ d_n=\|Y(0)-v_n\|_2+\int_0^B\|F(s)\|_2\,ds.
+$$
+[逐板估计](SlabHeat3D/PhysicalFlightBounds.lean)给出
+$$
+ \sup_{0\le a\le B}\|e(a)\|_2\le d_n,\qquad
+ \left(\int_0^B\|P_{\partial}e(a)\|_2^2\,da\right)^{1/2}\le d_n/\sqrt2 .
+$$
+
+1. [真实能量传播](SlabHeat3D/SlabEvolution.lean)用已有转置系数核，输入指标在前。与实状态流的对偶恒等式确定其方向。[原板能量方程](SlabHeat3D/FlightEnergyDrift.lean)逐坐标求导，使用 $(K_H^{1/2})^2=K_H$，源项恰为 $(0,F)$。
+2. [Duhamel](SlabHeat3D/SlabDuhamel.lean)对 $S(a-s)Y(s)$ 求导，漂移项按转置相消。积分后 $e(a)=S(a)e(0)-\int_0^a S(a-s)(0,F(s))\,ds$。[收缩界](SlabHeat3D/ObservedDuhamel.lean)直接给第一式。
+3. [端面估计](SlabHeat3D/CausalPorts.lean)对初值和每个时刻 $s$ 的注入分别使用 (44)。平移时间后只积 $s\le a\le B$，每个输入到两端输出合计的平方范数系数为 $1/2$。[Minkowski](SlabHeat3D/CausalMinkowski.lean)以输出长度自身为测试，在[三角区域交换积分](SlabHeat3D/CausalIntegral.lean)后用 Cauchy–Schwarz，得到第二式，常数独立于板尺寸和时窗长度。
+
+对原文固定非掠射射线、内点起始中心、收敛的横向网格点和 $n\epsilon^2\to\ell$，取固定 $J$，停止点满足 $|V|T<L+J$。代入时间零比较及完整源项极限，得 $d_n\to0$。[全段两种极限](SlabHeat3D/PhysicalPropagation.lean)都覆盖碰壁时段。[物理命题检查](PhysicalStatementChecks.lean)核对实部、虚部与原状态流，并把端面误差写成 (44) 的输出减去 (46) 在原端点的时间导数。
+
+若 $a_n/n\to T$ 且 $0<L+j-|V|T<1$，取略晚但仍早于下一次碰壁的固定停止点，令 $J=j$。由上述比较和构造解的单包识别，[正向传播](SlabHeat3D/ForwardImage.lean)满足 $\|S(a_n)v_n-\psi_{j,n}\|_2\to0$，保留原复反射振幅。这里只在识别单包时避开碰壁。(49) 仍须按原文做动量翻转和返程，再识别 $R^j$。(50) 还须分别控制每次碰壁的两面信号及尾项。②至⑥未变。
