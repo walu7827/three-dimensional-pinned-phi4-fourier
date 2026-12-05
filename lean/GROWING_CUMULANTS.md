@@ -2483,3 +2483,35 @@ $$
 [端面](SlabHeat3D/FaceQuadraticReturn.lean)使用 (88) 的移动密度 $b_n$，[一般测试](SlabHeat3D/PacketQuadraticReturn.lean)使用同一个 Schwartz 权 $\beta_\psi$。因此 (115) 左侧只需处理 $J(R)$ 的二次投影。因 $n\epsilon^2\to\ell$ 且 $N=n+1$，乘回 (112) 的两个外因子后，这部分误差仍趋零。(112) 中更高阶的投影全部保留。
 
 **尚缺的原文步骤。** 已有[四标签张量的谐传播](SlabHeat3D/HarmonicFourthInput.lean)，还需将这里保留的 $R$ 与该张量逐项识别。对 $J(R)$ 提取三条逐元相乘的行和剩余一行，接 [R10 (83)](../ROUND10_LONG_STATIC.md#L23-L35) 给出 $C(1+u)^{-14/13}$ 与时间尾界。可复用[已有位置协方差和动量列估计](#83-在-177-中用到的读数)，须核对三个因子中实际使用的列及时间区间。固定短时还要用 (113) 和 [R9 (77)–(80)](../ROUND9_SECOND_COLLISION.md#L99) 识别 $-A_3 f$，处理非对角极化及镜像常数项。完整 (115)、(116)、(117) 仍待证。
+
+## R13 完整谐二次投影
+
+**① 本轮变化。** [R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L85-L102) 调用 [R12 第三节](../ROUND12_TRUE_QUADRATIC.md#L73-L85) 的四次输入。上节已消去 $J(Q)$ 的配对。这里求出 $\Pi_2^H J(R)$，从而确定有限板的整个 $\Pi_2^H D_F$。此处四次来自原式 $BF$ 的精确分解。R21 第二节的增长阶估计继续整体使用。
+
+**两次跨槽收缩。** 令 $r_i$ 是能量坐标中的位置行，$p_i=E(u)^T r_i$ 表示其谐传播，$y_i=\sum_b A_{m_i b}E(u)^T e_b$ 是完整动量行的传播，$m_i$ 为动量坐标，$A$ 为原测试 Hessian。行与状态按双线性配对，以下直接用行名表示线性函数。[插入一腿](SlabHeat3D/FourthAttach.lean)和[谐张量传播](SlabHeat3D/FourthTensor.lean)给
+$$
+ P_u^H R=-\sum_i:p_i^3y_i:_H .
+$$
+[动量微分](SlabHeat3D/FourthRows.lean)可打在三条位置腿或最后一腿，外层扰动和输入的两个负号相消。对实行 $p,q,r$，记 $h=p\cdot r$、$k=q\cdot r$。用[三次转移](SlabHeat3D/FourthCrossPair.lean)对[任意谐二次测试](SlabHeat3D/FourthCrossOrthogonal.lean)核对余项正交，得到
+$$
+ \Pi_2^H\big(:r^3:_H\, :p^2q:_H\big)
+ =6h^2:r q:_H+12hk:r p:_H .
+$$
+[矩阵表示](SlabHeat3D/FourthMatrix.lean)和[投影线性性](SlabHeat3D/FourthProjection.lean)允许先将动量行全部合并。标签可重合。这里没有丢弃其余阶的真实配对。
+
+**原矩阵。** 写 $r=r_l,\ p=p_i,\ y=y_i,\ h=p\cdot r=H_{il}(u),\ k=y\cdot r,\ m=p_{m_l}=E^{qp}_{il}(u)$，并令 $S(v,w)=vw^T+wv^T$。[动量项](SlabHeat3D/FourthMomentum.lean)相加给出[固定时间投影](SlabHeat3D/FourthOutput.lean)。[合并输入行后](SlabHeat3D/FourthBlock.lean)，其 Hessian 为
+$$
+ K_F(u)=\sum_{i,l}
+ \left[18mh^2 S(r,y)+
+ \big(36mhk+18y_{m_l}h^2\big)S(r,p)\right].
+$$
+三个逐元积都含 $H_{il}$。$S$ 没有再除二，读出 Wick 二次型 $\mathcal W_2(K)$ 时已有 $1/2$。
+
+**代回 (115)。** 用[二次测试的积分泛函](SlabHeat3D/FourthNormal.lean)读[同一带相位时间平均](SlabHeat3D/FourthClock.lean)，在有限板上得到[精确投影](SlabHeat3D/FourthIntegrated.lean)
+$$
+ \Pi_2^H D_F=\mathcal W_2\!\left(\int_0^T e^{i\xi u}K_F(u)\,du\right)
+              +\sum_l z_l:q_l^2:_H .
+$$
+$z_l$ 为上节已经估计的导数积分。[真实源读数之差](SlabHeat3D/FourthSource.lean)恰等于该对角项的读数。因此[两种原测试](SlabHeat3D/FourthReduction.lean)均可只保留第一项，带权差的频率绝对积分趋零。[物理命题检查](PhysicalStatementChecks.lean)直接使用端面的半轴谐积分和一般测试带 $1/n$ 的有限窗谐积分，核对 $T=Ln,Bn$、$\xi=\eta/n$、$b_n,\beta_\psi$、动量反转及体积因子。这里的可积性结论针对差值。
+
+**余项。** [R4 (26)](SlabHeat3D/SlabPositionDecay.lean) 已在 $n\le AM$、$0\le u\le Bn$ 和原小耦合范围内控制整板位置协方差。对这里的 $H_{il}$ 取初始列 $l$、终点 $i$，可直接复用 [(83) 的位置协方差估计](SlabHeat3D/NewLegCovariance.lean)。仍需按 [R10 (83)](../ROUND10_LONG_STATIC.md#L23-L35) 和 R12 第三节，将最大元与另两条的行列平方和接回三个逐元积，给出整块算子范数界，控制时间尾与真实配对。固定短时须接 (113) 和 [R9 (77)–(80)](../ROUND9_SECOND_COLLISION.md#L77-L131) 识别 $-A_3 f$，另付非对角极化、撤近似、频率支配与镜像消去。(115)–(117) 仍开放于 Lean。

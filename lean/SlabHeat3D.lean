@@ -178,3 +178,5 @@ import SlabHeat3D.FaceSecondReturn
 import SlabHeat3D.PacketSecondReturn
 import SlabHeat3D.FaceQuadraticReturn
 import SlabHeat3D.PacketQuadraticReturn
+import SlabHeat3D.FourthBlock
+import SlabHeat3D.FourthReduction

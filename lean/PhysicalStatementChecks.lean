@@ -6432,3 +6432,110 @@ example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
   rw [eq]
   exact h
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ContDiff Matrix
+set_option maxHeartbeats 800000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "ρ" => referenceGibbs W
+local notation "J" => SlabCoord (Site n M)
+
+-- Sum the input row first. The three contractions all retain H_il.
+example (A : J → J → ℂ) (t : ℝ) (a b : J) :
+    fourthOutput W A t a b = ∑ i : Site n M,∑ l : Site n M,
+      let p := oneCoefficientFlow W t (energyTestRow W (siteTestRow i))
+      let r := energyTestRow W (siteTestRow l)
+      let y := fun v => ∑ j,(oneCoefficientFlow W t (Pi.single j 1) v:ℂ)*A (.inr i) j
+      let h := (returnPosition W t i l:ℂ)
+      let m := (qpLeg W t i l:ℂ)
+      18*(m*h*h)*(r a*y b+y a*r b) +
+        (36*(m*h*(∑ j,y j*(r j:ℂ)))+18*(y (.inr l)*h*h))*((r a:ℂ)*p b+(p a:ℂ)*r b) := by
+  rw [fourth_output_blocks]
+  simp only [return_position_value,return_kick_value,←coefficient_state_flow_duality,
+    dotProduct_single,mul_one]
+  rfl
+
+-- The whole harmonic quadratic projection, including the diagonal return.
+example {A : J → J → ℂ} (sym : ∀ a b,A a b=A b a) (T ξ : ℝ) :
+    let F := energyAppellTensor W ρ (halfSlots A)
+    let K := fun a b => ∫ u in Ioc 0 T,portPhase ξ u*fourthOutput W A u a b
+    let z := returnDiagonal W (forceDiagonal W F) T ξ
+    let Z := fun x : Phase n M => ∑ l,z l*((x.1 l^2-C l:ℝ):ℂ)
+    IsHarmonicTwo W (duhamelForce W C T ξ F) (energyAppellTensor W ρ (halfSlots K)+Z) := by
+  intro F K z Z
+  have h := fourth_full_projection hν he hs sym T ξ
+  rw [fullReturnHessian,fourth_wick_add] at h
+  have eq : Z=fourthWick W (returnSiteMatrix W z) :=
+    funext fun x => (return_site_wick hν he hs _ x).symm
+  rw [eq]
+  exact h
+
+example (L η : ℝ) (A : ℝ → J → J → ℂ) (b : ℝ → ℂ) :
+    let read := fun f : Phase n M → ℂ =>
+      (∫ x,oscillatorySource ν 1 ε (L*n) (η/n) x*f (momentumReverse x) ∂gibbs n M ν 1 ε) /
+        (slabVolume n M:ℂ)
+    let K := fun a c => ∫ u in Ioc 0 (L*n),portPhase (η/n) u*fourthOutput W (A η) u a c
+    fourthSourceError W ν ε L A b η=b η*
+      (read (energyAppellTensor W ρ (halfSlots (fullReturnHessian W (A η) (L*n) (η/n)))) -
+       read (energyAppellTensor W ρ (halfSlots K))) := by rfl
+
+end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ContDiff
+set_option backward.isDefEq.respectTransparency false
+example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
+    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+      let F := fun η x => ∫ s in Ioi 0,portPhase (η/n) s*
+        harmonicTransition U s (fun y => (sigma y.2:ℂ)) x
+      let A := fun η => faceHessian U (η/n)
+      let a := fourthSourceError U ν (ε n) L A (faceAngularDensity n (α*ε n^2) δ L)
+      (∀ η,IsHarmonicTwo U
+        (duhamelForce U (hartreeProfile n (m n) hν zero_le_one (he n) hs) (L*n) (η/n) (F η))
+        (fourthWick U (fullReturnHessian U (A η) (L*n) (η/n)))) ∧
+      Integrable a ∧ (∫ η,‖a η‖)<r := by
+  intro r hr
+  filter_upwards [face_fourth_reduction hν hl ha hd hL ε m he scale r hr] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U F A a
+  have eq : F=fun η => energyAppellTensor U (referenceGibbs U) (halfSlots (faceHessian U (η/n))) :=
+    funext fun η => funext fun x => (harmonic_face_input hν zero_le_one (he n) hs η x).2
+  rw [eq]
+  exact h
+
+example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
+    (β : 𝓢(ℝ,ℂ)) :
+    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+      let Q := packetHessian (M:=m n) (wrappedWindow g n) f
+      let F := fun η x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (B*n),portPhase (η/n) s*
+        harmonicTransition U s (fun y => wickTwo Q (energyChart U y)) x)
+      let A := fun η => bulkHessian U Q B (η/n)
+      let a := fourthSourceError U ν (ε n) B A β
+      (∀ η,IsHarmonicTwo U
+        (duhamelForce U (hartreeProfile n (m n) hν zero_le_one (he n) hs) (B*n) (η/n) (F η))
+        (fourthWick U (fullReturnHessian U (A η) (B*n) (η/n)))) ∧
+      Integrable a ∧ (∫ η,‖a η‖)<r := by
+  intro r hr
+  filter_upwards [packet_fourth_reduction hν hl hb ε m he scale g hg c β r hr] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U Q F A a
+  have eq : F=fun η => energyAppellTensor U (referenceGibbs U) (halfSlots (bulkHessian U Q B (η/n))) :=
+    funext fun η => funext fun x => (harmonic_bulk_input hν zero_le_one (he n) hs Q B η x).2
+  rw [eq]
+  exact h
+
+end
