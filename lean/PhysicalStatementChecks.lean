@@ -4636,3 +4636,51 @@ example (hm : Tendsto m atTop atTop) (l q : ℝ)
     (Eventually.of_forall fun n => face_hessian_bound hν unitSpring (he n) (hs n) _)
     (physical_face_propagation hν he hs scale g a b l q) P hp
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped Topology Real ComplexConjugate
+
+-- Check that these actual finite modes implement the four-variable
+-- Fejér average of L, with the position coefficient evaluated at the row.
+example {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) (j : ℕ) (x : PacketPoint) (a b : Bool) :
+    slabSymbol (faceFejer ν ℓ l q j) x a b=
+      ∫ t,(frameKernel j x t:ℂ)*
+        (∑ s,faceImpactSymbol ν ℓ l q (framePoint t) s*energyPolar s a*conj (energyPolar s b))
+        ∂frameLaw :=
+  face_fejer_value hν ℓ l q j x a b
+
+example (ν ℓ l q : ℝ) (j : ℕ) (u : FejerIndex j × Bool × Bool) :
+    ∃ p : ℤ,∃ c : ℂ,∀ X,(faceFejer ν ℓ l q j u).coeff X=c*fourier p (unitAngle X) :=
+  fejer_mode_position _ _ _ _
+
+-- Uniformity concerns the two-by-two symbol at this stage.
+example {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) :
+    ∃ C : ℝ,∀ j x (v : Bool → ℂ),
+      cLength (fun a => ∑ b,slabSymbol (faceFejer ν ℓ l q j) x a b*v b)≤C*cLength v :=
+  ⟨2,face_fejer_action_bound hν ℓ l q⟩
+
+example {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) :
+    Tendsto (fun j => ∫ t,∑ a,∑ b,
+      ‖polarSymbol (faceImpactSymbol ν ℓ l q (framePoint t)) a b-
+        slabSymbol (faceFejer ν ℓ l q j) (framePoint t) a b‖^2 ∂frameLaw) atTop (𝓝 0) :=
+  face_fejer_energy_limit hν ℓ l q
+
+open PacketTopology
+variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+include scale
+
+-- R6 (51) in the original order, with q/ε² as record time. No
+-- approximation or propagation hypothesis is supplied by the caller.
+example (hm : Tendsto m atTop atTop) (l q : ℝ) :
+    Tendsto (fun j => limsup (fun n =>
+      (Real.sqrt (slabVolume n (m n)))⁻¹*
+        Real.sqrt (∑ a,∑ b,‖faceHessian (U n) (l/(q/ε n^2)) a b-
+          slabQuantize (faceFejer ν ℓ l q j) a b‖^2)) atTop) atTop (𝓝 0) := by
+  simp only [div_div_eq_mul_div]
+  exact physical_face_hs_approximation hν he hs scale hm l q
+end

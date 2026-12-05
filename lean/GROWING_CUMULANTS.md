@@ -1624,3 +1624,26 @@ $$
  \longrightarrow \int\sum_{a,b}|L_{ab}-P_{ab}|^2\,dq_{\rm frame}.
 $$
 [物理命题检查](PhysicalStatementChecks.lean)展开 (50) 的级数、原记录时间和载波，并核对现有 (51) 推导可直接调用。要完成 [(51)](../ROUND6_FIRST_COLLISION.md#L93-L101)，仍需按原文构造位置周期延拓后的 Fejér 多项式，证明矩阵误差趋零。保留统一上界供后续算子范数估计。后面的滑动区间局部化、刚度平方根替换和矩阵乘积仍待验证。
+
+## R6 矩阵 Fejér 逼近
+
+本轮只改①。按 [R6 第三节 (51)](../ROUND6_FIRST_COLLISION.md#L93-L101)，在位置和三个波数上对实际矩阵 $L=\sum_s f_s e_s e_s^*$ 作乘积 Fejér 平均。沿用 (45) 的符号、(50) 的原板矩阵、帧测度及量化约定。
+
+**真实被积函数。** 在非掠射点，(45) 每项的模为 $(1-R)R^i/2$，其中 $i=j-1$。[求和](SlabHeat3D/ImpactSymbolBound.lean)得 $|f_s|\le1/2$。非掠射点附近首面不变，反射率在该邻域以某个 $r<1$ 为上界。[用几何级数控制逐项极限](SlabHeat3D/ImpactContinuity.lean)，得两支符号在这些点连续。[回到角变量和极化矩阵](SlabHeat3D/FaceSymbolRegularity.lean)后，原矩阵逐元有界并在帧测度几乎处处连续。掠射点沿用零值。
+
+**核与归一化。** 令 $e_r$ 表示圆上的第 $r$ 个字符。用[单圆核](SlabHeat3D/FejerCircle.lean)
+$$
+ K_j(u,v)=\frac1{j+1}\left|\sum_{r=0}^j e_r(u)\overline{e_r(v)}\right|^2 .
+$$
+位置使用 $2\pi X$，从而按周期一延拓。横向两个转数和法向弧度经各自归一化后都给单位 Haar 积分。[字符正交](SlabHeat3D/FejerMass.lean)给核质量一。乘上首字符差后，有限和只剩两个端点，故 $K_j|e_1(u)-e_1(v)|^2\le4/(j+1)$。在原帧测度下，[四个核的乘积](SlabHeat3D/FejerWeight.lean)非负、质量一，四个字符差平方之和 $D$ 的加权积分至多 $16/(j+1)$。
+
+**墙面和掠射。** 固定体内连续点 $x$。在闭板与三个圆的乘积上，$D(x,y)=0$ 只能发生在 $y=x$。[紧性](SlabHeat3D/FejerInterior.lean)与有界性给出逐元误差 $|L_{ab}(x)-L_{ab}(y)|\le\delta+C_{x,\delta}D(x,y)$。积分后先令 $j\to\infty$ 再令 $\delta\downarrow0$，[平均值收敛](SlabHeat3D/FejerMean.lean)。此处允许位置周期接缝有跳跃，常数也无需对掠射方向统一。
+
+**矩阵多项式。** [展开四个平方](SlabHeat3D/FejerModes.lean)，以四对指标的差作频率，保留全部重数与 $(j+1)^{-4}$。[逐项积分](SlabHeat3D/FejerPolynomial.lean)后，每个位置系数是常数乘周期一字符，三个空间频率按原正号对应周期平移。[faceFejer](SlabHeat3D/FaceFejer.lean) 给出实际有限矩阵多项式 $P_j$。由正核平均，逐元上界对 $j$ 一致，包括墙面和掠射点。按帧测度支配收敛得到[矩阵平方误差](SlabHeat3D/FaceFejerEnergy.lean)趋零。
+
+**代回原式。** [physical_face_hs_approximation](SlabHeat3D/PhysicalFaceHS.lean) 已把这族多项式代入原板，消去矩阵逼近前提。在 $M\to\infty$、原尺寸耦合和逐板参数条件下，
+$$
+ \lim_{j\to\infty}\limsup_n V^{-1/2}
+ \|L_n(\lambda/t)-\operatorname{Op}_n(P_j)\|_{\rm HS}=0.
+$$
+[物理命题检查](PhysicalStatementChecks.lean)展开了极化矩阵、记录时间和双重极限。另已证明 $\|P_j(x)v\|_2\le2\|v\|_2$，供 (51) 后调用。仍须按原文用滑动区间控制 $\operatorname{Op}_n(P_j)$，再处理刚度平方根和 (52) 的矩阵乘积。
