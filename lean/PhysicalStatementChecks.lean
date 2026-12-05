@@ -4039,3 +4039,80 @@ example (P : ι → SlabMode) :
   filter_upwards [wrapped_unit g hg] with n hn
   exact h n (m n) _ hn _ (face_hessian_bound hν (by norm_num : (0:ℝ)≤1) (x n).he (x n).hs (ξ n))
 end
+
+section
+open Filter Finset PacketTopology
+open scoped SchwartzMap Topology Real ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ι : Type*} [Fintype ι]
+local notation "J" => SlabCoord (Site n M)
+
+example (b : Fin (n+1)) (p : Face M) :
+    frameLaw.real {q | frameAddress n M q=(b,p)}=1/(((n:ℝ)+1)*M^2) :=
+  frame_address_volume (b,p)
+
+example {u : Fin (n+1) → ℂ} (hu : cMass u=1) (A : J → J → ℂ) :
+    (∫ q,∑ s,∑ i,‖∑ j,A i j*slabPacket u (frameLabel n M q s) j‖^2 ∂frameLaw)=
+      (∑ i,∑ j,‖A i j‖^2)/(((n:ℝ)+1)*M^2) :=
+  frame_mass_integral hu A
+
+example : ∀ᵐ q ∂frameLaw,q.2.1 ∈ Ioo (0:ℝ) 1 ∧
+    ∃ k : ℝ,(k:WaveCircle)=q.1 ∧ Real.sin k≠0 := by
+  filter_upwards [frame_interior,frame_nongrazing] with q h t
+  exact ⟨h.1,t⟩
+
+variable (g : 𝓢(ℝ, ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] (hm : Tendsto m atTop atTop)
+
+example (P : ι → SlabMode) :
+    Tendsto (fun n : ℕ => (∑ i,∑ j,‖slabQuantize (n:=n) (M:=m n) P i j‖^2)/
+      (((n:ℝ)+1)*(m n:ℝ)^2)) atTop
+      (𝓝 (∫ k,unitMean (fun x => unitMean (fun y => unitMean (fun z =>
+        ∑ i,∑ j,‖slabSymbol P (x,k,unitAngle y,unitAngle z) i j‖^2))) ∂waveHaar)) := by
+  obtain ⟨i,t⟩ := polynomial_hs_limit g hg hm P
+  unfold matrixSymbolEnergy at t
+  rw [frame_iterated_integral i] at t
+  exact t
+
+example (T : ι → ScalarMode) (x : ℝ) (k y z : WaveCircle) (i j : Bool) :
+    slabSymbol (branchPolynomial T) (x,k,y,z) i j=
+      ∑ s,(if s then scalarPolynomial T (x,k,y,z) else scalarPolynomial T (x,-k,-y,-z))*
+        energyPolar s i*conj (energyPolar s j) := by
+  rw [branch_polynomial_symbol]
+  rfl
+
+-- Before projections, both the complex pairing and the comparison
+-- matrix's squared norm approach the same two-branch energy.
+example (T : ι → ScalarMode) :
+    let B := fun n : ℕ => slabQuantize (n:=n) (M:=m n) (branchPolynomial T)
+    let Q := fun n : ℕ => packetMatrix (wrappedWindow g n) (packetSample (M:=m n) (scalarPolynomial T))
+    Tendsto (fun n : ℕ => (∑ i,∑ j,‖B n i j‖^2)/(((n:ℝ)+1)*(m n:ℝ)^2))
+      atTop (𝓝 (2*symbolEnergy (scalarPolynomial T))) ∧
+    Tendsto (fun n : ℕ => (1/(((n:ℝ)+1)*(m n:ℝ)^2)) • (∑ i,∑ j,conj (B n i j)*Q n i j))
+      atTop (𝓝 ((2*symbolEnergy (scalarPolynomial T):ℝ):ℂ)) ∧
+    Tendsto (fun n : ℕ => (∑ i,∑ j,‖Q n i j-B n i j‖^2)/(((n:ℝ)+1)*(m n:ℝ)^2))
+      atTop (𝓝 0) :=
+  unprojected_polynomial_limit g hg hm T
+
+-- R6 (44) supplies the half bound for the real slab. Keep (50) and
+-- the L² approximation as explicit inputs and take the size limit first.
+variable {ν A H : ℝ} (hν : 0<ν) (x : ∀ n,InputBoard ν A H n (m n)) (ξ : ℕ → ℝ)
+local notation "F" => (fun t : ℕ => faceHessian
+  (hartreeEnergyRoot t (m t) hν (by norm_num : (0:ℝ)≤1) (InputBoard.he (x t)) (InputBoard.hs (x t))) (ξ t))
+
+example (f : PacketPoint → Bool → ℂ) (h50 : FacePacketPropagation g F f)
+    (P : ι → SlabMode) :
+    Tendsto (fun n : ℕ => (∑ i,∑ j,‖F n i j-slabQuantize P i j‖^2)/(((n:ℝ)+1)*(m n:ℝ)^2))
+      atTop (𝓝 (∫ q,∑ i,∑ j,‖polarSymbol (f (framePoint q)) i j-
+        slabSymbol P (framePoint q) i j‖^2 ∂frameLaw)) :=
+  (face_polynomial_hs_limit g hg hm (Eventually.of_forall fun n : ℕ =>
+    face_hessian_bound hν (by norm_num : (0:ℝ)≤1) (x n).he (x n).hs (ξ n)) h50 P).2
+
+example (f : PacketPoint → Bool → ℂ) (h50 : FacePacketPropagation g F f)
+    {I : ℕ → Type*} [∀ j,Fintype (I j)] (P : ∀ j,I j → SlabMode)
+    (hP : Tendsto (fun j => matrixSymbolEnergy (faceSymbolDifference f (P j))) atTop (𝓝 0)) :
+    Tendsto (fun j => limsup (fun n : ℕ =>
+      (Real.sqrt (((n:ℝ)+1)*(m n:ℝ)^2))⁻¹*
+        Real.sqrt (∑ a,∑ b,‖F n a b-slabQuantize (P j) a b‖^2)) atTop) atTop (𝓝 0) :=
+  face_hs_approximation g hg hm (Eventually.of_forall fun n : ℕ =>
+    face_hessian_bound hν (by norm_num : (0:ℝ)≤1) (x n).he (x n).hs (ξ n)) h50 P hP
+end

@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径与六阶段进度](PROOF_MAP.md)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已证明 [R6 (51) 前固定矩阵三角多项式的完整波包作用](SlabHeat3D/PolynomialPacketAction.lean)和[固定多项式的尺寸一致界](SlabHeat3D/SlabPolynomialBound.lean)。两极化求和给出[多项式自身的逐点平方极限](SlabHeat3D/PacketSymbolLimit.lean)。[真实端面差值的逐点极限](SlabHeat3D/FacePolynomialError.lean)仍以 (50) 为前提。下一步将中心和横波求和按原文写成单元积分。传播、完整 (51) 和 R12 所需的符号识别仍待完成。见[逐式对照](GROWING_CUMULANTS.md)。
+①已完成 [R6 的单元积分](SlabHeat3D/FrameMassIntegral.lean)和[固定多项式的归一化 HS 极限](SlabHeat3D/PolynomialHS.lean)。[R6 (51) 的两重极限](SlabHeat3D/FaceHSApproximation.lean)仍需原传播 (50) 和矩阵 $L^2$ 逼近。按 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L102-L108)，已从标量三角多项式构造两支矩阵，证明[投影前的归一化 HS 配对趋于两支总能量，归一化平方差趋零](SlabHeat3D/BranchPolynomial.lean)。下一步识别转置和镜像后的符号，接上已有保实恒等式，再做所需的 $L^2$ 延拓。见[逐式对照](GROWING_CUMULANTS.md)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

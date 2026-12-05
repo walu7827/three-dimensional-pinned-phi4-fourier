@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。现已核对原包络的归一化、[体内向量比较](SlabHeat3D/PhysicalEnvelope.lean)及[固定法向平移](SlabHeat3D/NormalTranslation.lean)。已证[固定矩阵三角多项式的作用](SlabHeat3D/PolynomialPacketAction.lean)和两极化求和的逐点计算。仍缺端面传播、单元积分、完整符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。已从原力识别[逐时](SlabHeat3D/HarmonicSixthProjection.lean)和[积分后](SlabHeat3D/IntegratedSixthProjection.lean)的六次谐投影，接到第一层真实读数的系数。[R12 的帧量化](SlabHeat3D/PacketQuantization.lean)已在任意归一周期包络与连续测试上接入体内输入。现已核对原包络的归一化、[体内向量比较](SlabHeat3D/PhysicalEnvelope.lean)及[固定法向平移](SlabHeat3D/NormalTranslation.lean)。已证[固定矩阵三角多项式的作用](SlabHeat3D/PolynomialPacketAction.lean)和两极化求和的逐点计算。已将单元积分代回，完成 [R12 投影前矩阵与有限平移的 HS 比较](SlabHeat3D/BranchPolynomial.lean)。仍缺端面传播、逼近、投影后符号识别、时钟、传播镜像、四次返回和真实替换等依赖。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1388,3 +1388,36 @@ $$
   左端对每个单位帧由 $2(1/2+C_P)^2$ 支配，支配界本身无需 (50)，也不排除墙边或掠射。该结论已在真实双面能量 Hessian 上核对，频率可代入 $\lambda/t$。
 
 还须按 $V=NM^2$ 将求和改写为单元积分，处理零测例外并取极限。传播 (50)、随多项式逼近的误差控制和 R12 的 HS 内积识别均有独立证明义务。
+
+## R6 单元积分与 R12 投影前比较
+
+### 将帧平均代回 (51)
+
+按 [R6 第三节](../ROUND6_FIRST_COLLISION.md#L93-L102)，固定多项式 $P$，记 $N=n+1$、$V=NM^2$。令 $q=(k_1,X,y,z)$ 服从法向圆上的概率 Haar 与三个单位区间 Lebesgue 测度的乘积，符号在 $(X,k_1,2\pi y,2\pi z)$ 取值。$s$ 仍按两极化求和。
+
+1. [单元索引](SlabHeat3D/FrameCell.lean)分别取 $\lfloor NX\rfloor,\lfloor My\rfloor,\lfloor Mz\rfloor$。用半开区间固定边界取值。[每个地址的质量](SlabHeat3D/FrameGrid.lean)精确为 $1/V$。由[单元积分](SlabHeat3D/FrameCellIntegral.lean)和精确帧，对任意矩阵 $A$ 有
+   $$
+   V^{-1}\|A\|_{\rm HS}^2=\int\sum_s\|A V_{n,s}(q)\|^2\,dq .
+   $$
+   这里 $V_{n,s}(q)$ 是对应地址的帧向量。代码中的 [normalizedHSSq](SlabHeat3D/FrameMassIntegral.lean)始终指平方。
+2. [移动网格](SlabHeat3D/MovingFrameGrid.lean)保留了 $\lfloor NX\rfloor/n\to X$ 的两个不同分母。只要 $M\to\infty$，横向两角收敛。墙上端点为零测。[掠射例外](SlabHeat3D/FrameGrazing.lean)由 $\sin k_1=0$ 的可数实代表元和 Haar 无原子性消去。没有对趋近掠射的速度要求一致传播。
+3. [支配收敛](SlabHeat3D/FrameDominated.lean)允许单位归一和支配界从充分大的板开始。由此得到[多项式自身的极限](SlabHeat3D/PolynomialHS.lean)
+   $$
+   V^{-1}\|\operatorname{Op}_n(P)\|_{\rm HS}^2\to\int\sum_{ij}|P_{ij}|^2\,dq .
+   $$
+   这一步不调用真实端面传播。右边的乘积积分与原来的逐层单位平均由 [Fubini](SlabHeat3D/FrameIterated.lean)衔接。
+4. [真实端面差值](SlabHeat3D/FaceHS.lean)另用 (44) 和 (50)，从而得到 $V^{-1}\|L_n-\operatorname{Op}_n(P)\|_{\rm HS}^2\to\int\sum_{ij}|L_{ij}-P_{ij}|^2\,dq$。若再给出原文的矩阵 $L^2$ 逼近，就得到 [(51) 原次序的两重极限](SlabHeat3D/FaceHSApproximation.lean)，每个 $P_j$ 的项数可随 $j$ 变。此推导没有证明实际碰壁符号 (45) 满足 (50)，也没有构造 Fejér 逼近或证明后续随 $j$ 变化的算子控制。
+
+### R12 第五节的复 HS 配对
+
+按 [R12 原文](../ROUND12_TRUE_QUADRATIC.md#L102-L108)，令 $a$ 为标量三角多项式。[两支构造](SlabHeat3D/BranchPolynomial.lean)逐项给出
+$$
+ P(X,k)=a(X,k)e_+e_+^*+a(X,-k)e_-e_-^* .
+$$
+负支同时反转三个动量偏移，保留位置字符。记 $B_n=\operatorname{Op}_n(P)$，$Q_n^0=\int a_v vv^*\,d\nu_n$ 为转置、镜像和保实处理前的矩阵。此处 $a_v$ 仍是原定义的单元平均。
+
+- [移动单元平均](SlabHeat3D/MovingCellSample.lean)用三个闭单元的直径趋零及连续性，得到每支的极限。端点代表元与积分区间的差异不影响平均。
+- [HS 内积恒等式](SlabHeat3D/FrameHSPair.lean)把 $V^{-1}\sum_{ij}\overline{B_{n,ij}}Q^0_{n,ij}$ 写成同一单元测度下 $\sum_s a_v\langle B_n v,v\rangle$ 的积分，内积共轭第一项。[向量误差](SlabHeat3D/PacketOverlapLimit.lean)使重叠趋于对应支取值的共轭。固定多项式的算子界和符号上界给出支配。
+- 由[两支反演与能量](SlabHeat3D/BranchSymbolEnergy.lean)，[复配对](SlabHeat3D/BranchPairLimit.lean)与 $V^{-1}\|B_n\|_{\rm HS}^2$ 都趋于 $2\|a\|_2^2$。已有 Jensen 界给 $V^{-1}\|Q_n^0\|_{\rm HS}^2\le2\|a\|_2^2$，故[归一化平方差](SlabHeat3D/BranchMatrixLimit.lean)趋零。
+
+这部分只用原单位 Schwartz 包络和网格增长，适用于原序列。实际使用时仍按原文先取镜像奇部。[保实共轭恒等式](SlabHeat3D/PacketReality.lean)已有证明。仍须识别转置和镜像投影后的符号，并完成所需的 $L^2$ 延拓。
