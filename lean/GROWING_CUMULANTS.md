@@ -2169,3 +2169,23 @@ $\mu_\eta=\delta_\eta(\Phi)\,dk_0\,dk_1\,dk_2$，其中每个角用归一 Haar�
 [两槽乘积](SlabHeat3D/CollisionTestLimit.lean)在四腿均不掠射处连续，已有原模型界对位置和记录参数一致。[位置平均](SlabHeat3D/CollisionAmplitudeLimit.lean)用总质量界支配，得到原振幅在正则面上的可积性和撤宽极限。[物理命题检查](PhysicalStatementChecks.lean)展开了九角因子、图权重、动量约束、两个带号和、四个频率平方的分母及 $-9\pi/16$。复延拓按双线性配对，第二槽不取共轭。这里验证了实际端面输入的积分，不主张对任意不可积输入的双线性定理。
 
 **尚缺的接合。** [R6 第五节](../ROUND6_FIRST_COLLISION.md#L137-L145)还要把固定参数的 (54) 接回 R5 (42) 的尺寸极限与同一记录时钟，恢复 (43)。本轮没有改变②至⑥。
+
+## R6 第五节的尺寸极限
+
+①在 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L73-L87) 与 [R6 (43)](../ROUND6_FIRST_COLLISION.md#L13-L22) 之间推进到[第五节首句](../ROUND6_FIRST_COLLISION.md#L137-L139)的共同频率平均。[reference_clock_average](SlabHeat3D/ReferenceClockAverage.lean) 直接以原 Hartree 板的中窗读数为左端。固定 $\nu,\alpha,\ell>0$ 和 $0<\delta\le B$。沿 $\epsilon_n\ge0$、$n\epsilon_n^2\to\ell$、最终 $n\le A M_n$ 的序列，记 $\tau=y/\alpha$，得到
+
+$$
+\lim_n\epsilon_n^2\mathcal W H_{H,P^H}
+=-\ell\int_{\alpha\delta\ell}^{\alpha B\ell}y e^{-y}
+  \int_{\mathbb R}\int_0^1
+  q_3(f_+(X,\cdot;\lambda,\tau),f_-(X,\cdot;\lambda,\tau))
+  \,dX\,d\mu_1(\lambda)\,dy .
+$$
+
+两槽共用同一个 $\lambda$，按 (54) 作复双线性延拓。Lean 的结论对每个正容差在整个充分大的尺寸尾部给出 $3\epsilon_n<\nu^4$ 和原式的误差界。辅助函数在 Hartree 根的条件不成立处取零，该约定不影响尾部原式。
+
+1. [换元](SlabHeat3D/ClockRescaling.lean)取 $z=\alpha\epsilon_n^2$ 和 $y=zt$。于是 $\lambda/t=\lambda\epsilon_n^2/\tau$。[原板收缩](SlabHeat3D/ClockContraction.lean)联合可测，算子界与尺寸、记录参数无关。纵横比条件推出 $M_n\to\infty$，故可逐点代入此前的四因子极限。
+2. 固定 $U$，依次在[短时间](SlabHeat3D/ClockShortIntegral.lean)、[频率概率测度](SlabHeat3D/ClockBandAverage.lean)和[移动的记录窗](SlabHeat3D/ClockMovingBand.lean)下用支配收敛。两个极限端点组成零测集，端点重合也适用。[尺寸极限](SlabHeat3D/ClockFixedWindow.lean)保留 $\epsilon_n^2(n+1)\to\ell$，两窗端点分别趋于 $\alpha\delta\ell,\alpha B\ell$。
+3. [(42) 的误差上界](SlabHeat3D/ClockWindowError.lean)在固定 $U$ 时趋于 $C U^{-1/6}$，其中 $U\log(2+n)/n$ 也趋零。[撤去截断](SlabHeat3D/ClockRemoveShort.lean)用 (41) 控制位置平均后的时间积分，得到对正整数截断、频率和记录时间一致的支配界。令截断趋于无穷，(54) 给出上式内层负号和正则面形式。对给定容差先选足够大的固定截断，再取充分大的板，此时 $U\le\delta n$ 且总误差落入容差。
+
+**与下游的距离。** [物理命题检查](PhysicalStatementChecks.lean)展开了误差预算、两端点、长度因子和两个频率参数。[R12 (99)](../ROUND12_TRUE_QUADRATIC.md#L9-L28) 需要完整的 (43)。仍须按 R6 第五节后半段交换正则面积分和两份 (45) 撞击历史，用同一时钟恢复 $\vartheta h_0(x,\tau-r)$ 与 $h_0(x,r)$，并将 $\ell\,dX$ 换成 $dx$。本步固定 $\alpha$，②所需的移动参数和两端截断仍待证。

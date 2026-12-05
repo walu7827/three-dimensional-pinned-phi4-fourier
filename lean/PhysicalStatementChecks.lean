@@ -5616,3 +5616,44 @@ example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l q : ℝ) :
       (∫ u in Set.Ioi (0:ℝ),∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l q X)=
         -(∫ X in (0:ℝ)..1,Q X) :=
   first_collision_local_form p h l q
+
+-- R5 (42) and R6 §5. Keep the order of limits, the two moving endpoints,
+-- the physical length factor, and the single shared frequency explicit.
+section
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+example {ε : ℕ → ℝ} (t : Tendsto ε atTop (𝓝 0)) (C U : ℝ) :
+    Tendsto (fun n : ℕ =>
+      C*(1/(n:ℝ)+(U^(-(1/6):ℝ)+(U+U^2)*(ε n+Real.sqrt (1/((n:ℝ)+1)))+
+        U/n*Real.log (2+n)))) atTop (𝓝 (C*U^(-(1/6):ℝ))) :=
+  clock_window_error_limit t C U
+
+example {ν α δ b ℓ : ℝ} (p : 0<ν) (hα : 0<α) (hb : δ≤b) (hl : 0<ℓ)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (U : ℝ) :
+    Tendsto (fun n =>
+      let z := α*ε n^2
+      ((ε n^2*((n:ℝ)+1):ℝ):ℂ)*
+        (∫ y in (z*(δ*n))..(z*(b*n)),((y*Real.exp (-y):ℝ):ℂ)*
+          (∫ l,clockShort n (m n) p (he n) U (y/α) l ∂recordFrequency 1))) atTop
+      (𝓝 ((ℓ:ℂ)*(∫ y in (α*δ*ℓ)..(α*b*ℓ),((y*Real.exp (-y):ℝ):ℂ)*
+        (∫ l,(∫ u in Set.Ioc 0 U,averagedFour ν ℓ l (y/α) u) ∂recordFrequency 1)))) :=
+  board_clock_window_limit p hα hb hl ε m he scale hm U
+
+example {ν α δ b A ℓ : ℝ}
+    (p : 0<ν) (hα : 0<α) (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) :
+    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
+      let c := hartreeProfile n (m n) p oneSpring (he n) hs
+      ‖((ε n:ℂ)^2)*middleReading (α*ε n^2) (δ*n) (b*n) (referenceSimplex W c)-
+        (ℓ:ℂ)*(∫ y in (α*δ*ℓ)..(α*b*ℓ),((y*Real.exp (-y):ℝ):ℂ)*
+          (∫ l,-(∫ X in (0:ℝ)..1,regularCollisionForm ν p
+            (fun w => faceImpactSymbol ν ℓ l (y/α) (X,w) true)
+            (fun w => faceImpactSymbol ν ℓ l (y/α) (X,w) false)) ∂recordFrequency 1))‖<η :=
+  reference_clock_average p hα hd hb ha hl ε m he scale aspect
+
+end
