@@ -7105,3 +7105,77 @@ example {n M : ℕ} [NeZero M] (hν : 0<ν) (X t : ℝ) (h : PacketPoint → ℂ
   ⟨bare_test_deriv hν h X x t,bare_test_invariant hν h X x t⟩
 
 end
+
+-- R9 (78). Check the Wick subtraction, both signs and the per-site divisor.
+section
+open Filter
+open scoped Topology
+set_option maxHeartbeats 1000000
+variable {ν L : ℝ} {n M : ℕ} [NeZero M]
+
+example (ν t : ℝ) (x : Phase n M) :
+    let v := fun i => (barePeriodic ν n M)⁻¹ i i
+    let y := bareState ν t x
+    HasDerivAt (fun s => (1/4:ℂ)*∑ i : Site n M,
+      (((bareState ν s x).1 i^4-6*v i*(bareState ν s x).1 i^2+3*v i^2:ℝ):ℂ))
+      (∑ i : Site n M,(y.2 i:ℂ)*((y.1 i^3-3*v i*y.1 i:ℝ):ℂ)) t := by
+  intro v y
+  apply (bare_quartic_deriv ν t x).congr_deriv
+  rw [bareScore,←Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  unfold bareKick
+  dsimp only [v,y,bareVariance]
+  push_cast
+  ring
+
+example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+    let V := ((((n:ℝ)+1)*area M:ℝ):ℂ)
+    HasDerivAt (fun s => (∫ x : Phase n M,bareQuartic ν x*
+      (bareQuadratic ν h X x*bareForce ν f X (bareState ν s x)) ∂bareLaw ν)/V)
+      ((∫ x : Phase n M,bareQuadratic ν h X x*bareSecondForce ν f X t x ∂bareLaw ν)/V+
+       (∫ x : Phase n M,bareForce ν h X x*bareForce ν f X (bareState ν t x) ∂bareLaw ν)/V) t := by
+  have d := bare_parts_deriv (n:=n) (M:=M) hν h f X t
+  rw [bare_force_sample] at d
+  exact d
+
+example (hν : 0<ν) (h f : PacketPoint → ℂ) (X : ℝ) (p : 0≤L) :
+    bareEndpointPair ν h f X 0 n M=0 ∧
+    (∫ t in Ioc 0 L,(∫ z,bareForceIntegrand ν h f X t z
+      ∂energyNormal (SlabCoord (Site n M)))/((((n:ℝ)+1)*area M:ℝ):ℂ))=
+        -(∫ t in Ioc 0 L,bareWorkPair ν h f X t n M)+bareEndpointPair ν h f X L n M :=
+  ⟨bare_endpoint_zero hν h f X,bare_integrated_parts hν h f X p⟩
+
+-- Only the signed combination is passed to the size limit here.
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+
+private def checkBareParts (m : ℕ → ℕ) [∀ n,NeZero (m n)] (ν L : ℝ)
+    (F : Bool → Bool → PacketPoint → ℂ) (f : PacketPoint → ℂ) : Prop :=
+  ∀ᵐ X ∂cellLaw,∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode),
+    let h := scalarPolynomial T
+    ∃ v : ℕ → ℂ,
+      (∀ j,let g := scalarPolynomial (bareRayModes F j)
+           Tendsto (fun n => -(∫ s in Ioc 0 L,bareWorkPair ν h g X s n (m n))+
+             bareEndpointPair ν h g X L n (m n)) atTop (𝓝 (v j))) ∧
+      Tendsto v atTop (𝓝 (∫ k : SlabWave,h (X,k)*
+        (∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t (X,k)) ∂waveLaw))
+
+private theorem checkBareParts_of {F : Bool → Bool → PacketPoint → ℂ} {f : PacketPoint → ℂ}
+    (a : BarePartsLimit m ν L F f) : checkBareParts m ν L F f := by
+  unfold BarePartsLimit at a
+  dsimp only at a
+  unfold checkBareParts
+  filter_upwards [a] with X b
+  intro ι fi T
+  exact ⟨_,(b T).1,(b T).2⟩
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+    checkBareParts m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
+  checkBareParts_of (bare_face_parts_limit hν p hm ℓ η)
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+    checkBareParts m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
+  checkBareParts_of (bare_packet_parts_limit hν p hm hb η g)
+
+end

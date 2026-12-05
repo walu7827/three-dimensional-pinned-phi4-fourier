@@ -2688,4 +2688,30 @@ $$
 
 **(78) 的谐不变性。** [右乘裸谐生成矩阵](SlabHeat3D/BareSpinSymbol.lean)后，二次 Hessian 在全波数反演并转置下为奇，故有限板矩阵反对称。沿无浴原轨道微分，两项均消失，Wick 扣项与时间无关。[逐初态等式](SlabHeat3D/BareHarmonicTest.lean)给出 $L_0 Q_h=0$ 和 $P_s^0Q_h=Q_h$。此处可用任意有限网格测试。
 
-**余项。** (77) 对一般 $L^2$ 测试的延拓还依赖 (79)。尚须证明 (78) 的高斯分部、反对称转移和端点，再在无限体中估计两种配对、识别碰撞形式并证明 (80)。R13 (115) 尚未闭合，②至⑥未变。
+**当时余项。** (77) 对一般 $L^2$ 测试的延拓还依赖 (79)。尚须证明 (78) 的高斯分部、反对称转移和端点，再在无限体中估计两种配对、识别碰撞形式并证明 (80)。R13 (115) 尚未闭合，②至⑥未变。
+
+## R9 有限板分部和零端点
+
+[R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 对端面和波包都调用 [R9 第五节](../ROUND9_SECOND_COLLISION.md#L100-L130)。固定位置和有限周期板，令 $V=(n+1)M^2$，下文 $\langle F,G\rangle=V^{-1}\mathbb E_0[FG]$ 是复双线性配对。两槽均没有动量反演。
+
+**动量分部。** [裸高斯律](SlabHeat3D/BareGaussianLaw.lean)由 (77) 的能量坐标样本还原。写 $v_i=(K^{-1})_{ii}$，[四次势](SlabHeat3D/BareQuartic.lean)为
+$$
+ D_4=\tfrac14\sum_i(q_i^4-6v_iq_i^2+3v_i^2),\qquad
+ L_0D_4=\sum_i p_i(q_i^3-3v_iq_i).
+$$
+$B$ 的动量导数系数是 $3v_iq_i-q_i^3$。由[动量高斯分部](SlabHeat3D/BareMomentumParts.lean)和[原测试的可积性](SlabHeat3D/BareTestGrowth.lean)，[双线性伴随](SlabHeat3D/BareForceAdjoint.lean)为 $B^*=-B-(L_0D_4)$，末项作乘法。
+
+**转移时间导数。** 记 $W_f=BQ_f$，$E(s)=\langle Q_hD_4,P_s^0W_f\rangle$。由[裸谐流保测度](SlabHeat3D/BareFlowLaw.lean)及 $P_s^0Q_h=Q_h$，可将演化转到 $D_4$ 上，时间变为 $-s$。[固定板能量界](SlabHeat3D/BareScoreBound.lean)给出期望内微分所需的可积支配。[反向微分](SlabHeat3D/BareEndpointDerivative.lean)得 $E'(s)=-\langle Q_h(L_0D_4),P_s^0W_f\rangle$。因此 [(78) 的有限板等式](SlabHeat3D/BareForceParts.lean)为
+$$
+ \langle Q_h,BP_s^0W_f\rangle
+ =-\langle W_h,P_s^0W_f\rangle+E'(s).
+$$
+
+**端点和代回。** [联合反演](SlabHeat3D/BareJointInversion.lean)将 $(q_i,p_i)$ 送至 $(q_{-i},-p_{-i})$ 并保持裸律。[$Q_h,D_4$ 为偶](SlabHeat3D/BareJointTest.lean)，[$W_f$ 为奇](SlabHeat3D/BareZeroEndpoint.lean)，故 [$E(0)=0$](SlabHeat3D/BareZeroEndpoint.lean)。由[连续性与可积性](SlabHeat3D/BarePartsTime.lean)，对固定 $L\ge0$ [积分](SlabHeat3D/BareIntegratedParts.lean)得
+$$
+ \int_0^L\langle Q_h,BP_s^0W_f\rangle\,ds
+ =-\int_0^L\langle W_h,P_s^0W_f\rangle\,ds+E(L).
+$$
+在右边代入上节的 $f_j$。对[端面和波包两类输入](SlabHeat3D/BarePartsLimit.lean)，几乎每个 $X$ 上对所有三角多项式测试 $h$，右边整体先取 $n,M(n)\to\infty$，再令 $j\to\infty$，即为 $\int h(X,k)\int_0^L d_s(f)(X,k)\,ds\,dk$。
+
+**余项。** 两项各自的极限仍须证明。按原文下一步计算上端点中 $Q_hD_4$ 的四阶投影，再用两类收缩证明无限体 (79)。有限板的可积支配不提供长时衰减。一般 $L^2$ 测试、碰撞形式与强估计 (80) 以及 (115) 尚未闭合。
