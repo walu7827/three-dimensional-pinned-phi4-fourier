@@ -2,7 +2,7 @@
 
 **六阶段进度见[逐行总图](PROOF_MAP.md)。本轮只推进①。** ①和④部分验证，②、③、⑤与⑥.1至⑥.6的目标结论仍待形式化，⑥.7累计漂移开放。后续每轮按[项目指令](AGENTS.md)逐行报告。
 
-①按[R21 第二节的增长阶证明](GROWING_CUMULANTS.md)推进。继 R20 (173)–(174) 后，本轮验证 [(175) 第一行](SlabHeat3D/DiagonalDriftFirstLine.lean)。已构造真实对角系数映射，并在原最高次数条件下证明乘以 Gram 矩阵后的统一二阶算子误差。下一步按纸面左乘该矩阵的逆，证明第二行。对称性接合、(176)、增长阶尾和穿越极限仍待完成。
+①按[R21 第二节的增长阶证明](GROWING_CUMULANTS.md)推进。本轮完成 [R20 (175) 第二行](SlabHeat3D/DiagonalDriftSecondLine.lean)和 [(176) 的对角部分](SlabHeat3D/DiagonalStarComparison.lean)。真实 Gram 逆与零时刻同点两腿读取均保留原统一次数预算。下一步按原文接合反演、三个正交阶的分解和升降阶项。完整 (176)、增长阶尾和穿越极限仍待完成。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

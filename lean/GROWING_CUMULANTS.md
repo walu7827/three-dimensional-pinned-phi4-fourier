@@ -669,7 +669,66 @@ $$
    $$
    两侧可积性已验证。以对称误差本身测试得到上述算子界。这里只用有限阶投影。
 
-**第 4 步仍缺什么。** (175) 第二行须按原文左乘 $M_j^{-1}$，
-用同一个 (174) 消去未选腿上的一阶项，保留两条已选腿上的正号修正并控制全部二阶余项。
-还要验证 $C a_i=-b_i$ 的读取方向、反演与镜像、(176) 的下降项，
-再接增长阶动力学尾和①的穿越极限。
+## R20 (175) 第二行和 (176) 对角项
+
+沿用 [R21 §2 第 4 步](../ROUND21_MACRO_DENSITY.md#L32-L46)。
+在上述模型假设下取 $1\le j\le J$，$R=\exp(c(J+1)^4)$，$\epsilon R\le1/10$。
+下述 $c$ 可按原文统一增大，只依赖模型参数。$K$ 为任意复对称系数，
+$|K|_V=\|K\|_2/\sqrt V$。所有估计保留 $\epsilon=0$。
+
+### 同一 Gram 矩阵左乘求逆
+
+由 (173) 和小量条件，[对称空间上的 Gram 矩阵](SlabHeat3D/GradeGramEquiv.lean)
+在有限维上可逆，$\|M_j^{-1}\|\le2$。写
+$$
+ H=\mathsf C_jK,\quad T=\sum_{r<l}\mathsf D_{rl},\quad
+ Z=\sum_{r<l}\mathsf D_{rl}\big((C^T)_r+(C^T)_l\big)K .
+$$
+[分开已选与未选腿](SlabHeat3D/SelectedDrift.lean)后，(175) 第一行的显式部分为
+$B_1=H-3\epsilon TH+3\epsilon Z$。
+[乘积误差恒等式](SlabHeat3D/InverseDriftError.lean)给出
+$$
+ M_j(\mathsf L_{jj}K-H-3\epsilon Z)
+ =(M_j\mathsf L_{jj}K-B_1)
+ -(M_jH-H+3\epsilon TH)-3\epsilon(M_jZ-Z).
+$$
+三项分别用 (175) 第一行、(174) 和 (173)。
+令 $P=1+1/\nu$，$F=4(1+4\nu^2+12g)$。
+[系数范数](SlabHeat3D/CoefficientLength.lean)下的[整块界](SlabHeat3D/SelectedDriftBound.lean)
+为 $\|H\|_2\le jF\|K\|_2$ 和 $\|Z\|_2\le2j^2P^4F\|K\|_2$。
+[统一预算](SlabHeat3D/InverseDriftBudget.lean)吸收逆范数和三项乘积。
+于是 [(175) 两行](SlabHeat3D/DiagonalDriftSecondLine.lean)对同一真实投影、同一 $M_j$ 成立，第二行为
+$$
+ \|\mathsf L_{jj}K-H-3\epsilon Z\|_2\le\epsilon^2 R\|K\|_2 .
+$$
+
+### 同点读取与真实 Gibbs 范数
+
+[读取方向](SlabHeat3D/PositionDriftSign.lean)满足 $Ca_i=-b_i$ 和 $C^Ta_i=b_i$。
+故 $a_i^TC^T=-b_i^T$。[指定两腿](SlabHeat3D/ReadingLegs.lean)后，
+[两项混合读取](SlabHeat3D/MixedSiteDrift.lean)各带负号。
+[零时刻的 $p_2(K;0)$](SlabHeat3D/SameSiteReading.lean)对两腿分别任选位置或动量，
+在同一 $i$ 读取，先对 $i$ 和所有剩余腿平方求和、开根、除以 $\sqrt V$，
+再对选腿及两种读取的组合取最大值。空选对时为零。这里只需 $h=0$。
+
+[两条位置行的伴随](SlabHeat3D/SameSiteReturn.lean)送回系数空间的代价至多 $P^2$。
+取上式可用的 $c_d=\mathtt{diagonalExponent}(\nu,g)$，由此得到[对角系数界](SlabHeat3D/DiagonalReading.lean)
+$$
+ |(\mathsf L_{jj}-\mathsf C_j)K|_V
+ \le 6j^2P^2\epsilon p_2(K;0)+\epsilon^2 e^{c_d(J+1)^4}|K|_V .
+$$
+再由[真实 Gram 配对](SlabHeat3D/GradeStarTransfer.lean)得
+$\|O_jY\|_*\le\sqrt{2j!}\,|Y|_V$。
+[吸收阶乘和次数因子](SlabHeat3D/DiagonalStarBudget.lean)后，
+取 $c\ge c_d+2+6P^2$。[(176) 的对角部分](SlabHeat3D/DiagonalStarComparison.lean)已验证平方可积性和
+$$
+ \|O_j\mathsf L_{jj}K-O_j\mathsf C_jK\|_*
+ \le R\big(\epsilon p_2(K;0)+\epsilon^2 |K|_V\big).
+$$
+
+**第 4 步仍缺什么。** 按 [R20 原文](../ROUND20_TRUE_ENDPOINT.md#L37-L66)，
+还须把真实分阶与动量反演、镜像及整体奇偶性接合，证明生成元只留 $j+2,j,j-2$。
+需在同一坐标中识别最高项给出的精确升阶 $\epsilon\mathsf R_j$。
+下降项须从真实伴随导出，保留两侧 $\Theta$、$j!/(j-2)!$ 和 Gram 误差，
+再由两腿界控制三条同点位置读取，才得到完整 (176)。
+之后仍须代入增长阶动力学、控制尾项并证明①的穿越极限。

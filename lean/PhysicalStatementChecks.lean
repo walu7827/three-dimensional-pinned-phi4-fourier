@@ -3168,3 +3168,72 @@ example (hb : k+1≤b) (hc : driftExponent ν g≤C)
     diagonal_drift_first_line (n:=n) (M:=M) hν hg he hs hb hc small
   exact ⟨O,A,Q,ho,fun H K => (pair H K).2,proj,fun K => (bound K).2.2⟩
 end
+
+section
+-- R20 (175), second line, and the diagonal term of (176).
+open scoped ComplexConjugate
+open Finset
+variable {n M k b : ℕ} [NeZero M] {ν g ε C : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "γ" => gibbs n M ν g ε
+local notation "V" => slabVolume n M
+local notation "X" => Fin (k+1) → J
+local notation "S" => symmetricTensors J (k+1)
+local notation "R" => Real.exp (C*((b:ℝ)+1)^4)
+
+example (K : X → ℂ) (a : X) :
+    diagonalApprox U U⁻¹ ε K a=
+      (∑ h,driftLeg U h K a)+3*(ε:ℂ)*∑ s : LegPair (k+1),twoLegAction U⁻¹ s
+        (fun t => driftLeg U (readLeg s 0) K t+driftLeg U (readLeg s 1) K t) a := by
+  simp only [diagonalApprox,harmonicAction,selectedDrift,Pi.add_apply,Pi.smul_apply,smul_eq_mul,
+    sum_read_legs]
+
+example (hb : k+1≤b) (hc : diagonalExponent ν g≤C) (small : ε*R≤1/10) :
+    ∃ (O : S →ₗ[ℂ] (Ph → ℂ)) (E : S ≃ₗ[ℂ] S) (Q : S →ₗ[ℂ] S),
+      (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
+      (∀ K Y,IsDiagonalOutput ν g ε O K Y ↔ Y=Q K) ∧
+      (∀ H K,(∫ x,conj (O H x)*O K x ∂γ)=
+        ((k+1).factorial:ℂ)*∑ t,conj (H.val t)*(E K).val t) ∧
+      ∀ K,cLength (E.symm K).val≤2*cLength K.val ∧
+        cLength ((E (Q K)).val-diagonalDriftApprox U U⁻¹ ε K.val)≤ε^2*R*cLength K.val ∧
+        Real.sqrt (∑ t,‖(Q K).val t-diagonalApprox U U⁻¹ ε K.val t‖^2)≤
+          ε^2*R*Real.sqrt (∑ t,‖K.val t‖^2) := by
+  obtain ⟨O,E,Q,h⟩ := diagonal_drift_second_line (n:=n) (M:=M) hν hg he hs hb hc small
+  exact ⟨O,E,Q,h.grade,h.projection,fun H K => (h.gram H K).2,
+    fun K => ⟨h.inverse K,h.first K,h.second K⟩⟩
+
+example (i : Site n M) :
+    energyDriftMatrix U *ᵥ chartEntry U⁻¹ (.inl i)= -chartEntry U⁻¹ (.inr i) ∧
+    (energyDriftMatrix U)ᵀ *ᵥ chartEntry U⁻¹ (.inl i)=chartEntry U⁻¹ (.inr i) :=
+  ⟨drift_position_sign hν hg he hs i,transpose_position_sign hν hg he hs i⟩
+
+example (s : LegPair (k+1)) (K : X → ℂ) :
+    sameSiteRead U⁻¹ s false false (fun a => ∑ h ∈ s.val,driftLeg U h K a)=
+      -sameSiteRead U⁻¹ s true false K-sameSiteRead U⁻¹ s false true K :=
+  selected_site_identity hν hg he hs s K
+
+-- The maximum includes both mixed choices. Sum over sites and the
+-- untouched coordinates before taking the maximum.
+example (K : X → ℂ) (r : ℝ) (hr : 0≤r) :
+    pairAtZero U⁻¹ K≤r ↔ ∀ s p q,
+      Real.sqrt (∑ t,∑ i,‖sameSiteRead U⁻¹ s p q K (t,i)‖^2)/Real.sqrt V≤r := by
+  have e (s : LegPair (k+1)) (p q : Bool) :
+      Real.sqrt (∑ t,∑ i,‖sameSiteRead U⁻¹ s p q K (t,i)‖^2)=
+        cLength (sameSiteRead U⁻¹ s p q K) := by
+    rw [cLength,cMass,Fintype.sum_prod_type]
+  simp_rw [e]
+  exact ⟨fun h s p q => (same_site_le _ K s p q).trans h,pair_at_zero_le _ K hr⟩
+
+example (hb : k+1≤b) (hc : diagonalStarExponent ν g≤C) (small : ε*R≤1/10) :
+    ∃ (O : S →ₗ[ℂ] (Ph → ℂ)) (Q : S →ₗ[ℂ] S),
+      (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
+      (∀ K Y,IsDiagonalOutput ν g ε O K Y ↔ Y=Q K) ∧
+      ∀ K,Integrable (fun x => ‖O (Q K) x-O (harmonicTensor U K) x‖^2) γ ∧
+        Real.sqrt ((∫ x,‖O (Q K) x-O (harmonicTensor U K) x‖^2 ∂γ)/V)≤
+          R*(ε*pairAtZero U⁻¹ K.val+ε^2*(Real.sqrt (∑ t,‖K.val t‖^2)/Real.sqrt V)) := by
+  obtain ⟨O,_,Q,h,e⟩ := diagonal_star_comparison (n:=n) (M:=M) hν hg he hs hb hc small
+  exact ⟨O,Q,h.grade,h.projection,e⟩
+end
