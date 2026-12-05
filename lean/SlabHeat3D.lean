@@ -147,3 +147,4 @@ import SlabHeat3D.PhysicalQuantizedBound
 import SlabHeat3D.PhysicalProductLimit
 import SlabHeat3D.NativeRecordLimit
 import SlabHeat3D.NativeInnerComparison
+import SlabHeat3D.QuarticAreaIdentity

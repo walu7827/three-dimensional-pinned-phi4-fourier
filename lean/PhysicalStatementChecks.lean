@@ -4957,3 +4957,65 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
   simp only [div_div_eq_mul_div]
   exact periodic_record_limit hν he hs scale hm l q hu
 end
+
+-- R3 (17) and R5 (39)–(42). Check the real frequency, sign and mass,
+-- then put the time-domain site sum back over the area.
+section
+open Filter
+open scoped Topology Real
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+
+example {t : ℝ} (ht : 0<t) :
+    IsProbabilityMeasure ((volume : Measure ℝ).withDensity
+      (fun x => ENNReal.ofReal (t/(2*π)*Real.sinc (t*x/2)^2))) :=
+  record_probability ht
+
+example {t : ℝ} (ht : 0<t) (s : ℝ) :
+    (∫ l : ℝ,Complex.exp (((l/t*s:ℝ):ℂ)*Complex.I) ∂recordFrequency 1)=
+      ((max 0 (1-|s|/t):ℝ):ℂ) := record_fourier_unit ht s
+
+example {δ n t T : ℝ} (hd : 0<δ) (hn : 0<n) (ht : δ*n≤t) (hT : 1≤T) :
+    (∫ l,min 2 (|l/t| *T) ∂recordFrequency 1)≤
+      (20/δ+40)*(T/n*Real.log (2+n)) :=
+  phase_average hd hn ht hT
+
+example {n M : ℕ} [NeZero M] {ν ε t : ℝ} (p : 0<ν) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (ht : 0<t) :
+    let W := hartreeEnergyRoot n M p oneSpring he hs
+    let H := physicalHartree n M p oneSpring he hs
+    Integrable (rawQuarticKernel W H t) (quarticTimes t) ∧
+    rawQuartic W H t=((((n:ℝ)+1)*(M:ℝ)^2:ℝ):ℂ)*
+      (∫ l, (∫ u in (0:ℝ)..t,portPhase (l/t) u*
+        signedContraction (nativeTwoTime W H⁻¹ u) (nativeFace W (l/t))) ∂recordFrequency 1) :=
+  raw_quartic_identity p he hs ht
+
+example {ν δ b A ℓ : ℝ} (p : 0<ν) (hd : 0<δ)
+    (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ) :
+    ∃ C : ℝ,0<C ∧
+    ∀ (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n),
+      Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ) →
+      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
+      ∀ᶠ n : ℕ in atTop,∃ hs : 3*ε n<ν^4,∀ z T : ℝ,0<z → 1≤T → T≤δ*n →
+        let W := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
+        let H := physicalHartree n (m n) p oneSpring (he n) hs
+        RecordIntegrable z (δ*n) (b*n) (recordInner W H) ∧
+        RecordIntegrable z (δ*n) (b*n) (periodicInner ν W T) ∧
+        ‖((ε n^2/(m n:ℝ)^2:ℝ):ℂ)*
+          (∫ t in δ*n..b*n,((z^2*t*Real.exp (-z*t):ℝ):ℂ)*rawQuartic W H t)-
+          ((ε n^2*((n:ℝ)+1):ℝ):ℂ)*recordAverage z (δ*n) (b*n) (periodicInner ν W T)‖≤
+          C*(T^(-(1/6):ℝ)+(T+T^2)*(ε n+Real.sqrt (1/((n:ℝ)+1)))+
+            T/n*Real.log (2+n)) := by
+  obtain ⟨C,hC,h⟩ := quartic_window_error p hd hb ha hl
+  refine ⟨C,hC,?_⟩
+  intro ε m inst he scale aspect
+  filter_upwards [h ε m he scale aspect,eventually_gt_atTop (0:ℕ)] with n hn hn'
+  obtain ⟨hs,g⟩ := hn
+  refine ⟨hs,?_⟩
+  intro z T hz hT ht
+  have c := g z T hz hT ht
+  dsimp only at c
+  rw [←quartic_area_identity p (he n) hs
+    (mul_pos hd (show (0:ℝ)<n by exact_mod_cast hn'))
+    (mul_le_mul_of_nonneg_right hb (Nat.cast_nonneg n)) z] at c
+  exact c
+end

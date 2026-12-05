@@ -1786,3 +1786,29 @@ $$
 这里 $0\le U\le t\le Bn$。对右侧目标中的周期协方差，已将上轮的共同算子界前提消去。[周期板记录替换](SlabHeat3D/PeriodicRecordLimit.lean)给固定 $u,\lambda,\tau$ 下先取尺寸上极限、再撤去端面多项式逼近的误差为零。此处 $\xi_n=\lambda\epsilon_n^2/\tau$。
 
 **边界。** 下一步按 [R3 (17)](../ROUND3_RECEIVER_PAIR.md#L30-L36) 做实频率平均，再接 $z^2t e^{-zt}dt$ 及 $\epsilon^2N$。尚未得到 (42) 的对数误差和总误差，仍须从原配对得到完整 (40)，支付 (37)–(38) 的二次项。(52) 的局部平移不变极限和 (43) 未闭合。
+
+## R5 同频换序与四次项的外层误差
+
+①中，[R5 (40)–(42)](../ROUND5_SIGNED_PAIR.md#L30-L89) 要在两条长记录上使用同一实频率，只替换内部短时协方差。本步从 [R1 (4)](../ROUND1_CROSSING.md#L39-L69) 前两项写成矩阵后的三时间积分开始。后续 [R6 (52)](../ROUND6_FIRST_COLLISION.md#L101-L109) 调用截断后的周期表达式。
+
+**实线三角窗。** [R3 (17)](../ROUND3_RECEIVER_PAIR.md#L30-L36) 中 $t>0$。[分段积分](SlabHeat3D/TentTransform.lean)和 [Fourier 反演](SlabHeat3D/TentInversion.lean)给出[概率测度与缩放](SlabHeat3D/RecordFourier.lean)
+$$
+ d\mu_t(x)=\frac{t}{2\pi}\operatorname{sinc}^2(tx/2)\,dx,\qquad
+ (1-|s|/t)_+=\int e^{i\lambda s/t}\,d\mu_1(\lambda).
+$$
+这里 $\operatorname{sinc}(0)=1$。反演保留实线上的 $2\pi$ 和相位正号。
+
+**从三时间积分到 (40)。** [两项格点和](SlabHeat3D/MixedRecord.lean)保留系数 6 和 18。左、右矩阵取 [瞬时端面矩阵](SlabHeat3D/RecordLegIntegral.lean)在不同时间 $a,b$ 的值，右侧乘 $\Theta$ 后作普通转置。令 $R(t)$ 为该格点和乘三角窗后在 $0<u\le t$、$a,b>0$ 上的积分，即 [rawQuartic](SlabHeat3D/QuarticAreaIdentity.lean)。内部矩阵是 $E(u)\Sigma$。由逐板稳定性得到两条记录逐元绝对可积，内部在紧区间连续。[换序](SlabHeat3D/QuarticTimeIdentity.lean)将 $s=u+a+b$ 的相位分配到三段。两条长记录同时成为 $F_n(\lambda/t)$，内部仍有 $e^{i\lambda u/t}$。没有复共轭，也没有独立抽取两个频率。
+
+令 $D=M^2$、$N=n+1$、$V=ND$。由 `raw_quartic_identity`，$R(t)/V$ 正好等于 (40) 中先对 $u$ 再对 $\lambda$ 积分的值。`quartic_area_identity` 给出在 $[\delta n,Bn]$ 上乘 $z^2t e^{-zt}$ 积分后，左侧原因子 $\epsilon^2/D$ 对应右侧 $\epsilon^2 N$。
+
+**代入 (42)。** 在更换内部传播之前，按原协方差的 (41) 控制去相位费用。[频率平均](SlabHeat3D/PhaseAverage.lean)用 $|\lambda|=n$ 分开两段，中心按 $U|\lambda|/t$ 积分，尾部按 2 积分，得到 $O_\delta((U/n)\log(2+n))$。再用短时周期比较和[记录时长权重](SlabHeat3D/RecordWeight.lean)总质量至多一。[外层估计](SlabHeat3D/QuarticWindowError.lean)分别验证原式与替换式的可积性，并在选取允许序列之前给出常数。对 $n\epsilon^2\to\ell>0$、最终 $n\le A M$，充分大尺寸、$z>0$、$1\le U\le\delta n$，记 (42) 右侧周期主项为 $P_{n,U}$，则
+$$
+ \left|\frac{\epsilon^2}{D}\int_{\delta n}^{Bn}
+ z^2 t e^{-zt}R(t)\,dt-P_{n,U}\right|
+ \le C\left[U^{-1/6}+(U+U^2)(\epsilon+N^{-1/2})
+             +\frac U n\log(2+n)\right].
+$$
+[独立命题检查](PhysicalStatementChecks.lean)从面积归一化左端直接核对该式。端面记录始终使用原板。
+
+**还缺的接合。** 从原 $H_{H,P^H}$ 出发，仍要在平稳 OU 下识别 $Y_{ai}=\partial_{p_i} f_a$、两时协方差及全部 Wick 配对，核对原单纯形和 $y=zt$ 换元。另须按 [R5 (37)–(38)](../ROUND5_SIGNED_PAIR.md#L14-L28) 对第三项做两次分部积分和记录时长平均。上述误差不含该项的 $O(n^{-1})$。完整 (42)、(52) 的局部求和和撤去逼近仍待验证。
