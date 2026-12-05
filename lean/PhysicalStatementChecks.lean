@@ -3237,3 +3237,75 @@ example (hb : k+1≤b) (hc : diagonalStarExponent ν g≤C) (small : ε*R≤1/10
   obtain ⟨O,_,Q,h,e⟩ := diagonal_star_comparison (n:=n) (M:=M) hν hg he hs hb hc small
   exact ⟨O,Q,h.grade,h.projection,e⟩
 end
+
+section
+-- R20 §2 and (176). Expand the norm, coefficient of the rise,
+-- reversal, factorial ratio, and the exact lower observable.
+open scoped ComplexConjugate
+open Finset
+variable {n M k b : ℕ} [NeZero M] {ν g ε C : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "Ph" => Phase n M
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "γ" => gibbs n M ν g ε
+local notation "V" => slabVolume n M
+local notation "S" => symmetricTensors J (k+1)
+local notation "T" => symmetricTensors J (k+3)
+local notation "R" => Real.exp (C*((b:ℝ)+1)^4)
+
+example (K : S) {f : Ph → ℂ} (hf : IsGibbsGrade U γ K.val f) :
+    IsGibbsGrade U γ (fun t =>
+      ((∏ j,Sum.elim (fun _ => (1:ℝ)) (fun _ => -1) (t j):ℝ):ℂ)*K.val t)
+      (fun x => f (x.1,-x.2)) ∧ ∀ x,f (-x)=(-1:ℂ)^(k+1)*f x :=
+  ⟨reverse_grade hf,grade_global_sign hν hg he hf⟩
+
+example (hn : 0<n) (H : S) (K : T) {a f u : Ph → ℂ}
+    (ha : IsGibbsGrade U γ H.val a) (hf : IsGibbsGrade U γ K.val f)
+    (hu : IsGibbsGrade U γ (complexRaise U⁻¹ (reverseTensor H).val) u) :
+    (∫ x,conj (a x)*equilibriumAction ν g ε f x ∂γ)=
+      (ε:ℂ)*(∫ x,conj (u x)*f (x.1,-x.2) ∂γ) :=
+  descent_reversed_pair hν hg he hn U⁻¹ (physical_energy_root_inverse hν hg he hs).1 ha hf hu
+
+example (H : S) (K : T) :
+    ((k+3).factorial:ℂ)*(∑ t,conj (complexRaise U⁻¹ (reverseTensor H).val t)*
+      (reverseTensor K).val t)=
+    ((k+1).factorial:ℂ)*(∑ t,conj (H.val t)*(leadingReturn U⁻¹ K).val t) := by
+  have e := factorial_return_pair U⁻¹ (reverseTensor H) (reverseTensor K)
+  rw [reverse_test_pair] at e
+  exact e
+
+example (hn : 0<n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ] S} {Q : S →ₗ[ℂ] S}
+    {P : T →ₗ[ℂ] (Ph → ℂ)} {F : T ≃ₗ[ℂ] T} {W : T →ₗ[ℂ] T}
+    (lo : DiagonalGradeEstimate U ν g ε r O E Q)
+    (hi : DiagonalGradeEstimate U ν g ε r P F W) (K : T)
+    {u : Ph → ℂ} (hu : IsGibbsGrade U γ (complexRaise U⁻¹ K.val) u) :
+    equilibriumAction ν g ε (P K)=(ε:ℂ) • u+P (W K)+
+      O (E.symm ((ε:ℂ) • reverseTensor (weightedReturn U⁻¹ (F (reverseTensor K))))) := by
+  have e := true_grade_return hν hg he hn U⁻¹ (physical_energy_root_inverse hν hg he hs).1 lo hi K hu
+  unfold afterDiagonal trueReturn at e
+  rw [←e]; abel
+
+example (hn : 0<n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ] S} {Q : S →ₗ[ℂ] S}
+    (h : DiagonalGradeEstimate U ν g ε r O E Q) (K : S) (bottom : k+1≤2)
+    {u : Ph → ℂ} (hu : IsGibbsGrade U γ (complexRaise U⁻¹ K.val) u) :
+    equilibriumAction ν g ε (O K)=(ε:ℂ) • u+O (Q K) := by
+  have e := bottom_grades hν hg he hn U⁻¹ (physical_energy_root_inverse hν hg he hs).1
+    h.grade ((h.projection K _).mpr rfl) hu bottom
+  unfold afterDiagonal at e
+  rw [sub_eq_zero,sub_eq_iff_eq_add] at e
+  exact e.trans (add_comm _ _)
+
+example (hn : 0<n) (hb : k+1≤b) (hc : fullGradeExponent ν g≤C) (small : ε*R≤1/10) :
+    ∃ O : S →ₗ[ℂ] (Ph → ℂ), (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
+      ∀ K : S, ∃ u : Ph → ℂ,IsGibbsGrade U γ (complexRaise U⁻¹ K.val) u ∧
+        Integrable (fun x => ‖equilibriumAction ν g ε (O K) x-
+          O (harmonicTensor U K) x-(ε:ℂ)*u x‖^2) γ ∧
+        Real.sqrt ((∫ x,‖equilibriumAction ν g ε (O K) x-
+          O (harmonicTensor U K) x-(ε:ℂ)*u x‖^2 ∂γ)/V)≤
+          R*(ε*pairAtZero U⁻¹ K.val+ε^2*(Real.sqrt (∑ t,‖K.val t‖^2)/Real.sqrt V)) := by
+  obtain ⟨O,_,_,h,t⟩ := full_grade_comparison (n:=n) (M:=M) hν hg he hs hn hb hc small
+  refine ⟨O,h.grade,fun K => ?_⟩
+  obtain ⟨u,p,i,e⟩ := (t K).exists
+  exact ⟨u,p,i,e⟩
+end

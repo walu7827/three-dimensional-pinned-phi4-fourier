@@ -2,13 +2,13 @@
 
 **六阶段进度见[逐行总图](PROOF_MAP.md)。本轮只推进①。** ①和④部分验证，②、③、⑤与⑥.1至⑥.6的目标结论仍待形式化，⑥.7累计漂移开放。后续每轮按[项目指令](AGENTS.md)逐行报告。
 
-①按[R21 第二节的增长阶证明](GROWING_CUMULANTS.md)推进。本轮完成 [R20 (175) 第二行](SlabHeat3D/DiagonalDriftSecondLine.lean)和 [(176) 的对角部分](SlabHeat3D/DiagonalStarComparison.lean)。真实 Gram 逆与零时刻同点两腿读取均保留原统一次数预算。下一步按原文接合反演、三个正交阶的分解和升降阶项。完整 (176)、增长阶尾和穿越极限仍待完成。
+①按[R21 第二节的增长阶证明](GROWING_CUMULANTS.md)推进。本轮完成 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。在原小量条件下，所有正阶输入直至最高次数均适用。动量反演、三个正交阶、精确升阶和真实下降项已接合。还须核对空间镜像，按 R20 (177)、R21 (183) 处理带额外时间的两腿读取，再接增长阶尾和穿越极限。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
-[真实分阶坐标与下降范数](SLOT_GRAM_RETURN.md)给出每阶唯一的对称系数、动量腿精确递推和纯动量输入下降为零。一般输入的下降强界仍依赖静态比较。
+[真实分阶坐标与下降范数](SLOT_GRAM_RETURN.md)给出每阶唯一的对称系数、动量腿精确递推和纯动量输入下降为零。一般输入在 R21 范围内的下降强界见[真实下降项](SlabHeat3D/ReturnStarComparison.lean)。
 
-[能量张量与真实分阶](ENERGY_SLOT_TOWER.md)已将复系数三角系统接入 R24 (221)，给出任意阶升阶的尺寸一致系数界和下降项的精确度量误差。证明复用[有限层物理恒等式](GRADED_TOWER.md)、[真实加权源](WEIGHTED_SOURCE.md)与[生成元分部](GENERATOR_PARTS.md)。R20 (176) 的真实范数估计、指定同阶传播和增长阶尾仍开放。
+[能量张量与真实分阶](ENERGY_SLOT_TOWER.md)已将复系数三角系统接入 R24 (221)，给出任意阶升阶的尺寸一致系数界和下降项的精确度量误差。证明复用[有限层物理恒等式](GRADED_TOWER.md)、[真实加权源](WEIGHTED_SOURCE.md)与[生成元分部](GENERATOR_PARTS.md)。R20 (176) 的真实范数估计已验证。指定同阶传播和增长阶尾仍开放。
 
 ## 持续目标与工作要求
 

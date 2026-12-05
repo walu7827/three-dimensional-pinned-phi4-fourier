@@ -6,6 +6,8 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
+**当前边界。** 已按上述预算验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。下文末节给出反演、升降阶、指数预算及剩余依赖。带额外时间的 (177)、(183) 与穿越极限仍待完成。
+
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
 [R7 第二节](../ROUND7_STATIC_GIBBS.md#L29-L49) 固定自洽的 $c$，令
@@ -726,9 +728,91 @@ $$
  \le R\big(\epsilon p_2(K;0)+\epsilon^2 |K|_V\big).
 $$
 
-**第 4 步仍缺什么。** 按 [R20 原文](../ROUND20_TRUE_ENDPOINT.md#L37-L66)，
-还须把真实分阶与动量反演、镜像及整体奇偶性接合，证明生成元只留 $j+2,j,j-2$。
-需在同一坐标中识别最高项给出的精确升阶 $\epsilon\mathsf R_j$。
-下降项须从真实伴随导出，保留两侧 $\Theta$、$j!/(j-2)!$ 和 Gram 误差，
-再由两腿界控制三条同点位置读取，才得到完整 (176)。
-之后仍须代入增长阶动力学、控制尾项并证明①的穿越极限。
+## R20 (176) 完整估计
+
+[FullGradeComparison.lean](SlabHeat3D/FullGradeComparison.lean) 的
+`full_grade_comparison` 对原三维板 $n>0$、上述参数和任意复对称 $K$ 给出
+$$
+ \|L O_j K-O_j\mathsf C_j K-\epsilon O_{j+2}\mathsf R_j K\|_*
+ \le e^{C(J+1)^4}\big(\epsilon p_2(K;0)+\epsilon^2 |K|_V\big).
+$$
+这里 $1\le j\le J$，$\epsilon e^{C(J+1)^4}\le1/10$。
+$O_j,M_j,\mathsf L_{jj}$ 同时满足上面的 (173)–(175)。
+上阶函数由最高系数 $\mathsf R_j K$ 和对所有低阶的真实正交性唯一确定。
+结论含平方可积性，星范数为原 Gibbs 平方积分除以 $V$ 后开根。
+即使 $j=J$ 也只需到 $J$ 的小量条件。以下按
+[R20 第二节](../ROUND20_TRUE_ENDPOINT.md#L35-L66)及
+[R21 第二节第 4 步](../ROUND21_MACRO_DENSITY.md#L46)说明。
+
+### 真实反演、奇偶性与精确升阶
+
+1. [动量反演](SlabHeat3D/GradeReversal.lean)在能量坐标中对每条动量腿乘 $-1$。
+   记其张量幂为 $T_j$。测度不变，低阶测试空间在反演下封闭，最高项变为 $T_j K$。
+   由唯一性，$(O_j K)\circ\Theta=O_j(T_j K)$。
+   [复配对](SlabHeat3D/ReversedGenerator.lean)将已有实生成元伴随逐分量接到原 Gibbs 积分，
+   得 $\langle a,Lf\rangle_\mu=\langle L(a\circ\Theta),f\circ\Theta\rangle_\mu$。
+   此处 $n>0$ 来自原板时间反演恒等式。
+
+2. [实投影](SlabHeat3D/RealGradeParity.lean)消去同奇偶的低阶测试，
+   原 Gibbs 整体取负不变消去异奇偶测试。
+   [复系数识别](SlabHeat3D/AllParityGrades.lean)和[分量换算](SlabHeat3D/GradeParts.lean)
+   得到与 (173) 逐点相同的 $O_j$，整体取负时乘 $(-1)^j$。
+   当 $j\ge2$ 时，去掉最高齐次项后次数至多 $j-2$。一次时最高项就是全部。
+   这个有限维识别也给出上阶函数的存在性，无需上阶的定量逆界。
+
+3. [原生成元最高项](SlabHeat3D/ExactGradeRise.lean)使用已有的
+   [三位置替换](SlabHeat3D/EnergyInsertion.lean)，保留负号、所有可升阶标签和对称平均。
+   因此 [精确升阶](SlabHeat3D/GibbsRise.lean)给出
+   $L O_j K-\epsilon O_{j+2}\mathsf R_j K$ 的次数至多 $j$，奇偶与 $j$ 相同。
+
+4. [有限多项式分解](SlabHeat3D/PhaseTopSplit.lean)用能量坐标对称单项式取出最高项。
+   [消去整个正交阶](SlabHeat3D/StripOrthogonalGrade.lean)只用真实 Gibbs 的正密度。
+   [扣除对角投影](SlabHeat3D/AfterDiagonal.lean)后，第 $j$ 阶由投影定义消失，
+   第 $j-1$ 阶由奇偶性消失。[更低阶测试](SlabHeat3D/DeepGradeTests.lean)经真实伴随至多升二阶，
+   故严格低于 $j-2$ 的全部测试也消失。
+   [三个正交阶](SlabHeat3D/ThreeGibbsGrades.lean)的分解是原相空间上的逐点等式。
+   当 $j=1,2$ 时下降项为零，常数测试使用 $L^*1=0$。全程只在有限多项式空间内分解。
+
+### 真实下降项及二阶误差
+
+设 $j\ge3$，$d=j-2$。把阶乘比写进
+$A_d=(j!/d!)\mathsf R_d^*$，其中星号使用系数空间的普通 HS 内积。
+[阶乘换算](SlabHeat3D/FactorialReturn.lean)逐实虚分量接到三位置收缩的伴随。
+以 $O_d H$ 测试下降项 $O_d D$ 得
+$$
+ d!\langle H,M_d D\rangle
+ =\epsilon j!\langle \mathsf R_d T_d H,M_j T_j K\rangle .
+$$
+因而[精确系数](SlabHeat3D/TrueGradeReturn.lean)为
+$$
+ D=\epsilon M_d^{-1} T_d A_d M_j T_j K,\qquad Z=T_d A_d T_j K .
+$$
+这一步保留了两个真实度量。取 $B_j=j(j-1)(j-2)/\nu$、$P=1+1/\nu$。
+
+- [指定两腿](SlabHeat3D/FrontPairRead.lean)通过标签置换恢复原对称输入。
+  [三位置收缩](SlabHeat3D/ThreePositionBound.lean)调用第三行的平方界及送回动量行的对称平均。
+  [反演下的读取](SlabHeat3D/ReversedPositionRead.lean)只给剩余腿乘符号，保留完整平方和。
+  [两腿算子界](SlabHeat3D/PositionReadBound.lean)用张量积矩阵的同行限制。
+  [主项](SlabHeat3D/ReturnLeading.lean)因此满足
+  $|Z|_V\le B_j p_2(K;0)$ 和 $\|T_d A_d\|\le B_j P^2$。
+- 在 [下降展开](SlabHeat3D/ReturnExpansion.lean) 中，
+  $M_d(D-\epsilon Z)=\epsilon[T_d A_d(M_j-I)T_j K-(M_d-I)Z]$。
+  由同一个 (173) 及逆范数界，令 $r=e^{c_d(J+1)^4}$，这里 $c_d$ 沿用上节的对角指数常数，
+  得 $|D-\epsilon Z|_V\le4 B_j P^2 r\epsilon^2 |K|_V$。
+  这验证了原文在 (176) 前保留两侧反演的下降主项及整个二阶误差。
+
+### 回到原式
+
+[统一预算](SlabHeat3D/FullGradeBudget.lean)在对角星范数指数上加 $4P^3$，
+吸收 $B_j$、两个度量误差和 $\sqrt{2d!}$。
+[下降的真实范数](SlabHeat3D/ReturnStarComparison.lean)遂满足与对角项相同形式的界。
+[两部分求和](SlabHeat3D/GibbsSumPower.lean)再在指数常数上加一，得到上面的完整 (176)。
+[物理命题核对](PhysicalStatementChecks.lean)展开反演、阶乘、真实分解、最低两阶边界及原归一。
+这些估计对任意允许的最高次数成立，代入随尺寸增长的具体 $J(n)$ 仍须验证相应小量条件。
+
+**尚缺的接合。** R20 第一节另述的空间镜像相容性仍待验证。
+[R20 (177)](../ROUND20_TRUE_ENDPOINT.md#L69-L98) 与
+[R21 (183)](../ROUND21_MACRO_DENSITY.md#L50-L65) 需要剩余时间内全部 $h$ 的 $p_2(Y_l;h)$。
+两条标记腿都来自旧层时要把读取延长到 $t+h$，还要保留新三腿用于 (167) 的时间平方估计。
+当前 (176) 仅在生成元误差中使用 $p_2(K;0)$。
+后续须按层累计常数，接入实际选层、真实末端、增长阶尾与穿越极限。
