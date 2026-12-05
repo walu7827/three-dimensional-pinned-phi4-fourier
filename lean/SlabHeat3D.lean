@@ -201,3 +201,4 @@ import SlabHeat3D.TrueForceRays
 import SlabHeat3D.FrequencyPhysicalProjection
 import SlabHeat3D.PhysicalWeightedReturn
 import SlabHeat3D.PhysicalResponseReturn
+import SlabHeat3D.PhysicalForwardReturn

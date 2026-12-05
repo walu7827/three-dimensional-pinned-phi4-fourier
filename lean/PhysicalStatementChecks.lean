@@ -7851,3 +7851,70 @@ example (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
   packet_response_return p he scale hl hr aspect hb g hg f hf cp sp
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+open scoped ContDiff
+set_option maxHeartbeats 2000000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+-- (113) and the original wave operator, including all reflected legs.
+example (p : 0<ν) (f : C(PacketPoint,ℂ)) {a : ℝ} (ha : 0≤a) :
+    let ray := fun x : PacketPoint =>
+      let k := normalAngle x.2.1
+      let d := limitingNormalMass ν x.2.2.1 x.2.2.2
+      let j := endpointLeg d x.1 true k a
+      ((wallReflectivity d k ^ j : ℝ):ℂ)*
+        f (rayEndpoint d x.1 a true k j x.2.2.1 x.2.2.2)
+    (⇑(forwardClass ν f a) =ᵐ[cellLaw.prod waveLaw] ray) ∧
+      ∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => ray (X,k)) 2 waveLaw,
+        (fun k => jointCollision p (forwardClass ν f a) (X,k)) =ᵐ[waveLaw]
+          ⇑(bareCollisionOperator ν p (u.toLp _)) :=
+  ⟨forward_class_ae p f ha,forward_collision_slice p f ha⟩
+
+example (p : 0<ν) (hb : 0≤B) (η : ℝ) (f : C(PacketPoint,ℂ)) (z : JointH)
+    (hz : ∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => reflectedBulkSymbol ν B η f (X,k)) 2 waveLaw,
+      (fun k => z (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (u.toLp _))) :
+    z=∫ a in Ioc 0 B,portPhase η a • jointCollision p (forwardClass ν f a) :=
+  forward_collision_fourier p hb η f hz
+
+-- The exchange is bilinear, including for complex symbols.
+example (p : 0<ν) (g h : JointH) :
+    (∫ x,jointCollision p g x*h x ∂cellLaw.prod waveLaw)=
+      (∫ x,g x*jointCollision p h x ∂cellLaw.prod waveLaw) :=
+  joint_collision_exchange p g h
+
+-- Check the full weak test up to the transport adjoint in (116).
+variable (p : 0<ν) (he : ∀ n,0≤ε n)
+local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+
+example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
+    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+        let u := wrappedWindow g n
+        let h := responseVector (M:=m n) p (he n) s hn hl hu
+        let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s u
+        let W := U₀ n s
+        let A := fun η : ℝ => bulkHessian W (packetHessian u f) B (η/n)
+        let D := fun η => duhamelForce W (c₀ n s) (B*n) (η/n) (fourthWick W (A η))-
+          fourthWick W (fullReturnHessian W (A η) (B*n) (η/n))
+        let high := fun η => β η*((∫ x,oscillatorySource ν 1 (ε n) (B*n) (η/n) x*
+          D η (momentumReverse x) ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ))
+        let left := fun t => ψ t*(((∫ x,f x*h t x ∂cellLaw.prod waveLaw)-
+          zeroCollisionPair ν ℓ t f)+(∫ w in Ioc 0 t,∫ x,
+            forwardClass ν f (w/ℓ) x*jointCollision p (h (t-w)) x ∂cellLaw.prod waveLaw))
+        IsSlabResponse W ν (ε n) ℓ u h v ∧
+        (∀ η,ReturnProjection W (c₀ n s) (A η) (B*n) (η/n)) ∧ Integrable high ∧
+        IntegrableOn left (Ioc 0 (ℓ*B)) ∧
+        dist (∫ t in Ioc 0 (ℓ*B),left t) ((ε n:ℂ)^2*n*(∫ η,high η))<r :=
+  packet_forward_return p he scale hl hr aspect hb g hg f hf cp sp
+
+end

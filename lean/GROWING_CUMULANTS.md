@@ -3008,4 +3008,32 @@ $$
  =\int_0^B da\int_0^{\ell B}\psi(\ell a+b)(Y(a),h_n(b))_X\,db .
 $$
 
-**仍缺的接合。** 这里的 $Y$ 尚须按 (113) 取成 $A_3 V_0(\ell a)g$，并在联合空间证明 $z_\eta^Y$ 就是已代回的逐位置碰撞符号。还须限制到 R13 的镜像奇、横向反射偶测试空间，移槽并用 $\epsilon_n^2 n/\ell\to1$ 和 (107) 接 $\mathcal K h_n$。端面按 [R12 §6 第三项](../ROUND12_TRUE_QUADRATIC.md#L130-L144)处理移动权、撞击测度和三角核，接带 $\ell$ 的 $p$。两条弱方程与后面的真实高阶返回估计仍待证。
+**当时余项。** 这里的 $Y$ 尚须按 (113) 取成 $A_3 V_0(\ell a)g$，并在联合空间证明 $z_\eta^Y$ 就是已代回的逐位置碰撞符号。还须限制到 R13 的镜像奇、横向反射偶测试空间，移槽并用 $\epsilon_n^2 n/\ell\to1$ 和 (107) 接 $\mathcal K h_n$。端面按 [R12 §6 第三项](../ROUND12_TRUE_QUADRATIC.md#L130-L144)处理移动权、撞击测度和三角核，接带 $\ell$ 的 $p$。两条弱方程与后面的真实高阶返回估计仍待证。
+
+## R13 原反射射线代入弱方程
+
+① 本轮直接调用 [R13 (113)](../ROUND13_WEAK_TRANSPORT.md#L52-L59)、[R12 (107)](../ROUND12_TRUE_QUADRATIC.md#L116-L121) 和 [R13 (116) 下方的计算](../ROUND13_WEAK_TRANSPORT.md#L104-L124)。沿用上轮的真实 $h_n$。以下用 $V_0$ 记原文给出的正向终点公式。它与齐次反射输运的伴随关系仍须验证。
+
+**逐位置作用。** [截面可测性](SlabHeat3D/RaySections.lean)和 [Fubini 等距同构](SlabHeat3D/WaveSlices.lean)把联合空间精确写成
+$$
+ L^2(dX\,dk)\simeq L^2(dX;L^2(dk)).
+$$
+对可积平方的联合代表，几乎处处的截面属于波数空间。到稠密列的距离平方由截面积分给出可测性。满射性由位置指示函数乘波数向量、加法和闭值域得到。[联合算子](SlabHeat3D/JointCollision.lean)在此同构下逐位置使用原来的有界碰撞算子。已证其取值与 (115) 留下的逐位置条件等价。[共振双线性形式的对称性](SlabHeat3D/JointCollisionPair.lean)给出 $(A_3 f,y)_X=(f,A_3 y)_X$，没有额外共轭。
+
+**(113) 的代入。** [正向射线](SlabHeat3D/ForwardRay.lean)用可测法向角代表、原撞墙次数 $j$、末端位置和反射后的波数读取 $g$，乘能量权 $R^j$。恰好撞墙时沿用出射段约定。[联合可积性](SlabHeat3D/ForwardClass.lean)由非掠射满测集上的统一界给出。[对联合测试换序](SlabHeat3D/RaySectionIntegral.lean)后，原矩阵极限的频率符号在联合空间等于 (113) 的 Bochner 积分。于是[原逐位置碰撞读数](SlabHeat3D/ForwardCollision.lean)满足
+$$
+ z_\eta=\int_0^B e^{i\eta a} A_3 V_0(\ell a)g\,da .
+$$
+该等式对每个频率成立，故[上轮双时间核](SlabHeat3D/ForwardPacketKernel.lean)现已用于实际输入。
+
+**时间和外系数。** [换元](SlabHeat3D/PacketTimeScale.lean)取 $w=\ell a$。由 (107)，$\sup_{0\le b\le\ell B}\|h_n(b)\|_2\le C_{\nu,\ell}\sqrt{\ell B}$。结合 $\psi$ 的紧区间界和 $A_3 V_0(\ell a)g$ 的时间可积性，原双积分在尺寸上一致有界。因此[将 $\epsilon_n^2 n$ 换成 $\ell$](SlabHeat3D/PacketTimeLimit.lean)只引入趋零误差。保留 $dX\,dk$。移过 $A_3$ 后，按 $t=w+b$ [核对可积性](SlabHeat3D/PacketLagPair.lean)并[交换时间积分](SlabHeat3D/PacketLagChange.lean)。两个多出的三角区域分别由 $h_n(0)=0$ 和 $\psi$ 的支撑消去。[合并原测试](SlabHeat3D/ForwardLagRead.lean)后得到
+$$
+ \int_0^{\ell B}\psi(t)\left[
+ (g,h_n(t)-h_0(t))_X+
+ \int_0^t (V_0(w)g,A_3 h_n(t-w))_X\,dw
+ \right]dt
+ =\epsilon_n^2 n\int\beta_\psi(\eta)\mathcal R_n(F_g;\eta)\,d\eta+o(1).
+$$
+[机器命题](SlabHeat3D/PhysicalForwardReturn.lean)保留原窗、尺度和横向尺寸条件。对固定测试及任意正容差，沿允许序列最终误差小于该容差。右侧保留 (110) 的四、六次投影、动量反演、真实源与体积除数。[独立检查](PhysicalStatementChecks.lean)展开了这些读数和时间积分。
+
+**未付步骤。** 上式仍把正向传播放在测试槽。须证明它是 [R1 原齐次反射输运](../ROUND1_CROSSING.md#L154-L155)的伴随，核对 [R13 指定的对称闭子空间](../ROUND13_WEAK_TRANSPORT.md#L29)和响应投影，再把时间积分写成 $\mathcal K h_n$。尚未证明 (116) 的完整算子形式、(117) 的端面核或高阶返回消失。
