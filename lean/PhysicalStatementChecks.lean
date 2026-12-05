@@ -6012,3 +6012,67 @@ example (w : Fin (n+1) → ℂ) (g : PacketPoint → ℂ) {t : ℝ} (ht : 0≤t)
       (slabVolume n M:ℂ) := by
   exact physical_source_duhamel hν he hs hn (Q:=packetTest V w g) (.inr ⟨w,g,rfl⟩) ht
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped Real Topology Interval ContDiff SchwartzMap
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1500000
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
+  (hs : 3*ε<ν^4) (hn : 0<n)
+local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "H" => harmonicTransition W
+local notation "B" => hartreePerturbation C
+local notation "Ph" => Phase n M
+
+-- R13 (110)–(112). Expand F, D_F and S_eta on their original time domains.
+example {ℓ L : ℝ} (hl : 0<ℓ) (hL : 0≤L) {ψ : ℝ → ℂ}
+    (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*L))
+    (u : Fin (n+1) → ℂ) (g : PacketPoint → ℂ) :
+    ∃ b : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,b η*portPhase η a)=sourceTimeTest ℓ L ψ a) ∧
+    let Q := packetTest W u g
+    let F := fun (η : ℝ) (x : Ph) => (n:ℂ)⁻¹*∫ s in Ioc 0 (L*n),portPhase (η/n) s*H s Q x
+    let D := fun (η : ℝ) (x : Ph) =>
+      ∫ u in Ioc 0 (L*n),portPhase (η/n) u*B (H u (B (F η))) x
+    let S := fun (η : ℝ) (x : Ph) =>
+      ∫ v in Ioc 0 (L*n),(trueSource ν 1 ε v x:ℂ)*portPhase (η/n) v
+    let r := fun η => b η*((ε:ℂ)*(∫ u in 0..L*n,portPhase (η/n) u*
+      harmonicSourcePair ν ε W (B (F η)) u)+(ε:ℂ)^2*
+        ((∫ x,S η x*D η (momentumReverse x) ∂gibbs n M ν 1 ε)/(slabVolume n M:ℂ)))
+    Integrable r ∧ (∫ t in Ioi 0,sourceTimeTest ℓ L ψ (t/n)*
+      (preparedSourcePair ν ε Q t-harmonicSourcePair ν ε W Q t))=(n:ℂ)*∫ η,r η := by
+  obtain ⟨b,q⟩ := source_weight_exists hl cp sp
+  have a := fun t p => (q t p).1
+  refine ⟨b,a,?_⟩
+  intro Q F
+  have e : F=fun η => energyAppellTensor W (referenceGibbs W)
+      (halfSlots (bulkHessian W (packetHessian u g) L (η/n))) :=
+    funext fun η => funext fun x => (harmonic_bulk_input hν (zero_le_one : (0:ℝ)≤1) he hs (packetHessian u g) L η x).2
+  rw [e]
+  exact packet_source_frequency hν he hs hn hl hL cp sp b a u g
+
+example (z : ℝ) {δ L : ℝ} (hd : 0<δ) (h : δ≤L) {b : ℝ → ℂ} (ib : Integrable b)
+    (inv : ∀ a,0≤a → (∫ η,b η*portPhase η a)=
+      ∫ r in δ..L,(((z*n)^2*r*Real.exp (-(z*n)*r)*max 0 (1-a/r):ℝ):ℂ)) :
+    let Q := fun x : Ph => (sigma x.2:ℂ)
+    let F := fun (η : ℝ) (x : Ph) => ∫ s in Ioi 0,portPhase (η/n) s*H s Q x
+    let D := fun (η : ℝ) (x : Ph) =>
+      ∫ u in Ioc 0 (L*n),portPhase (η/n) u*B (H u (B (F η))) x
+    let S := fun (η : ℝ) (x : Ph) =>
+      ∫ v in Ioc 0 (L*n),(trueSource ν 1 ε v x:ℂ)*portPhase (η/n) v
+    let r := fun η => b η*((ε:ℂ)*(∫ u in 0..L*n,portPhase (η/n) u*
+      harmonicSourcePair ν ε W (B (F η)) u)+(ε:ℂ)^2*
+        ((∫ x,S η x*D η (momentumReverse x) ∂gibbs n M ν 1 ε)/(slabVolume n M:ℂ)))
+    Integrable r ∧ (∫ t in Ioi 0,faceRecordClock n z δ L (t/n)*
+      (preparedSourcePair ν ε Q t-harmonicSourcePair ν ε W Q t))=∫ η,r η := by
+  have a (t : ℝ) (p : 0≤t) : (∫ η,b η*portPhase η t)=faceRecordClock n z δ L t := by
+    rw [inv t p,face_record_clock_tent n z hd h]
+    rfl
+  intro Q F
+  have e : F=fun η => energyAppellTensor W (referenceGibbs W)
+      (halfSlots (faceHessian W (η/n))) :=
+    funext fun η => funext fun x => (harmonic_face_input hν (zero_le_one : (0:ℝ)≤1) he hs η x).2
+  rw [e]
+  exact face_source_frequency hν he hs hn z hd h ib a
+end

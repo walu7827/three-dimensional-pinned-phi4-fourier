@@ -2328,3 +2328,28 @@ Lean 的 truePair 尚未除以体积，故在两项之和外统一除一次。�
 3. [第二次展开](SlabHeat3D/DoubleSourceClock.lean)在剩余时间 $t-s$ 对整个 $BH_sQ$ 应用同一等式。它落在次数至多增加二的空间中，未删去低阶项。先积分连续配对之差，等式包括 $\epsilon=0$。
 
 **仍缺的接合。** 按 [(110)–(112)](../ROUND13_WEAK_TRANSPORT.md#L15-L50) 乘时间权，令 $v=t-s-u$，证明交换积分合法并用反演消去合成时间超出支撑的部分。一般测试的 $F_g$ 含 $1/n$，外因子为 $n$。端面 $F_\partial$ 延至正半轴，外因子为 $1$。两者均须识别真实 $S_\eta$ 和 $D_F$。这一步及后续返回估计仍待机器验证，供 [(116)](../ROUND13_WEAK_TRANSPORT.md#L104-L124) 与净热匹配使用。
+
+## R13 频率配对
+
+①按 [R13 (110)–(112)](../ROUND13_WEAK_TRANSPORT.md#L15-L50) 将上节的逐时恒等式乘 $k(t/n)$ 后积分。取 $T=Bn,\ \xi=\eta/n$。记
+$$
+J_n(F,\eta)=\epsilon\int_0^T e^{i\xi u}[P_u^H BF,\sigma]\,du
++\epsilon^2[D_F,S_\eta],\qquad
+D_F=\int_0^T e^{i\xi u} B P_u^H BF\,du .
+$$
+[sourceFrequencyReturn](SlabHeat3D/PhysicalSourceFrequency.lean) 使用这个完整表达式，末槽为原真实源 $S_\eta=\int_0^T e^{i\xi v}P_v\sigma\,dv$。配对按 R8 除一次 $V=(n+1)M^2$，保留动量反演和复双线性。
+
+**一般测试已证。** [packet_source_frequency](SlabHeat3D/PacketSourceFrequency.lean) 将 (112) 左端精确化为 $n\int\beta_\psi(\eta)J_n(F_g,\eta)\,d\eta$，其中 $F_g$ 含 $1/n$。[weak_source_frequency_tail](SlabHeat3D/WeakSourceFrequency.lean) 先为原 $\psi$ 选取与板尺寸无关的 Schwartz 密度，再在原序列上证明
+$$
+ n\int\beta_\psi(\eta)J_n(F_g,\eta)\,d\eta
+ =\int_0^{\ell B}\psi(b)(g,h_n(b)-h_0(b))_{\mathscr X}\,db+o(1).
+$$
+右边使用上节已经识别的原时间测试。要得到 [(116)](../ROUND13_WEAK_TRANSPORT.md#L104-L124)，还须证明 (114) 消去一次项、(115) 识别低阶返回，并将输运项接回 $\mathcal K h_n$。
+
+**端面仍依赖 (88)。** [faceRecordClock](SlabHeat3D/FaceRecordClock.lean) 在正轴等于原帐篷权积分，已证连续和 $a\ge B$ 时为零。[face_source_frequency](SlabHeat3D/FaceSourceFrequency.lean) 对任一可积且在非负轴反演到该权的 $b_n$，证明 (112) 左端等于 $\int b_n(\eta)J_n(F_\partial,\eta)\,d\eta$。半轴和外因子 $1$ 均已落实。还须按 [R11 (88)](../ROUND11_TWO_TIMES.md#L16-L26) 构造原密度并证明一致三次衰减。另须按 [R1](../ROUND1_CROSSING.md#L34-L40) 核对左端乘 $N$ 等于 $L_{\rm mid}$，供 (117) 使用。
+
+**换元与交换积分的证明。**
+
+1. [两时换元](SlabHeat3D/SourceTimeShear.lean)后再次应用同一公式处理[三时单纯形](SlabHeat3D/SourceTimeSimplex.lean)。权只看 $s+u$ 或 $s+u+v$。[延伸积分区间](SlabHeat3D/SourceTimeBoxes.lean)时，超出 $T$ 的合成时间由该权消去。[原板代入](SlabHeat3D/PhysicalTimeBoxes.lean)使用[非负时钟上的连续性](SlabHeat3D/SourceReturnClocks.lean)。证明中用 $\max(u,0)$ 给出连续延伸，在实际积分域上等于 $u$。
+2. [傅里叶反演](SlabHeat3D/SourceFourierMeasure.lean)与[交换首个时间](SlabHeat3D/SourceBoxFourier.lean)用逐板绝对可积性。[二次系数的有限和](SlabHeat3D/QuadraticBoxRead.lean)将所需乘积测度界归结为首个时间上各系数的可积性及其余紧窗上的连续性。端面依赖已证的正半轴系数可积性。没有在单个频率上删去合成时间超过 $T$ 的部分。
+3. [Wick 系数积分](SlabHeat3D/WickTimeAverage.lean)与[全多项式上的时间积分](SlabHeat3D/HarmonicTimeAverage.lean)保留第二次力作用后的所有次数。[原源配对](SlabHeat3D/SourceFrequencyBrackets.lean)先把 $v$ 积入 $S_\eta$，再把 $u$ 积入 $D_F$。[合并两项](SlabHeat3D/SourceFrequencySum.lean)时保留加权频率可积性。这里的逐板界尚不足以直接取尺寸极限。
