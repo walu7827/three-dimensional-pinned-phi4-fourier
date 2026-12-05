@@ -3521,3 +3521,73 @@ example (R : ℕ → ℝ) (w : ℝ → ℂ) (K : ComplexSlots J 2) :
       F (energyAppellTensor U γ (complexRaise U⁻¹
         (layerIntegral U (R 0) (fun t => w t*portPhase ξ t) (complexRaise U⁻¹ K)))) := rfl
 end
+
+section
+open Filter Finset Asymptotics
+open scoped Topology
+
+-- Paper k = windowCount n + 1. Both sides of the first crossing matter.
+example (n : ℕ) :
+    (3/2:ℝ)*Real.log n≤∑ i ∈ Finset.range (windowCount n),2*(7/5:ℝ)^i := window_reaches n
+
+example {n j : ℕ} (h : j<windowCount n) :
+    (∑ i ∈ Finset.range j,2*(7/5:ℝ)^i)<(3/2:ℝ)*Real.log n := window_minimal h
+
+example (B : ℝ) {n i : ℕ} (hn : 0<n) (hi : i<windowCount n) :
+    Real.exp (-2)*(n:ℝ)^((2:ℝ)/5)≤n*Real.exp (-2*(7/5:ℝ)^i) := by
+  rw [neg_mul]
+  exact growing_duration_lower B hn hi
+
+example : (fun n : ℕ => (windowCount n:ℝ)+1) =O[atTop]
+    (fun n => Real.log (Real.log n)) := cutoff_log_log
+
+example {C H : ℝ} (hc : 0≤C) :
+    ∀ᶠ n : ℕ in atTop,∀ ε : ℝ,0≤ε → ε*Real.sqrt n≤H →
+      ε*Real.exp (C*(((2*(windowCount n+1)+4:ℕ):ℝ)+1)^4)≤1/10 :=
+  growing_degree_small hc
+
+example (c H : ℝ) :
+    Tendsto (fun n : ℕ => Real.exp (c*((windowCount n:ℝ)+3)^6+
+      (windowCount n:ℝ)*Real.log H-(1/4:ℝ)*Real.log n)) atTop (𝓝 0) :=
+  last_ratio_zero c H
+
+example (c : ℝ) {H : ℝ} (hp : 1≤H) :
+    Summable (fun i : ℕ => Real.exp
+      (c*((i:ℝ)+3)^6+((i:ℝ)+2)*Real.log H+(5-3*(7/5:ℝ)^i)/2)) := by
+  have h := growing_majorant_summable c hp
+  rw [funext (growing_majorant_exp c (zero_lt_one.trans_le hp))] at h
+  exact h
+
+-- The complete weighted integral. No cutoff or smallness budget in the hypotheses.
+example {ν B A H : ℝ} (hν : 0<ν) (hb : 0<B)
+    (ha : 0≤A) (hp : 1≤H) :
+    ∃ L : ℝ,0<L ∧ ∀ᶠ n : ℕ in atTop,
+    ∀ (M : ℕ) [NeZero M],(n:ℝ)≤A*M →
+    ∀ (ε : ℝ) (he : 0≤ε),ε*Real.sqrt n≤H →
+    ∃ hs : 3*ε<ν^4,∀ (w b : ℝ → ℂ),
+      MemLp w 2 (volume.restrict (Icc (0:ℝ) (B*n))) →
+      Integrable b → (∀ r,B≤r → (∫ η : ℝ,portPhase η r*b η)=0) →
+    ∀ (s : Set ℝ) (v : ℝ → ComplexSlots (SlabCoord (Site n M)) 2) (G : ℝ),
+      MeasurableSet s → (∀ t ∈ s,0≤t) → (∀ i,IntegrableOn (fun t => v t i) s) →
+      0≤G → (∀ η (x : SlabCoord (Site n M) → ℂ),
+        cMass (fun y => ∑ i,x i*frequencyInput n M s v η ![i,y])≤G^2*cMass x) →
+      let f := fun η => b η*appellStart hν (by norm_num : (0:ℝ)≤1) he (η/n) hs
+        (growingWindows B n) w (frequencyInput n M s v η) (B*n)
+      Integrable f ∧ ‖∫ η,f η‖≤L*(∫ η,‖b η‖)*G*
+        (timeSize (B*n) w/Real.sqrt n+markIntegral (B*n) w) :=
+  macro_weight_estimate hν hb ha hp
+
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
+    (he : 0≤ε) (hs : 3*ε<ν^4) (ξ T : ℝ) (R : ℕ → ℝ) (w : ℝ → ℂ)
+    (K : ComplexSlots (SlabCoord (Site n M)) 2) (p : ℕ) :
+    retainedRead hν hg he hs ξ T R w K p=
+      appellStart hν hg he ξ hs R w K T-incomingRead hν hg he ξ hs R w K T 1+
+        ∑ i ∈ Finset.range p,(ε:ℂ)^i*(averageRead hν hg he ξ hs R w K T (i+1)+
+          remainderRead hν hg he ξ hs R w K T (i+1)) := rfl
+
+example {ν B A H L G : ℝ} (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (hp : 1≤H) (gp : 0≤G)
+    {n : ℕ → ℕ} (hn : Tendsto n atTop atTop)
+    (x : ∀ j,SignedInput ν B A H L G (n j)) :
+    Tendsto (fun p => limsup (fun j => ‖∫ η,signedTail hν (x j) p η‖) atTop)
+      atTop (𝓝 0) := signed_tail_limit hν hb ha hp gp hn x
+end

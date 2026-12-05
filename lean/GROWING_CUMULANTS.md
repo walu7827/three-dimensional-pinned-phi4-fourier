@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。本轮已证明 (178) 的真实源等式和 (184) 在明确输入条件下的估计。末节列出两个原测试族、时钟核与增长阶尾尚缺的步骤。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。末节列出原测试族、时钟核与时间密度尚缺的步骤。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1031,5 +1031,81 @@ $F_\partial$ 与 $F_g$ 得到具体能量坐标系数，保留后者的 $1/n$，
 的全部选择、符号及空间镜像对应起来。对 [R11 (88)](../ROUND11_TWO_TIMES.md#L17-L27) 的 $b_n$
 和 R13 的 $\beta_\psi$，需构造并验证实际核、支撑及一致 $L^1$ 界。
 因此对原式 (181) 的两类测试，(184) 仍有上述输入待付。
-[R21 §4](../ROUND21_MACRO_DENSITY.md#L82-L108) 的实际选层、可求和控制、(185) 末项和 (186) 带号尾，
-以及后续密度与穿越识别仍待验证。
+
+## R21 第四节的增长阶、(185)、(182) 和 (186)
+
+以下只推进①。沿用上节的真实源和两个输入条件，按[原文第四节](../ROUND21_MACRO_DENSITY.md#L82-L108)
+消去 (184) 中的选层、时长、最高阶小量和求和条件。
+
+### 选层与最高次数
+
+[首次达到阈值](SlabHeat3D/GrowingCutoff.lean)中的 windowCount 为 $m=k-1$。
+取 $\rho=7/5$。论文第 $l=i+2$ 层用 $a_l=2\rho^i$。
+$S_m=\sum_{i<m}2\rho^i=5(\rho^m-1)$，$m$ 是使 $S_m\ge(3/2)\log n$ 的最小非负整数。
+[时长](SlabHeat3D/GrowingDurations.lean)在下标零为 $T=Bn$，在 $i+1$ 为 $ne^{-a_l}$。
+后续窗递减，总长至多 $n$，所以只调用到 $(B+1)n$ 的谐估计。
+由最小性，所有用过的后续窗至少为 $e^{-2}n^{2/5}$，最终均大于等于一。
+
+[层数增长](SlabHeat3D/CutoffGrowth.lean)给出 $m\to\infty$、$k=O(\log\log n)$
+以及任意固定次幂 $(m+3)^d=o(\log n)$。取固定 $H\ge1$，使 $0\le\epsilon\sqrt n\le H$。
+对 $J=2k+4$，[最高阶检查](SlabHeat3D/DegreeSmallness.lean)给出充分大尺寸时
+$\epsilon\exp(C(J+1)^4)\le1/10$，并可满足任一固定的正小耦合阈值。
+这一步把第二节累积量与整块矩阵估计允许的任意阶范围用于实际增长的次数。
+
+### (185) 与 (182)
+
+写 $C_l=\exp(c(l+1)^6)$。由 $S_m$ 的下界，末项的乘积至多 $H^m n^{-3/4}$。
+[末项比例](SlabHeat3D/GrowingLastTerm.lean)为
+\[
+ r_n=\exp(c(m+3)^6+m\log H-\tfrac14\log n)=n^{-1/4+o(1)}\to0.
+\]
+[physical_last_term](SlabHeat3D/PhysicalTailCosts.lean)把它用于最后一次升阶后的完整真实配对。
+其范数至多 $\sqrt{T/(n+1)}\,\mathrm{layerSize}(K)(D/\sqrt n)r_n$。
+这里 $D=\|w\|_2$。没有由此消去前层。
+
+[共同可求和上界](SlabHeat3D/SummableLayerWeights.lean)用恒等式 $a_{i+2}-S_i=5-3\rho^i$。
+记 $A_w=\int_0^T (1+s)^{-14/13}|w(s)|\,ds$，则
+[每层的两个费用之和](SlabHeat3D/GrowingStepBound.lean)至多
+\[
+ 3u_i(A_w+D/\sqrt n),\qquad
+ u_i=C_{i+2}H^{i+2}\exp((5-3\rho^i)/2),\qquad \sum_i u_i<\infty .
+\]
+[求和](SlabHeat3D/GrowingSumBound.lean)包括初始修正 $C_1\epsilon D$。
+[macro_weight_estimate](SlabHeat3D/MacroWeightEstimate.lean)将上述选择代入 (184)。
+固定 $\nu,B>0$、纵横比上界 $A$ 与 $H$，取 $g=1$。存在与尺寸无关的常数 $C$，充分大 $n$ 时，
+对 $n\le AM$、上述耦合和任意不依赖 $\eta$ 的 $L^2[0,T]$ 权，
+能量坐标的频率被积函数可积且满足
+\[
+ \left|\int \mathrm{densityFrequency}(\eta)\,d\eta\right|
+ \le C\|b\|_1\,G\,(D/\sqrt n+A_w).
+\]
+这里仍要求 $K(\eta)$ 来自非负时间上的逐坐标可积系数，矩阵算子范数至多 $G$。
+可积的 $b$ 满足 $\int e^{i\eta t}b(\eta)d\eta=0$ 对所有 $t\ge B$ 成立。
+被积函数保留 $\eta/n$、两次升阶、六次 Appell 和完整真实源，定义中已无选层参数。
+
+### (186) 的带号截断
+
+[保留项](SlabHeat3D/RetainedLayers.lean)从六次 Appell 减去初始真实六阶配对，留下实际低阶修正。
+再加上 $i<p$ 的带号平均与生成元余项，各乘 $\epsilon^i$。这里论文的 $L=p+1$。
+逐频率的精确等式仍有末端项。[可积性](SlabHeat3D/IncomingFrequency.lean)与上节的端点消去
+允许在共同频率积分后去掉它。[略去项估计](SlabHeat3D/OmittedLayerBound.lean)
+对 $p\le m$ 保留第 $p$ 项起的整段和以及最后真实余项。
+
+当 $|w|\le1$ 几乎处处、$\|b\|_1\le L_b$ 时，
+[积分后略去总量的模](SlabHeat3D/UnitOmittedBound.lean)至多
+\[
+ L_b\sqrt B\,\sqrt2 G(13+\sqrt B)
+ \left(3\sum_{i\ge p}u_i+r_n\right).
+\]
+[两重极限](SlabHeat3D/SignedTailLimit.lean)先在固定保留层数下对尺寸取上极限，
+然后令 $p\to\infty$，结果为零。signed_tail_small 对同一组界下的输入一致。
+signed_tail_limit 允许任意趋于无穷的尺寸序列。SignedInput 中的 $3\epsilon<\nu^4$ 用于定义能量根，
+由上述尺度条件最终满足，可以从该处开始取序列。结论没有把任何保留项中的真实源换成谐源。
+
+### 距离原测试的宏观密度结论
+
+上述频率结论还需要上一节列出的 R13、R15 系数与空间镜像对应、矩阵界、两种时钟核的实际验证。
+还要证明 [(181)](../ROUND21_MACRO_DENSITY.md#L15-L30) 的第二个等号并识别带号时间密度。
+[第五节](../ROUND21_MACRO_DENSITY.md#L110-L131)在 $u_n=n^{9/10}$ 处分开。
+短段需按 R20 (179) 保留任意单位有界权，排除零时差点质量。
+长段需用 (182) 和 $L^2$ 对偶得到 (187)，再缩放到 (188) 并推出 (189)。这些步骤尚未验证。
