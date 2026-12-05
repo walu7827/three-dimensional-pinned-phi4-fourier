@@ -6,7 +6,7 @@ $\epsilon\exp(C(J+1)^4)\le 1/10$ 时，对最高次数 $J$ 统一证明
 [R21 第四节](../ROUND21_MACRO_DENSITY.md#L82) 最后代入 $J=2k+4=O(\log\log n)$。
 这保留了次数与尺寸的关系。任意有限标签数的恒等式本身不能推出这个预算。
 
-**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。本轮按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。末节区分已经构造的系数与仍需证明的物理对应。
+**当前边界。** 在上述预算内已验证正阶输入的 [R20 (176) 完整估计](SlabHeat3D/FullGradeComparison.lean)。现已证明 (177)、(183) 从任意二次系数出发的两条迭代界，并将其[代回 (176)](SlabHeat3D/LayerGradeError.lean)。由 (178) 的真实源等式和 (184)，已按第四节选层得到 (185)，并在明确的输入条件下证明 (182)、(186)。已接上 (181) 的时间密度，按第五节得到 (187)–(189)、弱极限表示和固定有限合并估计。已按 R13 (111) 和 R15 (130) 将[矩阵和标签公式](SlabHeat3D/LabelledDensity.lean)代入上述密度。现已从原谐轨道补上 [R9 的任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)。原力的最高谐投影仍待识别。后文的历史待办以[所选路径](PROOF_MAP.md)为准。
 
 ## 第 1 步已验证统一矩、乘积估计和 R7 辅助流协方差界
 
@@ -1239,7 +1239,53 @@ $n\le AM$、$0\le\epsilon$、$\epsilon\sqrt n\le H$、$3\epsilon<\nu^4$ 的板�
 $j_n$ 连续、短段绝对积分至多 $e_n$、长段平方积分至多 $C^2/n$。
 分界沿用 $u_n=n^{9/10}$。由[原缩放结论](SlabHeat3D/TimeDensityBounds.lean)可取 (188)–(189)。
 
-1. 上述等式已核对能量坐标中的系数。还要把谐转移作用在 Wick 多项式上的等式、两次力的谐投影以及坐标变换接回原 $P^H$ 和 $D_{64}$。
+1. 上述等式已核对能量坐标中的系数。谐转移作用在 Wick 多项式上的等式已在下节接回原 $P^H$。两次力的谐投影及其坐标对应仍须接回原 $D_{64}$。
 2. 按 [R12 第五节](../ROUND12_TRUE_QUADRATIC.md#L104-L108)构造单位帧和单元平均，验证转置对称、整板镜像奇、保实版本和初始界。还要追踪镜像在后续读数上的作用。
 3. 时钟输入要求 $b$ 可积、$\int |b|\le L$ 且 $\int e^{i\eta t}b(\eta)\,d\eta=0$ 对 $t\ge B$ 成立。须分别用 [R11 (88)](../ROUND11_TWO_TIMES.md#L16-L28) 的 $b_n$ 和 [R13](../ROUND13_WEAK_TRANSPORT.md#L31-L36) 的 $\beta_\psi$ 构造并验证。
 4. [R21 (190)](../ROUND21_MACRO_DENSITY.md#L133-L146) 仍需 [R13 (119)](../ROUND13_WEAK_TRANSPORT.md#L149-L166)、[R14 (128)](../ROUND14_FOURTH_RETURN.md#L126-L133)、[R17 (154)](../ROUND17_RIGHT_SOURCE.md#L114-L121) 对中窗的接合，保留合并中的 $n/N$、外部 $\epsilon^2N$ 和先尺寸后测试近似的次序。宏观带号积分趋零另需原文后续论证。
+
+## R9 第三节的条件期望与 R13 (111)
+
+[R9 第三节](../ROUND9_SECOND_COLLISION.md#L58-L65) 在谐 Wick 张量的每条腿上作用 $S(t)^T$。
+这里证明原端面噪声平均确实给出该算子。用途是把 (111) 的谐转移和 (130) 中间的四次传播接回已经验证的矩阵及标签等式。次数是任意有限的，等式没有随次数或尺寸变化的误差。
+
+### 原轨道与完整协方差
+
+令 $U=K_H^{1/2}$，$z=(Uq,p)$，固定初态 $x$ 和 $t\ge0$。
+对能量坐标 $a$、浴端口 $o$，令 $q_o(r)=(S(t-r)e_{p_o})_a$、$p_o=-q_o'$。
+[原谐轨道](SlabHeat3D/ReferenceEnergyPath.lean)的该坐标等于
+$$
+ (S(t)z)_a+\sqrt2\sum_o\left[q_o(t)W_o(t)+\int_0^t p_o(r)W_o(r)\,dr\right].
+$$
+这里 $W_o$ 是原浴路径。等式在一个共同的满测集上对所有初态和时刻成立。
+位置读数中 $q_o(t)=0$，动量读数必须保留终点项。
+
+[端点与积分的交叉项](SlabHeat3D/TerminalPort.lean)用 Brownian 协方差 $\min(r,s)$ 和分部积分计算。
+对两条响应 $q,\tilde q$，同一端口方括号的协方差恰为 $\int_0^t q(r)\tilde q(r)\,dr$。
+[单端口](SlabHeat3D/TerminalGaussian.lean)的任意有限线性组合位于该布朗路径张成的闭 Gaussian 空间。
+[合并端口](SlabHeat3D/TerminalNoise.lean)时使用完整端口路径的独立性。
+由对偶耗散恒等式，噪声协方差正好补回初态传播失去的部分。
+于是初态服从原谐参考律且与浴独立时，[任意标签的联合矩](SlabHeat3D/HarmonicTransitionLaw.lean)与标准能量 Gaussian 一致，包括混合位置动量和重复坐标。
+
+### 条件 Wick 生成式
+
+就每个有限标签集取生成式中每个标签各出现一次的系数。以 $\star$ 表示遍历所有标签子集与补集的乘法。
+记 $F$ 为传播初态的线性读数，$G$ 为独立的浴项，$M$ 为矩系数，$E_F(x)$ 为未归一化的逐点乘积系数。
+由独立性 $M_{F+G}=M_F\star M_G$。固定 $x$ 后积分，分子给 $E_F(x)\star M_G$。
+[归一化消去](SlabHeat3D/IndependentLabels.lean)给
+$$
+ (E_F(x)\star M_G)\star M_{F+G}^{-1}=E_F(x)\star M_F^{-1}.
+$$
+各有限乘积的可积性由 Gaussian 矩给出。这个计算直接处理 R9 所用的混合导数。
+[展开每个标签](SlabHeat3D/FreeWickExpansion.lean)并回代，得到
+[任意阶复张量的转移等式](SlabHeat3D/ConditionalWick.lean)
+$$
+ \int :K:_H\bigl(X_t^H(x,w)\bigr)\,dP_{\rm bath}(w)
+ =:\bigl((S(t)^T)^{\otimes k}K\bigr):_H(x).
+$$
+两边在每个确定初态上相等。左边已证绝对可积，$X^H$ 是已证满足原谐方程且唯一的 referencePath。
+
+### 代回位置
+
+* [二次系数](SlabHeat3D/QuadraticWickChart.lean)的收缩是 $\delta_{ab}$。代回 [R13 (111)](SlabHeat3D/HarmonicQuadraticInput.lean) 后，原 $P_s^H\sigma$ 的半轴积分恰为端面 Hessian 对应的 Wick 多项式。一般二次测试同样成立，保留 $1/n$、上限 $Bn$ 和 $\xi=\eta/n$。两种时间积分均已证绝对可积。仍需 R12 的具体初始帧矩阵。
+* [四次传播](SlabHeat3D/HarmonicFourthInput.lean)从第一次升阶给出的 Wick 张量得到 R14 的三条 $a_i$ 和一条 $b_i$，保留第一次负号。这一步只使用已给出的升阶系数。下一步按 R9 的原力作用证明这两次升阶各自等于最高谐投影，才可把 R15 (130) 的系数等式读成原 $D_{64}$。不把谐参考律替换到 R21 的真实源上。

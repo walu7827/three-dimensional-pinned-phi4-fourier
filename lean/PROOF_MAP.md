@@ -2,25 +2,45 @@
 
 原文基线为三维仓库的 `649415a362034968b8f010f49ca82fc26bab3c1e`。下表按本次委托的命题编号。六行纸面总图与本分支的机器验证分别维护。固定板先取温差导数和 DC，再沿所有满足 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列取极限，最后才取厚板极限。
 
+## 从原稳态 Fourier 结论倒推
+
+**只做下列纸面证明实际调用的步骤及其依赖。** 六行和 ARC 卡供定位。旧记录和已验证的推广保留，以下表决定后续工作。原板取纸面的单位参数，先逐板取温差导数和 DC，再沿所有 $M\asymp n,\ n\epsilon^2\to\ell>0$ 的序列识别同一个 $G_\ell$，最后证明 $\ell G_\ell\to K_{3,11}=\langle v,A_-^{-1}v\rangle\in(0,\infty)$。预定 $A_3$、原浴、真实电流和面积 $M^2$ 均保留。
+
+**保留的路径。** 用 R50 (867) 识别每板稳态导数 $G$。R100 (2502) 将 $G-g_p$ 化为一个带号匹配积分加趋零误差。R99 (2461) 给 $g_p\to G_\ell$，R27 (262) 给厚板首项。**唯一留给⑥.7的纸面问题是该匹配积分沿每条允许序列趋零。** 本次须验证归约及此前全部真实依赖，不能假定该积分消失。以下是调用关系的核对，尚未机器验证整条链。
+
+**移出必做范围。** ②不单列所有正宽紧区间的统一推广。④不扩展全截面、涨落或全部增长窗。⑤不求高阶接触展开。⑥不并做 R95–97 的首出与反馈归约、R94 (2386) 的额外谱删除、R99 的几何窗求和、R100 §4 和 (2507) 的分离阶改写及后续等价读数。原式实际引用的基础估计仍保留。
+
+| 下游使用处 | 所需纸面输入和强度 |
+|---|---|
+| 稳态目标的两个端点 | [R50 (867)](../ROUND50_RESONANT_ACTIONS.md#L412-L420) 需真实有限板 NESS、唯一性、温差导数与同板准备 DC 的等式。保留稳态截面与浴热的守恒识别。[R27 (261)–(262)](../ROUND27_KINETIC_DC.md#L141-L165) 只需有限正的奇部逆矩、变分上下界和两面有界费用。 |
+| [R100 (2499)–(2502)](../ROUND100_COMMON_SCALES.md#L129-L162) | 用 (2493) 的跨面正弦积分、(2487)、(2490) 的端带绝对误差及原带号核。在 $J=1+\log(q'/a')$ 下总误差为 $O(k^{-1/2}+J^{-1})+O_m(n^{-m})$。保留 $W(t)-W(1/r)$ 的整个积分。 |
+| [R100 (2484)–(2493)](../ROUND100_COMMON_SCALES.md#L15-L88) | 需要 [R31 (309)](../ROUND31_LOW_FREQUENCY.md) 的逐板可积性、耗散与虚轴边值、扇形积分。早端用 [R99 (2460)–(2462)](../ROUND99_DELAYED_HEAT.md#L15-L46) 的原多项式 $Kp=B+w$、$\|p\|\le C$、$\|w\|\le C\delta$ 和 $g_p\to G_\ell$，取 $q=k\delta^2$。晚端用 [R94 (2360)–(2361)](../ROUND94_RETURN.md#L15-L40) 对指定源的低宽平方积分和零宽范数，取 $a=n/T_{\rm dc}$，须足够支付对数段数。保留 R94 自身所用的轨道控制。 |
+| (2493) 和 (2500) 中的跨面项 | [R98 (2438)](../ROUND98_FACE_RETURN.md#L15-L25)、[储能界](../ROUND98_FACE_RETURN.md#L183) 和 [R99 (2464)](../ROUND99_DELAYED_HEAT.md#L57-L66) 给镜像、共同储能消去、$(tW(t))''=n c_{LR}(nt)$ 与 $|W|\le1/2$。不要求延迟窗的另一套分解。 |
+| R99 (2461) 中的试探与极限 | 保留 [R56 §§2–5](../ROUND56_CROSS.md#L56-L241) 和 R99 重选参数所用的 R44、R46 等估计，含全部升降和交叉。[R42 (556)、(567)](../ROUND42_SLOW_RESPONSE.md#L199-L301) 识别二次有效矩阵。固定 $t>0$ 先令尺寸增长，误差至多 $C\sqrt t$，再令 $t\downarrow0$。此处只用定性极限。 |
+| R42 (567) 的正宽读数 | [R25 (233)–(235)](../ROUND25_POSITIVE_WIDTH.md#L80-L106) 需 $G_n(t/n)\to G_\ell^{\rm kin}(t/\ell)$。故保留 $\alpha_n=t/(n\epsilon^2)\to t/\ell>0$ 时的局部控制和积分两端截断。只证明固定 $\alpha$ 而遗漏移动参数会留下缺口。[R27 (259)](../ROUND27_KINETIC_DC.md#L101-L130) 仍需动理学正实轴识别及其零宽极限。 |
+| R25 所用的真实净热 | 从 [R21 (190)](../ROUND21_MACRO_DENSITY.md#L133-L146) 的必要输入沿 [R22](../ROUND22_LOCAL_CONTACTS.md)、[R23 (210)](../ROUND23_ONE_LEG.md#L126-L146)、[R24 (211)–(227)](../ROUND24_DRESSED.md) 消去真实六阶读数。保留 (119)、(128)、(146)、(154) 和撤去合并测试的次序、谐基准与端面输运。R24 §8 直接回代原配对，不另要求一切弱极限推论。 |
+
 ## 本轮按六阶段核对
 
-**只有①变化。** ①和④部分验证，六阶段尚无一行完整通过 Lean。下表的“未变”指本轮机器验证范围未变。原文公式、依赖和证据见后面的详表。
+**机器证明只有①变化。** 本轮同时按实际调用缩小队列，这不计为数学进展。纸面有①至⑤的推导以及⑥到 (2502) 的归约，⑥.7开放。下表的“未变”指机器验证范围。尚未完整验证任何一行所需的全部输入。
 
-| 总图 | 本轮变化与已验证范围 | 闭合还缺什么 |
+| 总图 | 本轮变化与已验证范围 | 在所选证明中还缺什么 |
 |---|---|---|
-| ① 穿越时间 | **本轮推进，仍部分验证。** R13 (111) 在能量坐标得到[两族积分矩阵及统一界](SlabHeat3D/QuadraticDensityInput.lean)。R15 (130) 的[四个标签与正号](SlabHeat3D/LabelledSixth.lean)已接到 R21 (181) 的真实源，得到[短段与 (187) 长段估计](SlabHeat3D/LabelledDensityBounds.lean)。沿用 R21 第二节的增长阶统一估计。 | 尚缺谐半群及 Wick 投影对应、一般测试的原帧矩阵、空间镜像和具体时钟核。须接合 (119)、(128)、(154) 到 (190)，证明宏观带号积分趋零，并完成四声子算子、端面传播、谐基准和逐时极限。 |
-| ② 固定正频宽 | 未变，待形式化 | 由逐时结果积分、双端截断及正宽紧区间一致性。 |
-| ③ 有限板 NESS | 未变，待形式化 | 可控性、高能回程、唯一稳态、温差导数和逐板 DC。 |
-| ④ 增长记录 Fourier 律 | 未变，部分验证。截面响应和涨落与浴热的误差已控制。 | 增长窗浴热到指定动理学电导的极限。 |
-| ⑤ 动理学厚板系数 | 未变，待形式化 | 碰撞不变量、逆矩、边界变分和接触修正。 |
-| ⑥ 从增长窗到逐板 DC | 未变，分项见下。 | ⑥.1至⑥.6的纸面归约待形式化，⑥.7在纸面仍开放。 |
-| ⑥.1 固定尺寸 | 未变，待形式化 | 依③证明稳态导数等于准备 DC。 |
-| ⑥.2 增长窗 | 未变，待形式化 | 依①④接合早端。 |
-| ⑥.3 极晚端 | 未变，待形式化 | 指定慢谱区间与逐板 DC 比较。 |
-| ⑥.4 高刚度 | 未变，待形式化 | 时钟、首出与返入估计。 |
-| ⑥.5 同面与储能 | 未变，待形式化 | 消去同面项并控制跨面协方差。 |
-| ⑥.6 时间与频率 | 未变，待形式化 | 不匹配总误差与匹配带号和的归约。 |
-| ⑥.7 累计漂移 | 未变，纸面开放，超出本次形式化范围 | 沿允许序列证明匹配项累加趋零。 |
+| ① 穿越时间 | **推进。** 从原谐轨道证明 [R9 §3 任意阶 Wick 传播](SlabHeat3D/ConditionalWick.lean)，已接到 [R13 (111)](SlabHeat3D/HarmonicQuadraticInput.lean) 和 [R15 (130) 中的四次传播](SlabHeat3D/HarmonicFourthInput.lean)。 | 两次力的谐投影、原帧和镜像、时钟核、(190) 接合及 R22–24 的带号消去。还须完成四声子、端面、谐基准和 (233) 所需极限。 |
+| ② 正频宽 | 未变，待验证 | (567) 所用的移动正宽极限与两端截断。 |
+| ③ 逐板稳态 | 未变，待验证 | 可控性、高能回程、唯一 NESS、导数与 DC。 |
+| ④ 增长记录 | 未变，已证截面与浴热的有限窗比较，保留。 | (2461) 所需试探、残差和 $g_p\to G_\ell$。 |
+| ⑤ 厚板首项 | 未变，待验证 | 碰撞不变量、奇部逆矩、边界变分、(259) 与 (261)–(262)。 |
+| ⑥ 逐板 DC 与固定厚度接合 | 未变 | 归约到 (2502)。 |
+| ⑥.1 固定尺寸 | 未变 | 由③接 (867)。 |
+| ⑥.2 早端 | 未变 | 由④接 (2487) 与外弧。 |
+| ⑥.3 极晚端 | 未变 | (2360)–(2361) 所需部分接 (2488)–(2490) 与内弧。 |
+| ⑥.4 高刚度历史分支 | 未变，移出队列 | R95–96 独立归约无调用。R94 必需部分归⑥.3。 |
+| ⑥.5 跨面与储能 | 未变 | 共同储能消去和完整跨面界。 |
+| ⑥.6 时间与频率 | 未变 | (2493)、(2499)–(2502) 的匹配带归约与总误差。 |
+| ⑥.7 累计漂移 | 未变，纸面开放，超出本次范围 | 证明 (2502) 整个带号积分趋零。 |
+
+**下一步在①。** 按 [R1 的原力](../ROUND1_CROSSING.md#L36) $B=-\sum_i(q_i^3-3c_iq_i)\partial_{p_i}$ 和 [R9 第三节](../ROUND9_SECOND_COLLISION.md#L60-L65) 核对最高谐 Wick 投影。复用[逐腿求导](SlabHeat3D/EnergyAppellGradient.lean)和[谐不同阶正交](SlabHeat3D/HarmonicFactorial.lean)，保留 $c_i=(K_H^{-1})_{ii}$。同一规则给二到四、四到六两次调用。目标是把 [R13 (110)](../ROUND13_WEAK_TRANSPORT.md#L16-L25) 中 $B P_s^H B F$ 的六次投影识别为 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L20-L28) 的 $D_{64}$，供 R21 (181)、(190) 和 R24 (227) 使用。
 
 ## 原式与机器证据
 
@@ -29,22 +49,22 @@
 | 项目 | 原证明与所需接合 | 对应武器库卡 ARC-3D | Lean 声明与范围 |
 |---|---|---|---|
 | 原对象和①的观测量 | [R1 式 (1)](../ROUND1_CROSSING.md)，[论文模型](../papers/three_dimensional_fourier/sections/model.tex)，[有限记录引理](../papers/three_dimensional_fourier/sections/response.tex) | [001][arc001]（原净热有限记录恒等式及终点伴随界均已验证） | 原微观轨道、Gibbs 定态性、路径反演、对称浴热、双侧温差导数及完整有限时长公式见 [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean)、[SourceCorrelation.lean](SlabHeat3D/SourceCorrelation.lean) 和 [EndpointAdjoint.lean](SlabHeat3D/EndpointAdjoint.lean)。适用范围为任一固定正时长和正面积的有限板。 |
-| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。[横向周期化](TRANSVERSE_IMAGES.md)把 (26) 归到固定有限个连续三维积分的色散。[常振幅归约](SCALAR_DISPERSION.md)进一步缩到单符号、有界速度及单侧质量邻域。[式 (26)](SLAB_DISPERSION.md)已在原开板上证明。[带号四顶点收缩](SIGNED_CROSS.md)和[原有序域](ORDERED_CROSS.md)已证明首轮 (7) 的中窗衰减，[四个中心平方](GAUSSIAN_CROSS.md)已给出该项在共同高斯律上的来源和重数。[指定布朗驱动上的位置场](BROWNIAN_FIELD.md)已验证共同联合律与两条时间单形的积分交换。[同浴物理参考轨道](REFERENCE_RECORD.md)已接入相空间方程和归一化初态，得到真实链的回返与初态权重。[原初始动量两次变分与式 (5)](MOMENTUM_RESPONSE.md)已证明并代回式 (1)。[式 (6) 的两次插入](ORDERED_INSERTION.md)已推出，并在原净热中窗中除去 (7)，保留初态差、轨道差、其他配对及完整变分余项。[真实加权源和时间测试](WEIGHTED_SOURCE.md)已证明 R12 (102)、时间权的平方误差界和 R24 (212) 第一式。[生成元分部和端点](GENERATOR_PARTS.md)已按 [R101 §5](../ROUND101_SLOW_DRIFT.md) 证明 (212) 对可微测试的第二式，并证明 (213) 所需的真实生成元读数消失。[真实分阶与三角系统](GRADED_TOWER.md)已证明逐腿升阶、真实三块分解和 (221) 有限层物理恒等式。[能量张量](ENERGY_SLOT_TOWER.md)已接入 (214)、(221)，并给出任意阶升阶系数界、同点下降主项界和真实 Gram 误差式。[真实分阶与下降范数](SLOT_GRAM_RETURN.md)证明对称表示唯一、动量误差递推和纯动量下降消失，并将一般下降强界归到低阶单侧比较与高阶升阶像配对。[位置试探与混合 Gram](POSITION_GRAM_REDUCTION.md)已将 (173) 投影度量和 (174) 分别等价归约到纯位置最小平方误差，并代回 (176)。[一次位置二阶界](LINEAR_POSITION_GRAM.md)已直接覆盖任意总次数中至多含一个位置标签的输入。[R21 增长阶证明](GROWING_CUMULANTS.md)已验证任意阶分组消去、条件直径界和实际插值的一、二次微分。插值矩及子集乘积和偏导界已验证。自由板图距离加权行和已验证。[R7 辅助流的半轴协方差恒等式](SlabHeat3D/StaticCovarianceIdentity.lean)及[梯度界](SlabHeat3D/StaticGradientBound.lean)已验证。固定一点后的全坐标绝对和包括至多两个插入点。已取得[单个跨槽累积量块的绝对行列和](SlabHeat3D/MixedCumulantRows.lean)。[R15 两槽公式](SlabHeat3D/StaticAppell.lean)及[任意两阶之间的算子界](SlabHeat3D/RawGramOperator.lean)已验证，后者限原坐标。现已验证[完整两次变分与 Taylor 界](SlabHeat3D/RawGramTaylor.lean)，并将一阶项还原为[谐端插入和](SlabHeat3D/HarmonicInsertion.lean)。[能量坐标的整块预算](SlabHeat3D/DegreeBudget.lean)已包含阶乘、各阶交叉和复系数。[度量与期望](SlabHeat3D/DegreeEvaluation.lean)已接到真实多项式。[谐端单位阵](SlabHeat3D/SymmetricDegreeGram.lean)、[低阶主块逆](SlabHeat3D/PrincipalGramInverse.lean)和[全部低阶 Appell 测试的投影系数与正交式](SlabHeat3D/LowDegreeOrthogonality.lean)已验证。以[完整低阶张成](SlabHeat3D/AppellFiltration.lean)识别真实正交分阶，并证明[(173) 的统一结论](SlabHeat3D/OrthogonalDegreeBudget.lean)及[投影的二阶误差](SlabHeat3D/TopGramEstimates.lean)。由[单次插入](SlabHeat3D/HarmonicVertexCumulant.lean)与[两槽选腿](SlabHeat3D/TwoLegFactor.lean)得到[(174) 的完整估计](SlabHeat3D/OrthogonalTwoLegExpansion.lean)。已验证 (175) 前的[真实分部](SlabHeat3D/GradeGreen.lean)、[逐腿梯度及低阶差](SlabHeat3D/GradeGradientPower.lean)、[正交消去](SlabHeat3D/OrthogonalGradient.lean)和[向量余项](SlabHeat3D/OrthogonalGradientPower.lean)。由[整块配对](SlabHeat3D/DiagonalDriftForm.lean)与[真实对角投影](SlabHeat3D/DiagonalCoefficient.lean)得 [(175) 第一行](SlabHeat3D/DiagonalDriftFirstLine.lean)。由同一 Gram 逆得[第二行](SlabHeat3D/DiagonalDriftSecondLine.lean)，再由[同点两腿读取](SlabHeat3D/SameSiteReading.lean)得 [(176) 对角项](SlabHeat3D/DiagonalStarComparison.lean)。已将[动量反演](SlabHeat3D/GradeReversal.lean)、[三个正交阶](SlabHeat3D/ThreeGibbsGrades.lean)、[精确下降系数](SlabHeat3D/TrueGradeReturn.lean)和[二阶余项](SlabHeat3D/ReturnExpansion.lean)接到[完整 (176)](SlabHeat3D/FullGradeComparison.lean)。由[带时间的两腿读取](SlabHeat3D/TimedPairMaximum.lean)、[平稳路径投影](SlabHeat3D/PathTripleIntegral.lean)和[时间平方界](SlabHeat3D/ThreeFreeLabels.lean)得到 [(177)、(183) 的旧腿单项](SlabHeat3D/UniformInheritedRead.lean)。接入[新腿估计](SlabHeat3D/FreshTimeCost.lean)、[对称升阶](SlabHeat3D/RaisedPair.lean)和[逐层预算](SlabHeat3D/AllLayerBudget.lean)，得到 [(177)](SlabHeat3D/MinimumWindows.lean)、[(183)](SlabHeat3D/MacroLayerEstimate.lean) 的系数界及 [(176) 在迭代输入上的误差](SlabHeat3D/LayerGradeError.lean)。由[三角分部](SlabHeat3D/TriangleGenerator.lean)和[真实源分部](SlabHeat3D/SourceReadTime.lean)得到 [(178)](SlabHeat3D/LayerSourceIdentity.lean)。证明[频率积分消去末端](SlabHeat3D/TerminalCancellation.lean)并得到 [(184)](SlabHeat3D/MacroDensitySum.lean)。按[增长阶小量条件](SlabHeat3D/DegreeSmallness.lean)和[可求和逐层上界](SlabHeat3D/SummableLayerWeights.lean)得到 [(185)](SlabHeat3D/PhysicalTailCosts.lean)、[(182)](SlabHeat3D/MacroWeightEstimate.lean)和 [(186)](SlabHeat3D/SignedTailLimit.lean)。由 [(181) 的积分交换](SlabHeat3D/TimeDensityIdentity.lean)、[短段与长段](SlabHeat3D/DensityIntervals.lean)、[宏观缩放](SlabHeat3D/DensityRescaling.lean)得到 [(187)–(189)](SlabHeat3D/MacroDensityConclusion.lean)和[弱极限与有限合并结论](SlabHeat3D/MacroDensityLimits.lean)。本轮证明 [R13 (111) 在二次 Wick 多项式上的积分等式](SlabHeat3D/WickHessianIntegral.lean)和 [R15 (130) 的系数恒等式](SlabHeat3D/LabelledSixth.lean)，接到 [(181) 的带号密度](SlabHeat3D/LabelledDensity.lean)。谐传播与投影、原帧、时钟核、空间镜像、(190) 及穿越收敛仍待完成。 |
-| ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md)。把逐时结果用正宽核积分，在正宽紧区间一致，并支付两端截断。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 尚未形式化。 |
+| ① 穿越时间 | [R24 (211)–(227)](../ROUND24_DRESSED.md)，[R25 (228)–(233)](../ROUND25_POSITIVE_WIDTH.md)。依赖确定的四声子算子、带端面传播、真实 Gibbs 分阶、增长阶尾、谐基准与逐时识别。 | [008][arc008]（横向传播），[010][arc010]（损失率），[011][arc011]（分阶尾），[012][arc012]（中窗），[013][arc013]（逐时部分） | [穿越时间单位的原浴热公式](SlabHeat3D/TransitTriangle.lean)及[端面耗散代价](SlabHeat3D/TransitSourceCost.lean)已用于相互作用 Gibbs 板。[R4 四条路径](ANGULAR_PATHS.md)已给出式 (34) 完整周期振幅的各阶方向导数界。[横向周期化](TRANSVERSE_IMAGES.md)把 (26) 归到固定有限个连续三维积分的色散。[常振幅归约](SCALAR_DISPERSION.md)进一步缩到单符号、有界速度及单侧质量邻域。[式 (26)](SLAB_DISPERSION.md)已在原开板上证明。[带号四顶点收缩](SIGNED_CROSS.md)和[原有序域](ORDERED_CROSS.md)已证明首轮 (7) 的中窗衰减，[四个中心平方](GAUSSIAN_CROSS.md)已给出该项在共同高斯律上的来源和重数。[指定布朗驱动上的位置场](BROWNIAN_FIELD.md)已验证共同联合律与两条时间单形的积分交换。[同浴物理参考轨道](REFERENCE_RECORD.md)已接入相空间方程和归一化初态，得到真实链的回返与初态权重。[原初始动量两次变分与式 (5)](MOMENTUM_RESPONSE.md)已证明并代回式 (1)。[式 (6) 的两次插入](ORDERED_INSERTION.md)已推出，并在原净热中窗中除去 (7)，保留初态差、轨道差、其他配对及完整变分余项。[真实加权源和时间测试](WEIGHTED_SOURCE.md)已证明 R12 (102)、时间权的平方误差界和 R24 (212) 第一式。[生成元分部和端点](GENERATOR_PARTS.md)已按 [R101 §5](../ROUND101_SLOW_DRIFT.md) 证明 (212) 对可微测试的第二式，并证明 (213) 所需的真实生成元读数消失。[真实分阶与三角系统](GRADED_TOWER.md)已证明逐腿升阶、真实三块分解和 (221) 有限层物理恒等式。[能量张量](ENERGY_SLOT_TOWER.md)已接入 (214)、(221)，并给出任意阶升阶系数界、同点下降主项界和真实 Gram 误差式。[真实分阶与下降范数](SLOT_GRAM_RETURN.md)证明对称表示唯一、动量误差递推和纯动量下降消失，并将一般下降强界归到低阶单侧比较与高阶升阶像配对。[位置试探与混合 Gram](POSITION_GRAM_REDUCTION.md)已将 (173) 投影度量和 (174) 分别等价归约到纯位置最小平方误差，并代回 (176)。[一次位置二阶界](LINEAR_POSITION_GRAM.md)已直接覆盖任意总次数中至多含一个位置标签的输入。[R21 增长阶证明](GROWING_CUMULANTS.md)已验证任意阶分组消去、条件直径界和实际插值的一、二次微分。插值矩及子集乘积和偏导界已验证。自由板图距离加权行和已验证。[R7 辅助流的半轴协方差恒等式](SlabHeat3D/StaticCovarianceIdentity.lean)及[梯度界](SlabHeat3D/StaticGradientBound.lean)已验证。固定一点后的全坐标绝对和包括至多两个插入点。已取得[单个跨槽累积量块的绝对行列和](SlabHeat3D/MixedCumulantRows.lean)。[R15 两槽公式](SlabHeat3D/StaticAppell.lean)及[任意两阶之间的算子界](SlabHeat3D/RawGramOperator.lean)已验证，后者限原坐标。现已验证[完整两次变分与 Taylor 界](SlabHeat3D/RawGramTaylor.lean)，并将一阶项还原为[谐端插入和](SlabHeat3D/HarmonicInsertion.lean)。[能量坐标的整块预算](SlabHeat3D/DegreeBudget.lean)已包含阶乘、各阶交叉和复系数。[度量与期望](SlabHeat3D/DegreeEvaluation.lean)已接到真实多项式。[谐端单位阵](SlabHeat3D/SymmetricDegreeGram.lean)、[低阶主块逆](SlabHeat3D/PrincipalGramInverse.lean)和[全部低阶 Appell 测试的投影系数与正交式](SlabHeat3D/LowDegreeOrthogonality.lean)已验证。以[完整低阶张成](SlabHeat3D/AppellFiltration.lean)识别真实正交分阶，并证明[(173) 的统一结论](SlabHeat3D/OrthogonalDegreeBudget.lean)及[投影的二阶误差](SlabHeat3D/TopGramEstimates.lean)。由[单次插入](SlabHeat3D/HarmonicVertexCumulant.lean)与[两槽选腿](SlabHeat3D/TwoLegFactor.lean)得到[(174) 的完整估计](SlabHeat3D/OrthogonalTwoLegExpansion.lean)。已验证 (175) 前的[真实分部](SlabHeat3D/GradeGreen.lean)、[逐腿梯度及低阶差](SlabHeat3D/GradeGradientPower.lean)、[正交消去](SlabHeat3D/OrthogonalGradient.lean)和[向量余项](SlabHeat3D/OrthogonalGradientPower.lean)。由[整块配对](SlabHeat3D/DiagonalDriftForm.lean)与[真实对角投影](SlabHeat3D/DiagonalCoefficient.lean)得 [(175) 第一行](SlabHeat3D/DiagonalDriftFirstLine.lean)。由同一 Gram 逆得[第二行](SlabHeat3D/DiagonalDriftSecondLine.lean)，再由[同点两腿读取](SlabHeat3D/SameSiteReading.lean)得 [(176) 对角项](SlabHeat3D/DiagonalStarComparison.lean)。已将[动量反演](SlabHeat3D/GradeReversal.lean)、[三个正交阶](SlabHeat3D/ThreeGibbsGrades.lean)、[精确下降系数](SlabHeat3D/TrueGradeReturn.lean)和[二阶余项](SlabHeat3D/ReturnExpansion.lean)接到[完整 (176)](SlabHeat3D/FullGradeComparison.lean)。由[带时间的两腿读取](SlabHeat3D/TimedPairMaximum.lean)、[平稳路径投影](SlabHeat3D/PathTripleIntegral.lean)和[时间平方界](SlabHeat3D/ThreeFreeLabels.lean)得到 [(177)、(183) 的旧腿单项](SlabHeat3D/UniformInheritedRead.lean)。接入[新腿估计](SlabHeat3D/FreshTimeCost.lean)、[对称升阶](SlabHeat3D/RaisedPair.lean)和[逐层预算](SlabHeat3D/AllLayerBudget.lean)，得到 [(177)](SlabHeat3D/MinimumWindows.lean)、[(183)](SlabHeat3D/MacroLayerEstimate.lean) 的系数界及 [(176) 在迭代输入上的误差](SlabHeat3D/LayerGradeError.lean)。由[三角分部](SlabHeat3D/TriangleGenerator.lean)和[真实源分部](SlabHeat3D/SourceReadTime.lean)得到 [(178)](SlabHeat3D/LayerSourceIdentity.lean)。证明[频率积分消去末端](SlabHeat3D/TerminalCancellation.lean)并得到 [(184)](SlabHeat3D/MacroDensitySum.lean)。按[增长阶小量条件](SlabHeat3D/DegreeSmallness.lean)和[可求和逐层上界](SlabHeat3D/SummableLayerWeights.lean)得到 [(185)](SlabHeat3D/PhysicalTailCosts.lean)、[(182)](SlabHeat3D/MacroWeightEstimate.lean)和 [(186)](SlabHeat3D/SignedTailLimit.lean)。由 [(181) 的积分交换](SlabHeat3D/TimeDensityIdentity.lean)、[短段与长段](SlabHeat3D/DensityIntervals.lean)、[宏观缩放](SlabHeat3D/DensityRescaling.lean)得到 [(187)–(189)](SlabHeat3D/MacroDensityConclusion.lean)和[弱极限与有限合并结论](SlabHeat3D/MacroDensityLimits.lean)。已证明 [R13 (111) 在二次 Wick 多项式上的积分等式](SlabHeat3D/WickHessianIntegral.lean)和 [R15 (130) 的系数恒等式](SlabHeat3D/LabelledSixth.lean)，接到 [(181) 的带号密度](SlabHeat3D/LabelledDensity.lean)。已验证 [R9 任意阶传播](SlabHeat3D/ConditionalWick.lean)及[原谐转移下的两族积分](SlabHeat3D/HarmonicQuadraticInput.lean)。力的谐投影、原帧、时钟核、空间镜像、(190) 及穿越收敛仍待完成。 |
+| ② 固定正频宽 | [R25 (234)–(235)](../ROUND25_POSITIVE_WIDTH.md) 在 R42 (567) 的调用。 | [013][arc013]（正宽部分），[004][arc004]（确定时间权估计） | 须支付移动参数的局部一致性与两端截断。 |
 | ③ 有限尺寸 NESS | [R26](../ROUND26_FINITE_DC.md) 与 [R50 (829)–(830)、(862)–(867)](../ROUND50_RESONANT_ACTIONS.md)。固定板的可控性、回程、唯一性与温差导数。 | [014][arc014]（逐板时间与 Abel 极限），[015][arc015]（准备直流），[021][arc021]（高能返回），[022][arc022]（稳态唯一与导数） | 尚未形式化。 |
-| ④ 增长记录的 Fourier 律 | [R56 (1019)–(1021)](../ROUND56_CROSS.md)、[R99 (2460)–(2463)](../ROUND99_DELAYED_HEAT.md) 与论文定理 2.1。包括浴热、任意截面的响应和涨落。储能误差已闭合。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | [原截面响应与涨落](SlabHeat3D/UniformPlaneResponse.lean)均已验证。[任意穿越次数增长的时窗](SlabHeat3D/TransitPlaneReadings.lean)上，原截面响应和未开方二阶矩对浴热读数的最大误差趋零。浴热到指定动理学电导的识别仍开放。 |
-| ⑤ 动理学厚板系数 | [R27 (251)–(262)](../ROUND27_KINETIC_DC.md) 与[论文接触修正](../papers/three_dimensional_fourier/sections/contact.tex)。依赖三维碰撞不变量、奇部逆矩、边界变分式与两端接触费用。 | [016][arc016]（碰撞核与逆矩），[017][arc017]（边界变分式），[018][arc018]（厚板首项及有界接触费用）。论文定理 2.2 的两守恒流接触展开另见本行所引论文原文 | 尚未形式化。 |
+| ④ 增长记录的 Fourier 律 | [R56 §§2–5](../ROUND56_CROSS.md)、[R99 (2461)](../ROUND99_DELAYED_HEAT.md)。只取进入 R100 的原板多项式及界。 | [003][arc003]（浴热与截面流的储能差），[026][arc026]（有限窗误差），[027][arc027]（穿越次数增长），[028][arc028]（厚板推论），[071][arc071]（扩大观测窗） | (2461) 未验证。以下已证比较保留为历史结果。 [原截面响应与涨落](SlabHeat3D/UniformPlaneResponse.lean)均已验证。[任意穿越次数增长的时窗](SlabHeat3D/TransitPlaneReadings.lean)上，原截面响应和未开方二阶矩对浴热读数的最大误差趋零。浴热到指定动理学电导的识别仍开放。 |
+| ⑤ 动理学厚板系数 | [R27 (251)–(259)、(261)–(262)](../ROUND27_KINETIC_DC.md)。保留奇部逆矩、边界变分及两面有界费用。 | [016][arc016]（碰撞核与逆矩），[017][arc017]（边界变分式），[018][arc018]（厚板首项及有界接触费用） | 尚未形式化。论文定理 2.2 的进一步接触展开只作索引。 |
 | ⑥.1 固定尺寸稳态导数 | R50 (867)。真实稳态的截面热流导数等于同一固定板的准备 DC。 | [015][arc015]（准备直流），[022][arc022]（固定板导数，同③） | 依赖③，尚未形式化。 |
-| ⑥.2 增长观测窗 | R56、R99 (2463)。将比较的早端与指定动力学厚度的读数接合。 | [027][arc027]（增长时窗），[071][arc071]（扩展上限，同④） | 依赖①④，尚未形式化。 |
-| ⑥.3 极晚时间端 | [R94 (2360)、(2386)](../ROUND94_RETURN.md)。将极晚端与固定板 DC 比较，只能排除指定的慢谱区间。 | [063][arc063]（指定净热与逐板 DC） | 尚未形式化。 |
-| ⑥.4 高刚度轨迹 | [R95](../ROUND95_COLUMNS.md)、[R96 (2412)](../ROUND96_MIDPOINT.md)。保留源、时钟、出入状态和首出前跨阶读数。 | [065][arc065]（稀有时段的时钟误差），[066][arc066]（返入夹逼），[067][arc067]（首出前的分离源） | 尚未形式化。 |
-| ⑥.5 同面与储能消去 | [R97 (2430)–(2436)](../ROUND97_PASSAGES.md)、[R98 (2439)–(2440)、(2456)–(2457)](../ROUND98_FACE_RETURN.md)、R99 §4.1。需真实总能量守恒及跨面浴热协方差。 | [068][arc068]（直接浴面项），[069][arc069]（浴面局部源），[070][arc070]（跨面相关与储能） | 尚未形式化。 |
-| ⑥.6 时间与频率匹配 | R99 (2468)、(2470)，[R100 (2502)、(2507)](../ROUND100_COMMON_SCALES.md)。控制不匹配时段的总误差，保留匹配时段的带号和。 | [072][arc072]（分离时段），[073][arc073]（正弦响应），[074][arc074]（频率与等待匹配） | 尚未形式化。 |
-| ⑥.7 开放入口 | R100 (2502)、(2507) 的匹配项在允许尺寸序列上的累计漂移须趋零。单项界不足以控制累加。后续纸面归约由推导分支维护。 | [019][arc019]（充要比较），[075][arc075]（局部平坦度的边界），[084][arc084]（远隔双块），[096][arc096]（内点速度的等价读数） | 仍待证明。①–⑤及⑥.1–⑥.6均不以它为输入。 |
+| ⑥.2 增长观测窗 | R99 (2461) 给 R100 (2487)、(2492) 的早端。 | [027][arc027]（增长时窗），[071][arc071]（扩展上限，同④） | 依赖④，尚未形式化。 |
+| ⑥.3 极晚时间端 | [R94 (2360)–(2361)](../ROUND94_RETURN.md) 对 R100 (2488) 的输入。 | [063][arc063]（指定净热与逐板 DC） | 尚未形式化。 |
+| ⑥.4 高刚度轨迹 | [R95](../ROUND95_COLUMNS.md)、[R96](../ROUND96_MIDPOINT.md) 的另一归约。 | [065][arc065]（稀有时段的时钟误差），[066][arc066]（返入夹逼），[067][arc067]（首出前的分离源） | 历史索引，移出队列。 |
+| ⑥.5 同面与储能消去 | [R98 (2438) 及 §4](../ROUND98_FACE_RETURN.md)、R99 (2464) 和 R100 (2493) 的共同储能与跨面界。 | [068][arc068]（直接浴面项），[069][arc069]（浴面局部源），[070][arc070]（跨面相关与储能） | 尚未形式化。 |
+| ⑥.6 时间与频率匹配 | [R100 (2484)–(2493)、(2499)–(2502)](../ROUND100_COMMON_SCALES.md)。两端及不匹配区间误差合计趋零。 | [072][arc072]（分离时段），[073][arc073]（正弦响应），[074][arc074]（频率与等待匹配） | 尚未形式化。 |
+| ⑥.7 开放入口 | R100 (2502) 中匹配带的累计漂移。后续改写只作索引。 | [019][arc019]（充要比较），[075][arc075]（局部平坦度的边界），[084][arc084]（远隔双块），[096][arc096]（内点速度的等价读数） | 纸面开放，本次止于 (2502) 的归约。 |
 
 表中卡号链接到武器库的固定版本。按本表的⑥.1–⑥.7读子项。根 README 的简表把⑥.2与⑥.3合在“固定比较的两端”，把⑥.4、⑥.5分别称为“轨迹部分”和“可测的热源”，把⑥.6及⑥.7放在“很晚的热流总量”中。⑥.1复用③的固定板导数。两表以命题及极限次序对应。⑥.7行的卡只定位已知归约和证明边界。
 
-一张卡的原模型结论在 Lean 中达到同样的假设、归一化与极限次序，并且该公开声明通过聚合构建和公理审计，才能把本列更新为已验证。部分输入写出对应的 Lean 声明和仍缺的接合。③与⑥.1、④与⑥.2可共引同一证明。
+表内卡片可能含更强结论或另一条证明。只核对首表所列调用在原假设、归一化和极限次序下是否已经通过构建和公理审计。部分输入单列缺口，不以整张卡作为验收单位。后文按当时进度留存，待办以页首为准。
 
 ### ① · 按论文证明读 001
 
@@ -1723,3 +1743,22 @@ $\int_0^s\sum_i\|X_i U_r f\|_\mu^2\,dr\le\|f\|_\mu^2/2$
 按前述路径与 SHA-256 规则，两处 1110 项输入摘要均为 `2a68c4c32cd1414b2b1a352b654fbe90583701f31c433ec38ac7a339cccee454`，1106 个包对象摘要均为 `b142548e947e465b2b2faf77c043edfa1dc89da1b24176f75b65c4b54a5c9fb4`。物理命题、端面算例、合并公理审计程序的文件摘要依次为 `75daf1c0d7e2efeb9ac64c6c7552cfdbea81f6bf3b0438a35e3f402059993e3b`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`、`e8c3297293610e3f6c39dcd4e3b59177148d986810a16353f4f6d412978864ae`。
 
 原有 1089 个独立模块源码和对象未变，聚合入口与审计清单仅追加。前 3671 项逐项输出复用已核对摘要的上轮记录。两处分别对新增 82 项执行 `#print axioms`，输出摘要为 `d9207d2e6ca2b0db5e2a6d64a0890aaa3273d7dfe924f4fb88b831c84e17fbce`，合并逐项摘要为 `356cfbcb99004668c40edef5d1d64a9b64fa3600725f401e9f5181e3cbc8b17e`。两处均重新联合审计全部 3753 项，公理并集仅有 `propext`、`Classical.choice`、`Quot.sound`。
+
+### R9 第三节的谐 Wick 传播
+
+- 目标为三维原板到⑥.6。上轮 2e01c14 已将积分矩阵和四个标签代入 (181)，属于实质推进。
+- 本轮关口为①中 R9 第三节的条件期望等式。需证明各腿按转置传播，任意次数精确相等，无尺寸或耦合损失。
+- 从原谐轨道的端面布朗驱动和能量坐标出发，核对 Gaussian 条件律与 Wick 生成系数。
+- 结果要接回 R13 (111) 与 R15 (130)。两次力的谐投影是另外的对应。
+- 仅补原式这一依赖，保留原频率、时长和归一化。
+- 代回后，①的 R9 逐腿传播已从原轨道证明，R13 (111) 的两类谐积分和 R15 (130) 的中间传播可直接用该等式。其余行机器验证未变。
+
+**正确性。** [逐式对照](GROWING_CUMULANTS.md)列出动量直接噪声、协方差、独立矩因子消去和逐腿展开。对每个确定初态、任意非负时刻、任意有限次数和复系数，原谐浴平均绝对可积且等于转置传播的 Wick 多项式。二次积分还核对了时间可积性。该结论只作用于谐转移，左输入后的真实源仍在原 Gibbs 动力学上。
+
+**对主线的作用。** 消除了 (111) 和 (130) 中以系数传播表示谐转移的前提。还须按 R9 核对原力的最高谐投影，再接 R12 帧、镜像和原时钟权。页首已按用户要求从稳态主结论倒查至 R100 (2502)，将没有下游调用的推广移出队列。这里核对的是选路处的引用和所需强度，未声称完整复核全部上游纸面推导。
+
+**本地验证。** 两份 Lean 4.29.0 检出均完成整包构建（4685 项任务），核对 13 个锁定 Git 依赖，通过 393 个物理命题检查和 1 个端面算例。本轮直接以原浴路径检查全坐标分解、任意阶条件积分、两种时间积分的绝对可积性与归一化、四次传播的符号。主检出分四组内核重放全部 14 个新增模块。未运行托管 CI。
+
+按前述路径与 SHA-256 规则，两处 1124 项输入摘要均为 `84b7bbdce787a18d5af4a480fc7b844118dda0ee1bca00f1f89c69caee4905bf`，1120 个包对象摘要均为 `521d82d5f3c056dcdc6a2d9e882efa7fa660754362a71310bf29258c8a7326b4`。物理命题、端面算例、联合公理审计程序的文件摘要依次为 `828de48a86d78f9c3ec96598f78f9f703c104603dd21634bac0123bda82b7f44`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`、`e8c3297293610e3f6c39dcd4e3b59177148d986810a16353f4f6d412978864ae`。
+
+原有 1105 个独立模块源码和对象未变，聚合入口与审计清单仅追加。前 3753 项逐项输出复用已核对摘要的上轮记录。两处分别对新增 54 项执行 `#print axioms`，输出摘要为 `35e583e8d32a861600036baa9e667901eab7b43803176ab21bd0d08a8441925e`，合并逐项摘要为 `4854b5ebf82d272c068c1f31da9fa8edeae1def179bb1823eaec08481e3ca5c6`。两处均重新联合审计全部 3807 项，公理并集仅有 `propext`、`Classical.choice`、`Quot.sound`。

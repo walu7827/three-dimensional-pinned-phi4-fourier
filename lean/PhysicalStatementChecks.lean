@@ -3754,3 +3754,50 @@ example (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (lp : 0≤L) (gp : 0≤G) (hp : 1�
           TimeDensityBounds B k C (e k) (labelledDensity hν x c (bulkHessian V F B)) :=
   bulk_labelled_bounds hν hb ha lp gp hp
 end
+
+-- The bath average is taken on referencePath, at each fixed initial state.
+section
+open Finset
+variable {n M k : ℕ} [NeZero M] {ν g ε : ℝ}
+    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M hν hg he hs
+local notation "J" => SlabCoord (Site n M)
+local notation "ρ" => referenceGibbs U
+
+example : ∀ᵐ w ∂bathLaw M,∀ (x : Phase n M) (t : ℝ) (a : J),
+    energyChart U (referencePath U (x,w) t) a=freeEnergyLeg U t a x+noiseEnergyLeg U t a w :=
+  reference_energy_path hν hg he hs
+
+example {t : ℝ} (ht : 0≤t) (a : Fin k → J) (x : Phase n M) :
+    Integrable (fun w => energyAppell U ρ a (referencePath U (x,w) t)) (bathLaw M) ∧
+    (∫ w,energyAppell U ρ a (referencePath U (x,w) t) ∂bathLaw M)=
+      ∑ b,(∏ i,coefficientEntry U t (b i) (a i))*energyAppell U ρ b x :=
+  conditional_wick_leg hν hg he hs ht a x
+
+example {t : ℝ} (ht : 0≤t) (K : ComplexSlots J k) (x : Phase n M) :
+    Integrable (fun w => energyAppellTensor U ρ K (referencePath U (x,w) t)) (bathLaw M) ∧
+    (∫ w,energyAppellTensor U ρ K (referencePath U (x,w) t) ∂bathLaw M)=
+      energyAppellTensor U ρ (propagateSlots U t K) x :=
+  ⟨harmonic_wick_integrable hν hg he hs ht K x,
+    congrFun (harmonic_wick_transition hν hg he hs ht K) x⟩
+
+example (η : ℝ) (x : Phase n M) :
+    let f := fun s => portPhase (η/n) s*
+      (∫ w,(sigma (referencePath U (x,w) s).2:ℂ) ∂bathLaw M)
+    IntegrableOn f (Ioi 0) ∧
+    (∫ s in Ioi 0,f s)=energyAppellTensor U ρ (halfSlots (faceHessian U (η/n))) x :=
+  harmonic_face_input hν hg he hs η x
+
+example (H : J → J → ℂ) (B η : ℝ) (x : Phase n M) :
+    let f := fun s => portPhase (η/n) s*
+      (∫ w,wickTwo H (energyChart U (referencePath U (x,w) s)) ∂bathLaw M)
+    IntegrableOn f (Ioc 0 (B*n)) ∧
+    (n:ℂ)⁻¹*(∫ s in Ioc 0 (B*n),f s)=
+      energyAppellTensor U ρ (halfSlots (bulkHessian U H B (η/n))) x :=
+  harmonic_bulk_input hν hg he hs H B η x
+
+example {t : ℝ} (ht : 0≤t) {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a) :
+    harmonicTransition U t (energyAppellTensor U ρ (complexRaise U⁻¹ (halfSlots H)))=
+      energyAppellTensor U ρ (-symSlots (∑ i,rowTensor (fourLabelRows U H t i))) :=
+  harmonic_fourth_input hν hg he hs ht sym
+end
