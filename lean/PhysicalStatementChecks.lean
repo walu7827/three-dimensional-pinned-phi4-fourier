@@ -6982,3 +6982,65 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact ⟨z,κ,fk,Q,e,v,w,u⟩
 
 end
+
+section
+open Matrix
+open scoped Real Topology Interval ComplexConjugate
+set_option maxHeartbeats 1000000
+variable {n M : ℕ} [NeZero M] {ν : ℝ}
+local notation "J₀" => SlabCoord (Site n M)
+local notation "U₀" => bareRoot ν n M
+local notation "Z₀" => EuclideanSpace ℝ J₀
+local notation "a₀" => (fun i : Site n M => energyTestRow U₀ (siteTestRow i))
+
+-- R9 §3, internal contraction before any size limit.
+example (hν : 0<ν) (f : PacketPoint → ℂ) (X : ℝ) (i : Site n M) :
+    (∑ b : J₀,bareBranchBoard f X (.inr i) b*(a₀ i b:ℂ))=0 ∧
+    a₀ i ⬝ᵥ a₀ i=(barePeriodic ν n M)⁻¹ i i :=
+  ⟨bare_internal_zero hν f X i,bare_position_variance hν i⟩
+
+-- Physical derivative, sign, single-site variance and the pure degree-four tensor.
+example (hν : 0<ν) (f : PacketPoint → ℂ) (X : ℝ) (x : Phase n M) :
+    (∑ i : Site n M,((3*(barePeriodic ν n M)⁻¹ i i*x.1 i-x.1 i^3:ℝ):ℂ)*
+      fderiv ℝ (fun y => wickTwo (bareBranchBoard f X) (energyChart U₀ y)) x (momentumDirection i))=
+      normalTensorRead (energyChart U₀ x) (-symSlots (∑ i,attachThree (a₀ i)
+        (∑ b : J₀,bareBranchBoard f X (.inr i) b • fourthSingle (Pi.single b 1)))) :=
+  bare_force_pure_fourth hν f X x
+
+-- Each of the four rows propagates under the transpose of the same rotation.
+example (hν : 0<ν) (f : PacketPoint → ℂ) (X t : ℝ) (x : Phase n M) :
+    bareForce ν f X (decodeEnergy 1
+      (shortProp (shortDrift (barePeriodic ν n M) 0) t *ᵥ energyChart 1 x))=
+    normalTensorRead (energyChart U₀ x) (bareForceTensor (bareBranchBoard f X)
+      (fun i => (bareRotation ν t)ᵀ *ᵥ a₀ i)
+      (fun b => (bareRotation ν t)ᵀ *ᵥ Pi.single b 1)) :=
+  bare_force_flow hν f X t x
+
+-- Both physical force applications, the same Gaussian sample, no reversal,
+-- per-site normalization and both finite traces in the bilinear pairing.
+example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+    let B := fun (F : Phase n M → ℂ) (x : Phase n M) =>
+      ∑ i : Site n M,((3*(barePeriodic ν n M)⁻¹ i i*x.1 i-x.1 i^3:ℝ):ℂ)*
+        fderiv ℝ F x (momentumDirection i)
+    let G := fun z : Z₀ =>
+      let x := decodeEnergy U₀⁻¹ (fun i => z i)
+      bareQuadratic ν h X x*B (fun y => B (bareQuadratic ν f X) (bareState ν t y)) x
+    let H : Matrix J₀ J₀ ℂ := bareBranchBoard h X
+    let A : Matrix J₀ J₀ ℂ := periodicOutput ν (bareBranchBoard f X) t
+    Integrable G (energyNormal J₀) ∧
+      (∫ z,G z ∂energyNormal J₀)/((((n:ℝ)+1)*area M:ℝ):ℂ)=
+        (1/4:ℂ)*(perSiteTrace (H*A)+perSiteTrace (H*Aᵀ)) := by
+  intro B G H A
+  have v := bare_finite_pair (n:=n) (M:=M) hν h f X t
+  exact ⟨v.1,v.2.trans (normal_wick_trace H A)⟩
+
+-- R13 (115) uses exactly these frozen polynomial matrices and the same short interval.
+example (hν : 0<ν) {ι κ : Type} [Fintype ι] [Fintype κ]
+    (T : ι → ScalarMode) (P : κ → ScalarMode) (X L : ℝ) :
+    (∫ t in Ioc 0 L,(∫ z : Z₀,bareForceIntegrand ν (scalarPolynomial T) (scalarPolynomial P)
+      X t z ∂energyNormal J₀)/((((n:ℝ)+1)*area M:ℝ):ℂ))=
+      normalWickPair (n:=n) (M:=M) (fixedBoard (branchPolynomial T) X)
+        (fun a b => ∫ t in Ioc 0 L,periodicOutput ν (fixedBoard (branchPolynomial P) X) t a b) :=
+  bare_polynomial_pair hν T P X L
+
+end

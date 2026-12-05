@@ -2644,4 +2644,29 @@ $$
 
 **[R9 第三节](../ROUND9_SECOND_COLLISION.md#L58-L73) 的交叉收缩。** 在能量坐标，位置行只有位置分量 $1/\Omega$。动量行与它的[交叉符号](SlabHeat3D/RaySelfPair.lean)为 $F_{pq}(X,k)/\Omega(k)$。反演全部三个波数交换两支，分子变号，分母不变。Lean 对两种原输入都证明几乎每个位置上该函数可积且积分为零。
 
-**未付步骤。** 还须将这一零值代入 $BQ_f$ 的 Wick 展开。[四次 Wick 项](SlabHeat3D/ReturnPairTest.lean#L51-L54) 中须消去的正是内部配对乘二次项。已有[原板投影](SlabHeat3D/FourthOutput.lean#L61-L66)使用 Hartree 根和带浴演化。此处仍须用[裸周期根](SlabHeat3D/BarePeriodicRoot.lean#L20-L23)、裸单点方差与无浴传播，识别纯四次输入和 $B P_s^0 W_f$ 在原谐配对中的二次投影。当前的强收敛只撤去固定短时的输入近似。[R9 (78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 另需分部、端点、推广测试和长时强误差才能读出 $-A_3 f$。非对角极化、镜像、频率积分仍待证。(77) 和 (115) 尚未完整形式化。②至⑥未变。
+**当时未付步骤。** 还须将这一零值代入 $BQ_f$ 的 Wick 展开。[四次 Wick 项](SlabHeat3D/ReturnPairTest.lean#L51-L54) 中须消去的正是内部配对乘二次项。已有[原板投影](SlabHeat3D/FourthOutput.lean#L61-L66)使用 Hartree 根和带浴演化。此处仍须用[裸周期根](SlabHeat3D/BarePeriodicRoot.lean#L20-L23)、裸单点方差与无浴传播，识别纯四次输入和 $B P_s^0 W_f$ 在原谐配对中的二次投影。当前的强收敛只撤去固定短时的输入近似。[R9 (78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 另需分部、端点、推广测试和长时强误差才能读出 $-A_3 f$。非对角极化、镜像、频率积分仍待证。(77) 和 (115) 尚未完整形式化。②至⑥未变。
+
+## R9 有限周期板力配对
+
+**① 的调用位置。** [R13 (115) 第二项](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 调用 [R9 第三节](../ROUND9_SECOND_COLLISION.md#L58-L73) 与 [(77)](../ROUND9_SECOND_COLLISION.md#L100-L107)。本步固定慢位置 $X$，在同一有限周期板上接通 (77) 右边。令 $V=(n+1)M^2$，$K$ 为裸周期刚度，$U=\sqrt K$，能量变量 $z=(Uq,p)$ 服从标准高斯。记 $A_f$ 为两支 $f(X,k),f(X,-k)$ 的能量矩阵，$Q_f$ 采用原二次 Wick 式的 $1/2$。
+
+**原始输入。** [离散逆变换](SlabHeat3D/BareBranchGrid.lean)的核在位移 $-i+j$ 处读字符，除以 $V$。全波数反演使 $A_f$ 转置对称，配对保留复双线性。[多项式输入](SlabHeat3D/BareBranchPolynomial.lean)逐尺寸等于此前固定位置的量子化。对每个格点，令 $a_i$ 为[位置行](SlabHeat3D/BarePositionRow.lean)，$l_i$ 为 $A_f$ 的动量行。已证
+$$
+ a_i^T a_i=(K^{-1})_{ii},\qquad
+ a_i^T l_i=\frac1V\sum_{k\ {\rm on\ grid}}
+ \frac{F_{pq}(X,k)}{\Omega(k)}=0 .
+$$
+[内部收缩](SlabHeat3D/BareInternalPair.lean)在有限网格上就消失，反演不动点也包含在内。由此把[物理动量导数](SlabHeat3D/BareFourthForce.lean)
+$B=\sum_i(3(K^{-1})_{ii}q_i-q_i^3)\partial_{p_i}$
+直接作用于 $Q_f$，得到纯四次。按[标准高斯 Wick 取值](SlabHeat3D/BareNormalTensor.lean)，其[对称系数](SlabHeat3D/BareSymmetricForce.lean)恰为 $-\operatorname{Sym}\sum_i a_i^{\otimes3}\otimes l_i$。
+
+**传播和第二次力。** [裸流](SlabHeat3D/BareRotation.lean)由原物理方程取零摩擦得到。能量坐标的生成矩阵反对称，故[传播矩阵正交](SlabHeat3D/BareRotationPair.lean)，[四条腿](SlabHeat3D/BareForceFlow.lean)均乘同一转置，Wick 扣项随之保持。[第二次动量微分](SlabHeat3D/BareSecondForce.lean)使两个负号相消。用[交叉收缩](SlabHeat3D/BareCrossProjection.lean)取得完整二次投影，保留 $18,36,18$。为复用已有的标准高斯恒等式，[换坐标](SlabHeat3D/BareCrossChart.lean)只改变取值变量，全部行仍来自裸周期板。[正交余项](SlabHeat3D/BareNormalProjection.lean)使用共轭测试再取共轭，恢复原双线性配对。辅助坐标的 Hartree 根没有进入物理方差或无浴演化。
+
+**代回原式。** [行矩阵等式](SlabHeat3D/BarePeriodicRows.lean)把这个投影认回 [R13 短时替换](SlabHeat3D/ShortPeriodicRead.lean)已用的周期输出矩阵 $C_s$（代码中为 periodicOutput）。[有限板恒等式](SlabHeat3D/BareFinitePair.lean)给出可积性和
+$$
+ \frac1V\mathbb E_0[Q_h B P_s^0 BQ_f]
+ =\frac{\operatorname{Tr}(A_h C_s)+\operatorname{Tr}(A_h C_s^{\mathsf T})}{4V}.
+$$
+两槽用同一裸高斯样本，此处没有动量反转。[迹与短时积分交换](SlabHeat3D/BarePairTime.lean)后，[积分等式](SlabHeat3D/BareIntegratedPair.lean)右边精确使用此前的 periodicIntegral。这里没有改变原板真实温差源配对中的动量反转。
+
+**还差的极限。** 有限板允许任意给定的网格值。对仅按几乎处处定义的输入，不能从这里直接断言网格采样收敛。按 (77) 先用固定多项式和有限平移，把上述每格点迹的尺寸极限接到冻结 Haar 卷积和正支读数，随后按已有界撤近似。尚须按 [(78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 做分部、端点、推广测试与长时强误差。完整 (77)、负碰撞算子与 (115) 仍待证，②至⑥未变。

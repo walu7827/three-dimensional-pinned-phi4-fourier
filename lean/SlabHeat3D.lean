@@ -187,3 +187,4 @@ import SlabHeat3D.PacketPeriodicReturn
 import SlabHeat3D.FrozenShortReturn
 import SlabHeat3D.BareShortReturn
 import SlabHeat3D.RayShortReturn
+import SlabHeat3D.BareIntegratedPair
