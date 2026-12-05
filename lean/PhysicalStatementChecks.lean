@@ -7506,3 +7506,63 @@ example (p : 0<ν) {κ : Type} [Fintype κ] (Q : κ → SlabMode)
     ⟨bare_polar_gap p x,(bare_frozen_commutator p Q s).2 x⟩⟩
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 1400000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+local notation "S₀" => (fun n => Site n (m n))
+local notation "E₀" => (fun n => SlabCoord (S₀ n))
+
+-- The true temperature source is normalized by the whole volume.
+-- In particular the endpoint difference has no extra coupling factor.
+example {n M : ℕ} [NeZero M] {e T : ℝ} (p : 0<ν) (v : 0≤e) (s : 3*e<ν^4)
+    (hn : 0<n) (ht : 0≤T) (ξ : ℝ)
+    (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) :
+    let U := hartreeEnergyRoot n M p zero_le_one v s
+    let C := complexStiffness (energyDriftMatrix U)
+    let f := fourthWick U A
+    let r := sourceRead (n:=n) (M:=M) ν 1 e T ξ
+    r (fourthWick U (Cᵀ*A+A*C))=
+      (portPhase ξ T*truePair ν 1 e f T-truePair ν 1 e f 0)/(slabVolume n M:ℂ)-
+      ((ξ:ℂ)*Complex.I)*r f-
+      (e:ℂ)*r (hartreePerturbation (hartreeProfile n M p zero_le_one v s) f) :=
+  polar_wick_balance p v s hn ht ξ A
+
+private def checkPolar115 (p : 0<ν) (he : ∀ n,0≤ε n) (B η : ℝ)
+    (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → Matrix (E₀ n) (E₀ n) ℂ)
+    (f : PacketPoint → ℂ) (g : 𝓢(ℝ,ℂ)) : Prop :=
+  ∃ z : JointH,BarePositionAction ν p f z ∧ ∀ δ : ℝ,0<δ → ∀ᶠ L in atTop,
+    ∃ (κ : Type) (_ : Fintype κ) (T : κ → SlabMode) (K : ℝ),
+      (∀ a,∃ b : ℤ,∃ c : ℂ,∀ y,(T a).coeff y=c*fourier b (unitAngle y)) ∧ 0≤K ∧
+      (∀ n,PairBound (Matrix.of (packetOdd (slabQuantize (n:=n) (M:=m n) T))) K) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
+        let b := hartreePerturbation (hartreeProfile n (m n) p zero_le_one (he n) s)
+        let r := sourceRead (n:=n) (M:=m n) ν 1 (ε n) (B*n) (η/n)
+        let w := Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law z
+        ‖r (cutReturn U (F n U) (min L (B*n)) 0 (η/n))+
+          r (fourthWick U (packetHessianL2 (wrappedWindow g n) w))+
+          (ε n:ℂ)*r (b (fourthWick U (packetOdd (slabQuantize T))))‖<δ
+
+example (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (η : ℝ)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
+    checkPolar115 (m:=m) p he B η (fun n U => faceHessian U (η/n))
+      (fun x => faceImpactSymbol ν ℓ η ℓ x true) g :=
+  face_polar_balance p he scale hm hl hb η g hg
+
+example (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hb : 0≤B) (η : ℝ)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    checkPolar115 (m:=m) p he B η
+      (fun n U => bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n))
+      (reflectedBulkSymbol ν B η f) g :=
+  packet_polar_balance p he scale hm hb η g hg f hf
+
+end

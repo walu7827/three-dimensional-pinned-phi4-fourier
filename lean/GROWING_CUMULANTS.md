@@ -2855,4 +2855,37 @@ $$
 $$
 已证分母模至少为 $2\nu$，$R$ 连续、反波数转置对称且镜像奇，[同时满足](SlabHeat3D/BareFrozenCommutator.lean) $C^*R+RC=P_+ A P_-+P_- A P_+$。
 
-**仍缺。** $E_{n,j}$ 在有限板上的配对还没有消失。须将其接到上述镜像奇符号，用固定有限平移近似和实际漂移控制归一化 HS 误差，计入端阻尼。再按 [R12 (105)](../ROUND12_TRUE_QUADRATIC.md#L87-L100) 的 R13 版本，用真实温差源的详细平衡、非线性差估计、常数投影消去和频率支配完成 (115)。当前结论逐频率成立。
+**当时余项。** $E_{n,j}$ 在有限板上的配对还没有消失。须将其接到上述镜像奇符号，用固定有限平移近似和实际漂移控制归一化 HS 误差，计入端阻尼。再按 [R12 (105)](../ROUND12_TRUE_QUADRATIC.md#L87-L100) 的 R13 版本，用真实温差源的详细平衡、非线性差估计、常数投影消去和频率支配完成 (115)。当前结论逐频率成立。
+
+## R13 实际板漂移和真实详细平衡
+
+**①，[(115) 第三项](../ROUND13_WEAK_TRANSPORT.md#L95-L102)。** 沿用上节 $E_{n,j}$。以下用 $r_n(h)=[h,S_\eta]$ 表示作用在多项式上的配对，$U_Q$ 表示能量坐标中带 $1/2$ 的谐 Wick 二次式。令 $\xi=\eta/n$，$T=Bn$。只有四次输入的二次输出截在 $\min(L,T)$，真实源一直积分到 $T$。
+
+**从同一余项到实际板。** [两类输入](SlabHeat3D/PolarInputMirror.lean)经过传播后给出[转置对称、镜像奇的短段输出](SlabHeat3D/PolarOutputMirror.lean)。因而将有限平移近似改为其对称镜像奇部，改变量至多是原逼近误差的两倍。这里没有假设未知真实源另具某种极限。[镜像作用](SlabHeat3D/PolarReadModes.lean)在纵坐标格点 $r\mapsto n-r$ 留下一个网格相位，其归一化 HS 误差趋零。[两支量化和有限平移比较](SlabHeat3D/PolarRemainderBlocks.lean)用全波数反号，将投影的 $E_{n,j}$ 接到前节同一解的 $C^*R+RC$。
+
+[有限平移逼近](SlabHeat3D/PolarSolutionModes.lean)给每个固定近似一个逐板算子界 $K_i$。[选择漂移近似](SlabHeat3D/PolarSpatialChoice.lean)使其误差 $r_i$ 满足 $K_i r_i\to0$，故无需假设 $\sup_i K_i<\infty$。[符号极限](SlabHeat3D/PolarSymbolLimit.lean)在联合位置和波数空间取。由[周期乘子](SlabHeat3D/PolarDriftGrid.lean)到[实际能量漂移](SlabHeat3D/PolarDriftGap.lean)的归一化 HS 距离至多
+$$
+ \sqrt2\,\frac{3\epsilon/\nu^2+2/\sqrt{n+1}}{\nu}
+ +\frac{2}{\sqrt{n+1}}.
+$$
+末项来自端阻尼。[逐板乘积估计](SlabHeat3D/PolarBoardApprox.lean)同时控制两侧乘法。实际漂移与镜像对易，故[可取](SlabHeat3D/PolarRemainderDrift.lean)同一个固定有限平移在各板的对称镜像奇部 $Q_n$。对任意容差，充分大的板上投影余项与 $C_n^TQ_n+Q_nC_n$ 的归一化 HS 距离低于容差。这里是普通转置。
+
+**真实详细平衡。** 对 $h=U_Q$，令 $P(h,t)$ 为未除以体积、含动量反转的真实配对。写 $\mathcal B$ 为真实生成元与谐生成元之差除去耦合系数后的扰动算子。[逐标签积分](SlabHeat3D/PolarWickBalance.lean)得到
+$$
+ r_n(U_{C_n^TQ+QC_n})=
+ \frac{e^{i\xi T}P(h,T)-P(h,0)}{V}
+ -i\xi r_n(h)-\epsilon r_n(\mathcal B h).
+$$
+此处用 R13 的原温差源，两个端点都没有 [R12 (105)](../ROUND12_TRUE_QUADRATIC.md#L87-L100) 另一种源的额外 $\epsilon$。在[两个端点换中心](SlabHeat3D/PolarEndpoint.lean)只差常数，温差源均值为零。用 R21 整块 Gram 界已有的二次推论和 (102)，[前两部分的合计模](SlabHeat3D/PolarEndpointBound.lean)至多
+$$
+ C_{\nu,K}\left(2/\sqrt{n+1}+|\eta/n|\sqrt B\right).
+$$
+先固定近似和频率，此量趋零。
+
+**代回。** 对[端面输入和反射波包](SlabHeat3D/PolarPhysicalBalance.lean)，$z=A_3 f$ 取上节同一联合代表。每个 $\delta>0$、充分大的 $L$，可先固定一个有限平移及其界，再对所有充分大的板得到
+$$
+ |v_n+r_n(U_{P_n(z)})+\epsilon r_n(\mathcal B U_{Q_n})|<\delta .
+$$
+还须按 [R8 (65) 首式](../ROUND8_TRUE_RETURN.md#L27-L47) 和 [R12 (102)](../ROUND12_TRUE_QUADRATIC.md#L39-L46) 控制最后一项。端点换中心只处理二次测试中的常数。完整 (115) 仍需原常数投影的镜像消去及原权下的频率支配。
+
+**下一处实际调用。** 对固定 $Q$，由[动量行展开](SlabHeat3D/ForceSample.lean)取得 (65) 中的 $W$。只需 $X=Z$ 的首式。可沿用 R7 [辅助梯度流协方差界](SlabHeat3D/StaticGradientBound.lean)在[真实端点](SlabHeat3D/StaticRankBounds.lean)的情形。取两槽相同，利用[裸 Green 矩阵](SlabHeat3D/BareGreen.lean)的非负、对称与行和 $1/\nu^2$，即可着手原文的方差估计。这里尚须在 Lean 中接上方差界、镜像中心化和所需方向矩，再用原源界。此调用不需要 (65) 的相关随机方向次式。
