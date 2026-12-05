@@ -6890,3 +6890,95 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact ⟨κ,fk,Q,gap,read,actual⟩
 
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ComplexConjugate
+set_option maxHeartbeats 800000
+
+-- R9 §3. This is the mixed position and momentum contraction.
+example (ν : ℝ) (f : PacketPoint → ℂ) (X : ℝ) (k : SlabWave) :
+    branchMatrix f (X,-k) true false*(bareFrequency ν (X,-k):ℂ)⁻¹=
+      -(branchMatrix f (X,k) true false*(bareFrequency ν (X,k):ℂ)⁻¹) :=
+  ray_self_reverse ν f (X,k)
+
+-- The two limits are ordered, with one exceptional set for all tests.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {κ : ℕ → Type} [∀ j,Fintype (κ j)] {Q : ∀ j,κ j → SlabMode}
+    {d : PacketPoint → ℂ} (h : RayWickRead m Q d) :
+    ∀ᵐ X ∂cellLaw,
+      (∃ p : ∀ j,MemLp (fun k : SlabWave => barePolarRead (slabSymbol (Q j)) true (X,k)) 2 waveLaw,
+        ∃ q : MemLp (fun k : SlabWave => d (X,k)) 2 waveLaw,
+          Tendsto (fun j => (p j).toLp _) atTop (𝓝 (q.toLp _))) ∧
+      ∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode),
+        ∃ v : ℕ → ℂ,
+          (∀ j,Tendsto (fun n => normalWickPair (n:=n) (M:=m n)
+            (fixedBoard (branchPolynomial T) X) (fixedBoard (Q j) X)) atTop (𝓝 (v j))) ∧
+          Tendsto v atTop (𝓝 (∫ k : SlabWave,scalarPolynomial T (X,k)*d (X,k) ∂waveLaw)) := h
+
+-- R13 (115), original face ray.
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ) :
+    let a := fun x => faceImpactSymbol ν ℓ η ℓ x true
+    let l := if B=0 then 0 else L
+    let d := fun x => ∫ t in Ioc 0 l,bareDiagonal ν (branchMatrix a) t x
+    (∀ᵐ X ∂cellLaw,Integrable (fun k : SlabWave => raySelfPair ν a (X,k)) waveLaw ∧
+      (∫ k : SlabWave,branchMatrix a (X,k) true false*(bareFrequency ν (X,k):ℂ)⁻¹ ∂waveLaw)=0) ∧
+    ∃ (κ : ℕ → Type) (_ : ∀ j,Fintype (κ j)) (Q : ∀ j,κ j → SlabMode),
+      Tendsto (fun j => ∫ q,(∑ i,∑ k,‖slabSymbol (Q j) (framePoint q) i k-
+        (∫ t in Ioc 0 l,bareOutputSymbol ν (branchMatrix a) t (framePoint q) i k)‖^2) ∂frameLaw)
+        atTop (𝓝 0) ∧
+      Tendsto (fun j => ∫ q,‖barePolarRead (slabSymbol (Q j)) true (framePoint q)-d (framePoint q)‖^2
+        ∂frameLaw) atTop (𝓝 0) ∧
+      RayWickRead m Q d ∧
+      ∀ j,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+          let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+          let A := faceHessian U (η/n)
+          let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
+          let V := ((n:ℝ)+1)*area (m n)
+          let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+          let μ := gibbs n (m n) ν 1 (ε n)
+          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize (Q j) a b‖^2)/V)<1/((j:ℝ)+1) ∧
+          ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
+            (∫ x,S x*fourthWick U (slabQuantize (Q j)) (momentumReverse x) ∂μ)/(V:ℂ)‖<1/((j:ℝ)+1) := by
+  obtain ⟨r,z⟩ := face_ray_return hν he scale hm hl hb p η
+  obtain ⟨κ,fk,Q,_,_,h,u⟩ := r
+  obtain ⟨_,_,e,_,v,w⟩ := h
+  exact ⟨z,κ,fk,Q,e,v,w,u⟩
+
+-- R13 (115), original reflected packet.
+example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    let a := reflectedBulkSymbol ν B η f
+    let l := if B=0 then 0 else L
+    let d := fun x => ∫ t in Ioc 0 l,bareDiagonal ν (branchMatrix a) t x
+    (∀ᵐ X ∂cellLaw,Integrable (fun k : SlabWave => raySelfPair ν a (X,k)) waveLaw ∧
+      (∫ k : SlabWave,branchMatrix a (X,k) true false*(bareFrequency ν (X,k):ℂ)⁻¹ ∂waveLaw)=0) ∧
+    ∃ (κ : ℕ → Type) (_ : ∀ j,Fintype (κ j)) (Q : ∀ j,κ j → SlabMode),
+      Tendsto (fun j => ∫ q,(∑ i,∑ k,‖slabSymbol (Q j) (framePoint q) i k-
+        (∫ t in Ioc 0 l,bareOutputSymbol ν (branchMatrix a) t (framePoint q) i k)‖^2) ∂frameLaw)
+        atTop (𝓝 0) ∧
+      Tendsto (fun j => ∫ q,‖barePolarRead (slabSymbol (Q j)) true (framePoint q)-d (framePoint q)‖^2
+        ∂frameLaw) atTop (𝓝 0) ∧
+      RayWickRead m Q d ∧
+      ∀ j,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+          let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
+          let A := bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n)
+          let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
+          let V := ((n:ℝ)+1)*area (m n)
+          let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
+          let μ := gibbs n (m n) ν 1 (ε n)
+          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize (Q j) a b‖^2)/V)<1/((j:ℝ)+1) ∧
+          ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
+            (∫ x,S x*fourthWick U (slabQuantize (Q j)) (momentumReverse x) ∂μ)/(V:ℂ)‖<1/((j:ℝ)+1) := by
+  obtain ⟨r,z⟩ := packet_ray_return hν he scale hm hb p η g hg f hf
+  obtain ⟨κ,fk,Q,_,_,h,u⟩ := r
+  obtain ⟨_,_,e,_,v,w⟩ := h
+  exact ⟨z,κ,fk,Q,e,v,w,u⟩
+
+end

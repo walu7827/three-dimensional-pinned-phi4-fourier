@@ -2625,4 +2625,23 @@ $$
   $\int h(X,k)\int_0^l d_{s,j}(X,k)\,ds\,dk$
   的差小于 $\tau(1+4\int|h(X,k)|\,dk)$。尺寸阈值可依赖 $h,X,Q$。因此可在尺寸之后令 $\tau$ 趋零。
 
-两个配对各有用途，未把真实源换成高斯。下一步可复用[端面](SlabHeat3D/FaceFejer.lean)和[波包](SlabHeat3D/BulkFejer.lean)已有的统一界与几乎处处收敛。须把它们传过冻结卷积和短时积分，按原式所需范数撤去输入近似。不能由几乎处处收敛推出对所有 $X$ 一致。随后还要核对 $W_f=BQ_f$ 纯四次，并将上述矩阵接回原谐力 $B P_s^0 W_f$。还缺推广测试、[(78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 的分部、端点和强 $L^2$ 界。固定测试下的读数尚不能给出 $-A_3f$。非对角极化、镜像与频率积分未消去。(77) 和 (115) 均未完成机器验证，②至⑥未变。
+两个配对各有用途，未把真实源换成高斯。当时尚需把两种输入的有界逼近传过冻结卷积和短时积分。下节完成这一步。
+
+## R13 撤去原射线输入近似
+
+**① 的调用位置。** [R13 (115) 第二项](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 要对 [(113) 的反射波包和端面输入](../ROUND13_WEAK_TRANSPORT.md#L52-L61) 使用 [R9 (77)](../ROUND9_SECOND_COLLISION.md#L100-L107)。固定 $\eta,L$，仍记 $l=L$（$B=0$ 时 $l=0$）。令 $f=f_+$ 或 $f_g$，$F$ 是两支为 $f(X,k),f(X,-k)$ 的矩阵。以原输入 $F$ 代入上节三项收缩得到 $D_s$，记
+$$
+ D=\int_0^l D_s\,ds,\qquad d=\int_0^l e_+^*D_s e_+\,ds.
+$$
+
+**撤近似的依据。** [输入](SlabHeat3D/RayShortInputs.lean)复用原 Fejér 界与几乎处处收敛。端面包括掠射零值。波包先在正则集转移收敛，零测集外读原反射符号。[短时界](SlabHeat3D/RayShortLimit.lean)保留整段时间共用的例外集。对几乎每个 $X$，两个波数例外集均为零测。对每个输出波数 $k$，$q\mapsto k-q$ 保持 Haar 测度，故[卷积](SlabHeat3D/RayShortMatched.lean)可用支配收敛。[三项收缩](SlabHeat3D/RayShortProducts.lean)与[完整输出](SlabHeat3D/RayShortOutput.lean)保留转置反演、两个自由矩阵指标和原系数。[短时积分](SlabHeat3D/RayShortTime.lean)及[极化](SlabHeat3D/RayShortIntegral.lean)给出几乎处处的时间可积性和 $e_+^*D e_+=d$。
+
+**同一列多项式。** [两种原输入](SlabHeat3D/RayShortReturn.lean)均得到[如下次序](SlabHeat3D/RayReturnLimit.lean)。对精度指标 $j$ 取输入阶 $u(j)\ge j$，使上节的两个容差均可取 $1/(j+1)$，据此固定输出多项式 $Q_j$。尺寸阈值可依赖 $j$。记 $A_j$ 为它的矩阵符号。
+
+- 对每个 $j$，充分大尺寸下，原板短时 Hessian 与该量子化的归一化 HS 误差、代回真实温差源的配对误差均小于 $1/(j+1)$。保留 $\xi=\eta/n$、内窗 $\min(L,Bn)$、整段外源、动量反转、真实 Gibbs 与体积 $(n+1)M^2$。
+- [整块均方误差](SlabHeat3D/RayShortEnergy.lean)按 (113) 的同一帧测度满足 $\int\sum_{i,k}|(A_j-D)_{ik}|^2\to0$，各项可积。[正支](SlabHeat3D/RayFrozenRead.lean)也在联合均方下趋于 $d$。逐元界对 $j$ 一致，可依赖固定短时及频率。
+- 对几乎每个 $X$，[波数强极限与二次配对](SlabHeat3D/RayShortWick.lean)给出 $e_+^*A_j e_+\to d$ 于 $L^2(dk)$。在同一位置例外集之外，对每个标量三角多项式 $h$，冻结周期板的每格点二次 Wick 配对先取尺寸极限再令 $j\to\infty$，得到 $\int h(X,k)d(X,k)\,dk$。没有交换两层极限。
+
+**[R9 第三节](../ROUND9_SECOND_COLLISION.md#L58-L73) 的交叉收缩。** 在能量坐标，位置行只有位置分量 $1/\Omega$。动量行与它的[交叉符号](SlabHeat3D/RaySelfPair.lean)为 $F_{pq}(X,k)/\Omega(k)$。反演全部三个波数交换两支，分子变号，分母不变。Lean 对两种原输入都证明几乎每个位置上该函数可积且积分为零。
+
+**未付步骤。** 还须将这一零值代入 $BQ_f$ 的 Wick 展开。[四次 Wick 项](SlabHeat3D/ReturnPairTest.lean#L51-L54) 中须消去的正是内部配对乘二次项。已有[原板投影](SlabHeat3D/FourthOutput.lean#L61-L66)使用 Hartree 根和带浴演化。此处仍须用[裸周期根](SlabHeat3D/BarePeriodicRoot.lean#L20-L23)、裸单点方差与无浴传播，识别纯四次输入和 $B P_s^0 W_f$ 在原谐配对中的二次投影。当前的强收敛只撤去固定短时的输入近似。[R9 (78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 另需分部、端点、推广测试和长时强误差才能读出 $-A_3 f$。非对角极化、镜像、频率积分仍待证。(77) 和 (115) 尚未完整形式化。②至⑥未变。
