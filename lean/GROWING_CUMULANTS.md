@@ -1678,4 +1678,35 @@ $$
 $$
  \limsup_n\|\operatorname{Op}_n(P_j)\|\le\sup_x\|P_j(x)\|\le2.
 $$
-[原板定理](SlabHeat3D/PhysicalQuantizedBound.lean)还给出逐向量形式。任取 $C>2$，对每个固定 $j$，充分大尺寸时该 $C$ 可用于所有输入。尺寸阈值可以依赖 $j$。[物理命题检查](PhysicalStatementChecks.lean)核对了这一顺序。后续须证明 $D_H$ 的归一化 HS 替换，再将这些界代入 [R5 的乘积估计](../ROUND5_SIGNED_PAIR.md#L65-L70)和 R6 (52)。
+[原板定理](SlabHeat3D/PhysicalQuantizedBound.lean)还给出逐向量形式。任取 $C>2$，对每个固定 $j$，充分大尺寸时该 $C$ 可用于所有输入。尺寸阈值可以依赖 $j$。[物理命题检查](PhysicalStatementChecks.lean)核对了这一顺序。下一节完成 $D_H$ 的归一化 HS 替换和两侧乘积逼近。后续须接入 [R5 的乘积估计](../ROUND5_SIGNED_PAIR.md#L65-L70)和 R6 (52)。
+
+## R6 刚度平方根与两侧矩阵乘积
+
+[R6 (44)](../ROUND6_FIRST_COLLISION.md#L26-L35) 在能量坐标中写出 $D_H L_n(\xi)D_H$。[同轮 (52) 前](../ROUND6_FIRST_COLLISION.md#L101-L109) 要把 $D_H$ 换成裸周期乘子。记 $N=n+1$，$V=NM^2$，$d_V(A,B)=V^{-1/2}\|A-B\|_{\rm HS}$。
+
+**刚度。** 取原板单位弹簧，$K_0$ 是补回跨端键且无 Hartree 位移的裸周期刚度。由[原板定义](SlabHeat3D/PeriodicHartreeGeometry.lean)和[自洽界](SlabHeat3D/HartreeFixedPoint.lean#L32-L35)，
+$$
+ K_H-K_0=\operatorname{diag}(3\epsilon v_H)-E^TE,\qquad 0<v_H\le\nu^{-2}.
+$$
+$E$ 每行读同一横向格点的两面之差。[端面计算](SlabHeat3D/ClosingMass.lean)给 $\|E^TE\|_{\rm HS}^2\le4M^2$。因此[刚度误差](SlabHeat3D/StiffnessMass.lean)满足 $d_V(K_H,K_0)\le3\epsilon/\nu^2+2/\sqrt N$。
+
+**两套谱基。** 令 $U=\sqrt{K_H},W=\sqrt{K_0}$，分别取正交谱基 $P,Q$，频率为 $u_i,w_j$。在[混合坐标](SlabHeat3D/MixedRootBasis.lean)中，
+$$
+ [P^T(K_H-K_0)Q]_{ij}=(u_i+w_j)[P^T(U-W)Q]_{ij}.
+$$
+[原板强制性与正根](SlabHeat3D/RootDifference.lean)给 $u_i\ge\nu,w_j>0$。利用两侧换基保持平方和，得到[原板定量界](SlabHeat3D/PhysicalRootMass.lean)。动量块恰好相消，故对 $D_H=\operatorname{diag}(U,I)$ 和 $D_0=\operatorname{diag}(W,I)$，
+$$
+ d_V(D_H,D_0)\le\nu^{-1}(3\epsilon/\nu^2+2/\sqrt N).
+$$
+[两块矩阵的极限](SlabHeat3D/ChartReplacement.lean)仍以格点数归一化。
+
+**周期识别。** [裸周期刚度](SlabHeat3D/BarePeriodicRoot.lean)保留六个邻点的真实重数。[作用在三维字符上](SlabHeat3D/BareStencil.lean)给 $\Omega(k)^2=\nu^2+\sum_{a=1}^3(2-2\cos k_a)$。正根取正频率。由对称性，[离散 Fourier 侧的两个块](SlabHeat3D/BareMultiplier.lean)恰为 $\operatorname{diag}(\Omega(k),1)$。[两个能量矩阵的算子范数](SlabHeat3D/ChartAction.lean)有共同尺寸一致界 $C_\nu$。
+
+**代入 (51)。** 记 $P_{nj}=\operatorname{Op}_n(P_j)$。由 (44) 的 $\|L_n\|\le1/2$、[左右乘积估计](SlabHeat3D/ProductDistance.lean)和[逐因子相减](SlabHeat3D/FaceProduct.lean)，
+$$
+ d_V(D_H L_n D_H,D_0 P_{nj}D_0)
+ \le C_\nu d_V(D_H,D_0)+C_\nu^2 d_V(L_n,P_{nj}).
+$$
+[原记录频率下的定理](SlabHeat3D/PhysicalProductLimit.lean)给左端先取尺寸上极限、再令 $j\to\infty$ 的结果为零。原矩阵有统一算子界，近似矩阵对每个固定 $j$ 在充分大尺寸也有共同算子界。[物理检查](PhysicalStatementChecks.lean)展开了两个乘积和 $\xi=\lambda/(q/\epsilon^2)$。
+
+**余下接合。** 这里的原矩阵按 (44) 右端定义。要回到 [R5 (39)–(40)](../ROUND5_SIGNED_PAIR.md#L30-L54)，仍须核对原传播积分、取动量行、右乘符号，并控制两项收缩。固定短时间的周期比较、有限平移求和与极限端识别仍待完成。该步骤服务于 R6 (43) 和 [R12 (99)](../ROUND12_TRUE_QUADRATIC.md#L9-L28)。它也提供 [R9](../ROUND9_SECOND_COLLISION.md#L67) 调用的正根比较，逆矩阵和传播的比较另计。

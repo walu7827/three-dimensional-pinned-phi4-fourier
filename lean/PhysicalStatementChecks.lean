@@ -4720,3 +4720,71 @@ example : ∃ C : ℝ,∀ j,∀ᶠ n in atTop,∀ v : SlabCoord (Site n (m n)) �
     cLength (fun a => ∑ b,slabQuantize (faceFejer ν ℓ l q j) a b*v b)≤C*cLength v :=
   ⟨3,fun j => physical_quantized_eventually hν ℓ l q j m (by norm_num)⟩
 end
+
+section
+open Filter Matrix SlabHeat3D.PacketTopology
+open scoped Topology Real MatrixOrder
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => hartreeEnergyRoot n M hν oneSpring he hs
+local notation "J" => SlabCoord (Site n M)
+
+-- Bare means zero Hartree shift and the closing bonds restored.
+example :
+    (Real.sqrt (slabVolume n M))⁻¹*
+      Real.sqrt (∑ i,∑ j,(physicalHartree n M hν oneSpring he hs i j-
+        torusHartree ν 1 0 (0 : Field n M) i j)^2)≤
+      3*ε*(1/ν^2)+2*Real.sqrt (1/((n:ℝ)+1)) :=
+  normalized_stiffness_bound hν he hs
+
+-- Check the physical two-block matrix, divided by the square root of
+-- the site volume. The momentum block is included on both sides.
+example :
+    hsDistance (fun a b => (chartEntry U a b:ℂ))
+      (fun a b => (chartEntry (CFC.sqrt (torusHartree ν 1 0 (0 : Field n M))) a b:ℂ))≤
+      (3*ε*(1/ν^2)+2*Real.sqrt (1/((n:ℝ)+1)))/ν :=
+  chart_hs_bound hν he hs
+
+include hν in
+example (v : J → ℂ) (k : SlabGrid n M) (i : Bool) :
+    gridPair (complexChart (bareRoot ν n M) *ᵥ v) k i=
+      (if i then 1 else (Real.sqrt (limitingNormalMass ν (gridAngle k.2.1) (gridAngle k.2.2)+
+        2-2*(fourier 1 (gridAngle k.1)).re):ℂ))*gridPair v k i := by
+  have a := bare_chart_multiplier hν v k i
+  unfold bareSymbol at a
+  rw [Finset.sum_eq_single i] at a
+  · rw [if_pos rfl] at a
+    exact a
+  · intro j _ h
+    rw [if_neg (Ne.symm h),zero_mul]
+  · simp
+end
+
+section
+open Filter Matrix
+open scoped Topology Real
+variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν oneSpring (he n) (hs n))
+local notation "B" => (fun n => bareRoot ν n (m n))
+
+-- Common bounds on both matrices before taking momentum rows.
+example (l q : ℝ) :
+    (∀ n,‖energyOp (chartProduct (U n) (faceHessian (U n) (l*ε n^2/q)))‖≤
+      forwardCost ν 1*(1/2)*forwardCost ν 1) ∧
+    (∀ j,∀ᶠ n in atTop,‖energyOp (chartProduct (B n) (slabQuantize (faceFejer ν ℓ l q j)))‖≤
+      forwardCost ν 1*3*forwardCost ν 1) :=
+  physical_product_bounds hν he hs l q
+
+-- Expand both products, keeping the actual signed kernel at λ/t and
+-- the same position-dependent quantization as (51).
+example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hm : Tendsto m atTop atTop) (l q : ℝ) :
+    Tendsto (fun j => limsup (fun n => hsDistance
+      (complexChart (U n)*Matrix.of (faceHessian (U n) (l/(q/ε n^2)))*complexChart (U n))
+      (complexChart (B n)*Matrix.of (slabQuantize (n:=n) (M:=m n) (faceFejer ν ℓ l q j))*complexChart (B n)))
+      atTop) atTop (𝓝 0) := by
+  simp only [div_div_eq_mul_div]
+  exact physical_product_limit hν he hs scale hm l q
+end
