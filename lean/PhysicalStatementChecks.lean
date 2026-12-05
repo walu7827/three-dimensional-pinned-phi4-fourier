@@ -5462,3 +5462,51 @@ example {ν : ℝ} (p : 0<ν) :
   have t := resonance_marginals p
   simp only [resonanceMeasure,freeLaw,poissonWidth,phase_four,collisionWaves] at t
   exact t
+
+open Filter
+open scoped Topology
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1000000
+
+-- R6 before (54). Weak limits use the original finite measures and all
+-- approaches to zero from the right, with the same bound for every limit.
+example {ν : ℝ} (p : 0<ν) (η : ℝ) :
+    (finiteResonance ν p η : Measure FreeWaves)=
+      freeLaw.withDensity (fun k =>
+        ENNReal.ofReal (η/(π*(η^2+(collisionPhase ν k)^2)))) := rfl
+
+example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0) :
+    ∃ (F : Filter ℝ) (_ : F.NeBot),F≤L ∧
+      ∃ ρ : FiniteMeasure FreeWaves,Tendsto (finiteResonance ν p) F (𝓝 ρ) :=
+  resonance_weak_compact p l
+
+example {ν : ℝ} (p : 0<ν) :
+    ∃ K : ℝ,0≤K ∧ ∀ (L : Filter ℝ) [L.NeBot],L≤𝓝[>] 0 →
+      ∀ ρ : FiniteMeasure FreeWaves,Tendsto (finiteResonance ν p) L (𝓝 ρ) →
+        ∀ i : Fin 4,(ρ : Measure FreeWaves).map (fun k => collisionWaves k i)≤
+          ENNReal.ofReal K • waveLaw :=
+  weak_resonance_marginals p
+
+example {ν : ℝ} (p : 0<ν) :
+    (dispersionHessian ν 0).det=(ν⁻¹)^3 := dispersion_det_origin p
+
+example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+    {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
+    ∀ᵐ k ∂(ρ : Measure FreeWaves),∀ i : Fin 4,
+      (Matrix.of fun a b : Fin 3 => fderiv ℝ (fderiv ℝ
+        (fun z => bareFrequency ν (0,collisionWaves k i+torusAngles z))) 0
+          (waveDirection a) (waveDirection b)).det≠0 :=
+  weak_regular_legs p l t
+
+example {ν : ℝ} (p : 0<ν) (k : FreeWaves) (i j : Fin 3) :
+    fderiv ℝ (fderiv ℝ (fun z : WaveOffsets => collisionPhase ν
+      (k.1+torusAngles z.1,k.2.1+torusAngles z.2.1,k.2.2+torusAngles z.2.2))) 0
+      (waveDirection i,0,0) (0,waveDirection j,0)=
+      -dispersionHessian ν (k.1+k.2.1-k.2.2) i j :=
+  congrFun (congrFun (collision_mixed_block p k) i) j
+
+example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+    {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
+    ∀ᵐ k ∂(ρ : Measure FreeWaves),(collisionHessian ν k).IsSymm ∧
+      3≤(collisionHessian ν k).rank :=
+  weak_collision_rank p l t

@@ -2056,5 +2056,38 @@ $(a,b,c,d)$ 送到 $(c,d,b,a)$，保持自由 Haar 积，翻转相位符号，�
 [正宽测度](SlabHeat3D/ResonanceDensity.lean)。因此四条边际相同。
 [命题检查](PhysicalStatementChecks.lean) 展开了原动量约束、相位和 Poisson 分母。
 
-此处控制无权正测度。下一步要将界传给弱极限，排除退化腿及其余临界集的质量，
-识别正则面测度，再用单腿逼近恢复 (53) 的振幅。尚未得到 (54) 的 $q_3$ 等式。
+此处控制无权正测度。下节将界传给弱极限。恢复 (53) 的振幅时还需单腿逼近。
+
+## R6 弱极限与临界点的秩
+
+对应 [R6 (54) 前的测度核对](../ROUND6_FIRST_COLLISION.md#L127-L134)，
+从“故任何弱极限”到“至少秩三”。继续使用上一节的 $\mu_\eta$、动量约束和归一 Haar。
+
+**提取弱极限。** 取任一腿的全集即得总质量上界。自由波数空间紧，故质量有此上界的有限正测度构成弱紧集。
+[resonance_weak_compact](SlabHeat3D/WeakResonance.lean) 对每种从右趋零的方式给出一个更细的非平凡滤子，沿它原测度弱收敛。这里保留原质量。
+四个投影均连续。对闭集用同一列连续函数从外逼近指示函数，先固定逼近取弱极限，再缩小邻域，由内正则性扩展到可测集。
+因此[边际上界](SlabHeat3D/WeakMarginalOrder.lean)中的 $K_\nu$ 对所有弱极限仍通用。
+
+**排除退化腿。** 在波数 $k$ 的平移角坐标中，对原 $\Omega$ 两次取 Fréchet 导数。
+[提升到实角](SlabHeat3D/AngularDispersionHessian.lean)后是质量平方 $\nu^2$ 的 R4 色散，
+由正性得到解析性，故 $D=\det\nabla^2\Omega$ 解析。
+[原点计算](SlabHeat3D/DispersionDetOrigin.lean)复用 [R4 混合导数](SlabHeat3D/PhaseDifferential.lean)，得到
+$D(0)=\nu^{-3}\ne0$。[角度代表元](SlabHeat3D/DispersionDetMeasurable.lean)只用于可测性。
+[解析零集证明](SlabHeat3D/AnalyticWaveNull.lean)从原点逐个放开实角。每次截面的非零值保证零点孤立且可数，投到圆上仍为 Haar 零集。由 Fubini 得 $D\ne0$ 几乎处处。
+[weak_regular_legs](SlabHeat3D/WeakRegularLegs.lean) 遂对每个弱极限 $\rho$ 给出
+$$
+ \rho\{k:\exists i,\ D(k_i)=0\}=0 .
+$$
+
+**其余点的秩。** 将自由角增量记为 $a,b,c\in\mathbb R^3$，第四腿的增量是 $a+b-c$。
+[两次求导](SlabHeat3D/CollisionSecondDerivative.lean)保留这条线性约束。
+在九维总 Hessian 中，[混合块](SlabHeat3D/CollisionMixedBlock.lean)满足
+$$
+ H_{01}=\partial_a\partial_b\Phi=-\nabla^2\Omega(k_3).
+$$
+前三项的混合导数为零，第四项在相位中取负号。只要 $D(k_3)\ne0$，这个三阶子块就可逆。
+[collision_rank_three](SlabHeat3D/WeakCollisionRank.lean) 是逐点结论，适用于所有这样的临界点。
+总矩阵由二阶导数对称性得到实对称，故每个弱极限几乎处处总秩至少为三。
+[命题检查](PhysicalStatementChecks.lean)展开了平移坐标、微分方向、第四腿和负号。
+
+秩下界只提供带参数 Morse 分裂的输入。尚须证明局部坐标、对正宽一致的 $Cr$ 邻域界和临界质量消失，继而识别正则面测度并恢复振幅。(54) 仍开放。
