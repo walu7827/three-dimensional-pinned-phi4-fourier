@@ -1568,3 +1568,30 @@ $$
 只除以趋于一的初始质量，故 $c_nc'_n\to R^j$。收缩估计在反射振幅为零时同样成立。[物理命题检查](PhysicalStatementChecks.lean)将原输入、核转置和 $R$ 展开，分别检查能量和整向量极限。
 
 [下一式 (50)](../ROUND6_FIRST_COLLISION.md#L87-L91) 还须用 (47) 和全段输出误差分离各次碰壁及两个面。随后把 (44) 用在区间两端，代入 (49) 并控制相位替换与截尾，才能得到带号算子作用。②至⑥未变。
+
+## R6 碰壁区间和相位
+
+本轮只改①。按 [R6 第三节 (50) 前一段](../ROUND6_FIRST_COLLISION.md#L85-L91)，取固定非掠射射线、有限碰壁次数 $J_0$，停止于末次和下次碰壁之间的 $nT$。以下 $a$ 是微观传播时间，$\tau=y/\alpha$ 是记录参数，在 Lean 中写作 $q$。
+
+**区间与两端质量。** Lean 从 $i=0$ 计数，对应原文 $j=i+1$。若首段距离为 $L$、法向速率为 $V$，则 $a_j=(L+i)/V$，$d_j=\ell a_j$。取 $W_j=n[a_j-\rho,a_j+\rho]$。[碰壁时刻](SlabHeat3D/ImpactClock.lean)从实际速度和实际中心收敛到上述时刻。[小区间](SlabHeat3D/ImpactWindows.lean)对所有充分小的正 $\rho$ 有序、互离且在停止点前，两端满足 (49) 对相邻反射次数的间隙条件。
+
+对给定面，去掉该面的全部碰壁区间。[镜像距离](SlabHeat3D/ImpactSeparation.lean)在剩余时间上一致至少为 $\delta n$。入射与出射用同一碰壁时刻，首尾未配对的镜像由初始距离和停止间隙控制。固定这些参数，用 (47) 的一次衰减，结合[横向归一化](SlabHeat3D/FaceSignal.lean)，[构造解的整面范数](SlabHeat3D/ImpactEnvelope.lean)至多为 $C\sqrt w/n$。时间平方积分为 $O(w/n)=o(1)$。由[真实解的全段端面误差](SlabHeat3D/PhysicalAwayMass.lean)得到 [physical_impact_masses](SlabHeat3D/ImpactMass.lean)。区间外两面质量均趋零，每个区间内另一面质量趋零。这里的区间外只算到 $nT$。
+
+**由 (44) 回到整向量。** 记 $T_v$ 为单面输出，$B_v(\phi,E)=\int_E\phi T_v^*T_v\,da$。[对偶配对](SlabHeat3D/FaceAction.lean)和 [Cauchy–Schwarz](SlabHeat3D/RestrictedFaceBound.lean) 给出
+$$
+ \|B_v(\phi,E)x\|\le \sup_E|\phi|\,2^{-1/2}
+       \left(\int_E\|T_v(a)x\|^2\,da\right)^{1/2}.
+$$
+[带号积分](SlabHeat3D/SignedRead.lean)在整个正半轴等于原矩阵对向量的作用。左正右负，故换成 $\eta_j$ 乘两面之和时，误差范数恰为另一面贡献范数的两倍。[区间外与换号误差](SlabHeat3D/ImpactRead.lean)对任意逐板频率都趋零。
+
+**相位。** 对 $\xi_n=\lambda\epsilon_n^2/\tau$，[区间内相位差](SlabHeat3D/ImpactPhase.lean)至多为
+$$
+ |\lambda/\tau|\left(T|n\epsilon_n^2-\ell|+|\ell|\rho\right).
+$$
+用 (44) 对两面各再估计一次，得到[两面之和的向量误差](SlabHeat3D/FreezeRead.lean)至多为上式乘 $\|v_n\|$。由 $\|v_n\|\to1$，[physical_impact_freeze](SlabHeat3D/PhysicalImpact.lean)把第 $j$ 区间的原读数替换为
+$$
+ \eta_j e^{i\lambda d_j/\tau}\bigl(B_{\rm left}(1,W_j)+B_{\rm right}(1,W_j)\bigr)v_n
+$$
+时给出一个趋于 $|\lambda/\tau|\,|\ell|\rho$ 的误差上界。这个界保留了先取尺寸极限、再缩区间的次序。
+
+尚须把括号用 (44)、(49) 归到 $\tfrac12(1-R)R^{j-1}$ 对该向量的作用，分割原积分，控制停止点之后的尾项并按原文取极限。(50) 和 (51) 仍待完成。

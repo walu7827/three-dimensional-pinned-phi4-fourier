@@ -4486,3 +4486,63 @@ example :
   ⟨physical_forward_mass hν he hs scale p hy hz g hg s hk hx hb ht hf j gap hn,
     physical_round_trip hν he hs scale p hy hz g hg s hk hx hb ht hf j gap hn⟩
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real
+
+-- Check the signed restriction against the original Hessian matrix.
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (x : SlabCoord (Site n M) → ℂ) (ξ : ℝ) :
+    let A := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
+    (fun i => ∫ t in Set.Ioi (0:ℝ),portTest (fullFaceTrace A) signedPorts 0 0 ξ (Pi.single i 1) x t)=
+      (fun i => ∑ j,faceHessian A ξ i j*x j) :=
+  signed_read_full hν he hs x ξ
+
+open PacketTopology
+variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (p : ∀ n,Face (m n)) {y z : WaveCircle}
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+    (g : 𝓢(ℝ,ℂ)) (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
+    (s : Bool) {k : ℝ} (hk : Real.sin k≠0)
+    {b : ℕ → ℝ} (hx : X ∈ Set.Ioo (0:ℝ) 1) (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+local notation "D" => limitingNormalMass ν y z
+local notation "P" => (fun n => slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g)
+local notation "τ" => impactTime D X s k
+local notation "x" => (fun n => flightInput (P n) (p n))
+variable (hT : 0≤T) (J : ℕ)
+    (gap : rayGap (limitingNormalMass ν y z) X T s k J ∈ Set.Ioo (0:ℝ) 1)
+    {ρ : ℝ} (hw : ImpactWindows (limitingNormalMass ν y z) X T s k J ρ)
+include scale hy hz hg hk hx hb hT gap hw
+
+-- Both faces off the hit windows, and the opposite face inside each.
+example :
+    let mass := fun n v t => ∑ p,‖slabEvolution (U n) t (x n) (faceIndex (v,p))‖^2
+    (∀ v,Tendsto (fun n => ∫ t in outsideImpacts n T ρ τ J,mass n v t) atTop (𝓝 0)) ∧
+    (∀ i<J,Tendsto (fun n => ∫ t in impactInterval n (τ i) ρ,
+      mass n (!(imageWall (firstWall s k) i)) t) atTop (𝓝 0)) := by
+  simpa only [c_length_sq,cMass,faceSignal] using
+    physical_impact_masses hν he hs scale p hy hz g hg s hk hx hb hT J gap hw
+
+example (ξ : ℕ → ℝ) :
+    Tendsto (fun n => cLength (signedRead (U n) (x n) (ξ n) (outsideImpacts n T ρ τ J)))
+      atTop (𝓝 0) :=
+  (physical_impact_reads hν he hs scale p hy hz g hg s hk hx hb hT J gap hw ξ).1
+
+-- Expand the sign, kinetic time, microscopic interval and both unsigned
+-- faces. First take the board limit at fixed half-width ρ.
+example (hg1 : (∫ u,‖g u‖^2)=1) (l q : ℝ) (i : ℕ) (hi : i<J) :
+    let W := fun n : ℕ => Set.Icc ((τ i-ρ)*n) ((τ i+ρ)*n)
+    let sign : ℂ := if imageWall (firstWall s k) i then -1 else 1
+    let phase := Complex.exp (((l/q*(ℓ*τ i):ℝ):ℂ)*Complex.I)
+    ∃ err : ℕ → ℝ,Tendsto err atTop (𝓝 (|l/q| *(|ℓ| *ρ))) ∧
+      ∀ᶠ n in atTop,cLength (signedRead (U n) (x n) (l*ε n^2/q) (W n)-
+        (sign*phase) • (faceAction (U n) (x n) false (fun _ => 1) (W n)+
+          faceAction (U n) (x n) true (fun _ => 1) (W n)))≤err n :=
+  physical_impact_freeze hν he hs scale p hy hz g hg s hk hx hb hT J gap hw hg1 l q i hi
+end
