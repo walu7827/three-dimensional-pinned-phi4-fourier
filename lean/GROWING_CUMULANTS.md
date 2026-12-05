@@ -2286,3 +2286,25 @@ $$
 这里 $dX\,dk$ 用帧概率测度表示，$h_0$ 用原反向零碰撞历史表示。尺寸条件只用 $n\epsilon_n^2\to\ell>0$ 和最终 $n\le L M_n$，覆盖原允许序列。辅助序列对有限前缀作补值，结论回到原板。
 
 **仍缺的接合。** [原文的权](../ROUND13_WEAK_TRANSPORT.md#L29-L37)要对每个指定的 $\psi$ 构造并证明上述恒等式。还须按 [(112) 后的原文](../ROUND13_WEAK_TRANSPORT.md#L47-L65)核对源只读动量二阶导数、在谐态下移槽和逐板交换时间与频率积分，才能把左端写成原微观时间配对。右端还须接到 $\mathscr X$ 上的原配对。故本轮未完成整条谐源公式或 (116)。
+
+## R13 谐源极限与真实时间配对
+
+**①本轮消去的前提。** [R13 第二节末](../ROUND13_WEAK_TRANSPORT.md#L60-L65)的谐源极限已从原始微观两槽证到原 $dX\,dk$ 配对。上节保留的权、移槽和积分识别均已接上。再用 [R12 (106)](../ROUND12_TRUE_QUADRATIC.md#L110-L116) 处理真实项，得到一般测试的 [(112) 左端](SlabHeat3D/WeakSourceLeft.lean)
+
+$$
+ \int_0^\infty k_\psi(t/n)[(P_t-P_t^H)\mathcal Q_n(g),\sigma]\,dt
+ =\int_0^{\ell B}\psi(b)(g,h_n(b)-h_0(b))_X\,db+o(1).
+$$
+
+**时间测试。** 按 [R13 对权的定义](../ROUND13_WEAK_TRANSPORT.md#L29-L37)，将 $\psi$ 视为零延伸，光滑且闭支集落在 $(0,\ell B)$。[尾积分](SlabHeat3D/SourceTimeTest.lean)在零附近为常数，超过 $B$ 为零。在负半轴光滑截断，得紧支撑延伸 $k$。[角频率换元](SlabHeat3D/AngularSchwartz.lean)给
+$\beta_\psi(\eta)=(2\pi)^{-1}\widehat k(\eta/(2\pi))$。
+[反演](SlabHeat3D/SourceWeight.lean)给出原文正号相位，对全部非负时间使用同一个 Schwartz 密度。测试撞击累积时用 $\mathbf1_{\ell a\le b}$，单点只在 Lebesgue 时间积分中略去。
+
+**逐板谐项。** 按 [R8 的双线性约定](../ROUND8_TRUE_RETURN.md#L82)取 $V^{-1}\langle f,\Theta g\rangle_\mu$，$V=(n+1)M^2$。$\Theta\sigma=\sigma$。在真实 Gibbs 动量中[分部两次](SlabHeat3D/SourceMomentum.lean)，[源只读二次式的带号动量对角元](SlabHeat3D/SourceGibbsRead.lean)。这解释了原文允许在谐态移槽的原因。对同一谐 Wick 二次式，用已证的谐传播和 [R6 (44)](../ROUND6_FIRST_COLLISION.md#L27-L34) 前的 $S^*=\Theta S\Theta$ [逐矩阵元移槽](SlabHeat3D/SourceSlotMove.lean)，两条端面腿的动量符号相消。所得[时间二次迹](SlabHeat3D/SourceHarmonicRead.lean)仍有两面异号、动量反演及 Wick 因子 $1/2$。这一步没有替换真实传播或整板密度。
+
+[逐板绝对可积性](SlabHeat3D/SourceTraceIntegral.lean)来自 (44) 的端面时间积分。[交换时间与频率积分](SlabHeat3D/SourceTimeIntegral.lean)后恰得上节的 $\int\beta_\psi(\eta)T_n(\eta)\,d\eta$。尺寸换限使用上节独立的统一频率界。[帧测度推前](SlabHeat3D/SourceSpacePair.lean)将右端配对写为
+$\int_0^1dX\int dk\,g(X,k)h_0(\ell X,b,k)$，其中 $dk$ 是三维归一 Haar 测度。$h_0$ 为[沿反向射线累积的零碰撞解](SlabHeat3D/StepReflection.lean)。[harmonic_source_tail](SlabHeat3D/HarmonicSourceTail.lean)由此给出原板序列上的谐源公式，含两端时间可积性。对原光滑测试只用到连续性。此处直接计算标量配对，后续在闭包空间 $\mathscr X$ 上移动输运算子仍需伴随识别。
+
+**逐板真实项。** [真实详细平衡](SlabHeat3D/SourceTrueRead.lean)将原 Gibbs 准备路径上的 $\sigma(Z_0)\mathcal Q_n(g)(Z_t)$ 配对移到 $P_t\sigma$ 和反演后的原测试。[两次时间积分](SlabHeat3D/SourceTestClock.lean)的区域为 $0<b\le\ell B,\ 0<t\le nb/\ell$。由[原有限时源积分](SlabHeat3D/SourceResponseTest.lean)得到 (106) 在测试 $g$ 上的值。这里用零频率表示有限时积分，未取 DC 极限。真实项逐板精确，合并后的小量全部来自谐源极限，无须假定 $h_n$ 收敛。
+
+**使用边界。** 该式支付 [(116)](../ROUND13_WEAK_TRANSPORT.md#L104-L124) 的左端识别。还须按 [(112)](../ROUND13_WEAK_TRANSPORT.md#L38-L50) 展开右端，保留真实返回，验证 (114)、(115)、输运伴随及其余接合。端面输入有独立的时间权和归一化。②至⑥未变。

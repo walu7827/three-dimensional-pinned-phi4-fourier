@@ -5898,3 +5898,67 @@ example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
   source_cumulative_tail hν hl hL ε m he scale aspect g hg c ib ip fourierWeight δ hd
 
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped ContDiff Real Topology SchwartzMap FourierTransform Interval
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1000000
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+
+-- The density uses angular frequency and works beyond the cutoff as well.
+example {ℓ B : ℝ} (hl : 0<ℓ) {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ)
+    (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
+    ∃ β : 𝓢(ℝ,ℂ),∀ a : ℝ,0≤a →
+      (∫ η,β η*Complex.exp (((η*a:ℝ):ℂ)*Complex.I))=∫ r in (ℓ*a)..(ℓ*B),ψ r := by
+  obtain ⟨β,w⟩ := source_weight_exists hl cp sp
+  exact ⟨β,fun a ha => (w a ha).1⟩
+
+-- R13 after (113), with the Gibbs law, physical volume and dX dk shown.
+example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B))
+    (δ : ℝ) (hd : 0<δ) :
+    ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let V := hartreeEnergyRoot n (m n) hν unitSpring (he n) hs
+      let Q := packetTest V (wrappedWindow g n) f
+      dist (∫ t in Ioi 0,(∫ r in (ℓ*(t/n))..(ℓ*B),ψ r)*
+        (((1:ℝ)/(((n:ℝ)+1)*(m n:ℝ)^2)) •
+          (∫ x,harmonicTransition V t Q x*(sigma x.2:ℂ) ∂gibbs n (m n) ν 1 (ε n))))
+        (∫ r in Ioc 0 (ℓ*B),ψ r*(∫ X in Ico (0:ℝ) 1,∫ k,f (X,k)*
+          zeroCollisionStep ν ℓ (ℓ*X) r k ∂waveLaw))<δ := by
+  have v := (harmonic_source_tail hν hl hL ε m he scale aspect g hg c cp sp).2 δ hd
+  filter_upwards [v] with n h
+  obtain ⟨hs,_,e⟩ := h
+  simp only [harmonicSourcePair,reversed_source_even] at e
+  exact ⟨hs,e⟩
+
+-- R13 (112) on the left, with the actual path and the cumulative
+-- source in R12 (106) at the microscopic endpoint n r / ℓ.
+example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B))
+    (δ : ℝ) (hd : 0<δ) :
+    ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let V := hartreeEnergyRoot n (m n) hν unitSpring (he n) hs
+      let Q := packetTest V (wrappedWindow g n) f
+      let vol := (slabVolume n (m n):ℂ)
+      let A := fun t => (∫ z : PreparedSample n (m n),(sigma z.1.2:ℂ)*
+        Q (microPath ν 1 (ε n) 0 z t) ∂preparedLaw n (m n) ν 1 (ε n))/vol
+      let D := fun r => (∫ x,(∫ t in Ioc 0 (n*r/ℓ),(trueSource ν 1 (ε n) t x:ℂ))*
+        Q (momentumReverse x) ∂gibbs n (m n) ν 1 (ε n))/vol
+      dist (∫ t in Ioi 0,sourceTimeTest ℓ B ψ (t/n)*
+        (A t-harmonicSourcePair ν (ε n) V Q t))
+        (∫ r in Ioc 0 (ℓ*B),ψ r*(D r-zeroCollisionPair ν ℓ r f))<δ := by
+  have v := weak_source_left_tail hν hl hL ε m he scale aspect g hg c cp sp δ hd
+  simp only [responseAtTest,sourceRead,oscillatorySource,portPhase,zero_mul,
+    Complex.ofReal_zero,Complex.exp_zero,mul_one] at v
+  exact v
+
+end
