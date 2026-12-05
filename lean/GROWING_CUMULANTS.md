@@ -1507,4 +1507,25 @@ $$
 $$
 [物理命题检查](PhysicalStatementChecks.lean)用实际时间导数、原摩擦和原板刚度重述这一极限。取 $T$ 略大于所需时刻且仍早于下一次碰壁，同一界也控制其内的子时窗。
 
-尚缺 (47) 后避开碰壁时的单包 $\ell^2$ 逼近、时间零的能量坐标比较，以及 (48) 后用 Duhamel 与 (44) 得到的真实传播和端面输出误差。(49) 的往返、(50)–(51) 和 R13 (113) 的传播读数仍待证。②至⑥未变。
+## R6 单包与能量坐标
+
+本节对应 [R6 (47) 后一段](../ROUND6_FIRST_COLLISION.md#L64-L69)。记 $Q$ 为 (46) 的整列位移，$\omega_n$、$V_n$ 为逐板背景频率和速度，$a_n/n\to T$。若极限射线在时刻 $T$ 已碰壁 $j\le J_0$ 次且不在墙上，令 $c_{j,n}=b_j+(-1)^j V_n a_n$。记 $\psi_{j,n}$ 为原横波与极化 $e_s$ 乘以下式
+$$
+ \left(\prod_{l=1}^j\mathfrak r_l(k_1)\right)
+ e^{i(-1)^jk_1(r-b_j)-is\omega_n a_n}
+ \frac{g((-1)^j(r-c_{j,n})/w)}{\sqrt w}.
+$$
+相邻两次碰壁时墙法向和入射方向都反号，因此 (46) 的反射乘积在代码里写作同一个复振幅的 $j$ 次幂。即使振幅为零，以下比较也成立。
+
+[能量结论](SlabHeat3D/PhysicalImageEnergy.lean)为
+$$
+ \|(K_H^{1/2}Q(a_n),\dot Q(a_n))-\psi_{j,n}\|_2\longrightarrow0.
+$$
+
+- [载波处的 Fourier 反演](SlabHeat3D/CarrierInversion.lean)保留逐板质量，只把缩放参数 $1/w,a_n/w^2$ 置零。[逐层误差](SlabHeat3D/FrozenFlight.lean)至多 $C(n/w^2)/\sqrt w$，常数可依赖固定时窗、载波、包络、阶数及反射次数。[整板平方和](SlabHeat3D/PacketRowError.lean)因此至多 $C'/w$，这里用了 $w^4=n^3$ 和横波归一化。
+- 设 $L$ 为起点到前方第一面的宏观距离。$0<L+j-|V|T<1$ 给出[正间隔](SlabHeat3D/InteriorRay.lean)。[镜像几何](SlabHeat3D/ImageGap.lean)使第 $j$ 个中心远离两墙，其余中心远离整板。将 (47) 用于板内各层和虚点，得到[整列与单包的比较](SlabHeat3D/SingleImage.lean)，包括位移、动量和二阶时间导数。
+- [原板刚度作用](SlabHeat3D/ImageStiffness.lean)用 (46) 的内点方程计算两个相邻键，显式保留两端缺键和全层势。单包的二阶导数恰为其位移乘 $-\omega_n^2$。由 (28)、(47) 和 $n\epsilon^2\to\ell$，[刚度误差](SlabHeat3D/ImagePotential.lean)满足 $\|(K_H-\omega_n^2)Q\|_2=o(1)$。对 $U=K_H^{1/2}$，[正性](SlabHeat3D/PacketSquareRoot.lean)给 $\omega_n\|(U-\omega_n)Q\|_2\le\|(K_H-\omega_n^2)Q\|_2$。钉扎使频率远离零，故可换回[原能量坐标](SlabHeat3D/ReflectedEnergy.lean)。
+
+时间零取 $j=0$、$X\in(0,1)$，即得原初始向量 $v_n$。中心可为实数，供 (49) 的返程使用。格点中心和单位包络下，[周期帧比较](SlabHeat3D/FrameImageEnergy.lean)还保留 $e^{ik_1 b_0}$，可用于 [R13 (113)](../ROUND13_WEAK_TRANSPORT.md#L52-L58) 的输入。[物理命题检查](PhysicalStatementChecks.lean)展开核对上述整板向量、原初值和周期帧相位。
+
+真实传播还需 R6 (48) 后的 Duhamel 比较。用收缩与 (44) 分别估计初值误差以及每个时刻注入的源项，再用 Minkowski 合并端面输出。此步要覆盖整段，包括碰壁时刻。随后才可用于 (49) 的往返及 (50)–(51)。②至⑥未变。

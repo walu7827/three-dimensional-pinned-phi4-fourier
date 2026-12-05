@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径与六阶段进度](PROOF_MAP.md)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已验证 [R6 第二节 (47)–(48)](../ROUND6_FIRST_COLLISION.md#L64-L76) 的移动包络、全层势积分与未配对墙项，得到[原板完整方程残差的时间积分趋零](SlabHeat3D/PhysicalForcingLimit.lean)。下一步识别 (47) 后的单包和时间零能量向量，再由 Duhamel 与 (44) 比较真实传播。见[逐式对照](GROWING_CUMULANTS.md#r6-移动包络和完整源项)。
+①本轮验证了 [R6 第二节 (47) 后的单包逼近和时间零能量](SlabHeat3D/PhysicalImageEnergy.lean)，并保留[R13 周期帧的逐板相位](SlabHeat3D/FrameImageEnergy.lean)。下一步用 (44)、Duhamel 和 Minkowski 把初值误差及[完整源项积分](SlabHeat3D/PhysicalForcingLimit.lean)转为真实传播的全段能量和端面动量误差。见[逐式对照](GROWING_CUMULANTS.md#r6-单包与能量坐标)。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

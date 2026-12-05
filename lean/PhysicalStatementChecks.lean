@@ -4319,3 +4319,58 @@ example {ℓ X : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
   rw [d i 0,d i (0+1)]
   rfl
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real
+variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (p : ∀ n,Face (m n)) {y z : WaveCircle}
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+    (g : 𝓢(ℝ,ℂ)) (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
+    (s : Bool) (k : ℝ)
+local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
+local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
+local notation "D" => limitingNormalMass ν y z
+include scale hy hz hg
+
+-- R6 after (47). Test the full slab, with the actual root, parity of the
+-- envelope, transverse wave, complex wall amplitude and moving carrier.
+example {b t : ℕ → ℝ} (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
+    (ht : Tendsto (fun n => t n/n) atTop (𝓝 T)) (hf : ∀ᶠ n in atTop,0≤t n)
+    {j J : ℕ} (hj : j≤J)
+    (gap : firstSpan (firstWall s k) X+j-normalTravel D k*T ∈ Set.Ioo (0:ℝ) 1) :
+    Tendsto (fun n =>
+      let P := slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g
+      let x := imageCenter n (firstWall s k) (b n) j
+      let c := x+(-1:ℝ)^j*flightSpeed P.d s k*t n
+      let v := fun r : Fin (n+1) =>
+        (flightChar ((-1)^j*k*(r.val-x))*Complex.exp (flightRate P.d s k*t n))*
+          g ((-1:ℝ)^j*(r.val-c)/packetWidth n)/(Real.sqrt (packetWidth n):ℂ)
+      cLength (Sum.elim (complexStiffness (U n) *ᵥ siteFlight P (p n) J 0 (t n))
+        (siteFlight P (p n) J 1 (t n))-
+        wallAmplitude P.d s (firstWall s k) k^j • polarLift (p n) s v)) atTop (𝓝 0) :=
+  physical_reflected_image hν he hs scale p hy hz g hg s k hb ht hf hj gap
+
+-- At time zero recover the original R6 energy input and the phase of
+-- the actual wrapped frame used by R13.
+example (hx : X ∈ Set.Ioo (0:ℝ) 1) {b : ∀ n,Fin (n+1)}
+    (hb : Tendsto (fun n : ℕ => ((b n).val:ℝ)/n) atTop (𝓝 X)) (J : ℕ) :
+    Tendsto (fun n => cLength (flightEnergy (U n)
+      (slabFlight hν (he n) (hs n) (p n) s k (b n).val g) (p n) J 0-
+      initialSlabPacket g (b n) (p n) s k)) atTop (𝓝 0) := by
+  have v := physical_initial_image hν he hs scale p hy hz g hg s k hx
+    (b:=fun n => (b n).val) hb J
+  simp only [Complex.ofReal_natCast] at v
+  exact v
+
+example (hn : (∫ x,‖g x‖^2)=1) (hx : X ∈ Set.Ioo (0:ℝ) 1) {b : ∀ n,Fin (n+1)}
+    (hb : Tendsto (fun n : ℕ => ((b n).val:ℝ)/n) atTop (𝓝 X)) (J : ℕ) :
+    Tendsto (fun n => cLength (slabPacket (wrappedWindow g n) ((b n,p n,s),(k:WaveCircle))-
+      fourier ((b n).val:ℤ) (k:WaveCircle) •
+        flightEnergy (U n) (slabFlight hν (he n) (hs n) (p n) s k (b n).val g) (p n) J 0))
+      atTop (𝓝 0) :=
+  frame_image_initial hν he hs scale p hy hz g hg s k hn hx hb J
+end
