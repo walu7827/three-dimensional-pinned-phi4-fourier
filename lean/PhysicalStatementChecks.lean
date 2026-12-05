@@ -7566,3 +7566,59 @@ example (p : 0<ν) (he : ∀ n,0≤ε n)
   packet_polar_balance p he scale hm hb η g hg f hf
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 1400000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+local notation "S₀" => (fun n => Site n (m n))
+local notation "E₀" => (fun n => SlabCoord (S₀ n))
+
+-- R8 (65) in the actual normalization, with no variance, symmetry
+-- of the law, or gradient estimate left as an assumption.
+example {n M : ℕ} [NeZero M] {e K : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
+    (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ)
+    (kp : 0≤K) (h : PairBound A K) (sym : ∀ i j,A i j=A j i)
+    (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j) :
+    let U := hartreeEnergyRoot n M p zero_le_one he s
+    let f := energyAppellTensor U (referenceGibbs U) (halfSlots A)
+    (∫ x,‖hartreePerturbation (hartreeProfile n M p zero_le_one he s) f x‖^2
+      ∂gibbs n M ν 1 e)/slabVolume n M≤trueForceCost ν K :=
+  true_force_power p he s kp h sym odd
+
+-- Expand the two full clocks and the wave operator on almost every
+-- slice. Neither a polynomial trial nor a nonlinear correction remains.
+private def checkFourth115 (p : 0<ν) (he : ∀ n,0≤ε n) (B η : ℝ)
+    (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → Matrix (E₀ n) (E₀ n) ℂ)
+    (f : PacketPoint → ℂ) (g : 𝓢(ℝ,ℂ)) : Prop :=
+  ∃ z : JointH,
+    (∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => f (X,k)) 2 waveLaw,
+      (fun k => z (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (u.toLp _))) ∧
+    ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
+      let r := sourceRead (n:=n) (M:=m n) ν 1 (ε n) (B*n) (η/n)
+      let w := Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law z
+      ‖r (fourthWick U (integratedHessian (Ioc 0 (B*n)) (fourthOutput U (F n U)) (η/n)))+
+        r (fourthWick U (packetHessianL2 (wrappedWindow g n) w))‖<δ
+
+example (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (hl : 0<ℓ) (hb : 0≤B) (η : ℝ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
+    checkFourth115 (m:=m) p he B η (fun n U => faceHessian U (η/n))
+      (fun x => faceImpactSymbol ν ℓ η ℓ x true) g :=
+  face_true_fourth_limit p he scale hr aspect hl hb η g hg
+
+example (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (hb : 0≤B) (η : ℝ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    checkFourth115 (m:=m) p he B η
+      (fun n U => bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n))
+      (reflectedBulkSymbol ν B η f) g :=
+  packet_true_fourth_limit p he scale hr aspect hb η g hg f hf
+
+end

@@ -2888,4 +2888,36 @@ $$
 $$
 还须按 [R8 (65) 首式](../ROUND8_TRUE_RETURN.md#L27-L47) 和 [R12 (102)](../ROUND12_TRUE_QUADRATIC.md#L39-L46) 控制最后一项。端点换中心只处理二次测试中的常数。完整 (115) 仍需原常数投影的镜像消去及原权下的频率支配。
 
-**下一处实际调用。** 对固定 $Q$，由[动量行展开](SlabHeat3D/ForceSample.lean)取得 (65) 中的 $W$。只需 $X=Z$ 的首式。可沿用 R7 [辅助梯度流协方差界](SlabHeat3D/StaticGradientBound.lean)在[真实端点](SlabHeat3D/StaticRankBounds.lean)的情形。取两槽相同，利用[裸 Green 矩阵](SlabHeat3D/BareGreen.lean)的非负、对称与行和 $1/\nu^2$，即可着手原文的方差估计。这里尚须在 Lean 中接上方差界、镜像中心化和所需方向矩，再用原源界。此调用不需要 (65) 的相关随机方向次式。
+**当时待接的调用。** 对固定 $Q$，由[动量行展开](SlabHeat3D/ForceSample.lean)取得 (65) 中的 $W$。只需 $X=Z$ 的首式。可沿用 R7 [辅助梯度流协方差界](SlabHeat3D/StaticGradientBound.lean)在[真实端点](SlabHeat3D/StaticRankBounds.lean)的情形。取两槽相同，利用[裸 Green 矩阵](SlabHeat3D/BareGreen.lean)的非负、对称与行和 $1/\nu^2$，即可着手原文的方差估计。这里尚须在 Lean 中接上方差界、镜像中心化和所需方向矩，再用原源界。此调用不需要 (65) 的相关随机方向次式。
+
+## R13 消去非线性差并撤去短窗
+
+**① 的变化。** [R13 (115) 第三项](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 中的 $\epsilon r_n(\mathcal B U_Q)$ 已在两类原输入上消去。下面只用 [R8 (65)](../ROUND8_TRUE_RETURN.md#L27-L47) 在 $X=Z$、原 Gibbs、固定有界镜像奇测试矩阵上的首式，保留 $3\epsilon<\nu^4$。记 $V=(n+1)M^2$，$Q$ 是上一节逐板构造的转置对称测试，逐板双线性界为 $K$。
+
+**方向估计。** 对实函数，在 R7 梯度流的协方差界中取两槽相同。裸 Green 核非负对称且行和为 $1/\nu^2$。故[真实方差界](SlabHeat3D/TrueForceVariance.lean)为
+$$
+ \operatorname{Var}_\mu h\le (1+\nu^{-2})\sum_a E_\mu|\partial_a h|^2.
+$$
+这里 $a$ 遍历全部位置与动量坐标。沿 R8 对中心线性读数 $b$ 和 $b^2$ 依次使用此式，得到[实际需要的四阶矩](SlabHeat3D/TrueForceLinear.lean)。若物理行的平方长度至多 $D$，则 $E b^4\le 5[(1+\nu^{-2})D]^2$。
+
+对 $\mathcal B U_Q$ 的实部和虚部分别取出负号，所得函数是 $F=\sum_i \chi_i(q)b_i$，其中 $b_i$ 为 $Q$ 动量行在原能量坐标上的相应实读数。一阶导数分别作用于二次式的两个因子，转置对称使两项相等，抵消 $1/2$。[行界](SlabHeat3D/TrueForceRows.lean)在换回物理变量后给 $D=\mathrm{forwardCost}(\nu,1)^2 K^2$。用 R8 原[三项 Hessian](SlabHeat3D/TrueForceHessian.lean)，在方差界实际用到的坐标方向上[求平方和](SlabHeat3D/TrueForceAxisSum.lean)，得
+$$
+ \sum_{a,b}|\partial_b\partial_a F|^2
+ \le 3\sum_i\left((6q_i b_i)^2+2(\chi'_i)^2\sum_b|\partial_b b_i|^2\right).
+$$
+两项互为转置的矩阵各计一次。由四阶矩和 $0<c_i\le1/\nu^2$，[每格期望](SlabHeat3D/TrueForceMoment.lean)有统一界。这里把原文最后要相加的坐标方向一起估计，只用一阶导数的二阶矩。
+
+**两次中心化。** 整体取负保持真实 Gibbs，每个 $\partial_a F$ 为奇。另由[交换两面保持真实 Gibbs](SlabHeat3D/TrueForceMirror.lean)、Hartree 轮廓与根矩阵的镜像对称以及 $Q$ 的镜像奇性，得 $E F=0$。[分别对 $F$ 和每个 $\partial_a F$ 使用方差界](SlabHeat3D/TrueForceReal.lean)，再合并实虚部。[结果](SlabHeat3D/TrueForcePower.lean)为
+$$
+ V^{-1}E_\mu|\mathcal B U_Q|^2\le C_{\nu,K},\qquad
+ |\epsilon r_n(\mathcal B U_Q)|\le\epsilon\sqrt B\,\sqrt{C_{\nu,K}} .
+$$
+后式调用 [R12 (102)](../ROUND12_TRUE_QUADRATIC.md#L39-L46)。常数可以依赖固定近似。受控的是同一真实源上的非线性差。
+
+**代回原式。** 对固定 $\eta$ 和容差，先取大短窗 $L$，再固定上节的有限平移，最后令板尺寸增长。此时 $\epsilon_n\to0$。[撤窗](SlabHeat3D/TrueForceUncut.lean)使用已有 $O((1+L)^{-1/13})$ 时间尾。令 $D_F^{(4)}$ 表示 (110) 中只保留 $W_F$ 四次谐 Wick 输入所得的返回。由[有限板投影等式](SlabHeat3D/FourthIntegrated.lean)识别整个时间积分。对[端面与反射波包](SlabHeat3D/TrueForceRays.lean)，已证明
+$$
+ [\Pi_2^H D_F^{(4)},S_\eta]+[\mathcal Q_n(A_3 f_\eta),S_\eta]\longrightarrow0 .
+$$
+两处时钟都到 $Bn$，波包输入保留 $1/n$。$A_3$ 在几乎每个位置切片上就是已识别的波数算子。
+
+**剩余。** 上式逐频率成立。还需选择随 $\eta$ 可测的碰撞读数并证明积分支配，对端面用 (88) 的移动权，对波包用 Schwartz 权，合并[二次输入的积分误差](SlabHeat3D/FourthReduction.lean)才得到完整 (115)。本节的镜像中心化针对真实 Gibbs 中的 $\mathcal B U_Q$。原返回 $D_F$ 的谐常数投影仍需按原文另行消去。
