@@ -2669,4 +2669,23 @@ $$
 $$
 两槽用同一裸高斯样本，此处没有动量反转。[迹与短时积分交换](SlabHeat3D/BarePairTime.lean)后，[积分等式](SlabHeat3D/BareIntegratedPair.lean)右边精确使用此前的 periodicIntegral。这里没有改变原板真实温差源配对中的动量反转。
 
-**还差的极限。** 有限板允许任意给定的网格值。对仅按几乎处处定义的输入，不能从这里直接断言网格采样收敛。按 (77) 先用固定多项式和有限平移，把上述每格点迹的尺寸极限接到冻结 Haar 卷积和正支读数，随后按已有界撤近似。尚须按 [(78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 做分部、端点、推广测试与长时强误差。完整 (77)、负碰撞算子与 (115) 仍待证，②至⑥未变。
+**当时还差的极限。** 有限板允许任意给定的网格值。对仅按几乎处处定义的输入，不能从这里直接断言网格采样收敛。按 (77) 先用固定多项式和有限平移，把上述每格点迹的尺寸极限接到冻结 Haar 卷积和正支读数，随后按已有界撤近似。尚须按 [(78)–(80)](../ROUND9_SECOND_COLLISION.md#L109-L130) 做分部、端点、推广测试与长时强误差。完整 (77)、负碰撞算子与 (115) 仍待证，②至⑥未变。
+
+## R9 力配对的尺寸极限
+
+**① 的调用位置。** [R13 (115) 第二项](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 需要把原端面和波包输入的短时对角符号识别为负碰撞算子。以下完成 [R9 (77)](../ROUND9_SECOND_COLLISION.md#L100-L107) 对三角多项式测试的尺寸极限，并验证 [(78)](../ROUND9_SECOND_COLLISION.md#L109-L115) 所用的一项谐恒等式。
+
+**固定位置。** 令 $X\in[0,1]$，$V=(n+1)M^2$，$\nu>0$。对三角多项式 $h,f$，任意 $s\ge0$ 和任意 $M(n)\to\infty$，[逐时极限](SlabHeat3D/BareForceLimit.lean)给出
+$$
+ \lim_{n\to\infty}\frac1V\mathbb E_0[Q_h B P_s^0 BQ_f]
+ =\int h(X,k)d_s(f)(X,k)\,dk .
+$$
+这里 $d_s(f)$ 是原冻结卷积矩阵的正极化对角元。按[第三节](../ROUND9_SECOND_COLLISION.md#L58-L73)用同一组有限平移替换裸乘子。三类收缩都保持[公共平移不变性](SlabHeat3D/BareShiftRows.lean)，且内层卷积始终固定同一个 $X$。[零位移的 Parseval 计算](SlabHeat3D/BareFrozenBlocks.lean)将两个每格点迹送到同一 Haar 积分。全波数反演再将负支化为正支，消去二次配对的 $1/2$。
+
+[有限板误差](SlabHeat3D/BareTraceDistance.lean)由归一化 HS 误差乘测试矩阵的算子范数控制，两个能量坐标都计入。连续侧用测试的波数 $L^1$ 范数控制乘子逼近误差。[两边同时撤近似](SlabHeat3D/BarePairLimit.lean)时测试固定。[积分版本](SlabHeat3D/BareIntegralLimit.lean)对任意固定 $L\ge0$ 把左边换成先积 $0<s\le L$ 再取尺寸极限，右边用 $\int_0^L d_s(f)\,ds$。该步使用取尺寸极限前选定的有限时间分割，没有假定有限板长时衰减。
+
+**撤去原射线的输入近似。** 取已有端面或波包 Fejér 矩阵的[正支投影](SlabHeat3D/BareRayPolynomial.lean)作为标量三角多项式 $f_j$，负支用 $f_j(X,-k)$。由原矩阵的有界收敛和反演保测度，两支回到原输入。在[同一个满测位置集](SlabHeat3D/BareWaveTest.lean)上，输入、逐时正支输出及固定短时积分分别在波数 $L^2$ 中收敛，所有 $0\le s\le L$ 和测试共用这个集合。于是对[端面及波包](SlabHeat3D/BareRayLimit.lean)，[配对公式](SlabHeat3D/BareRayRead.lean)左边严格按 $\lim_j\lim_n$ 取 $f_j$ 的裸谐期望，右边就是原射线 $f$ 的 $d_s(f)$，与此前 RayFrozenRead 使用的符号相同。没有直接采样原射线，也没有让近似阶数随板尺寸同步变化。
+
+**(78) 的谐不变性。** [右乘裸谐生成矩阵](SlabHeat3D/BareSpinSymbol.lean)后，二次 Hessian 在全波数反演并转置下为奇，故有限板矩阵反对称。沿无浴原轨道微分，两项均消失，Wick 扣项与时间无关。[逐初态等式](SlabHeat3D/BareHarmonicTest.lean)给出 $L_0 Q_h=0$ 和 $P_s^0Q_h=Q_h$。此处可用任意有限网格测试。
+
+**余项。** (77) 对一般 $L^2$ 测试的延拓还依赖 (79)。尚须证明 (78) 的高斯分部、反对称转移和端点，再在无限体中估计两种配对、识别碰撞形式并证明 (80)。R13 (115) 尚未闭合，②至⑥未变。

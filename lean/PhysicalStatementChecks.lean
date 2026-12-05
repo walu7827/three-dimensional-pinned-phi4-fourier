@@ -7044,3 +7044,64 @@ example (hν : 0<ν) {ι κ : Type} [Fintype ι] [Fintype κ]
   bare_polynomial_pair hν T P X L
 
 end
+
+section
+open Filter
+open scoped Topology
+set_option maxHeartbeats 1000000
+variable {ν L : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+
+-- R9 (77). The two physical forces use one bare Gaussian sample. The
+-- single positive branch on the right already includes the trace half.
+example (hν : 0<ν) (hm : Tendsto m atTop atTop) {X t : ℝ}
+    (hx : X ∈ Icc (0:ℝ) 1) (ht : 0≤t)
+    {ι κ : Type} [Fintype ι] [Fintype κ] (T : ι → ScalarMode) (P : κ → ScalarMode) :
+    let h := scalarPolynomial T
+    let f := scalarPolynomial P
+    Tendsto (fun n => (∫ z : EuclideanSpace ℝ (SlabCoord (Site n (m n))),
+      let x := decodeEnergy (bareRoot ν n (m n))⁻¹ (fun i => z i)
+      bareQuadratic ν h X x*bareSecondForce ν f X t x ∂energyNormal _)/
+        ((((n:ℝ)+1)*area (m n):ℝ):ℂ)) atTop
+      (𝓝 (∫ k : SlabWave,h (X,k)*barePolarRead (bareOutputSymbol ν (branchMatrix f) t)
+        true (X,k) ∂waveLaw)) :=
+  bare_force_limit hν ht hx hm T P
+
+-- Both original inputs. Check the short integral with the volume
+-- limit inside the Fejér limit, on one set of positions for every test.
+private def checkBareRead (m : ℕ → ℕ) [∀ n,NeZero (m n)] (ν L : ℝ)
+    (F : Bool → Bool → PacketPoint → ℂ) (f : PacketPoint → ℂ) : Prop :=
+  ∀ᵐ X ∂cellLaw,∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode),
+    let h := scalarPolynomial T
+    ∃ v : ℕ → ℂ,
+      (∀ j,Tendsto (fun n => ∫ t in Ioc 0 L,
+        (∫ z,bareForceIntegrand ν h (scalarPolynomial (bareRayModes F j)) X t z
+          ∂energyNormal (SlabCoord (Site n (m n))))/((((n:ℝ)+1)*area (m n):ℝ):ℂ))
+        atTop (𝓝 (v j))) ∧
+      Tendsto v atTop (𝓝 (∫ k : SlabWave,h (X,k)*
+        (∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t (X,k)) ∂waveLaw))
+
+private theorem checkBareRead_of {F : Bool → Bool → PacketPoint → ℂ} {f : PacketPoint → ℂ}
+    (a : BareRayRead m ν L F f) : checkBareRead m ν L F f := by
+  unfold BareRayRead at a
+  dsimp only at a
+  unfold checkBareRead
+  filter_upwards [a] with X b
+  intro ι fi T
+  exact ⟨_,fun j => (b.2.2.2 T j).2,b.2.2.1.2 T⟩
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+    checkBareRead m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
+  checkBareRead_of (bare_face_limit hν p hm ℓ η)
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+    checkBareRead m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
+  checkBareRead_of (bare_packet_limit hν p hm hb η g)
+
+-- R9 (78). Invariance is pointwise in the initial physical state.
+example {n M : ℕ} [NeZero M] (hν : 0<ν) (X t : ℝ) (h : PacketPoint → ℂ) (x : Phase n M) :
+    HasDerivAt (fun s => bareQuadratic ν h X (bareState ν s x)) 0 t ∧
+    bareQuadratic ν h X (bareState ν t x)=bareQuadratic ν h X x :=
+  ⟨bare_test_deriv hν h X x t,bare_test_invariant hν h X x t⟩
+
+end

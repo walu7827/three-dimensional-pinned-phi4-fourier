@@ -188,3 +188,5 @@ import SlabHeat3D.FrozenShortReturn
 import SlabHeat3D.BareShortReturn
 import SlabHeat3D.RayShortReturn
 import SlabHeat3D.BareIntegratedPair
+import SlabHeat3D.BareRayLimit
+import SlabHeat3D.BareHarmonicTest
