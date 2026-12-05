@@ -7261,3 +7261,69 @@ example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
   checkSpatialLimit_of hν (bare_packet_parts_limit hν p hm hb η g)
 
 end
+
+section
+open Filter
+open scoped Topology ComplexConjugate
+set_option maxHeartbeats 1400000
+variable {ν L : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+
+example (hm : Tendsto m atTop atTop) (X : ℝ) (a b c d : PacketPoint → ℂ)
+    (ha : Continuous (fun k : SlabWave => a (X,k))) (hb : Continuous (fun k : SlabWave => b (X,k)))
+    (hc : Continuous (fun k : SlabWave => c (X,k))) (hd : Continuous (fun k : SlabWave => d (X,k))) :
+    let u := fun (g : PacketPoint → ℂ) (z : RelativeStep) =>
+      ∫ k,g (X,k)*conj (stepWave z k) ∂waveLaw
+    Tendsto (fun n => ∑ z : Site n (m n),
+      bareGridLine X a z*bareGridLine X b z*bareGridLine X c z*bareGridLine X d z)
+      atTop (𝓝 (∑' z,u a z*u b z*u c z*u d z)) := by
+  simp_rw [←bare_grid_four_sum]
+  exact bare_grid_four_limit hm ha hb hc hd
+
+private noncomputable def checkInfinite (ν X t : ℝ) (f : PacketPoint → ℂ)
+    (H : PacketPoint → Bool → ℂ) :=
+  let p := barePositionSide ν 0
+  let r := barePositionSide ν t
+  let s := bareWorkSide ν f t
+  let a := shiftLink p r
+  6*localFour a a a (shiftLink H s) X+18*localFour a a (shiftLink H r) (shiftLink p s) X
+
+private def checkVolume (m : ℕ → ℕ) [∀ n,NeZero (m n)] (ν L : ℝ)
+    (F : Bool → Bool → PacketPoint → ℂ) (f : PacketPoint → ℂ) : Prop :=
+  ∀ᵐ X ∂cellLaw,∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode),
+    let h := scalarPolynomial T
+    let a := fun j => scalarPolynomial (bareRayModes F j)
+    let W := fun g t => checkInfinite ν X t g (bareInitialSide h)
+    let E := fun g t => checkInfinite ν X t g (bareEndSide ν h)
+    (∀ j t,t ∈ Icc (0:ℝ) L →
+      Tendsto (fun n => bareWorkPair ν h (a j) X t n (m n)) atTop (𝓝 (W (a j) t))) ∧
+    (∀ j t,t ∈ Icc (0:ℝ) L →
+      Tendsto (fun n => bareEndpointPair ν h (a j) X t n (m n)) atTop (𝓝 (E (a j) t))) ∧
+    (∀ t,t ∈ Icc (0:ℝ) L → Tendsto (fun j => W (a j) t) atTop (𝓝 (W f t))) ∧
+    (∀ t,t ∈ Icc (0:ℝ) L → Tendsto (fun j => E (a j) t) atTop (𝓝 (E f t))) ∧
+    (∀ j,Tendsto (fun n => ∫ t in Ioc 0 L,bareWorkPair ν h (a j) X t n (m n))
+      atTop (𝓝 (∫ t in Ioc 0 L,W (a j) t))) ∧
+    Tendsto (fun j => ∫ t in Ioc 0 L,W (a j) t) atTop (𝓝 (∫ t in Ioc 0 L,W f t)) ∧
+    IntegrableOn (W f) (Ioc 0 L) ∧ E f 0=0 ∧
+    (∫ k : SlabWave,h (X,k)*(∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t (X,k)) ∂waveLaw)=
+      -(∫ t in Ioc 0 L,W f t)+E f L
+
+private theorem checkVolume_of {F : Bool → Bool → PacketPoint → ℂ} {f : PacketPoint → ℂ}
+    (v : BareVolumeRead m ν L F f) : checkVolume m ν L F f := by
+  unfold BareVolumeRead at v
+  unfold checkVolume
+  filter_upwards [v] with X b
+  intro ι fi T
+  obtain ⟨w,e,i,z,eq⟩ := b T
+  obtain ⟨u,_,t⟩ := bare_time_integral w
+  exact ⟨w.size,e.size,w.input,e.input,fun j => (u j).2,t,i,z,eq⟩
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+    checkVolume m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
+  checkVolume_of (bare_face_volume hν p hm ℓ η)
+
+example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+    checkVolume m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
+  checkVolume_of (bare_packet_volume hν p hm hb η g)
+
+end

@@ -2748,4 +2748,26 @@ $$
 
 [代回原积分](SlabHeat3D/BareSpatialPair.lean)后，对两类输入和三角多项式测试，负的力配对时间积分加上端点的整体仍有上节的两层极限。先固定短时长度和输入近似阶取尺寸极限，再撤 Fejér 近似。原可测输入没有直接在有限网格上抽样。
 
-**余项。** 还要分别将这两个位移和送到无限体，并处理固定区间上的时间积分。只有此后才按 (35) 和空间平方和证明 (79)，使长端点在对偶范数中消失。(80) 与 (115) 尚未闭合。
+**当时余项。** 还要分别将这两个位移和送到无限体，并处理固定区间上的时间积分。只有此后才按 (35) 和空间平方和证明 (79)，使长端点在对偶范数中消失。(80) 与 (115) 尚未闭合。
+
+## R9 两个配对各自的无限体极限
+
+[R9 (78) 到 (79)](../ROUND9_SECOND_COLLISION.md#L108-L122) 需要在取体极限后分别估计力配对和未微分的上端点。固定 $X$，记 $c_z(a)=\int a(X,k)\overline{\chi_z(k)}\,dk$，其中 $dk$ 为归一 Haar 测度。有限板对应的是除以体积的网格系数 $c_z^{n,M}$，字符符号按 [网格行](SlabHeat3D/BareGridLine.lean) 约定。对在该切片连续的四个符号，沿任意 $n,M(n)\to\infty$ 有
+
+$$
+ \sum_{z\in\Lambda_{n,M}}\prod_{i=1}^4 c_z^{n,M}(a_i)
+ \longrightarrow \sum_{z\in\mathbb Z^3}\prod_{i=1}^4 c_z(a_i).
+$$
+
+[有限网格 Parseval](SlabHeat3D/BareGridMass.lean) 给出每行平方和至多 $K^2$，其中 $K$ 同时控制四个符号和近似。对[有限平移](SlabHeat3D/BareFourGrid.lean)直接使用 R5 的四行极限，冻结位置使位置平均为常数。若各符号一致误差至多 $\delta$，有限板四行比较的误差至多 $4K^3\delta$。Haar 一侧用 Bessel 和已有四行极限传递。这样得到[连续切片的极限](SlabHeat3D/BareFourVolume.lean)，保留共同位移和每格点归一化。
+
+固定 $L\ge0$ 和一种原输入。先在[传播后的右行](SlabHeat3D/BareRaySides.lean)选好满测位置集，对右行保留 $-k$。在该集上，[切片收敛](SlabHeat3D/BareSliceLine.lean)对几乎每个波数同时覆盖 $0\le s\le L$，允许随后任取多项式测试及两种左行。每阶 Fejér 输入先用上面的连续切片极限，再用[四行比较](SlabHeat3D/BareFourPass.lean)撤去近似。原可测射线无需在有限网格上取值。
+
+记 [6 型与 18 型之和](SlabHeat3D/BareInfinitePair.lean)在初始力行和上端点行分别为 $W(s),E(s)$。两者均已分别识别。[固定区间的支配收敛](SlabHeat3D/BareTimePass.lean)按相同次序通过两层极限。由有限板零端点得 $E(0)=0$。对[端面与反射波包](SlabHeat3D/BareVolumeRead.lean)及每个三角多项式 $h$，得到
+
+$$
+ \int h(X,k)\left(\int_0^L d_s(f)(X,k)\,ds\right)dk
+ =-\int_0^L W(s)\,ds+E(L).
+$$
+
+**余项。** 上述支配可依赖 $L$。下一步对位置线调用 [R4 (35)](../ROUND4_REFLECTED_PROPAGATION.md#L121-L129)，按原文对两类收缩分别分配最大元和空间平方和。仍缺 (79) 的两个长时界、碰撞形式的符号与系数、一般 $L^2$ 推广及 (80) 的单位球对偶。R13 (115) 尚未闭合。

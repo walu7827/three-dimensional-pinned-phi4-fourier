@@ -192,3 +192,4 @@ import SlabHeat3D.BareRayLimit
 import SlabHeat3D.BareHarmonicTest
 import SlabHeat3D.BarePartsLimit
 import SlabHeat3D.BareSpatialPair
+import SlabHeat3D.BareVolumeRead
