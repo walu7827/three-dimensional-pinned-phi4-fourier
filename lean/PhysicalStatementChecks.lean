@@ -4255,3 +4255,67 @@ example {m : ℕ → ℕ} [∀ i,NeZero (m i)] {e : ℕ → ℝ}
       s (firstWall s k) k‖^2) atTop (𝓝 (wallReflectivity (limitingNormalMass ν y z) k)) := by
   simpa only [pow_one] using (physical_reflection_limit hν ha hc hz hy hw s hk 1).2
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped SchwartzMap FourierTransform Topology Real
+variable {ν E T : ℝ} (hν : 0<ν) (hT : 0≤T) (g : 𝓢(ℝ,ℂ))
+    (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u)) (s : Bool) (k : ℝ)
+include hg
+
+-- R6 (47) with the transverse norm restored, also at neighbouring rows.
+example {H : ℝ} (hH : 0≤H) (j l m : ℕ) :
+    ∃ C : ℝ,0≤C ∧ ∀ᶠ n : ℕ in atTop,∀ (M : ℕ) [NeZero M] (ε : ℝ)
+      (he : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (p : Face M) (b : ℝ),
+      let P := slabFlight (n:=n) hν he hs p s k b g
+      ∀ t ∈ Set.Icc 0 (T*n),∀ r h : ℝ,|h|≤H →
+        cLength (fun x => flightPacket P j l t (r+h)*transverseWave p x)≤
+        C/Real.sqrt (packetWidth n)/
+          (1+|r-(imageCenter n P.wall b j+(-1:ℝ)^j*flightSpeed P.d s k*t)|/packetWidth n)^m := by
+  simpa only [transverse_row_length,flightCenter] using
+    physical_flight_envelope (E:=E) g hg s k hν hT hH j l m
+
+-- (48) integrates the site norm of the uncut potential times one image.
+example (hE : 3*E<ν^4) (hk : Real.sin k≠0) (j : ℕ) :
+    ∃ C : ℝ,0≤C ∧ ∀ᶠ n : ℕ in atTop,∀ (M : ℕ) [NeZero M] (ε : ℝ)
+      (he : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (p : Face M) (b : ℝ),
+      let P := slabFlight (n:=n) hν he hs p s k b g
+      (∫ t in Set.Icc 0 (T*n),cLength (fun i : Site n M =>
+        openLayerContrast hν he hs n M i.1.val*flightPacket P j 0 t i.1.val*
+          transverseWave p i.2))≤C*ε*Real.sqrt (packetWidth n) := by
+  obtain ⟨C,hC,a⟩ := physical_layer_integral hν hE hT g hg s hk j
+  refine ⟨C,hC,?_⟩
+  filter_upwards [a] with n hn
+  exact fun M _ ε he hb hs p b => (hn M ε he hb hs p b).2
+
+-- Test the complete residual using actual time derivatives on the slab.
+example {ℓ X : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+    (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (h : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (p : ∀ n,Face (m n)) {y z : WaveCircle}
+    (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
+    (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
+    {b : ℕ → ℝ} (hx : X ∈ Set.Ioo (0:ℝ) 1) (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
+    (hk : Real.sin k≠0) (J : ℕ)
+    (stop : normalTravel (limitingNormalMass ν y z) k*T<firstSpan (firstWall s k) X+J) :
+    Tendsto (fun n : ℕ =>
+      let P := slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g
+      let K := physicalHartree n (m n) hν (by norm_num : (0:ℝ)≤1) (he n) (hs n)
+      let q := siteFlight P (p n) J 0
+      ∫ t in Set.Icc 0 (T*n),cLength (fun i =>
+        deriv (deriv (fun a => q a i)) t+(friction i:ℂ)*deriv (fun a => q a i) t+
+          (complexStiffness K *ᵥ q t) i)) atTop (𝓝 0) := by
+  apply (physical_forcing_limit hν hT he hs h p hy hz hx hb g hg s hk J stop).congr
+  intro n
+  let P := slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g
+  have d (i : Site n (m n)) (l : ℕ) :
+      deriv (fun a => siteFlight P (p n) J l a i)=fun t => siteFlight P (p n) J (l+1) t i :=
+    funext fun t => (site_flight_deriv hν (he n) (hs n) (p n) s k (b n) g hg J l t i).deriv
+  dsimp only
+  apply integral_congr_ae
+  filter_upwards with t
+  congr 1
+  funext i
+  rw [d i 0,d i (0+1)]
+  rfl
+end

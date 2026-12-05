@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径与六阶段进度](PROOF_MAP.md)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①推进到 [R6 第二节 (46)](../ROUND6_FIRST_COLLISION.md#L44-L63)。已把原反射波包代回[真实板方程](SlabHeat3D/PhysicalFlight.lean)，只剩首尾未配对的墙项和逐层 Hartree 势差，并验证[载波反射权重极限](SlabHeat3D/FlightReflectivity.lean)。下一步是 (47) 的移动包络。仍需估计残差，才能接到 (49) 和 R13 (113) 的往返传播。见[逐式对照](GROWING_CUMULANTS.md#r6-反射波包)。
+①已验证 [R6 第二节 (47)–(48)](../ROUND6_FIRST_COLLISION.md#L64-L76) 的移动包络、全层势积分与未配对墙项，得到[原板完整方程残差的时间积分趋零](SlabHeat3D/PhysicalForcingLimit.lean)。下一步识别 (47) 后的单包和时间零能量向量，再由 Duhamel 与 (44) 比较真实传播。见[逐式对照](GROWING_CUMULANTS.md#r6-移动包络和完整源项)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

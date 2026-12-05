@@ -1480,3 +1480,31 @@ $$
 这里 $c_r$ 为实际层值，$\bar c$ 为同尺寸周期值。每面只计初包背后和末包前方属于该面的项，两项同面时相加。每项均为虚点位移减墙上位移再加墙上速度。横波带 $1/M$。全板层势均保留，未提前替换相位中的质量。
 
 还缺 [(47)–(48)](../ROUND6_FIRST_COLLISION.md#L64-L76)。要从缩放后余相位的导数界得到移动包络，证明初始能量向量的逼近和整段源的积分小量，再以 (44) 和 Duhamel 控制端面输出及能量误差。此后才可用反向极化证明 (49)，接 (50)–(51) 和 (113)。②至⑥未变。
+
+## R6 移动包络和完整源项
+
+①本轮验证 [R6 第二节 (47)、(48)](../ROUND6_FIRST_COLLISION.md#L64-L76) 及末段 Duhamel 所需的源项小量。下述 $a$ 为微观时间，$T$ 为固定宏观上界，$0\le a\le Tn$。
+
+### 逐板展开与分部积分
+
+[二阶 Taylor 展开](SlabHeat3D/FlightTaylor.lean)将 $\omega_m(h)-\omega_m(k_1)-\partial_h\omega_m(k_1)(h-k_1)$ 写成 $(h-k_1)^2$ 乘光滑系数。为在增量为零时也保持光滑，先用余弦的两次差商写平方频率的展开，再除以正的频率和。差商在中心点取导数，Lean 用复余弦的可去奇点验证其光滑性。这一步保留逐板实际质量。
+
+[移动相位](SlabHeat3D/MovingPhase.lean)从 (46) 精确提取载波、平移和余相位，反射奇数次时包络坐标也翻转。缩放后参数为逐板法向质量参数、$1/w$ 和 $a/w^2$。在固定 Fourier 紧支上，[余相位及其任意固定阶导数](SlabHeat3D/FlightScales.lean)均有 $C_m n/w^2$ 界，且 $n/w^2\to0$。[紧支振幅](SlabHeat3D/MovingAmplitude.lean)对这些参数和频率联合光滑，包含反射乘积及动量的时间导数因子。[频率导数](SlabHeat3D/MovingDerivatives.lean)在紧集上一致有界，[Fourier 分部积分](SlabHeat3D/MovingFourier.lean)给任意固定阶衰减。
+
+[(47)](SlabHeat3D/FlightEnvelope.lean)对位移、动量和任意固定范围的相邻格点成立。中心是 $b_j+(-1)^j V_n a$。常数可依赖载波、包络、固定反射次数、衰减阶和宏观时窗等固定参数，独立于板尺寸、横向网格点和初始层。横波在每层的平方范数为一。
+
+### 逐层积分和两个未配对端项
+
+[时间积分](SlabHeat3D/FlightTimeIntegral.lean)将 (47) 的二次衰减沿每层作线性换元，代价为 $O(\sqrt w/|V_n|)$。非掠射载波下，逐板频率上界控制 $1/|V_n|$。[两端层势估计](SlabHeat3D/FlightLayerMass.lean)给全板 $\sum_r|3\epsilon(c_r-\bar c)|\le C\epsilon$，含两端和中部所有层。[先积时间再对层求和](SlabHeat3D/FlightLayerCost.lean)，得到 [(48)](SlabHeat3D/PhysicalLayerLimit.lean) 的 $C\epsilon\sqrt w$ 界。因 $n\epsilon^2\to\ell$ 且 $w/n\to0$，该量趋零。
+
+设 $X\in(0,1)$，$b_0/n\to X$，横向网格点在圆上收敛。令 $L$ 为起点到前方第一面的宏观距离，$V$ 为极限法向速度。对固定 $J$ 和满足 $|V|T<L+J$ 的时窗，[逐次镜像的距离](SlabHeat3D/FlightGeometry.lean)给出[统一正间隔](SlabHeat3D/WallSeparation.lean)。初包背面和末包前面在全段距各自中心至少 $\delta n$。原文选在第 $J$ 与第 $J+1$ 次碰壁之间的停止点满足这个条件。这里估计源项只用停止点的上界。由 (47) 四次衰减和 $w^4=n^3$，[每个未配对虚点项](SlabHeat3D/DistantGhost.lean)至多 $C/(n\sqrt w)$，[整段积分](SlabHeat3D/UnpairedWalls.lean)趋零。首尾落在同一面时仍计两项。
+
+### 代回原板
+
+令 $Q$ 为 (46) 的有限和乘原横波。[逐项相加](SlabHeat3D/FlightForcing.lean)并代回，得到[完整源项极限](SlabHeat3D/PhysicalForcingLimit.lean)
+$$
+ \int_0^{Tn}\|\ddot Q(a)+\Gamma\dot Q(a)+K_H Q(a)\|_{\ell^2(\mathrm{sites})}\,da\longrightarrow0 .
+$$
+[物理命题检查](PhysicalStatementChecks.lean)用实际时间导数、原摩擦和原板刚度重述这一极限。取 $T$ 略大于所需时刻且仍早于下一次碰壁，同一界也控制其内的子时窗。
+
+尚缺 (47) 后避开碰壁时的单包 $\ell^2$ 逼近、时间零的能量坐标比较，以及 (48) 后用 Duhamel 与 (44) 得到的真实传播和端面输出误差。(49) 的往返、(50)–(51) 和 R13 (113) 的传播读数仍待证。②至⑥未变。
