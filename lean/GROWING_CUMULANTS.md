@@ -3141,3 +3141,34 @@ $$
  (\phi_*,(I+\mathcal K)h_n-h_0)=(p,h_n)-(p,h_1).
 $$
 [独立命题检查](PhysicalStatementChecks.lean)展开两方向的传播、配对、任意次幂界、求逆和代回。这里仅在时空配对中使用 $\phi_*$。[R1 (11)](../ROUND1_CROSSING.md#L154-L161) 的边界读数识别仍待证。真实微观返回只对固定光滑积测试已有 (116)，还须按 (119) 逼近、控制误差并保留 $n/N$。高阶返回的消去也仍待证。
+
+## R1 出射浴读数与原中窗
+
+**① 的本轮变化。** 按 [R1 (11)](../ROUND1_CROSSING.md#L146-L161) 在 [R13 (118)–(119)](../ROUND13_WEAK_TRANSPORT.md#L139-L168) 用到的 $a=1$ 证明。只用原反射输运、原碰撞算子和固定正厚度。沿原特征线求和，先积分浴观测时间。
+
+**出射面与体积分。** 每个非掠射波数只在一面出射。[按波数选面](SlabHeat3D/ExitWave.lean)等价于原来的两个半空间积分，左正右负。用 $X=x/\ell$、$v=|v_1|$、$d$ 表示起点到首面的无量纲距离。已有 $j$ 次反射后到达下一面的时间为 $r=\ell(d+j)/v$。[反向追踪](SlabHeat3D/ExitGeometry.lean)恢复原位置和波数，保留 $R^j$。只去掉零测的掠射波和位置端点。[时钟换元](SlabHeat3D/ExitClock.lean)给出 $v\,|dr|=\ell\,dX$，法向波数乘 $(-1)^j$ 保持 Haar 测度。[每次出射的权](SlabHeat3D/ExitFlux.lean)换回板内是 $\eta_b(1-R)R^j/2$ 乘到时指示。
+
+[联合可测性](SlabHeat3D/ExitMeasurable.lean)、[逐段积分及绝对值换元](SlabHeat3D/ExitIntegral.lean)、[撞击部分和](SlabHeat3D/CellHitSeries.lean)及[可和性](SlabHeat3D/CellHitIntegral.lean)给出全部反射的绝对积分上界 $\ell\int |f|\,dX\,dk/2$。这允许直接对任意空间二次可积输入求和。[积分 Green 公式](SlabHeat3D/ReflectedBathGreen.lean)为
+$$
+ \int_0^t \mathcal B U_0(r)f\,dr
+ =\ell\int h_0(\ell X,t,\vartheta k) f(X,k)\,dX\,dk .
+$$
+此处出射值用反射特征线定义，避免在零测的面上任意取体积等价类的值。
+
+**同一驱动解。** [构造联合可测代表元](SlabHeat3D/TimeSourceField.lean) $F(b,X,k)$，其截面几乎处处为 (118) 中 $A_3 h_1(b)$。沿同一个齐次反射路径积分 $F$ 并从 $h_0$ 扣除。[板内积分](SlabHeat3D/BulkRayIntegral.lean)和[共同特征线](SlabHeat3D/CommonCharacteristic.lean)证明它在板内就是 (118) 的解，在出射面给出[驱动迹](SlabHeat3D/DrivenExit.lean)。两处都证明了所需时间可积性。[自由端面注入和浴读数](SlabHeat3D/ExitBath.lean)保留原 $\eta_b/2$ 与 $|v_1|(1-R)$。
+
+对在 $b$ 时刻加入的源，[平移](SlabHeat3D/ExitDelay.lean)将剩余时窗送到 $(b,\tau]$。[延迟通量](SlabHeat3D/DelayedExit.lean)由前述绝对积分界可积，先对浴观测时间积分再用 Green 公式。[R1 (11) 的实际调用](SlabHeat3D/DrivenBathFormula.lean)得到
+$$
+ \bar J_0(\tau)-\bar J_1(\tau)
+ =-\frac{\ell}{\tau}\int_0^\tau
+ (\vartheta h_0(\tau-b),A_3 h_1(b))_{dX\,dk}\,db,
+ \qquad 0<\tau\le\ell B .
+$$
+任取满足上述条件的 $F$，每个这样的终点给出相同的时间平均读数。
+
+**接回 R13。** [中窗核可积性](SlabHeat3D/BathWindowKernel.lean)只用 $h_1$ 在时空二次可积，不假定逐时连续。用碰撞交换律和[原窗换序](SlabHeat3D/DrivenWindow.lean)得到
+$$
+ (p,h_1)=\int_{\alpha\delta\ell}^{\alpha B\ell}
+ y e^{-y}(\bar J_0-\bar J_1)(y/\alpha)\,dy .
+$$
+[代回 (118)](SlabHeat3D/PrescribedBath.lean)已将消去恒等式中的目标替换为这个浴读数。[独立检查](PhysicalStatementChecks.lean)展开实际射线、体内碰撞源、出射迹、两面浴权、时间平均和中窗。尚须对固定光滑积测试有限和代入 (116)、(117)，按原次序得到 (119)，再处理真实高阶返回。这里的有效输运浴读数尚未证明等于原非线性板的微观极限。

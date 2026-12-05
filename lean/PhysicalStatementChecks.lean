@@ -8179,3 +8179,76 @@ example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) (α δ : ℝ) {y : ℝ → JointH}
   prescribed_test_cancel p hl hb α δ c
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+open scoped ContDiff
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
+variable {ν ℓ B : ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+
+variable {α δ τ : ℝ}
+local notation "src" => drivenSourceField
+local notation "jointLaw" => Measure.prod cellLaw waveLaw
+
+-- R1 Green identity on both outgoing half-spaces, with the original ray weight.
+example (p : 0<ν) (hl : 0<ℓ) (f : JointH) :
+    (∫ r in Ioc 0 τ,∫ w,impactSign (exitSide w)*
+      ((exitSpeed ν w*(1-exitReflection ν w)/2:ℝ):ℂ)*
+      ((rayEnergy ν false (max (r/ℓ) 0) (exitPoint w):ℂ)*
+        f (slabRay ν false (max (r/ℓ) 0) (exitPoint w))) ∂waveLaw)=
+    (ℓ:ℂ)*(∫ x,zeroCollisionStep ν ℓ (ℓ*x.1) τ (reflectNormal x.2)*f x ∂jointLaw) :=
+  reflected_green_step p hl τ f
+
+example (p : 0<ν) :
+    Measurable (src p ℓ B) ∧
+    Integrable (src p ℓ B) ((volume.restrict (Ioc 0 (ℓ*B))).prod jointLaw) ∧
+    ∀ᵐ b ∂volume.restrict (Ioc 0 (ℓ*B)),
+      (fun x => src p ℓ B (b,x)) =ᵐ[jointLaw] ⇑(jointCollision p (drivenTime p ℓ B b)) :=
+  driven_source_represents p ℓ B
+
+example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) :
+    ∀ᵐ t ∂volume.restrict (Ioc 0 (ℓ*B)), ∀ᵐ x ∂jointLaw,
+      Integrable (fun b => collisionRay ν ℓ (src p ℓ B) t (b,x)) (volume.restrict (Ioc 0 t)) ∧
+      (drivenTime p ℓ B t : JointH) x=zeroCollisionStep ν ℓ (ℓ*x.1) t x.2-
+        ∫ b in Ioc 0 t,(rayEnergy ν false (max ((t-b)/ℓ) 0) x:ℂ)*
+          src p ℓ B (b,slabRay ν false (max ((t-b)/ℓ) 0) x) :=
+  characteristic_bulk p hl hb (driven_source_represents p ℓ B)
+
+example (p : 0<ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
+    ∀ᵐ q ∂(volume.restrict (Ioc 0 τ)).prod waveLaw,
+      IntegrableOn (exitSource ν ℓ (src p ℓ B) q) (Ioo 0 q.1) ∧
+      drivenCharacteristic ν ℓ (src p ℓ B) q.1 (exitPoint q.2)=
+        freeExit ν ℓ q-∫ b in Ioo 0 q.1,exitSource ν ℓ (src p ℓ B) q b := by
+  filter_upwards [driven_exit_integrable p hl ht (driven_source_represents p ℓ B)] with q i
+  exact ⟨i,characteristic_exit ..⟩
+
+-- Expand both R1 readings, including the common injected bath term.
+example (p : 0<ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
+    let J := fun g : ℝ × SlabWave → ℂ =>
+      (∫ t in Ioc 0 τ,∫ w,impactSign (exitSide w)*
+        ((exitSpeed ν w*(1-exitReflection ν w)/2:ℝ):ℂ)*
+        (impactSign (exitSide w)/2-g (t,w)) ∂waveLaw)/(τ:ℂ)
+    J (freeExit ν ℓ)-J (drivenExit ν ℓ (src p ℓ B))=
+      (-(ℓ:ℂ)/(τ:ℂ))*(∫ b in Ioc 0 τ,∫ x,zeroCollisionStep ν ℓ (ℓ*x.1) (τ-b)
+        (reflectNormal x.2)*(jointCollision p (drivenTime p ℓ B b)) x ∂jointLaw) :=
+  driven_bath_formula p hl ht (driven_source_represents p ℓ B)
+
+example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B) :
+    parityTimePair (faceWeightVector p ℓ α δ B) (drivenTime p ℓ B)=
+      ∫ y in Ioc (α*δ*ℓ) (α*B*ℓ),((y*Real.exp (-y):ℝ):ℂ)*
+        (bathAverage ν (freeExit ν ℓ) (y/α)-bathAverage ν (drivenExit ν ℓ (src p ℓ B)) (y/α)) :=
+  prescribed_bath_target p hl ha hd hB
+
+example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B)
+    {y : ℝ → JointH} (c : ContinuousOn y (Ici 0)) :
+    parityTimePair (prescribedTest p ℓ α δ B) (parityWeakVector p ℓ B c)=
+      parityTimePair (faceWeightVector p ℓ α δ B) (parityTimeResponse (ℓ*B) c)-
+        bathWindowGap ν ℓ α δ B (src p ℓ B) :=
+  prescribed_bath_cancel p hl ha hd hB c
+
+end
