@@ -6539,3 +6539,94 @@ example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
   exact h
 
 end
+
+section
+open Filter
+open scoped Real Topology Interval SchwartzMap ContDiff
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 800000
+
+-- Uniformity in both sizes, both complex tests, cutoff and phase.
+example {ν B R K : ℝ} (hν : 0<ν) (hb : 0≤B) (hr : 0≤R) (k : 0≤K) :
+    ∃ E D : ℝ,0<E ∧ 3*E<ν^4 ∧ 0≤D ∧
+      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤R*M →
+      ∀ (ε : ℝ) (he : 0≤ε),ε≤E → ∀ (hs : 3*ε<ν^4)
+        (A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ),PairBound A K →
+        let U := hartreeEnergyRoot n M hν zero_le_one he hs
+        let F := fourthOutput U A
+        (∀ t ∈ Icc (0:ℝ) (B*n),∀ x y,
+          ‖cPair (F t) x y‖≤D*(1+t)^(-((14:ℝ)/13))*cLength x*cLength y) ∧
+        ∀ L : ℝ,0≤L → ∀ ξ : ℝ,∀ x y,
+          ‖cPair (fun i j => ∫ t in Ioc L (B*n),portPhase ξ t*F t i j) x y‖≤
+            13*D*(1+L)^(-((1:ℝ)/13))*cLength x*cLength y :=
+  return_crossing_window hν hb hr k
+
+-- Both source pairings run to the original endpoint. Only the
+-- integrated Hessian in the second pairing uses the short time.
+example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
+    (ν ε B L r : ℝ) (A : ℝ → SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
+    (b : ℝ → ℂ) :
+    ShortReturnApprox U ν ε B L A b r ↔
+      let read := fun η (f : Phase n M → ℂ) => b η*
+        ((∫ x,oscillatorySource ν 1 ε (B*n) (η/n) x*f (momentumReverse x) ∂gibbs n M ν 1 ε)/
+          (slabVolume n M:ℂ))
+      let full := fun η => read η (energyAppellTensor U (referenceGibbs U)
+        (halfSlots (fullReturnHessian U (A η) (B*n) (η/n))))
+      let short := fun η => read η (energyAppellTensor U (referenceGibbs U)
+        (halfSlots (fun i j => ∫ t in Ioc 0 (min L (B*n)),
+          portPhase (η/n) t*fourthOutput U (A η) t i j)))
+      Integrable full ∧ Integrable short ∧ (∫ η,‖full η-short η‖)<r ∧
+        ‖(∫ η,full η)-(∫ η,short η)‖<r := Iff.rfl
+
+example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    {R : ℝ} (rp : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
+    ∀ r : ℝ,0<r → ∀ᶠ L₀ : ℝ in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+      let F := fun η x => ∫ s in Ioi 0,portPhase (η/n) s*
+        harmonicTransition U s (fun y => (sigma y.2:ℂ)) x
+      let A := fun η => faceHessian U (η/n)
+      (∀ η,IsHarmonicTwo U
+        (duhamelForce U (hartreeProfile n (m n) hν zero_le_one (he n) hs) (L*n) (η/n) (F η))
+        (fourthWick U (fullReturnHessian U (A η) (L*n) (η/n)))) ∧
+      ShortReturnApprox U ν (ε n) L L₀ A (faceAngularDensity n (α*ε n^2) δ L) r := by
+  intro r hr
+  filter_upwards [face_short_return hν hl ha hd hL ε m he rp aspect scale r hr] with L₀ a
+  filter_upwards [a] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U F A
+  have eq : F=fun η => energyAppellTensor U (referenceGibbs U) (halfSlots (faceHessian U (η/n))) :=
+    funext fun η => funext fun x => (harmonic_face_input hν zero_le_one (he n) hs η x).2
+  rw [eq]
+  exact h
+
+example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    {R : ℝ} (rp : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
+    (β : 𝓢(ℝ,ℂ)) :
+    ∀ r : ℝ,0<r → ∀ᶠ L₀ : ℝ in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
+      let Q := packetHessian (M:=m n) (wrappedWindow g n) f
+      let F := fun η x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (B*n),portPhase (η/n) s*
+        harmonicTransition U s (fun y => wickTwo Q (energyChart U y)) x)
+      let A := fun η => bulkHessian U Q B (η/n)
+      (∀ η,IsHarmonicTwo U
+        (duhamelForce U (hartreeProfile n (m n) hν zero_le_one (he n) hs) (B*n) (η/n) (F η))
+        (fourthWick U (fullReturnHessian U (A η) (B*n) (η/n)))) ∧
+      ShortReturnApprox U ν (ε n) B L₀ A β r := by
+  intro r hr
+  filter_upwards [packet_short_return hν hl hb ε m he rp aspect scale g hg c β r hr] with L₀ a
+  filter_upwards [a] with n h
+  obtain ⟨hs,h⟩ := h
+  refine ⟨hs,?_⟩
+  intro U Q F A
+  have eq : F=fun η => energyAppellTensor U (referenceGibbs U) (halfSlots (bulkHessian U Q B (η/n))) :=
+    funext fun η => funext fun x => (harmonic_bulk_input hν zero_le_one (he n) hs Q B η x).2
+  rw [eq]
+  exact h
+
+end

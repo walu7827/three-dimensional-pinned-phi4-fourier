@@ -2515,3 +2515,50 @@ $$
 $z_l$ 为上节已经估计的导数积分。[真实源读数之差](SlabHeat3D/FourthSource.lean)恰等于该对角项的读数。因此[两种原测试](SlabHeat3D/FourthReduction.lean)均可只保留第一项，带权差的频率绝对积分趋零。[物理命题检查](PhysicalStatementChecks.lean)直接使用端面的半轴谐积分和一般测试带 $1/n$ 的有限窗谐积分，核对 $T=Ln,Bn$、$\xi=\eta/n$、$b_n,\beta_\psi$、动量反转及体积因子。这里的可积性结论针对差值。
 
 **余项。** [R4 (26)](SlabHeat3D/SlabPositionDecay.lean) 已在 $n\le AM$、$0\le u\le Bn$ 和原小耦合范围内控制整板位置协方差。对这里的 $H_{il}$ 取初始列 $l$、终点 $i$，可直接复用 [(83) 的位置协方差估计](SlabHeat3D/NewLegCovariance.lean)。仍需按 [R10 (83)](../ROUND10_LONG_STATIC.md#L23-L35) 和 R12 第三节，将最大元与另两条的行列平方和接回三个逐元积，给出整块算子范数界，控制时间尾与真实配对。固定短时须接 (113) 和 [R9 (77)–(80)](../ROUND9_SECOND_COLLISION.md#L77-L131) 识别 $-A_3 f$，另付非对角极化、撤近似、频率支配与镜像消去。(115)–(117) 仍开放于 Lean。
+
+## R13 整块矩阵的时间尾
+
+**① 本轮变化。** 完成 [R13 (115) 第一项](../ROUND13_WEAK_TRANSPORT.md#L85-L102)。上节确定了完整投影和 $K_F(u)$。这里按 [R12 第三节](../ROUND12_TRUE_QUADRATIC.md#L73-L85) 先控制时间尾，再与已经消去的二次输入合并。两种权下都可以固定短时截断做后续符号识别。
+
+### 三项逐元积和自由行
+
+对 $F=\mathcal W_2(A)$ 设 $\|A\|_{\rm op}\le K$。在能量坐标中，$P,R,Y$ 分别收集上节的 $p_i,r_l,y_i$。[实际行矩阵](SlabHeat3D/ReturnPhysicalFrame.lean)的算子界依次为 $1/\nu,1/\nu,K$，用到了谐传播收缩。写 $H=PR^T$、$J=YR^T$，$m$ 和 $v$ 分别取 $P$ 和 $Y$ 的动量列。这里转置不取共轭，复对偶测试可自行取共轭。
+
+[原三项](SlabHeat3D/ReturnProducts.lean)在接回自由行和对称化之前分别含
+$$
+ H\odot m\odot H,\qquad H\odot m\odot J,\qquad H\odot v\odot H .
+$$
+$\odot$ 表示逐元积。每一项都从第一个因子取最大元。$H_{il}$ 是初始列 $l$、终点 $i$ 的位置协方差。[与原传播的识别](SlabHeat3D/ReturnMatrixDecay.lean)调用 [R10 (83)](../ROUND10_LONG_STATIC.md#L23-L35) 中实际需要的位置读数，由 [R4 (26)](SlabHeat3D/SlabPositionDecay.lean) 得到。对另外两个因子 $D,E$，固定 $i$ 有
+$$
+ \sum_l |H_{il}D_{il}E_{il}|
+ \le \max_{i,l}|H_{il}|\,\|D_{i,\cdot}\|_2\|E_{i,\cdot}\|_2 .
+$$
+[转置及乘积界](SlabHeat3D/ReturnFrame.lean)同时给列的估计。[Schur 界](SlabHeat3D/ReturnSchur.lean)随后作用于整块矩阵，再[接回两条自由行并对称化](SlabHeat3D/ReturnSandwich.lean)。所得常数与体积无关。
+
+固定穿越倍数 $B$、宽高比上界 $R_0$ 和输入界 $K$。[穿越窗定理](SlabHeat3D/ReturnWindow.lean)在选定 $n,M,\epsilon,A,u,L,\xi$ 之前给出小耦合阈值和常数。对 $n\le R_0 M$，$T=Bn$，有
+$$
+ \|K_F(u)\|_{\rm op}\le C(1+u)^{-14/13}\quad(0\le u\le T),\qquad
+ \left\|\int_{(L,T]}e^{i\xi u}K_F(u)\,du\right\|_{\rm op}
+ \le 13C(1+L)^{-1/13}\quad(L\ge0).
+$$
+[积分估计](SlabHeat3D/ReturnTailIntegral.lean)保留原相位，$L\ge T$ 时尾为空。
+
+### 真实配对和极限次序
+
+[中心变换](SlabHeat3D/ReturnCenter.lean)用真实 Gibbs 全局反号对称性。谐 Wick 二次型和真实 Appell 二次型只差常数，原温差源对常数为零。[真实二次方差](SlabHeat3D/ReturnQuadraticPower.lean)从已有 R21 跨槽累积量整块 Gram 界限制到两个标签，保留阶乘、复共轭和 $1/V$。这里用到 [R12 (103)](../ROUND12_TRUE_QUADRATIC.md#L48-L65) 中二次方差的上界。两态之差的一阶小量和涉及四次的其余结论没有在这一步核销。由矩阵行平方和得到归一化 HS 界，结合 (102) 得到[原源配对界](SlabHeat3D/ReturnReadDecay.lean)。因此每频率的配对尾也至多为 $C_B(1+L)^{-1/13}$。
+
+记
+$$
+ P(\eta)=b(\eta)[\Pi_2^H D_F,S_\eta],\qquad
+ P_L(\eta)=b(\eta)\left[
+ \mathcal W_2\!\left(\int_0^{\min(L,T)}e^{i\eta u/n}K_F(u)\,du\right),S_\eta\right].
+$$
+[截断恒等式](SlabHeat3D/ReturnCut.lean)保留 $S_\eta$ 的完整时间窗。差值恰为原二次输入和四次输入的时间尾。[联合可测性](SlabHeat3D/ReturnTailMeasurable.lean)与[频率估计](SlabHeat3D/ReturnFrequencyTail.lean)给时间尾的绝对积分上界 $C_B\|b\|_1(1+L)^{-1/13}$。[两侧可积性与积分之差](SlabHeat3D/ReturnShortIntegral.lean)还用到截断取零时的完整四次输入界。
+
+[端面](SlabHeat3D/FaceShortReturn.lean)用 (88) 的移动密度，$\|b_n\|_1$ 一致有界。此段的 $L$ 是短时截断，与端面原穿越倍数分开。[一般测试](SlabHeat3D/PacketShortReturn.lean)用固定 Schwartz 权，包含 $\beta_\psi$。沿 $n\epsilon^2\to\ell>0$ 且最终满足原宽高比界的序列取极限。给定任意 $r>0$，对所有充分大的固定 $L$，再对所有充分大的 $n$，两侧各自可积且
+$$
+ \left|\int P-\int P_L\right|\le \int|P-P_L|<r .
+$$
+尺寸阈值可依赖截断。[物理命题检查](PhysicalStatementChecks.lean)展开原始两种输入、时间区间、反转、体积和相位。
+
+**尚缺。** 对固定 $\eta$，可复用[端面](SlabHeat3D/SourceFaceFrame.lean)和[一般测试](SlabHeat3D/SmoothBulkHS.lean)在 $\eta/n$ 的矩阵比较。[短时协方差](SlabHeat3D/ShortComparison.lean)和[普通矩阵乘积的 HS 估计](SlabHeat3D/ProductDistance.lean)已有，仍需对接到这里的逐元积和自由行。按 [R9 第三节](../ROUND9_SECOND_COLLISION.md#L58-L76) 将 (113) 的归一化 HS 逼近传过短时收缩，冻结后接 (77)–(80)。$-A_3 f$、非对角极化、撤近似及镜像消去仍待证。完整 (115) 尚未闭合。
