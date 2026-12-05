@@ -7679,3 +7679,78 @@ example (p : 0<ν) (he : ∀ n,0≤ε n)
   exact ⟨z,⟨c,k,a⟩,h⟩
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap
+open scoped ContDiff
+set_option maxHeartbeats 2000000
+variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+-- R13 (110). Check the full tensor and all fourth normal equations.
+example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
+    (A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
+    (sym : ∀ i j,A i j=A j i)
+    (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j) (T ξ : ℝ) :
+    let W := hartreeEnergyRoot n M p zero_le_one he s
+    let c := hartreeProfile n M p zero_le_one he s
+    let μ := referenceGibbs W
+    let D := duhamelForce W c T ξ (fourthWick W A)
+    let Q := fourthWick W (fullReturnHessian W A T ξ)
+    let L := ∫ t in Icc 0 T,portPhase ξ t • symSlots (labelledSixth W A t)
+    (Integrable D μ ∧ (∫ x,D x ∂μ)=0) ∧ IsHarmonicTwo W D Q ∧ IsTopWickProjection W D L ∧
+      ∃ K : ComplexSlots (SlabCoord (Site n M)) 4,
+        D-Q=energyAppellTensor W μ K+energyAppellTensor W μ L ∧
+        ∀ V : ComplexSlots (SlabCoord (Site n M)) 4,
+          D-energyAppellTensor W μ K ∈ orthogonalTests μ (energyAppellTensor W μ V) :=
+  return_split p he s sym odd T ξ
+
+-- R13 (112) with (114) and (115). Check both original observables,
+-- including the prefactors, sign, momentum reversal and volume divisor.
+private def checkWeighted110 {n M : ℕ} [NeZero M] (W : Matrix (Site n M) (Site n M) ℝ)
+    (c : Field n M) (ν e B : ℝ) (A : ℝ → SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
+    (b : ℝ → ℂ) (u : Fin (n+1) → ℂ) (z : ℝ → JointH) (a y : ℂ) (r : ℝ) : Prop :=
+  let read := fun (η : ℝ) (f : Phase n M → ℂ) =>
+    (∫ x,oscillatorySource ν 1 e (B*n) (η/n) x*f (momentumReverse x)
+      ∂gibbs n M ν 1 e)/(slabVolume n M:ℂ)
+  let h := fun η => b η*read η
+    (duhamelForce W c (B*n) (η/n) (fourthWick W (A η))-
+      fourthWick W (fullReturnHessian W (A η) (B*n) (η/n)))
+  let v := fun η => b η*read η (fourthWick W (packetHessianL2 u (bareFrameClass (z η))))
+  (∀ η,ReturnProjection W c (A η) (B*n) (η/n)) ∧ Integrable h ∧ Integrable v ∧
+    dist y (a*((∫ η,h η)-(∫ η,v η)))<r
+
+variable (p : 0<ν) (he : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+include scale hl hr aspect
+local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+
+example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hb : δ≤B)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+      (∀ η,BarePositionAction ν p (fun x => faceImpactSymbol ν ℓ η ℓ x true) (z η)) ∧
+      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        checkWeighted110 (U₀ n s) (c₀ n s) ν (ε n) B
+          (fun η => faceHessian (U₀ n s) (η/n)) (faceAngularDensity n (α*ε n^2) δ B)
+          (wrappedWindow g n) z ((ε n:ℂ)^2*((n:ℂ)+1))
+          (middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (U₀ n s) ν (ε n))) r :=
+  face_weighted_return p he scale hl hr aspect ha hd hb g hg
+
+example (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+      (∀ η,BarePositionAction ν p (reflectedBulkSymbol ν B η f) (z η)) ∧
+      ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        let u := wrappedWindow g n
+        checkWeighted110 (U₀ n s) (c₀ n s) ν (ε n) B
+          (fun η => bulkHessian (U₀ n s) (packetHessian u f) B (η/n)) β u z ((ε n:ℂ)^2*n)
+          (∫ t in Ioc 0 (ℓ*B),ψ t*(responseAtTest ν (ε n) ℓ (packetTest (U₀ n s) u f) t-
+            zeroCollisionPair ν ℓ t f)) r :=
+  packet_weighted_return p he scale hl hr aspect hb g hg f hf cp sp
+
+end

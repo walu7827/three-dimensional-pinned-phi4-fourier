@@ -2944,4 +2944,40 @@ $$
 $$
 相加对应原式右侧的负号。波包情形同一个 $z$ 适用于全部 Schwartz 权。[物理命题检查](PhysicalStatementChecks.lean)展开了归一化和波数切片作用。
 
-**余项。** (115) 到此已验证。R13 §4 另用镜像奇性消去 $\Pi_0^H D_F$，这一步待证。之后仍须在 (112) 中留下 (110) 的真实四、六次配对，按原核积分和分部积分得到 (116)、(117)。
+**当时余项。** (115) 到此已验证。R13 §4 另用镜像奇性消去 $\Pi_0^H D_F$，这一步待证。之后仍须在 (112) 中留下 (110) 的真实四、六次配对，按原核积分和分部积分得到 (116)、(117)。
+
+## R13 原返回的谐投影分解
+
+**调用位置。** [R13 (110)–(112)](../ROUND13_WEAK_TRANSPORT.md#L16-L49) 的第二次返回是整个 $D_F$。在两类原积分里使用 (115) 后，(116)、(117) 都要保留
+$\mathcal R_n(F;\eta)=[(\Pi_4^H+\Pi_6^H)D_F,S_\eta]$。
+下面补明 [§4 末句](../ROUND13_WEAK_TRANSPORT.md#L102) 的镜像消去以及这一分解所用的正交条件。
+
+**交换两面消去常数。** [谐参考律](SlabHeat3D/MirrorReference.lean)的二次能量和体积元在交换两面时不变。由原来的第一次力分解，[四次部分](SlabHeat3D/MirrorFourthInput.lean)的三个位置行和剩余行随镜像重标，系数矩阵变号。[二次部分](SlabHeat3D/MirrorQuadraticInput.lean)的内部收缩也变号。两部分经原谐传播后仍为镜像奇函数。[动量方向导数](SlabHeat3D/MirrorPerturbation.lean)与格点一起反射，自洽轮廓不变，故第二次力保留奇性。乘原相位并积分到 $T$ 后，[逐板逐频率](SlabHeat3D/MirrorReturn.lean)得到
+$$
+ D_F(\mathfrak m x)=-D_F(x),\qquad D_F\in L^1(\mu_H),\qquad
+ \Pi_0^H D_F=\int D_F\,d\mu_H=0 .
+$$
+这里 $\mathfrak m$ 交换两面。此前真实 Gibbs 下对 $\mathcal B U_Q$ 的中心化只用于 (115)。
+
+**同时取负排除奇数阶。** 另一个对称是 $(q,p)\mapsto(-q,-p)$。[原返回为偶](SlabHeat3D/ReturnEvenForce.lean)，次数至多六。[参考律的取负不变性与正密度](SlabHeat3D/ReturnReferenceSign.lean)保证谐正交条件唯一确定多项式。[偶次 Wick 张量为偶](SlabHeat3D/ReturnEvenWick.lean)。[按奇偶性降次](SlabHeat3D/ReturnParityDegree.lean)时，用 $P(x)+P(-x)$ 消去奇数最高次，适用于原分解中的五次余项及低阶测试。
+
+**原四、六次投影。** 记 $Q=\Pi_2^H D_F$，$S=\Pi_6^H D_F$。由均值为零、二次正交条件和偶性，[低阶测试](SlabHeat3D/ReturnLowerTests.lean)给 $D_F-Q\perp\mathcal P_{\le3}$。沿用 [R15 原六次标签积分](SlabHeat3D/IntegratedSixthProjection.lean)，端点单点为零测集。扣去 $S$ 后余项次数至多五且为偶，故至多四，仍与次数不超过三的全部测试正交。[提取四次张量](SlabHeat3D/ReturnFourthSpace.lean)并用正密度把参考律下的等式提升为逐点等式。[完整分解](SlabHeat3D/ReturnGrades.lean)验证该张量对所有四次 Wick 测试的正交条件。[代回原力和时钟](SlabHeat3D/ReturnSplit.lean)得到
+$$
+ D_F-Q=\Pi_4^H D_F+S
+$$
+逐点成立，可以在真实 Gibbs 和原温差源中读取。未对未知的真实高阶传播作谐替换。
+
+**代回两个原积分。** 记
+$$
+ H_n=\int b(\eta)\mathcal R_n(F;\eta)\,d\eta,\qquad
+ C_n=\int b(\eta)[\mathcal Q_n(A_3 f_\eta),S_\eta]\,d\eta .
+$$
+[频率误差](SlabHeat3D/ReturnIntegralError.lean)乘上[原外系数](SlabHeat3D/WeightedReturn.lean)后仍趋零，因为 $n\epsilon_n^2\to\ell$。[两类原命题](SlabHeat3D/PhysicalWeightedReturn.lean)分别给出两项可积，且在各自的输入和权下有
+$$
+ L_{\rm mid}=\epsilon_n^2(n+1)(H_n-C_n)+o(1),\qquad
+ \int_0^{\ell B}\psi(t)(g,h_n(t)-h_0(t))_X\,dt
+ =\epsilon_n^2 n(H_n-C_n)+o(1).
+$$
+左侧在 Lean 中分别使用原中窗差和原波包响应读数。端面保留 (88) 的移动权，波包保留同一个 $\psi$ 的 Fourier 反演。$H_n$ 中的四、六次之和作为整体可积。[物理命题检查](PhysicalStatementChecks.lean)展开了六次标签、四次正交条件、真实配对和两个外系数。
+
+**尚缺的原步骤。** [R13 §5](../ROUND13_WEAK_TRANSPORT.md#L104-L137) 还要对 $C_n$ 用 [R12 (106)、(107)](../ROUND12_TRUE_QUADRATIC.md#L110-L121)。波包由 $k_\psi(a+b/\ell)$ 分部积分得到 $\mathcal K h_n$。端面由[三角核](../ROUND12_TRUE_QUADRATIC.md#L130-L144)得到含 $\ell$ 的 $p$。这两个响应配对及 (116)、(117) 仍待验证，真实四、六次返回的消失也未证明。
