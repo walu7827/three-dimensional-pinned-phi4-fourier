@@ -2798,4 +2798,30 @@ $$
 $$
 尺寸极限引理保留任意发散横向尺寸。末式已无板参数，实际输入推论在调用该引理时可取 $M(n)=n+1$，不限制原问题的尺寸序列。
 
-**余项。** 按 [R9 时间积分](../ROUND9_SECOND_COLLISION.md#L123-L130) 逐项识别正号半轴项。与 [R6 (53)](../ROUND6_FIRST_COLLISION.md#L110-L134) 对照时须去掉 $\Theta$，核对槽符号、余弦化和撤宽后的碰撞系数。还需推广积分式至 $L^2$ 测试并取对偶。(80) 与 R13 (115) 未闭合。
+**当时余项。** 按 [R9 时间积分](../ROUND9_SECOND_COLLISION.md#L123-L130) 逐项识别正号半轴项。与 [R6 (53)](../ROUND6_FIRST_COLLISION.md#L110-L134) 对照时须去掉 $\Theta$，核对槽符号、余弦化和撤宽后的碰撞系数。还需推广积分式至 $L^2$ 测试并取对偶。(80) 与 R13 (115) 未闭合。
+
+## R9 碰撞形式和对角强估计
+
+本节完成 [R9 (79) 后至 (80)](../ROUND9_SECOND_COLLISION.md#L123-L130) 在 [R13 (115)](../ROUND13_WEAK_TRANSPORT.md#L95-L102) 的实际调用。先固定位置 $X$，从连续的波数切片开始，沿用三份自由波数的归一 Haar 测度。
+
+**无动量反演的四腿公式。** [两槽读取](SlabHeat3D/BareSlotRead.lean)保留每个 $B$ 自带的负号。以传播槽的波数为 $k$，初始槽取 $-k$ 和共轭极化，双线性测试本身没有复共轭。两份 $B$ 的负号相消后，传播槽和初始槽的替换比分别为 $-i\sigma\Omega f_\sigma(k)$ 和 $+i\sigma\Omega h_\sigma(k)$，其中 $g_+=g,\ g_-(k)=g(-k)$。这决定了与 [R6 (53)](../ROUND6_FIRST_COLLISION.md#L110-L134) 不同的符号。
+
+[逐线极化](SlabHeat3D/BareSlotLine.lean)后，[四槽平均](SlabHeat3D/BareSignedAverage.lean)把四个同位选择和十二个异位选择接回 6 型、18 型收缩。[有限平移逼近](SlabHeat3D/BareClosedRows.lean)和 R6 的第四波数约束给出[连续切片公式](SlabHeat3D/BarePhaseIntegral.lean)。写 $D_g=\sum_j\sigma_j\Omega_j g_{\sigma_j}(k_j)$ 和 $\Phi=\sum_j\sigma_j\Omega_j$，得到
+$$
+ W(t)=\frac{3}{32}\sum_\sigma\int_{\sum k_j=0}
+ e^{-it\Phi}\frac{D_hD_f}{\prod_j\Omega_j^2}\,dk_0dk_1dk_2 .
+$$
+[同时翻转全部波数和极化](SlabHeat3D/BareReverseSigns.lean)使两个 $D$ 各变号，分母不变，频率反号。由此[取余弦](SlabHeat3D/BareCosIntegral.lean)，无需输入为实数或偶函数。
+
+**半轴积分。** 固定正宽时，[阻尼积分](SlabHeat3D/BareDampedLimit.lean)逐支用 R6 的余弦变换。让宽度趋零时，时间侧对完整配对用 (79) 撤去阻尼。频率侧的非二对二分支由频率非零和紧性消失。[置换和同时反转](SlabHeat3D/BareWidths.lean)将[六个二对二分支](SlabHeat3D/BareSixSigns.lean)化为同一支。将第三个自由波数取反，约束变成 $k_3=k_0+k_1-k_2$。两槽都得到原碰撞差。[撤宽](SlabHeat3D/BareCollisionWidth.lean)直接调用已证的正则共振测度极限，保留 Poisson 归一化的 $\pi$。故[连续切片的半轴项](SlabHeat3D/BareContinuousCollision.lean)等于原形式 $q_3(h,f)$，系数为 $6\pi(3/32)=9\pi/16$。式 (78) 在这一整项外还有负号。
+
+**原输入和强估计。** [正则面单腿边际](SlabHeat3D/BareCollisionLeg.lean)受常数倍 Haar 测度控制。把分母的每个频率各分一份到两槽，即得[形式有界性](SlabHeat3D/BareFormBound.lean)和[对输入的连续性](SlabHeat3D/BareFormLimit.lean)。原射线的 Fejér 近似在冻结位置的波数 $L^2$ 中收敛。利用整数窗上的逐时收敛和 (79) 的可积支配，[通过半轴积分](SlabHeat3D/BareInputPass.lean)，从而对全部多项式测试[识别两类原输入](SlabHeat3D/BareRayCollision.lean)。
+
+[双线性形式](SlabHeat3D/BareFormMap.lean)由 [R1 指定的正则面](../ROUND1_CROSSING.md#L136-L146)确定。对 Riesz 代表取复共轭，得到唯一满足 $\int h A_3 f\,dk=q_3(h,f)$ 的[有界线性算子](SlabHeat3D/BareCollisionOperator.lean)，该配对等式对全部 $L^2$ 测试成立。[固定位置的多项式稠密性和单位球对偶](SlabHeat3D/BareWaveDual.lean)将上节误差转为[原式 (80)](SlabHeat3D/BareStrongRead.lean)。
+$$
+ \left\|\int_0^L d_s(X,\cdot)\,ds+A_3 f(X,\cdot)\right\|_2
+ \le C_\nu(1+L)^{-1/6}\|f(X,\cdot)\|_2 .
+$$
+同一常数覆盖端面和反射波包。每个固定 $L\ge0$、固定输入有一个满测位置集。这里的范数只对波数取。
+
+**余项。** 在 R13 (115) 中还要接回位置积分、两支量化与真实逐板返回。非对角极化按 [R9 的交换方程](../ROUND9_SECOND_COLLISION.md#L86-L92) 和 [R12 (105)](../ROUND12_TRUE_QUADRATIC.md#L87-L100) 处理，保留 R13 的真实温差源、镜像消去和频率支配。(115) 尚未闭合。

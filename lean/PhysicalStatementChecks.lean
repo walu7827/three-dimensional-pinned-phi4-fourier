@@ -7383,3 +7383,55 @@ example (hν : 0<ν) :
   bare_physical_tail hν
 
 end
+
+section
+open scoped Real
+set_option maxHeartbeats 1600000
+variable {ν X : ℝ}
+local notation "WaveH" => Lp ℂ 2 waveLaw
+
+-- Check the sign before the outer minus in (78), with the four
+-- denominators, both signed slots and all three free Haar waves.
+example (p : 0<ν) (h f : PacketPoint → ℂ)
+    (u : Continuous (fun k : SlabWave => h (X,k)))
+    (v : Continuous (fun k : SlabWave => f (X,k))) (t : ℝ) :
+    let D := fun (g : PacketPoint → ℂ) (s : FourSigns) (k : FreeWaves) =>
+      ∑ i,(waveSign (s i):ℂ)*bareFrequency ν (X,closedWaves k i)*
+        (if s i then g (X,closedWaves k i) else g (X,-closedWaves k i))
+    bareInfiniteWork ν h f X t=(3/32:ℂ)*∑ s,∫ k,
+      (Real.cos (t*wavePhase ν X k s):ℂ)*(D h s k*D f s k/
+        (∏ i,(bareFrequency ν (X,closedWaves k i):ℂ)^2)) ∂freeLaw :=
+  bare_cos_integral p u v t
+
+private noncomputable def checkQ3 (ν : ℝ) (p : 0<ν) (h f : SlabWave → ℂ) :=
+  let D := fun (g : SlabWave → ℂ) (k : FreeWaves) =>
+    ∑ i,(waveSign (collisionSigns i):ℂ)*bareFrequency ν (0,collisionWaves k i)*g (collisionWaves k i)
+  (9*(π:ℂ)/16)*(∫ k,D h k*D f k/(∏ i,(bareFrequency ν (0,collisionWaves k i):ℂ)^2)
+    ∂(regularResonance ν p : Measure FreeWaves))
+
+example (p : 0<ν) (h f : PacketPoint → ℂ)
+    (u : Continuous (fun k : SlabWave => h (X,k)))
+    (v : Continuous (fun k : SlabWave => f (X,k))) :
+    IntegrableOn (bareInfiniteWork ν h f X) (Ioi 0) ∧
+    (∫ t in Ioi (0:ℝ),bareInfiniteWork ν h f X t)=
+      checkQ3 ν p (fun k => h (X,k)) (fun k => f (X,k)) :=
+  ⟨bare_half_integrable p u v,bare_continuous_collision p u v⟩
+
+private def checkStrong80 (A : WaveH →L[ℂ] WaveH) (ν C L : ℝ) (f : PacketPoint → ℂ) : Prop :=
+  ∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => f (X,k)) 2 waveLaw,
+    ∃ d : MemLp (fun k => ∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t (X,k)) 2 waveLaw,
+      ‖d.toLp _+A (u.toLp _)‖≤C*(1+L)^(-(1:ℝ)/6)*‖u.toLp _‖
+
+-- One bounded operator is fixed by the prescribed regular measure
+-- on every L² test. The same operator acts on both original rays.
+example (p : 0<ν) :
+    ∃ A : WaveH →L[ℂ] WaveH,
+      (∀ (h f : SlabWave → ℂ),MemLp h 2 waveLaw → ∀ u : MemLp f 2 waveLaw,
+        (∫ k,h k*A (u.toLp _) k ∂waveLaw)=checkQ3 ν p h f) ∧
+      ∃ C : ℝ,0<C ∧ ∀ L : ℝ,0≤L →
+        (∀ ℓ η : ℝ,checkStrong80 A ν C L (fun x => faceImpactSymbol ν ℓ η ℓ x true)) ∧
+        (∀ B : ℝ,0≤B → ∀ (η : ℝ) (g : C(PacketPoint,ℂ)),
+          checkStrong80 A ν C L (reflectedBulkSymbol ν B η g)) :=
+  ⟨bareCollisionOperator ν p,fun _ _ u v => bare_operator_form p u v,bare_physical_strong p⟩
+
+end
