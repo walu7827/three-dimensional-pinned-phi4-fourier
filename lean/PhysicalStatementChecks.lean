@@ -7327,3 +7327,59 @@ example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
   checkVolume_of (bare_packet_volume hν p hm hb η g)
 
 end
+
+section
+open scoped Real ComplexConjugate
+set_option maxHeartbeats 1400000
+variable {ν : ℝ}
+
+-- The physical position line carries both inverse frequency factors.
+example (hν : 0<ν) (X t : ℝ) (k : SlabWave) :
+    shiftLink (barePositionSide ν 0) (barePositionSide ν t) (X,k)=
+      (legPhase ν t true k+legPhase ν t false k)/(2*(bareFrequency ν (0,k):ℂ)^2) := by
+  rw [bare_position_link hν]
+  unfold bareWeightedLeg
+  ring
+
+example (hν : 0<ν) :
+    ∃ C : ℝ,0<C ∧ ∀ t : ℝ,0≤t → ∀ X z,
+      (1+t)^((7:ℝ)/6)*‖∫ k : SlabWave,
+        shiftLink (barePositionSide ν 0) (barePositionSide ν t) (X,k)*conj (stepWave z k)
+        ∂waveLaw‖≤C :=
+  bare_position_decay hν
+
+-- Both inequalities of R9 (79) with normalized Haar norms and a
+-- single constant before the time, the position and both L² inputs.
+example (hν : 0<ν) :
+    ∃ C : ℝ,0<C ∧ ∀ t : ℝ,0≤t → ∀ (X : ℝ) (h f : PacketPoint → ℂ),
+      MemLp (fun k => h (X,k)) 2 waveLaw → MemLp (fun k => f (X,k)) 2 waveLaw →
+      let B := C*(1+t)^(-(7:ℝ)/6)*√(∫ k : SlabWave,‖h (X,k)‖^2 ∂waveLaw)*
+        √(∫ k : SlabWave,‖f (X,k)‖^2 ∂waveLaw)
+      ‖bareInfinitePair ν f X t (bareInitialSide h)‖≤B ∧
+        ‖bareInfinitePair ν f X t (bareEndSide ν h)‖≤B := by
+  obtain ⟨C,p,b⟩ := bare_pair_decay hν
+  refine ⟨C,p,?_⟩
+  intro t ht X h f u v
+  dsimp only
+  rw [←wave_norm_square u,←wave_norm_square v,Real.sqrt_sq (norm_nonneg _),Real.sqrt_sq (norm_nonneg _)]
+  exact b t ht X h f u v
+
+private def checkHalfLine (ν C L : ℝ) (f : PacketPoint → ℂ) : Prop :=
+  ∀ᵐ X ∂cellLaw,MemLp (fun k => f (X,k)) 2 waveLaw ∧
+    ∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode),
+      let h := scalarPolynomial T
+      let W := fun s => bareInfinitePair ν f X s (bareInitialSide h)
+      IntegrableOn W (Ioi 0) ∧
+      ‖(∫ k : SlabWave,h (X,k)*(∫ s in Ioc 0 L,bareDiagonal ν (branchMatrix f) s (X,k)) ∂waveLaw)+
+        (∫ s in Ioi (0:ℝ),W s)‖≤
+        C*(1+L)^(-(1:ℝ)/6)*√(∫ k : SlabWave,‖h (X,k)‖^2 ∂waveLaw)*
+          √(∫ k : SlabWave,‖f (X,k)‖^2 ∂waveLaw)
+
+example (hν : 0<ν) :
+    ∃ C : ℝ,0<C ∧ ∀ L : ℝ,0≤L →
+      (∀ ℓ η : ℝ,checkHalfLine ν C L (fun x => faceImpactSymbol ν ℓ η ℓ x true)) ∧
+      (∀ B : ℝ,0≤B → ∀ (η : ℝ) (g : C(PacketPoint,ℂ)),
+        checkHalfLine ν C L (reflectedBulkSymbol ν B η g)) :=
+  bare_physical_tail hν
+
+end

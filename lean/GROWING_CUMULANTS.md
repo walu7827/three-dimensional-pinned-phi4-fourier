@@ -2770,4 +2770,32 @@ $$
  =-\int_0^L W(s)\,ds+E(L).
 $$
 
-**余项。** 上述支配可依赖 $L$。下一步对位置线调用 [R4 (35)](../ROUND4_REFLECTED_PROPAGATION.md#L121-L129)，按原文对两类收缩分别分配最大元和空间平方和。仍缺 (79) 的两个长时界、碰撞形式的符号与系数、一般 $L^2$ 推广及 (80) 的单位球对偶。R13 (115) 尚未闭合。
+**当时余项。** 上述支配可依赖 $L$。下一步对位置线调用 [R4 (35)](../ROUND4_REFLECTED_PROPAGATION.md#L121-L129)，按原文对两类收缩分别分配最大元和空间平方和。仍缺 (79) 的两个长时界、碰撞形式的符号与系数、一般 $L^2$ 推广及 (80) 的单位球对偶。R13 (115) 尚未闭合。
+
+## R9 两个衰减界和半轴积分误差
+
+沿用上节的 $W,E$。本节只在无限体中使用 [R4 (35)](../ROUND4_REFLECTED_PROPAGATION.md#L121-L129)。由[裸谐极化行](SlabHeat3D/BarePolarRows.lean)，初始位置行只有位置坐标，反波数保持频率。两个时间符号相加后，位置线恰为
+$$
+ a_s(k)=\frac{e^{is\omega(k)}+e^{-is\omega(k)}}{2\omega(k)^2}.
+$$
+钉扎给出[倒数振幅的条带界](SlabHeat3D/BareEnergyStrip.lean)。沿用已经形式化的 (35) 和[归一 Haar 换元](SlabHeat3D/BareWeightedKernel.lean)，共轭字符对应负位移。于是[位置线系数](SlabHeat3D/BarePositionDecay.lean)对所有 $z\in\mathbb Z^3$ 满足 $|c_z(a_s)|\le C_\nu(1+s)^{-7/6}$。
+
+固定 $X$，以归一 Haar 范数计。[特殊行](SlabHeat3D/BareSpecialRows.lean)只用到输入在 $k,-k$ 的值和一致有界的能量矩阵。反波数保测，故左右特殊行分别受 $C_\nu\|h\|_2,C_\nu\|f\|_2$ 控制。按 [R9 (79)](../ROUND9_SECOND_COLLISION.md#L116-L122) 分配各线。
+
+- 6 型用一条位置线的最大元，另外两条的位置系数用 [Bessel 平方和](SlabHeat3D/BareSliceNorm.lean)。两特殊行之间的系数逐元用积分 Cauchy–Schwarz，只需乘积可积。
+- 18 型的两条位置线都用最大元。[两条混合线](SlabHeat3D/BareLinkNorm.lean)各有一个有界位置因子，故可分别用空间平方和。两份衰减中保留一份即可。
+
+[同位移求和](SlabHeat3D/BareFourNorm.lean)后，[两类收缩](SlabHeat3D/BareContractionDecay.lean)给出 [两个完整配对的 (79)](SlabHeat3D/BarePairDecay.lean)。对任意两个 $L^2$ 波数切片，常数可在选时间、位置和输入之前固定。写 $H=\|h\|_2\|f\|_2$，则
+$$
+ \max(|W(s)|,|E(s)|)\le C_\nu(1+s)^{-7/6}H,\qquad s\ge0 .
+$$
+
+**代回 (78)。** 对端面或反射波包，固定 $L\ge0$。由整数短时窗的可数交得到在整个正半轴可测的 $W$，位置例外集仍可在选择三角多项式测试之前去掉。由 (79) 得半轴绝对可积，[积分尾](SlabHeat3D/BareTimeTail.lean)至多 $6C_\nu(1+L)^{-1/6}H$。上端点至多 $C_\nu(1+L)^{-7/6}H$。因此对[两类原输入](SlabHeat3D/BareRayTail.lean)均有
+$$
+ \left|\int h(X,k)\int_0^L d_s(f)(X,k)\,ds\,dk
+       +\int_0^\infty W(s)\,ds\right|
+ \le 7C_\nu(1+L)^{-1/6}H .
+$$
+尺寸极限引理保留任意发散横向尺寸。末式已无板参数，实际输入推论在调用该引理时可取 $M(n)=n+1$，不限制原问题的尺寸序列。
+
+**余项。** 按 [R9 时间积分](../ROUND9_SECOND_COLLISION.md#L123-L130) 逐项识别正号半轴项。与 [R6 (53)](../ROUND6_FIRST_COLLISION.md#L110-L134) 对照时须去掉 $\Theta$，核对槽符号、余弦化和撤宽后的碰撞系数。还需推广积分式至 $L^2$ 测试并取对偶。(80) 与 R13 (115) 未闭合。
