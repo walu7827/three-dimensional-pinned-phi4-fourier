@@ -2308,3 +2308,23 @@ $\int_0^1dX\int dk\,g(X,k)h_0(\ell X,b,k)$，其中 $dk$ 是三维归一 Haar �
 **逐板真实项。** [真实详细平衡](SlabHeat3D/SourceTrueRead.lean)将原 Gibbs 准备路径上的 $\sigma(Z_0)\mathcal Q_n(g)(Z_t)$ 配对移到 $P_t\sigma$ 和反演后的原测试。[两次时间积分](SlabHeat3D/SourceTestClock.lean)的区域为 $0<b\le\ell B,\ 0<t\le nb/\ell$。由[原有限时源积分](SlabHeat3D/SourceResponseTest.lean)得到 (106) 在测试 $g$ 上的值。这里用零频率表示有限时积分，未取 DC 极限。真实项逐板精确，合并后的小量全部来自谐源极限，无须假定 $h_n$ 收敛。
 
 **使用边界。** 该式支付 [(116)](../ROUND13_WEAK_TRANSPORT.md#L104-L124) 的左端识别。还须按 [(112)](../ROUND13_WEAK_TRANSPORT.md#L38-L50) 展开右端，保留真实返回，验证 (114)、(115)、输运伴随及其余接合。端面输入有独立的时间权和归一化。②至⑥未变。
+
+## R13 两次时域展开
+
+①推进到 [R13 (112) 前的两次 Duhamel 展开](../ROUND13_WEAK_TRANSPORT.md#L38-L50)。记 $H_s=P_s^H$，在 [R8 的双线性约定](../ROUND8_TRUE_RETURN.md#L82)下令
+$p(f,v)=V^{-1}\int(P_v\sigma)(x) f(\Theta x)\,d\mu(x)$，其中 $V=(n+1)M^2$，$\mu$ 为真实 Gibbs 律。由真实详细平衡，$p(Q,t)=[P_t Q,\sigma]$。
+
+[physical_source_duhamel](SlabHeat3D/PhysicalSourceDuhamel.lean) 对端面 $Q=\sigma$ 和一般 $Q=\mathcal Q_n(g)$ 给出逐板恒等式
+$$
+[P_t Q,\sigma]-[H_t Q,\sigma]
+=\epsilon\int_0^t p(H_{t-s}B H_s Q,0)\,ds
++\epsilon^2\int_0^t\!\int_0^{t-s}
+ p(B H_u B H_s Q,t-s-u)\,du\,ds .
+$$
+Lean 的 truePair 尚未除以体积，故在两项之和外统一除一次。零剩余时间处用真实 Gibbs 的动量反演把配对写回 harmonicSourcePair。末槽没有复共轭，也没有换成谐源。
+
+1. 为在第一次力作用后仍能对整个多项式展开，按标号 Wick 积直接核对生成元。[标记乘积](SlabHeat3D/HarmonicCreation.lean)与[插入公式](SlabHeat3D/WickInsertion.lean)保留重复坐标的每次出现。[浴的二阶项](SlabHeat3D/WickBathTrace.lean)抵消摩擦迹，反对称块与对称 Hessian 收缩为零。[漂移分解](SlabHeat3D/WickDriftSplit.lean)和[逐槽作用](SlabHeat3D/WickLegAction.lean)给出[真实生成元](SlabHeat3D/TrueWickAction.lean)等于谐作用加 $\epsilon B$，其中 $B$ 的力是 $3C_i q_i-q_i^3$。
+2. 在 $0<s<t$ 对 $p(H_s f,t-s)$ 求导。[交换一个标号与求和坐标](SlabHeat3D/WickTranspose.lean)使[两处谐作用恰好相消](SlabHeat3D/WickClockDerivative.lean)，得到 $-\epsilon p(BH_s f,t-s)$。[有限和线性](SlabHeat3D/PolynomialRead.lean)、[Wick 张成](SlabHeat3D/WickReadClock.lean)及[闭区间连续性](SlabHeat3D/HarmonicReadContinuity.lean)允许对完整多项式使用[微积分基本定理](SlabHeat3D/SourceClockDerivative.lean)。
+3. [第二次展开](SlabHeat3D/DoubleSourceClock.lean)在剩余时间 $t-s$ 对整个 $BH_sQ$ 应用同一等式。它落在次数至多增加二的空间中，未删去低阶项。先积分连续配对之差，等式包括 $\epsilon=0$。
+
+**仍缺的接合。** 按 [(110)–(112)](../ROUND13_WEAK_TRANSPORT.md#L15-L50) 乘时间权，令 $v=t-s-u$，证明交换积分合法并用反演消去合成时间超出支撑的部分。一般测试的 $F_g$ 含 $1/n$，外因子为 $n$。端面 $F_\partial$ 延至正半轴，外因子为 $1$。两者均须识别真实 $S_\eta$ 和 $D_F$。这一步及后续返回估计仍待机器验证，供 [(116)](../ROUND13_WEAK_TRANSPORT.md#L104-L124) 与净热匹配使用。

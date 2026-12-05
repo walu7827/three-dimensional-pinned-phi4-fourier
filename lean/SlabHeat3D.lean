@@ -166,3 +166,4 @@ import SlabHeat3D.ReflectedTranslationHS
 import SlabHeat3D.SmoothBulkTail
 import SlabHeat3D.SourceCumulativeTail
 import SlabHeat3D.WeakSourceLeft
+import SlabHeat3D.PhysicalSourceDuhamel

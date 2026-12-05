@@ -5962,3 +5962,53 @@ example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
   exact v
 
 end
+
+section
+open Filter SlabHeat3D.PacketTopology
+open scoped Real Topology Interval
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1000000
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
+  (hs : 3*ε<ν^4) (hn : 0<n)
+local notation "V" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
+local notation "H" => harmonicTransition V
+local notation "B" => hartreePerturbation C
+local notation "Ph" => Phase n M
+
+-- R13 (112). Check the sign of B and every labelled replacement.
+example {d : ℕ} (a : Fin d → SlabCoord (Site n M)) (x : Ph) :
+    let W := fun b : Fin d → SlabCoord (Site n M) => energyAppell V (referenceGibbs V) b
+    generator ν 1 ε 0 (W a) x=
+      (∑ h,∑ i,energyDriftMatrix V (a h) i*W (Function.update a h i) x)+
+      ε*∑ j,(3*C j*x.1 j-x.1 j^3)*momentumD j (W a) x := by
+  exact (wick_drift_split hν he hs (energy_appell_growth _ _ a) x).trans
+    (congrArg (fun z => z+_) (wick_leg_action hν he hs a x))
+
+-- Expand the two source reads and the final Gibbs bracket in both cases.
+example {t : ℝ} (ht : 0≤t) :
+    let Q := (fun x : Ph => (sigma x.2:ℂ))
+    let R := fun (f : Ph → ℂ) (r : ℝ) =>
+      ∫ x,(trueSource ν 1 ε r x:ℂ)*f (momentumReverse x) ∂gibbs n M ν 1 ε
+    (∫ z : PreparedSample n M,(sigma z.1.2:ℂ)*Q (microPath ν 1 ε 0 z t)
+      ∂preparedLaw n M ν 1 ε)/(slabVolume n M:ℂ)-
+    ((1/slabVolume n M):ℝ) •
+      (∫ x,H t Q x*(sigma (momentumReverse x).2:ℂ) ∂gibbs n M ν 1 ε)=
+    ((ε:ℂ)*(∫ s in 0..t,R (H (t-s) (B (H s Q))) 0)+
+      (ε:ℂ)^2*∫ s in 0..t,∫ u in 0..t-s,R (B (H u (B (H s Q)))) (t-s-u))/
+      (slabVolume n M:ℂ) := by
+  exact physical_source_duhamel hν he hs hn (Q:=(fun x : Ph => (sigma x.2:ℂ))) (.inl rfl) ht
+
+example (w : Fin (n+1) → ℂ) (g : PacketPoint → ℂ) {t : ℝ} (ht : 0≤t) :
+    let Q := packetTest V w g
+    let R := fun (f : Ph → ℂ) (r : ℝ) =>
+      ∫ x,(trueSource ν 1 ε r x:ℂ)*f (momentumReverse x) ∂gibbs n M ν 1 ε
+    (∫ z : PreparedSample n M,(sigma z.1.2:ℂ)*Q (microPath ν 1 ε 0 z t)
+      ∂preparedLaw n M ν 1 ε)/(slabVolume n M:ℂ)-
+    ((1/slabVolume n M):ℝ) •
+      (∫ x,H t Q x*(sigma (momentumReverse x).2:ℂ) ∂gibbs n M ν 1 ε)=
+    ((ε:ℂ)*(∫ s in 0..t,R (H (t-s) (B (H s Q))) 0)+
+      (ε:ℂ)^2*∫ s in 0..t,∫ u in 0..t-s,R (B (H u (B (H s Q)))) (t-s-u))/
+      (slabVolume n M:ℂ) := by
+  exact physical_source_duhamel hν he hs hn (Q:=packetTest V w g) (.inr ⟨w,g,rfl⟩) ht
+end
