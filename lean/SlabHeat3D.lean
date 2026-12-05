@@ -157,3 +157,4 @@ import SlabHeat3D.FourRecordLimit
 import SlabHeat3D.ResonanceTimeLimit
 import SlabHeat3D.ResonanceMarginals
 import SlabHeat3D.WeakCollisionRank
+import SlabHeat3D.CollisionMorseSplitting

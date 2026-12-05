@@ -5510,3 +5510,40 @@ example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
     ∀ᵐ k ∂(ρ : Measure FreeWaves),(collisionHessian ν k).IsSymm ∧
       3≤(collisionHessian ν k).rank :=
   weak_collision_rank p l t
+
+-- R6 before (54). Check the full nine-dimensional phase, the six free
+-- parameters, both local inverse identities and all three signed squares.
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 1000000
+
+example {ν : ℝ} (p : 0<ν) (k : FreeWaves)
+    (r : (dispersionHessian ν (k.1+k.2.1-k.2.2)).det≠0) :
+    ∃ (E : ((Fin 6 → ℝ) × (Fin 3 → ℝ)) ≃L[ℝ] WaveOffsets) (d : Fin 3 → ℝ),
+      (∀ i,d i≠0) ∧ ∀ y i,fderiv ℝ (fderiv ℝ (collisionChart ν k)) 0
+        (E (0,y)) (E (0,Pi.single i 1))=y i*d i := by
+  obtain ⟨E⟩ := collision_frame p k r
+  exact ⟨E.coord,E.weight,E.nonzero,E.diagonal⟩
+
+example {ν : ℝ} (p : 0<ν) (k : FreeWaves)
+    (r : (dispersionHessian ν (k.1+k.2.1-k.2.2)).det≠0)
+    (crit : fderiv ℝ (collisionChart ν k) 0=0) :
+    let Φ := fun u : WaveOffsets => collisionPhase ν
+      (k.1+torusAngles u.1,k.2.1+torusAngles u.2.1,k.2.2+torusAngles u.2.2)
+    ∃ (T : ((Fin 6 → ℝ) × (Fin 3 → ℝ)) → WaveOffsets)
+      (U : WaveOffsets → ((Fin 6 → ℝ) × (Fin 3 → ℝ)))
+      (s : Fin 3 → ℝ) (c : (Fin 6 → ℝ) → ℝ),
+      (∀ i,s i^2=1) ∧ T 0=0 ∧ U 0=0 ∧
+      ContDiffAt ℝ ⊤ T 0 ∧ ContDiffAt ℝ ⊤ U 0 ∧ ContDiffAt ℝ ⊤ c 0 ∧
+      (∀ᶠ x in 𝓝 0,U (T x)=x) ∧ (∀ᶠ u in 𝓝 0,T (U u)=u) ∧
+      (∀ᶠ x in 𝓝 0,Φ (T x)=(∑ i,s i*(x.2 i)^2)+c x.1) ∧
+      (∀ᶠ x in 𝓝 0,fderiv ℝ Φ (T x)=0 → x.2=0) := by
+  obtain ⟨C⟩ := collision_morse_splitting p k r crit
+  exact ⟨C.toOffset,C.fromOffset,C.signs,C.residual,C.sign_sq,C.to_zero,C.from_zero,
+    C.to_smooth,C.from_smooth,C.residual_smooth,C.left,C.right,C.phase,C.critical⟩
+
+example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+    {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
+    ∀ᵐ k ∂(ρ : Measure FreeWaves),fderiv ℝ (collisionChart ν k) 0=0 →
+      Nonempty (CollisionMorseChart ν k) := by
+  filter_upwards [weak_regular_legs p l t] with k hk
+  exact collision_morse_splitting p k (hk 3)

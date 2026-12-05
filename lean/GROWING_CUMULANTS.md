@@ -2090,4 +2090,25 @@ $$
 总矩阵由二阶导数对称性得到实对称，故每个弱极限几乎处处总秩至少为三。
 [命题检查](PhysicalStatementChecks.lean)展开了平移坐标、微分方向、第四腿和负号。
 
-秩下界只提供带参数 Morse 分裂的输入。尚须证明局部坐标、对正宽一致的 $Cr$ 邻域界和临界质量消失，继而识别正则面测度并恢复振幅。(54) 仍开放。
+下一节使用这一秩下界构造局部坐标。
+
+## R6 带参数 Morse 分裂
+
+对应 [R6 (54) 前第二段](../ROUND6_FIRST_COLLISION.md#L129)，从选取三个非退化方向到临界集在 $y=0$。
+设 $k$ 是原碰撞相位的临界点，第四腿色散 Hessian 可逆。记 $\Phi_k(u)$ 为在三个自由波数上加九维实角增量 $u$ 后的相位，第四腿始终服从原动量约束。
+[collision_morse_splitting](SlabHeat3D/CollisionMorseSplitting.lean) 给出原点附近互逆且解析的坐标 $T,U$，满足
+$$
+ T(0)=0,\quad U(0)=0,\qquad
+ \Phi_k(T(z,y))=\sum_{i=0}^2 s_i y_i^2+c(z),\qquad s_i^2=1,
+ \quad (z,y)\in\mathbb R^6\times\mathbb R^3 .
+$$
+在同一邻域，若 $D\Phi_k(T(z,y))=0$ 则 $y=0$。余项 $c$ 只依赖六个参数。对九维 Hessian 没有额外可逆性假设。
+
+1. [选方向](SlabHeat3D/CollisionEigenDirections.lean)。由上一节的实对称性和秩下界，取三个非零特征值对应的列，按原九个角方向合成向量。二阶导数在它们上面的矩阵是对角阵。[取补空间](SlabHeat3D/CollisionParameterSpace.lean)得到[完整线性坐标](SlabHeat3D/CollisionMorseFrame.lean) $E(z,y)$。
+2. [求临界图](SlabHeat3D/CollisionCriticalGraph.lean)。在 $E$ 坐标中保留 $z$，将 $y$ 换为三个方向导数。由对角元非零，[该映射的导数可逆](SlabHeat3D/CollisionStationaryMap.lean)。取[局部逆](SlabHeat3D/MorseLocalInverse.lean)在 $(z,0)$ 处的值，得到解析且局部唯一的驻点 $y=g(z)$。随后[平移](SlabHeat3D/CenteredCollisionChart.lean)到 $E(z,g(z)+y)$。
+3. [精确二次展开](SlabHeat3D/CenteredCollisionForm.lean)。沿用 [R4 的平方根差公式](SlabHeat3D/PlaneDifference.lean)，在移动基点对[每条腿](SlabHeat3D/WaveQuadraticIncrement.lean)减去自己的切向线性项，分母在中心严格为正。[拉回原动量约束](SlabHeat3D/LegFrameExpansion.lean)并[带号相加](SlabHeat3D/FrameQuadraticExpansion.lean)后，线性项由临界图方程消去。余项为精确的 $y^\top B(z,y)y$，其中 $B$ 对称且在原点附近解析，中心矩阵为所选对角阵的一半。
+4. [配方](SlabHeat3D/MorseThreeSquares.lean)。先[分出第一平方](SlabHeat3D/MorseSquareIdentity.lean)，再对余下两维使用 [R4 两平方恒等式](SlabHeat3D/SignedSquares.lean)。三个主元在共同邻域保持非零。所得[三角坐标变换](SlabHeat3D/MorseTriangular.lean)保持参数和零截面，导数在中心可逆。与临界图平移复合即得 $T,U$。由临界图的局部唯一性和零截面保持性，临界点必有三个平方坐标同时为零。
+
+[物理命题检查](PhysicalStatementChecks.lean)展开了原角平移、参数维数、双向逆、平方和与临界集包含关系，并用四腿零质量结论核对每个弱极限几乎处处的适用性。
+
+该包含关系还不能排除弱极限集中在零截面上。下一步须在有界局部坐标中证明对正宽一致的 $Cr$ 邻域界，再排除临界质量。正则面 coarea 识别、恢复 (53) 振幅及 (54) 仍待证。
