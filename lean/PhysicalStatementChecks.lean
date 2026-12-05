@@ -5387,3 +5387,56 @@ example {ν u ℓ : ℝ} (p : 0<ν) (hu : 0≤u)
   rw [signed_contraction_formula] at r
   exact r
 end
+
+-- R6 between (53) and (54). Keep the position average inside the
+-- time integral and expand the two-against-two momentum convention.
+section
+open Filter PacketTopology
+open scoped Topology Real
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 800000
+
+example {ν : ℝ} (p : 0<ν) :
+    ∃ C : ℝ,0<C ∧ ∀ ℓ : ℝ,0≤ℓ → ∀ l τ u : ℝ,0≤u →
+      ‖∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X‖≤
+        C*((1+u)^(-(7/6):ℝ)+(1+u)^(-(7/3):ℝ)) :=
+  averaged_four_decay p
+
+example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l τ : ℝ) :
+    IntegrableOn (fun u => ∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X) (Set.Ioi 0) :=
+  averaged_time_integrable p h l τ
+
+example {η : ℝ} (h : 0<η) (a : ℝ) :
+    (∫ u in Set.Ioi (0:ℝ),(Real.exp (-η*u):ℂ)*(Real.cos (u*a):ℂ))=
+      ((η/(η^2+a^2):ℝ):ℂ) := damped_cosine_integral h a
+
+example : twoPairs.card=6 := by decide
+
+example {ν : ℝ} (p : 0<ν) (k : FreeWaves) (s : FourSigns) (h : wavePhase ν 0 k s=0) :
+    s ∈ twoPairs := by
+  by_contra e
+  exact unbalanced_phase_ne p e k h
+
+example (ν ℓ l τ η : ℝ) :
+    (∑ s ∈ twoPairs,broadenedTerm ν ℓ l τ η s)=
+      6*broadenedTerm ν ℓ l τ η ![true,true,false,false] :=
+  six_resonances ν ℓ l τ η
+
+example {ν η : ℝ} (p : 0<ν) (h : 0<η) (ℓ l τ : ℝ) :
+    Integrable (regularizedCollision ν ℓ l τ η) cellLaw :=
+  (collision_width_formula p h ℓ l τ).1
+
+example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l τ : ℝ) :
+    Tendsto (fun η : ℝ => (-9*(π:ℂ)/16)*
+      (∫ X in (0:ℝ)..1,∫ k : FreeWaves,
+        let v := ![k.1,k.2.1,k.2.2,k.1+k.2.1-k.2.2]
+        let s : Fin 4 → Bool := ![true,true,false,false]
+        let ω := fun i => bareFrequency ν (0,v i)
+        let Φ := ∑ i,waveSign (s i)*ω i
+        let D := fun b => ∑ i,(waveSign (s i):ℂ)*ω i*faceImpactSymbol ν ℓ l τ (X,v i) b
+        ((η/(π*(η^2+Φ^2)):ℝ):ℂ)*(D true*D false/(∏ i,(ω i:ℂ)^2))
+          ∂(waveLaw.prod (waveLaw.prod waveLaw))))
+      (𝓝[>] 0)
+      (𝓝 (∫ u in Set.Ioi (0:ℝ),∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X)) :=
+  resonance_time_limit p h l τ
+end

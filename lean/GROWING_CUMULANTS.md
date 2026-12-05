@@ -1984,3 +1984,38 @@ $$
 [FourCosine](SlabHeat3D/FourCosine.lean) 同时翻转全部符号，使 $\Phi_s$ 变号且 $(D_+,D_-)$ 变为 $(-D_-,-D_+)$。故可将上式指数换为余弦，对复值记录也成立。
 
 **代回与边界。** [four_record_limit](SlabHeat3D/FourRecordLimit.lean) 将 [R5 (42)](../ROUND5_SIGNED_PAIR.md#L74-L80) 中的原体积归一收缩送到上式余弦形式的 $X$ 积分，保留 (52) 的全部允许序列和固定的 $u,\lambda,\tau$。[物理命题检查](PhysicalStatementChecks.lean) 展开零总波数、两槽符号、分母、Haar 测度及有限板原和。这里没有取半轴时间积分。[原文下一段](../ROUND6_FIRST_COLLISION.md#L125-L134) 先对位置平均再用 (41) 的时间界，还要处理共振测度撤宽与临界集，才能识别 (54) 的预定形式。
+
+## R6 半轴时间积分与二对二共振
+
+本步对应 [R6 (53) 后第一段](../ROUND6_FIRST_COLLISION.md#L123-L125) 和 [R1 预定形式](../ROUND1_CROSSING.md#L136-L146)。设 $F(u)$ 为 (53) 先对 $0<X<1$ 平均的收缩。固定 $\nu>0,\ell\ge0,\lambda,\tau$，保留原记录的复相位。以下时间积分只对这个位置平均撤去阻尼。
+
+**从原板取得时间界。** [AveragedDecay](SlabHeat3D/AveragedDecay.lean) 使用 [R5 (41) 的原板估计](SlabHeat3D/NativeRecordDecay.lean) 和[短时周期误差](SlabHeat3D/ShortContraction.lean)。因 [four_record_limit](SlabHeat3D/FourRecordLimit.lean) 对全部允许序列给出同一个 $F(u)$，估计这个函数时取 $M=n+1$、$\epsilon_n=\sqrt{\ell/n}$（只用 $n>0$）。固定 $u\ge0$ 后，充分大的板满足 $u\le n$、长宽比及小耦合条件。周期替换误差至多 $C_\nu(1+u)(\epsilon_n+(n+1)^{-1/2})$，从而
+$$
+ |F(u)|\le C_\nu\big((1+u)^{-7/6}+(1+u)^{-7/3}\big).
+$$
+这个辅助序列只用于传递估计。(42) 所用的固定时差极限仍覆盖原序列。
+
+**阻尼与换序。** [JointFourAmplitude](SlabHeat3D/JointFourAmplitude.lean) 和 [JointFourBound](SlabHeat3D/JointFourBound.lean) 对位置与三个自由波数的联合测度核对可测性。正质量、紧性和 $|f_s|\le1/2$ 给出统一振幅界。[PositionAverage](SlabHeat3D/PositionAverage.lean) 得到 $F$ 连续。[RemoveTimeDamping](SlabHeat3D/RemoveTimeDamping.lean) 用上述衰减证明半轴绝对可积，并由支配收敛把时间阻尼送到零。
+
+对每个 $\eta>0$，[DampedSwap](SlabHeat3D/DampedSwap.lean) 用指数衰减与联合振幅可积性逐符号交换积分。[DampedCosine](SlabHeat3D/DampedCosine.lean) 只对标量 Laplace 积分取实部，得到
+$$
+ \int_0^\infty e^{-\eta u}\cos(u\Phi_s)\,du
+ =\frac{\eta}{\eta^2+\Phi_s^2}.
+$$
+[PositiveResonance](SlabHeat3D/PositiveResonance.lean) 将它代回 (53)，系数仍为 $-3/32$。没有逐位置或逐符号断言无阻尼的时间可积性。
+
+**排除和归并。** [ChordTriangle](SlabHeat3D/ChordTriangle.lean) 按 R1 对各坐标弦长用三角界，再对质量与三条弦组成的欧氏向量使用三角不等式。正质量使 $\Omega(k+k')<\Omega(k)+\Omega(k')$。[UnbalancedPhase](SlabHeat3D/UnbalancedPhase.lean) 在零总波数下排除非二对二零点。[UnbalancedLimit](SlabHeat3D/UnbalancedLimit.lean) 用紧性控制这些项的 $1/\Phi_s^2$，故它们的正宽积分随 $\eta\downarrow0$ 消失。
+
+[ResonanceSymmetry](SlabHeat3D/ResonanceSymmetry.lean) 和 [SixResonances](SlabHeat3D/SixResonances.lean) 用自由波数置换及同时翻转四个符号，证明余下六项在每个正宽处相同。[CollisionCoordinates](SlabHeat3D/CollisionCoordinates.lean) 取 $s=(+,+,-,-)$，反转第三个自由波数。原来的第四个波数相应变为 $-(k_0+k_1-k_2)$。用频率偶性和 $f_s(X,-k)=f_{-s}(X,k)$ 后，四腿按 R1 读取 $k_3=k_0+k_1-k_2$。
+
+**代回与未付步骤。** 记 $\Delta f=\sum_i s_i\Omega_i f(X,k_i)$、$\Phi=\sum_i s_i\Omega_i$、$\delta_\eta(a)=\eta/[\pi(\eta^2+a^2)]$。[CollisionWidth](SlabHeat3D/CollisionWidth.lean) 核对正宽积分的可积性、换元与 $\pi$ 因子。[resonance_time_limit](SlabHeat3D/ResonanceTimeLimit.lean) 得到
+$$
+ \lim_{\eta\downarrow0}
+ -\frac{9\pi}{16}\int_0^1\!\!dX\int
+ \delta_\eta(\Phi)\frac{\Delta f_+\,\Delta f_-}{\prod_i\Omega_i^2}
+ \,dk_0\,dk_1\,dk_2
+ =\int_0^\infty F(u)\,du .
+$$
+三个自由波数均使用归一 Haar。两个差的乘积保留原双线性约定。[物理命题检查](PhysicalStatementChecks.lean) 独立展开符号、波数、分母、宽度、系数和积分次序。
+
+该极限的存在已由时间侧证明。[式 (54)](../ROUND6_FIRST_COLLISION.md#L127-L134) 还要求它等于预定正则面上的带号形式。须先取得与宽度无关的单腿边际界，再排除临界质量，识别正则面测度并恢复端面振幅。外层记录时钟到 (43) 仍待接合。

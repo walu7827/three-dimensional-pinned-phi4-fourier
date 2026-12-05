@@ -154,3 +154,4 @@ import SlabHeat3D.FiniteShiftReduction
 import SlabHeat3D.FixedShiftLimit
 import SlabHeat3D.LocalRecordLimit
 import SlabHeat3D.FourRecordLimit
+import SlabHeat3D.ResonanceTimeLimit
