@@ -89,4 +89,35 @@ $$
  \sqrt{\frac{3}{n+1}\left(Bb+2\frac{2b+2B^2b}{B}\right)}
  +\sqrt{(2+2B^2)c_j(\epsilon)^2R},\qquad b=2j!R .
 $$
-沿原序列 $\epsilon\to0$，预算最终成立，两项均趋零。Lean 在能量根尚未满足小量条件的有限前段将读数延拓为零。该结论只在固定阶使用。仍须核对各次代入的系数界、(213) 第二式及后续增长阶估计。
+沿原序列 $\epsilon\to0$，预算最终成立，两项均趋零。Lean 在能量根尚未满足小量条件的有限前段将读数延拓为零。该结论只在固定阶使用。三腿平均的代入见下节。实际三角解的系数界及后续增长阶估计仍待证。
+
+## R24 三腿平均与空间截断
+
+[R24 (213) 第二式](../ROUND24_DRESSED.md#L43-L51) 在 [(218) 第三式](../ROUND24_DRESSED.md#L123-L136) 中用于读取两条新腿的项。送回的两条位置腿同址。对固定 $j=k+3$，[标出的三条腿](SlabHeat3D/Triple213Maps.lean#L22) 给出
+$$
+ QH=\operatorname{Sym}\sum_i q_i\otimes q_i\otimes e^c_{y(i)}\otimes H_i,
+ \qquad c\in\{q,p\}.
+$$
+这里 $q_i,e^c_{y(i)}$ 是原能量坐标中的行。对称化允许换槽。$y$ 可随板而变。端面以外的项在系数上置零。原调用无需三条腿各自独立选址、选分量。
+
+[时间假设](SlabHeat3D/Triple213Energy.lean#L27) 对 $H$ 取连续代表及平方可积速度，对 $X=H,\partial_r H$ 分别要求
+$$
+ \int_0^B V^{-1}\sum_i\|X_i(r)\|^2\,dr\le D,\qquad V=(n+1)M^2 .
+$$
+若固定线性映射的输出归一范数至多为输入堆叠范数的 $a$ 倍，同一个映射也作用于速度。由 (212) 和分阶界，[配对费用](SlabHeat3D/Triple213Energy.lean#L72)至多为 $a\sqrt{(2+2B^2)2j!D}$。
+
+按原文用 [零频三角积分](SlabHeat3D/Triple213Maps.lean#L53)
+$$
+ T_R=\int_0^R(1-t/R)U(t)^{\otimes j}\,dt,\qquad
+ M_R=R^{-1}\int_0^R U(t)^{\otimes j}\,dt=I+\mathsf C_j T_R .
+$$
+[R19 (167)](../ROUND19_FIRST_FULL_RETURN.md#L41-L48) 的三腿平均界同时用于 $H$ 和速度。$M_R Q$ 的费用为 $O_{j,D,B}(R^{-1/2})$，常数还依赖固定模型参数和板比例界。$T_R Q$ 的两个平方积分均有固定 $R$ 的界。[代回 (213) 第一式](SlabHeat3D/Triple213Bound.lean#L31) 控制 $\mathcal F_j(\mathsf C_j T_R QH)$。先取板极限，再令 $R$ 增大，得到[同一尺寸起点对全体上述系数、偏移及分量有效](SlabHeat3D/Triple213Limit.lean#L26)。这里逐固定层取极限，增长阶预算另由原文处理。
+
+**代回两新腿。** 固定谐传播时间 $t\ge0$。记两次读取为 $F,G$，余下一条新腿为 $L_i$。原配对内的系数为
+$$
+ \operatorname{Sym}\sum_{j',i} F_{ij'}G_{ij'}\,
+ q_{j'}\otimes q_{j'}\otimes L_i\otimes H_i .
+$$
+按 [R22 (196)](../ROUND22_LOCAL_CONTACTS.md#L84-L96) 截断 $F,L$，保留完整 $G$。沿用 [R14 (121)](../ROUND14_FOURTH_RETURN.md#L42-L58) 的偏移与分量处理。[两次有限偏移求和](SlabHeat3D/Triple213Contact.lean#L88)包含端面和小周期上重复代表的处理。固定权重与移位同步作用于速度，故[每个有限和的配对趋零](SlabHeat3D/Triple213Finite.lean#L27)。[两处替换的算子误差](SlabHeat3D/Triple213Error.lean#L41)经 (212) 对函数和速度一并控制。令精度趋零，得到[固定传播时间下原配对趋零](SlabHeat3D/Triple213Physical.lean#L28)。
+
+**尚缺的代入。** 要由 (214)–(217) 给出实际 $Z_k$ 所需的界，处理第零层和含旧腿的项，核对时间平移、阻尼与 $e^{\epsilon^2tP}$ 的替换及其导数。还要保留 $n\epsilon\cdot\epsilon=n\epsilon^2$，完成有限传播时间积分和 $d(t)$ 尾界。(218) 第三式整体仍待证。
