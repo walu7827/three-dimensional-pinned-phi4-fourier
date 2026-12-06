@@ -4169,3 +4169,24 @@ $$
 由 (191) 和 $\epsilon\sqrt n=O(1)$，[第一项](SlabHeat3D/Cross198Board.lean#L41)至多为 $\epsilon b(\eta)$，其中 $b$ 可积。第二项由上节的升阶负号和位置返回趋零。故对每个固定 $\eta$，[完整 (198)](SlabHeat3D/Cross198Physical.lean#L40) 成立，范数平方用真实 Gibbs 积分除以原板体积。Lean 用分支条件 $3\epsilon_n<\nu^4$ 构造自洽能量根。由原尺寸标度，[该条件最终成立](SlabHeat3D/FourthWeighted.lean#L27)，分支外填零不影响极限。
 
 **频率支配。** [三重逆坐标矩阵限制到同点行](SlabHeat3D/Cross198Uniform.lean#L39)给 $C_q$ 与体积无关的算子界。用零时路径恒等式写出 $H$，则 $R,H$ 都由 (191) 的同一[有限标签和](SlabHeat3D/Cross198Frequency.lean#L17)控制。由此得到[可积上界](SlabHeat3D/Cross198Dom.lean#L35)，对充分大尺寸和所有频率同时成立。尚需把该项和 (194)–(197) 一起代入真实源配对，并按原有次序处理截断。
+
+## R22 真实下降
+
+**原式和调用。** [R22 (195)](../ROUND22_LOCAL_CONTACTS.md#L73-L82) 用在 [(199)](../ROUND22_LOCAL_CONTACTS.md#L126-L148) 的下降项。取完整测试输入、原递减窗和 $w=1$。Lean 以 $l=j+1$ 编层，以 $k+3=2l+2$ 表示输入次数。固定测试列表、固定层后取尺寸极限。下述估计覆盖 (199) 所需的 $l\ge2$。
+
+**真实投影和正号。** [下降的定义](SlabHeat3D/Down195Board.lean#L30)要求从 $L O_{k+3}K$ 扣去真实升阶和由 Gibbs 内积确定的同阶正交投影，余下恰等于 $O_{k+1}Y$。[逐板证明](SlabHeat3D/Down195Board.lean#L37)从 R21 的共同次数预算构造两级可逆 Gram，调用 R20 的 [真实伴随等式](SlabHeat3D/TrueGradeReturn.lean#L52) 得到这样的 $Y$。共同小耦合条件在每个固定层最终成立。
+
+带阶乘的升阶伴随给[负号](SlabHeat3D/Down195Column.lean#L38)。反演保留三条位置腿的符号，送回的动量行变号，其余腿在两次反演中抵消。[两次反演后](SlabHeat3D/Down195Sign.lean#L49)得到正号，乘数为 $(k+3)(k+2)(k+1)$，作用正是 [(197)](SlabHeat3D/Matrix197Physical.lean#L27) 使用的对称三腿返回。记该作用为 $Z=\mathsf D^\downarrow_{k+3}K$。
+
+**两侧 Gram。** 设 $E,F$ 分别为下、上级 Gram，$\Theta$ 是动量反演，$R^\dagger$ 含阶乘。先左乘 $E$，保留精确差式
+$$
+ E(Y-\epsilon Z)=\epsilon\{\Theta R^\dagger(F-I)\Theta K-(E-I)Z\}.
+$$
+上级一阶项[读取两条位置腿](SlabHeat3D/Down195Pairs.lean#L21)，反演不改变该读数的范数。下级用 $|Z|_V\le C_l p_2(K;0)$。再用 $E^{-1}$ 的一致界，[合并](SlabHeat3D/Down195Gram.lean#L51)得到
+$$
+ |Y-\epsilon Z|_V\le C_l\epsilon^2\big(p_2(K;0)+\epsilon |K|_V\big).
+$$
+
+**原输入和频率。** 取 [原归一化](SlabHeat3D/Down195Layer.lean#L33) $K=V_l=n^{-l/2}Y_l$。在 (193) 取零偏移、零延迟时，[读取保留两端面](SlabHeat3D/Down195Layer.lean#L18)。先逐标签估计，再求和、对称化。[由 (191) 和 (193)](SlabHeat3D/Down195Frequency.lean#L25)，$|V_l|_V$ 和 $\sqrt n\,p_2(V_l;0)$ 共享可积频率上界。这里包括两条最新腿，无需对这一对使用 (192) 的旧腿小量。
+
+因此[真实下降误差](SlabHeat3D/Down195Physical.lean#L28)至多为 $\epsilon_n^2(n^{-1/2}+\epsilon_n)b_l(\eta)$，其中 $b_l\ge0$ 可积，括号趋零。乘回 (199) 的层权后，$\epsilon_n^{l-2}n^{l/2}\epsilon_n^2=(n\epsilon_n^2)^{l/2}$ 有界。这说明该精度足以支付下降替换。仍须在 Lean 中完成与 (197) 合用后的真实配对、其余频率支配和 (200) 的极限接合。只在固定层使用此小量，增长尾仍按 (186) 整体控制。

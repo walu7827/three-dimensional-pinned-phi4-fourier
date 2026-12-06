@@ -11207,3 +11207,76 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   exact r22_198_dom p a scale hd aspect g hg ha d hB β l
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+local notation "R₀" => fun n => growingWindows B n
+local notation "w" => fun n η => paperWeights (R₀ n) (fun _ => 1) (η/n)
+
+
+section
+variable {n M k : ℕ} [NeZero M] {g₀ e : ℝ} (hg₀ : 0≤g₀) (he : 0≤e) (hs : 3*e<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p hg₀ he hs
+local notation "T" => symmetricTensors J (k+3)
+local notation "O" => physicalGrade p hg₀ he U
+
+example (A : Matrix (Site n M) (Site n M) ℝ) (K : T) :
+    (leadingReturn A⁻¹ K).val=
+      (((k+3:ℕ):ℂ)*((k+2:ℕ):ℂ)*((k+1:ℕ):ℂ)) •
+        symSlots (send197 A true (triple197 A (Equiv.refl _) K.val)) :=
+  leading195 A K
+
+example (hn : 0<n)
+    (small : e*Real.exp (diagonalExponent ν g₀*(((k+3:ℕ):ℝ)+1)^4)≤1/10) (K : T) :
+    ∃ Y : symmetricTensors J (k+1),
+      (∃ H : T,
+        (∀ Z : T,Integrable (fun x => conj (O Z.val x)*equilibriumAction ν g₀ e (O K.val) x)
+            (gibbs n M ν g₀ e) ∧
+          Integrable (fun x => conj (O Z.val x)*O H.val x) (gibbs n M ν g₀ e) ∧
+          (∫ x,conj (O Z.val x)*equilibriumAction ν g₀ e (O K.val) x ∂gibbs n M ν g₀ e)=
+            (∫ x,conj (O Z.val x)*O H.val x ∂gibbs n M ν g₀ e)) ∧
+        equilibriumAction ν g₀ e (O K.val)-(e:ℂ) • O (raisedTensor U⁻¹ K).val-O H.val=O Y.val) ∧
+      cLength (Y.val-(e:ℂ) • (mult197 k • return197 U true (Equiv.refl _) K.val))/
+        Real.sqrt (slabVolume n M)≤
+        e^2*(pairCost195 ν g₀ k*pairAtZero U⁻¹ K.val+
+          e*(sizeCost195 ν g₀ k*layerSize K.val)) :=
+  board195 p hg₀ he hs hn small K
+
+end
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    Tendsto (fun n : ℕ => (Real.sqrt n)⁻¹+ε n) atTop (𝓝 0) ∧
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let V := W n s
+        let x := halfSlots (F n V β l η)
+        let K := slabV195 V B (η/n) x j
+        let H := ((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerY V (R₀ n) (w n η) x (j+1)
+        ∃ Y : symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+1),
+          IsDescent195 p zero_le_one (a n) s K Y ∧
+          cLength (Y.val-(ε n:ℂ) •
+            (mult197 (layerPred j) • return197 V true (Equiv.refl _) H))/
+              Real.sqrt (slabVolume n (m n))≤ε n^2*(((Real.sqrt n)⁻¹+ε n)*b η) :=
+  r22_195 p a scale hd aspect g hg ha d hB β l j
+
+end
