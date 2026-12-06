@@ -12500,3 +12500,46 @@ example (hb : 0<B) {t : ℝ} (ht : 0≤t) (b c : Bool)
   contact_limit213 p a scale hd aspect hb ht b c x d lp h
 
 end
+section
+open SlabHeat3D.EulerSum MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology Interval ContDiff
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+variable {n M l : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "W" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "C" => (energyDriftMatrix W)ᵀ
+
+-- The physical equation at every derivative order, with the full damping schedule.
+example {B : ℝ} (P Q : RealPoly211) (K : ℕ) (x : ComplexSlots J (layerPred l+3))
+    (g : ℝ → ℂ) (c : ContDiff ℝ ∞ g) (h : tsupport g ⊆ Ioo 0 B) (m : ℕ) :
+    let H := start214 (l:=l) x
+    let V := fun i => iteratedDeriv m (state214 W ε P Q K H g i)
+    let A := C+ε^2 • board211 P Q C
+    let d := fun i : ℕ => if i≤K then (0:ℝ) else
+      ((2*(l+i)+4:ℕ):ℝ)*Real.exp (2*(7/5:ℝ)^(i-K-1))
+    (∀ i,V i 0=0) ∧
+    (∀ r,HasDerivAt (V 0) ((n:ℝ) • slots203 (V 0 r) A + iteratedDeriv m g r • H) r) ∧
+    ∀ i r,HasDerivAt (V (i+1))
+      ((n:ℝ) • slots203 (V (i+1) r) A - d (i+1) • V (i+1) r +
+        ((n:ℝ)*ε) • complexRaise W⁻¹ (V i r)) r := by
+  dsimp only
+  simp_rw [state_time214 _ _ _ _ _ _ c h]
+  have t := c.continuous_iteratedDeriv m
+    (show (m : WithTop ℕ∞)≤∞ from (WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top m)).le)
+  refine ⟨fun i => state_zero214 _ _ _ _ _ _ _ i,fun r => ?_,fun i r => rise214 _ _ _ _ _ _ t i r⟩
+  simpa only [damping214,Nat.zero_le,if_true,zero_smul,sub_zero,drift214] using
+    input214 W ε P Q K (start214 (l:=l) x) t r
+
+-- Both exponential factors, all slots, and the retarded time in (216).
+example (hn : 0<n) (P Q : RealPoly211) (K : ℕ) (H : SlotLevel n M l 0)
+    (g : ℝ → ℂ) (i : ℕ) (r : ℝ) :
+    state214 W ε P Q K H g (i+1) r=ε • ∫ t in (0:ℝ)..(n:ℝ)*r,
+      Real.exp (-damping214 l K (i+1)*t/n) •
+        (fun u => ∑ v,Complex.ofReal (∏ h, (propMatrix192 W t *
+          NormedSpace.exp ((ε^2*t) • board211 P Q C)) (u h) (v h)) *
+          complexRaise W⁻¹ (state214 W ε P Q K H g i (r-t/n)) v) :=
+  physical_micro214 p a s hn P Q K H g i r
+
+end
