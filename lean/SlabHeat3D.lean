@@ -283,3 +283,4 @@ import SlabHeat3D.Ret218Physical
 import SlabHeat3D.Pair218Physical
 import SlabHeat3D.New218Physical
 import SlabHeat3D.Down220Physical
+import SlabHeat3D.Same220Second

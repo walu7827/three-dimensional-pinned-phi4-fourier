@@ -13209,3 +13209,104 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   adjacent220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+open Classical
+
+-- R24 (220), the actual same-degree generator after replacing the mass shift.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 W (ε n) P Q K H w
+      ‖(n:ℝ) • slabRead ν 1 (ε n) B (fun r =>
+        project220 p (a n) (2*(l+i)+2) (generatorMap213 p (a n) s (Z i r))-
+        gradeMap213 p (a n) s
+          (slots203 (Z i r) (energyDriftMatrix W)ᵀ+
+            ε n • same218 W (2*(l+i)+1) (Z i r)+
+            ε n^2 • slots203 (Z i r) ((6:ℝ) • kernel197 W 0 false)))‖≤δ :=
+  same_error220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+
+-- The original E_k of (220), up to the open-board operator in (205).
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 W (ε n) P Q K H w
+      let z := slotTower p zero_le_one (a n) B W W⁻¹
+        (fun j => generator214 l K j (drift214 W (ε n) P Q))
+        (fun t => w t • H) (cw.continuous.smul continuous_const)
+      let U := W
+      let F := slabRead (n:=n) (M:=m n) ν 1 (ε n) B
+      let O := complexObservable (d:=2*(l+i)+2) p zero_le_one (a n) U
+      let E := fun r => (n:ℝ) • (O (slots203 (Z i r) (drift214 U (ε n) P Q))-
+        layerSame p zero_le_one (a n) (z i) r)-
+        (n:ℝ) • layerDown p zero_le_one (a n) (z (i+1)) r
+      ‖F E-((n:ℝ)*ε n^2) • F (fun r => O (slots203 (Z i r)
+        (board211 P Q (energyDriftMatrix U)ᵀ-((6:ℝ) • kernel197 U 0 false-
+          (6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),returnMatrix203 U t)))))‖≤δ :=
+  open_pair220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+
+-- R24 (220), full second line with the prescribed limit and bare periodic multiplier.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 W (ε n) P Q K H w
+      let z := slotTower p zero_le_one (a n) B W W⁻¹
+        (fun j => generator214 l K j (drift214 W (ε n) P Q))
+        (fun t => w t • H) (cw.continuous.smul continuous_const)
+      let U := W
+      let F := slabRead (n:=n) (M:=m n) ν 1 (ε n) B
+      let O := complexObservable (d:=2*(l+i)+2) p zero_le_one (a n) U
+      let E := fun r => (n:ℝ) • (O (slots203 (Z i r) (drift214 U (ε n) P Q))-
+        layerSame p zero_le_one (a n) (z i) r)-
+        (n:ℝ) • layerDown p zero_le_one (a n) (z (i+1)) r
+      ‖F E-ℓ • F (fun r => O (slots203 (Z i r)
+        (board211 P Q (bareSpin ν)ᵀ-D206 ν)))‖≤δ :=
+  second220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+
+end
