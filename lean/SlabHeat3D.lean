@@ -288,3 +288,4 @@ import SlabHeat3D.Energy220Physical
 import SlabHeat3D.Tail221Physical
 import SlabHeat3D.Limit222Physical
 import SlabHeat3D.Transfer223Physical
+import SlabHeat3D.Balance225Physical

@@ -351,4 +351,30 @@ $$
 
 **时间导数与同一子列。** 对 $w'$ 应用同一步，并用 (214) 轨道的导数恒等式。[逐时结论](SlabHeat3D/Transfer223Time.lean#L31)同时控制两对实际轨道，在 $[0,B]$ 上一致。两项误差各至多 $t$ 时，乘 $e^{-2ar}$ 后的[积分误差](SlabHeat3D/Transfer223Integral.lean#L36)至多 $2Bt$。因此在整条尺寸序列上，[下一层加权源项减前一层加权损失](SlabHeat3D/Transfer223Limit.lean#L22)趋零。沿 [(222)](SlabHeat3D/Limit222Physical.lean#L25) 已选子列，[两者极限同为 $L_i$](SlabHeat3D/Transfer223Physical.lean#L23)。
 
-这给出 [(224)](../ROUND24_DRESSED.md#L212-L223) 中 $k=i+1$ 的右端。左端、零层源项独立界和单腿损失上下界仍待证明，尚未撤去 $K$ 与多项式逼近。
+这给出 [(224)](../ROUND24_DRESSED.md#L212-L223) 中 $k=i+1$ 的右端。下节补齐左端、零层源项与单腿损失上下界。
+
+## R24 加权能量与相邻层递推
+
+[R24 §7 (224)–(225)](../ROUND24_DRESSED.md#L212-L230) 需要同一组 $N_i,L_i$ 同时控制原读数与相邻层费用。下面 $a$ 是时间权，$b=n\epsilon^2$，$j=j(i)=2(l+i)+4$，$\Lambda$ 是符号 $\lambda$ 的周期板算子。
+
+**单腿常数。** [周期乘子](SlabHeat3D/Balance224Grid.lean#L43)在两个极化上都是同一个非负实标量。取 $r=\|\lambda\|_\infty/2$，由网格 Parseval 得 $\|\Lambda-rI\|\le r$。将这个区间逐腿代入[阶乘实内积](SlabHeat3D/Balance224Leg.lean#L39)，对状态和导数一起[加权积分](SlabHeat3D/Balance224Rates.lean#L54)，得到 $0\le L_i\le c j N_i^2$ 所需的有限尺寸界，$c=\ell\|\lambda\|_\infty$。原 (208) 严格正下界保证 $c>0$。
+
+**能量积分。** 在 [(214)](SlabHeat3D/Tower214System.lean#L63) 及其导数式上，分别积分 $e^{-2ar}\|Y\|_j^2/2$ 的导数。[初值为零且终值非负](SlabHeat3D/Balance224Clock.lean#L27)。谐项逐腿为负的端面平方和，见[耗散](SlabHeat3D/Balance224Leg.lean#L28)。代入 [(220) 第四式](SlabHeat3D/Energy220Physical.lean#L48)，若其逐时容差为 $t$，记 $M_{n,i},D_{n,i}$ 为 (222) 中趋于 $N_i^2,L_i$ 的两个积分，$F_{n,i}$ 为加权源项，则[有限板不等式](SlabHeat3D/Balance224Finite.lean#L37)为
+$$
+ (a+s_i-b\delta j)M_{n,i}+(b/\ell)D_{n,i}
+ \le F_{n,i}+2btB.
+$$
+$D_{n,i}$ 定义中已含 $\ell$。先沿原子列令 $b\to\ell$，再[消去 $t$](SlabHeat3D/Balance224Limit.lean#L15)。尺寸起点可依赖层号与辅助参数。
+
+**两个源项。** 正层沿用 [(223)](SlabHeat3D/Transfer223Physical.lean#L23)，$F_{n,i+1}\to L_i$。零层用[原输入界](SlabHeat3D/Birth215Inputs.lean#L28) $|H|_V\le R$，对 $wH,w'H$ 作[积分 Cauchy–Schwarz](SlabHeat3D/Balance224Seed.lean#L38)。于是 $F_{n,0}\le C\sqrt{M_{n,0}}$，其中
+$$
+ C^2=j(0)!\,R^2\int_0^B(|w|^2+|w'|^2)\,dr .
+$$
+[(224) 完整结论](SlabHeat3D/Balance224Physical.lean#L25) 在选择 $K$、辅助多项式、时间权和精度之前固定 $C$。输入多项式 $P_0$ 仍可影响 $R$。这正是后续先撤辅助多项式所需的次序。
+
+**递推。** 固定 $a>0$。[选择精度](SlabHeat3D/Balance225Choice.lean#L15)时，前段只需检查 $j(K)$，后段用 $s_i\ge j(i)$，故可同时满足 $\delta\le(K+1)^{-2}$ 和 $\ell\delta j(i)\le(a+s_i)/2$。调用[同一周期逼近](SlabHeat3D/Poly211Grid.lean#L96)。由 (224) 得 $N_0\le2C/a$ 和 $L_0\le2C^2/a$。对 $i>0$，将 $N_i^2\ge L_i/(c j(i))$ 代回得到 [(225) 的两条递推](SlabHeat3D/Balance225Physical.lean#L25)
+$$
+ L_i\le\frac{L_{i-1}}{1+(a+s_i)/(2c j(i))},\qquad
+ N_i^2\le\frac{2L_{i-1}}{a+s_i}.
+$$
+同一结论保留 (222) 的原读数上极限及其可求和界。仍须按[原文前段乘积和 (226)](../ROUND24_DRESSED.md#L231-L246) 证明总费用随 $K$ 消失。逐个固定 $K$ 的可求和性只允许在该 $K$ 下求和。

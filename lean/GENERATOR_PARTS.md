@@ -202,4 +202,4 @@ $$
 4. 完整局部矩阵是 $6K_q-T_{\rm ret}$。去交换子后留下 $D$，而 [$D+\Lambda$ 反对称](SlabHeat3D/Energy220Loss.lean#L55)。相减得到[返回项的正号](SlabHeat3D/Energy220Return.lean#L52)。[第三式](SlabHeat3D/Energy220Physical.lean#L21)没有额外次数系数。
 5. 对原文选定的多项式，先用 (205) 的比较换到周期板，再由 [(211) 的一致逼近](SlabHeat3D/Poly211Grid.lean#L96)逐腿支付 $\delta$。[第四式](SlabHeat3D/Energy220Physical.lean#L48)保留 $j\delta\|X\|_j^2$ 和负损失项。任意正精度都已有这样的多项式，证明可用于同一对给定的合格多项式。
 
-[两项一致性估计](SlabHeat3D/Energy220Uniform.lean#L26)将尺寸误差与给定的多项式误差分开。固定层的尺寸起点允许依赖层号。[(221) 增长末层与截断](ENERGY_SLOT_TOWER.md#r24-增长末层与截断)已证。第二式已逐层代入[(222) 共同子列与上极限](ENERGY_SLOT_TOWER.md#r24-共同子列与上极限)。第三式已代入[(223) 相邻层能量传递](ENERGY_SLOT_TOWER.md#r24-相邻层能量传递)。第四式还须用于 (224) 的同阶能量。
+[两项一致性估计](SlabHeat3D/Energy220Uniform.lean#L26)将尺寸误差与给定的多项式误差分开。固定层的尺寸起点允许依赖层号。[(221) 增长末层与截断](ENERGY_SLOT_TOWER.md#r24-增长末层与截断)已证。第二式已逐层代入[(222) 共同子列与上极限](ENERGY_SLOT_TOWER.md#r24-共同子列与上极限)。第三式已代入[(223) 相邻层能量传递](ENERGY_SLOT_TOWER.md#r24-相邻层能量传递)。第四式已代入[(224)–(225) 加权能量与相邻层递推](ENERGY_SLOT_TOWER.md#r24-加权能量与相邻层递推)。
