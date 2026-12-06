@@ -10373,3 +10373,88 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
   obtain ⟨β,h,_,t⟩ := r17_middle_interior p a scale hd aspect g hg hl ha d hB
   exact ⟨β,h,t⟩
 end
+
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R17 (152) and (154), including both ordered errors, the actual source,
+and the sign of the surviving quadratic after the list limit. -/
+section
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
+
+example (hp : 0<ε) (hn : 0<n) {B d : ℝ} (hb : 0≤B)
+    (A : Matrix J J ℂ) (k : 0≤d) (h : PairBound A d) (ξ : ℝ) :
+    let b := 6*budget152 ν d ε 0 (B*n)
+    ‖sourceRead ν 1 ε (B*n) ξ (testE152 p a s A (B*n) ξ)‖≤
+      Real.sqrt B*polarSize ν (((1+1/ν)*(b+b))*(1+1/ν)) :=
+  errorRead152_bound p a s hp hn hb k h ξ
+
+example (hp : 0<ε) {B d D : ℝ} (hb : 0≤B)
+    (A : Matrix J J ℂ) (k : 0≤d) (h : PairBound A d) (m : (n:ℝ)*ε^2≤D) (ξ : ℝ) :
+    let X := forceHessian152 p a s A (B*n) ξ
+    let Y := forceRows152 ε X
+    (ε:ℂ) • fourthInput V X=energyAppellTensor V (referenceGibbs V) (triple148 V Y) ∧
+      ReturnFrame Y (forceCost152 ν B d D) ∧
+      ∀ l j,Y (mirrorSite l) (packetMirror j)= -Y l j :=
+  ⟨forceTensor152 p a s _,forceRows152_board p a s hp hb k h m ξ⟩
+
+example (hn : 0<n) {T : ℝ} (ht : 0≤T) (A : ℝ → J → J → ℂ) (η : ℝ) :
+    let R := sourceRead (n:=n) (M:=M) ν 1 ε T (η/n)
+    let Q := testQ152 p a s (Matrix.of (A η)) T (η/n)
+    let L := fourthWick V (returnInputMatrix V (forceDiagonal V Q))
+    interior152 p a s T A η= -(ε:ℂ)*R L+
+      (R (testE152 p a s (Matrix.of (A η)) T (η/n))-
+       (ε:ℂ)*R (fourthInput V (forceHessian152 p a s (Matrix.of (A η)) T (η/n)))) :=
+  interior152_split p a s hn ht A η
+end
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+include scale hd aspect hg
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
+    let q := boardRead152 (m:=m) p a (errorFamily152 p a B) (fun n V η =>
+      totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
+    (∀ᶠ n in atTop,Integrable (q n)) ∧
+      Tendsto (fun n => (ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q n η)) atTop (𝓝 0) := by
+  have v := weightedTotal152 (m:=m) p a scale
+    (weightedError152 p a scale hl (d.trans_le hB)) hd aspect g hg ha d hB β l
+  exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
+    let q := boardRead152 (m:=m) p a (highFamily152 p a B) (fun n V η =>
+      totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
+    (∀ᶠ n in atTop,Integrable (q n)) ∧
+      Tendsto (fun n => (ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q n η)) atTop (𝓝 0) := by
+  have v := weightedTotal152 (m:=m) p a scale
+    (weightedHigh152 p a scale hl hd aspect (d.trans_le hB)) hd aspect g hg ha d hB β l
+  exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      Tendsto (fun j => limsup (fun n =>
+        if s : 3*ε n<ν^4 then
+          let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+          let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+            (prescribedLists p ℓ α δ B j)
+          ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap V ν (ε n))-
+            prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+              ((∫ t in Icc 0 (B*n),time148 p (a n) s (B*n) A t)+
+                ∫ η,-(ε n:ℂ)*sourceRead ν 1 (ε n) (B*n) (η/n)
+                  (forceLow152 p (a n) s (Matrix.of (A η)) (B*n) (η/n)))‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,h,_,t⟩ := r17_middle_low152 p a scale hd aspect g hg hl ha d hB
+  exact ⟨β,h,t⟩
+end

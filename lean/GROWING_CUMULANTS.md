@@ -3917,3 +3917,25 @@ $$
 由 (152) 的 $O(\epsilon T)$ 界，对算子范数一致有界的各输入得到[频率一致的 $O(\epsilon)$](SlabHeat3D/End152Bound.lean#L17)。按[线性](SlabHeat3D/End152Linear.lean#L41)接回端面密度、每项波包权与 $n/(n+1)$。每个固定列表有可积的频率支配乘 $\epsilon$。由此[初端积分趋零](SlabHeat3D/End152Limit.lean#L30)，乘有界的原前因子后仍趋零。
 
 **代回。** [中窗定理](SlabHeat3D/End152Middle.lean#L84)保留原来的六阶时间积分、列表及极限次序。两个源端点已消去，仍须把 $E_2$ 的估计接到频率积分，并按 [(154) 前的四次与二次分拆](../ROUND17_RIGHT_SOURCE.md#L117-L120)处理扰动。现阶段对剩下的带号和已证可积，尚未证明该和的积分趋零。
+
+## R17 误差和扰动的四次部分
+
+**调用位置。** [R17 (152)](../ROUND17_RIGHT_SOURCE.md#L88-L94)与[真实右槽 (154)](../ROUND17_RIGHT_SOURCE.md#L108-L120)。两个源端点已处理。记 $T=Bn$，$\xi=\eta/n$。下式中作用在 $Q$ 上的 $B$ 是原文的扰动算子。按谐 Wick 次数分解后，[逐板等式](SlabHeat3D/Force152Read.lean#L23)保留
+$$
+ -\epsilon[(BQ)_2,S_\eta]+[E_2,S_\eta]-\epsilon[(BQ)_4,S_\eta].
+$$
+
+**完整误差。** $E_2$ 中的分部端点和两种有序收缩都保留唯一带输入矩阵的标签。[逐时线性](SlabHeat3D/Error152Point.lean)延伸至时间积分和镜像投影。先证时间与频率联合可测，再取端点切片和时间积分，得到[真实源读数可测](SlabHeat3D/Error152Meas.lean)。固定算子界的输入满足[频率一致估计](SlabHeat3D/Error152Read.lean#L55)
+$$
+ |[E_2,S_\eta]|\le C\sqrt{T/(n+1)}\,(\epsilon+\epsilon^4T).
+$$
+由 $n\epsilon^2\to\ell>0$，$\epsilon^4T=B(n\epsilon^2)\epsilon^2\to0$。[带权消去](SlabHeat3D/Error152Limit.lean#L57)包括两个分部端点。
+
+**扰动四次部分。** 使用原来的 [Hartree 力分拆](SlabHeat3D/ReturnFirstProjection.lean)。设 $H$ 为 $Q$ 的能量 Hessian，$e_l$ 为物理位置行。[四次 Wick 张量](SlabHeat3D/Force152Tensor.lean#L21)对应
+$$
+ \epsilon(BQ)_4=\mathcal W_{H,4}\!\left(\sum_l e_l^{\otimes3}\otimes Y_l\right),
+ \qquad Y_l=-\epsilon H_{p_l,\cdot}.
+$$
+这里 Wick 中心取谐参考律，源配对仍取真实 Gibbs 律。由 (152)，[整块行矩阵](SlabHeat3D/Force152Frame.lean#L31)有 $C\epsilon^2 T$ 的算子界，且满足镜像奇性。沿允许序列此界一致有界。复用三条同点位置腿的图估计 (120)–(121)，[固定频率趋零并有一致支配](SlabHeat3D/Force152Limit.lean#L27)。
+
+**回到原式。** [端面与波包合并](SlabHeat3D/Error152Total.lean#L89)对两项分别给出可积性和趋零，保留 $n/(n+1)$。乘有界的 $\epsilon^2(n+1)$ 后仍趋零。[中窗定理](SlabHeat3D/Force152Middle.lean#L88)先取尺寸上极限再撤去列表，保留六阶时间积分。剩余低次项为 $-\epsilon[(BQ)_2,S_\eta]$，其中谐二次式的同点系数为 $-3d_l$，[定义](SlabHeat3D/ForceDiagonal.lean)是 $d_l=\mu_H(q_l\partial_{p_l}Q)$。仍须用谐动量分部和伴随恒等式把它接到 (151) 的生成元小量，再做原权积分。
