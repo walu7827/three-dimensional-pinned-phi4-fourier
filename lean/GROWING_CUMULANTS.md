@@ -4436,3 +4436,19 @@ h_{n,t}(k)=\sum_z\chi_k(-z)
   \left(\frac1V\sum_q\chi_q(z)\frac{\cos(t\Omega(q))}{\Omega(q)^2}\right)^3 .
 $$
 位置输出含 $6h_{n,0}/\Omega$ 乘动量输入。动量输出含 $-6\int_0^T h_{n,t}$ 乘裸旋转的动量行，旋转在积分内。下一步在紧时间上比较 $h_{n,t}$ 与原文无限晶格 $h_t$，核对有限偏移周期化、归一 Haar 及符号方向。还要证明无限晶格一侧的一致可积尾界，再接 (206)–(207)。未假定有限周期传播在长时间衰减。
+
+## R23 无限晶格替换
+
+[R23 (205)](../ROUND23_ONE_LEG.md#L65-L83) 已在 [两个分离输入](SlabHeat3D/Haar205Physical.lean#L41)和[原权合并输入](SlabHeat3D/Haar205Physical.lean#L56)上验证。对固定层、固定 $\eta$ 和任意容差，充分大的板上每一腿都满足
+$$
+ |(B_n^{\rm loc}-B_\infty)_h V_l|_V < \text{容差}.
+$$
+原频率仍为 $\eta/n$，原开板返回积分上限仍为 $(B+1)n$。此前的[短时周期比较](#r23-短时周期比较)只用作中间步骤。
+
+**符号和归一化。** [原 Haar 公式](SlabHeat3D/Haar205Physical.lean#L25)把内部系数的位移重编号为 $-x$，恢复 $H_t(x)$ 的正号和外层负号。内层用概率 Haar 测度。先积分再立方，外层对全部整数位移求和。[绝对可和性](SlabHeat3D/Haar205Mass.lean#L35)由平方和与单项界给出。[色散估计](SlabHeat3D/Haar205Mass.lean#L71)只对一个因子用 (35)，其余两个因子的平方和由 Parseval 控制，得到 $\sup_k|h_t(k)|\le C(1+t)^{-7/6}$。[实偶性](SlabHeat3D/Haar205Even.lean#L40)用反向波矢换元，[连续性](SlabHeat3D/Haar205Continuous.lean#L35)同时覆盖时间和波矢。
+
+**固定距离与采样。** 设两个位置符号的上界为 $K$、一致差为 $d$。[Haar 系数](SlabHeat3D/Haar205Compare.lean#L40)和[有限网格系数](SlabHeat3D/Haar205Compare.lean#L63)各自的平方和至多 $K^2$，逐项差至多 $d$。分解立方差后，两侧的立方和误差各至多 $4dK^2$，与尺寸无关。[固定有限支撑](SlabHeat3D/Haar205Wrap.lean#L44)下，同一位移的系数先合并，互异位移在充分大的板上无重合，故周期化后立方符号在网格上精确相等。对紧时间窗取有限个这样的逼近，得到[全网格一致误差趋零](SlabHeat3D/Haar205Sample.lean#L63)。
+
+**撤去截断。** [连续符号](SlabHeat3D/Haar205Symbol.lean#L21)的位置行保留 $6h_0/\Omega$，动量行保留 $-6$ 和 $e^{-tJ}$ 的动量行。用上面的衰减和有界旋转得到[一致可积尾界](SlabHeat3D/Haar205Return.lean#L57)。反向共轭对称保证[实矩阵采样](SlabHeat3D/Haar205Multiplier.lean#L23)在任意复输入上具有[原符号的 Fourier 作用](SlabHeat3D/Haar205Symbol.lean#L57)。[Parseval](SlabHeat3D/Haar205Norm.lean#L31)两侧的网格体积相消，给出[短时周期矩阵到采样矩阵的算子误差](SlabHeat3D/Haar205Limit.lean#L66)。对给定容差，[同时选定两端尾界允许的固定截断](SlabHeat3D/Haar205Board.lean#L21)，再让尺寸增大。只有开板比较使用 (204) 的输入面带小量。
+
+**下游边界。** [紧接 (205) 的一段](../ROUND23_ONE_LEG.md#L85-L103)还需对先作用 $Z_h$ 的输入使用漂移替换。(207) 只要求不同极化块对真实源配对的贡献趋零。频率积分仍需 (201) 的支配。

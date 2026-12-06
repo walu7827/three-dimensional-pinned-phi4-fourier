@@ -262,3 +262,4 @@ import SlabHeat3D.Invar201Physical
 import SlabHeat3D.Local203Physical
 import SlabHeat3D.Band204Physical
 import SlabHeat3D.Bulk205Physical
+import SlabHeat3D.Haar205Physical

@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①推进 [R23 (205)](../ROUND23_ONE_LEG.md#L65-L84)。已把原开板局部矩阵代换成[裸周期板的短时截断](SlabHeat3D/Bulk205Physical.lean#L26)，并证明[有限网格上的精确 Fourier 作用](SlabHeat3D/Bulk205Symbol.lean#L42)。还缺到无限晶格符号的比较和尾项。②至⑥未变。见[原式与适用范围](GROWING_CUMULANTS.md#r23-短时周期比较)。
+①已验证 [R23 (205)](../ROUND23_ONE_LEG.md#L65-L83)。对[两个分离输入](SlabHeat3D/Haar205Physical.lean#L41)和[原权合并输入](SlabHeat3D/Haar205Physical.lean#L56)，固定层和频率后，开板局部矩阵可换成采样的 $B_\infty$。下一步是先作用 $Z$ 后的漂移替换及 (206)–(207)。②至⑥未变。见[原式与适用范围](GROWING_CUMULANTS.md#r23-无限晶格替换)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
