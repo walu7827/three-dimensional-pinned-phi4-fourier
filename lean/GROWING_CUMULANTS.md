@@ -3677,3 +3677,24 @@ $$
 5. [真实温差源](SlabHeat3D/Variance44Source.lean)始终运行至 $Bn$。由 (102)，截断误差至多是长外段范数乘 $\sqrt B$。[先取尺寸极限再放大截点](SlabHeat3D/Variance44Read.lean)，用 (124) 消去有界外段。取 $L=0$ 另得全时配对的频率一致界。
 
 [端面与归一化波包](SlabHeat3D/Variance44Physical.lean)均已实例化。至此可将 $D_{44}$ 项送入 (128) 的频率积分。完整 (128) 仍需接上其余项、原权与归一化。六阶返回另有纸面步骤。
+
+## R14 合并测试与六阶余项
+
+本节更新前文关于 (119)、(128) 尚待接合的记录。[R13 (119)](../ROUND13_WEAK_TRANSPORT.md#L149-L166) 的合并输入取
+$$
+ F^{\rm tot}=b_n F_\partial+\frac nN\sum_j\beta_{\psi_j}F_{g_j},
+ \qquad N=n+1,\quad T=Bn,\quad \xi=\eta/n.
+$$
+
+1. [第四投影](SlabHeat3D/FourthPart.lean)从原高阶余项中扣去已识别的谐六阶投影。由 (110) 的分解，所得多项式属于谐第四阶，原 $D_F$ 减去它后对任意谐第四阶测试正交。用正交条件与参考态的非退化性得唯一性，再得[对合并输入的线性](SlabHeat3D/FourthLinear.lean)。这里的投影在谐态下做，随后用真实源读取。
+2. 投影的源配对精确等于 $D_{42}$ 与 $D_{44}$ 两个时间积分之和。[可测性](SlabHeat3D/FourthFrequency.lean)由带标签行、有限张量和及固定多项式的真实源读数给出。[(122)](SlabHeat3D/Return42Inputs.lean)已处理第一项。第二项用 (124)、(127) 给出的固定频率零极限和一致界。
+3. [频率积分](SlabHeat3D/FourthWeighted.lean)在充分大的板上同时验证可积性与积分极限。[端面权与波包权](SlabHeat3D/FourthInputs.lean)分别用 (88) 的三次衰减和 Schwartz 一阶绝对矩。端面权可随板变化，无需它逐点收敛。有限和先固定，再逐板代入原系数。[归一化](SlabHeat3D/FourthIntegral.lean)保留 $n/N$ 和 $\epsilon^2N$，后者趋于 $\ell$。
+4. 因此对任一固定有限测试，得到 [R14 (128)](../ROUND14_FOURTH_RETURN.md#L121-L137) 的[机器证明](SlabHeat3D/FourthTotal.lean)。由原配对和第四投影的可积性相减，[六阶余项](SlabHeat3D/SixthMiddle.lean)也可积。原误差加上 (128) 左端的模控制只留六阶后的误差。
+5. [代回中窗](SlabHeat3D/SixthMiddleLimit.lean)使用 (118) 的预定测试序列与满足原反演式的同一组时间权，先取尺寸上极限，再撤去测试近似。已证
+$$
+ \lim_{m\to\infty}\limsup_n
+ \left|L_{\rm mid}-\langle\bar J_0-\bar J_1\rangle_{\rm win}
+ -\epsilon^2N\int [\Pi_6^H D_{F^{\rm tot}_{m,n}(\eta)},S_\eta]\,d\eta\right|=0 .
+$$
+
+这里的六阶项仍含全时谐 Wick 多项式。[R17 (148)](../ROUND17_RIGHT_SOURCE.md#L15-L42) 展开后，四次与二次修正的带号积分须按 [(154)](../ROUND17_RIGHT_SOURCE.md#L108-L121) 消去，才能接真实六阶 Appell 读数。尚未得到 (190) 或宏观积分的消失。
