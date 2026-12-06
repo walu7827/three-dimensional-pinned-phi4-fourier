@@ -4313,3 +4313,14 @@ $$
 3. [真实源极限](SlabHeat3D/Avg196Physical.lean#L36) 使用原板的衰减、正交范数与源界。对固定 $\eta$，记录长度 $Bn$，频率 $\eta/n$，沿 $n\epsilon_n^2\to\ell$、$n\le D' M$ 的板，固定 $R$ 先令尺寸增长，再令 $R$ 增大。[带权形式](SlabHeat3D/Avg196Physical.lean#L95) 得到 $[O_{k+3}X_n,S_\eta]\to0$。定义在 Hartree 小量范围外的零值只影响有限前段，证明中从尺度推出最终进入该范围。
 
 **未接入处。** 还要从 $\sqrt n\,\mathsf P_j V_l$ 在固定传播时间的两条读取和第三条传播行构造上述有限偏移和，证明误差一致可去，再撤去时间限制并保留可积频率支配。因此 (196) 整式、(199)–(200) 的真实配对仍待证。(194) 的二阶一体项继续保留。
+
+## R22 同阶一阶项的真实响应
+
+[R22 §4](../ROUND22_LOCAL_CONTACTS.md#L84-L95) 要在放大 $\sqrt n$ 后消去与真实 $S_\eta$ 的配对。这里层数 $l\ge2$ 固定，Lean 用 `j+1` 表示它。测试列表固定，输入已经含频率权。以下各步保留正交测试中的低次投影。
+
+1. **固定传播时间。** [两种混合读取](SlabHeat3D/Near196Pair.lean#L27)按原符号合并。撤销槽排列后，若读到旧腿，直接用 [(192)](SlabHeat3D/Near196Old.lean#L24)。两条都是最新腿时，在共同返回点送回两条位置腿。记两条读取矩阵为 $F,G$，第三条传播行为 $D$。按共同出生点堆叠的余腿来自前层动量切片，其归一化平方和由 [(191) 与切片收缩](SlabHeat3D/Near196Instant.lean#L46) 控制。
+2. **固定偏移。** $F,G$ 的逐元积的绝对行列和均由 $\|F\|\|G\|$ 控制。[整块界](SlabHeat3D/Near196Mass.lean#L64)再乘 $\|D\|$、送回位置行的费用和余腿堆叠范数。逼近 $F$ 即固定出生点相对返回点的有限偏移范围，$G$ 同一矩阵元作为有界复权保留。将[第三行](SlabHeat3D/Near196Rows.lean#L34)在初始位置、动量坐标下作有限距离逼近。[两处误差](SlabHeat3D/Near196Error.lean#L38)在展开前支付，常数不含偏移个数。[有限和](SlabHeat3D/Near196Box.lean#L77)用唯一标签处理横向绕回和板面边界。逐项用[前次带权极限](SlabHeat3D/Avg196Physical.lean#L95)，再[撤近似](SlabHeat3D/Near196Limit.lean#L24)。
+3. **恢复时间和全部槽。** [最后一层的积分](SlabHeat3D/Near196Time.lean#L62)中 $\sqrt n$ 与该层归一化抵消。固定短区间用支配收敛，[晚时部分](SlabHeat3D/Near196Latest.lean#L29)用 (193) 再放大时间截断。[重组](SlabHeat3D/Near196Sum.lean#L37)所有路径、排列和腿对，恢复对称化因子和 $3\sqrt n$。[完整 (196)](SlabHeat3D/Near196Physical.lean#L29)给每个固定频率的零极限和一个共同可积上界。
+4. **代回 (199) 前的积分。** $Y_l=n^{l/2}V_l$，故原系数下的读取恰为 (196) 左端乘 $(\epsilon\sqrt n)^{l-1}$。[等式](SlabHeat3D/Near196Scale.lean#L35)不除以耦合常数。这个因子对固定层有界。用 (119) 的时间匹配验证原频率函数可积，再用支配收敛得到[带号积分趋零](SlabHeat3D/Near196Integral.lean#L27)。时间匹配只在这一步引入。
+
+[式 (199)–(200)](../ROUND22_LOCAL_CONTACTS.md#L126-L148) 中同阶一阶贡献至此消去。仍需合并其他项，保留 $\epsilon^2\mathsf M_j$ 和有限层平均。增长层尾仍用 (186)，没有将固定层极限推广到增长层。

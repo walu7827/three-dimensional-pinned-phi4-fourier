@@ -11732,3 +11732,59 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {k : ℕ} {ν ℓ B D C L : ℝ}
   weighted_offset196 p a scale hd aspect hb η y c w H hp b
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+
+local notation "x₀" => fun n s β l η => halfSlots (F n (W n s) β l η)
+
+-- R22 (196), including the original layer power and the common frequency majorant.
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) (hj : 0<j) :
+    let r := fun n η => if s : 3*ε n<ν^4 then
+      let U := W n s
+      let R := growingWindows B n
+      let y := layerY U R (paperWeights R (fun _ => 1) (η/n)) (x₀ n s β l η) (j+1)
+      sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) U
+        ((3*(Real.sqrt n:ℂ)) • selectedDrift U U⁻¹ (((Real.sqrt n:ℂ)⁻¹)^(j+1) • y)))
+      else 0
+    (∀ η,Tendsto (fun n => r n η) atTop (𝓝 0)) ∧
+      ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+        ∀ᶠ n in atTop,∀ η,‖r n η‖≤b η :=
+  r22_196 p a scale hd aspect g hg ha d hB β l j hj
+
+-- The same contribution in the signed integral before (199).
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) (hj : 0<j)
+    (hl : 0<ℓ) (inv : MatchesTime ℓ B β) :
+    let r := fun n η => if s : 3*ε n<ν^4 then
+      let U := W n s
+      let R := growingWindows B n
+      let y := layerY U R (paperWeights R (fun _ => 1) (η/n)) (x₀ n s β l η) (j+1)
+      sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) U
+        ((3*(ε n:ℂ)^j) • selectedDrift U U⁻¹ y))
+      else 0
+    (∀ᶠ n in atTop,Integrable (r n)) ∧
+      Tendsto (fun n => ∫ η,r n η) atTop (𝓝 0) :=
+  discard_integral196 p a scale hd aspect g hg ha d hB β l j hj hl inv
+
+end
