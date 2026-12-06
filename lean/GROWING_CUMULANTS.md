@@ -4142,3 +4142,30 @@ $$
 (198) 左侧是物理范数。下一步按 [R22 对 (147) 的应用](../ROUND22_LOCAL_CONTACTS.md#L123)，在[整块 Gram 展开](SlabHeat3D/DegreeGramTaylor.lean#L40)的六到四分量识别[四点插入](SlabHeat3D/EnergyVertexDerivative.lean)。两边余下的谐配对数须相等，故插入取三条输入腿和一条输出腿。需在真实跨块中验证选腿与配对给 $\binom63\cdot4\cdot3!/4!=\binom63$。还需控制低阶 Gram 和更低投影误差，并把系数误差经 $O_4$ 送入该范数。
 
 **时间窗和下游。** [逐元立方的绝对行列和](SlabHeat3D/Matrix197Norm.lean#L28)各用一个最大元界和两个平方和因子，再乘两端整块行矩阵的算子界。由此[得到](SlabHeat3D/Matrix197Decay.lean#L23)与尺寸无关的 $C$，使充分大的板上 $\|K_q\|\le C$，且 $0\le t\le(B+1)n$ 时 $\|K(t)\|\le C(1+t)^{-7/6}$。右侧在正半轴可积，可用于 R23 (203) 的开板时间截断。频率变量另需支配。代入 [R22 (199)–(200)](../ROUND22_LOCAL_CONTACTS.md#L125-L151) 仍保留真实源，先取尺寸上极限再撤固定层截断。
+
+## R22 真实六阶投影
+
+[R22 (198)](../ROUND22_LOCAL_CONTACTS.md#L117-L123) 要处理真实 $\mathcal A_6X_2-O_6X_2$。本节把上一节的系数极限送回同一 Gibbs 板的正交观测量。下游只取 [R22 (199)](../ROUND22_LOCAL_CONTACTS.md#L125-L146) 首项所需的固定测试列表。
+
+**三对一插入。** 沿 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L21-L30) 的跨槽分拆，使用已证的[四点插入](SlabHeat3D/EnergyVertexDerivative.lean)。若输出次数为 $k<6$，标记块取输出 $s$ 腿、输入 $t$ 腿，则 $s,t\ge1$、$s+t=4$。删掉标记块后，剩余谐配对要求 $k-s=6-t$。[这迫使](SlabHeat3D/Cross198Slope.lean#L28) $k=4,s=1,t=3$。输入对称，故任取三腿读到同一位置行，余下的[谐配对](SlabHeat3D/Cross198Fill.lean#L35)给 $3!$。输出有四个位置。按两侧平方根阶乘归一后，在原系数中要除以 $4!$。于是[总系数](SlabHeat3D/Cross198Factor.lean#L19)为
+$$
+ -6\epsilon\binom63\,4\,3!/4!=-120\epsilon .
+$$
+记 $R=-120\epsilon C_qK$，其中 $C_q$ 是上一节送回位置的对称读取。[全部低次的一阶项](SlabHeat3D/Cross198Column.lean#L64)都集中在四次，值为 $\sqrt{4!}\,R$。证明保留 $\epsilon$，也适用于零耦合。
+
+**真实投影。** 在 R21 第二节的[整块 Taylor 界](SlabHeat3D/DegreeGramTaylor.lean#L40)中同时限制到六次输入和零至五次输出。谐端跨块为零。记真实右端为 $f$，低次正规方程为 $Gz=f$，把 $\sqrt{4!}\,R$ 填入四次所得向量记为 $e_4(R)$。有
+$$
+ \|f-e_4(R)\|\le C\epsilon^2\sqrt{6!}\|K\|,\quad
+ \|z\|\le C\epsilon\sqrt{6!}\|K\|,\quad
+ \|z-f\|\le C\epsilon\|z\|.
+$$
+第一项用[跨块余项](SlabHeat3D/Cross198Projection.lean#L31)，后两项用同一低次 Gram 的逆界和偏离单位阵的界。[真实投影](SlabHeat3D/Cross198Projection.lean#L53)恰是 $z$ 的低次 Appell 组合。上述成本在固定参数下与尺寸无关，只在原小耦合范围使用逆界。
+
+**回到原范数。** 取 $K=X_2$、$H=6\epsilon\mathsf Q_4Y_1$。比较 $z$ 和 $e_4(H)$ 后，仍须从 $\mathcal A_4H$ 换到 $O_4H$。按 (173) 这一步花费 $C\epsilon|H|_V$。[用同一投影估计](SlabHeat3D/Cross198Cost.lean#L27)控制它，得到[原范数界](SlabHeat3D/Cross198Estimate.lean#L29)
+$$
+ \|\mathcal A_6K-O_6K-O_4H\|_*
+ \le C\big(\epsilon^2|K|_V+|R-H|_V\big).
+$$
+由 (191) 和 $\epsilon\sqrt n=O(1)$，[第一项](SlabHeat3D/Cross198Board.lean#L41)至多为 $\epsilon b(\eta)$，其中 $b$ 可积。第二项由上节的升阶负号和位置返回趋零。故对每个固定 $\eta$，[完整 (198)](SlabHeat3D/Cross198Physical.lean#L40) 成立，范数平方用真实 Gibbs 积分除以原板体积。Lean 用分支条件 $3\epsilon_n<\nu^4$ 构造自洽能量根。由原尺寸标度，[该条件最终成立](SlabHeat3D/FourthWeighted.lean#L27)，分支外填零不影响极限。
+
+**频率支配。** [三重逆坐标矩阵限制到同点行](SlabHeat3D/Cross198Uniform.lean#L39)给 $C_q$ 与体积无关的算子界。用零时路径恒等式写出 $H$，则 $R,H$ 都由 (191) 的同一[有限标签和](SlabHeat3D/Cross198Frequency.lean#L17)控制。由此得到[可积上界](SlabHeat3D/Cross198Dom.lean#L35)，对充分大尺寸和所有频率同时成立。尚需把该项和 (194)–(197) 一起代入真实源配对，并按原有次序处理截断。

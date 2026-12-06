@@ -11122,3 +11122,88 @@ example (hb : 0≤B+1) :
   exact r22_kernel_decay p a scale hd aspect hb
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+local notation "R₀" => fun n => growingWindows B n
+local notation "w" => fun n η => paperWeights (R₀ n) (fun _ => 1) (η/n)
+
+
+section
+variable {n M : ℕ} [NeZero M] {g₀ e : ℝ} (hg₀ : 0≤g₀) (he : 0≤e) (hs : 3*e<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p hg₀ he hs
+local notation "μ" => staticLaw ν g₀ e (hartreeProfile n M p hg₀ he hs)
+local notation "γ" => gibbs n M ν g₀ e
+local notation "E" => fun j : ℕ => Real.exp (chartExponent ν g₀ (variationExponent ν g₀)*((j:ℝ)+1)^2)
+
+example {k : ℕ} (hk : k<6) (ne : k≠4) (u : Fin k → J) (v : Fin 6 → J) :
+    derivWithin (fun t => normalizedGram U (μ t) u v) (Icc (0:ℝ) 1) 0=0 :=
+  derivative_lower198 p hg₀ he hs hk ne u v
+
+example (K : ComplexSlots J 6) (hk : ∀ σ u,K (slotPerm σ u)=K u) (u : Fin 4 → J) :
+    (∑ v,((derivWithin (fun t => normalizedGram U (μ t) u v) (Icc (0:ℝ) 1) 0:ℝ):ℂ)*
+      ((Real.sqrt (Nat.factorial 6:ℝ):ℂ)*K v))=
+      (Real.sqrt (Nat.factorial 4:ℝ):ℂ)*
+        ((-6*(Nat.choose 6 3:ℂ)*(e:ℂ))*return197 U false (Equiv.refl _) K u) := by
+  rw [show (-6:ℂ)*(Nat.choose 6 3:ℂ)= -120 by norm_num [Nat.choose] ]
+  exact congrFun (factor198 p hg₀ he hs K hk) u
+
+example (h : e*E 5≤1/2) (K : ComplexSlots J 6) (hk : ∀ σ u,K (slotPerm σ u)=K u) :
+    ∃ z : symmetricDegrees J 5,
+      energyAppellTensor U γ K-physicalGrade p hg₀ he U K=lowerEvaluation U γ z.val ∧
+      cLength (z.val-fourth198 ((-120*(e:ℂ)) • return197 U false (Equiv.refl _) K))≤
+        e^2*(E 6+2*E 5*E 6)*cLength (factorialInput K) := by
+  obtain ⟨z,b,_,c⟩ := projection198 p hg₀ he hs h K hk
+  exact ⟨z,b,c⟩
+end
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (η : ℝ) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let K := nextLayerX V (R₀ n) (w n η) x 1
+      let Y := layerY V (R₀ n) (w n η) x 1
+      let H := action197 V 0 false Y
+      let f := energyAppellTensor V (gibbs n (m n) ν 1 (ε n)) K-
+          physicalGrade p zero_le_one (a n) V K-
+          (6*(ε n:ℂ)) • physicalGrade p zero_le_one (a n) V H
+      Real.sqrt ((∫ z,‖f z‖^2 ∂gibbs n (m n) ν 1 (ε n))/slabVolume n (m n))
+      else 0) atTop (𝓝 0) := by
+  exact r22_198 p a scale hd aspect g hg ha d hB β l η
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ ∀ᶠ n in atTop,∀ s : 3*ε n<ν^4,∀ η : ℝ,
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let K := nextLayerX V (R₀ n) (w n η) x 1
+      let Y := layerY V (R₀ n) (w n η) x 1
+      let H := action197 V 0 false Y
+      let f := energyAppellTensor V (gibbs n (m n) ν 1 (ε n)) K-
+          physicalGrade p zero_le_one (a n) V K-
+          (6*(ε n:ℂ)) • physicalGrade p zero_le_one (a n) V H
+      Real.sqrt ((∫ z,‖f z‖^2 ∂gibbs n (m n) ν 1 (ε n))/slabVolume n (m n))≤b η := by
+  exact r22_198_dom p a scale hd aspect g hg ha d hB β l
+
+end
