@@ -12839,3 +12839,47 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   physical219 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K i
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+-- Restore the signed incoming degree and ε after the ordered integral.
+example {n M l : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
+    (ε : ℝ) (P Q : RealPoly211) (K : ℕ) (H : SlotLevel n M l 0)
+    (g : ℝ → ℂ) (hn : 0<n) (cg : Continuous g) (i : ℕ) {r : ℝ} (hr : 0≤r) :
+    state214 U ε P Q K H g (i+1) r=
+      ε • ((-((2*(l+i)+4:ℕ):ℂ)) • symSlots
+        (∫ t in Icc (0:ℝ) ((n:ℝ)*r),Real.exp (-damping214 l K (i+1)*t/n) •
+          tensor214 (NormedSpace.exp (t • drift214 U ε P Q))
+            (rawRise U⁻¹ (symSlots (state214 U ε P Q K H g i (r-t/n)))))) := by
+  rw [piece_state218 U ε P Q K H g hn cg i hr,piece_integral218 U ε P Q K H g hn i hr]
+  rw [show ((-(((2*(l+i)+3:ℕ):ℝ)+1):ℝ):ℂ) = -((2*(l+i)+4:ℕ):ℂ) by push_cast; ring]
+
+-- The same size threshold controls both actual readings, uniformly in the shifts.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      ∀ r ∈ Icc (0:ℝ) B,∀ e : MarkLayout (2*(l+i)+3+3) (2*(l+i)+3+1),
+      (∃ j : Fin 2,3≤(e (.inl j)).val) → ∀ σ c,
+        let Y := piece218 W (ε n) P Q K (start214 (l:=l) y) w i
+        size193 σ W 0 e c (Y r)≤δ ∧ size193 σ W 0 e c (deriv Y r)≤δ :=
+  old_time_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+
+end

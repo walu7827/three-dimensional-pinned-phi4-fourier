@@ -10242,3 +10242,17 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.board219
 #print axioms SlabHeat3D.EulerSum.point219
 #print axioms SlabHeat3D.EulerSum.physical219
+#print axioms SlabHeat3D.EulerSum.cut218
+#print axioms SlabHeat3D.EulerSum.uniform_cut218
+#print axioms SlabHeat3D.EulerSum.square_old218
+#print axioms SlabHeat3D.EulerSum.both_old218
+#print axioms SlabHeat3D.EulerSum.mixed_point218
+#print axioms SlabHeat3D.EulerSum.size_curve218
+#print axioms SlabHeat3D.EulerSum.mixed_limit218
+#print axioms SlabHeat3D.EulerSum.old_limit218
+#print axioms SlabHeat3D.EulerSum.piece218
+#print axioms SlabHeat3D.EulerSum.piece_integral218
+#print axioms SlabHeat3D.EulerSum.piece_state218
+#print axioms SlabHeat3D.EulerSum.piece_deriv218
+#print axioms SlabHeat3D.EulerSum.old_physical218
+#print axioms SlabHeat3D.EulerSum.old_time_physical218
