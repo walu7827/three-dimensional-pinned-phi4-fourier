@@ -10299,3 +10299,77 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
   obtain ⟨β,h,_,t⟩ := r17_middle_same_only p a scale hd aspect g hg hl ha d hB
   exact ⟨β,h,t⟩
 end
+
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R17 (152) to (154), with the original momentum reversal and both
+normalizations. Only the late endpoint vanishes on each finite board. -/
+section
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
+
+example (hn : 0<n) {ℓ z δ B : ℝ} (hl : 0<ℓ) (hz : 0≤z)
+    (d : 0<δ) (hb : δ≤B) (w : Fin (n+1) → ℂ)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    let f := fun η => portPhase (η/n) (B*n)*
+      truePair ν 1 ε (testQ152 p a s (Matrix.of (totalInput V w z δ B η β l)) (B*n) (η/n)) (B*n)/
+        (slabVolume n M:ℂ)
+    Integrable f ∧ (∫ η,f η)=0 :=
+  r17_end152 p a s hn hl hz d hb w β inv l
+
+example (X : Matrix J J ℂ) {d : ℝ} (h : PairBound (hessian152 V X) d) :
+    truePair ν 1 ε (wick152 V X) 0=
+      (1/2:ℂ)*∑ o : BathPort M,faceSign o*hessian152 V X (portLeg n o) (portLeg n o) ∧
+    ‖truePair ν 1 ε (wick152 V X) 0/(slabVolume n M:ℂ)‖≤d/((n:ℝ)+1) :=
+  ⟨initial152_trace p a s X,initial152_rank p a s h⟩
+
+example (hp : 0<ε) (hn : 0<n) {T : ℝ} (ht : 0≤T) (A : ℝ → J → J → ℂ) (η : ℝ) :
+    let Q := testQ152 p a s (Matrix.of (A η)) T (η/n)
+    let E := testE152 p a s (Matrix.of (A η)) T (η/n)
+    let H := hartreePerturbation (hartreeProfile n M p zero_le_one a s)
+    let R := sourceRead (n:=n) (M:=M) ν 1 ε T (η/n)
+    sameOnly148 V ν ε T A η=
+      portPhase (η/n) T*truePair ν 1 ε Q T/(slabVolume n M:ℂ)-
+        truePair ν 1 ε Q 0/(slabVolume n M:ℂ)+(R E-(ε:ℂ)*R (H Q)) :=
+  endpoint152_balance p a s hp hn ht A η
+end
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+include scale hd aspect hg
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    let q := boardInitial152 (m:=m) p a g α δ B β l
+    (∀ᶠ n in atTop,Integrable (q n)) ∧
+      Tendsto (fun n => (ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q n η)) atTop (𝓝 0) := by
+  have v := r17_initial152 (m:=m) p a scale hd aspect g hg hl ha d hB β inv l
+  exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      Tendsto (fun j => limsup (fun n =>
+        if s : 3*ε n<ν^4 then
+          let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+          let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+            (prescribedLists p ℓ α δ B j)
+          ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap V ν (ε n))-
+            prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+              ((∫ t in Icc 0 (B*n),time148 p (a n) s (B*n) A t)+
+                ∫ η,interior152 p (a n) s (B*n) A η)‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,h,_,t⟩ := r17_middle_interior p a scale hd aspect g hg hl ha d hB
+  exact ⟨β,h,t⟩
+end

@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已按 [R17 §2](GROWING_CUMULANTS.md#r17-两条-i-腿的四次收缩)消去最后一类四次收缩。[回代 (119)](SlabHeat3D/Inner148Middle.lean#L86)后保留六阶时间积分，低次修正只剩 (152) 的同点二次项。完整 (154) 待证。②至⑥未变。
+①已按 [R17 (152)–(154)](GROWING_CUMULANTS.md#r17-同点二次项的两个端点)处理同点二次项的两个源端点。[回代 (119)](SlabHeat3D/End152Middle.lean#L84)后保留六阶时间积分，同点修正还剩 $E_2$ 和 $-\epsilon BQ$ 的真实源配对。完整 (154) 待证。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

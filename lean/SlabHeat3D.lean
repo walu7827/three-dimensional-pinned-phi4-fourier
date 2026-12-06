@@ -237,3 +237,4 @@ import SlabHeat3D.Four148Middle
 import SlabHeat3D.Quartic148Middle
 import SlabHeat3D.Cross148Middle
 import SlabHeat3D.Inner148Middle
+import SlabHeat3D.End152Middle
