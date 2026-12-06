@@ -3657,3 +3657,23 @@ $$
  \qquad(\eta,L\ \text{固定},\ L\ge0).
 $$
 在同一个尺寸阈值之后，上式左端对全部下截点 $L\ge0$ 和任意实频率 $\eta$ 一致有界。四个跨点项保留原来的 $\epsilon^2(1+L)^{-1/13}$ 界，两种同点项使用分部前的估计。取各范数后相加，未假定有序张量已对称化。下一步按 [R12 (103)](../ROUND12_TRUE_QUADRATIC.md#L50-L61) 把这些量放入真实中心化方差，仍须证明 [R14 (127)–(128)](../ROUND14_FOURTH_RETURN.md#L121-L137)。
+
+## R14 真实方差与长外段
+
+[R12 (103) 第二式](../ROUND12_TRUE_QUADRATIC.md#L50-L61)在这里要作用于 (123) 的有序物理张量 $X$。记 $\Delta$ 为真实与参考二点之差，$X:_{ij}\Delta$ 保留余下两条腿的顺序。[机器结论](SlabHeat3D/Variance44Power.lean)为
+
+$$
+ V^{-1/2}\|Q_X-\mathbb E_\mu Q_X\|_{L^2(\mu)}
+ \le C_\nu V^{-1/2}
+ \left(\|X\|_{\rm HS}+\sum_{i<j}\|X:_{ij}\Delta\|_{\rm HS}\right).
+$$
+
+对称输入的六项相同。这里直接保留六项，以便逐项调用 [(125)](SlabHeat3D/Mixed44Six.lean)。
+
+1. [带标签的子集展开](SlabHeat3D/Variance44Subsets.lean)先取两个相点的值之差。内部四点块乘常数之差，奇块由同时变号消失。[内部配对](SlabHeat3D/Variance44Internal.lean)给出六个 $\Delta$。[重排求和](SlabHeat3D/Variance44Collect.lean)并对第二个相点取真实平均，得到[中心化恒等式](SlabHeat3D/Variance44Shift.lean)。剩下真实四次 Appell 项和收缩后的真实二次 Appell 项。
+2. [跨槽 Gram 界](SlabHeat3D/Variance44Gram.lean)直接用 R21 §2 已证的整块累积量行列和，随后用 Schur 界。复系数的第一份取共轭。这里只将原有统一估计代入 (103) 所需的次数。
+3. [坐标恒等式](SlabHeat3D/Variance44Chart.lean)将两个外积分之差写回物理张量。[长外段测试](SlabHeat3D/Variance44Long.lean)逐点等于原时间积分。镜像奇性和真实平衡态的反射不变性给出零均值，故方差界控制整个 $\|\cdot\|_*$。
+4. 令 $T=Bn,\ \xi=\eta/n$。[长外段极限](SlabHeat3D/Variance44Limit.lean)代入 (125) 的张量与六个收缩界，得到 [R14 (127)](../ROUND14_FOURTH_RETURN.md#L121-L137)。固定任意 $\eta\in\mathbb R$ 和 $L\ge 0$。尺寸上极限至多 $C(1+L)^{-1/13}$，另有同时控制所有频率和截点的常数。
+5. [真实温差源](SlabHeat3D/Variance44Source.lean)始终运行至 $Bn$。由 (102)，截断误差至多是长外段范数乘 $\sqrt B$。[先取尺寸极限再放大截点](SlabHeat3D/Variance44Read.lean)，用 (124) 消去有界外段。取 $L=0$ 另得全时配对的频率一致界。
+
+[端面与归一化波包](SlabHeat3D/Variance44Physical.lean)均已实例化。至此可将 $D_{44}$ 项送入 (128) 的频率积分。完整 (128) 仍需接上其余项、原权与归一化。六阶返回另有纸面步骤。
