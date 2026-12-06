@@ -10211,3 +10211,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.input_marks215
 #print axioms SlabHeat3D.EulerSum.start_marks215
 #print axioms SlabHeat3D.EulerSum.tower_marks215
+#print axioms SlabHeat3D.EulerSum.path_marks215
+#print axioms SlabHeat3D.EulerSum.history_marks215
+#print axioms SlabHeat3D.EulerSum.leg_marks215
+#print axioms SlabHeat3D.EulerSum.slots_marks215
+#print axioms SlabHeat3D.EulerSum.start_read215
+#print axioms SlabHeat3D.EulerSum.seed_reads215
+#print axioms SlabHeat3D.EulerSum.mean217
+#print axioms SlabHeat3D.EulerSum.mean_zero217
+#print axioms SlabHeat3D.EulerSum.mean_le217
+#print axioms SlabHeat3D.EulerSum.board217
+#print axioms SlabHeat3D.EulerSum.physical217
