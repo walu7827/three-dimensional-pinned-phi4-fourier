@@ -12637,3 +12637,78 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   exact v η f hf x hx y hy K i r hr
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open Matrix
+open scoped Matrix
+variable {n M : ℕ} [NeZero M]
+local notation "I" => Site n M
+local notation "J" => SlabCoord I
+local notation "G" => Matrix J J ℝ
+local notation "Mat" => Matrix I I ℝ
+variable {k d : ℕ}
+local notation "Sh" => Fin 2 → Equiv.Perm I
+local notation "X" => ComplexSlots J k
+local notation "Y" => (Fin d → J) × I
+local notation "Row" => I → J → ℝ
+local notation "V" => slabVolume n M
+local notation "C₂" => Fin 2 → Bool
+variable {R : ℝ}
+local notation "μ" => volume.restrict (Icc (0:ℝ) R)
+variable {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "W" => hartreeEnergyRoot n M p zero_le_one a s
+variable (P Q : RealPoly211)
+local notation "F" => board211 P Q (energyDriftMatrix W)ᵀ
+local notation "A" => drift214 W ε P Q
+local notation "U" => fun t : ℝ => NormedSpace.exp (t • A)
+local notation "O" => fun t : ℝ => NormedSpace.exp ((ε^2*t) • F)
+local notation "T" => ComplexSlots J (k+1)
+local notation "L" => ComplexSlots J (k+3)
+variable {l : ℕ} (K : ℕ) (H : SlotLevel n M l 0) {g : ℝ → ℂ}
+local notation "Z₀" => state214 W ε P Q K H g
+local notation "N" => (n:ℝ)
+
+local notation "E" => Real.exp
+
+-- (216) when both marks are old. Keep the variable bound inside the time square.
+example {h B C Z : ℝ} (hr : 0<R) (hc : 0≤C) (bp : 0≤B)
+    (zp : 0≤Z) (scale : ε^2*R≤B)
+    (decay : ∀ t ∈ Icc (0:ℝ) R,positionMaximum W W⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)))
+    (outer : ∀ t ∈ Icc (0:ℝ) R,outer215 W (U t) h (t+h) Z)
+    (σ : Sh) (c : C₂) (e : MarkLayout k d)
+    {w : ℝ → ℝ} (cw : Continuous w) {x : ℝ → T} (cx : Continuous x)
+    {H : ℝ → ℝ} (hp : ∀ t ∈ Icc (0:ℝ) R,0≤H t)
+    (hi : Integrable (fun t => (w t*H t)^2) μ)
+    (q : ∀ t ∈ Icc (0:ℝ) R,∀ τ b,size193 τ W (t+h) (skipMark e) b (x t)≤H t) :
+    size193 σ W h (skipMark (skipMark (skipMark e))) c
+      (∫ t,w t • tensor214 (U t) (rawRise W⁻¹ (x t)) ∂μ)≤
+        Real.exp (B*‖F‖)^(d+3)*Z*threeCost ν C*Real.sqrt (∫ t,(w t*H t)^2 ∂μ) := by
+  exact old_time215 p a s P Q hr hc bp zp scale decay outer σ c e cw cx hp hi q
+
+-- (215) on a board with explicit input hypotheses. Check every layout and delay.
+example (hn : 0<n) {B b C Z L₀ D D₀ G₀ c : ℝ}
+    (scale : N*ε^2≤b) (hc : 0<C) (zp : 0≤Z) (dp : 0≤D) (op : ‖F‖≤L₀)
+    (decay : ∀ t ∈ Icc (0:ℝ) (B*n),positionMaximum W W⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)))
+    (outer : ∀ t ∈ Icc (0:ℝ) (B*n),∀ h,outer215 W (O t) h h Z ∧ outer215 W (U t) h (t+h) Z)
+    (cg : Continuous g) (bound : ∀ r ∈ Icc (0:ℝ) B,‖g r‖≤G₀)
+    (size : layerSize H≤D₀)
+    (seed : ∀ h : ℝ,0≤h → h≤B*n → reads215 W h H (D*delay193 h))
+    (base : max (B*(E (b*B*L₀)^(2*l+4)*(G₀*D₀)))
+      (B*(E (b*B*L₀)^(2*l+4)*(Z*(G₀*D))))≤E c)
+    (step : ∀ i : ℕ,stepCost215 l i (b*B*L₀)
+      (max (threeCost ν C*Real.sqrt (b*(B+1))) (markCost215 ν C B b Z))*
+      E (c*((i:ℝ)+1)^6)≤E (c*((i+1:ℕ)+1:ℝ)^6)) :
+    ∀ i : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤h → h≤(B-r)*n →
+      ∀ j : ℕ,∀ e : MarkLayout (2*(l+i)+4) j,∀ σ : Sh,∀ u : C₂,
+        Real.sqrt n * size193 σ W h e u (Z₀ i r) ≤
+          E (c*((i:ℝ)+1)^6)*(product215 l K i/q215 l K i)*(1+h)^(-((1:ℝ)/13)) := by
+  intro i r hr h hp win j e σ u
+  exact tower_marks215 p a s P Q K H hn scale hc zp dp op decay outer cg bound size seed base step
+    i r hr h hp win e σ u
+
+end
