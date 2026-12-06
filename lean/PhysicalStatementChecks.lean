@@ -13684,3 +13684,55 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α : ℝ} (p : 0<ν)
   physical225 p a scale hd aspect lp hb g hg u l P₀ Q₀ w cw sw ap
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+open Classical
+
+-- R24 (226), first omitted layer K+1, retaining L K in the estimate.
+example {a c ℓ δ : ℝ} {l K : ℕ} (ap : 0<a) (cp : 0<c) (lp : 0≤ℓ) (dp : δ≤1)
+    {N L : ℕ → ℝ} (np : ∀ i,0≤N i) (pos : ∀ i,0≤L i)
+    (step : (∀ i,let d := a+damping214 l K (i+1)
+           let j := ((2*(l+(i+1))+4:ℕ):ℝ)
+           L (i+1)≤L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d)) (sm : Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)) :
+    (∑' h,let i := h+(K+1)
+          (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)≤
+      tailCost226 l ℓ c*Real.sqrt (((K:ℝ)+1)*L K) :=
+  tail226 ap cp lp dp np pos step sm
+
+-- One bound on the complete (222) cost before choosing K or the subsequence.
+example {a c ℓ U V : ℝ} (l : ℕ) (lp : 0≤ℓ) (cp : 0<c) (large : 40*c+1<a)
+    (up : 0≤U) (vp : 0≤V) :
+    ∃ C : ℝ,0≤C ∧ ∀ (K : ℕ) (δ : ℝ),0≤δ → δ≤1/((K:ℝ)+1)^2 →
+      ∀ N L : ℕ → ℝ,(∀ i,0≤N i ∧ 0≤L i) → (N 0≤U ∧ L 0≤V) →
+        (∀ i,let d := a+damping214 l K (i+1)
+           let j := ((2*(l+(i+1))+4:ℕ):ℝ)
+           L (i+1)≤L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d) → Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) →
+        (∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)≤C*(1/((K:ℝ)+1)^2) :=
+  cost226 l lp cp large up vp
+
+-- R24 (211) with the actual source, time B*n, frequency η/n and full D action.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (lp : 0<ℓ) (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (η : ℝ) :
+    ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let U := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ f,f=faceHessian U (η/n) ∨ f=productInput U (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 U B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 U B (η/n) (halfSlots f) l →
+        ‖sourceRead ν 1 (ε n) (B*n) (η/n)
+          (physicalGrade p zero_le_one (a n) U (symSlots x))‖<t ∧
+        ‖sourceRead ν 1 (ε n) (B*n) (η/n)
+          (physicalGrade p zero_le_one (a n) U (symSlots (slots203 x (D206 ν))))‖<t :=
+  physical211 p a scale hd aspect lp hb g hg u l η
+
+end

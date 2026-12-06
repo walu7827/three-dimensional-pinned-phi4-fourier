@@ -377,4 +377,17 @@ $$
  L_i\le\frac{L_{i-1}}{1+(a+s_i)/(2c j(i))},\qquad
  N_i^2\le\frac{2L_{i-1}}{a+s_i}.
 $$
-同一结论保留 (222) 的原读数上极限及其可求和界。仍须按[原文前段乘积和 (226)](../ROUND24_DRESSED.md#L231-L246) 证明总费用随 $K$ 消失。逐个固定 $K$ 的可求和性只允许在该 $K$ 下求和。
+同一结论保留 (222) 的原读数上极限及其可求和界。逐个固定 $K$ 的可求和性只允许在该 $K$ 下求和。下面给出撤去 $K$ 所需的一致界。
+
+## R24 撤去截层与恢复源配对
+
+按 [§7 从 (225) 到 (226)](../ROUND24_DRESSED.md#L231-L246)，固定 $a>40c+1$。原层编号从一开始，Lean 的参数 $l$ 从零开始，故第 $i$ 个相对层的次数为 $2(l+i)+4$。
+
+1. **前段乘积。** 写 $A=a/(4c)$、$t=i+1$、$d=l+2$。[对数估计](SlabHeat3D/Decay226Log.lean#L18)只取原展开中所需的一侧，
+   $$10\log((t+1)/t)\le\log(1+A/(t+d))+A(d+A)/t^2.$$
+   平方余项可求和。[乘回 (225)](SlabHeat3D/Decay226Product.lean#L18) 得 $L_i(1+i)^{10}\le D$，对所有 $i\le K$ 成立。第二条递推给出 $N_{i+1}\le C/(1+i)^5$（$i<K$）。连同统一的 $N_0$ 界，[前段费用](SlabHeat3D/Decay226Prefix.lean#L18)至多 $C\delta$。
+2. **后段尾和。** [迭代阻尼](SlabHeat3D/Decay226Damped.lean#L36)保留 $\sqrt{L_K}$ 和逐层指数。对 $K+h$ 层（$h\ge1$），先以 $C\sqrt{s_{K+h}L_{K+h-1}}$ 控制该项，再从次数中提出 $\sqrt{K+1}$。余下的几何因子与 $\sqrt{1+h}$ 由 §6 同一可求和指数控制。[式 (226)](SlabHeat3D/Decay226Tail.lean#L45)因此给出从 $K+1$ 起的全尾界 $C\sqrt{(K+1)L_K}$。
+3. **撤去截层。** 取 $\delta\le(K+1)^{-2}$，[两段相加](SlabHeat3D/Decay226Cost.lean#L19)至多 $C/(K+1)^2$。常数与 $K$、辅助周期多项式和子列无关。用 (221) 的有限截断给出[最终有界性](SlabHeat3D/Decay226Bound.lean#L23)，从而可使用实数上极限。固定 $a,B$，保留 $e^{aB}$。即使各层极限量随 $K$ 改变，(222) 左侧仍为同一读数。[令 $K\to\infty$](SlabHeat3D/Decay226Physical.lean#L24)得到原光滑测试读数趋零。
+4. **恢复 [(211)](../ROUND24_DRESSED.md#L19-L25)。** 若任意大的板上仍有超出精度的输入，[逐板选出](SlabHeat3D/Decay226Select.lean#L15)即与上一步矛盾。用 [§2 时间和 §1 输入逼近的误差界](SlabHeat3D/Clock211Physical.lean#L24)撤去精度。[真实配对](SlabHeat3D/Decay226Source.lean#L26)取时间 $Bn$、频率 $\eta/n$，同时覆盖端面与乘积输入、末段三角权与纯相位、原张量与真实 $D_{[j_l]}$ 逐腿作用之和。每个固定层、固定 $\eta$ 有共同尺寸起点，未得对频率一致的趋零。
+
+[§8](../ROUND24_DRESSED.md#L248-L259) 调用 (211) 时还要带回系数和时钟权，用频率支配通过积分。原中窗左端与这里的逼近精度各自独立。(227) 尚未在 Lean 中得到。
