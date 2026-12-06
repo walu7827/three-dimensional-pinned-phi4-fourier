@@ -8857,3 +8857,72 @@ example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η : ℝ) :
   obtain ⟨K,_,h,_⟩ := fixed44_face hν a scale hb hl hm η
   exact ⟨domination44 ν B K,h⟩
 end
+
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
+open scoped Matrix Topology SchwartzMap
+set_option maxHeartbeats 3200000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
+local notation "H" => referenceGibbs U
+local notation "V" => slabVolume n M
+
+
+-- The seam is charged in the normalized rectangular HS norm.
+example (r : ℕ) {K : ℝ} (hk : 0≤K) {A : S → J → ℂ} (h : ReturnFrame A K) :
+    (Real.sqrt V)⁻¹*rowHS (A-cut44 r A)≤
+      Real.sqrt (2*r*(1/((n:ℝ)+1)+2/(M:ℝ))*K^2) :=
+  cut44_gap hk h r
+
+example (d : Pattern44) {r : ℕ} (u : ∀ j,radius44 (d.step j)≤r)
+    (s : Bool) (i : S) (h : (d.graph r s).weight () i≠0) (j : Fin 4) :
+    lift44 (i+wrapStep n M (d.step j))=lift44 i+d.step j :=
+  d.actual u s i h j
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+    {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
+local notation "Iₙ" => fun n => Site n (m n)
+local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
+local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+
+
+-- The diagram list, shifts and bound precede the size threshold. The
+-- whole real-source read uses Bn while the test is evaluated at t.
+example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η t : ℝ) (ht : 0≤t)
+    (δ : ℝ) (hd : 0<δ) :
+    ∃ (ι : Type) (_ : Fintype ι) (u : ι → Pattern44) (r : ℕ) (K : ℝ),
+      PatternFamily44 u r K ∧ ∀ᶠ n in atTop,∃ s : 3*e n<ν^4,
+        let Z := localSum44 u r (W n s)
+        (∀ x,Z (slabReflection x)= -Z x) ∧
+        ‖sourceRead ν 1 (e n) (B*n) (η/n) (output44 (W n s) (faceHessian (W n s) (η/n)) t)-
+          sourceRead ν 1 (e n) (B*n) (η/n) Z‖<δ := by
+  obtain ⟨ι,k,u,r,K,b,w⟩ := local44_face hν a scale hb hl hm η t ht δ hd
+  refine ⟨ι,k,u,r,K,b,?_⟩
+  filter_upwards [w] with n g
+  obtain ⟨s,o,_,_,h⟩ := g
+  exact ⟨s,o,h⟩
+
+example (hb : 0≤B) {D : ℝ} (hd : 0≤D)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    (η : ℝ) :
+    LocalApprox44 (m:=m) hν a B η (fun n rootMatrix => Matrix.of
+      (bulkHessian rootMatrix (packetHessian (wrappedWindow g n) f) B (η/n))) :=
+  local44_packet hν a scale hb hd aspect g hg f hf η
+
+-- Conditional on the remaining square estimate, the outer cutoff L
+-- is fixed independently of the original terminal time Bn.
+example (hb : 0<B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop)
+    (mean : ∀ {ι : Type} [Fintype ι] (u : ι → Pattern44) (r : ℕ) (K : ℝ),
+      PatternFamily44 u r K → ∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ (s : 3*e n<ν^4) (R : ℝ),
+        1≤R → R≤B*n → slabPower (referenceGibbs (W n s))
+          (harmonicMean (W n s) R (localSum44 u r (W n s)))≤D/R)
+    (η L : ℝ) :
+    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n<ν^4 then
+      portPhase (η/n) t*sourceRead ν 1 (e n) (B*n) (η/n)
+        (output44 (W n s) (faceHessian (W n s) (η/n)) t) else 0) atTop (𝓝 0) :=
+  face44_window_of_mean hν a scale hb hl hm mean η L
+end

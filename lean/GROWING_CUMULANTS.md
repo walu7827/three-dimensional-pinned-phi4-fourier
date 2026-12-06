@@ -3422,3 +3422,30 @@ $$
 [物理行](SlabHeat3D/Return44Covariance.lean)从两时协方差 $X(t)$ 和正向能量坐标矩阵 $D$ 恢复 $E(t)=X(t)D^2$。$Q$ 取 $X(0)$ 的位置行，末条输入行取 $A D E(t)$ 的动量行。[R9 的固定时间近似](SlabHeat3D/Return44Finite.lean)、[端面 (51) 和体内 (113) 的 Fejér 近似](SlabHeat3D/Return44Polynomials.lean)经[行选择与乘积](SlabHeat3D/Return44ShiftRows.lean)给出固定平移。算子界先于容差选定。尺寸门槛可依赖已选多项式。体内测试使用纸面规定的镜像奇性，由[板测试对称性](SlabHeat3D/ParitySymbols.lean)给出。对 Hartree 小量范围外的有限前缀，证明仅在辅助序列上补零，再把结论逐板移回原序列。
 
 (124) 仍缺固定平移项本身的消去。须展开共同基点的偏移，控制跨周期接缝的行，再用 (121) 的固定偏移和混合分量估计。原文对一阶导数调用 [R10 (83)](SlabHeat3D/BackwardDecay.lean)，二阶导数还需按 [R14 第 2 节](../ROUND14_FOURTH_RETURN.md#L55-L57) 用节点 $0,\ldots,26$ 验证可积衰减。随后用支配收敛处理固定外段。长外段的 (125)–(127)、频率合并 (128) 和六次返回仍待证。
+
+## R14 固定偏移和周期接缝
+
+对应 [R14 (123) 后至 (124)](../ROUND14_FOURTH_RETURN.md#L76-L82)。本次只取固定频率 $\eta$、固定外时刻 $s$，源仍取 $T=Bn$ 和 $\xi=\eta/n$。
+
+**共同基点。** [两边的展开](SlabHeat3D/Return44Offsets.lean)先将 $h$ 中的同一收缩列求和，再要求 $p,h$ 在有限板上指向同一个 $l$。所有模周期重合的项都保留。对两个剩余开放行分别展开位置、动量列。[合并后](SlabHeat3D/Return44Expand.lean)每项以 $i$ 为基点，前两腿同取 $l=i+d$ 的位置，后两腿分别在 $i+d_y,i+d_z$，分量各自固定。三条平移行的标量乘积成为顶点权。有限列表含全部有序标签。
+
+**接缝费用。** 在所选列表中取所有偏移各坐标绝对值的最大值 $r$。从每个方向的两端各去掉至多 $r$ 层。记保留基点的行投影为 $P_r$，行算子界为 $K$。[计数与整数偏移](SlabHeat3D/Return44Seam.lean)和[矩阵估计](SlabHeat3D/Return44Cut.lean)给出
+
+$$
+ \frac{\|(1-P_r)A\|_{\rm HS}^2}{V}
+ \le K^2\,2r\left(\frac1{n+1}+\frac2M\right),
+ \qquad \|P_r A\|_{\rm op}\le K .
+$$
+
+在 (123) 的四条输入行上使用同一个投影，协方差近似行保持原样。求和中同一个基点的指示函数相乘仍是该指示函数。于是删行只计入一次行逼近预算。先把容差的一半给平移矩阵，固定 $r$ 后让上式的平方根小于另一半。[代回原误差](SlabHeat3D/Return44LocalError.lean)仍可沿用展开前的算子界和 (120) 的 $O(\epsilon)$ 费用。
+
+**镜像和原输入。** [单顶点图](SlabHeat3D/Return44LocalGraph.lean)各开放列由平移和分量选择给出，算子范数至多一。保留行的实际整数差逐坐标等于指定偏移。反射副本对四列共同作用。[完整图和](SlabHeat3D/Return44LocalSum.lean)取两侧系数 $3/2,-3/2$，因此只对总和使用奇性。[端面和体内两类输入](SlabHeat3D/Return44LocalInputs.lean)的谐均方、真实均方、源读数误差均可任意小。固定列表的图界可依赖容差。
+
+**尚缺的原式。** 对上述图和 $Z$，仍须按 [R14 (121)](../ROUND14_FOURTH_RETURN.md#L42-L57) 证明
+
+$$
+ V^{-1}\left\|\frac1R\int_0^R P_t^H Z\,dt\right\|_{L^2(H)}^2
+ \le D/R,\qquad 1\le R\le Bn .
+$$
+
+[Mean44](SlabHeat3D/Return44LocalMean.lean)逐字保留这项依赖，$D$ 可依赖已固定的图族。给定该界，已有的短平均归约允许先令尺寸增长，再令 $R$ 增长，最后缩小逼近误差。原输入的支配与近似列表无关，故无需随外时刻可测地选择列表。[固定区间积分](SlabHeat3D/Return44FixedWindow.lean)已与截断的原四次投影精确对应，并在该前提下对两类输入得到 (124)。混合协方差的衰减及其在未对称张量中的使用仍待证。长外段另需 (125)–(127)。
