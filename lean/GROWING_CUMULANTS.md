@@ -3939,3 +3939,34 @@ $$
 这里 Wick 中心取谐参考律，源配对仍取真实 Gibbs 律。由 (152)，[整块行矩阵](SlabHeat3D/Force152Frame.lean#L31)有 $C\epsilon^2 T$ 的算子界，且满足镜像奇性。沿允许序列此界一致有界。复用三条同点位置腿的图估计 (120)–(121)，[固定频率趋零并有一致支配](SlabHeat3D/Force152Limit.lean#L27)。
 
 **回到原式。** [端面与波包合并](SlabHeat3D/Error152Total.lean#L89)对两项分别给出可积性和趋零，保留 $n/(n+1)$。乘有界的 $\epsilon^2(n+1)$ 后仍趋零。[中窗定理](SlabHeat3D/Force152Middle.lean#L88)先取尺寸上极限再撤去列表，保留六阶时间积分。剩余低次项为 $-\epsilon[(BQ)_2,S_\eta]$，其中谐二次式的同点系数为 $-3d_l$，[定义](SlabHeat3D/ForceDiagonal.lean)是 $d_l=\mu_H(q_l\partial_{p_l}Q)$。仍须用谐动量分部和伴随恒等式把它接到 (151) 的生成元小量，再做原权积分。
+
+
+## R17 真实源的带号修正消失
+
+**原式与范围。** [R17 (154)](../ROUND17_RIGHT_SOURCE.md#L108-L120)在 [R21 (190)](../ROUND21_MACRO_DENSITY.md#L137-L146) 中先用于完整时间段 $[0,T]$，其中 $T=Bn$。固定规定列表，端面密度、波包系数和 $n/N$ 已含在输入中，$N=n+1$。以下估计保留原尺寸、原 Gibbs 源和 $\xi=\eta/n$。
+
+**对角系数。** 谐动量分部把 $d_l=\mu_H(q_l\partial_{p_l}Q)$ 读成 $\mu_H(q_lp_l Q)$。在能量坐标中，[动量行收缩](SlabHeat3D/ForceDiagonalRead.lean#L56)与[位置行的漂移符号](SlabHeat3D/PositionDriftSign.lean#L47)给出同一恒等式。两条位置腿分别贡献 $-d_l$，即
+$$
+ \mu_H\bigl(:q_l^2:_H L_H Q\bigr)=-2d_l.
+$$
+[逐点等式](SlabHeat3D/Low152Adjoint.lean#L21)在系数矩阵上实现这一配对。用物理板体积 $V$ 归一化，令 $X$ 为镜像奇部 $Q$ 的有序物理系数矩阵，$\mathcal L X$ 对应 $L_H Q$。取对角再用[两次坐标变换的算子界](SlabHeat3D/Low152Size.lean#L35)，得到
+$$
+ \left(V^{-1}\sum_l |d_l|^2\right)^{1/2}
+ \le (1+1/\nu)^4 V^{-1/2}\|\mathcal L X\|_{\rm HS}.
+$$
+对称化的因子二由伴随等式中的二抵消。
+
+**真实源和原权。** 二次 Wick 部分的系数为 $-3d_l$。谐中心和真实中心的差是常数，对源的读数为零。[真实平方协方差的行列和界](SlabHeat3D/Low152Power.lean#L23)让源估计保留上述均方根。由 [六个标签对合并后的 (151)](SlabHeat3D/Parts152Physical.lean)，固定 $\eta$ 时
+$$
+ \epsilon V^{-1/2}\|\mathcal L X\|_{\rm HS}
+ = (n\epsilon^2)\frac{V^{-1/2}\|\mathcal L X\|_{\rm HS}}{\epsilon n}\longrightarrow0 .
+$$
+[频率支配](SlabHeat3D/Low152Bound.lean)另用 $\epsilon\|\operatorname{mat}Q\|_{\rm op}$，通过线性把[端面密度和每个波包的可积权](SlabHeat3D/Low152Weights.lean#L65)保留下来。常数可以依赖固定列表。[支配收敛](SlabHeat3D/Low152Limit.lean#L42)只用最终可积性。
+
+**带号积分。** [合并 (148) 各项](SlabHeat3D/Right154Split.lean#L45)后，[同点项](SlabHeat3D/Right154Limit.lean#L23)按末端减初端、加 $E_2$、减 $\epsilon BQ$ 回代。由原时间频率换序可知整个修正最终可积，减去已处理的各项就得到剩余二次项的可积性。[中窗定理](SlabHeat3D/Right154Middle.lean#L37)在同一个存在量词下给出规定列表所需的 (154)、六阶时间积分可积性及
+$$
+ \lim_{m\to\infty}\limsup_n
+ \left|L_{\rm mid}-\langle\bar J_0-\bar J_1\rangle_{\rm win}
+ -\epsilon^2N\int_0^T j_{m,n}(t)\,dt\right|=0.
+$$
+这里 $j_{m,n}$ 仍是微观时间上的真实六阶读数。下一步要按 (188) 换成宏观长段密度，控制短段误差。宏观带号积分本身趋零还需要 R22–24。
