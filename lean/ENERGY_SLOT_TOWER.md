@@ -318,4 +318,17 @@ $\sqrt{j(i)}\exp(\rho^h-\sum_{r<h}\rho^r)$。因 $\rho=7/5$，指数恰为 $(5-3
 $$
  \left|\mathcal F_{j_l}(wH)+\sum_{i<J}\mathcal F(S_i-D_{i+1})\right|\le t .
 $$
-这一步对两族实际输入、两种末权、可选的 $P_0$ 作用和频率一致。每个保留层都有下一层下降项，正好可用 (220) 第二式。推到 [(222)](../ROUND24_DRESSED.md#L182-L197) 还须取共同子列，并用 (173) 和 (212) 给出层号无关的极限常数。上面的粗界依赖固定辅助参数，只用于允许截断。
+这一步对两族实际输入、两种末权、可选的 $P_0$ 作用和频率一致。每个保留层都有下一层下降项，正好可用 (220) 第二式。下节用 (173) 和 (212) 控制保留层。上面的粗界依赖固定辅助参数，只用于允许截断。
+
+## R24 共同子列与上极限
+
+[R24 §6 (222)](../ROUND24_DRESSED.md#L182-L197) 的 [Lean 结论](SlabHeat3D/Limit222Physical.lean#L25) 对任意[实际输入序列](SlabHeat3D/Limit222Input.lean#L32)成立。频率、两族输入、末权和是否作用输入多项式都可随板变化。固定 $K$ 和满足周期算子误差 $\delta$ 的辅助多项式。对每个 $\delta>0$，[周期逼近](SlabHeat3D/Poly211Grid.lean#L96)已给出这种多项式。为使序列在所有尺寸有定义，根矩阵在小量条件尚未成立的有限前段可填零。所有读数估计只用最终成立的原条件。
+
+1. [加权积分](SlabHeat3D/Limit222Energy.lean#L25)同时含 $Z_i$ 和实际时间导数 $Z'_i$。损失中保留 $\ell$、单腿损失和原阶乘内积。原文的 $a$ 在代码中写作 $\alpha$。由 (212) 与 (173) 的上界，配合权重比较，[读数界](SlabHeat3D/Limit222Clock.lean#L31)可取 $C_B=\sqrt{2(2+2B^2)}$，另乘 $e^{aB}$。小量条件的尺寸起点仍依赖层号。
+2. [逐层代入](SlabHeat3D/Limit222Row.lean#L34) (220) 第二式时恢复阻尼。周期误差对 $j(i)=2(l+i)+4$ 条腿付 $\ell\delta j(i)$。在 (221) 保留 $i<J$ 和对应的下一层下降，[有限和](SlabHeat3D/Limit222Finite.lean#L35)的误差可任意小，先定足够大的 $J$ 再增大尺寸。
+3. [固定层界](SlabHeat3D/Limit222Bounds.lean#L22)来自 (215) 及导数式，乘费用后用于范数的控制列[可求和](SlabHeat3D/Limit222Summable.lean#L23)。先取实现上极限的子列，再为所有层的范数和损失[同时抽取](SlabHeat3D/Limit222Extract.lean#L27)。沿这条子列先取有限和极限，再[撤截断](SlabHeat3D/Limit222Series.lean#L15)，得到
+$$
+ \limsup_n |\mathcal F_{j_l}(wH)|
+ \le C_B e^{aB}\sum_{i\ge0}(s_i+\ell\delta j(i))N_i.
+$$
+这里 $N_i^2,L_i$ 是同一子列上两项积分的极限。依赖 $K,P$ 的粗界只用于取极限和可求和性。要让右边趋零，还须由 [(223)–(226)](../ROUND24_DRESSED.md#L199-L246) 在同一组 $N_i,L_i$ 上得到准确传递和撤参数估计。
