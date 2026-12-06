@@ -4209,3 +4209,26 @@ $$
 **真实跨槽分拆。** 设输出次数 $k$ 不超过输入次数 $l'$。若每个跨槽块最多含一条输入腿，则每块恰含一条输入腿，共有 $l'$ 块。每块又至少需要一条输出腿，故 $k=l'$ 且全为二点块。这个[计数](SlabHeat3D/Sep194Blocks.lean#L29)也覆盖所有低次。由此在[真实物理坐标的 Appell Gram](SlabHeat3D/Sep194Split.lean#L23)中精确分出全二点配对之和。其余分拆各有一块可指定两条不同输入腿，每个分拆只计一次。
 
 **尚缺的估计。** 全二点部分还要识别单个静态协方差差并控制多次替换。其余块扣除一阶后，要用 (58) 的四点两次变分和 (147) 控制按相对位移求和的二阶系数，才能把上述读取小量传到 Gram 算子。正交投影、求导腿及其余梯度配对仍待完成。最后应按原式抵消不同腿上的协方差作用，留下 $-\sum_h(D_* C^T)_h$。本轮没有证明完整 (194)。
+
+## R22 全二点配对与求导腿
+
+[R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 将 (175) 的梯度配对减去同阶 Gram 作用于谐漂移的项。本节只计算这两处的全二点部分。记 $K=V_l$，$\Sigma$ 为真实 Gibbs 能量坐标二阶矩，$\Delta=\Sigma-I$。由符号对称性一阶矩为零。把 R10 (84) 的双线性界作用到整个向量，得到
+$\|\Delta\|\le r=C_\nu\epsilon^2$。
+[能量坐标的 $D_*$](SlabHeat3D/Pair194Cov.lean#L55) 满足 $\Delta=\epsilon^2D_*$ 和 $\|D_*\|\le C_\nu$。在 $\epsilon=0$ 时取零，等式由同一界保证。
+
+**跨槽分拆和归一化。** [真实 Appell Gram](SlabHeat3D/Pair194Energy.lean#L33) 精确分为全二点项和含两条输入腿的块所对应的其余分拆。每个二点块连接两侧各一个标号。[按标号与置换一一对应](SlabHeat3D/Pair194Bijection.lean#L55)，即便两个格点坐标相同也保留各自的标号。对称输入上换元，所有置换贡献相同。[除以 $j!$](SlabHeat3D/Pair194Energy.lean#L78) 后全二点算子为 $P=\Sigma^{\otimes j}$。
+
+对腿集 $T$，令 $P_T$ 只在 $T$ 上用 $\Sigma$，其余腿用单位阵。[增加一条腿](SlabHeat3D/Pair194Product.lean#L50)给出 $P_{T\cup\{h\}}=(I+\Delta_h)P_T$。用单腿矩阵的算子界一起控制一次差和扣除全部单边替换后的差。[当 $r\le1$](SlabHeat3D/Pair194Estimate.lean#L22)，两者作用于任意 $K$ 的范数分别至多 $3^{|T|}r\|K\|$ 和 $3^{|T|}r^2\|K\|$。因此同阶 Gram 的全二点部分给出 $K+\epsilon^2\sum_h(D_*)_hK$，余项为固定层四阶。
+
+**求导腿和符号。** 记 $H_h=(C^T)_hK$，$P_{\hat h}$ 为略去第 $h$ 条腿的乘积。先固定这条腿，余下标号上的切片仍对称。[在余下的配对中除以 $(j-1)!$](SlabHeat3D/Pair194Slice.lean#L40) 得到 $P_{\hat h}H_h$。于是
+$$
+\sum_h P_{\hat h}H_h-P\sum_h H_h
+=-\sum_h\Delta_h P_{\hat h}H_h
+=-\epsilon^2\sum_h(D_* C^T)_h K
+ -\sum_h\Delta_h(P_{\hat h}-I)H_h.
+$$
+[同腿矩阵乘法](SlabHeat3D/Pair194Single.lean#L30)保持顺序。[精确相减及误差界](SlabHeat3D/Pair194Cancel.lean#L35)保留全部多边项。最后一项含至少两次替换。
+
+**代回原层。** 对每个固定层及原测试列表，[两处余项](SlabHeat3D/Pair194Physical.lean#L26)的 $|\cdot|_V$ 范数在充分大尺寸同时至多 $\epsilon^4 b_l(\eta)$，其中 $b_l\ge0$ 可积。这里沿用 (191) 与 (193) 的频率支配，$r\le1$ 沿原尺寸序列最终成立。该估计足以在 (199) 中处理这部分的二阶精度。
+
+**尚缺的接合。** 其余跨槽分拆扣除一阶后仍需按 (58)、(147) 控制相对位移及尾部。还须估计低次正交投影与梯度交叉项，把归一化切片接回完整分部配对，再使用真实逆 Gram。只对全二点项的相减不能关闭 (194)。

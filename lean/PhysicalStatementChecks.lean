@@ -11373,3 +11373,75 @@ example {e : ℝ} (he : 0≤e) (hs : 3*e<ν^4) (le : k≤l) (x : Fin k → J) (y
   split194 p he hs le x y
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let V := W n s
+        let μ := gibbs n (m n) ν 1 (ε n)
+        let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
+        let Z := ((ε n)^2)⁻¹ • (cov194 V μ-1)
+        layerSize (pairAction194 V μ K-K-(ε n:ℂ)^2 • (∑ h,leg194 Z h K))≤ε n^4*b η ∧
+        layerSize ((∑ h,slicedPair194 V μ h K)-pairAction194 V μ (harmonicAction V K)-
+          (ε n:ℂ)^2 • (-(∑ h,leg194 (Z*(energyDriftMatrix V)ᵀ) h K)))≤ε n^4*b η :=
+  physical_pair194 p a scale hd aspect g hg ha d hB β l j
+
+open Classical
+variable {n M k : ℕ} [NeZero M] {e : ℝ} (he : 0≤e) (hs : 3*e<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one he hs
+local notation "μ₀" => gibbs n M ν 1 e
+
+example (x y : Fin k → J) :
+    let S := crossingPartitions (leftLabels (Fin k) (Fin k)) Finset.univ
+    let f := fun q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin k)) =>
+      ∏ b ∈ q.parts,jointCumulant μ₀ (fun i z => energyChart U z (Sum.elim x y i)) b
+    (∫ z,energyAppell U μ₀ x z*energyAppell U μ₀ y z ∂μ₀)=
+      (∑ q ∈ S with (∀ b ∈ q.parts,b.card=2),f q)+
+      ∑ q ∈ S with (∃ b ∈ q.parts,∃ i j : Fin k,i≠j ∧ Sum.inr i ∈ b ∧ Sum.inr j ∈ b),f q :=
+  by
+    intro S f
+    refine (energy_split194 p he hs x y).trans (congrArg₂ (· + ·) rfl ?_)
+    unfold otherGram194
+    refine Finset.sum_congr ?_ (fun _ _ => rfl)
+    ext q
+    simp only [Finset.mem_filter,twoInputs194,S]
+
+example {K : ComplexSlots J k} (hk : ∀ σ y,K (slotPerm σ y)=K y) (x : Fin k → J) :
+    (k.factorial:ℂ)⁻¹ * (∑ y,(pairGram194 U μ₀ x y:ℂ)*K y)=
+      ∑ y,((∏ i,∫ z,energyChart U z (x i)*energyChart U z (y i) ∂μ₀ : ℝ):ℂ)*K y :=
+  normalized194 p he U hk x
+
+example : e^2 • star194 U ν e=cov194 U μ₀-1 ∧ ‖star194 U ν e‖≤forceGapCost ν :=
+  ⟨scale194 p he hs,star_norm194 p he hs⟩
+
+example (h : Fin (k+1)) {K : ComplexSlots J (k+1)} (hk : ∀ σ y,K (slotPerm σ y)=K y)
+    (x : Fin (k+1) → J) :
+    (k.factorial:ℂ)⁻¹ * (∑ y,(pairGram194 U μ₀ (x ∘ h.succAbove) y:ℂ)*
+      driftLeg U h K (insertLeg h (x h) y))=
+      partial194 (cov194 U μ₀-1) (Finset.univ.erase h) (driftLeg U h K) x :=
+  congrFun (omitted194 p he hs h hk) x
+
+end
