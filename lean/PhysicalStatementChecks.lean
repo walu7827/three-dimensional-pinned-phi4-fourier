@@ -12031,3 +12031,58 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   exact t
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset Filter MeasureTheory Set PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+
+-- R23 (205), open to periodic. Keep both time endpoints and the adjoint.
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η : ℝ) {r : ℝ} (hr : 0<r) :
+    ∀ᶠ T : ℝ in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ h : Fin (layerPred j+3),
+      let A := W n s
+      let x := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
+      let O := (6:ℝ) • kernel197 A 0 false-
+        (6:ℝ) • (∫ t in Icc (0:ℝ) ((B+1)*n),kernel197 A t true*(propMatrix192 A t)ᵀ)
+      let P := (6:ℝ) • (periodicKernel205 (n:=n) (M:=m n) ν 0 false)-
+        (6:ℝ) • (∫ t in Icc (0:ℝ) T,periodicKernel205 ν t true*bareRotation ν t)
+      layerSize (leg194 (O-P) h x)<r :=
+  r23_205_periodic_total p a scale hd aspect g hg ha d hB β l j η hr
+
+-- The finite Fourier coefficient has one volume denominator inside
+-- each factor of the cube. The outer displacement sum has none.
+include p in
+example {n M : ℕ} [NeZero M] (T : ℝ) (v : SlabCoord (Site n M) → ℂ)
+    (k : SlabGrid n M) (i : Bool) :
+    let h := fun t : ℝ => ∑ z : Site n M,slabChar k (-z)*
+      ((∑ q : SlabGrid n M,slabChar q z*
+        ((Real.cos (t*bareFrequency ν (gridPoint 0 q)):ℂ)/
+          (bareFrequency ν (gridPoint 0 q):ℂ)^2))/(slabVolume n M:ℂ))^3
+    gridPair (complexStiffness (periodicCut205 ν T) *ᵥ v) k i=
+      if i then -6*(∫ t in Icc (0:ℝ) T,h t*
+        (∑ j,bareFlowSymbol ν t (gridPoint 0 k) true j*gridPair v k j))
+      else 6*(bareFrequency ν (gridPoint 0 k):ℂ)⁻¹*(h 0*gridPair v k true) := by
+  have e (t : ℝ) (q : SlabGrid n M) : link205 ν t (gridPoint 0 q)=
+      (Real.cos (t*bareFrequency ν (gridPoint 0 q)):ℂ)/(bareFrequency ν (gridPoint 0 q):ℂ)^2 :=
+    link_cos205 p t (gridPoint 0 q).2
+  simpa only [gridCube205,bareGridLine,e] using grid_cut205 p T v k i
+
+end
