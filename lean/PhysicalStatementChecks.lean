@@ -10870,3 +10870,53 @@ example (ht : 0≤t) (hd : 0<δ) :
   rw [add_div,mul_div_assoc] at v
   exact v
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix ComplexConjugate Topology Interval SchwartzMap FourierTransform
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+
+example {t ρ : ℝ} (ht : 0≤t) (hr : 0<ρ) :
+    ∃ K : ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4)
+      {k : ℕ} (e : MarkLayout (k+3) (k+1)) (r : Fin 2),
+      (e (.inl r)).val<3 → 3≤(e (.inl (r.succAbove 0))).val →
+      ∀ (u : RelativeStep) (c : Fin 2 → Bool) (X : ComplexSlots (SlabCoord (Site n M)) (k+1))
+        (H : ℝ),0≤H →
+        let V := hartreeEnergyRoot n M p zero_le_one a s
+        (∀ d (f : MarkLayout (k+1) d) sh b,size193 sh V 0 f b X≤H) →
+        cLength (offset193 u V 0 e c (propagateSlots V t (rawRise V⁻¹ X))) /
+          Real.sqrt (slabVolume n M)≤K*H+ρ*layerSize X := by
+  obtain ⟨K,_,v⟩ := reduce192 p ht hr
+  refine ⟨K,?_⟩
+  intro n M _ ε a s k e r hn ho u c X H hp V b
+  exact (offset193_le u V 0 e c _).trans
+    (v n M a s e ⟨r,hn,ho⟩ (rows193 n M u) c X H hp b)
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η : ℝ) (t : Path191 (j+1)) (e : MarkLayout (layerPred j+3) (layerPred j+1))
+    (hj : 0<j) (old : ∃ r : Fin 2,3≤(e (.inl r)).val) (c : Fin 2 → Bool) (u : RelativeStep) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let x := halfSlots (totalInput (W n s) (wrappedWindow g n) (α*ε n^2) δ B η β l)
+      let y := v191 (W n s) B (η/n) x (j+1) t
+      Real.sqrt n*(cLength (fun z : (Fin (layerPred j+1) → SlabCoord (Site n (m n))) × Site n (m n) =>
+        if ((z.2+wrapStep n (m n) u).1.val:ℤ)-z.2.1.val=u.1 then
+          read193 (rows193 n (m n) u) (W n s) 0 e c y z else 0)/Real.sqrt (slabVolume n (m n)))
+      else 0) atTop (𝓝 0) := by
+  exact r22_192 p a scale hd aspect g hg ha d hB β l j η t e hj old c u
+end
