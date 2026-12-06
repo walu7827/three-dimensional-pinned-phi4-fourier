@@ -4324,3 +4324,16 @@ $$
 4. **代回 (199) 前的积分。** $Y_l=n^{l/2}V_l$，故原系数下的读取恰为 (196) 左端乘 $(\epsilon\sqrt n)^{l-1}$。[等式](SlabHeat3D/Near196Scale.lean#L35)不除以耦合常数。这个因子对固定层有界。用 (119) 的时间匹配验证原频率函数可积，再用支配收敛得到[带号积分趋零](SlabHeat3D/Near196Integral.lean#L27)。时间匹配只在这一步引入。
 
 [式 (199)–(200)](../ROUND22_LOCAL_CONTACTS.md#L126-L148) 中同阶一阶贡献至此消去。仍需合并其他项，保留 $\epsilon^2\mathsf M_j$ 和有限层平均。增长层尾仍用 (186)，没有将固定层极限推广到增长层。
+
+## R22 保留层与真实源的配对
+
+[R22 §6](../ROUND22_LOCAL_CONTACTS.md#L126-L149) 从 [R20 (178)](../ROUND20_TRUE_ENDPOINT.md#L102-L118) 的有符号等式出发。固定 (119) 的测试列表，采用完整输入、首窗权一和递减时长。左端是 [Appell 六次读取](SlabHeat3D/Macro190Source.lean#L23)。右端 [paper199](SlabHeat3D/Join199Layer.lean#L27) 直接给 $[\mathcal V_{L_0},S_\eta]$。两端均含真实 Gibbs 测试、同一个真实源、体积归一化和频率权。
+
+1. [起始差](SlabHeat3D/Join199Initial.lean#L57)用 (198) 与 (102) 接回源配对。留下 $+6\epsilon O_4(\mathsf Q_4Y_1)$。此处零时刻送回位置行，下降积分送回动量行。
+2. 对 $l=i+2$，[投影唯一性](SlabHeat3D/Join199Split.lean#L24)把 (195) 中减掉的同阶作用识别为 (194) 的同一个输出。减去升阶和谐作用后，真实剩余项恰分为两个正交次数。按[逐层恒等式](SlabHeat3D/Join199Layer.lean#L42)先相减。平均与 $\epsilon^2\mathsf M_{j_l}Y_l$ 留在同一测试中。(196) 给同阶一阶项的带号积分极限。
+3. [二阶误差](SlabHeat3D/Join199Second.lean#L36)先按 (194)、(195) 在 $V_l$ 上估计，再恢复 $\epsilon^{l-2}n^{l/2}$。乘 $\epsilon^2$ 后恰得 $(\epsilon\sqrt n)^l$。对任意 $t>0$，充分大尺寸下两项的配对误差之和按三角不等式至多 $t b_l(\eta)$，其中 $b_l$ 可积且与 $t,n$ 无关。全程无须除以 $\epsilon$。
+4. [下降误差](SlabHeat3D/Join199Down.lean#L24)用 (197) 的固定频率极限。将差写回含旧腿的排列，对每一项用 (193) 在零延迟的界和第三条腿的有界读取，得到[同一可积支配](SlabHeat3D/Join199Dom.lean#L29)。保留项为负六倍的下降积分，其中其余腿仍传播。
+5. [可积性](SlabHeat3D/Join199Integrable.lean#L56)使用原时间匹配。下降积分由[带标签的时间积分](SlabHeat3D/Join199Late.lean#L52)逐坐标还原，保留全部相位。先前 [(186) 的带号截断](SlabHeat3D/Tail200Retained.lean#L33)已在频率积分后消去末端相位。固定层替换继续使用同一保留和。
+6. 对充分大的固定 $L_0$，[保留和与 (199) 的积分差](SlabHeat3D/Join199Fixed.lean#L41)随尺寸趋零。再以 (186) 控制截断外的带号尾，得到 [(200)](SlabHeat3D/Join199Physical.lean#L28)，包括两端的最终可积性和尺寸上极限所需的有界性。没有要求固定层误差对增长层一致。
+
+**下游。** [R23 (210)](../ROUND23_ONE_LEG.md#L127-L146) 取 $L_0=L+1$，使第 $L$ 层收到下一层的下降。仍需用 (201)–(207) 合并静态项和返回项，支付末层平均、静态项及频率支配。R24 还要消去保留配对，最后才撤测试列表。(200) 本身只控制两个读取的差。

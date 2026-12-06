@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已证 [R22 (196) 整式](SlabHeat3D/Near196Physical.lean#L29)和[原层系数下的带号积分极限](SlabHeat3D/Near196Integral.lean#L27)。[固定偏移近似和撤限](GROWING_CUMULANTS.md#r22-同阶一阶项的真实响应)消去了同阶一阶项。(199) 仍保留二阶一体项，下一步将 (194)–(198) 的各项接回真实源，证明 (200)。②至⑥未变。
+①已将 [R22 (199) 的真实配对](SlabHeat3D/Join199Layer.lean#L27)接回原六次读取，证明 [(200) 的迭代极限](SlabHeat3D/Join199Physical.lean#L28)。[固定层替换与撤限](GROWING_CUMULANTS.md#r22-保留层与真实源的配对)保留有限层平均和下一层的下降。下一步按 R23 (201)–(210) 合并单腿作用。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
