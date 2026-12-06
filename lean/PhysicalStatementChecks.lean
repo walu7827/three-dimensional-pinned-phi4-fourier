@@ -12883,3 +12883,67 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   old_time_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+-- R24 (218), after discarding the old triples. Check the sign, coefficient,
+-- moving upper limit, full matrix, incoming level and output factorial norm.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 W (ε n) P Q K H w
+      let X := fun r => down218 W (2*(l+i)+3) (Z (i+1) r)+(6*ε n) •
+        (∫ t in Icc (0:ℝ) ((n:ℝ)*r),Real.exp (-damping214 l K (i+1)*t/n) •
+          newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (Z i (r-t/n)))
+      Real.sqrt ((((2*(l+i)+4:ℕ).factorial):ℝ)*(∫ r in Icc (0:ℝ) B,
+        (cLength (X r)/Real.sqrt (slabVolume n (m n)))^2+
+        (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤δ*ε n :=
+  triple_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+
+-- The cutoff precedes the board limit. Check both frozen inputs, with
+-- the actual derivative on the full integral and on the incoming curve.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K i : ℕ) :
+    ∀ δ : ℝ,0<δ → ∀ᶠ T : ℝ in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 W (ε n) P Q K H w i
+      let R := newIntegral218 W (ε n) P Q K H w i
+      ∀ r ∈ Icc (0:ℝ) B,
+        layerSize (R r-(∫ t in Icc (0:ℝ) T,
+          newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (Z r)))≤δ ∧
+        layerSize (deriv R r-(∫ t in Icc (0:ℝ) T,
+          newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (deriv Z r)))≤δ :=
+  freeze_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K i
+
+end

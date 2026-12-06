@@ -249,4 +249,30 @@ $$Z_{i+1}(r)=\epsilon\,(-j)\,\mathrm{Sym}\,Y_i(r).$$
 
 [原输入结论](SlabHeat3D/Old218Physical.lean#L91) 对端面和乘积两类输入、允许的历史和矩阵作用同时成立。若两标记中至少一个属于旧槽，则在零延迟下，$Y_i(r)$ 和 $Y_i'(r)$ 的读取长度除以体积平方根均为 $o(1)$，对 $0\le r\le B$、频率、标记位置、站点置换和两行类型一致。这里尚未乘外面的 $\epsilon$。尺寸起点可依赖层与截止，增长层仍使用 (215)。
 
-**代回尚缺的步骤。** (218) 第二式还须用 (197) 的[换序](SlabHeat3D/Return197Labels.lean#L55)处理仅第三腿为旧腿的情形，接入[第三次读取](SlabHeat3D/Return197Bound.lean#L53)，将含旧腿的三腿下降经[置换求和](SlabHeat3D/Return197Discard.lean#L26)后在阶乘 $H^1$ 范数中压至 $o(\epsilon)$，再计算全新腿的 $-6$ 和返回算子。第三式还须代入同阶配对并保留 $n\epsilon^2$。(220) 的真实配对和 (221) 末层误差仍待证。
+## R24 三腿下降与固定时间积分
+
+[R24 §5 (218) 第二式](../ROUND24_DRESSED.md#L121-L136) 调用 [R22 (197)](../ROUND22_LOCAL_CONTACTS.md#L109-L116)。固定 $l,i,K$，记 $j=2(l+i)+4$。下文 $D_n(t)$ 是 (216) 的完整单腿传播矩阵，$A_j(D,x)$ 是[全新腿返回作用](SlabHeat3D/Triple218Action.lean#L22)，含输入的 $j$ 个微分位置。令
+$$
+ I_i(r)=\int_0^{nr} e^{-s_{i+1}t/n}
+ A_j(D_n(t),Z_i(r-t/n))\,dt .
+$$
+[原输入上的结论](SlabHeat3D/Triple218Physical.lean#L23) 为
+$$
+ \big\|\mathsf D^\downarrow_{j+2}Z_{i+1}
+             +6\epsilon I_i\big\|_{H^1,j}=o(\epsilon).
+$$
+这里用输出次数 $j!$、体积归一和实际时间导数。尺寸起点对原文两类输入、允许的历史和频率一致，依赖固定层与截止。
+
+1. [含旧腿的三腿下降](SlabHeat3D/Triple218Old.lean#L28)按 (197) 换序。仅第三腿为旧腿时也能先取含旧腿的一对，再以一致代价读第三腿并送回动量行。固定次数下可对丢弃的置换求和。[有序积分导数](SlabHeat3D/Triple218Integral.lean#L62)在整条实轴上成立，因此端点也使用实际导数。
+2. 全新腿占 $3!(j-1)!/(j+2)!$。乘下降系数 $(j+2)(j+1)j$ 得 $6$，前一次升阶贡献负号和 $\epsilon$。[带符号的等式和误差界](SlabHeat3D/Triple218Six.lean#L47)把 $j$ 留在 $A_j$ 中。[共同站点的三次方](SlabHeat3D/Triple218Action.lean#L27)保留其余各腿同一时刻的传播。
+3. [两条新腿给出的衰减](SlabHeat3D/Triple218Decay.lean#L36)控制长时间尾。记 $\Delta(T)=(1+T)^{-1/13}$。先将时间截到 $T$ 并去掉标量阻尼，[误差界](SlabHeat3D/Triple218Window.lean#L61)为常数乘 $\Delta(T)+s_{i+1}T/n$。若 $nr<T$，超出部分由负时间零延拓消去。
+4. 在 $T\le Bn$ 上，[固定输入时刻](SlabHeat3D/Triple218Fixed.lean#L32)另付常数乘 $T/n$。对导数使用同一论证，输入换成时间导数，所需的再一次导数仍由 (214)、(215) 控制。
+
+具体地，设 $J_{i,T}(x)=\int_0^T A_j(D_n(t),x)\,dt$。[统一结论](SlabHeat3D/Triple218Freeze.lean#L45)是对每个精度，先取充分大的固定 $T$，再取充分大的尺寸，以下两项在 $0\le r\le B$ 上同时小于等于该精度
+$$
+ |I_i(r)-J_{i,T}(Z_i(r))|_V,\qquad
+ |I_i'(r)-J_{i,T}(Z_i'(r))|_V .
+$$
+这里标量阻尼和平移误差可以分别估计，完整矩阵一直保留到固定窗。
+
+**仍缺的替换。** 须证明在固定窗内可去掉 $e^{\epsilon^2tP}$。对纯谐矩阵已有[与 (197) 作用的精确等式](SlabHeat3D/Triple218Action.lean#L43)。随后还须用 (219) 和 (202) 处理其余腿，恢复 $T_{\rm ret}$ 的完整时间范围，并合回阶乘范数。(218) 第三式的同阶配对、(220) 真实配对和 (221) 末层控制仍待证。
