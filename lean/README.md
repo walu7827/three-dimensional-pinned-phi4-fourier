@@ -1,8 +1,8 @@
 # 三维板的 Lean 形式化
 
-**[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
+**[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮①的 R23 单腿损失证明也补上了⑤的一个输入。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①新增 [R23 (208) 的测度等式](SlabHeat3D/Loss208Measure.lean#L18)和预定 $A_3$ 的[对角损失 $2\lambda$](SlabHeat3D/Loss208Diagonal.lean#L28)。已证 $\lambda$ 连续且非负。还需在交换共振点附近证明严格正下界，再接 (209)。此前已证 [(210)](SlabHeat3D/Top210Physical.lean#L48)。见[原式与适用范围](GROWING_CUMULANTS.md#r23-损失边际)。②至⑥未变。
+①已按 [R23 (208) 后的论证](../ROUND23_ONE_LEG.md#L118)证明两种极化共有的[严格正最小值](SlabHeat3D/Pos208Minimum.lean#L34)。⑤ [R27 (251)](../ROUND27_KINETIC_DC.md#L15-L24) 调用这一结论。②③④⑥未变。下一步按 R24 §1 处理 (211) 的实际输入。见[证明与调用](GROWING_CUMULANTS.md#r23-单腿损失的正最小值)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

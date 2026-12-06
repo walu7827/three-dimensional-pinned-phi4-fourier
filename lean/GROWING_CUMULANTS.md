@@ -4474,7 +4474,7 @@ $2(n^{-1/2}+|\eta/n|)LCb+L|E_hV_l|_V$。这证明逐频率配对消失。未主�
 
 **代回 (210)。** [恢复原系数](SlabHeat3D/Polar207Layer.lean#L38)时 $l=j+1$，$\epsilon^l$ 与 $Y_l=n^{l/2}V_l$ 合成 $(\epsilon\sqrt n)^l$。对每个固定 $l$ 恢复全部腿。[开板局部矩阵和 $D$ 的统一界](SlabHeat3D/Polar207Point.lean#L55)与 (201) 首界给出可积频率支配。结合 [MatchesTime 下的可积性与带号极限](SlabHeat3D/Polar207Integral.lean#L28)、(203) 的真实配对等式，得到[第 $l$ 层的原差](SlabHeat3D/Polar207Join.lean#L20)可积且[积分趋零](SlabHeat3D/Polar207Retained.lean#L29)。$l=1$ 使用初始四阶项，每一层都保留从 $l+1$ 返回的下降。长时 $Y_l$ 和真实源均未改动。
 
-**余项。** [(210)](../ROUND23_ONE_LEG.md#L127-L146) 仍需把 (200) 的截断取到 $L+1$，支付第 $L+1$ 层的平均与静态项，然后按原次序撤截断。[(208)–(209)](../ROUND23_ONE_LEG.md#L105-L124) 是接入 R24 还需的独立步骤。
+**余项。** [(210)](../ROUND23_ONE_LEG.md#L127-L146) 仍需把 (200) 的截断取到 $L+1$，支付第 $L+1$ 层的平均与静态项，然后按原次序撤截断。接入 R24 还需 [(208)](../ROUND23_ONE_LEG.md#L105-L116)。
 
 
 ## R23 撤去层截断
@@ -4500,7 +4500,7 @@ $$
 $$
 这里 $K$ 是初始二槽输入，$b$ 是 (191) 的可积支配。每个 $i$ 的尺寸门槛可以不同。[积分界](SlabHeat3D/Top210Integral.lean#L26)因此允许先取尺寸上极限，再撤去截断。
 
-**下游。** [R24 (211)](../ROUND24_DRESSED.md#L15-L24) 仍须证明两类固定层读数消失。[R24 代回 (210)](../ROUND24_DRESSED.md#L250) 才能消去整个六阶积分。损失边际 (208) 和辅助传播 (209) 仍是这一步的独立输入。
+**下游。** [R24 (211)](../ROUND24_DRESSED.md#L15-L24) 仍须证明两类固定层读数消失。[R24 代回 (210)](../ROUND24_DRESSED.md#L250) 才能消去整个六阶积分。其中 (223) 要用损失边际 (208)。
 
 
 ## R23 损失边际
@@ -4519,4 +4519,17 @@ $$
 
 **预定算子。** 在 [R1 的 $q_3$](../ROUND1_CROSSING.md#L138-L146) 中，正宽时循环四腿并在撤宽后保留[四个平方项相等](SlabHeat3D/Loss208Cycle.lean#L42)。每项抵消被选中那条腿的一份 $\Omega_i^2$。对任意两个连续测试，[对角项之和](SlabHeat3D/Loss208Diagonal.lean#L28)的系数 $4\cdot9\pi/16$ 对应乘子 $2\lambda$。完整算子仍含交叉项。[R24 (223)](../ROUND24_DRESSED.md#L199-L214) 的单腿能量用 $\lambda$。
 
-**待证。** 还需局部余面积下界给出 $\min\lambda>0$，随后证明 (209) 的辅助传播估计。上述等式没有给出完整碰撞算子的谱隙、逆矩或真实半群的衰减率。
+**范围。** 下节补上 R27 所需的 $\min\lambda>0$。上述等式没有给出完整碰撞算子的谱隙、逆矩或真实半群的衰减率。
+
+
+## R23 单腿损失的正最小值
+
+[R23 (208) 后](../ROUND23_ONE_LEG.md#L118)固定外腿 $a$。[选取另一腿](SlabHeat3D/Pos208Exchange.lean#L59) $b$ 使第一速度分量不同。在 $(a,b,a,b)$ 相位为零，对第三腿第一角坐标的偏导是 $v_1(b)-v_1(a)$。这里已计入第四腿随第三腿的变化。[重排角坐标](SlabHeat3D/Pos208Chart.lean#L37)保留外腿和体积，复用 R6 的隐函数图。
+
+取中心为一的[光滑角坐标截断](SlabHeat3D/Pos208Cut.lean#L16)。Lean 对延拓后的函数只需要连续性。乘以截在一以下的 (208) 正密度后，[图上的被积函数](SlabHeat3D/Pos208Graph.lean#L34)在中心仍严格正。在小球内取常数下界，固定外腿后积掉五个自由坐标。[外腿角坐标](SlabHeat3D/Pos208Outer.lean#L17)上的体积控制归一化 Haar 测度。故存在邻域 $U\ni a$ 和 $L>0$，对支在 $U$ 内且值在 $[0,1]$ 的连续测试 $g$，
+$$
+ L\int g\,dk_0 \le (2\pi)^9\int \lambda g\,dk_0.
+$$
+左侧来自[图上的乘积积分](SlabHeat3D/Pos208Box.lean#L17)，右侧来自[正则余面积公式和 (208)](SlabHeat3D/Pos208Compare.lean#L17)。若某点违反逐点不等式，连续性给出开集，在其中取该点为一的连续测试。[Haar 对非空开集赋正质量](SlabHeat3D/Pos208Order.lean#L14)，产生矛盾。紧性给出[取到的正最小值](SlabHeat3D/Pos208Minimum.lean#L34)。两个极化的 $-\Re d_s$ 共用它。
+
+**实际调用。** [R27 (251)](../ROUND27_KINETIC_DC.md#L15-L24) 需要对角乘子 $2\lambda$ 的严格正下界。交叉项紧性、零空间识别和奇部逆矩仍待证。[R24 (214)](../ROUND24_DRESSED.md#L55-L74) 使用多项式传播和分层阻尼，[(223)–(224)](../ROUND24_DRESSED.md#L199-L224) 使用同一损失的精确系数和上下界 $0\le L_k\le\ell\|\lambda\|_\infty j(k)N_k^2$。所选证明没有调用 (209)。这里没有得到真实半群的衰减率。
