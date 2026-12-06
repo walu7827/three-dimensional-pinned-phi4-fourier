@@ -120,4 +120,4 @@ $$
 $$
 按 [R22 (196)](../ROUND22_LOCAL_CONTACTS.md#L84-L96) 截断 $F,L$，保留完整 $G$。沿用 [R14 (121)](../ROUND14_FOURTH_RETURN.md#L42-L58) 的偏移与分量处理。[两次有限偏移求和](SlabHeat3D/Triple213Contact.lean#L88)包含端面和小周期上重复代表的处理。固定权重与移位同步作用于速度，故[每个有限和的配对趋零](SlabHeat3D/Triple213Finite.lean#L27)。[两处替换的算子误差](SlabHeat3D/Triple213Error.lean#L41)经 (212) 对函数和速度一并控制。令精度趋零，得到[固定传播时间下原配对趋零](SlabHeat3D/Triple213Physical.lean#L28)。
 
-**尚缺的代入。** [实际三角解和微观积分式](ENERGY_SLOT_TOWER.md#r24-辅助传播与有限层代入)已证。还要由 (215)、(217) 给出实际 $Z_k$ 所需的界，处理第零层和含旧腿的项，核对时间平移、阻尼与 $e^{\epsilon^2tP}$ 的替换及其导数。还要保留 $n\epsilon\cdot\epsilon=n\epsilon^2$，完成有限传播时间积分和 $d(t)$ 尾界。(218) 第三式整体仍待证。
+**尚缺的代入。** [实际三角解和微观积分式](ENERGY_SLOT_TOWER.md#r24-辅助传播与有限层代入)已证。[局部矩阵与两腿偏移](ENERGY_SLOT_TOWER.md#r24-局部矩阵与两腿偏移)已证。还要由 (215)、(217) 给出实际 $Z_k$ 所需的界，处理第零层和含旧腿的项，核对时间平移、阻尼与 $e^{\epsilon^2tP}$ 的替换及其导数。还要保留 $n\epsilon\cdot\epsilon=n\epsilon^2$，完成有限传播时间积分和 $d(t)$ 尾界。(218) 第三式整体仍待证。
