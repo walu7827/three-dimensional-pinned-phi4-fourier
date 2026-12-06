@@ -3863,3 +3863,24 @@ $$
 这里常数对有统一算子界的输入、允许的板和实频率一致。取 $0<T\le Bn$，$L\ge0$。真实源再乘的因子至多 $\sqrt{T/(n+1)}$。
 
 **代回 (119)。** 取 $T=Bn$，由 $(\epsilon^2\sqrt{Bn})^2=B(n\epsilon^2)\epsilon^2\to0$ 得[带权极限](SlabHeat3D/Quartic148Limit.lean)。[组合输入](SlabHeat3D/Quartic148Total.lean)保留端面权、波包权和 $n/(n+1)$。每个固定列表上，乘 $\epsilon^2(n+1)$ 后该真实源积分仍趋零。[逐板带号分拆](SlabHeat3D/Quartic148Split.lean)和[中窗极限](SlabHeat3D/Quartic148Middle.lean#L82)取 $L=0$，先取尺寸上极限，再撤去列表。六阶时间积分保留。低次频率积分缩到 $K_{il}$、$K_{ii}$ 的真实四次读数与同点二次读数之和。只用了剩余和的可积性。另两类各自的带权极限和同点二次项接 (154) 仍待证。
+
+## R17 跨点四次收缩
+
+**调用位置。** [R17 §2 第二种收缩](../ROUND17_RIGHT_SOURCE.md#L43)读取一条 $l$ 腿与一条 $i$ 腿，供真实右槽 [(154)](../ROUND17_RIGHT_SOURCE.md#L105-L122)。记其在 (148) 中的完整系数为 $K_{il}$。
+
+**物理协方差。** [位置分部](SlabHeat3D/Static44Ward.lean)给出 [R10 (84)](../ROUND10_LONG_STATIC.md#L44-L51) 的等式 $\Delta_{qq}=-\epsilon K_H^{-1}\mu(\chi q^T)$。谐三次项因自洽消失，动量和混合块差为零。[R7 (58)](../ROUND7_STATIC_GIBBS.md#L38-L49) 的[插值绝对和](SlabHeat3D/ForceStaticRows.lean)给 $\mu(\chi q^T)$ 的行和 $O(\epsilon)$。用[逆刚度的指数加权行和](SlabHeat3D/SlabWeightedGreen.lean)，再由协方差对称性，[得到](SlabHeat3D/Cross148Gap.lean#L27)
+$$
+ \sum_b|\Delta_{q_l b}|,\quad \sum_b|\Delta_{b q_l}|
+ \ \le C\epsilon^2 .
+$$
+此处 $b$ 是物理坐标。保留 $\epsilon^2$ 在右边也覆盖 $\epsilon=0$。
+
+**两条边。** [换回物理坐标](SlabHeat3D/Cross148Chart.lean)后，新增边是 $\Delta_{q_l,\cdot}$ 与传播行的配对。[原标签](SlabHeat3D/Cross148Labels.lean)保证它与 $p_{il}(v)$ 所读的腿不同，至多一条带输入 Hessian。令 $d(t)=(1+t)^{-14/13}$。若 $p_{il}(v)$ 来自普通行，用它的最大元 $Cd(t)$ 和新增边的归一化 HS 界 $C\epsilon^2$。否则新增边来自普通行，由绝对行和得最大元 $C\epsilon^2d(t)$，再用 $p_{il}(v)$ 的归一化 HS 界。[逐元积](SlabHeat3D/Cross148Edge.lean#L47)在两种情形均付 $C\epsilon^2d(t)$。
+
+**时间积分与真实源。** [精确选腿](SlabHeat3D/Cross148Point.lean#L21)保留所有重数。[两组行张量积](SlabHeat3D/Cross148Attach.lean)按 $l,l,i,i$ 的次序接回。由[逐时估计和可积性](SlabHeat3D/Cross148Time.lean)，再用已有的统一累积量 Gram 界，[得到](SlabHeat3D/Cross148Bound.lean#L23)
+$$
+ V^{-1/2}\|K_{il}\|_{\rm HS}\le C\epsilon^2,\qquad
+ \left(V^{-1}\mathbb E_\mu|\mathcal A_4(K_{il})|^2\right)^{1/2}
+ \le C'\epsilon^2 .
+$$
+常数对允许的板、有统一算子界的输入、$0\le L\le T\le Bn$ 及实频率一致。取 $T=Bn$，[带权极限](SlabHeat3D/Cross148Limit.lean)接到[原组合输入](SlabHeat3D/Quartic148Total.lean)。每个固定列表上，乘 $\epsilon^2(n+1)$ 后真实源积分仍趋零。[中窗定理](SlabHeat3D/Cross148Middle.lean#L89)取 $L=0$，保留六阶时间积分，先取尺寸上极限再撤去列表。低次频率积分还含 $K_{ii}$ 的真实四次读数和同点二次读数，保留其带号和。
