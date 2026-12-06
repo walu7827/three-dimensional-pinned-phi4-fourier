@@ -11848,3 +11848,64 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   r22_200 p a scale hd aspect g hg hl ha d hB β inv l
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset Filter MeasureTheory Set PacketTopology Fin.CommRing
+open scoped Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+local notation "Iₙ" => fun n => Site n (m n)
+local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
+
+include scale hd aspect hg
+
+-- R23 (201) on the two unweighted inputs. Test the dual on ordered tensors.
+example (hb : 0<B) (u : FixedProduct (ℓ*B)) (j : ℕ) :
+    ∃ C L : ℝ,0≤C ∧ 0≤L ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let A := W n s
+        let V := fun f => ((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerY A (growingWindows B n)
+          (paperWeights (growingWindows B n) (fun _ => 1) (η/n)) (halfSlots f) (j+1)
+        let y := V (faceHessian A (η/n))
+        let v := V (productInput A (wrappedWindow g n) B η u)
+        (∀ x : ComplexSlots (Jₙ n) (layerPred j+3),
+          ‖sourceRead ν 1 (ε n) (B*n) (η/n)
+            (physicalGrade p zero_le_one (a n) A (symSlots x))‖≤L*layerSize x ∧
+          ‖sourceRead ν 1 (ε n) (B*n) (η/n)
+            (physicalGrade p zero_le_one (a n) A (symSlots (harmonicAction A x)))‖≤
+              ((Real.sqrt n)⁻¹+|η/n|)*(L*layerSize x)) ∧
+        (layerSize y≤C ∧ layerSize (harmonicAction A y)≤((Real.sqrt n)⁻¹+|η/n|)*C) ∧
+        (layerSize v≤C ∧ layerSize (harmonicAction A v)≤((Real.sqrt n)⁻¹+|η/n|)*C) :=
+  r23_201 p a scale hd aspect g hg hb u j
+
+-- Recombine the clocks. The integrable majorant scales the tensor alone.
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧ ∃ L : ℝ,0≤L ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let A := W n s
+        let v := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
+        (∀ x : ComplexSlots (Jₙ n) (layerPred j+3),
+          ‖sourceRead ν 1 (ε n) (B*n) (η/n)
+            (physicalGrade p zero_le_one (a n) A (symSlots x))‖≤L*layerSize x ∧
+          ‖sourceRead ν 1 (ε n) (B*n) (η/n)
+            (physicalGrade p zero_le_one (a n) A (symSlots (harmonicAction A x)))‖≤
+              ((Real.sqrt n)⁻¹+|η/n|)*(L*layerSize x)) ∧
+        layerSize v≤b η ∧ layerSize (harmonicAction A v)≤((Real.sqrt n)⁻¹+|η/n|)*b η :=
+  r23_201_total p a scale hd aspect g hg ha d hB β l j
+
+end
