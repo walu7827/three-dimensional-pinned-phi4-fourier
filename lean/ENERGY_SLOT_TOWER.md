@@ -275,4 +275,20 @@ $$
 $$
 这里标量阻尼和平移误差可以分别估计，完整矩阵一直保留到固定窗。
 
-**仍缺的替换。** 须证明在固定窗内可去掉 $e^{\epsilon^2tP}$。对纯谐矩阵已有[与 (197) 作用的精确等式](SlabHeat3D/Triple218Action.lean#L43)。随后还须用 (219) 和 (202) 处理其余腿，恢复 $T_{\rm ret}$ 的完整时间范围，并合回阶乘范数。(218) 第三式的同阶配对、(220) 真实配对和 (221) 末层控制仍待证。
+## R24 完整返回算子
+
+[R24 §5 (218) 第二式](../ROUND24_DRESSED.md#L116-L136)已由 [second218](SlabHeat3D/Ret218Physical.lean#L24) 验证。对固定历史层 $l$、辅助层 $i$ 和截止 $K$，令 $j=2(l+i)+4$。沿原允许序列，对每个 $\delta>0$，充分大的尺寸同时满足
+$$
+ \left\|\mathsf D^\downarrow_{j+2} Z_{i+1}
+       +\epsilon (T_{\rm ret})_{[j]} Z_i\right\|_{H^1,j}
+ \le \delta\epsilon,\qquad
+ T_{\rm ret}=6\int_0^{(2B+1)n} K(t)U(t)^*\,dt .
+$$
+这里 $\mathsf D^\downarrow$ 是 (195) 的正号系数下降，$U$ 是开板谐传播。尺寸起点在物理频率、端面或乘积输入、允许的历史选择之前。范数平方按输出次数乘 $j!$，除以体积，对曲线与实际一阶导数的系数平方和在 $[0,B]$ 上积分。上式直接与 $\delta\epsilon$ 比较，无须除以可能为零的 $\epsilon$。
+
+1. 在上节选定的固定窗 $0\le t\le T$ 上，按 (216) 分解完整传播。[对小矩阵的整层张量幂求导](SlabHeat3D/Ret218Move.lean#L21)，参数从零走到 $\epsilon^2t$。先用[升阶和三腿返回的一致界](SlabHeat3D/Ret218Ends.lean#L51)，再由 (215) 控制输入，得到[逐时替换误差](SlabHeat3D/Ret218Matrix.lean#L32)至多为固定常数乘 $\epsilon^2T$。常数保留次数与所选多项式的依赖。
+2. 对纯谐传播使用 (197) 的[精确作用](SlabHeat3D/Triple218Action.lean#L43)。(215) 和 (219) 给出 $\lvert Z_i\rvert_V\le b$ 和 $\lvert\mathsf C_jZ_i\rvert_V\le b/\sqrt n$。这正好允许在 [R23 (202)](../ROUND23_ONE_LEG.md#L28-L32) 的有限时间估计中把辅助频移取零，[原输入频率仍任意](SlabHeat3D/Ret218Input.lean#L23)。[逐腿应用 (202)](SlabHeat3D/Ret218Adjoint.lean#L20)后，剩余腿传播换成所选单腿的伴随，得到 $K(t)U(t)^*$。
+3. 由核的可积界，[恢复到原上限](SlabHeat3D/Ret218Integral.lean#L45)时尾误差至多为常数乘 $(1+T)^{-1/13}$。[先选充分大的固定截点，再取尺寸极限](SlabHeat3D/Ret218Limit.lean#L35)。核界只在原开板时间范围内使用。
+4. 把[返回积分比较](SlabHeat3D/Ret218Input.lean#L50)与 (197) 的含旧腿误差相加。对时间输入及其导数分别代入，再用[实际误差的导数恒等式](SlabHeat3D/Ret218Point.lean#L22)和阶乘范数收尾。全新腿系数 $6$ 已计入 $T_{\rm ret}$。
+
+[返回矩阵的算子范数](SlabHeat3D/Ret218Norm.lean#L27)对尺寸一致有界。下游 (220) 要用的 $6K_q-T_{\rm ret}$ [恰等于](SlabHeat3D/Ret218Norm.lean#L21) R23 的 `localMatrix203` 在参数 $2B$ 处的值。该等式保留了积分上限。(218) 第三式只要求真实同阶配对趋零，尚须按 (213) 第二式处理两条新腿。(220) 的真实配对和能量比较、(221) 的末层控制仍待证。
