@@ -3539,3 +3539,32 @@ $$
    $$
 
 下一步仍按 (95) 后的原文，在 $\|\cdot\|_{\rm HS}/\sqrt V$ 下换成裸周期协方差并处理逐元立方，识别实偶乘子，再用 (93)–(96) 的反向包。尚未得到同点项的宏观时间消去，也未完成 (126) 的端点、相位界和频率支配。
+
+## R14 周期比较和位置对角替换
+
+[R14 §4](../ROUND14_FOURTH_RETURN.md#L97-L116) 取 $H_*=\Delta/\epsilon^2$。记 $G=K_H^{-1}$，$P$ 为同尺寸、单位弹簧、无自洽修正的全周期刚度的逆，$F(A)=6A(A^{\circ3}A)$。以下写 $|A|_V=\|A\|_{\rm HS}/\sqrt V$，$V=(n+1)M^2$。
+
+**整块比较。** [逆矩阵比较](SlabHeat3D/Period44Green.lean)沿用开板和周期板的刚度差及逆矩阵恒等式，只取位置块。令 $L=1+\nu^{-2}$，得到
+$$
+ |G-P|_V\le L^2(3\epsilon/\nu^2+2/\sqrt{n+1}).
+$$
+[逐元立方及左右乘法](SlabHeat3D/Period44Product.lean)逐因子取差。每项的一个差按归一化 HS 估计，其余四个因子用一致算子界。逐元积使用已有的行矩阵界，逐元幂的误差也按同一归一化累计。由 [R11 (95)](../ROUND11_TWO_TIMES.md#L147-L158) 及前节的算子余项，
+$$
+ |(H_*)_{qq}-F(P)|_V\le
+ \nu^{-2}C_\nu\epsilon+30L^4 L^2(3\epsilon/\nu^2+2/\sqrt{n+1}).
+$$
+这里只替换比较矩阵。真实二点差始终由原开板 Gibbs 积分和同板谐积分给出。
+
+**先固定路径长度。** 令 $a=(\nu^2+6)^{-1}$，$T$ 为六个带权 $a$ 的周期平移之和，$q=6a<1$。[周期差分式](SlabHeat3D/Period44Walk.lean)给 $P=aI+TP$。短周期中重合的邻点仍按六个方向计。取 $P_0=0$、$P_{k+1}=aI+TP_k$。[余项](SlabHeat3D/Period44Tail.lean)保留完整逆，算子范数至多 $q^kL$。从而在上式右端另加 $30(2L)^4q^kL$ 即可将 $F(P)$ 换成 [有限路径矩阵](SlabHeat3D/Period44Approx.lean) $F(P_k)$。
+
+**同一实常数。** 普通矩阵相乘将[位移相加](SlabHeat3D/Period44Steps.lean)，逐元乘法要求[位移重合](SlabHeat3D/Period44Coincidence.lean)。固定 $k$ 后只有有限个位移，两周期足够大时不同位移不会绕回同一点。故 $F(P_k)$ 的对角等于仅由 $\nu,k$ 决定的实数 $d_k$。取对角不增 HS 范数。对任意两次截断，在能同时分开两组位移的板上比较，得到
+$$
+ |d_k-d_j|\le 30(2L)^4L(q^k+q^j).
+$$
+[完备性](SlabHeat3D/Period44Constant.lean)给出 $d_\nu$。先固定截断令尺寸增长，再撤去截断。[原板结论](SlabHeat3D/Period44Limit.lean)为
+$$
+ \left(V^{-1}\sum_l |(H_*)_{q_lq_l}-d_\nu|^2\right)^{1/2}\longrightarrow0 .
+$$
+$d_\nu$ 在选择宽度、耦合序列和光学厚度之前确定。证明使用 $n\epsilon^2\to\ell>0$ 和最终的 $n\le A M$，覆盖所需的全部序列。
+
+**代回 (125)。** [两种微分位置](SlabHeat3D/Period44Exchange.lean)合并后用行矩阵估计，再用另外两条腿的张量积估计输出。[原张量](SlabHeat3D/Period44Native.lean)保留两个交换组和因子九。在原输入界固定时，[替换误差](SlabHeat3D/Period44Replacement.lean)对全部 $s\ge0$ 一致趋零，度量为除去 $\epsilon^2$ 后的归一化 HS。剩下的常数对角交换和还须用 [R11 (93)–(96)](../ROUND11_TWO_TIMES.md#L136-L168) 的极化交换和反向包消去。对另一类收缩，(126) 分部后的漂移需要整个位置矩阵的近似。两项都还需回到时间积分和频率支配。
