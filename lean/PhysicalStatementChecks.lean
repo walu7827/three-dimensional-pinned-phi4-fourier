@@ -8379,3 +8379,91 @@ example {ν g ε : ℝ} (p : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
   physical_graph_comparison p hg he hs leg even conn component d c c' dc
 
 end
+
+section
+open SlabHeat3D.EulerSum Finset
+open scoped ComplexConjugate
+set_option maxHeartbeats 2300000
+set_option backward.isDefEq.respectTransparency false
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+-- A mixed block must exist. Other blocks may lie entirely within one slot.
+example (A s : Finset α) (p : Finpartition s) :
+    p ∈ joinedEven A s ↔
+      (∃ b ∈ p.parts,(b ∩ A).Nonempty ∧ (b\A).Nonempty) ∧ ∀ b ∈ p.parts,Even b.card := by
+  simp only [joinedEven,mem_filter,mem_joined,MeetsBoth]
+
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "ref" => referenceGibbs (hartreeEnergyRoot n M hν zero_le_one he hs)
+local notation "law" => gibbs n M ν 1 ε
+
+-- Compare the two *harmonic* Wick factors with their actual means.
+-- Repeated labels may be evaluated at identical linear functionals.
+example (r : α → Phase n M →L[ℝ] ℝ) (A s : Finset α) :
+    let f := fun i x => r i x
+    let u := appellCoefficient ref f (s ∩ A)
+    let v := appellCoefficient ref f (s\A)
+    (∫ x,u x*v x ∂law)-(∫ x,u x ∂law)*(∫ x,v x ∂law)=
+      ∑ p ∈ joinedEven A s,∏ b ∈ p.parts,
+        if b.card=2 then (∫ x,∏ i ∈ b,r i x ∂law)-
+          (if (b ∩ A).Nonempty ∧ (b\A).Nonempty then 0 else ∫ x,∏ i ∈ b,r i x ∂ref)
+        else jointCumulant law f b :=
+  gibbs_wick_partitions hν zero_le_one he hs r A s
+
+-- Check the pre-contraction strength of R10 (84) on raw q and p.
+example (t u : Bool) :
+    let z := fun (b : Bool) (i : Site n M) (x : Phase n M) =>
+      energyChart 1 x (if b then Sum.inr i else Sum.inl i)
+    ‖energyOp (fun i j =>
+      (((∫ x,z t i x*z u j x ∂law)-(∫ x,z t i x*z u j x ∂ref):ℝ):ℂ))‖≤
+      forceGapCost ν*ε^2*(1+1/ν)^2 :=
+  site_gap_op hν he hs t u
+
+variable {V E W D : Type*} [Fintype V] [DecidableEq V] [Fintype E]
+  [Fintype W] [DecidableEq W] [Fintype D]
+
+-- The two vertex sums and the occurrence sum regroup exactly.
+example (p : Finpartition (univ : Finset α)) (A : Finset α) (c : α → Bool)
+    (X : WickDiagram n M α V E) (ev : ∀ b ∈ p.parts,Even b.card) :
+    (∑ f : V → Site n M,∑ z : α → Site n M,
+      ((∏ v,X.weight v (f v))*(∏ e,X.matrix e (f (X.a e)) (f (X.d e))))*
+      (∏ i,X.row i (f (X.r i)) (if c i then Sum.inr (z i) else Sum.inl (z i)))*
+      ∏ b ∈ p.parts,(wickBlock law ref (fun i => siteField (c i) (z i)) A b:ℂ))=
+    blockGraph (diagramStart p X.r X.a) (diagramEnd p X.r X.d) (diagramLeg p X.r X.a)
+      (partitionMatrix p law ref A c X.matrix (X.column c))
+      (fun i => physicalVertex law (diagramComponent p c i) (diagramWeight p X.weight i)) := by
+  letI := gibbs_probability (n:=n) (M:=M) hν zero_le_one he
+  exact site_partition_graph p law ref A c X.r X.a X.d X.weight X.matrix (X.column c) ev
+end
+
+section
+open SlabHeat3D.EulerSum Finset
+open scoped ComplexConjugate
+set_option maxHeartbeats 2600000
+set_option backward.isDefEq.respectTransparency false
+
+-- The constants precede the slab, coupling and both tests. There is
+-- no hypothesis on a generated edge, a partition, or an output norm.
+example (V E W D : Type*) [Fintype V] [DecidableEq V] [Fintype E]
+    [Fintype W] [DecidableEq W] [Fintype D] (k l : ℕ) (ν L : ℝ) (hν : 0<ν) :
+    ∃ C D' : ℝ,∀ (n M : ℕ) [NeZero M] (ε : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+      (X : WickDiagram n M (Fin k) V E) (Y : WickDiagram n M (Fin l) W D),
+      X.admissible → Y.admissible → X.Bounded L → Y.Bounded L →
+      let H := referenceGibbs (hartreeEnergyRoot n M hν zero_le_one he hs)
+      let G := gibbs n M ν 1 ε
+      let f := energyAppellTensor 1 H X.tensor
+      let g := energyAppellTensor 1 H Y.tensor
+      let cov := fun μ : Measure (Phase n M) =>
+        (∫ x,conj (f x)*g x ∂μ)-conj (∫ x,f x ∂μ)*(∫ x,g x ∂μ)
+      ‖cov G/(slabVolume n M:ℂ)‖≤C ∧
+      ‖(cov G-cov H)/(slabVolume n M:ℂ)‖≤ε*D' := by
+  let P := joinedEven (leftLabels (Fin k) (Fin l)) univ
+  let c := fun p : Finpartition (univ : Finset (Fin k ⊕ Fin l)) =>
+    diagramCost p ν 1 (fun _ : DiagramVertex p (V ⊕ W) => L)
+      (fun _ : DiagramEdge p (E ⊕ D) => edgeCost ν L)
+  refine ⟨∑ p ∈ P,∑ _ : Fin k ⊕ Fin l → Bool,c p,
+    ∑ p ∈ P,∑ _ : Fin k ⊕ Fin l → Bool,
+      ((Fintype.card (DiagramVertex p (V ⊕ W)):ℝ)+Fintype.card (DiagramEdge p (E ⊕ D)))*c p,?_⟩
+  intro n M _ ε he hs X Y hx hy x y
+  exact wick_covariance_bound X Y hν he hs hx hy x y
+end

@@ -3239,3 +3239,31 @@ $$
 **尚缺的调用。** 还要把真实中心化配对逐项写成上述图，证明其连通性、偶度与实际边矩阵界，包括内部二点 $\Delta$ 和跨槽二点。再作用一次力时，要追踪微分边、三条位置腿的收缩和中心化去常数。完整 (120)、(121) 和 (128) 尚未由此得到。
 
 下次从 [R11 第二节](../ROUND11_TWO_TIMES.md#L49-L53) 的两组生成函数比较系数。这里的 Wick 消去因子取谐律，联合矩取真实律。中心化只消去完全断开的分拆，故要求**至少一个块跨槽**，其余块可以留在同槽。已有 [two_slot_expansion](SlabHeat3D/CrossLog.lean) 用同一律消去两槽的全部纯项，要求**每个块跨槽**。可复用有标号的子集乘法和矩与累积量互换，须另保留同槽累积量及内部二点修正。
+
+## R14 中心化分拆与协方差
+
+**本轮对应①。** [R14 (120)](../ROUND14_FOURTH_RETURN.md#L30-L39) 的协方差比较已在两个固定图输入上验证。下游 [R14 (121)](../ROUND14_FOURTH_RETURN.md#L41-L57) 要将短时平均的真实均方换成谐均方，因此需要两段时间的交叉项。这里允许两个不同图、任意两个有限次数、复系数与重复坐标。原文此处固定图和次数。R21 第二节另外控制随尺寸增长的最高次数。
+
+**已证的式子。** [输入图](SlabHeat3D/WickDiagrams.lean)有原顶点权、内部矩阵和挂在各顶点的未配行。在原位置、动量坐标中形成谐 Wick 张量 $Z_X,Z_Y$。两图各自连通，每个顶点的内部度数加未配腿数为偶数。以 $L\ge1$ 共界逐点权、内部矩阵及各行矩阵的位置和动量两部分，矩阵均取算子范数。可将任一给定界与 1 取最大值以容纳新增顶点的单位权。按 R14 单位弹簧参数，$V=(n+1)M^2$，$\nu>0$，$\epsilon\ge0$，$3\epsilon<\nu^4$。对 $\rho=\mu,H$ 记
+$$
+ Q_\rho=\rho(\overline{Z_X} Z_Y)-\overline{\rho(Z_X)}\,\rho(Z_Y).
+$$
+[wick_covariance_bound](SlabHeat3D/WickCovarianceBound.lean) 证明
+$$
+ |Q_\mu/V|\le C,\qquad |(Q_\mu-Q_H)/V|\le\epsilon C'.
+$$
+$C,C'$ 是在固定分拆和位置、动量分量选择上的有限和，只依赖两个固定图的指标集、次数、$\nu,L$。两端的均值都实际扣除，单个图没有镜像奇性也适用。左槽取共轭，右槽保留原系数。R8 源配对的动量反演和双线性约定保持原样。
+
+**[R11 第二节](../ROUND11_TWO_TIMES.md#L49-L53) 的两组生成函数。** 令 $m,h$ 为测量律和谐律的有标号矩，$S_Ah(s)=h(s\cap A)h(s\setminus A)$。用子集卷积作乘法，谐 Wick 的两组消去因子给出 $f=m/(S_Ah)$。只比较有限个标签的系数，无指数可积性前提。[取对数](SlabHeat3D/CenteredPartitions.lean)后，跨槽块只读测量律累积量，同槽块还要减谐累积量。两槽均值之积恰为 $S_A f$。在 $f-S_Af$ 中，完全断开的分拆逐项抵消，留下**至少一个块跨槽**的分拆。其余块可以留在同槽。
+
+[逐块规则](SlabHeat3D/WickCovariance.lean)和[两种物理律](SlabHeat3D/PhysicalWickBlocks.lean)用整体变号消去真实奇块，用谐线性累积量只剩二点的结论处理谐消去因子。同槽二点为 $\Delta$，跨槽二点为测量律协方差，较大偶块为测量律累积量。两态共用同一分拆集合，谐律下同槽二点和较大块为零。[有限复和的积分](SlabHeat3D/TensorCentering.lean)保留共轭、乘积和两端均值的可积性。[张量展开](SlabHeat3D/TensorPartitions.lean)使用现有 `energyAppellTensor`，两槽各有独立标签。
+
+**生成图和体积归一化。** [二点块直接连边](SlabHeat3D/PartitionEdges.lean)，每个较大块添一个顶点。原顶点度数恰为内部度数加原未配腿数，新顶点度数恰为块大小，自环计两个端点。[连通性](SlabHeat3D/PartitionConnection.lean)由两张原图各自连通、至少一个混合块连接两侧、其余新增顶点均有附着边得到。没有要求每个块都跨槽。
+
+[按块重排站点](SlabHeat3D/BlockLabels.lean)是双射。二点保留两个站点，高阶块[选择一个中心](SlabHeat3D/DiagramSites.lean)并保存每条其余腿的站点。选择只改变编号。[站点和](SlabHeat3D/DiagramSummation.lean)把二点的两个指标移到内层，[收缩成矩阵](SlabHeat3D/PairContractionSum.lean)后保留对角项和重边。[顶点系数](SlabHeat3D/DiagramWeights.lean)逐项等于实际坐标累积量。由此得到[原和与图和相等](SlabHeat3D/SitePartitionGraph.lean)，再按[两图协方差](SlabHeat3D/DiagramCovariance.lean)接上轮 Euler 体积界。取迹只付一次 $V$。
+
+**二点矩阵。** [原位置、动量行](SlabHeat3D/PhysicalPairRows.lean)通过逆能量坐标代入已证的 [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 自洽估计。保留 $\|\Delta\|_{\rm op}=O(\epsilon^2)$ 在每种分量块上的强度，再由 $3\epsilon<\nu^4$ 取得 (120) 所需的 $O(\epsilon)$。若两条行是 $L_1,L_2$，二点矩阵是 $K$，则[收缩边](SlabHeat3D/PairOperator.lean)为 $L_1 K L_2^T$。左图共轭已作用于行系数。两态的[收缩边差](SlabHeat3D/PairMatrixComparison.lean)均由同一 $\Delta$ 控制。[全部边的界](SlabHeat3D/DiagramBounds.lean)只需原图输入界，不另假设分拆后矩阵有界。[命题核对](PhysicalStatementChecks.lean)中两个常数的存在量词位于尺寸、耦合和两项测试之前。
+
+**尚缺的调用。** 还须把两段 $P_t^H$ 在原输入上识别为未配行右乘 $E(t)$，验证同一输入界与时间无关。对 $B P_t^H Z$ 须保留动量微分边、新增三条位置腿及其与剩余腿的全部谐收缩。固定有限和使用中心化，镜像奇性在总和上去均值，才能回到 (120) 的两个原范数。完整 (120)、(121) 和四阶消去 (128) 仍待证。
+
+**下一步可直接复用的原证明。** [harmonic_wick_transition](SlabHeat3D/ConditionalWick.lean#L53) 已在每个初态上证明任意次数的谐 Wick 传播，系数用[能量坐标](SlabHeat3D/CoefficientKernel.lean#L45-L55)。这里的图以原坐标读出。须对同一谐律逐腿接上[坐标变换](SlabHeat3D/EnergyAppell.lean#L32)及其逆向，核对行右乘与系数转置的方向。正向、逆向和中间演化的整块范数分别已有 [physical_chart_bound](SlabHeat3D/EnergyChartMatrix.lean#L41)、[inverse_chart_bound](SlabHeat3D/TwoLegBound.lean#L31) 和 [coefficient_array_contract](SlabHeat3D/CoefficientKernel.lean#L45)。剩下的接合要保留原图顶点求和和固定次数下的整块行界。
