@@ -3172,3 +3172,32 @@ $$
  y e^{-y}(\bar J_0-\bar J_1)(y/\alpha)\,dy .
 $$
 [代回 (118)](SlabHeat3D/PrescribedBath.lean)已将消去恒等式中的目标替换为这个浴读数。[独立检查](PhysicalStatementChecks.lean)展开实际射线、体内碰撞源、出射迹、两面浴权、时间平均和中窗。尚须对固定光滑积测试有限和代入 (116)、(117)，按原次序得到 (119)，再处理真实高阶返回。这里的有效输运浴读数尚未证明等于原非线性板的微观极限。
+
+## R13 固定测试与同号返回
+
+**原文与用途。** [R13 §6 (119)](../ROUND13_WEAK_TRANSPORT.md#L139-L168) 消去未知的二次响应。后面的 [R14 (128)](../ROUND14_FOURTH_RETURN.md#L119-L137) 要分别估计端面和固定积测试的四阶返回，再对固定有限和合并。六阶仍用同一个真实温差源。
+
+**逼近。** [积测试](SlabHeat3D/FixedProduct.lean)取支撑紧含于 $(0,\ell B)$ 的光滑时间因子，空间因子复用 [R13 的投影多项式](SlabHeat3D/SmoothParity.lean)。[稠密性](SlabHeat3D/ProductDensity.lean)按原文的张量积论证补足。若时空向量与所有积测试正交，先对任意实光滑紧支时间函数积分，所得空间向量与全部投影多项式正交，故为零。光滑测试分离局部可积函数，端点零测，原向量为零。由此在整个对称空间中选有限和 $\phi_m\to\phi_*$。原文允许先截断级数。这里直接逼近 (118) 已构造的逆所给的向量，选列只依赖预定输运。
+
+**替换。** [尺寸一致界](SlabHeat3D/WeakSubstitution.lean)用 (107) 的 $h_n(0)=0$ 及半阶时间差界，得到投影后的响应由 $|C|\sqrt{\ell B}$ 逐时控制。取同一时间测度下的二次可积范数，再乘 $\|I+\mathcal K\|$、加 $\|h_0\|$，得到与尺寸无关的 $C_*$。因此
+$$
+ |(\phi_*-\phi_m,(I+\mathcal K)h_n-h_0)|
+ \le C_*\|\phi_*-\phi_m\|_{\mathscr Y}.
+$$
+这一估计只作用于弱方程左侧。
+
+**原输入。** [线性与投影唯一性](SlabHeat3D/ReturnInput.lean)保留原力作用、谐传播和第二次力作用。两个二次投影的差与自身正交，用谐参考律的满支撑得到多项式逐点相同，因而可以在真实 Gibbs 配对中使用。[真实源读数](SlabHeat3D/CombinedRead.lean)对这些输入复线性。[合并输入](SlabHeat3D/TotalInput.lean)仍对称且镜像奇，直接满足 (110) 的四、六阶投影识别。
+
+[固定测试](SlabHeat3D/FixedReturn.lean)沿用 (116) 的 Schwartz 权及其半轴逆变换。对给定允许序列，一次选定所有积测试的权，随后对所有逼近指标和尺寸使用。权存在性的原证明在 [WeakSourceFrequency](SlabHeat3D/WeakSourceFrequency.lean) 由时间测试构造。有限和只逐项使用固定测试的误差。按 [R1 的记号](../ROUND1_CROSSING.md#L17)，层数 $N=n+1$，横截面积 $D=M^2$。代入 (117) 得到
+$$
+ F^{\rm tot}_{m,n}=b_nF_\partial+\frac nN\sum_j\beta_{\psi_{mj}}F_{g_{mj}} .
+$$
+两项同号。[频率积分](SlabHeat3D/ReturnWindowError.lean)中精确保留 $\epsilon^2N(n/N)=\epsilon^2n$。
+
+**回到原板。** [逐板估计](SlabHeat3D/PhysicalTotalReturn.lean)给出对每个固定 $m$、每个 $r>0$，所有充分大的尺寸上合并返回可积，且
+$$
+ \left|L_{\rm mid}-\langle\bar J_0-\bar J_1\rangle_{\rm win}
+ -\epsilon^2 N\int\mathcal R_n(F^{\rm tot}_{m,n}(\eta);\eta)\,d\eta\right|
+ < C_*\|\phi_*-\phi_m\|_{\mathscr Y}+r .
+$$
+[原次序的 (119)](SlabHeat3D/MiddleReturnLimit.lean)先取尺寸上极限，再令 $m$ 增大。为在 Lean 中写全自然数序列，Hartree 小量条件以外的误差定义为零。同一定理证明充分大时该条件成立，并核对同一输入的投影与可积性。[独立命题检查](PhysicalStatementChecks.lean)展开两类 Hessian、原频率、真实源和完整极限。仍缺返回本身趋零。此处未假定未知响应收敛，也未对高阶返回施加测试范数下一致有界的条件。

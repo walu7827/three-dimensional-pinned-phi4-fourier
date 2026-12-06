@@ -207,3 +207,4 @@ import SlabHeat3D.PhysicalParityReturn
 import SlabHeat3D.PhysicalFaceWeak
 import SlabHeat3D.PrescribedTimeTest
 import SlabHeat3D.PrescribedBath
+import SlabHeat3D.MiddleReturnLimit

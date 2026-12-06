@@ -8252,3 +8252,72 @@ example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B)
   prescribed_bath_cancel p hl ha hd hB c
 
 end
+
+section
+open Filter
+open scoped Topology SchwartzMap ContDiff
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 200000
+set_option synthInstance.maxSize 8192
+set_option backward.isDefEq.respectTransparency false
+variable {ν ℓ α δ B : ℝ}
+local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
+
+-- The list is chosen before the microscopic sequence, in the original symmetry space.
+example (p : 0<ν) :
+    Tendsto (fun j => ((prescribedLists p ℓ α δ B j).map fun a =>
+      parityProduct (ℓ*B) a.smooth.continuous (parityPolynomial a.poly)).sum)
+      atTop (𝓝 (prescribedTest p ℓ α δ B)) :=
+  prescribed_lists_tendsto p ℓ α δ B
+
+example (a : FixedProduct (ℓ*B)) :
+    ContDiff ℝ ∞ a.ψ ∧ tsupport a.ψ ⊆ Ioo 0 (ℓ*B) ∧
+      SmoothSlabTest (parityPolynomial a.poly) :=
+  ⟨a.smooth,a.inside,parity_polynomial_smooth _⟩
+
+-- The same cost works on every board, for every pair of time tests.
+example (p : 0<ν) (hl : 0<ℓ) {n M : ℕ} [NeZero M] {e : ℝ}
+    {V : Matrix (Site n M) (Site n M) ℝ} {u : Fin (n+1) → ℂ} {y v : ℝ → JointH}
+    (h : IsSlabResponse V ν e ℓ u y v) (φ ψ : ParityTimeSpace (ℓ*B)) :
+    dist (parityTimePair φ (parityWeakVector p ℓ B h.2.1))
+      (parityTimePair ψ (parityWeakVector p ℓ B h.2.1)) ≤ ‖φ-ψ‖*weakCost p ℓ B :=
+  weak_substitution p hl B h φ ψ
+
+-- Expand both input Hessians and both signs, with N=n+1 even at finite n.
+example {n M : ℕ} [NeZero M] (V : Matrix (Site n M) (Site n M) ℝ)
+    (u : Fin (n+1) → ℂ) (z η : ℝ) (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ))
+    (l : List (FixedProduct (ℓ*B))) :
+    totalInput V u z δ B η β l =
+      faceAngularDensity n z δ B η • faceHessian V (η/n) +
+        ((n:ℂ)/(n+1)) • (l.map fun a => β a η •
+          bulkHessian V (packetHessian u (parityPolynomial a.poly)) B (η/n)).sum := rfl
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
+  (p : 0<ν) (he : ∀ n,0≤ε n)
+  (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+  (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+  (ha : 0<α) (hd : 0<δ) (hB : δ≤B)
+  (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+local notation "V" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "C₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+local notation "F" => (fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) j η =>
+  totalInput (V n s) (wrappedWindow g n) (α*ε n^2) δ B η β (prescribedLists p ℓ α δ B j))
+local notation "r" => (fun n s β j η => sourceRead ν 1 (ε n) (B*n) (η/n)
+  (highReturn (V n s) (C₀ n s) (F n s β j η) (B*n) (η/n)))
+
+-- Check (119) on the actual return, including eventual validity of the projection
+-- on the same boards. No convergence of the unknown microscopic response is assumed.
+include scale hl hr aspect ha hd hB hg in
+example :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ),
+      (∀ a t,0≤t → (∫ η,β a η*portPhase η t)=sourceTimeTest ℓ B a.ψ t) ∧
+      (∀ j,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,0<n ∧ cMass (wrappedWindow g n)=1 ∧
+        (∀ η,ReturnProjection (V n s) (C₀ n s) (F n s β j η) (B*n) (η/n)) ∧
+        Integrable (r n s β j)) ∧
+      Tendsto (fun j => limsup (fun n => if s : 3*ε n<ν^4 then
+        ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (V n s) ν (ε n))-
+          prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,r n s β j η)‖
+        else 0) atTop) atTop (𝓝 0) :=
+  middle_return_limit p he scale hl hr aspect g hg ha hd hB
+
+end
