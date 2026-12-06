@@ -12543,3 +12543,47 @@ example (hn : 0<n) (P Q : RealPoly211) (K : ℕ) (H : SlotLevel n M l 0)
   physical_micro214 p a s hn P Q K H g i r
 
 end
+section
+open SlabHeat3D.EulerSum MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+-- R24 §4. Both directions, with the rate chosen before the board polynomials.
+example {ν : ℝ} (p : 0<ν) :
+    ∃ r>0,∃ H : ℝ,∀ P Q : RealPoly211,∃ L : ℝ,
+      ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+        let U := hartreeEnergyRoot n M p zero_le_one a s
+        let F := board211 P Q (energyDriftMatrix U)ᵀ
+        (∀ i,(∑ j,|U i j| * Real.exp (r*slabDistance i j))≤H ∧
+          (∑ j,|U⁻¹ j i| * Real.exp (r*slabDistance i j))≤H) ∧
+        ∀ v : ℝ,∀ i,
+          (∑ j,|NormedSpace.exp (v • F) i j| * Real.exp (r*distance215 i j))≤Real.exp (|v| * L) ∧
+          (∑ j,|NormedSpace.exp (v • F) j i| * Real.exp (r*distance215 i j))≤Real.exp (|v| * L) := by
+  obtain ⟨r,rp,H,_,f⟩ := local_matrices215 p
+  refine ⟨r,rp,H,fun P Q => ?_⟩
+  obtain ⟨L,_,g⟩ := f P Q
+  refine ⟨L,?_⟩
+  intro n M _ ε a s U F
+  obtain ⟨u,w,_,_,_,b⟩ := g n M a s
+  exact ⟨fun i => ⟨u.2.1 i,w.2.2 i⟩,fun v i => ⟨(b v).2.1 i,(b v).2.2 i⟩⟩
+
+-- R24 (216). Both marks, arbitrary remaining degree, same square-root volume on both sides.
+example {ν : ℝ} (p : 0<ν) (P Q : RealPoly211) (B : ℝ) :
+    ∃ R : ℝ,0≤R ∧ ∃ w : RelativeStep → ℝ,(∀ u,0≤w u) ∧ Summable w ∧
+      ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+        let U := hartreeEnergyRoot n M p zero_le_one a s
+        ∀ t : ℝ,0≤t → ε^2*t≤B →
+          ∀ {k d : ℕ} (e : MarkLayout k d) (x : ComplexSlots (SlabCoord (Site n M)) k)
+            (h D : ℝ),0≤D →
+            (∀ τ b,cLength (read193 τ U (t+h) e b x)/Real.sqrt (slabVolume n M)≤D) →
+            ∀ σ c,cLength (read193 σ U h e c
+              (tensor214 (NormedSpace.exp (t • drift214 U ε P Q)) x))/Real.sqrt (slabVolume n M)
+              ≤R^d*((2*(∑' u,w u))^2*D) := by
+  obtain ⟨R,r,w,g,m,b⟩ := physical215 p P Q B
+  refine ⟨R,r,w,g,m,?_⟩
+  intro n M _ ε a s U t ht bt k d e x h D dp q σ c
+  exact ((b n M a s).2 t ht bt).2 e x h dp q σ c
+
+end
