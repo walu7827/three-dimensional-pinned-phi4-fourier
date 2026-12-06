@@ -9495,3 +9495,69 @@ example (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(Pac
   ⟨(r14_127_packet p a scale hd aspect hb hl g hg f hf).2,
     r14_read44_packet p a scale hd aspect hb hl g hg f hf⟩
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "H" => referenceGibbs U
+local notation "c" => hartreeProfile n M p zero_le_one a s
+
+-- Test the fourth normal equations against the original unprojected force.
+example {A : J → J → ℂ} (h : ReturnInput A) (T ξ : ℝ) :
+    let X := highReturn U c A T ξ-energyAppellTensor U H (returnSixSlots U A T ξ)
+    (∃ K : ComplexSlots J 4,X=energyAppellTensor U H K) ∧
+    ∀ L : ComplexSlots J 4,duhamelForce U c T ξ (fourthWick U A)-X ∈
+      orthogonalTests H (energyAppellTensor U H L) :=
+  fourth_part_spec p a s h
+end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3200000
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+include scale hd aspect hl hg ha d hB
+
+-- Expand both weights, the sign, n/N and the outside area conversion in (128).
+example (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
+    let q := fun (n : ℕ) (η : ℝ) => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let F := faceAngularDensity n (α*ε n^2) δ B η • faceHessian V (η/n) +
+        ((n:ℂ)/(n+1)) • (l.map fun u => β u η • bulkHessian V
+          (packetHessian (wrappedWindow g n) (parityPolynomial u.poly)) B (η/n)).sum
+      sourceRead ν 1 (ε n) (B*n) (η/n)
+        (highReturn V (hartreeProfile n (m n) p zero_le_one (a n) s) F (B*n) (η/n)-
+          energyAppellTensor V (referenceGibbs V) (returnSixSlots V F (B*n) (η/n)))
+      else 0
+    (∀ᶠ n in atTop,Integrable (q n)) ∧
+    Tendsto (fun n => (ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q n η)) atTop (𝓝 0) :=
+  r14_128 p a scale hd aspect hl g hg ha d hB β l
+
+-- The surviving read uses the full time on the original combined input.
+example :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      let q := fun j (n : ℕ) (η : ℝ) => if s : 3*ε n<ν^4 then
+        let V := W n s
+        let F := totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β (prescribedLists p ℓ α δ B j)
+        sourceRead ν 1 (ε n) (B*n) (η/n)
+          (energyAppellTensor V (referenceGibbs V) (returnSixSlots V F (B*n) (η/n)))
+        else 0
+      (∀ j,∀ᶠ n in atTop,Integrable (q j n)) ∧
+      Tendsto (fun j => limsup (fun n => if s : 3*ε n<ν^4 then
+        ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (W n s) ν (ε n))-
+          prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q j n η)‖ else 0)
+          atTop) atTop (𝓝 0) :=
+  r14_sixth_middle p a scale hd aspect hl g hg ha d hB
+end
