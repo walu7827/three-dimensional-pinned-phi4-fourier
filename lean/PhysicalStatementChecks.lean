@@ -9436,3 +9436,62 @@ example (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(Pac
     ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then r n s η L else 0) atTop (𝓝 0) :=
   r14_125_packet p a scale hd aspect hb hl g hg f hf
 end
+
+section
+open SlabHeat3D.EulerSum Finset Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "Mat" => Matrix J J ℂ
+example (T : ComplexSlots J 4) :
+    let f := energyAppellTensor 1 (referenceGibbs U) T
+    Real.sqrt (testPower ν 1 ε (fun x => f x-(∫ y,f y ∂gibbs n M ν 1 ε)))≤
+      wickBound44 ν*((Real.sqrt (slabVolume n M))⁻¹*cLength T+
+        sixTraces44 (delta44 U ν ε) T) :=
+  r12_103_fourth p a s T
+
+example (A : J → J → ℂ) (L T ξ : ℝ) (x : Phase n M) :
+    tailTest44 U A L T ξ x=∫ t in Ioc L T,portPhase ξ t*output44 U A t x :=
+  tail44_integral p a s A L T ξ x
+end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B)
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+
+include scale hd aspect hb
+
+example (hl : 0<ℓ) :
+    let X := fun n s (η : ℝ) => faceHessian (W n s) (η/n)
+    let r := fun (η L : ℝ) n => if s : 3*ε n<ν^4 then
+      Real.sqrt (testPower ν 1 (ε n) (tailTest44 (W n s) (X n s η) L (B*n) (η/n))) else 0
+    let q := fun (η : ℝ) n => if s : 3*ε n<ν^4 then
+      read44 (W n s) ν (ε n) (B*n) (η/n) (X n s η) else 0
+    (∃ D : ℝ,0≤D ∧ ∀ η L : ℝ,0≤L → limsup (r η L) atTop≤D*(1+L)^(-((1:ℝ)/13))) ∧
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ η,‖q η n‖≤C) ∧
+    ∀ η,Tendsto (q η) atTop (𝓝 0) :=
+  ⟨(r14_127_face p a scale hd aspect hb hl).2,
+    r14_read44_face p a scale hd aspect hb hl⟩
+
+example (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    let X := fun n s (η : ℝ) => bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n)
+    let r := fun (η L : ℝ) n => if s : 3*ε n<ν^4 then
+      Real.sqrt (testPower ν 1 (ε n) (tailTest44 (W n s) (X n s η) L (B*n) (η/n))) else 0
+    let q := fun (η : ℝ) n => if s : 3*ε n<ν^4 then
+      read44 (W n s) ν (ε n) (B*n) (η/n) (X n s η) else 0
+    (∃ D : ℝ,0≤D ∧ ∀ η L : ℝ,0≤L → limsup (r η L) atTop≤D*(1+L)^(-((1:ℝ)/13))) ∧
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ η,‖q η n‖≤C) ∧
+    ∀ η,Tendsto (q η) atTop (𝓝 0) :=
+  ⟨(r14_127_packet p a scale hd aspect hb hl g hg f hf).2,
+    r14_read44_packet p a scale hd aspect hb hl g hg f hf⟩
+end

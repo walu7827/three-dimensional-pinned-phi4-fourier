@@ -225,3 +225,4 @@ import SlabHeat3D.Opposite44Translations
 import SlabHeat3D.Transfer44Position
 import SlabHeat3D.Parts44Diagonal
 import SlabHeat3D.Mixed44Six
+import SlabHeat3D.Variance44Physical
