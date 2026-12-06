@@ -9782,3 +9782,100 @@ example (η : ℝ) (v w : Fin 4) (lt : v<w) (y z : Fin 4)
       else 0)/(ε n*n)) atTop (𝓝 0) :=
   (r17_151 p a scale hd aspect hl g hg ha d hb β l).2.2 η v w lt y z L hL
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+section
+variable {n M : ℕ} [NeZero M]
+local notation "S" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "Mat" => Matrix J J ℂ
+variable {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "K" => physicalHartree n M p zero_le_one a s
+local notation "Δ" => gap149 U ν ε
+variable (hp : 0<ε) (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) {L T : ℝ} (l : 0≤L) (u : L≤T) (ξ : ℝ)
+local notation "Q" => odd152 (collect152 fun v w y z => q152 U K Δ ε A v w y z L T ξ)
+local notation "E" => odd152 (collect152 fun v w y z => error152 U K Δ ε A v w y z L T ξ)
+
+include hp u in
+example :
+    (∑ j : Fin 4 × Fin 3,odd152 (term152 U (gibbs n M ν 1 ε) A L T ξ j.1
+      (pairedTail j.1 j.2) (pairedTail j.1 (pairedTail j.2 0)) (pairedTail j.1 (pairedTail j.2 1))))=
+    ((drift44 U)ᵀ*Q+Q*drift44 U)+((ξ:ℂ)*Complex.I) • Q+E :=
+  r17_152_identity p a s hp A (L:=L) (T:=T) u ξ
+
+include u in
+example (v w y z : Fin 4) :
+    Matrix.of (main151 U K Δ ε A v w y z L T ξ)=
+      generator152 U (q152 U K Δ ε A v w y z L T ξ)+
+      ((ξ:ℂ)*Complex.I) • q152 U K Δ ε A v w y z L T ξ+
+      (point152 U A y z (coeff152 U K Δ ε A v w) ξ L-
+       point152 U A y z (coeff152 U K Δ ε A v w) ξ T) :=
+  parts152 p a s A v w y z (L:=L) (T:=T) u ξ
+
+example (X : Mat) :
+    fourthWick U (hessian152 U (odd152 X))=
+      energyAppellTensor U (gibbs n M ν 1 ε) (halfSlots (hessian152 U (odd152 X))) :=
+  center152 p a s X
+
+include hp l u in
+example {d : ℝ} (k : 0≤d) (h : PairBound A d) :
+    let b := 6*(2*(cost152 ν d*ε)+(T-L)*(remCost152 ν d*ε^4))
+    PairBound Q (6*((T-L)*(cost152 ν d*ε))) ∧ size44 E≤Real.sqrt 2*b ∧
+    Real.sqrt (testPower ν 1 ε (wick152 U E))≤polarSize ν (((1+1/ν)*(b+b))*(1+1/ν)) :=
+  r17_152_bounds p a s hp (A:=A) (L:=L) (T:=T) k h l u ξ
+
+include hp l u in
+example (hn : 0<n) :
+    let R := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
+    let F := wick152 U Q
+    let Z := wick152 U E
+    let H := hartreePerturbation (hartreeProfile n M p zero_le_one a s)
+    let r := truePair (n:=n) (M:=M) ν 1 ε F
+    R (wick152 U (same152 U (gibbs n M ν 1 ε) A L T ξ))=
+      (portPhase ξ T*r T-r 0)/(slabVolume n M:ℂ)-
+      (ε:ℂ)*R (H F)+R Z :=
+  r17_152_source p a s hp hn A (L:=L) (T:=T) l u ξ
+end
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "Kₙ" => fun n (s : 3*ε n<ν^4) => physicalHartree n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+variable {α δ : ℝ}
+local notation "wₙ" => wrappedWindow g
+
+
+
+example (hb : 0≤B) :
+    Result152 (m:=m) p a B (fun n _ V η => Matrix.of (faceHessian V (η/n))) :=
+  r17_152_generator_face p a scale hd aspect hl hb
+
+example (hb : 0≤B) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    Result152 (m:=m) p a B (fun n _ V η => Matrix.of
+      (bulkHessian V (packetHessian (wₙ n) f) B (η/n))) :=
+  r17_152_generator_packet p a scale hd aspect hl g hg hb f hf
+
+example (ha : 0<α) (d : 0<δ) (hb : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
+    (η : ℝ) (L : ℕ → ℝ) (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n) :
+    Tendsto (fun n =>
+      (if s : 3*ε n<ν^4 then
+        let V := W n s
+        let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
+        let X := odd152 (collect152 fun v w y z =>
+          q152 V (Kₙ n s) (gap149 V ν (ε n)) (ε n) A v w y z (L n) (B*n) (η/n))
+        size44 ((drift44 V)ᵀ*X+X*drift44 V)
+      else 0)/(ε n*n)) atTop (𝓝 0) :=
+  r17_152_generator p a scale hd aspect hl g hg ha d hb β l η L lo hi
+end

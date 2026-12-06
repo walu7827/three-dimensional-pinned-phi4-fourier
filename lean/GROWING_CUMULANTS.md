@@ -3755,4 +3755,29 @@ $$
 $$
 [已验证的强度](SlabHeat3D/MeanStatement.lean)是固定 $\eta$ 时为 $o(\epsilon_n n)$，且对 $\eta$ 和 $L_n\ge0$ 一致为 $O(\epsilon_n n)$。未对测试列取外极限。
 
-这只处理同点导数项。还要按 (148) 的对称化汇总标签、四次项及其他二次项，并按 (152) 分部得到 $Q$、两端点和含 $\epsilon^4$ 有序余项的误差界。真实源配对及 (153)–(154) 的消去尚未完成。
+上式仅处理同点导数项。下文将两种有序余项放回，按原文分部。
+
+## R17 同点项的生成元分部
+
+对应 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L23-L28) 和 [R17 (149)–(154)](../ROUND17_RIGHT_SOURCE.md#L49-L120)。本段的 $K_{\rm same}$ 只包括四点块读取一条 $i$ 腿和三条同点 $q_l$ 腿的部分。以下用 $L$ 表示原文的下截点 $U$，用 $W=K_H^{1/2}$ 表示能量平方根。
+
+**标签与符号。** [原有序和](SlabHeat3D/Parts152Return.lean)先选四条行中的微分行，再从剩余三条中选入块的行。[交换标签](SlabHeat3D/Parts152Orders.lean)将十二项合为[六个严格递增对](SlabHeat3D/Parts152Labels.lean)。交换可能颠倒两个剩余标签，取对称部分后两种顺序相同。即使行数值相同，重数仍保留。[逐对收缩](SlabHeat3D/Parts152Energy.lean)从真实 Gibbs 四点累积量得到 $-c_i'$ 和两个有序余项。
+
+**分部。** 令 $D$ 为物理坐标下的谐漂移，$Y(s)=e^{i\xi s}\sum_i c_i(s)y_i(s)\otimes z_i(s)$，$Q_{vw}=\int_L^T Y(s)\,ds$。由[两行的导数](SlabHeat3D/Parts152Rate.lean)及[生成元与积分换序](SlabHeat3D/Parts152Drift.lean)，[原截段恒等式](SlabHeat3D/Parts152Integral.lean)为
+$$
+\int_L^T e^{i\xi s}\sum_i -c_i'(s)y_i(s)\otimes z_i(s)\,ds
+ = D^T Q_{vw}+Q_{vw}D+i\xi Q_{vw}+Y(L)-Y(T).
+$$
+把两个有序余项的积分加进右边的误差。求和并[取对称和镜像奇部](SlabHeat3D/Parts152Odd.lean)，得到 $K_{\rm same}=(L_H+i\xi)Q+E_{\rm same}$。这里 $L_H$ 在物理二次系数上作用为 $D^T Q+QD$。[能量 Hessian](SlabHeat3D/Parts152Chart.lean)用逆能量矩阵将 $X+X^T$ 换回两条能量腿，补偿 Wick 约定的 $1/2$，并核对生成元方向。
+
+**范数。** [逐时及积分算子界](SlabHeat3D/Parts152Pair.lean)先对两个剩余行使用帧界。[两个端点和两种有序误差](SlabHeat3D/Parts152Bounds.lean)分别付 $O(\epsilon)$ 和 $O((T-L)\epsilon^4)$。由[镜像换中心](SlabHeat3D/Parts152Center.lean)，真实与谐二次式相差的常数精确为零。再用已证的真实二次 Gram 界，得到[六对合计](SlabHeat3D/Parts152Power.lean)
+$$
+\|\operatorname{mat}(Q)\|_{\rm op}\le C\epsilon(T-L),\qquad
+|E_{\rm same}|_V+\|E_{\rm same}\|_*
+ \le C(\epsilon+(T-L)\epsilon^4).
+$$
+常数只需钉扎参数和输入矩阵界。[从 (151) 回到生成元](SlabHeat3D/Parts152Estimate.lean)时只需另付两端和频率项。令 $T=Bn,\ \xi=\eta/n$，[除以 $\epsilon n$ 后](SlabHeat3D/Parts152Scale.lean)这部分至多 $C(2+B|\eta|)/n$。沿原尺寸序列用 [(151) 的极限](SlabHeat3D/Parts152Limit.lean)和[有限和](SlabHeat3D/Parts152Sum.lean)，得到[端面、波包和组合输入](SlabHeat3D/Parts152Physical.lean)的 $|L_H Q|_V=o(\epsilon n)$。固定频率和测试列，允许非负下限随尺寸移动且最终不超过上限。
+
+**真实源。** [逐频率等式](SlabHeat3D/Parts152Source.lean)已把 $K_{\rm same}$ 的配对写成带末端相位的真实配对差、$-\epsilon BQ$ 的源配对和误差配对，保留原体积因子。这里 $B$ 在 $BQ$ 中表示扰动算子。尚须在原频率权下消去末端、使用端面秩界和处理扰动。
+
+**剩余范围。** (148) 的完整对称化和时间截段尚须与上述有序和接合。另有两对 $\Delta$、四点块读取两条或三条 $i$ 腿的误差、四次修正和 (147) 的真实配对。完整 (152)、谐源 (153) 与真实源 (154) 尚未闭合。
