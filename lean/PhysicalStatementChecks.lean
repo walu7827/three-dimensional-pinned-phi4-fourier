@@ -13011,3 +13011,73 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   return_norm218 p a scale hd aspect hb
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+open Classical
+
+-- R24 (218) at zero, in the actual clock and with the full selected drift.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      ∀ K : ℕ,
+      let Z := state214 W (ε n) P Q K (start214 (l:=l) y) w
+      ‖((n:ℝ)*ε n) • slabRead ν 1 (ε n) B (fun r =>
+        complexObservable p zero_le_one (a n) W
+          (symSlots ((3:ℂ) • selectedDrift W W⁻¹ (Z 0 r))))‖≤δ := by
+  have q := third_zero218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+  simp only [read_eq218,Function.comp_apply,same_eq218] at q
+  exact q
+
+-- Positive layers. Expand the surviving permutation sum, sign, factorial,
+-- raising multiplicity and both powers of the coupling in the original clock.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 W (ε n) P Q K H w
+      let Y := piece218 W (ε n) P Q K H w i
+      let k := 2*(l+i)+3
+      ‖((n:ℝ)*ε n) • slabRead ν 1 (ε n) B (fun r =>
+        complexObservable p zero_le_one (a n) W
+          (symSlots ((3:ℂ) • selectedDrift W W⁻¹ (Z (i+1) r))))+
+        ((n:ℝ)*ε n^2) • slabRead ν 1 (ε n) B (fun r =>
+          complexObservable p zero_le_one (a n) W (symSlots
+            (((3:ℂ)*(((k:ℂ)+1)*((((k+3).factorial:ℝ)⁻¹:ℝ):ℂ))) •
+              ∑ e : LegPair (k+3),∑ σ ∈ univ.filter (fun σ => latest196 σ e),
+                markMap196 W e (permMap196 σ (Y r)))))‖≤δ := by
+  have q := third_old218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+  simp only [read_eq218,Function.comp_apply,same_eq218,part_apply218,pairFactor218,permWeight197] at q
+  exact q
+
+end
