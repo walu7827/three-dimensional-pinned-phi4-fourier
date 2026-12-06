@@ -3847,3 +3847,19 @@ $$
 $$
 
 **代回 (119)。** [真实源配对](SlabHeat3D/Four148Read.lean)至多再付 $\sqrt{T/(n+1)}$。对 $T=Bn$，[逐频率控制](SlabHeat3D/Four148Limit.lean)与[原组合输入](SlabHeat3D/Four148Total.lean)给出每个固定列表上两类积分各自趋零，允许频率无关的移动下限。乘原前因子 $\epsilon^2(n+1)$ 后仍趋零。[零下限的中窗定理](SlabHeat3D/Four148Middle.lean)保留真实六阶时间积分，仅把低次频率积分缩到完整四次修正与同点二次项的带号和。先保持每个固定列表的尺寸上极限，再撤去列表。剩余两项仍须按 R17 §§2、4 处理。
+
+## R17 四次修正中的两条同点腿
+
+**原文位置。** [R17 (148) 与 §2](../ROUND17_RIGHT_SOURCE.md#L33-L45) 对真实源的第一种收缩，供 [(154)](../ROUND17_RIGHT_SOURCE.md#L105-L122) 和 R21 (190)。沿 [R15 (130)–(131)](../ROUND15_SIXTH_WINDOW.md#L23-L38) 先作第一次时间积分。
+
+**按标签分类。** 固定 (130) 的微分腿，六条有序腿中前三条来自 $l$，后三条来自 $i$。[取补集](SlabHeat3D/Quartic148Labels.lean)将保留的四条腿和内部一对一一对应。[原系数恒等式](SlabHeat3D/Quartic148Classes.lean#L27)按内部一对中 $i$ 腿的条数 $r=0,1,2$ 求和。相同坐标的不同标签仍各计一次。记三项为 $K_{ll},K_{il},K_{ii}$。
+
+**两条 $l$ 腿。** 在此情形，另外一条 $l$ 腿保留。把 $\mathbf1_{[L,T]}(s)e^{i\xi s}$ 作为模至多一的时间权，[首次积分](SlabHeat3D/Quartic148Path.lean)由 (131) 的平稳路径平方积分给出 $C\sqrt T$。对每个微分位置，[精确等式](SlabHeat3D/Quartic148Left.lean#L54)允许积分后再读取动量列 $l$，[乘对角差并换为位置行](SlabHeat3D/Quartic148Slice.lean)只付 $C\epsilon^2$。全程使用未对称张量。由[统一累积量 Gram 矩阵](SlabHeat3D/Quartic148Power.lean)限制到这些有序标签，保留阶乘归一化，[得到](SlabHeat3D/Quartic148Bound.lean#L31)
+$$
+ V^{-1/2}\|K_{ll}\|_{\rm HS}\le C\epsilon^2\sqrt T,\qquad
+ \left(V^{-1}\mathbb E_\mu|\mathcal A_4(K_{ll})|^2\right)^{1/2}
+ \le C'\epsilon^2\sqrt T .
+$$
+这里常数对有统一算子界的输入、允许的板和实频率一致。取 $0<T\le Bn$，$L\ge0$。真实源再乘的因子至多 $\sqrt{T/(n+1)}$。
+
+**代回 (119)。** 取 $T=Bn$，由 $(\epsilon^2\sqrt{Bn})^2=B(n\epsilon^2)\epsilon^2\to0$ 得[带权极限](SlabHeat3D/Quartic148Limit.lean)。[组合输入](SlabHeat3D/Quartic148Total.lean)保留端面权、波包权和 $n/(n+1)$。每个固定列表上，乘 $\epsilon^2(n+1)$ 后该真实源积分仍趋零。[逐板带号分拆](SlabHeat3D/Quartic148Split.lean)和[中窗极限](SlabHeat3D/Quartic148Middle.lean#L82)取 $L=0$，先取尺寸上极限，再撤去列表。六阶时间积分保留。低次频率积分缩到 $K_{il}$、$K_{ii}$ 的真实四次读数与同点二次读数之和。只用了剩余和的可积性。另两类各自的带权极限和同点二次项接 (154) 仍待证。
