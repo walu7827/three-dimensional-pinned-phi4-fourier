@@ -9229,3 +9229,68 @@ example {ν ℓ A : ℝ} (p : 0<ν) {m : ℕ → ℕ} [∀ k,NeZero (m k)]
         ‖Matrix.trace (Eᴴ*Yᵀ*Matrix.diagonal w*X*E*Z)/(slabVolume k (m k):ℂ)‖<δ :=
   r14_opposite_translations L R F p a ha aspect scale flip B
 end
+
+section
+open SlabHeat3D.EulerSum Finset Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "Mat" => Matrix J J ℂ
+
+-- Both derivative placements together give one diagonal, with exactly
+-- one inverse root in each off-diagonal block.
+example (X Y : Mat) (i : S) :
+    (∑ l,exchange44 (chartRows44 U X) (chartRows44 U Y) (cov44 U) i l)=
+      (X*switch44 (complexChart U⁻¹)*Yᵀ) (.inl i) (.inl i) :=
+  transfer44_exchange p a s X Y i
+
+-- Check the two contracted slots against the original ordered tensor.
+example (A : Mat) (L T ξ : ℝ) (i j : J) :
+    sameTrace44 (delta44 U ν ε) false (long44 U A L T ξ) i j=
+      ∫ t in Ioc L T,portPhase ξ t*
+        (∑ x,∑ y,delta44 U ν ε x y*slots44 U A t 1 ![x,y,i,j]) := by
+  simpa only [positionTrace44,sameTrace44,Bool.false_eq_true,if_false] using
+    same44_integral p a s (delta44 U ν ε) A false i j L T ξ
+
+-- The upper time is B n. Changing variables restores n ε².
+example (A : Mat) (hp : 0<ε) {B L : ℝ} (l : 0≤L) (b : 0≤B) (η : ℝ) :
+    (Real.sqrt (slabVolume n M))⁻¹*rowHS
+      (sameTrace44 (delta44 U ν ε) false (long44 U A L (B*n) (η/n)))≤
+      ((n:ℝ)*ε^2)*(∫ t in Ioc (0:ℝ) B,scaledRead44 U ν ε A (n*t)) :=
+  transfer44_time p a s hp A l b _
+end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B) (hl : 0<ℓ)
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+include scale hd aspect hb hl
+
+-- Both original inputs. Choose the domination threshold before η and L.
+example :
+    let X := fun n s (η : ℝ) => Matrix.of (faceHessian (W n s) (η/n))
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
+      positionLong44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)≤C) ∧
+    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+      (Real.sqrt (slabVolume n (m n)))⁻¹*rowHS (sameTrace44 (delta44 (W n s) ν (ε n))
+        false (long44 (W n s) (X n s η) L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
+  r14_125_position_face p a scale hd aspect hb hl
+
+example (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    let X := fun n s (η : ℝ) => Matrix.of (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n))
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
+      positionLong44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)≤C) ∧
+    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+      (Real.sqrt (slabVolume n (m n)))⁻¹*rowHS (sameTrace44 (delta44 (W n s) ν (ε n))
+        false (long44 (W n s) (X n s η) L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
+  r14_125_position_packet p a scale hd aspect hb hl g hg f hf
+end

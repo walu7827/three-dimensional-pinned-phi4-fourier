@@ -3586,3 +3586,25 @@ $$
 3. [联合可测性](SlabHeat3D/Opposite44Frame.lean)允许交换两次几乎处处量词。再按两极化求和，用统一界作[帧平均的支配收敛](SlabHeat3D/Opposite44Average.lean)。[复数帧恒等式](SlabHeat3D/Opposite44Resolution.lean)保留体积 $V$ 和两极化计数。[右侧系数取共轭](SlabHeat3D/Opposite44Matrix.lean)恢复原式的双线性转置。于是得到[绝对对角平均](SlabHeat3D/Opposite44Limit.lean)和[循环迹界](SlabHeat3D/Opposite44Weight.lean)。权可依赖尺寸和时间，无需光滑性。小耦合范围仅在序列尾部使用。
 
 [R14 §4](../ROUND14_FOURTH_RETURN.md#L97-L116) 的两个调用仍缺实际矩阵代入。第一类从已证的位置对角常数替换出发，第二类要处理 $C_{\rm ph}H_*+H_*C_{\rm ph}^T$。须验证能量坐标中的交换符号，对两类输入撤去 (51) 近似，并用原最大元界、时间和频率估计完成 (125)。本轮没有给 (125) 或 (128) 标记完成。
+
+## R14 两条位置腿的真实收缩
+
+[R14 (125)](../ROUND14_FOURTH_RETURN.md#L84-L108) 对有序四阶张量的前两槽收缩。设 $A$ 是端面或体内输入，$U$ 为真实 Hartree 刚度的正平方根，$D=\operatorname{diag}(U,1)$，$S$ 为原开板能量传播。先用[位置对角替换](SlabHeat3D/Period44Replacement.lean)将 $\Delta_{q_l q_l}/\epsilon^2$ 换为共同实常数 $d$。
+
+**交换和的精确矩阵。** [原行计算](SlabHeat3D/Transfer44Native.lean)给出位置行来自 $D^{-1}SD$ 的位置输出，另一种来自 $ASD$ 的动量输出。收缩时，物理位置旁的协方差留下一个 $U^{-1}$。因此两种微分位置之和的内部能量矩阵恰为
+$$
+ F=\begin{pmatrix}0&U^{-1}\\ U^{-1}&0\end{pmatrix}.
+$$
+记 $P$ 为交换位置和动量输出的行置换。两种对角都读 $D^{-1}S F (R S)^T$ 的位置半块，分别取 $R=D^{-1}$ 和 $R=PA$。常数 $d$ 留在外面。
+
+**按 (51) 和 (96) 撤近似。** [零时协方差乘正向能量矩阵](SlabHeat3D/Transfer44Chart.lean)给出真实逆矩阵。先换为裸周期乘积，再对同一网格的乘子作[固定有限平移逼近](SlabHeat3D/Transfer44Inverse.lean)。把同一个位置块放在[两个非对角位置](SlabHeat3D/Transfer44Switch.lean)，每次近似都只交换极化。端面和体内的 $A$ 沿用[原 Fejér 近似](SlabHeat3D/Transfer44Inputs.lean)。
+
+三处归一化 HS 差均至多 $\delta$，左右和内部算子界依次为 $l,r,b$ 时，[乘积误差](SlabHeat3D/Transfer44Product.lean)至多 $[r(b+l)+lb]\delta$。取位置对角不增 HS，固定近似的最大元有界，故 (94) 给出[均方消去](SlabHeat3D/Transfer44Diagonal.lean)。只对可数精度取满测集交，得到[真实矩阵极限](SlabHeat3D/Transfer44Limit.lean)。这一估计也供 (126) 调用，后者的内部矩阵仍需单独识别。
+
+**回代与积分。** [放回两个未收缩行](SlabHeat3D/Transfer44Stack.lean)，保留有序张量两项各自的系数 9。令 $r_n(s)$ 为用真实 $\Delta/\epsilon^2$ 收缩后除以 $\sqrt V$ 的 HS 范数。[逐时结论](SlabHeat3D/Transfer44Point.lean)是对几乎每个 $a\in(0,B]$ 有 $r_n(na)\to0$。[一致上界](SlabHeat3D/Transfer44Bound.lean)直接使用真实二点差和有界行，不依赖近似精度或频率。由[相位积分与换元](SlabHeat3D/Transfer44Time.lean)，(125) 中这一配对的左边至多
+$$
+ n\epsilon^2\int_0^B r_n(na)\,da .
+$$
+按 $n\epsilon^2\to\ell>0$ 作[支配收敛](SlabHeat3D/Transfer44Integrated.lean)。[最终命题](SlabHeat3D/Transfer44Position.lean)分别取原端面和体内 Hessian，沿所有允许序列、固定 $\eta,L$ 得到零极限。另有对全部 $\eta$ 和 $L\ge0$ 一致的界。小耦合只在序列尾部使用。
+
+余下的是 [R14 (126)](../ROUND14_FOURTH_RETURN.md#L109-L119) 中两条余腿的收缩，涉及分部后的真实漂移、端点及相位。尚未得到完整 (125)。
