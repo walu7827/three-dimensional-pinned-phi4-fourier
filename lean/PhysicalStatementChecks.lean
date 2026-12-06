@@ -8599,3 +8599,61 @@ example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 
       ‖(cov G-cov H)/(slabVolume n M:ℂ)‖≤C*ε := by
   exact r14_120 a ν L hν
 end
+
+section
+open SlabHeat3D.EulerSum Finset
+open scoped ComplexConjugate Matrix
+set_option maxHeartbeats 2800000
+set_option backward.isDefEq.respectTransparency false
+
+-- R14 §2 joins the same labels in order, also for an empty remainder.
+example {n M k : ℕ} [NeZero M] {V E : Type*}
+    [Fintype V] [DecidableEq V] [Fintype E] {L : ℝ}
+    (X : WickDiagram n M (Fin (k+3)) V E) (v : V)
+    (r : X.r 0=v ∧ X.r (Fin.succ 0)=v ∧ X.r (Fin.succ (Fin.succ 0))=v)
+    (h : X.admissible) (b : X.Bounded L) :
+    (∑ l,∑ a,‖X.afterThree.baseTensor v l a‖^2)≤
+      SlabHeat3D.EulerSum.tailCost V E k L*(((n:ℝ)+1)*area M) :=
+  three_tail_mass X v r h b
+
+-- Read the actual average and the two uncentered squares before
+-- imposing any condition on the three rows.
+example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
+    ∃ C : ℝ,0≤C ∧ ∀ (n M : ℕ) [NeZero M] (ε T ξ R : ℝ)
+      (he : 0≤ε) (hs : 3*ε<ν^4) (X : ∀ i,(a i).Input n M),
+      0<n → 0<R → R≤T → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
+      let W := hartreeEnergyRoot n M hν zero_le_one he hs
+      let Z := diagramSum a X W
+      let Y := fun x => (∫ t in (0:ℝ)..R,harmonicTransition W t Z x)/(R:ℂ)
+      let r := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
+      (∀ x,Z (slabReflection x)= -Z x) →
+      MemLp Y 2 (gibbs n M ν 1 ε) ∧
+      ‖r Z-r Y‖≤R*((2*Real.sqrt (1/((n:ℝ)+1))+
+        (|ξ|+ε)*Real.sqrt (T/((n:ℝ)+1)))*C) ∧
+      |(∫ x,‖Y x‖^2 ∂gibbs n M ν 1 ε)/slabVolume n M-
+        (∫ x,‖Y x‖^2 ∂referenceGibbs W)/slabVolume n M|≤C*ε :=
+  r14_short_average a ν L hν
+
+-- In (121) the smallness threshold supplies the Hartree inequality.
+-- Expand both the source and the momentum-reversed volume pairing.
+example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L β A : ℝ)
+    (hν : 0<ν) (hb : 0≤β) (ha : 0≤A) :
+    ∃ E K : ℝ,0<E ∧ 0≤K ∧
+    ∀ (n M : ℕ) [NeZero M] (ε ξ R : ℝ) (he : 0≤ε), ε≤E →
+    ∃ hs : 3*ε<ν^4, ∀ X : ∀ i,(a i).withThree.Input n M,
+      0<n → (n:ℝ)≤A*M → 1≤R → R≤β*n →
+      (∀ i,∃ v,(X i).threePositions v) →
+      (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
+      let W := hartreeEnergyRoot n M hν zero_le_one he hs
+      let Z := fun x => ∑ i,(X i).test W x
+      (∀ x,Z (slabReflection x)= -Z x) →
+      ‖(∫ x,(∫ t in Ioc (0:ℝ) (β*n),(trueSource ν 1 ε t x:ℂ)*portPhase ξ t)*
+        Z (momentumReverse x) ∂gibbs n M ν 1 ε)/((((n:ℝ)+1)*area M:ℝ):ℂ)‖≤
+        K*((Real.sqrt R)⁻¹+Real.sqrt ε+R*(ε+Real.sqrt (1/((n:ℝ)+1))+|ξ|)) := by
+  obtain ⟨E,K,ep,es,kp,b⟩ := r14_121_positions a ν L β A hν hb ha
+  refine ⟨E,K,ep,kp,?_⟩
+  intro n M _ ε ξ R he small
+  have hs : 3*ε<ν^4 := by linarith
+  exact ⟨hs,b n M ε ξ R he small hs⟩
+
+end

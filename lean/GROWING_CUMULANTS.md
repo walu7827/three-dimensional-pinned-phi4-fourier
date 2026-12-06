@@ -3333,3 +3333,20 @@ $$
 $$
 
 其中 $n+1$ 来自原板体积除以端面面积。还要验证在真实源配对下对谐传播时间求导和积分的交换，再代入 $T=Bn$。这里的 $B$ 在 $T=Bn$ 中表示固定时间窗参数，在 $L_H=L-\epsilon B$ 中表示力算子。
+
+## R14 短时平均与无偏移三条位置腿
+
+[R14 第二节 (121)](../ROUND14_FOURTH_RETURN.md#L41-L57) 用于[第三节的真实四阶返回](../ROUND14_FOURTH_RETURN.md#L59-L82)。这里 $N=n+1$，$V=NM^2$，$T=\beta n$。在 $n\le AM$、$1\le R\le T$ 下，[r14_121_positions](SlabHeat3D/PositionSourceBound.lean) 对无偏移位置腿证明
+
+$$
+ |[Z,S_\eta]|\le K\left(R^{-1/2}+\sqrt\epsilon+
+ R(\epsilon+N^{-1/2}+|\xi|)\right).
+$$
+
+耦合上限 $E>0$ 和 $K$ 先于两种尺寸、$0\le\epsilon\le E$、频率、时间窗及图系数选定。$3E<\nu^4$ 已证，故定义 Hartree 根所用的不等式自动满足。各项可有不同的固定图和次数，只对总和要求镜像奇。原配对在真实 Gibbs 律下翻转测试的动量并除以 $V$，保留振荡源，无复共轭。下游取 $\xi=\eta/n$。
+
+1. **短时替换。** 令 $Y=R^{-1}\int_0^R P_t^H Z\,dt$。[逐标签微分](SlabHeat3D/ShortSourceSlope.lean)在真实源上用生成元分部式，保留两个端点、$-i\xi$ 和 $-\epsilon B$。由 (120)、(102) 和原源界，[积分后的误差](SlabHeat3D/ShortAverage.lean)至多为 $CR[2/\sqrt N+(|\xi|+\epsilon)\sqrt{T/N}]$。另将 (120) 的两时协方差依次在两槽平均，镜像奇性消去总均值，得到 $|\|Y\|_*^2-V^{-1}\mathbb E_H|Y|^2|\le C\epsilon$。[开方后](SlabHeat3D/ShortAverageRate.lean)只余谐均方待估。这一步没有限制三条腿。
+2. **按原序连接余腿。** [指定前三个标签](SlabHeat3D/ThreeLegTail.lean)，从共同基点 $l$ 拆出余张量 $T_l$。共轭图与原图之间用恒等矩阵识别两个基点，同名余腿逐一相连。[连接后的偶度与连通性](SlabHeat3D/JoinedTailGraph.lean)和[确切求和](SlabHeat3D/JoinedTailSum.lean)允许应用 Euler 界，给出 [$\sum_l\|T_l\|_{\rm HS}^2\le CV$](SlabHeat3D/JoinedTailBound.lean)。这里也允许空余腿。此步只要求共同基点。
+3. **平稳谐路径与对称化。** [换到能量坐标](SlabHeat3D/ThreePositionMean.lean)后，三条原位置行成为同一逆根行。[条件 Wick 投影](SlabHeat3D/ConditionalWick.lean)逐腿作用。对每一组余腿坐标，把其投影系数放入时间积分，复用[平稳路径三腿投影的 Gram 不等式](SlabHeat3D/InitialTriple.lean)。它把指定三腿的核控制到时差协方差的逐元立方。由 [(26)](SlabHeat3D/SlabPositionDecay.lean)、另两条线的行列平方和与余腿传播收缩，[有序平方和](SlabHeat3D/FullTripleIntegral.lean)受 $\int_0^R|1/R|^2\,dt\sum_l\|T_l\|_{\rm HS}^2$ 的常数倍控制。[时间平均](SlabHeat3D/MeanLayer.lean)后才用 [Wick 对称投影收缩与固定阶乘](SlabHeat3D/WickMeanGram.lean)。这保留全部换腿贡献，给出除以 $V$ 后的 $O(1/R)$。固定有限和用有限和平方界，故得到 (121)。
+
+**适用边界。** 下一处 (122) 要核对实际 $D_{42}/m_F$、零系数情形和两种频率权下的支配与极限。(123) 的固定近似还用到不同偏移及位置、动量混合的三条行，需要原文 $H,H',-H',-H''$ 各块的估计。这部分未完成。这里固定图的阶乘界只在 R14 所需范围使用，增长阶仍沿 R21 的统一累积量与矩阵估计。
