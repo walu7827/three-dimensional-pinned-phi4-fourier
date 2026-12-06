@@ -3970,3 +3970,34 @@ $$
  -\epsilon^2N\int_0^T j_{m,n}(t)\,dt\right|=0.
 $$
 这里 $j_{m,n}$ 仍是微观时间上的真实六阶读数。下一步要按 (188) 换成宏观长段密度，控制短段误差。宏观带号积分本身趋零还需要 R22–24。
+
+
+## R21 合并输入的宏观密度和中窗公式
+
+**同一个输入。** [R21 (187)–(190)](../ROUND21_MACRO_DENSITY.md#L110-L146)使用 (119) 的端面密度加上 $n/N$ 倍的波包和，其中 $N=n+1$。记 $m$ 为固定的测试列表编号。令 $j_{m,n}$ 为 (154) 回代后留下的真实六阶时间密度。下列估计的常数可以依赖 $m$。
+
+1. [核对权重](SlabHeat3D/Macro190Clock.lean)。端面频率密度由 (88) 的可积衰减控制，波包使用规定的 Schwartz 权。两者的时间核在 $B$ 及以后均为零。原板满足 $\epsilon\sqrt n$ 最终有界。
+2. [识别输入](SlabHeat3D/Macro190Single.lean)。端面沿用半轴 Hessian，波包沿用归一化卷绕包络和给定符号。按 [两次升阶和真实源的线性](SlabHeat3D/Macro190Slice.lean)将权重放回矩阵，得到与 (181) 相同的读数。各频率积分可积，[合并](SlabHeat3D/Macro190Total.lean#L24)保留列表重数和 $n/N$。短段与长段估计都作用于完成频率积分后的时间函数。
+3. [按 (188) 重标度](SlabHeat3D/Macro190Density.lean#L42)。取 $u_n=n^{9/10}$，
+$$
+ g_{m,n}(x)=n j_{m,n}(nx)\mathbf1_{nx\ge u_n}.
+$$
+在 $[0,B]$ 上有 $\|g_{m,n}\|_2\le C_m$，且 $\|n j_{m,n}(n\,\cdot)-g_{m,n}\|_1\le e_m(n)\to0$。[复积分换元](SlabHeat3D/Macro190Rescale.lean#L21)给出
+$$
+ \left|\int_0^{Bn}j_{m,n}(t)\,dt-\int_0^B g_{m,n}(x)\,dx\right|\le e_m(n).
+$$
+由于 $\epsilon^2N\to\ell$，乘回原前因子仍趋零。
+
+**代回中窗。** [保留 (119) 内部的最终估计](SlabHeat3D/Macro190Return.lean#L25)，结合 (128) 和 (154)，对每个固定列表与每个 $r>0$，充分大时 (190) 绝对值内的误差范数小于原测试逼近误差乘其固定常数再加 $r$。因此每个尺寸上极限有界。撤去列表得到 [Lean 定理](SlabHeat3D/Macro190Middle.lean#L60)
+$$
+ \lim_{m\to\infty}\limsup_n
+ \left|L_{\rm mid}-\langle\bar J_0-\bar J_1\rangle_{\rm win}
+       -\epsilon^2N\int_0^B g_{m,n}(x)\,dx\right|=0.
+$$
+
+**供 R22–24 调用。** [逐板换序](SlabHeat3D/Macro190Source.lean#L32)给出充分大时
+$$
+ \int_{\mathbb R}[\mathcal A_6 X_2,S_\eta]\,d\eta
+ =\int_0^{Bn}j_{m,n}(t)\,dt .
+$$
+这里 $X_2$ 用原合并输入、完整首段和原相位，右槽是完整真实源。[与宏观积分的差](SlabHeat3D/Macro190Source.lean#L64)对每个固定列表趋零。还须按 [R22 (200)](../ROUND22_LOCAL_CONTACTS.md#L138-L151)、[R23 (210)](../ROUND23_ONE_LEG.md#L126-L146) 和 [R24 (211)–(227)](../ROUND24_DRESSED.md)证明该带号积分趋零。平方可积界本身允许非零积分。

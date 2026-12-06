@@ -10537,3 +10537,81 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
   obtain ⟨β,inv,h,_,t⟩ := r17_middle_154 p a scale hd aspect g hg hl ha d hB
   exact ⟨β,inv,fun j => (h j).2,t⟩
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R21 (188) and (190) on the exact input of (119), and the first
+pairing of R22 (200). Keep the signs, volume factors and order of limits. -/
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+local notation "V" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "A₀" => fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η =>
+  faceAngularDensity n (α*ε n^2) δ B η • faceHessian (V n s) (η/n)+
+    ((n:ℂ)/(n+1)) • bulkSumInput (V n s) (wrappedWindow g n) B η β l
+local notation "J₀" => fun β l (n : ℕ) =>
+  dite (3*ε n<ν^4) (fun s => time148 p (a n) s (B*n) (A₀ n s β l)) (fun _ => 0)
+local notation "G₀" => fun β l (n : ℕ) (x : ℝ) =>
+  (n:ℂ)*Set.indicator (Ici ((n:ℝ)^((9:ℝ)/10))) (J₀ β l n) ((n:ℝ)*x)
+
+include scale hd aspect hg
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      (∫ t in Icc 0 ((n:ℝ)^((9:ℝ)/10)),‖J₀ β l n t‖)≤e n ∧
+      (∫ t in Icc ((n:ℝ)^((9:ℝ)/10)) (B*n),‖J₀ β l n t‖^2)≤C^2/n := by
+  obtain ⟨C,k,e,z,r⟩ := total190 p a scale hd aspect g hg hl ha d hB β inv l
+  refine ⟨C,k,e,z,?_⟩
+  filter_upwards [r,fourth_boards p a scale] with n h t
+  simp only [dif_pos t.1]
+  exact ⟨(h.2 t.1).time.short,(h.2 t.1).time.long⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      MemLp (G₀ β l n) 2 (volume.restrict (Icc 0 B)) ∧
+      (∫ x in Icc 0 B,‖G₀ β l n x‖^2)≤C^2 ∧
+      IntegrableOn (fun x : ℝ => (n:ℂ)*J₀ β l n ((n:ℝ)*x)-G₀ β l n x) (Icc 0 B) ∧
+      (∫ x in Icc 0 B,‖(n:ℂ)*J₀ β l n ((n:ℝ)*x)-G₀ β l n x‖)≤e n ∧
+      ‖(∫ t in Icc 0 (B*n),J₀ β l n t)-(∫ x in Icc 0 B,G₀ β l n x)‖≤e n :=
+  r21_188 p a scale hd aspect g hg hl ha d hB β inv l
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      (∀ j,IsBoundedUnder (· ≤ ·) atTop
+        (middle190Error (m:=m) p a g α δ B β (prescribedLists p ℓ α δ B j))) ∧
+      Tendsto (fun j => limsup (fun n =>
+        if s : 3*ε n<ν^4 then
+          ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (V n s) ν (ε n))-
+            prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+              (∫ x in Icc 0 B,G₀ β (prescribedLists p ℓ α δ B j) n x)‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,inv,_,h,t⟩ := r21_middle_190 p a scale hd aspect g hg hl ha d hB
+  exact ⟨β,inv,fun j => isBoundedUnder_of_eventually_le
+    ((h j 1 one_pos).mono fun _ u => u.le),t⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    let f := fun n (η : ℝ) => if s : 3*ε n<ν^4 then
+      sourceRead ν 1 (ε n) (B*n) (η/n)
+        (energyAppellTensor (V n s) (gibbs n (m n) ν 1 (ε n))
+          (nextLayerX (V n s) (growingWindows B n)
+            (paperWeights (growingWindows B n) (fun _ => 1) (η/n))
+            (halfSlots (A₀ n s β l η)) 1))
+      else 0
+    (∀ᶠ n : ℕ in atTop,Integrable (f n) ∧ (∫ η,f n η)=∫ t in Icc 0 (B*n),J₀ β l n t) ∧
+    Tendsto (fun n => (∫ η,f n η)-(∫ x in Icc 0 B,G₀ β l n x)) atTop (𝓝 0) :=
+  ⟨source190_exact (m:=m) p a scale g hl ha d hB β inv l,
+    source190_mass p a scale hd aspect g hg hl ha d hB β inv l⟩
+end
