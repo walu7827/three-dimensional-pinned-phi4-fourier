@@ -3521,3 +3521,21 @@ $$
 **接下来的原文依赖。** [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 的位置分部已有 [force_gap_ward](SlabHeat3D/ForceStaticDifference.lean)。用它还需要 [R11 (95)](../ROUND11_TWO_TIMES.md#L147-L155) 的带号首项和算子余项。纸面由 $T_n=-6G^{\circ3}G+O_{\rm op}(\epsilon)$ 得 $H_{*,qq}=-GT_n=6GG^{\circ3}G+O_{\rm op}(\epsilon)$。上述有界性证明没有验证这个展开。两类对角都需要 [R11 (93)–(96)](../ROUND11_TWO_TIMES.md#L136-L168) 的反向波包论证，须允许任意有界对角权。
 
 还须证明前面端点及相位项的 $O(\epsilon^2(1+|\xi|T))$ 均方根界，并证明归一化位置块 $H_*=\Delta/\epsilon^2$ 的实偶体内符号及相应的极化交换。另须逐时界用于频率支配。只有完成这些步骤并按 (103) 处理真实均方后，才能主张 (127)。
+
+## R11 (95) 与 R14 的位置块
+
+[R14 (125)](../ROUND14_FOURTH_RETURN.md#L84-L116) 在两处使用 $H_*=\Delta/\epsilon^2$。收缩两条 $e_l$ 时取位置对角，收缩 $y_i,z_i$ 并按 (126) 分部后要对整个矩阵左右乘漂移。两处都要保留符号。设 $G=K_H^{-1}$，$G^{\circ3}$ 表示逐元立方。以下取原板单位弹簧、$\nu>0$、$0<3\epsilon<\nu^4$，常数与板的尺寸无关。
+
+1. [谐端配对](SlabHeat3D/Static44Vertex.lean)按带标签的 Wick 恒等式恢复普通位置矩。自洽给 $c_i=G_{ii}$。[两个观测标签](SlabHeat3D/Static44Labels.lean)的非空谐矩均为零，故插入累积量可直接计算。位置重合仍保留标签。扰动中的常数和次数不足四的测试没有贡献。
+2. [一次插入](SlabHeat3D/Static44Insertion.lean)在 $l$ 给 $4!G_{il}^3G_{lj}/4$。按 [R7 (58)](../ROUND7_STATIC_GIBBS.md#L36-L49) 乘 $-\epsilon$ 后对 $l$ 求和。[二次余项](SlabHeat3D/Static44Taylor.lean)用同一插值参数下的累积量求和界，分别固定两个观测端中的一个，对另一端和两个插入点求和。两种绝对和在除以 $\epsilon$ 前都至多 $C_\nu\epsilon^2$。因而得到 [R11 (95)](../ROUND11_TWO_TIMES.md#L147-L158)
+   $$
+   \left\|\epsilon^{-1}\mu(\chi q^T)+6G^{\circ3}G\right\|_{\rm op}
+   \le C_\nu\epsilon .
+   $$
+3. [物理四块](SlabHeat3D/Static44Ward.lean)将 [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 的分部等式从能量坐标拉回原坐标。含动量的三个块精确为零，$\Delta_{qq}=-\epsilon G\mu(\chi q^T)$。由钉扎界 $\|G\|\le\nu^{-2}$，[位置块展开](SlabHeat3D/Static44Expansion.lean)给
+   $$
+   \left\|(H_*)_{qq}-6G G^{\circ3}G\right\|_{\rm op}
+   \le \nu^{-2} C_\nu\epsilon .
+   $$
+
+下一步仍按 (95) 后的原文，在 $\|\cdot\|_{\rm HS}/\sqrt V$ 下换成裸周期协方差并处理逐元立方，识别实偶乘子，再用 (93)–(96) 的反向包。尚未得到同点项的宏观时间消去，也未完成 (126) 的端点、相位界和频率支配。
