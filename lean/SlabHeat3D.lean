@@ -259,3 +259,4 @@ import SlabHeat3D.Avg196Physical
 import SlabHeat3D.Near196Integral
 import SlabHeat3D.Join199Physical
 import SlabHeat3D.Invar201Physical
+import SlabHeat3D.Local203Physical

@@ -4350,3 +4350,40 @@ $$
 **代回。** [分开的端面和体输入](SlabHeat3D/Invar201Physical.lean#L26)尚未乘时钟权，可取同一个 $C$。纸面两项相加可取 $C+L$。[恢复 (111)](SlabHeat3D/Invar201Physical.lean#L51) 后，用一个非负可积的 $b(\eta)$ 替代张量界中的 $C$，对偶常数仍为 $L$。[短时积分](SlabHeat3D/Invar201Time.lean#L76)给 $|P(t)V_l-V_l|_V\le t|\mathsf C V_l|_V$。故[固定频率和固定有界时间区间](SlabHeat3D/Invar201Board.lean#L34)上误差一致趋零。这里没有对全部频率宣称一致趋零。
 
 (202) 的单腿伴随替换、(203) 的时间截尾、(207) 中开板与体内算子的比较及 (210) 的带号合并均待证。
+
+
+## R23 单腿伴随与局部矩阵
+
+[R23 (202)–(203)](../ROUND23_ONE_LEG.md#L27-L44) 在 [R22 (199)](../ROUND22_LOCAL_CONTACTS.md#L126-L149) 中的作用是合并相邻两层的两项。代码取 $l=j+1$，$j\ge0$。张量次数为 $2l+2$，频率为 $\xi=\eta/n$，$V_l=(\sqrt n)^{-l}Y_l$。
+
+**指定一条腿。** [其余腿传播](SlabHeat3D/Leg202Rest.lean#L20)保留原槽顺序，与指定腿上的矩阵对易，合起来[精确恢复 (197) 的核](SlabHeat3D/Leg202Rest.lean#L77)。开板传播是收缩。在复系数上，[实矩阵的转置给出伴随](SlabHeat3D/Leg202Adjoint.lean#L28)。[正算子的二次型比较](SlabHeat3D/Leg202Loss.lean#L27)给出
+
+$$
+ |(I-U_h^*U_h)x|_V^2\le |x|_V^2-|U_hx|_V^2
+ \le |x|_V^2-|P_jx|_V^2 .
+$$
+
+这里 $P_j$ 按纸面表示全部槽的传播。写 $e=|P_jx-x|_V$，右端至多 $2|x|_V e$。在 $P_jx$ 上作用 $U_h^*$，[替换误差](SlabHeat3D/Leg202Loss.lean#L57)至多 $\sqrt{2|x|_V e}+e$。代入 (201) 即得 [(202) 对分开输入与合并输入的结论](SlabHeat3D/Leg202Physical.lean#L26)。固定频率和有界时间区间后，阈值同时适用于所有时刻和所有指定腿。
+
+**静态项。** 记 $Q$ 的各行为 $a_i^T$，$G=K_H^{-1}$，$G^{\circ3}$ 表示逐元立方。用 [R10 (84) 的分部](../ROUND10_LONG_STATIC.md#L41-L51)和 [R11 (95) 的整块估计](SlabHeat3D/Static44Taylor.lean#L63)，在[原能量坐标](SlabHeat3D/Local203Ward.lean#L52)得到
+$D_*=6Q^T G^{\circ3}Q+O_{\rm op}(\epsilon)$。
+[由 $Ca_i=-b_i$](SlabHeat3D/Local203Chart.lean#L53) 得
+$-D_*C^T=6K_q+O_{\rm op}(\epsilon)$。
+[两项余量均在算子范数中验证](SlabHeat3D/Local203Static.lean#L31)。除以 $\epsilon$ 时只用 $\epsilon>0$，原序列由 $n\epsilon^2\to\ell>0$ 保证最终成立。首层原初始四次项已经是 $6K_q$，无需该余量。
+
+**下一层下降。** 用下一层的 $R_{l+1}$ 和三角相位，超出该窗后把权延为零。[逐时误差](SlabHeat3D/Local203Point.lean#L45)由 (202) 的误差和权与一的差控制，也有两倍收缩界。固定时间时权趋于一。用 (197) 前的 $C(1+t)^{-7/6}$ [撤去尾部](SlabHeat3D/Local203Tail.lean#L42)，得到[时间积分替换](SlabHeat3D/Local203Integral.lean#L46)。在半轴上积分的只有标量上界。实际开板矩阵用原上限 $(B+1)n$，得到
+
+$$
+ B_n^{\rm loc}=6K_q-6\int_0^{(B+1)n}K(t)U(t)^*\,dt .
+$$
+
+伴随在 $K(t)$ 右侧，$K_q$ 与 $K(0)$ 的输出不同。主线使用这个上限，没有另证任选较短上限的推广。
+
+**真实配对。** [恢复 (199) 的符号和次数](SlabHeat3D/Local203Pair.lean#L20)。写 $M_1=6\mathsf Q_4$，$M_l=\mathsf M_{j_l}$（$l\ge2$），并令
+
+$$
+ H_l=M_lY_l-6\int_0^{R_{l+1}}w_{l+1}(t)\mathsf T_{j_l}(t)Y_l\,dt
+          -\sum_h(B_n^{\rm loc})_hY_l .
+$$
+
+[归一化系数误差](SlabHeat3D/Local203Sequence.lean#L31) 满足 $n^{-l/2}|H_l|_V\to0$，有可积频率支配。$\epsilon^l n^{l/2}$ 有界。[固定层结论](SlabHeat3D/Local203Physical.lean#L29)为原合并测试上 $\epsilon^l[O_{j_l}(H_l),S_\eta]$ 最终可积且带号频率积分趋零。保留了 $Y_l$ 内的长时开板传播、整个真实源和 (199) 的平均项。下一步是 [(204) 的端面带质量](../ROUND23_ONE_LEG.md#L46-L62)，再接体内符号和 (207)。没有对增长的层数断言上述误差一致，(210) 的末层和撤限仍待证。
