@@ -9095,3 +9095,41 @@ example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
         u v (long44 (W n s) F L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
   (r14_125_cross_packet hν a scale ha aspect hb g hg f hf).2 η L l u v
 end
+
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
+open scoped Matrix Topology SchwartzMap
+set_option maxHeartbeats 3200000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
+local notation "H" => referenceGibbs U
+local notation "C" => hartreeProfile n M hν zero_le_one he hs
+local notation "K" => physicalHartree n M hν zero_le_one he hs
+local notation "F" => Matrix.of (fun i j : S =>
+  ∫ x,centeredCubic C i x*Prod.fst x j ∂gibbs n M ν 1 ε)
+local notation "B" => (Matrix.of (fun i j : S => K⁻¹ i j^3) : Matrix S S ℝ)
+local notation "D" => (fun a b : J =>
+  ((∫ x,energyLeg 1 a x*energyLeg 1 b x ∂gibbs n M ν 1 ε)-
+    ∫ x,energyLeg 1 a x*energyLeg 1 b x ∂H : ℝ))
+
+-- R11 (95) with the physical force moment, entrywise cube and signed coefficient.
+example (hp : 0<ε) :
+    ‖energyOp (fun (i j : S) => ((F i j/ε+6*(B*K⁻¹) i j:ℝ):ℂ))‖≤ε*staticCost44 ν :=
+  r11_95 (n:=n) (M:=M) hν he hs hp
+
+-- R10 (84) in the four physical blocks, before scaling.
+example (i j : S) :
+    (D (.inl i) (.inl j):ℂ)=((-ε*(K⁻¹*F) i j:ℝ):ℂ) ∧
+    (D (.inl i) (.inr j):ℂ)=0 ∧ (D (.inr i) (.inl j):ℂ)=0 ∧
+    (D (.inr i) (.inr j):ℂ)=0 :=
+  static44_blocks hν he hs i j
+
+-- R14 (125), position block of the actual two-point difference divided by ε².
+example (hp : 0<ε) :
+    ‖energyOp (fun (i j : S) => (D (.inl i) (.inl j):ℂ)/(ε:ℂ)^2-
+      ((6*(K⁻¹*(B*K⁻¹)) i j:ℝ):ℂ))‖≤(1/ν^2)*(ε*staticCost44 ν) :=
+  r14_scaled_gap (n:=n) (M:=M) hν he hs hp
+end
