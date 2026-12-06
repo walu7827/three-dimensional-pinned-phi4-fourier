@@ -4232,3 +4232,23 @@ $$
 **代回原层。** 对每个固定层及原测试列表，[两处余项](SlabHeat3D/Pair194Physical.lean#L26)的 $|\cdot|_V$ 范数在充分大尺寸同时至多 $\epsilon^4 b_l(\eta)$，其中 $b_l\ge0$ 可积。这里沿用 (191) 与 (193) 的频率支配，$r\le1$ 沿原尺寸序列最终成立。该估计足以在 (199) 中处理这部分的二阶精度。
 
 **尚缺的接合。** 其余跨槽分拆扣除一阶后仍需按 (58)、(147) 控制相对位移及尾部。还须估计低次正交投影与梯度交叉项，把归一化切片接回完整分部配对，再使用真实逆 Gram。只对全二点项的相减不能关闭 (194)。
+
+## R22 多点块和纯 Appell Gram
+
+**原式。** [R22 §3](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 先估计纯 Appell 配对，再处理低次正交投影。记 $K=V_l$，$j=j_l$，$G^{\mathcal A}_{kj}$ 为真实能量坐标的 Appell 积分矩阵，暂不除阶乘。令 $D_*$ 为上节的静态协方差差除以 $\epsilon^2$。本轮在 [原层](SlabHeat3D/Multi194Result.lean#L26) 上得到
+$$
+ (j!)^{-1}G^{\mathcal A}_{jj}K
+ =K-3\epsilon\sum_{r<h}\mathsf D_{rh}K
+   +\epsilon^2\sum_r(D_*)_rK+o_{|\cdot|_V}(\epsilon^2).
+$$
+对[每个 $k<j$](SlabHeat3D/Multi194Result.lean#L60)，$G^{\mathcal A}_{kj}K$ 和 $G^{\mathcal A}_{kj}(C^T)_hK$ 均为 $o_{|\cdot|_V}(\epsilon)$。两式的含义均为固定层和测试列表后存在非负可积 $b(\eta)$，对每个 $t>0$，充分大尺寸时误差同时对所有频率至多 $t b(\eta)$ 乘相应的 $\epsilon$ 幂。包络可依赖输出次数。这里保留零耦合，未除以 $\epsilon$。
+
+**在相对位移上保留衰减。** 取含两条输入腿 $i,j$ 的一个跨槽块，设两腿的板距离至少 $R$。按 [R7 (58)](../ROUND7_STATIC_GIBBS.md#L28-L49) 和 [R17 (147)](../ROUND17_RIGHT_SOURCE.md#L20-L32)，沿同一 Hartree 插值取原值、一次和二次变分。每次插入一个原四次扰动，先对[插入格点取绝对和](SlabHeat3D/Multi194Insert.lean#L31)。两次插入也允许在同一块。此处同阶只需二阶余项，低次只需一阶差，故无需提取 (147) 在大次数差时的全部额外幂。
+
+令 $N$ 为两槽总标号数，$a_N$ 为秩 $2(N+2)$ 的正衰减率。对块中任意固定锚点 $x$，三角不等式给出 $R\le 2\sum_{u\in b}d(x,u)$。已有插入后的衰减率至少为 $3a_N$。因此可[抽出](SlabHeat3D/Multi194Tail.lean#L35) $e^{-a_NR}$，仍对每条腿保留可求和的格点指数。位置和动量各自计入。按行固定输出、按列固定输入，均可在每块选锚点。对其余坐标只计不同的块内赋值，得到[整分拆的界](SlabHeat3D/Multi194Partition.lean#L36)。
+
+**先截断距离。** 对同一族矩阵元在共同插值参数上取绝对行列和，使用[一阶差和扣除一阶后的 Taylor 界](SlabHeat3D/Multi194Taylor.lean#L47)。[远距离矩阵](SlabHeat3D/Multi194Schur.lean#L32)的算子范数至多 $C_q e^{-a_NR}\epsilon^m$，其中 $m=1$ 用于低次差，$m=2$ 用于同阶余项。[$R$ 内的输入](SlabHeat3D/Multi194Near.lean#L32)由有限个平移和分量选择覆盖。法向原距离不绕回，覆盖时多算的像只增大非负平方和。将[两条指定腿的坐标变换留在读取中](SlabHeat3D/Multi194Chart.lean#L40)，其余腿作整块张量估计。先令远端足够小，再固定近端所需精度，用分离读取令近端趋零。[全部多点分拆求和](SlabHeat3D/Multi194Board.lean#L36)与[原层代入](SlabHeat3D/Multi194Physical.lean#L30)不要求增长层有共同包络。
+
+**接回真实矩阵。** 低次时每个分拆都读两条输入腿，换回能量坐标后谐端异阶为零，故获得[完整跨 Gram](SlabHeat3D/Multi194Action.lean#L33)。同阶时，逐标号展开矩、累积量和块乘积，保证[多点部分的坐标变换](SlabHeat3D/Multi194Change.lean#L65)只含原来那些分拆。其谐端为零。纯二点块在谐端的一次变分为零，因为自洽抵消后插入只保留四条外腿。因此[多点部分的一阶和](SlabHeat3D/Multi194Harmonic.lean#L60)正是完整的一阶项。调用已证的两腿作用，按 $j!$ 归一化，[合回全二点贡献](SlabHeat3D/Multi194Same.lean#L40)即得上式。
+
+**仍待代回。** 低次列还须通过真实低次 Gram 方程转为正交投影，并控制投影的梯度。第三条的求导腿要保留在平方和中。还须将梯度主项及交叉项与正交 Gram 一起代入 (175)，才能得到 (194) 的生成元作用。

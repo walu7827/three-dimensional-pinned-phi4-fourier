@@ -11445,3 +11445,90 @@ example (h : Fin (k+1)) {K : ComplexSlots J (k+1)} (hk : ∀ σ y,K (slotPerm σ
   congrFun (omitted194 p he hs h hk) x
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let V := W n s
+        let μ := gibbs n (m n) ν 1 (ε n)
+        let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
+        let G := fun x y : Fin (layerPred j+3) → SlabCoord (Site n (m n)) =>
+          (∫ z,energyAppell V μ x z*energyAppell V μ y z ∂μ)/((layerPred j+3).factorial:ℝ)
+        layerSize ((fun x => ∑ y,(G x y:ℂ)*K y)-K-
+          ((-3:ℂ)*ε n) • (fun x => ∑ t : LegPair (layerPred j+3),twoLegAction V⁻¹ t K x)-
+          (ε n:ℂ)^2 • (∑ h,leg194 (star194 V ν (ε n)) h K))≤ε n^2*(t*b η) := by
+  have w := pure194 p a scale hd aspect g hg ha d hB β l j
+  unfold act194 normalizedGram at w
+  simp only [diagonal_gram_scale] at w
+  exact w
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (k : ℕ) (lt : k<layerPred j+3) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+      ∀ h : Fin (layerPred j+3),
+        let V := W n s
+        let μ := gibbs n (m n) ν 1 (ε n)
+        let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
+        let G := fun (x : Fin k → SlabCoord (Site n (m n)))
+          (y : Fin (layerPred j+3) → SlabCoord (Site n (m n))) =>
+            ∫ z,energyAppell V μ x z*energyAppell V μ y z ∂μ
+        layerSize (fun x => ∑ y,(G x y:ℂ)*K y)≤ε n*(t*b η) ∧
+        layerSize (fun x => ∑ y,(G x y:ℂ)*driftLeg V h K y)≤ε n*(t*b η) :=
+  lower194 p a scale hd aspect g hg ha d hB β l j k lt
+
+variable {n M k l : ℕ} [NeZero M] {e : ℝ} (he : 0≤e) (hs : 3*e<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one he hs
+local notation "μ₀" => gibbs n M ν 1 e
+
+example {K : ComplexSlots J k} (hk : ∀ σ y,K (slotPerm σ y)=K y) :
+    act194 (normalizedGram U μ₀) K=pairAction194 U μ₀ K+
+      ((-3:ℂ)*e) • (fun x => ∑ t : LegPair k,twoLegAction U⁻¹ t K x)+
+        (k.factorial:ℂ)⁻¹ • multi194 p he hs k true K :=
+  same_action194 p he hs hk
+
+example (lt : k<l) (K : ComplexSlots J l) :
+    multi194 p he hs k false K=act194 (energyAppellGram U μ₀) K :=
+  lower_action194 p he hs lt K
+
+include p he hs in
+example {q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l))}
+    (hq : q ∈ crossingPartitions (leftLabels (Fin k) (Fin l)) Finset.univ)
+    {b : Finset (Fin k ⊕ Fin l)} (hb : b ∈ q.parts)
+    {i j : Fin l} (hi : Sum.inr i ∈ b) (hj : Sum.inr j ∈ b) (R : ℝ) :
+    ArrayOperatorBound (fun (x : Fin k → J) (y : Fin l → J) =>
+      if R≤slabDistance (componentSite (y i)) (componentSite (y j)) then
+        let f := rawPart194 p he hs q (Sum.elim x y)
+        f 1-f 0-derivWithin f (Set.Icc (0:ℝ) 1) 0
+      else 0) (e^2*(Real.exp (-rate194 ν (k+l)*R)*tailBudget194 ν q)) := by
+  have w := schur194 (n:=n) (M:=M) p he hs hq hb hi hj true R
+  rw [card_univ,Fintype.card_sum,Fintype.card_fin,Fintype.card_fin] at w
+  exact w
+
+end
