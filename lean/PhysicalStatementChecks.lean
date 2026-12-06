@@ -9000,3 +9000,98 @@ example (hb : 0<B) (hl : 0<ℓ) (η L : ℝ) :
           (integrated44 (W n s) (faceHessian (W n s) (η/n)) L (η/n))) else 0) atTop (𝓝 0) :=
   (r14_124_face hν a scale ha aspect hb hl η L).2
 end
+
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
+open scoped Matrix Topology SchwartzMap
+set_option maxHeartbeats 3200000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
+local notation "H" => referenceGibbs U
+local notation "V" => slabVolume n M
+local notation "D" => delta44 U ν ε
+local notation "Quad" => J → J → ℂ
+
+-- The cross trace uses the true and reference moments in physical coordinates.
+example (x y : J) :
+    D x y=((∫ z,energyLeg 1 x z*energyLeg 1 y z ∂gibbs n M ν 1 ε)-
+      ∫ z,energyLeg 1 x z*energyLeg 1 y z ∂H : ℝ) := rfl
+
+-- The long tensor is exactly the difference of the two original projections
+-- after applying the inverse chart to each of the four ordered slots.
+example (F : Quad) {L T : ℝ} (l : 0≤L) (t : L≤T) (ξ : ℝ) (a : Fin 4 → J) :
+    integrated44 U F T ξ a-integrated44 U F L ξ a=
+      ∑ b,(∏ i : Fin 4,(chartEntry U⁻¹ (b i) (a i):ℂ))*
+        (∫ s in Ioc L T,portPhase ξ s*slots44 U F s 1 b) := by
+  simpa only [Pi.sub_apply,tensorEntry,Complex.ofReal_prod,long44] using
+    congrFun (long44_projection hν he hs F l t ξ) a
+
+-- The diagonal of Δ enters both orders of the e,e exchange.
+example (F : Quad) (t : ℝ) (x y : J) :
+    let P := native44 U F t 0
+    let Q := native44 U F t 3
+    let b := fun R Z : S → J → ℂ => fun i =>
+      ∑ l,D (.inl l) (.inl l)*(R i (.inr l)*rowJoin Z (cov44 U) i l+
+        rowJoin R (cov44 U) i l*Z i (.inr l))
+    sameTrace44 D false (slots44 U F t 1) x y=
+      9*((∑ i,b P P i*P i x*Q i y)+∑ i,b P Q i*P i x*P i y) := by
+  dsimp only
+  rw [same44_native hν he hs,same44_positions,same44_positions]
+  rfl
+
+-- Formula (126) has a minus sign, and the derivative of the other pair
+-- contains the transpose on the second drift factor.
+example (F : Quad) (j k y z : Fin 4) (l : S) (t : ℝ) :
+    rate44 U D F j k y z l t=
+      -(∑ i,innerPair44 D (native44 U F t y) (native44 U F t z) i*
+        deriv (fun s => rowJoin (native44 U F s j) (cov44 U) i l*
+          rowJoin (native44 U F s k) (cov44 U) i l) t) :=
+  r14_126 hν he hs D F j k y z l t
+
+example (F : Quad) (j k : Fin 4) (i : S) (t : ℝ) :
+    HasDerivAt (fun s => innerPair44 D (native44 U F s j) (native44 U F s k) i)
+      (innerPair44 (drift44 U*Matrix.of D+Matrix.of D*(drift44 U)ᵀ)
+        (native44 U F t j) (native44 U F t k) i) t :=
+  innerPair44_deriv hν he hs (Matrix.of D) F j k i t
+
+example (F : Quad) (x y : J) {L T : ℝ} (h : L≤T) (ξ : ℝ) :
+    let b := fun j k y z l =>
+      let p := primitive44 U D F j k y z l
+      portPhase ξ L*p L-portPhase ξ T*p T+
+        (ξ:ℂ)*Complex.I*(∫ t in Ioc L T,portPhase ξ t*p t)+
+        ∫ t in Ioc L T,portPhase ξ t*
+          primitive44 U (driftPair44 U (Matrix.of D)) F j k y z l t
+    (∑ a,∑ c,D a c*long44 U F L T ξ ![x,y,a,c])=
+      9*((∑ l,pos44 l x*pos44 l y*b 0 0 0 3 l)+∑ l,pos44 l x*pos44 l y*b 0 3 0 0 l) :=
+  r14_126_parts hν he hs F x y h ξ
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+    {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
+local notation "Iₙ" => fun n => Site n (m n)
+local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
+local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+
+variable {A : ℝ} (ha : 0≤A) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n)
+include hν a scale ha aspect
+
+-- All four ordered cross pairs vanish at the original clock and volume.
+example (hb : 0<B) (η L : ℝ) (l : 0≤L) (u v : Bool) :
+    Tendsto (fun n => if s : 3*e n<ν^4 then
+      let X := long44 (W n s) (faceHessian (W n s) (η/n)) L (B*n) (η/n)
+      (Real.sqrt (slabVolume n (m n)))⁻¹*cLength (fun p : Jₙ n × Jₙ n =>
+        ∑ x,∑ y,delta44 (W n s) ν (e n) x y*
+          X ![if u then p.1 else x,if u then x else p.1,if v then p.2 else y,if v then y else p.2])
+      else 0) atTop (𝓝 0) :=
+  (r14_125_cross_face hν a scale ha aspect hb).2 η L l u v
+
+example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (η L : ℝ) (l : 0≤L) (u v : Bool) :
+    Tendsto (fun n => if s : 3*e n<ν^4 then
+      let F := bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n)
+      (Real.sqrt (slabVolume n (m n)))⁻¹*cLength (crossTrace44 (delta44 (W n s) ν (e n))
+        u v (long44 (W n s) F L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
+  (r14_125_cross_packet hν a scale ha aspect hb g hg f hf).2 η L l u v
+end
