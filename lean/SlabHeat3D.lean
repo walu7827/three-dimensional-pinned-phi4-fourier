@@ -231,3 +231,4 @@ import SlabHeat3D.MiddleExpansion
 import SlabHeat3D.CoincidentReturn
 import SlabHeat3D.MeanPhysical
 import SlabHeat3D.Parts152Physical
+import SlabHeat3D.Cut148Source
