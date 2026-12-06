@@ -9133,3 +9133,56 @@ example (hp : 0<ε) :
       ((6*(K⁻¹*(B*K⁻¹)) i j:ℝ):ℂ))‖≤(1/ν^2)*(ε*staticCost44 ν) :=
   r14_scaled_gap (n:=n) (M:=M) hν he hs hp
 end
+
+section
+open SlabHeat3D.EulerSum Finset Filter
+open scoped Topology
+set_option maxHeartbeats 2400000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "W" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "P" => barePeriodic ν n M
+local notation "Vol" => slabVolume n M
+
+-- The periodic inverse belongs only on the comparison side.
+example (hp : 0<ε) :
+    rowGap Vol (fun i j => delta44 W ν ε (.inl i) (.inl j)/(ε:ℂ)^2)
+      (fun i j => ((6*(P⁻¹*((Matrix.of fun x y => P⁻¹ x y^3)*P⁻¹)) i j:ℝ):ℂ))≤
+      (1/ν^2)*(ε*staticCost44 ν)+30*(1+1/ν^2)^4*
+        ((1+1/ν^2)*((1+1/ν^2)*(3*ε*(1/ν^2)+2*Real.sqrt (1/((n:ℝ)+1))))) :=
+  period44_position (n:=n) (M:=M) p a s hp
+
+-- The finite displacement cutoff is independent of both periods.
+example (hp : 0<ε) (k : ℕ) :
+    rowGap Vol (fun i j => delta44 W ν ε (.inl i) (.inl j)/(ε:ℂ)^2)
+      (positionLead44 (paths44 ν k))≤periodError44 ν ε n+
+        30*(2*(1+1/ν^2))^4*((6*(1/(ν^2+6)))^k*(1+1/ν^2)) :=
+  period44_paths (n:=n) (M:=M) p a s hp k
+
+-- The real scalar precedes the aspect ratio, coupling sequence and optical length.
+example :
+    ∃ d : ℝ,∀ (m : ℕ → ℕ) [∀ n,NeZero (m n)] (e : ℕ → ℝ) (h : ∀ n,0≤e n)
+      (ℓ A : ℝ),0<ℓ → 0≤A → (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
+      Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
+      ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ t : 3*e n<ν^4,
+        (Real.sqrt (slabVolume n (m n)))⁻¹*cLength (fun i =>
+          (((∫ x,energyLeg 1 (.inl i) x*energyLeg 1 (.inl i) x ∂gibbs n (m n) ν 1 (e n))-
+            ∫ x,energyLeg 1 (.inl i) x*energyLeg 1 (.inl i) x
+              ∂referenceGibbs (hartreeEnergyRoot n (m n) p zero_le_one (h n) t):ℝ):ℂ)/
+            (e n:ℂ)^2-(d:ℂ))<δ :=
+  r14_diagonal p
+
+-- The replacement acts on the ordered tensor and is uniform in time and bounded input.
+example :
+    ∃ d : ℝ,∀ (m : ℕ → ℕ) [∀ n,NeZero (m n)] (e : ℕ → ℝ) (h : ∀ n,0≤e n)
+      (ℓ A b : ℝ),0<ℓ → 0≤A → 0≤b → (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
+      Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
+      ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ t : 3*e n<ν^4,
+        let R := hartreeEnergyRoot n (m n) p zero_le_one (h n) t
+        ∀ X u,PairBound X b → 0≤u →
+          rowGap (slabVolume n (m n))
+            (sameTrace44 (fun i j => delta44 R ν (e n) i j/(e n:ℂ)^2) false (slots44 R X u 1))
+            (sameTrace44 (scalarPosition44 d) false (slots44 R X u 1))<δ :=
+  r14_position_replacement p
+end
