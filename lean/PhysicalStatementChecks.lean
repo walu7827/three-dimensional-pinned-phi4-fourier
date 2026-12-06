@@ -9294,3 +9294,75 @@ example (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)
         false (long44 (W n s) (X n s η) L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
   r14_125_position_packet p a scale hd aspect hb hl g hg f hf
 end
+
+section
+open SlabHeat3D.EulerSum Finset Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "Mat" => Matrix J J ℂ
+
+
+-- Check the original ordering and the unscaled physical difference.
+example (A : Mat) {K L T : ℝ} (k : 0≤K) (h : PairBound A K) (l : 0≤L) (b : 0≤T) (ξ : ℝ) :
+    (Real.sqrt (slabVolume n M))⁻¹*rowHS (fun x y => ∑ i,∑ j,
+      delta44 U ν ε i j*long44 U A L T ξ ![x,y,i,j])≤18*T*ε^2*rateCost44 ν K :=
+  remaining44_uniform p a s k h l b ξ
+
+example (A : Mat) {K L T : ℝ} (k : 0≤K) (h : PairBound A K) (l : 0≤L) (b : L≤T) (ξ : ℝ) :
+    rowGap (slabVolume n M) (sameTrace44 (delta44 U ν ε) true (long44 U A L T ξ))
+      (driftTrace44 U ν ε A L T ξ)≤ε^2*(18*primitiveCost44 ν K*(2+|ξ| * T)) :=
+  remaining44_gap p a s k h l b ξ
+
+-- Keep the two matrix orders on the open slab.
+example :
+    let V := complexStiffness U
+    let H := V*scaledPosition44 U ν ε*V
+    complexChart U*driftPair44 U (scaledGap44 U ν ε)*(complexChart U)ᵀ=
+      Matrix.fromBlocks 0 (-(H*V)) (-(V*H)) 0 :=
+  energyPair44_blocks p a s
+
+example (hp : 0<ε) (X Y : Mat) (i : S) :
+    innerPair44 (driftPair44 U (Matrix.of (delta44 U ν ε))) (chartRows44 U X) (chartRows44 U Y) i=
+      (ε:ℂ)^2*(X*energyPair44 U ν ε*Yᵀ) (.inl i) (.inl i) :=
+  parts44_diagonal p a s hp X Y i
+end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B)
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+include scale hb
+
+example :
+    let X := fun n s (η : ℝ) => Matrix.of (faceHessian (W n s) (η/n))
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
+      size44 (sameTrace44 (delta44 (W n s) ν (ε n)) true
+        (long44 (W n s) (X n s η) L (B*n) (η/n)))≤C) ∧
+    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+      rowGap (slabVolume n (m n))
+        (sameTrace44 (delta44 (W n s) ν (ε n)) true (long44 (W n s) (X n s η) L (B*n) (η/n)))
+        (driftTrace44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)) else 0) atTop (𝓝 0) :=
+  r14_126_bounds_face p a scale (m:=m) hb
+
+include hd aspect
+example (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    let X := fun n s (η : ℝ) => Matrix.of (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n))
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
+      size44 (sameTrace44 (delta44 (W n s) ν (ε n)) true
+        (long44 (W n s) (X n s η) L (B*n) (η/n)))≤C) ∧
+    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+      rowGap (slabVolume n (m n))
+        (sameTrace44 (delta44 (W n s) ν (ε n)) true (long44 (W n s) (X n s η) L (B*n) (η/n)))
+        (driftTrace44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)) else 0) atTop (𝓝 0) :=
+  r14_126_bounds_packet p a scale hd hb aspect g hg f hf
+end

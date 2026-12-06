@@ -3608,3 +3608,26 @@ $$
 按 $n\epsilon^2\to\ell>0$ 作[支配收敛](SlabHeat3D/Transfer44Integrated.lean)。[最终命题](SlabHeat3D/Transfer44Position.lean)分别取原端面和体内 Hessian，沿所有允许序列、固定 $\eta,L$ 得到零极限。另有对全部 $\eta$ 和 $L\ge0$ 一致的界。小耦合只在序列尾部使用。
 
 余下的是 [R14 (126)](../ROUND14_FOURTH_RETURN.md#L109-L119) 中两条余腿的收缩，涉及分部后的真实漂移、端点及相位。尚未得到完整 (125)。
+
+## R14 最后一对的分部误差与漂移矩阵
+
+[原式 (125)–(126)](../ROUND14_FOURTH_RETURN.md#L86-L119) 中收缩 $y_i,z_i$，保留同一 $l$ 的两条位置腿。以下 $V$ 是物理格点数，$\Delta$ 是真实 Gibbs 与 Hartree 参考的二点差。记 $R$ 为该配对在 $[L,T]$ 上带相位积分的有序矩阵，$D$ 为分部后仅保留内对角导数的矩阵。两者都含原来的两组系数 9。
+
+**频率支配。** [二点差的算子界](SlabHeat3D/Parts44Gap.lean)来自位置块，另外三块严格为零。[两种逐元积](SlabHeat3D/Parts44Rows.lean)直接作用在[格点均方根](SlabHeat3D/Parts44RMS.lean)上。分部前每一组的均方根至多 $C\epsilon^2$。把[两个位置行放回](SlabHeat3D/Parts44Lift.lean)，得到 $\|R\|_{\rm HS}/\sqrt V\le C T\epsilon^2$。此界对所有频率和 $L\ge0$ 一致，包含空积分区间。
+
+**固定频率误差。** [按 (126) 分部](SlabHeat3D/Parts44Ends.lean)。两个端点各付一次原逐元积界，相位导数付 $|\xi|T$ 倍。[代回原收缩](SlabHeat3D/Parts44Physical.lean)后，当 $0\le L\le T$，
+$$
+ \|R-D\|_{\rm HS}/\sqrt V\le C\epsilon^2(2+|\xi|T).
+$$
+在 $T=Bn,\ \xi=\eta/n$ 下，固定 $\eta,L$ 时该误差趋零。[尺寸极限](SlabHeat3D/Parts44Scale.lean)和[端面、体内两类输入](SlabHeat3D/Parts44Inputs.lean)均已验证。频率支配使用分部前的估计。
+
+**尚需消去的对角。** 令 $U$ 为真实刚度根，$P$ 为 $H_*=\Delta/\epsilon^2$ 的位置块，$Q=UPU$。[能量坐标中的内部矩阵](SlabHeat3D/Parts44Drift.lean)精确为
+$$
+ F=\begin{pmatrix}0&-QU\\-UQ&0\end{pmatrix}.
+$$
+这里先保留原端面摩擦，再由位置支撑消去含摩擦的乘积。有限板上没有交换 $U,Q$。设 $E(s)$ 为真实开板传播，$X$ 为逆能量坐标变换，$Y$ 分别为换行后的原 Hessian 和 $X$。[两组被积系数的均方根](SlabHeat3D/Parts44Diagonal.lean)各自至多
+$$
+ C\epsilon^2\left(V^{-1}\sum_i
+ |[XE(s)F(YE(s))^T]_{q_iq_i}|^2\right)^{1/2}.
+$$
+接下来须按 (51)、(95) 支付两块到共同体内乘子的误差，接 (94)–(96) 和宏观时间支配，才可得 $D$ 趋零。这里的有限时间积分与⑥.7 的累计漂移是不同问题。
