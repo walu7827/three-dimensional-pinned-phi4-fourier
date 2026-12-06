@@ -3898,3 +3898,22 @@ $$
 **换回谐 Wick。** [分拆](SlabHeat3D/Inner148Change.lean#L53)保留全内收缩产生的常数，配对真实源后该常数精确为零。余下是每种选腿各收缩一对 $\Delta$ 的真实二次项。[读取行矩阵](SlabHeat3D/Inner148TraceSize.lean)控制归一化系数，再用已有的累积量 Gram 界和真实源估计，得到[配对误差](SlabHeat3D/Inner148Error.lean#L30)至多 $C\epsilon^2$，对频率一致。
 
 **原权与极限次序。** [谐四次式](SlabHeat3D/Inner148Harmonic.lean#L12)有三条同点位置腿。对真实源用 (120) 作一致支配，用 (121) 得到[逐频率界](SlabHeat3D/Inner148Bound.lean#L13)。在 $\xi=\eta/n$ 时先固定 $r\ge1$ 取尺寸极限，再令 $r\to\infty$。[带权积分](SlabHeat3D/Inner148Limit.lean#L20)分别用于端面和波包，按线性接回[原组合输入](SlabHeat3D/Inner148Total.lean#L90)。乘 $\epsilon^2(n+1)$ 后每个固定列表上的积分仍趋零。[中窗定理](SlabHeat3D/Inner148Middle.lean#L86)取 $L=0$，先取尺寸上极限再撤去列表。三类四次修正至此全部消去。仍须按 (152) 处理同点二次项，保留六阶时间积分。
+
+## R17 同点二次项的两个端点
+
+**调用位置。** 对 [(152)](../ROUND17_RIGHT_SOURCE.md#L88-L94) 中的 $Q$ 用[真实详细平衡](../ROUND17_RIGHT_SOURCE.md#L108-L115)。令 $T=Bn$、$\xi=\eta/n$、$V=(n+1)M^2$，记 $r(t)$ 为包含动量反演、尚未除以体积的真实配对。由[逐板等式](SlabHeat3D/End152Balance.lean#L28)，同点读数等于
+$$
+ \frac{e^{i\xi T}r(T)}{V}-\frac{r(0)}{V}
+ +[E_2,S_\eta]-\epsilon[BQ,S_\eta].
+$$
+本轮处理前两项。这里 $BQ$ 中的 $B$ 表示原文的扰动算子。
+
+**末端。** 在 (150) 的两条收缩腿和余下的两条腿中，恰有一条带输入 Hessian。[保留原标签](SlabHeat3D/End152Rows.lean)后，[逐时系数](SlabHeat3D/End152Kernel.lean#L27)对输入复线性。只在固定板上按矩阵元展开。原端面与波包输入已有 [(88) 与时间测试的支撑](SlabHeat3D/CombinedLate.lean)。[构造 $Q$](SlabHeat3D/End152Delay.lean#L20)只叠加 $s\in[0,T]$ 的时间，故末端相位把总时间移到支撑消失区，包含等号。连续系数在该紧区间可积，原输入逐元频率可积，[交换积分](SlabHeat3D/LatePhaseZero.lean)保留绝对可积性。镜像投影、谐 Wick 和真实反演配对均复线性。[原组合输入的末端积分](SlabHeat3D/End152Total.lean#L33)逐板精确为零。
+
+**初端。** 动量反演保持真实 Gibbs 律及 $\sigma$。[初端公式](SlabHeat3D/End152Rank.lean#L19)只读取能量 Hessian 的端面动量对角，带 $1/2$ 与原浴符号。若矩阵算子界为 $D$，则
+$$
+ |r(0)|/V\le (2M^2)D/(2V)=D/(n+1).
+$$
+由 (152) 的 $O(\epsilon T)$ 界，对算子范数一致有界的各输入得到[频率一致的 $O(\epsilon)$](SlabHeat3D/End152Bound.lean#L17)。按[线性](SlabHeat3D/End152Linear.lean#L41)接回端面密度、每项波包权与 $n/(n+1)$。每个固定列表有可积的频率支配乘 $\epsilon$。由此[初端积分趋零](SlabHeat3D/End152Limit.lean#L30)，乘有界的原前因子后仍趋零。
+
+**代回。** [中窗定理](SlabHeat3D/End152Middle.lean#L84)保留原来的六阶时间积分、列表及极限次序。两个源端点已消去，仍须把 $E_2$ 的估计接到频率积分，并按 [(154) 前的四次与二次分拆](../ROUND17_RIGHT_SOURCE.md#L117-L120)处理扰动。现阶段对剩下的带号和已证可积，尚未证明该和的积分趋零。
