@@ -11031,3 +11031,94 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
       else 0) atTop (𝓝 0) := by
   exact r22_198_six p a scale hd aspect g hg ha d hB β l η
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+local notation "R₀" => fun n => growingWindows B n
+local notation "w" => fun n η => paperWeights (R₀ n) (fun _ => 1) (η/n)
+
+variable {n M k : ℕ} [NeZero M]
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+
+example (V : Matrix S S ℝ) (t : ℝ) (x y : J) :
+    kernel197 V t true x y=∑ u,∑ i,
+      siteReadingRow V⁻¹ true u x *
+        (energyPositionRow V⁻¹ u ⬝ᵥ oneCoefficientFlow V t (energyPositionRow V⁻¹ i))^3 *
+        siteReadingRow V⁻¹ true i y :=
+  kernel_entry197 V t true x y
+
+example (V : Matrix S S ℝ) (x y : J) :
+    kernel197 V 0 false x y=∑ u,∑ i,
+      energyPositionRow V⁻¹ u x * (energyPositionRow V⁻¹ u ⬝ᵥ energyPositionRow V⁻¹ i)^3 *
+        siteReadingRow V⁻¹ true i y :=
+  position_kernel198 V x y
+
+example (V : Matrix S S ℝ) (t : ℝ) (b : Bool) (X : ComplexSlots J (k+1)) (v : Fin (k+1) → J) :
+    action197 V t b X v=∑ h : Fin (k+1),∑ u : Fin (k+1) → J,
+      ((∏ r,if r=h then kernel197 V t b (v r) (u r) else coefficientEntry V t (v r) (u r)):ℝ) *
+        X u := by
+  simp only [action197,LinearMap.sum_apply,Finset.sum_apply]
+  rfl
+
+example (V : Matrix S S ℝ) (h : Fin (k+1)) (v u : Fin (k+1) → J) :
+    entry197 V 0 false h v u=∏ r,if r=h then kernel197 V 0 false (v r) (u r)
+      else if v r=u r then 1 else 0 := by
+  simp only [entry197,coefficient_entry_zero]
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η : ℝ) (hj : 0<j) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let Y := layerY V (R₀ n) (w n η) x
+      let D := (((layerPred j+3:ℕ):ℂ)*((layerPred j+2:ℕ):ℂ)*((layerPred j+1:ℕ):ℂ)) • return197 V true (Equiv.refl _) (Y (j+1))
+      let T := ∫ t in Icc (0:ℝ) (R₀ n j),w n η j t • action197 V t true (Y j)
+      layerSize (D+(6:ℂ) • T)/(Real.sqrt n)^j
+      else 0) atTop (𝓝 0) := by
+  exact r22_197 p a scale hd aspect g hg ha d hB β l j η hj
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
+    (η : ℝ) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let X := nextLayerX V (R₀ n) (w n η) x 1
+      let Y := layerY V (R₀ n) (w n η) x 1
+      layerSize ((-120*(ε n:ℂ)) • return197 V false (Equiv.refl _) X-
+        (6*(ε n:ℂ)) • action197 V 0 false Y)
+      else 0) atTop (𝓝 0) := by
+  exact r22_198_coefficient p a scale hd aspect g hg ha d hB β l η
+
+open scoped Matrix.Norms.L2Operator
+
+include scale hd aspect in
+example (hb : 0≤B+1) :
+    ∃ C : ℝ,0≤C ∧ IntegrableOn (fun t : ℝ => C*(1+t)^(-((7:ℝ)/6))) (Ioi 0) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ‖kernel197 (W n s) 0 false‖≤C ∧
+        ∀ t ∈ Icc (0:ℝ) ((B+1)*n),‖kernel197 (W n s) t true‖≤C*(1+t)^(-((7:ℝ)/6)) := by
+  exact r22_kernel_decay p a scale hd aspect hb
+
+end
