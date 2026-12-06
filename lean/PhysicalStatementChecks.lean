@@ -8732,3 +8732,55 @@ example (hl : 0≤L) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
   r14_122_packet p he scale hr aspect hl g hg c β
 
 end
+
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset
+open scoped Matrix
+set_option maxHeartbeats 3200000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
+local notation "H" => referenceGibbs U
+local notation "C₀" => hartreeProfile n M hν zero_le_one he hs
+
+-- R14 (123) in physical coordinates, including both covariance
+-- blocks and the two uncontracted labels in their original order.
+example (A : J → J → ℂ) (t : ℝ) (b : Fin 4 → J) :
+    let R := fun (j : Fin 4) (i : S) =>
+      (if j=3 then A (.inr i) ᵥ* complexChart U
+       else (1 : Matrix J J ℂ) (.inl i)) ᵥ* physicalEvolution U t
+    slots44 U A t 1 b=3*∑ v : Fin 4,∑ w : Fin 3,∑ i,∑ l,
+      R v i (.inr l)*
+        ((∑ j,R (pairedTail v w) i (.inl j)*(siteMoment H false false j l:ℂ))+
+          ∑ j,R (pairedTail v w) i (.inr j)*(siteMoment H true false j l:ℂ))*
+        ((if Sum.inl l=b 0 then (1:ℂ) else 0)*(if Sum.inl l=b 1 then (1:ℂ) else 0)*
+          R (pairedTail v (pairedTail w 0)) i (b 2)*R (pairedTail v (pairedTail w 1)) i (b 3)) := by
+  dsimp only
+  simp only [slots44,Pi.smul_apply,smul_eq_mul,sum_apply,graph44_tensor hν he hs,
+    contraction44,native44_rows hν he hs,Matrix.vecMul_one,Matrix.one_apply]
+
+example (A : J → J → ℂ) {t : ℝ} (ht : 0≤t) (L : ComplexSlots J 4) :
+    hartreePerturbation C₀ (harmonicTransition U t (fourthInput U A))-
+      energyAppellTensor 1 H (slots44 U A t 1) ∈ orthogonalTests H (energyAppellTensor U H L) :=
+  output44_normal hν he hs A ht L
+
+example {A : J → J → ℂ} (sym : ∀ i j,A i j=A j i)
+    (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j) (T ξ : ℝ) :
+    fromFourth U C₀ A T ξ=
+      energyAppellTensor U H (fun b => ∫ t in Ioc 0 T,
+        portPhase ξ t*slots44 U A t (complexChart U⁻¹) b)+
+      energyAppellTensor U H (returnSixSlots U A T ξ) :=
+  from_fourth_split hν he hs sym odd T ξ
+
+example {A : J → J → ℂ} (sym : ∀ i j,A i j=A j i)
+    (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j)
+    (hn : 0<n) {T : ℝ} (ht : 0≤T) (ξ : ℝ) :
+    projectedSourceRead U C₀ ν ε T ξ A=
+      read42 U ν ε T ξ (forceDiagonal U (fourthWick U A))+
+      (∫ t in Ioc 0 T,portPhase ξ t*sourceRead ν 1 ε T ξ
+        (energyAppellTensor 1 H (slots44 U A t 1)))+
+      sourceRead ν 1 ε T ξ (energyAppellTensor U H (returnSixSlots U A T ξ)) :=
+  projected_source_split hν he hs sym odd hn ht ξ
+end

@@ -3365,3 +3365,30 @@ $$
 3. **代回 (119)。** [时间积分恒等式](SlabHeat3D/Return42Clock.lean)在原真实源上逐项成立。[精确差值](SlabHeat3D/Return42Removal.lean)给出原高阶返回读数减去仅保留四次输入且扣除其二次投影的读数，恰为 $I_{42,n}$。[逐板定义](SlabHeat3D/Return42Board.lean)在 Hartree 根定义域外补零。[eventually_remove42](SlabHeat3D/Return42Inputs.lean)证明沿原序列充分大时，对全部频率同时恢复这个等式。
 
 尚需按 [(123)–(124)](../ROUND14_FOURTH_RETURN.md#L71-L82) 识别并控制 $D_{44}$ 的有界外段，按 (125)–(127) 控制长外段，最后接 (128) 的固定有限和与 $\epsilon^2N$。六次输出 $D_{64}$ 另行保留。
+
+## R14 四次输入的单收缩
+
+[原文 (123)](../ROUND14_FOURTH_RETURN.md#L71-L76) 在 (119) 的四次输入上取四次谐投影。以下各式逐板成立。这里的四次和六次来自原文的两次力作用，后续任意增长阶仍按 R21 第 2 节统一处理。
+
+[输入与物理行](SlabHeat3D/Return44Rows.lean)从原 `fourthInput` 得到带负号的四条带标签的行 $R=(a_i,a_i,a_i,b_i)$。前三条是 $P_q E(s)$，末条是 $Y E(s)$。进入第二次力作用时两个负号相消。
+
+[系数](SlabHeat3D/Return44Graph.lean)先选 $v$ 微分，再从其余三条中选 $w$ 收缩。`pairedTail` 依次删除已选标签，保留 $y,z$。令输出坐标矩阵为单位矩阵，`graph44_tensor` 和 `slots44` 给出
+
+$$
+ 3\sum_{v}\sum_{w\ne v}\sum_{i,l}
+ p_{il}(v)\,h_{il}(w)\, e_l\otimes e_l\otimes y_i\otimes z_i .
+$$
+
+这里 $p$ 取动量列，$h$ 使用谐协方差的两块位置列。因子 $3$ 来自三个新位置槽中任选一个。即使三条 $a_i$ 的值相同，仍保留所有有序选择。逐项的连通性和偶度已证。给定输入图的行界，`graph44_bound` 用同一矩阵界控制两个顶点之间的边。
+
+[投影](SlabHeat3D/Return44Normal.lean)沿原 Wick 乘积追踪余下次数。零、二、三次收缩分别落在六、二、零次，与任意四次谐测试正交。故上式给出完整的 $D_{44}(s)$。[时间积分](SlabHeat3D/Return44Clock.lean)用逆坐标变换和有限维线性读数保留这个等式。
+
+[代回原式](SlabHeat3D/Return44Projection.lean)时，沿用原输入的对称性和镜像奇性。扣除已知二次投影、(122) 的四次输出和原六次张量后，余项与上述积分之差既是四次谐多项式，又与自身正交，故逐点为零。`projected_source_split` 因此给出 (119) 被积函数中高阶读数的逐板、逐频率分解
+
+$$
+ \mathrm{read}_{42}+
+ \int_0^T e^{i\xi s}[D_{44}(s),S_\eta]\,ds+
+ [\Pi_6^H D_F,S_\eta].
+$$
+
+三项保留同一真实源和终时。这个等式保留了每一项的符号。(119) 外层的频率权、有限和、因子 $\epsilon^2N$ 与极限次序保持原样。第一项已按 (122) 处理。第二项还缺 [固定外段 (124)](../ROUND14_FOURTH_RETURN.md#L75-L82) 和 [长外段至 (128)](../ROUND14_FOURTH_RETURN.md#L83-L133)。第三项原样留给后续六次返回。
