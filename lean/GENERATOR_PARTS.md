@@ -166,7 +166,7 @@ $$
 $$
 这里 $T_{\rm ret}$ 保留系数 $6$ 和上限 $(2B+1)n$。由于 $E_k$ 减去下降，代入后返回项带正号。[独立命题检查](PhysicalStatementChecks.lean)展开原有限层和积分。
 
-第二式的同阶作用见下节。这里的结论只控制固定层的时间配对。逐时能量及导数和 (221) 增长末层另待证明。
+第二式的同阶作用见下节。这里的结论只控制固定层的时间配对。逐时能量及导数见[本节之后的证明](#r24-逐时能量与返回正号)。(221) 增长末层待证。
 
 ## R24 同阶展开与开板配对
 
@@ -190,4 +190,16 @@ $$
 $$
  \mathcal F_j(E_k)=b\,\mathcal F_j((P_{\rm per}-D)_{[j]}Z_k)+o(1).
 $$
-独立命题检查展开实际有限层、裸周期漂移和 $D$ 的调用。该结论只用于 (221) 的固定层。逐时能量及导数尚需伴随漂移和极化实部的证明，增长末层另需可求和控制。
+独立命题检查展开实际有限层、裸周期漂移和 $D$ 的调用。该结论只用于 (221) 的固定层。逐时能量及导数见下节。增长末层另需估计。
+
+## R24 逐时能量与返回正号
+
+[R24 §5 (220) 第三、四式](../ROUND24_DRESSED.md#L147-L157)在[§7 (223) 与随后的能量估计](../ROUND24_DRESSED.md#L199-L217)中使用。固定 $K,l,k$，令 $j=2(l+k)+4$，$X=Z_k(r)$ 或 $Z'_k(r)$。对任意精度，尺寸起点可在 $0\le r\le B$、频率以及两族实际输入上共同选取。
+
+1. [能量配对](SlabHeat3D/Energy220Pair.lean#L24)在两侧各除以体积平方根，再乘 $j!$。[复内积对照](SlabHeat3D/Energy220Real.lean#L20)证明该量给出实部，并证明 $\Lambda$ 的配对本身为实数。
+2. [实际层及导数](SlabHeat3D/Same220Interior.lean#L23)满足 (201) 在零频的估计。(219) 控制 $\mathsf C_j X$，(204) 控制两面动量带。用漂移与转置之和得到 [$\mathsf C_j^*X=o(1)$](SlabHeat3D/Energy220Adjoint.lean#L24)。对 (207) 的交换子，一项移到左侧，另一项留在右侧，因而[能量配对趋零](SlabHeat3D/Energy220Adjoint.lean#L48)。这里没有断言交换子作用后的范数趋零。
+3. 在 (205) 的同一积分上限，[取位置行](SlabHeat3D/Energy220Rows.lean#L34)恰好留下 $6K_q$。对这个行块，若唯一可能非零的右上元为 $v$，取左上元为 $v/(2\Omega)$、其余为零的交换矩阵。减去与裸旋转的交换子后，[剩余矩阵反对称](SlabHeat3D/Energy220Static.lean#L76)，这给出原文所需的极化对角实部为零。[两种乘序的体内比较](SlabHeat3D/Energy220Transfer.lean#L43)仍用 (207) 的加宽端面带。
+4. 完整局部矩阵是 $6K_q-T_{\rm ret}$。去交换子后留下 $D$，而 [$D+\Lambda$ 反对称](SlabHeat3D/Energy220Loss.lean#L55)。相减得到[返回项的正号](SlabHeat3D/Energy220Return.lean#L52)。[第三式](SlabHeat3D/Energy220Physical.lean#L21)没有额外次数系数。
+5. 对原文选定的多项式，先用 (205) 的比较换到周期板，再由 [(211) 的一致逼近](SlabHeat3D/Poly211Grid.lean#L96)逐腿支付 $\delta$。[第四式](SlabHeat3D/Energy220Physical.lean#L48)保留 $j\delta\|X\|_j^2$ 和负损失项。任意正精度都已有这样的多项式，证明可用于同一对给定的合格多项式。
+
+[两项一致性估计](SlabHeat3D/Energy220Uniform.lean#L26)将尺寸误差与给定的多项式误差分开。固定层的尺寸起点允许依赖层号，尚不能直接代入增长的 $m_n$。

@@ -13310,3 +13310,60 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   second220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+open Classical
+
+-- R24 (220), third line for the state and its time derivative.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+      ∀ f,f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
+        f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (ε n) P Q K H w
+      ∀ r ∈ Icc (0:ℝ) B,∀ v,v=Z i r ∨ v=deriv (Z i) r →
+        |(((2*(l+i)+4).factorial:ℝ)*(inner ℂ (pack204 v) (pack204 (slots203 v (ret218 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B)))).re)-
+          (((2*(l+i)+4).factorial:ℝ)*(inner ℂ (pack204 v) (pack204 (slots203 v (lossBoard220 ν)))).re)|≤t := by
+  simpa only [energy_re220] using third220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
+
+-- R24 (220), fourth line for the state and its time derivative.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) {δ : ℝ}
+    (approx : ∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
+      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) :
+    ∀ K i : ℕ,∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+      ∀ f,f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
+        f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (ε n) P Q K H w
+      ∀ r ∈ Icc (0:ℝ) B,∀ v,v=Z i r ∨ v=deriv (Z i) r →
+        (((2*(l+i)+4).factorial:ℝ)*(inner ℂ (pack204 v) (pack204 (slots203 v (board211 P Q (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ)))).re)≤
+          -(((2*(l+i)+4).factorial:ℝ)*(inner ℂ (pack204 v) (pack204 (slots203 v (lossBoard220 ν)))).re)+
+          ((2*(l+i)+4:ℕ):ℝ)*δ*(((2*(l+i)+4).factorial:ℝ)*layerSize v^2)+t := by
+  simpa only [energy_re220] using fourth220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw approx
+
+end

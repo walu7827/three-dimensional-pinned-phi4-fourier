@@ -66,4 +66,4 @@
 \]
 末层独立列出，故 \(m=0\) 时没有内部和，也保留两个外向分量。[独立命题核对](PhysicalStatementChecks.lean) 在最终式中展开体积、真实转移、动量反演和时钟。
 
-[实际输入与传播](ENERGY_SLOT_TOWER.md)已接入 [(221) 有限层恒等式](SlabHeat3D/Tower214Physical.lean#L24)。[(220) 首式与相邻下降项](GENERATOR_PARTS.md#r24-真实下降配对)已在这里的真实下降投影上得到。[(220) 第二式的开板配对](GENERATOR_PARTS.md#r24-同阶展开与开板配对)也已接入真实同阶投影。由此已证[(220) 完整第二式](SlabHeat3D/Same220Second.lean#L21)。还须处理能量两式、增长末层和截断求和，才能继续推向 (211) 和 (227)。⑥.7 累计漂移保持开放。
+[实际输入与传播](ENERGY_SLOT_TOWER.md)已接入 [(221) 有限层恒等式](SlabHeat3D/Tower214Physical.lean#L24)。[(220) 首式与相邻下降项](GENERATOR_PARTS.md#r24-真实下降配对)已在这里的真实下降投影上得到。[(220) 第二式的开板配对](GENERATOR_PARTS.md#r24-同阶展开与开板配对)也已接入真实同阶投影。由此已证[(220) 完整第二式](SlabHeat3D/Same220Second.lean#L21)。[(220) 逐时能量两式](GENERATOR_PARTS.md#r24-逐时能量与返回正号)也已对实际层及其导数验证。还须处理增长末层和截断求和，才能继续推向 (211) 和 (227)。⑥.7 累计漂移保持开放。
