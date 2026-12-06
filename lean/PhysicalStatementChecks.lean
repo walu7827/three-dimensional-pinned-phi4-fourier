@@ -9366,3 +9366,73 @@ example (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)
         (driftTrace44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)) else 0) atTop (𝓝 0) :=
   r14_126_bounds_packet p a scale hd hb aspect g hg f hf
 end
+
+section
+open SlabHeat3D.EulerSum Finset Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "Mat" => Matrix J J ℂ
+
+
+
+-- Expand all six positions in the original ordered tensor.
+example (D : J → J → ℂ) (T : ComplexSlots J 4) :
+    let r := fun (f : J → J → J → J → Fin 4 → J) =>
+      (Real.sqrt (slabVolume n M))⁻¹*cLength (fun i : J × J =>
+        ∑ a,∑ b,D a b*T (f a b i.1 i.2))
+    sixTraces44 D T=
+      r (fun a b x y => ![a,x,b,y])+r (fun a b x y => ![a,x,y,b])+
+      r (fun a b x y => ![x,a,b,y])+r (fun a b x y => ![x,a,y,b])+
+      r (fun a b x y => ![a,b,x,y])+r (fun a b x y => ![x,y,a,b]) := by
+  rfl
+
+example (hp : 0<ε) {A : Mat} {B L K : ℝ} (k : 0≤K) (h : PairBound A K)
+    (b : 0≤B) (l : 0≤L) (ξ : ℝ) :
+    size44 (driftTrace44 U ν ε A L (B*n) ξ)≤
+      9*(((n:ℝ)*ε^2)*longRows44 ν K^4)*
+        (mixedAverage44 U ν ε B (moveRows44 A)+mixedAverage44 U ν ε B (complexChart U⁻¹)) :=
+  mixed44_drift p a s hp k h b l ξ
+end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 2400000
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B)
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+
+include scale
+
+-- The common symbol must exchange polarizations at every tolerance.
+example (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (s : ∀ n,3*ε n<ν^4) :
+    ∃ K,0≤K ∧ ∀ d : ℝ,0<d → ∃ (ι : Type) (_ : Fintype ι) (P : ι → SlabMode),
+      swaps44 P ∧ ∀ᶠ n in atTop,RowHSApprox (slabVolume n (m n))
+        (complexChart (W n (s n))*driftPair44 (W n (s n)) (scaledGap44 (W n (s n)) ν (ε n))*
+          (complexChart (W n (s n)))ᵀ) (board44 P) K d :=
+  mixed44_exchange p a s scale hl hm
+
+include hd aspect hb
+example (hl : 0<ℓ) :
+    let X := fun n s (η : ℝ) => Matrix.of (faceHessian (W n s) (η/n))
+    let r := fun n s (η L : ℝ) => sixTraces44 (delta44 (W n s) ν (ε n))
+      (long44 (W n s) (X n s η) L (B*n) (η/n))
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L → r n s η L≤C) ∧
+    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then r n s η L else 0) atTop (𝓝 0) :=
+  r14_125_face p a scale hd aspect hb hl
+
+example (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    let X := fun n s (η : ℝ) => Matrix.of (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n))
+    let r := fun n s (η L : ℝ) => sixTraces44 (delta44 (W n s) ν (ε n))
+      (long44 (W n s) (X n s η) L (B*n) (η/n))
+    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L → r n s η L≤C) ∧
+    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then r n s η L else 0) atTop (𝓝 0) :=
+  r14_125_packet p a scale hd aspect hb hl g hg f hf
+end

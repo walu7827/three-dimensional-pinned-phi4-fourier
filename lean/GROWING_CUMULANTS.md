@@ -3631,3 +3631,29 @@ $$
  |[XE(s)F(YE(s))^T]_{q_iq_i}|^2\right)^{1/2}.
 $$
 接下来须按 (51)、(95) 支付两块到共同体内乘子的误差，接 (94)–(96) 和宏观时间支配，才可得 $D$ 趋零。这里的有限时间积分与⑥.7 的累计漂移是不同问题。
+
+## R14 六个配对的极限和频率支配
+
+[原文 (125)–(126)](../ROUND14_FOURTH_RETURN.md#L86-L119) 的最后一对在分部后留下两个漂移积分。按 [R11 (93)–(96)](../ROUND11_TWO_TIMES.md#L129-L169) 处理。以下 $V$ 为格点数，$U$ 为真实刚度根，$P$ 为 $H_*$ 的位置块，$Q=UPU$。
+
+**两个漂移块的共同近似。** 对任给精度，先固定有限位移和权重，再让两个周期增长。[刚度根](SlabHeat3D/Mixed44Root.lean)先与裸周期根比较，再取 (51) 的有限平移近似，限制到位置块。真实端面差包含在第一次归一化 HS 比较中。[位置块](SlabHeat3D/Mixed44Position.lean)沿 (95) 后的 Neumann 路径截断，近似为 $6G_k(G_k^{\circ3}G_k)$。截断误差随 $k$ 消失，固定 $k$ 后的其余误差随尺寸消失。真实 $P$ 和近似矩阵均有独立于精度的算子界。
+
+令 $\widetilde U,\widetilde P$ 为两种有限平移，$\widetilde Q=\widetilde U\widetilde P\widetilde U$。用[乘积的归一化 HS 误差](SlabHeat3D/Mixed44Product.lean)分别比较 $-QU$ 和 $-UQ$。只有在[周期平移](SlabHeat3D/Mixed44Shifts.lean)上才使用
+$$
+ -\widetilde Q\widetilde U=-\widetilde U\widetilde Q .
+$$
+于是[整个内部矩阵](SlabHeat3D/Mixed44Exchange.lean)可近似为两个混合块相同、另两块为零的有限平移。原文用实偶体内乘子说明极化交换。这里直接在同一乘子的有限平移近似上验证每一精度都交换极化，未另作极限符号公式或要求各截断系数实偶。
+
+**时间积分。** [撤近似和反向包消去](SlabHeat3D/Mixed44Average.lean)给出两组真实对角在几乎每个宏观时间的均方根趋零。固定一次粗近似即给真实矩阵一致算子界，由此支配格点均方根。令 $r_{1,n},r_{2,n}$ 为这两个均方根。[恢复原时间](SlabHeat3D/Mixed44Time.lean)后，漂移积分的归一化 HS 范数至多
+$$
+ C n\epsilon^2 \int_0^B(r_{1,n}(na)+r_{2,n}(na))\,da .
+$$
+因此 [漂移积分趋零](SlabHeat3D/Mixed44Integrated.lean)。加回已证的端点和相位误差，得到[最后一对](SlabHeat3D/Mixed44Tail.lean)。只在允许序列尾部用小耦合和 $\epsilon>0$，两种输入均保留 $\xi=\eta/n$。
+
+**代回 (125)。** 对原有序张量 $X=\int_L^{Bn} e^{i\xi s}T_4(s)\,ds$，[两类物理定理](SlabHeat3D/Mixed44Six.lean)给出
+$$
+ \sum_{1\le i<j\le4}\frac{\|X:_{ij}\Delta\|_{\rm HS}}{\sqrt V}
+ \longrightarrow 0
+ \qquad(\eta,L\ \text{固定},\ L\ge0).
+$$
+在同一个尺寸阈值之后，上式左端对全部下截点 $L\ge0$ 和任意实频率 $\eta$ 一致有界。四个跨点项保留原来的 $\epsilon^2(1+L)^{-1/13}$ 界，两种同点项使用分部前的估计。取各范数后相加，未假定有序张量已对称化。下一步按 [R12 (103)](../ROUND12_TRUE_QUADRATIC.md#L50-L61) 把这些量放入真实中心化方差，仍须证明 [R14 (127)–(128)](../ROUND14_FOURTH_RETURN.md#L121-L137)。
