@@ -11532,3 +11532,70 @@ example {q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l))}
   exact w
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let V := W n s
+        let μ := gibbs n (m n) ν 1 (ε n)
+        let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
+        let T := symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3)
+        ∀ Y : T,Y.val=K ∨ Y.val=harmonicAction V K →
+          let f := energyAppellTensor V μ Y.val-physicalGrade p zero_le_one (a n) V Y.val
+          let R := ε n*(t*b η)
+          (Integrable (fun x => ‖f x‖^2) μ ∧
+            (∫ x,‖f x‖^2 ∂μ)/slabVolume n (m n)≤8*R^2 ∧
+            (∀ i,energyPartial V⁻¹ i f ∈ phasePolys n (m n) (layerPred j+2-1) ∧
+              Integrable (fun x => ‖energyPartial V⁻¹ i f x‖^2) μ) ∧
+            (∑ i,∫ x,‖energyPartial V⁻¹ i f x‖^2 ∂μ)/slabVolume n (m n)≤
+              8*((layerPred j+2:ℕ):ℝ)*R^2) ∧
+          ∀ r o E q,DiagonalGradeEstimate V ν 1 (ε n) r o E q →
+            layerSize ((E Y).val-(fun x => ∑ y,
+              (((∫ z,energyAppell V μ x z*energyAppell V μ y z ∂μ)/
+                ((layerPred j+3).factorial:ℝ):ℝ):ℂ)*Y.val y))≤ε n^2*(t*b η) := by
+  have w := physical_projection194 p a scale hd aspect g hg ha d hB β l j
+  unfold act194 normalizedGram at w
+  simp only [diagonal_gram_scale] at w
+  exact w
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let V := W n s
+      let μ := gibbs n (m n) ν 1 (ε n)
+      let T := symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3)
+      ∃ (O : T →ₗ[ℂ] (Phase n (m n) → ℂ)) (E : T ≃ₗ[ℂ] T) (Q : T →ₗ[ℂ] T),
+        DiagonalGradeEstimate V ν 1 (ε n) (radius195 ν 1 (layerPred j)) O E Q ∧
+        ∀ η : ℝ,let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
+        ∃ Y Z : T,Y.val=harmonicAction V K ∧ Z.val=selectedDrift V V⁻¹ K ∧
+          layerSize Z.val≤t*b η ∧
+          layerSize ((3*(ε n:ℂ)) • ((E Z).val-Z.val))≤ε n^2*(t*b η) ∧
+          layerSize ((∑ h,slicedPair194 V μ h K)+((-3:ℂ)*ε n) • allPairs V⁻¹ Y.val-
+            (E Y).val-(ε n:ℂ)^2 •
+              (-∑ h,leg194 (star194 V ν (ε n)*(energyDriftMatrix V)ᵀ) h K))≤ε n^2*(t*b η) :=
+  physical_return194 p a scale hd aspect g hg ha d hB β l j
+
+end

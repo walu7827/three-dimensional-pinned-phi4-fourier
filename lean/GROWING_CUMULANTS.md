@@ -4252,3 +4252,23 @@ $$
 **接回真实矩阵。** 低次时每个分拆都读两条输入腿，换回能量坐标后谐端异阶为零，故获得[完整跨 Gram](SlabHeat3D/Multi194Action.lean#L33)。同阶时，逐标号展开矩、累积量和块乘积，保证[多点部分的坐标变换](SlabHeat3D/Multi194Change.lean#L65)只含原来那些分拆。其谐端为零。纯二点块在谐端的一次变分为零，因为自洽抵消后插入只保留四条外腿。因此[多点部分的一阶和](SlabHeat3D/Multi194Harmonic.lean#L60)正是完整的一阶项。调用已证的两腿作用，按 $j!$ 归一化，[合回全二点贡献](SlabHeat3D/Multi194Same.lean#L40)即得上式。
 
 **仍待代回。** 低次列还须通过真实低次 Gram 方程转为正交投影，并控制投影的梯度。第三条的求导腿要保留在平方和中。还须将梯度主项及交叉项与正交 Gram 一起代入 (175)，才能得到 (194) 的生成元作用。
+
+## R22 低次正交投影
+
+[R22 (194) 第二条](../ROUND22_LOCAL_CONTACTS.md#L63-L72)用在 (175) 左侧的 Gram 方程。固定原层、窗口和测试列表，记阶为 $d=L+1$，体积为 $V$。以下同时取 $Y=V_l$ 和 $Y=\mathsf C_d V_l$。
+
+1. [合并低次列](SlabHeat3D/Proj194Column.lean#L22)。设 $A_{kd}$ 为纯 Appell 跨 Gram，$F$ 为归一化低次列。对 $c=1,\sqrt{d!}$，第 $k$ 行组恰为 $c A_{kd}Y/\sqrt{k!d!}$。将所有 $0\le k<d$ 的平方和相加，得到
+   $$\|F(cY)\|/\sqrt V\le\sum_{k<d}|A_{kd}Y|_V.$$
+   [同一可积包络](SlabHeat3D/Proj194Sum.lean#L26)来自各低次和各谐漂移腿的有限和。每个 $t>0$ 下，充分大尺寸时右侧对全部频率 $\eta$ 至多为 $\epsilon t b(\eta)$。这里固定层，未将包络声称为对增长层一致。
+
+2. [真实投影与梯度](SlabHeat3D/Proj194Board.lean#L36)。由 R21 [整块低次逆](SlabHeat3D/PrincipalGramInverse.lean#L96)得 $z=G_{<d}^{-1}F(\sqrt{d!}Y)$，$\|z\|\le2\|F(\sqrt{d!}Y)\|$。原纯张量与正交代表之差 $f$ 正是 $z$ 的低次多项式。用[低次平方界](SlabHeat3D/ComplexAppellPair.lean#L57)和[梯度平方和](SlabHeat3D/GradeGradientPower.lean#L22)，若上一步右侧至多为 $r$，则
+   $$V^{-1}\int |f|^2\,d\mu\le8r^2,\qquad
+     V^{-1}\sum_i\int|\partial_i f|^2\,d\mu\le8Lr^2.$$
+   每个导数的次数至多为 $L-1$。可积支配用于开方后的范数，无需假设 $b^2$ 可积。
+
+3. [正交 Gram](SlabHeat3D/Proj194Board.lean#L58)。在归一化系数上扣去 $G_{d,<d}G_{<d}^{-1}F(Y)$。输出侧谐跨块为零，R21 整块差界给 $O(\epsilon)$。输入侧用上面的小量，得到 $o(\epsilon^2)$。[由真实配对识别](SlabHeat3D/Proj194Identity.lean#L21)时，用两个对称输出之差作测试，消去同一个 $d!$，故结论适用于 (175) 所选的同一 $E$。一般输出仍用已有的[投影二次界](SlabHeat3D/TopGramEstimates.lean#L64)和[梯度界](SlabHeat3D/GradeGradientPower.lean#L51)。
+
+4. [代回原方程](SlabHeat3D/Proj194Result.lean#L30)。令 $Y=\mathsf C_d V_l$，$S_h$ 为保留求导腿的全二点项，$D_{\rm pair}$ 为原两腿作用之和。将前述修正与纯同阶多点余项、全二点消去相加，得到
+   $$\left|\sum_h S_h-3\epsilon D_{\rm pair}Y-EY-\epsilon^2\mathsf M_d V_l\right|_V=o(\epsilon^2),
+     \qquad \mathsf M_d=-\sum_h(D_* C^T)_h.$$
+   同一 $E$ 还保留对选中漂移的一阶乘积小量。$S_h$ 只含二点块。第三条还须处理求导后其余腿的多点块、主梯度向低次的投影和双向交叉，之后才能使用逆界得到完整 (194)。

@@ -253,3 +253,4 @@ import SlabHeat3D.Down195Physical
 import SlabHeat3D.Sep194Split
 import SlabHeat3D.Pair194Physical
 import SlabHeat3D.Multi194Result
+import SlabHeat3D.Proj194Result
