@@ -26,11 +26,11 @@
 
 ①供②，②参与④的试探极限。③供⑥.1，④供⑥.2。⑥.6 将固定厚度接合归约到⑥.7，⑤给随后厚板极限的首项。
 
-**本轮只有①变化。** [R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 的[全二点配对与求导腿](GROWING_CUMULANTS.md#r22-全二点配对与求导腿)已验证。真实固定层上，两处单边修正相减留下 $-\epsilon^2\sum_h(D_* C^T)_hV_l$，其余二点配对误差有可积的四阶界。多点块及低次投影仍待证，(194) 尚未闭合。六行均未完整形式化。
+**本轮只有①变化。** [R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 第一条的[纯 Appell 同阶 Gram 二阶展开](SlabHeat3D/Multi194Result.lean#L26)已证。第二条已证[到每个低次的真实跨 Gram 作用](SlabHeat3D/Multi194Result.lean#L60)是 $o(\epsilon)$。两者均保留固定层的可积频率支配。[原式与界限](GROWING_CUMULANTS.md#r22-多点块和纯-appell-gram)。正交投影和完整梯度配对仍待接合，(194) 尚未闭合。六行均未完整形式化。
 
 | 总图 | 本轮变化与已验证范围 | 在所选证明中还缺什么 |
 |---|---|---|
-| ① 穿越时间 | **变化。** 已证 (194) 的[全二点贡献和负号](SlabHeat3D/Pair194Physical.lean#L26)。此前已证[分离读取](SlabHeat3D/Sep194Physical.lean#L32)、[跨槽判别](SlabHeat3D/Sep194Split.lean#L23)和[一阶乘积消去](SlabHeat3D/Sep194Gram.lean#L29)。已证 [(195) 的真实下降和二阶小量](SlabHeat3D/Down195Physical.lean#L28)。已有 [(198) 的真实投影极限](SlabHeat3D/Cross198Physical.lean#L40)及[频率支配](SlabHeat3D/Cross198Dom.lean#L35)。此前已证固定层的 [(197)](SlabHeat3D/Matrix197Physical.lean#L27)、[返回核界](SlabHeat3D/Matrix197Decay.lean#L23)、[(193) 的偏移界](SlabHeat3D/Read193Physical.lean#L34)、[(192) 的两旧腿和晚时截断](SlabHeat3D/Read192Old.lean#L25)、R1 (11) 所需情形、R11 (95)、R12 (106)–(107)、R13 (119)、R14 (128)、R17 (148)–(154) 中主线所需的真实右槽步骤、R21 增长阶统一估计和 (188)→(190)、R22 (191) 及 (200) 的带号截断。 | (194) 的多点块、低次投影、梯度修正和逆 Gram 接合，(196)、其余各项的频率支配和 (199)–(200) 的真实配对，R23 (210)、R24 (211)–(227) 的带号消去及所需配对、四声子、谐基准和 (233)。 |
+| ① 穿越时间 | **变化。** 已证 (194) 的[纯同阶二阶展开](SlabHeat3D/Multi194Result.lean#L26)与[低次跨 Gram 小量](SlabHeat3D/Multi194Result.lean#L60)。已有[全二点贡献和负号](SlabHeat3D/Pair194Physical.lean#L26)。此前已证[分离读取](SlabHeat3D/Sep194Physical.lean#L32)、[跨槽判别](SlabHeat3D/Sep194Split.lean#L23)和[一阶乘积消去](SlabHeat3D/Sep194Gram.lean#L29)。已证 [(195) 的真实下降和二阶小量](SlabHeat3D/Down195Physical.lean#L28)。已有 [(198) 的真实投影极限](SlabHeat3D/Cross198Physical.lean#L40)及[频率支配](SlabHeat3D/Cross198Dom.lean#L35)。此前已证固定层的 [(197)](SlabHeat3D/Matrix197Physical.lean#L27)、[返回核界](SlabHeat3D/Matrix197Decay.lean#L23)、[(193) 的偏移界](SlabHeat3D/Read193Physical.lean#L34)、[(192) 的两旧腿和晚时截断](SlabHeat3D/Read192Old.lean#L25)、R1 (11) 所需情形、R11 (95)、R12 (106)–(107)、R13 (119)、R14 (128)、R17 (148)–(154) 中主线所需的真实右槽步骤、R21 增长阶统一估计和 (188)→(190)、R22 (191) 及 (200) 的带号截断。 | (194) 的低次正交投影、梯度交叉和逆 Gram 接合，(196)、其余各项的频率支配和 (199)–(200) 的真实配对，R23 (210)、R24 (211)–(227) 的带号消去及所需配对、四声子、谐基准和 (233)。 |
 | ② 正频宽 | 未变，尚未验证所需极限。 | R25 (234)–(235) 在移动正宽下的极限、两端截断及其在 (567) 的使用。 |
 | ③ 逐板稳态 | 未变，已证有限时响应与等温 Gibbs 定态。异温逐板稳态待证。 | 可控性、高能回程、唯一 NESS、温差导数与同板 DC。 |
 | ④ 增长记录 | 未变，已证有限窗截面与浴热的比较。 | (2461) 所需原板试探、残差和 $g_p\to G_\ell$。 |
@@ -44,7 +44,7 @@
 | ⑥.6 时间与频率 | 未变，待证 | (2493)、(2499)–(2502) 的匹配带归约与总误差。 |
 | ⑥.7 累计漂移 | 未变，纸面开放，超出本次范围 | 证明 (2502) 整个带号积分趋零。 |
 
-**下一步仍在①。** 按 [R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 第一条处理 [其余跨槽分拆](SlabHeat3D/Pair194Energy.lean#L29)。在物理坐标扣除四点一阶项，按 (58) 的两次变分和 (147) 控制二阶系数按相对位移求和的尾部。在固定偏移代入已证分离性，再撤截断。还须估计低次正交投影及梯度交叉项，将全二点贡献和其余项一起代回真实 Gram 方程，使用同一逆的界。随后按 [(196)](../ROUND22_LOCAL_CONTACTS.md#L84-L95) 消去与真实源配对的一阶同阶项。将 (194)–(198) 及其频率支配接到 [(199)–(200)](../ROUND22_LOCAL_CONTACTS.md#L126-L148)，先取尺寸极限，再撤层截断，最后撤测试列表。依次接 [R23 (210)](../ROUND23_ONE_LEG.md#L126-L146) 和 [R24 §8](../ROUND24_DRESSED.md#L248-L259)。
+**下一步仍在①。** 按 [R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 第二条，把各低次跨 Gram 按原阶乘权合成[低次列](SlabHeat3D/LowDegreeCoefficients.lean#L28)，使用 R21 [同一低次 Gram 的逆](SlabHeat3D/PrincipalGramInverse.lean#L74)，证明[真实投影](SlabHeat3D/ProjectedGramMap.lean#L74)和[梯度](SlabHeat3D/GradeGradientPower.lean#L22)在分离输入上为 $o(\epsilon)$。与一般输出的 $O(\epsilon)$ 配对，得到正交 Gram 的 $o(\epsilon^2)$ 修正。第三条须在平方和中保留求导腿，处理余下腿的多点块及双向低次交叉，最后代回 (175) 并使用同一逆界。随后按 [(196)](../ROUND22_LOCAL_CONTACTS.md#L84-L95) 消去与真实源配对的一阶同阶项。将 (194)–(198) 及其频率支配接到 [(199)–(200)](../ROUND22_LOCAL_CONTACTS.md#L126-L148)，先取尺寸极限，再撤层截断，最后撤测试列表。依次接 [R23 (210)](../ROUND23_ONE_LEG.md#L126-L146) 和 [R24 §8](../ROUND24_DRESSED.md#L248-L259)。
 
 **① 已有机器证明。** 此前已证 R1 (4)、R3 (17)、R5 (37)–(42)、R6 (43)、(46)–(54)、R21 增长阶估计、六次投影、R12 两支逼近、R11 (88)、R13 两类测试 (112)、(113) 射线矩阵与谐源极限、(114) 一次力消去。R13 (115) 第一项已归约到固定短时。第二项完成有限平移冻结，已[撤去两类输入近似](GROWING_CUMULANTS.md#r13-撤去原射线输入近似)。已证 R9 [(77) 的尺寸极限](GROWING_CUMULANTS.md#r9-力配对的尺寸极限)、[(78) 的无限体积分式](GROWING_CUMULANTS.md#r9-两个配对各自的无限体极限)和 [(79) 的两个衰减界](GROWING_CUMULANTS.md#r9-两个衰减界和半轴积分误差)。已证 [(80) 的碰撞识别和强估计](GROWING_CUMULANTS.md#r9-碰撞形式和对角强估计)。已证[逐板对角替换与冻结交换方程](GROWING_CUMULANTS.md#r13-逐板对角替换与冻结交换方程)。已证[实际板漂移和真实详细平衡](GROWING_CUMULANTS.md#r13-实际板漂移和真实详细平衡)，消去两端点与相位项。[消去非线性差并撤去短窗](GROWING_CUMULANTS.md#r13-消去非线性差并撤去短窗)后，已按原权积分，完成 (115)。
 
@@ -3506,3 +3506,18 @@ $2\pi\int_0^\infty t\,\delta_\eta(\pm t^2+b)\,dt\le\pi$，
 按前述路径与 SHA-256 规则，两处 2670 项输入摘要均为 `5561fcb50ec8c44f897cfe36fc8aac0a98ce9ee38cfe25aed44e7e2b672fbdce`，2666 个包对象摘要均为 `3f608a2b7ae9d66e05f16ce9b57755219f5563bcfa5e0911ade11ef8a860b390`。物理命题、端面算例、联合公理审计程序的文件摘要依次为 `77ef3d7c28c1ec1d0ff41a5416a6615e9828f19de4f360d3bb1dc2bf4e2df175`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`、`e8c3297293610e3f6c39dcd4e3b59177148d986810a16353f4f6d412978864ae`。
 
 原有独立模块源码和对象未变，聚合入口与审计清单仅追加。前 9272 项逐项输出复用已核对摘要的上轮记录。两处分别对新增 36 项执行 `#print axioms`，输出摘要为 `e3b471915097508c6661ae58511c64f9dfeec269080f29dfa4ccb4f9c6a018c1`，合并逐项摘要为 `a7373ae6050def0ade1c092c7b68b425f86bcfb16e556036a7e275e82adfccd8`。两处均重新联合审计全部 9308 项，公理并集仅有 `propext`、`Classical.choice`、`Quot.sound`。
+
+## ① R22 多点块和纯 Appell Gram
+
+- 目标仍是原稳态 Fourier 结论至 R100 (2502) 的归约。⑥.7 保持开放。
+- 本轮关口为 [R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 的纯同阶 Gram 和到各低次的跨 Gram。
+- 依 (58) 保留两次变分的插入点绝对和，再从同一跨槽块抽出指定输入腿的距离衰减。用 (193) 的分离读取估计有限距离部分。
+- 用于第二条的低次投影方程和末段左乘真实 Gram。还要按原阶乘权合成低次列，并在第三条保留求导腿及投影梯度。
+- 先固定层和测试列表，给定精度后固定距离再取尺寸极限。所有次数共用一个分拆论证，固定层的包络可以依赖次数。
+- [纯同阶 Gram](SlabHeat3D/Multi194Result.lean#L26)和[全部单个低次输出](SlabHeat3D/Multi194Result.lean#L60)已验证。正交化、梯度和逆 Gram 接合仍未闭合。②至⑥未变。
+
+**本地验证。** 两份 Lean 4.29.0 检出均完成整包构建，核对 13 个锁定依赖，通过 913 个物理命题检查和 1 个端面算例。新增检查直接展开原 Gibbs 积分、同阶阶乘和两腿作用，分别核对同阶与低次原层结论、两项有限板恒等式和远距离矩阵界。五项另行命名并在最终编译对象上复核，均只用下列三项标准公理。主检出已对新增模块作内核重放。未运行托管 CI。
+
+按前述路径与 SHA-256 规则，两处 2691 项输入摘要均为 `ddc353d77bbadb94b462a895cf9f2bc21fedd78760b7bc559eb810ee4be33eb9`，2687 个包对象摘要均为 `69a920898cc712f98523df4601b423021c65504d07747da145c491335ef569ce`。物理命题、端面算例、联合公理审计程序的文件摘要依次为 `81992a3a536b1d364670835c3682ecabdeeb903575b4f20b35ea3fe1cfcead82`、`1284a348ece269ca486f366024f980f949f33f23d5a5c70b9f39fe9f8b44ced9`、`e8c3297293610e3f6c39dcd4e3b59177148d986810a16353f4f6d412978864ae`。
+
+原有独立模块源码和对象未变，聚合入口与审计清单仅追加。前 9308 项逐项输出复用已核对摘要的上轮记录。两处分别对新增 64 项执行 `#print axioms`，输出摘要为 `0437980361fa1ae6c969237621bd34752eace01a840c63e02172a1b441e54cf3`，合并逐项摘要为 `e15826f69912c4912fe612939be242ca361ea49b10eb28a9413efc9f760fd82b`。两处均重新联合审计全部 9372 项，公理并集仅有 `propext`、`Classical.choice`、`Quot.sound`。
