@@ -4001,3 +4001,28 @@ $$
  =\int_0^{Bn}j_{m,n}(t)\,dt .
 $$
 这里 $X_2$ 用原合并输入、完整首段和原相位，右槽是完整真实源。[与宏观积分的差](SlabHeat3D/Macro190Source.lean#L64)对每个固定列表趋零。还须按 [R22 (200)](../ROUND22_LOCAL_CONTACTS.md#L138-L151)、[R23 (210)](../ROUND23_ONE_LEG.md#L126-L146) 和 [R24 (211)–(227)](../ROUND24_DRESSED.md)证明该带号积分趋零。平方可积界本身允许非零积分。
+
+## R22 带号截断和固定层标签
+
+### 从 (186) 到 (200) 的第一步
+
+固定 (119) 中的列表 $m$，令 $P_{L,m,n}(\eta)$ 为[原等式的保留读数](SlabHeat3D/Tail200Retained.lean#L22)。它含初始 $[\mathcal A_6 X_2-O_6 X_2,S_\eta]$，再加 $l=2,\ldots,L$ 各层乘 $\epsilon^{l-2}$ 的平均和真实生成元余项。令 $A_{m,n}(\eta)=[\mathcal A_6 X_2,S_\eta]$。已按 [R21 (186)](../ROUND21_MACRO_DENSITY.md#L103-L108) 证明
+
+$$
+\lim_{L\to\infty}\limsup_n
+\left|\int (A_{m,n}-P_{L,m,n})\,d\eta\right|=0,\qquad
+\lim_{L\to\infty}\limsup_n
+\left|\int_0^B g_{m,n}(x)\,dx-\int P_{L,m,n}\,d\eta\right|=0.
+$$
+
+- [带号恒等式](SlabHeat3D/Tail200Gap.lean)把差写为下一层真实输入减端点和，从而按初始系数作复线性合并。端点参与该等式，原 (186) 在共同频率积分后使用端点消失。[次数和时长预算](SlabHeat3D/Tail200Schedule.lean)仍随尺寸增长。
+- [端面与波包](SlabHeat3D/Tail200Single.lean)各用自身时钟。在[原合并矩阵](SlabHeat3D/Tail200Total.lean)中，每个波包仍乘 $n/(n+1)$。先固定列表，再分配误差，没有对列表长度的一致性要求。
+- [两条极限](SlabHeat3D/Tail200Limit.lean#L47)均另证充分大的 $L$ 下范数列对尺寸最终有界。相应的两个被积读数最终可积。第二条用上轮已证的 [宏观截点误差](SlabHeat3D/Macro190Source.lean#L64)。这里与 (190) 一样，宏观积分本身不含外面的 $\epsilon^2N$。
+
+### (191) 的重组和逐标签界
+
+[R22 §1](../ROUND22_LOCAL_CONTACTS.md#L15-L24) 要在对称化前判断哪些腿同次产生。[标签序列](SlabHeat3D/Layer191Labels.lean#L20)逐次记录被微分的腿，将它换到首位，读取同一点动量并带负号送出三条位置腿。三条新腿位于前三槽，其余旧腿依交换后的顺序保留。第一层从原二次 Hessian 的一半出发。所有选择求和后再对称化，[恰得](SlabHeat3D/Layer191Normalize.lean#L29) $U_{j+1}=n^{-j/2}X_{j+1}$ 和 $V_{j+1}=n^{-(j+1)/2}Y_{j+1}$，其中 $j\ge0$。传播保留各层原时长、相位和三角权。
+
+每一种选择分别用[三腿积分估计](SlabHeat3D/Layer191Size.lean)与 [逐层归一化](SlabHeat3D/Layer191Bound.lean)。对每个固定正层和固定列表，[原频率输入](SlabHeat3D/Layer191Envelope.lean)给出[同一个可积函数](SlabHeat3D/Layer191Physical.lean#L34)，在充分大尺寸下逐频率控制所有选择的 $|U|_V+|V|_V$。此处只控制整个张量的范数。
+
+**余项。** [R22 (193)](../ROUND22_LOCAL_CONTACTS.md#L26-L45) 还需带偏移的两腿读取及额外时长衰减，继而区分两旧、一新一旧和两新。须保留 (194) 的二阶一体项、(197) 的同组三腿返回及 (198) 的初始四阶修正，才能把 $P_L$ 换成 [(199)](../ROUND22_LOCAL_CONTACTS.md#L126-L149) 的读数并完成 (200)。本轮没有证明宏观积分消失。

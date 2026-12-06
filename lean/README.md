@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已把 [R21 (188) 用于原合并输入](GROWING_CUMULANTS.md#r21-合并输入的宏观密度和中窗公式)，证明[中窗公式 (190)](SlabHeat3D/Macro190Middle.lean#L60)。还须按 R22–24 消去宏观带号积分。②至⑥未变。
+①已将 [R21 (186) 用于 R22 (200) 的原合并输入](GROWING_CUMULANTS.md#r22-带号截断和固定层标签)，并证明 [(191) 的逐标签大小界](SlabHeat3D/Layer191Physical.lean#L34)。还须证明偏移读取和固定层消去。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
