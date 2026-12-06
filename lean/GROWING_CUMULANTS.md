@@ -4387,3 +4387,21 @@ $$
 $$
 
 [归一化系数误差](SlabHeat3D/Local203Sequence.lean#L31) 满足 $n^{-l/2}|H_l|_V\to0$，有可积频率支配。$\epsilon^l n^{l/2}$ 有界。[固定层结论](SlabHeat3D/Local203Physical.lean#L29)为原合并测试上 $\epsilon^l[O_{j_l}(H_l),S_\eta]$ 最终可积且带号频率积分趋零。保留了 $Y_l$ 内的长时开板传播、整个真实源和 (199) 的平均项。下一步是 [(204) 的端面带质量](../ROUND23_ONE_LEG.md#L46-L62)，再接体内符号和 (207)。没有对增长的层数断言上述误差一致，(210) 的末层和撤限仍待证。
+
+
+## R23 固定端面带
+
+[R23 (204)](../ROUND23_ONE_LEG.md#L46-L62) 取固定 $l=j+1$、$\xi=\eta/n$ 和非负整数 $d$。保留 $V_l=(\sqrt n)^{-l}Y_l$ 和体积归一化。[逐点公式](SlabHeat3D/Band204Physical.lean#L24)只检查第 $h$ 条腿的法向坐标 $i$ 是否满足 $\min(i,n-i)\le d$。该腿的位置能量和动量都保留，其余腿仍取全指标。结论为 $|(E_d)_h V_l|_V=o(1)$，对所选腿一致。
+
+**耗散和差分。** 把全部系数放入带原归一化的复 Euclidean 空间，用实内积求范数平方的导数。$n>0$ 时两面分离，摩擦在动量端面上的值为一。由 $C+C^T$ 的块式得到[精确耗散](SlabHeat3D/Band204Loss.lean#L40)
+$$
+2\int_0^1 |(\Gamma^{1/2}P_p U(t))_h V_l|_V^2\,dt
+=|V_l|_V^2-|U(1)_h V_l|_V^2.
+$$
+右侧由 (202) 中的整张量损失比较和 (201) 的短时推论趋零。对任意固定阶 $r$，导数受 $\|C\|^r |V_l|_V$ 控制，所用上界与板尺寸无关。[前向差分](SlabHeat3D/Band204Difference.lean#L55)先由 Lipschitz 界把积分小量变成短区间上的一致小量，再逐阶缩短区间。为给定误差先选步长，再取尺寸充分大，得到[零时各固定阶端面动量导数趋零](SlabHeat3D/Band204Zero.lean#L20)。
+
+**向内递推。** 令 $M_d$ 为格点带投影，$H=M_dK_H(1-M_d)$。从实际键的关联矩阵读出不同法向层之间的系数。仅同横坐标的最近邻贡献 $-1$。当 $n>2d+2$ 时，两侧各新增一层，故 [$H^T H=M_{d+1}-M_d$](SlabHeat3D/Band204Strip.lean#L45)。这是固定 $d$ 后自动成立的尺寸条件。由 $p''=-K_Hp-\Gamma p'$ [解出新增一层](SlabHeat3D/Band204Step.lean#L52)，带内块保留横向作用及 Hartree 对角项，算子范数一致有界。[归纳](SlabHeat3D/Band204Inward.lean#L19)对每一深度同时保留任意固定导数阶，因而可调用前一深度的 $r+2$ 阶。
+
+**位置项。** $p'=\sqrt{K_H}z-\Gamma p$ 给出 $M_d\sqrt{K_H}z$ 的小量。用次数 $m$ 的多项式 $Q$ 逼近逆平方根，$M_d Q(K_H)=M_d Q(K_H)M_{d+m}$。先选精度、固定加宽量，再取尺寸趋于无穷。[算子余项](SlabHeat3D/Band204Local.lean#L55)仅付逼近误差乘以根算子界和原张量范数。[合并极限](SlabHeat3D/Band204Limit.lean#L18)使用 (201) 的两条张量估计，随后代回 [(111) 的两项](SlabHeat3D/Band204Physical.lean#L42)及[原时钟权合并项](SlabHeat3D/Band204Physical.lean#L58)。
+
+**下游。** [(205)](../ROUND23_ONE_LEG.md#L65-L84) 在有限距离逼近后要丢弃只支持于端面带的输入列。(204) 已给出所需小量。还须核对开板和体内符号的逼近、列匹配、尾界，以及先作用固定连续乘子后供 [(207)](../ROUND23_ONE_LEG.md#L85-L103) 使用的版本。未取随尺寸增长的带宽，未交换频率积分或层截断。
