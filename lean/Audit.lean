@@ -9023,3 +9023,13 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.r22_193
 #print axioms SlabHeat3D.EulerSum.r22_192_old
 #print axioms SlabHeat3D.EulerSum.r22_192_late
+#print axioms SlabHeat3D.EulerSum.range192
+#print axioms SlabHeat3D.EulerSum.product_range192
+#print axioms SlabHeat3D.EulerSum.polynomial_range192
+#print axioms SlabHeat3D.EulerSum.array192
+#print axioms SlabHeat3D.EulerSum.spectrum192
+#print axioms SlabHeat3D.EulerSum.roots192
+#print axioms SlabHeat3D.EulerSum.green192
+#print axioms SlabHeat3D.EulerSum.site192
+#print axioms SlabHeat3D.EulerSum.new_zero192
+#print axioms SlabHeat3D.EulerSum.birth_rows192
