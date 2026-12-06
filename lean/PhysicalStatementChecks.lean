@@ -12192,3 +12192,69 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   (retained_fades207 p a scale hd aspect g hg hl ha d hB β inv l j).2
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset Filter MeasureTheory Set PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+
+variable (hl : 0<ℓ)
+
+-- At L₀=L+1 the original mean and the static term disappear together.
+include scale hd aspect hg hl in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) {r : ℝ} (hr : 0<r) :
+    ∀ᶠ i in atTop,∀ᶠ n in atTop,
+      ‖∫ η,if s : 3*ε n<ν^4 then
+        let A := W n s
+        let x := halfSlots (F n A β l η)
+        let R := growingWindows B n
+        let w := paperWeights R (fun _ => 1) (η/n)
+        let y := layerY A R w x (i+2)
+        let u := layerMean A (R (i+1)) (η/n) (nextLayerX A R w x (i+1))
+        let v := shiftMap199 (star194 A ν (ε n)) A y
+        (ε n:ℂ)^i*sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) A u)+
+          (ε n:ℂ)^(i+2)*sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) A v)
+        else 0‖<r :=
+  (top_small210 p a scale hd aspect g hg hl ha d hB β inv l hr).mono fun _ t =>
+    t.mono fun _ z => z.2
+
+-- R23 (210) with both ranges, the unmodified board evolution and source,
+-- the sampled single-leg sum and the order of the two limits exposed.
+include scale hd aspect hg hl in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    Tendsto (fun L : ℕ => limsup (fun n : ℕ => ‖∫ η,
+      source190 (m:=m) p a g α δ B β l n η-
+      (if s : 3*ε n<ν^4 then
+        let A := W n s
+        let x := halfSlots (F n A β l η)
+        let R := growingWindows B n
+        let w := paperWeights R (fun _ => 1) (η/n)
+        (∑ i ∈ range (L-1),(ε n:ℂ)^i*sourceRead ν 1 (ε n) (B*n) (η/n)
+          (physicalGrade p zero_le_one (a n) A
+            (layerMean A (R (i+1)) (η/n) (nextLayerX A R w x (i+1)))))+
+        ∑ j ∈ range L,(ε n:ℂ)^(j+1)*sourceRead ν 1 (ε n) (B*n) (η/n)
+          (physicalGrade p zero_le_one (a n) A
+            (∑ h : Fin (layerPred j+3),leg194 (sampled205 (diagonal206 ν)) h (layerY A R w x (j+1))))
+      else 0)‖) atTop) atTop (𝓝 0) :=
+  (r23_210 p a scale hd aspect g hg hl ha d hB β inv l).2.2
+
+end
