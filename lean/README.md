@@ -1,8 +1,8 @@
 # 三维板的 Lean 形式化
 
-**[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮①的 R23 单腿损失证明也补上了⑤的一个输入。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
+**[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①变化。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已按 [R23 (208) 后的论证](../ROUND23_ONE_LEG.md#L118)证明两种极化共有的[严格正最小值](SlabHeat3D/Pos208Minimum.lean#L34)。⑤ [R27 (251)](../ROUND27_KINETIC_DC.md#L15-L24) 调用这一结论。②③④⑥未变。下一步按 R24 §1 处理 (211) 的实际输入。见[证明与调用](GROWING_CUMULANTS.md#r23-单腿损失的正最小值)。
+①已按 [R24 §1](../ROUND24_DRESSED.md#L15-L27) 验证 (211) 的[实际输入与多项式替换](SlabHeat3D/Poly211Physical.lean#L36)。两种末段权都保留，已核对[代回 (210) 的系数](SlabHeat3D/Poly211Weights.lean#L24)。配对趋零仍待证。见[逐步对照](GROWING_CUMULANTS.md#r24-固定层输入的多项式替换)。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

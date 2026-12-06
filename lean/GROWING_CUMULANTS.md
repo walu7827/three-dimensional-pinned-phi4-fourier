@@ -4533,3 +4533,31 @@ $$
 左侧来自[图上的乘积积分](SlabHeat3D/Pos208Box.lean#L17)，右侧来自[正则余面积公式和 (208)](SlabHeat3D/Pos208Compare.lean#L17)。若某点违反逐点不等式，连续性给出开集，在其中取该点为一的连续测试。[Haar 对非空开集赋正质量](SlabHeat3D/Pos208Order.lean#L14)，产生矛盾。紧性给出[取到的正最小值](SlabHeat3D/Pos208Minimum.lean#L34)。两个极化的 $-\Re d_s$ 共用它。
 
 **实际调用。** [R27 (251)](../ROUND27_KINETIC_DC.md#L15-L24) 需要对角乘子 $2\lambda$ 的严格正下界。交叉项紧性、零空间识别和奇部逆矩仍待证。[R24 (214)](../ROUND24_DRESSED.md#L55-L74) 使用多项式传播和分层阻尼，[(223)–(224)](../ROUND24_DRESSED.md#L199-L224) 使用同一损失的精确系数和上下界 $0\le L_k\le\ell\|\lambda\|_\infty j(k)N_k^2$。所选证明没有调用 (209)。这里没有得到真实半群的衰减率。
+
+
+## R24 固定层输入的多项式替换
+
+[R24 §1](../ROUND24_DRESSED.md#L15-L27) 对 (111) 的端面与体内输入各固定一层和频率，暂时取下外部时钟权。Lean 已证明下面的替换。原配对趋零仍需 §2 以后的论证。
+
+**原符号。** [逐坐标反射](SlabHeat3D/Poly211Reflect.lean#L65)同时作用于 Haar 变量和整数 Fourier 指标，保留 (206) 里的三次系数。由 $\Omega^2$ 与两个横向余弦恢复纵向余弦，故实函数 $a=\Re d_+$ 与 $b=\Im d_+/\Omega$ 连续且[在每条纤维上相同](SlabHeat3D/Poly211Data.lean#L37)。两个极化共轭，[能量坐标中的矩阵](SlabHeat3D/Poly211Symbol.lean#L21)为 $aI+bJ$。这里 $J$ 取张量腿作用所需的转置方向。
+
+**同一个固定多项式。** 在上述三变量的紧像上分别作[实多项式一致逼近](SlabHeat3D/Poly211Algebra.lean#L58)。用 $P,Q$ 记两份实系数，令
+$$
+ P_0(A)=P(-A^2,T_y,T_z)+Q(-A^2,T_y,T_z)A .
+$$
+$T_y,T_z$ 是[两横向的正反平移平均](SlabHeat3D/Poly211Shift.lean#L26)，小环上两项重合也保留。由离散 Fourier 作用和 Parseval，[在全部裸周期板](SlabHeat3D/Poly211Grid.lean#L96)上有 $\|D-P_0(J)\|\le\delta$。同一构造也可按 (214) 的精度独立选另一个多项式。
+
+**原开板。** 两横向平移保持到端面的深度。[固定多项式的乘积](SlabHeat3D/Poly211Open.lean#L77)继承 (205) 所用的开板与周期板比较。先固定多项式和 (204) 的带宽，再增大尺寸，[每个标记腿](SlabHeat3D/Poly211Transfer.lean#L23)上 $P_0(C^T)-P_0(J)$ 对 (201) 输入的误差趋零。保留 $C^T$ 的端面摩擦和 Hartree 根。没有假设开板多项式耗散，也没有在整个开板算子范数中断言这个差趋零。
+
+**两种末段。** 保留原三角权，或只把最后一次积分换为纯相位。[后者的分部](SlabHeat3D/Poly211Phase.lean#L93)保留两个有界端点。沿 (191) 的全部标记路径求和，得到同一个 (201) 预算。[两类 (111) 输入](SlabHeat3D/Poly211Inputs.lean#L23)共享对频率一致的张量和真实源对偶界。
+
+**代回强度。** [实际替换定理](SlabHeat3D/Poly211Physical.lean#L36)对固定层和任意 $\delta>0$ 先选实系数，再对每个固定 $\eta$ 取充分大的尺寸。记 $Y=D_{[j_l]}V_l$、$Z=P_0(C^T)_{[j_l]}V_l$，方括号表示对所有腿相加。两种输入和两种末段权同时满足
+$$
+ |Y-Z|_V<\delta,\qquad
+ |[O_{j_l}\operatorname{Sym}Y,S_\eta]-[O_{j_l}\operatorname{Sym}Z,S_\eta]|<\delta .
+$$
+恒等输入和固定多项式输入的体积归一范数有对 $\eta$ 一致的上界。常数允许依赖多项式和层。小误差的尺寸起点允许依赖 $\eta$。
+
+**恢复 (210)。** [平均项](SlabHeat3D/Poly211Weights.lean#L24)在 $l=i+2$ 乘 $(\epsilon\sqrt n)^i n/R_l$，其中 $n/R_l=\exp(\mathrm{windowExponent}(i))$。[单腿项](SlabHeat3D/Poly211Weights.lean#L46)在 $l=j+1$ 乘 $(\epsilon\sqrt n)^{j+1}$。两系数[逐固定层有界](SlabHeat3D/Poly211Weights.lean#L62)。未交换撤去逼近、尺寸极限与增长层截断的次序。
+
+**余项。** 还要对恒等和固定多项式输入证明 (211)。下一步按 [R24 §2](../ROUND24_DRESSED.md#L29-L51) 处理原相位与紧支光滑时间权的接合，复用已有 (102)、(212) 和真实分阶恒等式。后续仍需 (213)、辅助传播与增长阶尾、精确能量系数以及撤去参数。
