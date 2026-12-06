@@ -10008,3 +10008,74 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
   obtain ⟨β,h,_,t⟩ := r17_middle_no_double p a scale hd aspect g hg hl ha d hB
   exact ⟨β,h,t⟩
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R17 §3. The supremum over the center precedes the displacement sum. -/
+section
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+include p a s in
+example (b : Fin 3 → Bool) :
+    ∃ w : (Fin 3 → Offset n M) → ℝ,
+      (∀ d l,‖blockWeight (anchored148 (gibbs n M ν 1 ε) b) d l‖≤w d) ∧
+      (∑ d,w d)≤ε*weightCost148 ν :=
+  anchored148_bound p a s b
+end
+
+/- Quantify the constants before choosing the slab, time cut, labels,
+input and frequency. Use the original normalized coefficient and law. -/
+example {ν B R D : ℝ} (p : 0<ν) (hb : 0≤B) (hr : 0≤R) (k : 0≤D) :
+    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
+      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤R*M →
+      ∀ (ε : ℝ) (a : 0≤ε),ε≤E → ∀ (s : 3*ε<ν^4)
+        (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ),
+        PairBound A D → ∀ L T ξ : ℝ,0≤L → T≤B*n → ∀ r : ℕ,r=2 ∨ r=3 →
+        let U := hartreeEnergyRoot n M p zero_le_one a s
+        let μ := gibbs n M ν 1 ε
+        let X := collect148 (raw148 U A L T ξ) (connected148 U μ r) 2
+        let b := ε*fourCost148 ν C D r*13
+        cLength X/Real.sqrt (slabVolume n M)≤b ∧
+          Real.sqrt (testPower ν 1 ε (energyAppellTensor U μ X))≤Real.sqrt (returnGramCost ν*2)*b := by
+  obtain ⟨E,C,e,w,c,h⟩ := slab_position_decay p hb hr
+  refine ⟨E,C,e,w,c,?_⟩
+  intro n M _ ar ε a u s A g L T ξ l t r j
+  exact r17_mixed148 p a s (A:=A) k g l c
+    (fun x hx => h n M ar ε a u s x hx.1 (hx.2.trans t)) j ξ
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+include scale hd aspect hg
+
+example {r : ℕ} (hr : r=2 ∨ r=3) (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
+    let q := boardMixed148 (m:=m) p a r L B (fun n V η =>
+      totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
+    (∀ᶠ n in atTop,Integrable (q n)) ∧
+      Tendsto (fun n => (ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q n η)) atTop (𝓝 0) := by
+  have v := r17_mixed_total p a scale lo hi hd aspect g hg hr ha d hB β l
+  exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      Tendsto (fun j => limsup (fun n =>
+        if s : 3*ε n<ν^4 then
+          let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+          let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+            (prescribedLists p ℓ α δ B j)
+          ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap V ν (ε n))-
+            prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+              ((∫ t in Icc 0 (B*n),time148 p (a n) s (B*n) A t)+
+                ∫ η,quarticSame148 V ν (ε n) (B*n) A η)‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,h,_,t⟩ := r17_middle_quartic_same p a scale hd aspect g hg hl ha d hB
+  exact ⟨β,h,t⟩
+end
