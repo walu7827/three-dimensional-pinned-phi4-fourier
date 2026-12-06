@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①变化。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已按 [R24 §1](../ROUND24_DRESSED.md#L15-L27) 验证 (211) 的[实际输入与多项式替换](SlabHeat3D/Poly211Physical.lean#L36)。两种末段权都保留，已核对[代回 (210) 的系数](SlabHeat3D/Poly211Weights.lean#L24)。配对趋零仍待证。见[逐步对照](GROWING_CUMULANTS.md#r24-固定层输入的多项式替换)。②至⑥未变。
+①已验证 [R24 §2 在 (212) 后的时间换权](../ROUND24_DRESSED.md#L29-L41)。[两类真实输入](SlabHeat3D/Clock211Physical.lean#L24)可共用一个紧支光滑时间权。见[误差与极限次序](GROWING_CUMULANTS.md#r24-原相位的时间逼近)。(211) 的趋零、(213) 两条弱估计仍待证。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
