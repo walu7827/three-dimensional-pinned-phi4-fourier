@@ -249,3 +249,4 @@ import SlabHeat3D.Read192Physical
 import SlabHeat3D.Return197Six
 import SlabHeat3D.Matrix197Decay
 import SlabHeat3D.Cross198Dom
+import SlabHeat3D.Down195Physical
