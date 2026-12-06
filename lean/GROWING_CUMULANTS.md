@@ -4501,3 +4501,22 @@ $$
 这里 $K$ 是初始二槽输入，$b$ 是 (191) 的可积支配。每个 $i$ 的尺寸门槛可以不同。[积分界](SlabHeat3D/Top210Integral.lean#L26)因此允许先取尺寸上极限，再撤去截断。
 
 **下游。** [R24 (211)](../ROUND24_DRESSED.md#L15-L24) 仍须证明两类固定层读数消失。[R24 代回 (210)](../ROUND24_DRESSED.md#L250) 才能消去整个六阶积分。损失边际 (208) 和辅助传播 (209) 仍是这一步的独立输入。
+
+
+## R23 损失边际
+
+[R23 §5](../ROUND23_ONE_LEG.md#L105-L118) 在外腿 $k_0$ 上的[测度等式](SlabHeat3D/Loss208Measure.lean#L18)为
+$$
+ \lambda(k_0)\,dk_0=(\operatorname{pr}_0)_*
+ \left(\frac{9\pi}{8\Omega_1^2\Omega_2^2\Omega_3^2}\,d\rho_{\rm reg}\right),
+ \qquad k_3=k_0+k_1-k_2.
+$$
+这里 $dk_0$ 是归一化 Haar 测度。[两种极化](SlabHeat3D/Loss208Marginal.lean#L17)均给出 $\lambda=-\Re d_s$。由 (206) 的矩阵元和时间支配，得到[连续性及实部公式](SlabHeat3D/Loss208Time.lean#L24)。静态项的实部为零。
+
+**正宽。** 在任意连续外腿测试下，[三核卷积](SlabHeat3D/Loss208Cube.lean#L22)由绝对可和的 Fourier 系数与四腿闭合恒等式给出。恢复三份 $\cos(t\Omega)/\Omega^2$。[展开三余弦](SlabHeat3D/Loss208Signs.lean#L45)，固定外相位后有八种符号，各占 $1/8$。在 $u>0$ 时，[半轴变换](SlabHeat3D/Loss208Damped.lean#L52)给 $u/(u^2+\Phi^2)=\pi\delta_u(\Phi)$。这里保持外腿不动，并用余弦的偶性统一相位的整体符号。
+
+**撤宽。** 严格次可加性排除五种符号。其余三种在两个[保外腿的换元](SlabHeat3D/Loss208Permute.lean#L35)下相等。[动量翻转](SlabHeat3D/Loss208Regular.lean#L36)恢复原约束，再用 [R6 (53) 后](../ROUND6_FIRST_COLLISION.md#L127-L129)的正则测度极限处理连续权。因此[总系数](SlabHeat3D/Loss208Limit.lean#L44)为 $3\cdot3\pi/8$，无临界集附加质量。另一方面，(206) 中的时间可积上界使[撤宽对外腿一致](SlabHeat3D/Loss208Uniform.lean#L17)。这给出[任意连续测试等式](SlabHeat3D/Loss208Marginal.lean#L23)。利用 Haar 满支撑，[连续下界比较](SlabHeat3D/Loss208Density.lean#L50)先给出 $\lambda\ge0$，从而可直接比较两个有限正测度。
+
+**预定算子。** 在 [R1 的 $q_3$](../ROUND1_CROSSING.md#L138-L146) 中，正宽时循环四腿并在撤宽后保留[四个平方项相等](SlabHeat3D/Loss208Cycle.lean#L42)。每项抵消被选中那条腿的一份 $\Omega_i^2$。对任意两个连续测试，[对角项之和](SlabHeat3D/Loss208Diagonal.lean#L28)的系数 $4\cdot9\pi/16$ 对应乘子 $2\lambda$。完整算子仍含交叉项。[R24 (223)](../ROUND24_DRESSED.md#L199-L214) 的单腿能量用 $\lambda$。
+
+**待证。** 还需局部余面积下界给出 $\min\lambda>0$，随后证明 (209) 的辅助传播估计。上述等式没有给出完整碰撞算子的谱隙、逆矩或真实半群的衰减率。

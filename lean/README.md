@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已验证 [R23 (210)](SlabHeat3D/Top210Physical.lean#L48)。在 (200) 多取一层，保留最后一次下降，控制末层平均和静态项，先取尺寸上极限再撤去截断。见[原式与适用范围](GROWING_CUMULANTS.md#r23-撤去层截断)。接下来是 R24 调用的 (208)–(209)。②至⑥未变。
+①新增 [R23 (208) 的测度等式](SlabHeat3D/Loss208Measure.lean#L18)和预定 $A_3$ 的[对角损失 $2\lambda$](SlabHeat3D/Loss208Diagonal.lean#L28)。已证 $\lambda$ 连续且非负。还需在交换共振点附近证明严格正下界，再接 (209)。此前已证 [(210)](SlabHeat3D/Top210Physical.lean#L48)。见[原式与适用范围](GROWING_CUMULANTS.md#r23-损失边际)。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

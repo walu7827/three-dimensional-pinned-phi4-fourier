@@ -12258,3 +12258,36 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   (r23_210 p a scale hd aspect g hg hl ha d hB β inv l).2.2
 
 end
+
+section
+open SlabHeat3D.EulerSum MeasureTheory Finset
+open scoped Real ENNReal
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+variable {ν : ℝ} (p : 0<ν)
+
+-- The measure in (208) with the outer polarization, coefficient,
+-- momentum constraint and regular coarea law exposed.
+example (s : Bool) :
+    waveLaw.withDensity (fun k => ENNReal.ofReal (-(d206 ν k s).re))=
+      ((regularResonance ν p : Measure FreeWaves).withDensity (fun k =>
+        ENNReal.ofReal (9*π/8 / (bareFrequency ν (0,k.2.1)^2*bareFrequency ν (0,k.2.2)^2*
+          bareFrequency ν (0,k.1+k.2.1-k.2.2)^2)))).map Prod.fst := by
+  simp_rw [loss_both208 p]
+  exact marginal_measure208 p
+
+-- Only the four diagonal products in q₃. Keep both signs and the full
+-- frequency denominator before cancelling the selected leg.
+example {f g : SlabWave → ℂ} (c : Continuous f) (d : Continuous g) (s : Bool) :
+    (9*(π:ℂ)/16)*(∫ k,∑ i : Fin 4,
+      let w := fun j => (bareFrequency ν (0,collisionWaves k j):ℂ)
+      let a := (waveSign (collisionSigns i):ℂ)*w i/(∏ j,w j)
+      (a*f (collisionWaves k i))*(a*g (collisionWaves k i))
+      ∂(regularResonance ν p : Measure FreeWaves))=
+      ∫ k,f k*(2*((-(d206 ν k s).re:ℝ):ℂ)*g k) ∂waveLaw := by
+  simp_rw [loss_both208 p]
+  exact diagonal_loss208 p c d
+
+end
