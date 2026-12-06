@@ -9561,3 +9561,87 @@ example :
           atTop) atTop (𝓝 0) :=
   r14_sixth_middle p a scale hd aspect hl g hg ha d hB
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "H" => referenceGibbs U
+local notation "G" => gibbs n M ν 1 ε
+open Finset
+
+-- Fifteen choices of the external set at each of the two lower degrees.
+example : Fintype.card (External148 4)=15 ∧ Fintype.card (External148 2)=15 := by
+  simp [External148]
+  decide
+
+-- Expand a four-label block. Coordinates may coincide even though labels differ.
+example (u : Fin 6 → J) :
+    let b : Finset (Fin 6) := {0,1,2,3}
+    let d := pair148 U G H u
+    inside148 U G H u b=jointCumulant G (fun i x => energyChart U x (u i)) b+
+      (d {0,1}*d {2,3}+d {0,2}*d {1,3}+d {0,3}*d {1,2}) := by
+  intro b d
+  have h : b.Nonempty := by decide +revert
+  have e : (b.powersetCard 2).filter (b.min' h ∈ ·)={{0,1},{0,2},{0,3}} := by decide +revert
+  rw [inside148,if_neg (by decide +revert : b.card≠2),dif_pos h,double148,e]
+  rw [sum_insert (by decide),sum_insert (by decide),sum_singleton,
+    show b \ {0,1}={2,3} by decide +revert,
+    show b \ {0,2}={1,3} by decide +revert,
+    show b \ {0,3}={1,2} by decide +revert]
+  exact congrArg (_ + ·) (add_assoc _ _ _).symm
+
+-- R17 (146) and (148) before the estimate in (154).
+example {A : J → J → ℂ} (h : ReturnInput A) {L : ℝ} (l : 0≤L) (T ξ : ℝ) :
+    let K := ∫ t in Icc L T,portPhase ξ t • symSlots (labelledSixth U A t)
+    energyAppellTensor U H K=energyAppellTensor U G K+
+      energyAppellTensor U G (collect148 K (inside148 U G H) 4)+
+      energyAppellTensor U G (collect148 K (inside148 U G H) 2) :=
+  r17_148 p a s h l T ξ
+
+example {A : J → J → ℂ} (h : ReturnInput A) (hn : 0<n)
+    {L T : ℝ} (l : 0≤L) (t : 0≤T) (ξ : ℝ) :
+    let K := cut148 U A L T ξ
+    let R := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
+    R (energyAppellTensor U H K)=R (energyAppellTensor U G K)+
+      (R (energyAppellTensor U G (collect148 K (inside148 U G H) 4))+
+       R (energyAppellTensor U G (collect148 K (inside148 U G H) 2))) :=
+  source148_change p a s h hn l t ξ
+end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3200000
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+include scale hd aspect hl hg ha d hB
+
+
+-- Keep the signed correction in the original iterated limit.
+example :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      Tendsto (fun j => limsup (fun n => if s : 3*ε n<ν^4 then
+        let V := W n s
+        let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+          (prescribedLists p ℓ α δ B j)
+        let J := signedTimeDensity p zero_le_one (a n) s (fun _ => 1)
+          (fun η => halfSlots (A η)) (B*n)
+        ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap V ν (ε n))-
+          prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+            ((∫ t in Icc 0 (B*n),J t)+
+              ∫ η,correction148 V ν (ε n) (B*n) (η/n) (returnSixSlots V (A η) (B*n) (η/n)))‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,inv,_,lim⟩ := r17_middle_expansion p a scale hd aspect hl g hg ha d hB
+  exact ⟨β,inv,lim⟩
+end

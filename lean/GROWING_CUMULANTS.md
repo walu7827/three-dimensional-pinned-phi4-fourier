@@ -3698,3 +3698,21 @@ $$
 $$
 
 这里的六阶项仍含全时谐 Wick 多项式。[R17 (148)](../ROUND17_RIGHT_SOURCE.md#L15-L42) 展开后，四次与二次修正的带号积分须按 [(154)](../ROUND17_RIGHT_SOURCE.md#L108-L121) 消去，才能接真实六阶 Appell 读数。尚未得到 (190) 或宏观积分的消失。
+
+## R17 六阶展开与带号修正
+
+[R17 (146)、(148)](../ROUND17_RIGHT_SOURCE.md#L15-L38) 中 $Z$ 和 $\widehat Z$ 使用同一张量，分别按谐态和真实态归一化。Lean 使用自洽能量坐标。对带标签的线性观测 $Y_i$，令 $r$ 为真实矩生成函数除以谐矩生成函数的系数列。这里的乘法为标签子集卷积，在有限标签集上精确成立。
+
+1. [生成函数换算](SlabHeat3D/AppellRatio.lean)给出 $\mathcal A^H=\mathcal A^\mu*r$，$\log r$ 的正阶系数是两态累积量之差。由同时变号奇块消失，谐态只有二点连通块。[内部系数](SlabHeat3D/SixthBlocks.lean)在一对标签上是二点差 $\Delta$。四个标签上是一个真实四点累积量加三种两对 $\Delta$ 的积。[固定一个标签](SlabHeat3D/AppellInternal.lean)选出包含它的第一对，其余两条构成第二对，每种分拆只计一次。
+2. [收集外腿](SlabHeat3D/SixthCollect.lean)按剩余标签的原顺序把系数写成 $K_4,K_2$。两者各有十五种外腿集合。坐标相同也保留不同标签。所有系数都作用于同一原六阶张量。
+3. [逐时反射](SlabHeat3D/SixthReflection.lean)保留 (130) 中动量微分腿和余腿的符号。[积分张量](SlabHeat3D/SixthCut.lean)在任一公共截段上镜像奇。两态的矩均镜像不变，故完全内部的项在[对整个张量求和](SlabHeat3D/SixthConstant.lean)后为零。由此得[逐相点的 (148)](SlabHeat3D/SixthExpansion.lean)，没有假定真实态下不同 Appell 阶正交。
+4. [真实源配对](SlabHeat3D/SixthReadChange.lean)始终保留完整 $T=Bn$。全时段的真实六阶系数与 R21 两次升阶的系数相等。[合并输入的频率抵消](SlabHeat3D/CombinedLate.lean)使用 (88)、时间测试支集和非负延迟。按 [R21 (181)](../ROUND21_MACRO_DENSITY.md#L16-L25) 取单位时间权，[交换积分](SlabHeat3D/SixthExchange.lean)得到真实带号时间密度。由原六阶读数和真实六阶项的可积性相减，得到两项修正之和可积。
+5. [代回原中窗](SlabHeat3D/MiddleExpansion.lean)时，记 $j_{m,n}$ 为合并输入的真实带号时间密度，$c_{m,n}(\eta)=[\mathcal A_4(K_4)+\mathcal A_2(K_2),S_\eta]$。两者均已含原频率权和 $n/N$。现已证
+
+$$
+\lim_{m\to\infty}\limsup_n
+\left|L_{\rm mid}-\langle\bar J_0-\bar J_1\rangle_{\rm win}
+-\epsilon^2 N\left(\int_0^T j_{m,n}(s)\,ds+\int_{\mathbb R}c_{m,n}(\eta)\,d\eta\right)\right|=0.
+$$
+
+**仍需支付的修正。** [R17 (149)–(154)](../ROUND17_RIGHT_SOURCE.md#L47-L121) 要求对固定测试证明后一个带号积分趋零。尤其要保留 $\kappa_\mu(q_l,q_l,q_l,q_j)$，把能量坐标收缩代回物理行，使用对称矩阵和准确生成元方向。四次项也要按原文控制。这里尚未完成这些估计，亦未把 (188) 应用于上述合并密度得到 (190)。

@@ -227,3 +227,4 @@ import SlabHeat3D.Parts44Diagonal
 import SlabHeat3D.Mixed44Six
 import SlabHeat3D.Variance44Physical
 import SlabHeat3D.SixthMiddleLimit
+import SlabHeat3D.MiddleExpansion
