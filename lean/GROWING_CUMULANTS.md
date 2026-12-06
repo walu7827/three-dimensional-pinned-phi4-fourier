@@ -3350,3 +3350,18 @@ $$
 3. **平稳谐路径与对称化。** [换到能量坐标](SlabHeat3D/ThreePositionMean.lean)后，三条原位置行成为同一逆根行。[条件 Wick 投影](SlabHeat3D/ConditionalWick.lean)逐腿作用。对每一组余腿坐标，把其投影系数放入时间积分，复用[平稳路径三腿投影的 Gram 不等式](SlabHeat3D/InitialTriple.lean)。它把指定三腿的核控制到时差协方差的逐元立方。由 [(26)](SlabHeat3D/SlabPositionDecay.lean)、另两条线的行列平方和与余腿传播收缩，[有序平方和](SlabHeat3D/FullTripleIntegral.lean)受 $\int_0^R|1/R|^2\,dt\sum_l\|T_l\|_{\rm HS}^2$ 的常数倍控制。[时间平均](SlabHeat3D/MeanLayer.lean)后才用 [Wick 对称投影收缩与固定阶乘](SlabHeat3D/WickMeanGram.lean)。这保留全部换腿贡献，给出除以 $V$ 后的 $O(1/R)$。固定有限和用有限和平方界，故得到 (121)。
 
 **适用边界。** 下一处 (122) 要核对实际 $D_{42}/m_F$、零系数情形和两种频率权下的支配与极限。(123) 的固定近似还用到不同偏移及位置、动量混合的三条行，需要原文 $H,H',-H',-H''$ 各块的估计。这部分未完成。这里固定图的阶乘界只在 R14 所需范围使用，增长阶仍沿 R21 的统一累积量与矩阵估计。
+
+## R14 二次输入的四次输出
+
+[R14 第三节 (122)](../ROUND14_FOURTH_RETURN.md#L59-L69) 处理第一次力作用产生的二次输入。记 $T=Ln$、$\xi=\eta/n$，这里 $L$ 是原穿越窗系数。令
+$$
+ I_{42,n}(\eta)=\int_0^T e^{i\xi t}[D_{42}(t),S_\eta]\,dt .
+$$
+[端面和体内两条定理](SlabHeat3D/Return42Inputs.lean)分别证明固定 $\eta$ 时 $I_{42,n}(\eta)\to0$、充分大时 $|I_{42,n}(\eta)|\le C(1+|\eta|)$，以及原权 $b$ 下的可积性和 $\int |b(\eta)I_{42,n}(\eta)|\,d\eta\to0$。端面取随尺寸变化的 (88) 密度，体内可直接取 (112) 已选的 $\beta_\psi$。
+
+1. **原四次输出。** [第一次力的分解](SlabHeat3D/ReturnFirstProjection.lean)给出位置二次项的系数 $-3d_{Fi}$。[传播及第二次力](SlabHeat3D/Return42Rows.lean)产生另一个负号和两个微分选择。减去确切二次投影后，余项是纯四次 Wick 多项式。[两顶点图](SlabHeat3D/Return42Graph.lean)和[能量坐标恒等式](SlabHeat3D/Return42Identity.lean)将它识别为
+   $6\sum_{il}d_{Fi}p_{il}(a)e_l^{\otimes3}\otimes a_i$ 的原 Wick 读数。动量边和最后一腿都来自同一位置传播行。[整块算子界](SlabHeat3D/Return42Bounds.lean)和[镜像奇性](SlabHeat3D/Return42Mirror.lean)给出 (120)、(121) 的图条件。
+2. **原尺度和极限。** 沿用 [R13 两个 $m_F$](../ROUND13_WEAK_TRANSPORT.md#L69-L75)。若 $m_F=0$，对角系数全为零。[归一化后](SlabHeat3D/Return42Source.lean)，(120) 提供一致支配，(121) 提供任意 $1\le R\le T$ 的小量。[恢复时间积分](SlabHeat3D/Return42Window.lean)时二者都只乘 $Tm_F\le L(1+|\eta|)$。固定 $\eta,R$ 取尺寸极限，上界只余常数乘 $R^{-1/2}$，再令 $R$ 增大。[频率可测性](SlabHeat3D/Return42Measurable.lean)和[支配收敛](SlabHeat3D/Return42Limit.lean)只需权的一阶矩有共同可积上界。端面的三次衰减及体内的 Schwartz 权分别满足。无需端面权本身逐点收敛。
+3. **代回 (119)。** [时间积分恒等式](SlabHeat3D/Return42Clock.lean)在原真实源上逐项成立。[精确差值](SlabHeat3D/Return42Removal.lean)给出原高阶返回读数减去仅保留四次输入且扣除其二次投影的读数，恰为 $I_{42,n}$。[逐板定义](SlabHeat3D/Return42Board.lean)在 Hartree 根定义域外补零。[eventually_remove42](SlabHeat3D/Return42Inputs.lean)证明沿原序列充分大时，对全部频率同时恢复这个等式。
+
+尚需按 [(123)–(124)](../ROUND14_FOURTH_RETURN.md#L71-L82) 识别并控制 $D_{44}$ 的有界外段，按 (125)–(127) 控制长外段，最后接 (128) 的固定有限和与 $\epsilon^2N$。六次输出 $D_{64}$ 另行保留。

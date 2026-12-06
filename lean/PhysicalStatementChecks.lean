@@ -8657,3 +8657,78 @@ example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L β A : ℝ)
   exact ⟨hs,b n M ε ξ R he small hs⟩
 
 end
+
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
+open scoped Topology SchwartzMap
+set_option maxHeartbeats 3200000
+set_option backward.isDefEq.respectTransparency false
+
+-- The momentum edge and last row use the same i. The coefficient is
+-- +6, with three physical position deltas and no conjugation.
+example {n M : ℕ} [NeZero M] (d : Site n M → ℂ)
+    (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ)
+    (v : Fin 4 → SlabCoord (Site n M)) :
+    (graph42 d A).tensor v=∑ i,∑ l,6*d i*A (.inl i) (.inr l)*
+      ((if Sum.inl l=v 0 then (1:ℂ) else 0)*(if Sum.inl l=v 1 then 1 else 0)*
+        (if Sum.inl l=v 2 then 1 else 0)*A (.inl i) (v 3)) := by
+  simpa only [WickDiagram.right_one,mul_one,Matrix.one_apply] using graph42_tensor d A 1 v
+
+-- Expand the change in the original (119) scalar to the (122) time
+-- integral, subtracting just the second projection of the fourth input.
+example {n M : ℕ} [NeZero M] {ν ε T : ℝ} (p : 0<ν) (he : 0≤ε) (s : 3*ε<ν^4)
+    (hn : 0<n) (ht : 0≤T) (ξ : ℝ)
+    (A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ) (sym : ∀ i j,A i j=A j i) :
+    let W := hartreeEnergyRoot n M p zero_le_one he s
+    let c := hartreeProfile n M p zero_le_one he s
+    let d := forceDiagonal W (fourthWick W A)
+    let Y := returnClock W c T ξ (fourthInput W A)-
+      fourthWick W (integratedHessian (Ioc 0 T) (fourthOutput W A) ξ)
+    let r := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
+    let f := fun t => portPhase ξ t*r (fourthInput W (transportedHessian W (returnInputMatrix W d) t))
+    IntegrableOn f (Ioc 0 T) ∧
+      r (highReturn W c A T ξ)-r Y=(∫ t in Ioc 0 T,f t) := by
+  intro W c d Y r f
+  exact ⟨(output42_integral p he s d T ξ (oscillatory_reads p he hn ht ξ)).1,
+    projected_remove42 p he s sym hn ht ξ⟩
+
+variable {ν ℓ L R : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ}
+  (p : 0<ν) (he : ∀ n,0≤e n)
+  (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
+  (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+include p he scale hr aspect
+
+-- Check both physical statements without assuming a decay estimate,
+-- an averaging window, any matrix bound, or frequency domination.
+example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L) :
+    let F := fun (n : ℕ) (η : ℝ) =>
+      if s : 3*e n<ν^4 then
+        let W := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
+        let d := forceDiagonal W (fourthWick W (faceHessian W (η/n)))
+        ∫ t in Ioc 0 (L*n),portPhase (η/n) t*
+          sourceRead ν 1 (e n) (L*n) (η/n) (output42 W d t)
+      else 0
+    let b := fun n => faceAngularDensity n (α*e n^2) δ L
+    (∀ η,Tendsto (fun n => F n η) atTop (𝓝 0)) ∧
+      (∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ η,‖F n η‖≤D*(1+|η|)) ∧
+      (∀ᶠ n in atTop,Integrable (fun η => b n η*F n η)) ∧
+      Tendsto (fun n => ∫ η,‖b n η*F n η‖) atTop (𝓝 0) :=
+  r14_122_face p he scale hr aspect ha hd hl
+
+example (hl : 0≤L) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    {f : PacketPoint → ℂ} (c : Continuous f) (β : 𝓢(ℝ,ℂ)) :
+    let F := fun (n : ℕ) (η : ℝ) =>
+      if s : 3*e n<ν^4 then
+        let W := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
+        let Q := packetHessian (M:=m n) (wrappedWindow g n) f
+        let d := forceDiagonal W (fourthWick W (bulkHessian W Q L (η/n)))
+        ∫ t in Ioc 0 (L*n),portPhase (η/n) t*
+          sourceRead ν 1 (e n) (L*n) (η/n) (output42 W d t)
+      else 0
+    (∀ η,Tendsto (fun n => F n η) atTop (𝓝 0)) ∧
+      (∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ η,‖F n η‖≤D*(1+|η|)) ∧
+      (∀ᶠ n in atTop,Integrable (fun η => β η*F n η)) ∧
+      Tendsto (fun n => ∫ η,‖β η*F n η‖) atTop (𝓝 0) :=
+  r14_122_packet p he scale hr aspect hl g hg c β
+
+end
