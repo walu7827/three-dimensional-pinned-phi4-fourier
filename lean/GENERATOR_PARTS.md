@@ -120,7 +120,7 @@ $$
 $$
 按 [R22 (196)](../ROUND22_LOCAL_CONTACTS.md#L84-L96) 截断 $F,L$，保留完整 $G$。沿用 [R14 (121)](../ROUND14_FOURTH_RETURN.md#L42-L58) 的偏移与分量处理。[两次有限偏移求和](SlabHeat3D/Triple213Contact.lean#L88)包含端面和小周期上重复代表的处理。固定权重与移位同步作用于速度，故[每个有限和的配对趋零](SlabHeat3D/Triple213Finite.lean#L27)。[两处替换的算子误差](SlabHeat3D/Triple213Error.lean#L41)经 (212) 对函数和速度一并控制。令精度趋零，得到[固定传播时间下原配对趋零](SlabHeat3D/Triple213Physical.lean#L28)。
 
-**尚缺的代入。** [实际三角解和微观积分式](ENERGY_SLOT_TOWER.md#r24-辅助传播与有限层代入)已证。[局部矩阵与两腿偏移](ENERGY_SLOT_TOWER.md#r24-局部矩阵与两腿偏移)已证。[(215) 第一式](ENERGY_SLOT_TOWER.md#r24-增长阶全范数)已给出实际 $Z_k$ 的全范数界。第二式的[两腿读取递推](ENERGY_SLOT_TOWER.md#r24-两腿读取递推)已保留延迟与时间权。[原历史代入与 (217)](ENERGY_SLOT_TOWER.md#r24-原历史与第零层极限)已证。[(218) 第一式和 (219)](ENERGY_SLOT_TOWER.md#r24-第零层下降与谐作用)已验证系数下降与谐作用的时间范数界。[含旧腿的两腿读取](ENERGY_SLOT_TOWER.md#r24-含旧腿的两腿读取)已在固定正层的有序积分和导数上趋零。[(218) 第二式](ENERGY_SLOT_TOWER.md#r24-完整返回算子)已给出完整返回算子和阶乘时间误差。第三式在下节归到两条新腿。
+**与实际分层解的接合。** [实际三角解和微观积分式](ENERGY_SLOT_TOWER.md#r24-辅助传播与有限层代入)已证。[局部矩阵与两腿偏移](ENERGY_SLOT_TOWER.md#r24-局部矩阵与两腿偏移)已证。[(215) 第一式](ENERGY_SLOT_TOWER.md#r24-增长阶全范数)已给出实际 $Z_k$ 的全范数界。第二式的[两腿读取递推](ENERGY_SLOT_TOWER.md#r24-两腿读取递推)已保留延迟与时间权。[原历史代入与 (217)](ENERGY_SLOT_TOWER.md#r24-原历史与第零层极限)已证。[(218) 第一式和 (219)](ENERGY_SLOT_TOWER.md#r24-第零层下降与谐作用)已验证系数下降与谐作用的时间范数界。[含旧腿的两腿读取](ENERGY_SLOT_TOWER.md#r24-含旧腿的两腿读取)已在固定正层的有序积分和导数上趋零。[(218) 第二式](ENERGY_SLOT_TOWER.md#r24-完整返回算子)已给出完整返回算子和阶乘时间误差。第三式在下两节完成。
 
 ## R24 同阶配对的新旧腿分拆
 
@@ -136,4 +136,18 @@ $$
 $$
 (217) 后的加强估计适用于 $Y$ 和实际时间导数。由 (212) 和 $n\epsilon^2$ 有界，[右侧一致趋零](SlabHeat3D/Pair218Physical.lean#L24)。这里没有对 $A Y$ 假定小量。
 
-**待证。** 对 $A Y$ 截断传播时间，处理小矩阵因子和原时间平移，按 (196) 在共同基点做固定偏移近似，核对余张量及导数的堆叠平方界。将 (213) 第二式用于原配对，接回时间积分，再用 $d(t)$ 的可积尾撤截断。完成这些步骤后才能在 (220) 中消去整个同阶项。
+## R24 两新腿的完整配对
+
+[原文 (218) 末段](../ROUND24_DRESSED.md#L136)调用 [R22 (196)](../ROUND22_LOCAL_CONTACTS.md#L85-L94) 和 [R24 (213) 第二式](../ROUND24_DRESSED.md#L43-L51)。下面令 $t$ 表示微观传播时间，$r$ 表示原配对的时间变量。
+
+1. **保留真实时间窗。** 输入在负半轴为零，故 $t>nr$ 时 $Z_i(r-t/n)=0$。[将上限从 $nr$ 延至 $Bn$](SlabHeat3D/New218Integral.lean#L61)后，在这个紧矩形上对实际 Gibbs 时钟使用 [Fubini](SlabHeat3D/New218Clock.lean#L20)。阻尼 $e^{-s_{i+1}t/n}$ 仍在积分内。
+2. **固定传播时间。** [额外矩阵的张量幂误差](SlabHeat3D/New218Maps.lean#L61)在固定层上为 $O(\epsilon^2 t)$。同时估计输入和速度，由 [(212)](SlabHeat3D/New218Move.lean#L34) 得到相同量级的配对误差。谐传播下，两种混合读取各有负号。输出对称化消去置换，得到[两个原接触配对](SlabHeat3D/New218Contact.lean#L23)。
+3. **核对共同基点和导数。** 保留原平移 $r-t/n$。时间导数就是速度在同一点的值，负半轴也成立。若原层和速度在 $r\le B$ 的归一范数均不超过 $D$，对称化、动量切片和谐传播收缩给出[堆叠平方积分各不超过 $BD^2$](SlabHeat3D/New218Tails.lean#L49)。因此可直接调用[已验证的固定偏移近似和 (213) 第二式](SlabHeat3D/Triple213Physical.lean#L28)，得到[固定 $t$ 的极限](SlabHeat3D/New218Point.lean#L46)。这里无需把平移输入换成 $Z_i(r)$。
+4. **撤去时间截断。** 先对带完整矩阵的输入和速度使用[两新腿读取界](SlabHeat3D/New218Maps.lean#L79)。由 (212) 和阻尼不超过一，配对绝对值受 $C d(t)$ 控制，其中 $d(t)=(1+t)^{-14/13}$。将 $[0,Bn]$ 外的被积函数补零，[支配收敛](SlabHeat3D/New218Limit.lean#L32)同时处理任意固定区间和可积尾部。
+5. **恢复原输入与系数。** 固定层和截止后，若一致估计失败，逐尺寸选取违反估计的曲线就会与上述极限矛盾。见[一致性证明](SlabHeat3D/New218Uniform.lean#L30)。[有限求和](SlabHeat3D/New218Sum.lean#L38)保留 $3(k+1)/(k+3)!$。由 (217) 给出实际层和速度的界，再用 $n\epsilon^2\to\ell$，得到[两新腿项趋零](SlabHeat3D/New218Physical.lean#L24)。
+
+结合上节恒等式，[第三式](SlabHeat3D/New218Physical.lean#L92)得到
+$$
+ n\epsilon\,\mathcal F_j(\mathsf P_j Z_i)=o(1).
+$$
+容差先于频率和全部原输入选择，层号和截止先固定。该结论消去 (220) 第二式中来自 (194) 的一阶同阶项。真实生成元的二阶余项、体内替换、能量比较和增长末层仍需各自的证明。
