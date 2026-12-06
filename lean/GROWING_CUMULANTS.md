@@ -3716,3 +3716,24 @@ $$
 $$
 
 **仍需支付的修正。** [R17 (149)–(154)](../ROUND17_RIGHT_SOURCE.md#L47-L121) 要求对固定测试证明后一个带号积分趋零。尤其要保留 $\kappa_\mu(q_l,q_l,q_l,q_j)$，把能量坐标收缩代回物理行，使用对称矩阵和准确生成元方向。四次项也要按原文控制。这里尚未完成这些估计，亦未把 (188) 应用于上述合并密度得到 (190)。
+
+## R17 同点四点收缩
+
+① 的 [R17 第三节 (149)–(150)](../ROUND17_RIGHT_SOURCE.md#L48-L79) 用在 (152) 的分部积分。沿用原板、单位弹簧和 $0<\epsilon,\ 3\epsilon<\nu^4$。下文 $G=K_H^{-1}$，$\Delta_q$ 为真实位置协方差减 $G$，$D_\Delta$ 取其对角。Lean 中 sym149 是纸面的 $J$。
+
+[带标签的四点块](SlabHeat3D/CoincidentLabels.lean)允许任选一个标签作为末腿。其余三个标签均读 $q_l$。即使末腿也读 $q_l$，按含末标签的二元子集计数仍有三种配对。[位置分部](SlabHeat3D/CoincidentWard.lean)沿用原板 (84)，再用 Hartree 自洽关系还原真实中心差。[真实累积量](SlabHeat3D/CoincidentCumulant.lean) 的动量列为零，位置块为
+$$
+ T^{(4)}=-\epsilon^{-1}K_H\Delta_q-3D_\Delta(G+\Delta_q)
+        =JG+R,\qquad
+ J=-\epsilon^{-1}K_H\Delta_q K_H-3D_\Delta=J^T,\quad
+ R=-3D_\Delta\Delta_q .
+$$
+[算子估计](SlabHeat3D/CoincidentNorm.lean)使用 (84) 的二点差界和刚度的绝对行列和，得到 $\|J\|\le C_\nu\epsilon$ 和 $\|R\|\le C_\nu\epsilon^4$，全程不交换 $D_\Delta$ 与 $\Delta_q$。
+
+[能量坐标收缩](SlabHeat3D/CoincidentChart.lean)对标记累积量逐槽使用多线性。把 (130) 的三个逆能量位置行读回 $q_l$，最后一条能量腿按正向坐标展开。[物理行](SlabHeat3D/CoincidentRead.lean) 给出 $p(v)Jh(w)^T+p(v)R q(w)^T$ 的逐点对角，这里的 $q(w)$ 是传播行的位置分量，$h(w)=q(w)G$。所有配对为双线性。
+
+[交换两腿](SlabHeat3D/CoincidentExchange.lean)时仅对 $J$ 用对称性。由 $h'=-p$ 得到 $-c'_i$，其中 $c_i=(h(v)Jh(w)^T)_{ii}$。[逐行界](SlabHeat3D/CoincidentBounds.lean) 对 $s\ge0$ 给 $|c_i|+|c_i'|\le C\epsilon$，每个有向余项至多 $C\epsilon^4$，常数只依赖钉扎和输入矩阵界。[能量行上的等式](SlabHeat3D/CoincidentReturn.lean)允许剩余两腿给任意对交换不变的权。十二个有序选择按标签分成六对。[物理检查](PhysicalStatementChecks.lean)包括四位置全同、末腿读动量和两条剩余行读同一能量向量。
+
+**还缺的接合。** 以上结论适用于选出的同点收缩。仍须从 (148) 的完整对称化、补集和时间积分中汇总这一类及其余各类，证明 (151) 的平均小量、(152) 的矩阵及端点界，再完成 (153)–(154) 的源配对。此处没有对增长阶作新的逐次估计。
+
+**(151) 的下一步，待 Lean 验证。** 记 $U=K_H^{1/2}$。把 $J/\epsilon$ 代入原文两侧能量坐标后，动量到位置块为 $(J/\epsilon)U^{-1}$，另一块为其转置。展开前者得到 $-K_H(\Delta_q/\epsilon^2)U-3(D_\Delta/\epsilon)U^{-1}$。第一项正是 [(125) 比较所用矩阵的左下块](SlabHeat3D/Parts44Drift.lean)，第二项由对角界为 $O(\epsilon)$。须在原传播行上核对该等式，再将[交换极化比较](SlabHeat3D/Mixed44Exchange.lean)和[几乎处处时间的极限](SlabHeat3D/Transfer44Limit.lean)用于 (151)。后者保留两侧读取，须核对 (113) 所给的输入逼近。
