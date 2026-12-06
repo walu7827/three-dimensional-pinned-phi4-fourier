@@ -251,3 +251,4 @@ import SlabHeat3D.Matrix197Decay
 import SlabHeat3D.Cross198Dom
 import SlabHeat3D.Down195Physical
 import SlabHeat3D.Sep194Split
+import SlabHeat3D.Pair194Physical
