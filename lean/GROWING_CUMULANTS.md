@@ -4122,3 +4122,23 @@ $$
 **与 (195) 的接合。** 本处按 (195) 右侧的正号、三次位置收缩和动量返回直接写出算子。已有[带阶乘的升阶伴随](SlabHeat3D/FactorialReturn.lean#L24)含升阶的负号。在证明 (195) 的真实下降作用时，还须把该伴随的实虚部和[动量反演](../ROUND22_LOCAL_CONTACTS.md#L73-L82)接回本处的复张量，不能漏掉反演产生的符号。
 
 下一步按原文展开升阶，识别 $K(t)$ 与 $K_q$。在 (197) 要保留未读取各腿的完整传播。尚未完成 (197)、(198) 或 (200)。
+
+## R22 返回矩阵与固定层积分
+
+[R22 §5](../ROUND22_LOCAL_CONTACTS.md#L97-L123) 的两项都从上节保留下来的三条最新腿出发。这里固定 (119) 的测试列表和频率 $\eta$，用原输入、递减窗和 $\xi=\eta/n$。Lean 的 $j$ 表示上一层的编号，原文当前层为 $l=j+1$。
+
+**返回到动量。** [三腿读取](SlabHeat3D/Matrix197Cube.lean#L14)把三次独立求和合成 $(a_p^TS(t)^Ta_i)^3$。在微分位置读取 $b_i$ 并送回 $b_p$，得到 [一体矩阵](SlabHeat3D/Matrix197Kernel.lean#L20) $K(t)$。其余每条腿都乘同一个 $S(t)^T$。[逐位置作用](SlabHeat3D/Matrix197Kernel.lean#L35)求和后与[对称化](SlabHeat3D/Matrix197Perm.lean#L37)交换，所以可[合并之前的全部路径](SlabHeat3D/Matrix197Paths.lean#L30)。最近升阶贡献负号。用有限维连续线性映射把读取移入[原权积分](SlabHeat3D/Matrix197Integral.lean#L36)。上节的重数 $6$ 和层幂于是给出 [(197)](SlabHeat3D/Matrix197Physical.lean#L27)，即
+$$
+\frac{\left|\mathsf D^\downarrow_{j_l}Y_l+
+6\int_0^{R_l}w_l(t)\mathsf T_{j_l-2}(t)Y_{l-1}\,dt\right|_V}
+{(\sqrt n)^{l-1}}\longrightarrow0.
+$$
+这里下降算子直接取 (195) 右侧定义的正号对称三腿读取乘 $j_l(j_l-1)(j_l-2)$。从真实生成元得到 (195) 左侧的近似仍待证。
+
+**返回到位置。** 在升阶处取 $t=0$，其余传播均变为单位阵，送回 $a_p$ 给出 [$K_q$](SlabHeat3D/Matrix197Kernel.lean#L26)。把这次对称读取记作 $C_q$。用[零时路径和](SlabHeat3D/Matrix197Paths.lean#L44)，升阶负号抵消六到四跨块的负号，得到[系数极限](SlabHeat3D/Matrix197Physical.lean#L54)
+$$
+\left|-6\epsilon\binom63 C_qX_2-6\epsilon\mathsf Q_4Y_1\right|_V\longrightarrow0.
+$$
+(198) 左侧是物理范数。下一步按 [R22 对 (147) 的应用](../ROUND22_LOCAL_CONTACTS.md#L123)，在[整块 Gram 展开](SlabHeat3D/DegreeGramTaylor.lean#L40)的六到四分量识别[四点插入](SlabHeat3D/EnergyVertexDerivative.lean)。两边余下的谐配对数须相等，故插入取三条输入腿和一条输出腿。需在真实跨块中验证选腿与配对给 $\binom63\cdot4\cdot3!/4!=\binom63$。还需控制低阶 Gram 和更低投影误差，并把系数误差经 $O_4$ 送入该范数。
+
+**时间窗和下游。** [逐元立方的绝对行列和](SlabHeat3D/Matrix197Norm.lean#L28)各用一个最大元界和两个平方和因子，再乘两端整块行矩阵的算子界。由此[得到](SlabHeat3D/Matrix197Decay.lean#L23)与尺寸无关的 $C$，使充分大的板上 $\|K_q\|\le C$，且 $0\le t\le(B+1)n$ 时 $\|K(t)\|\le C(1+t)^{-7/6}$。右侧在正半轴可积，可用于 R23 (203) 的开板时间截断。频率变量另需支配。代入 [R22 (199)–(200)](../ROUND22_LOCAL_CONTACTS.md#L125-L151) 仍保留真实源，先取尺寸上极限再撤固定层截断。
