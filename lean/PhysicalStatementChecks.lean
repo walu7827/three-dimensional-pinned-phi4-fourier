@@ -12947,3 +12947,67 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   freeze_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K i
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+-- R24 (218), second line, with the positive descent from (195) on the
+-- actual symmetric next level. Expand the cutoff, transpose, factor six,
+-- incoming degree factorial, volume normalization and actual derivative.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
+    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,
+      ∀ f,f=faceHessian W (η/n) ∨
+        f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨
+        x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      let H := start214 (l:=l) y
+      let Z := state214 W (ε n) P Q K H w
+      ∃ Y : ℝ → symmetricTensors (SlabCoord (Site n (m n))) (2*(l+i)+3+3),
+        (∀ r,(Y r).val=Z (i+1) r) ∧
+        let R := (6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),
+          kernel197 W t true*(propMatrix192 W t)ᵀ)
+        let X := fun r => (leadingReturn W⁻¹ (Y r)).val+ε n • slots203 (Z i r) R
+        Real.sqrt ((((2*(l+i)+4:ℕ).factorial):ℝ)*(∫ r in Icc (0:ℝ) B,
+          (cLength (X r)/Real.sqrt (slabVolume n (m n)))^2+
+          (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤δ*ε n := by
+  intro K i δ dp
+  filter_upwards [second218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K i δ dp] with n q
+  obtain ⟨s,q⟩ := q
+  refine ⟨s,?_⟩
+  intro W η f hf x hx y hy H Z
+  have sym := seed_sym214 W B (η/n) (halfSlots f) P₀ Q₀ hx hy
+  let Y := fun r => (⟨Z (i+1) r,state_sym214 W (ε n) P Q K H w cw.continuous sym (i+1) r⟩ :
+    symmetricTensors (SlabCoord (Site n (m n))) (2*(l+i)+3+3))
+  refine ⟨Y,fun _ => rfl,?_⟩
+  change gradeH1218 B (fun r => (leadingReturn W⁻¹ (Y r)).val+
+    ε n • slots203 (Z i r) (ret218 W B))≤_
+  simp only [←down_eq218]
+  exact q η f hf x hx y hy
+
+-- Uniform open-board operator norm just before (218).
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) :
+    ∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ‖(6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),
+        kernel197 W t true*(propMatrix192 W t)ᵀ)‖≤C :=
+  return_norm218 p a scale hd aspect hb
+
+end
