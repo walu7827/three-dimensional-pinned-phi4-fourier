@@ -256,3 +256,4 @@ import SlabHeat3D.Multi194Result
 import SlabHeat3D.Proj194Result
 import SlabHeat3D.Slice194Result
 import SlabHeat3D.Avg196Physical
+import SlabHeat3D.Near196Integral
