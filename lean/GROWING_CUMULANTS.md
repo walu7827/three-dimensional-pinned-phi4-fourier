@@ -3568,3 +3568,21 @@ $$
 $d_\nu$ 在选择宽度、耦合序列和光学厚度之前确定。证明使用 $n\epsilon^2\to\ell>0$ 和最终的 $n\le A M$，覆盖所需的全部序列。
 
 **代回 (125)。** [两种微分位置](SlabHeat3D/Period44Exchange.lean)合并后用行矩阵估计，再用另外两条腿的张量积估计输出。[原张量](SlabHeat3D/Period44Native.lean)保留两个交换组和因子九。在原输入界固定时，[替换误差](SlabHeat3D/Period44Replacement.lean)对全部 $s\ge0$ 一致趋零，度量为除去 $\epsilon^2$ 后的归一化 HS。剩下的常数对角交换和还须用 [R11 (93)–(96)](../ROUND11_TWO_TIMES.md#L136-L168) 的极化交换和反向包消去。对另一类收缩，(126) 分部后的漂移需要整个位置矩阵的近似。两项都还需回到时间积分和频率支配。
+
+## R11 反向波包和任意对角权
+
+[R11 §6](../ROUND11_TWO_TIMES.md#L129-L169) 在 (96) 固定三个有限平移近似。记其能量坐标矩阵为 $L,R,F$，真实开板传播为 $S=S(na)$，$C=LSF(RS)^T$。末因子 $F$ 的符号在位置和动量基下对角为零、两个非对角元相同。[本轮定理](SlabHeat3D/Opposite44Translations.lean)沿每条允许序列给出，对几乎每个 $a\in(0,B]$，
+
+$$
+ V^{-1}\sum_i |C_{ii}|\longrightarrow 0,\qquad
+ \sup_{|w_i|\le1} V^{-1}
+ |\operatorname{Tr}(S^*R^T\operatorname{diag}(w)LSF)|\longrightarrow0 .
+$$
+
+1. [交换极化](SlabHeat3D/Opposite44Flip.lean)把起点包送到同中心、同载波、反极化的包乘标量，向量误差趋零。[实际开板传播](SlabHeat3D/Opposite44Flight.lean)沿用 (47)–(49) 的反射振幅。把行位置减去折回位置乘进每个固定平移的系数，由 (51) 得[距离加权向量的范数趋零](SlabHeat3D/Opposite44Local.lean)。
+2. 对内点和非掠射载波，[两折回位置相等](SlabHeat3D/Opposite44Geometry.lean)要求行进距离为整数。去掉这些时刻及撞墙时刻后，位置 $x,y$ 分离。记两输出为 $u,v$，行位置乘法为 $X$。[重叠估计](SlabHeat3D/Opposite44Overlap.lean)给出
+   $|x-y|\sum_i|u_i||v_i|\le\|(X-x)u\|\|v\|+\|u\|\|(X-y)v\|$。
+   结合收缩，得到[逐起点消去](SlabHeat3D/Opposite44Point.lean)。
+3. [联合可测性](SlabHeat3D/Opposite44Frame.lean)允许交换两次几乎处处量词。再按两极化求和，用统一界作[帧平均的支配收敛](SlabHeat3D/Opposite44Average.lean)。[复数帧恒等式](SlabHeat3D/Opposite44Resolution.lean)保留体积 $V$ 和两极化计数。[右侧系数取共轭](SlabHeat3D/Opposite44Matrix.lean)恢复原式的双线性转置。于是得到[绝对对角平均](SlabHeat3D/Opposite44Limit.lean)和[循环迹界](SlabHeat3D/Opposite44Weight.lean)。权可依赖尺寸和时间，无需光滑性。小耦合范围仅在序列尾部使用。
+
+[R14 §4](../ROUND14_FOURTH_RETURN.md#L97-L116) 的两个调用仍缺实际矩阵代入。第一类从已证的位置对角常数替换出发，第二类要处理 $C_{\rm ph}H_*+H_*C_{\rm ph}^T$。须验证能量坐标中的交换符号，对两类输入撤去 (51) 近似，并用原最大元界、时间和频率估计完成 (125)。本轮没有给 (125) 或 (128) 标记完成。

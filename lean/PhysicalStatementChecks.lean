@@ -9186,3 +9186,46 @@ example :
             (sameTrace44 (scalarPosition44 d) false (slots44 R X u 1))<δ :=
   r14_position_replacement p
 end
+
+section
+open SlabHeat3D.EulerSum Finset Filter PacketTopology
+open scoped Topology ComplexConjugate
+set_option maxHeartbeats 1600000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M]
+local notation "J" => SlabCoord (Site n M)
+local notation "V" => slabVolume n M
+
+-- The frame resolution retains the full complex pair and counts both polarizations.
+example {u : Fin (n+1) → ℂ} (hu : cMass u=1) (x y : J → ℂ) :
+    (∫ q,packetRow u x q*conj (packetRow u y q) ∂packetMeasure n M)=∑ j,x j*conj (y j) :=
+  opposite44_row hu x y
+
+-- The bilinear pair has a transpose on R and an adjoint on the real propagation.
+example (U : Matrix (Site n M) (Site n M) ℝ) (t : ℝ) (L R F : Matrix J J ℂ)
+    (w : J → ℂ) (hw : ∀ i,‖w i‖≤1) :
+    let E := evolutionMatrix U t
+    ‖Matrix.trace (Eᴴ*Rᵀ*Matrix.diagonal w*L*E*F)/(V:ℂ)‖≤
+      (∑ i,‖(L*E*F*(R*E)ᵀ) i i‖)/V :=
+  opposite44_weight U t L R F w hw
+
+-- Fixed translations in R11 (93)–(96), with no time or board regularity on w.
+variable {ι κ τ : Type} [Fintype ι] [Fintype κ] [Fintype τ]
+    (L : ι → SlabMode) (R : κ → SlabMode) (F : τ → SlabMode)
+
+example {ν ℓ A : ℝ} (p : 0<ν) {m : ℕ → ℕ} [∀ k,NeZero (m k)]
+    {e : ℕ → ℝ} (a : ∀ k,0≤e k) (ha : 0≤A)
+    (aspect : ∀ᶠ k : ℕ in atTop,(k:ℝ)≤A*m k)
+    (scale : Tendsto (fun k : ℕ => (k:ℝ)*e k^2) atTop (𝓝 ℓ))
+    (flip : ∀ x,slabSymbol F x false false=0 ∧ slabSymbol F x true true=0 ∧
+      slabSymbol F x true false=slabSymbol F x false true) (B : ℝ) :
+    ∀ᵐ t ∂volume.restrict (Ioc (0:ℝ) B),∀ δ : ℝ,0<δ → ∀ᶠ k in atTop,∃ h : 3*e k<ν^4,
+      let E := evolutionMatrix (hartreeEnergyRoot k (m k) p zero_le_one (a k) h) (k*t)
+      let X : Matrix (SlabCoord (Site k (m k))) (SlabCoord (Site k (m k))) ℂ := slabQuantize L
+      let Y : Matrix (SlabCoord (Site k (m k))) (SlabCoord (Site k (m k))) ℂ := slabQuantize R
+      let Z : Matrix (SlabCoord (Site k (m k))) (SlabCoord (Site k (m k))) ℂ := slabQuantize F
+      (∑ i,‖(X*E*Z*(Y*E)ᵀ) i i‖)/slabVolume k (m k)<δ ∧
+      ∀ w : SlabCoord (Site k (m k)) → ℂ,(∀ i,‖w i‖≤1) →
+        ‖Matrix.trace (Eᴴ*Yᵀ*Matrix.diagonal w*X*E*Z)/(slabVolume k (m k):ℂ)‖<δ :=
+  r14_opposite_translations L R F p a ha aspect scale flip B
+end
