@@ -9718,3 +9718,67 @@ example (hp : 0<ε) {A : J → J → ℂ} {d t : ℝ} (k : 0≤d) (h : PairBound
     ‖error150 Δ (native44 U A t v) (native44 U A t w) i‖≤3*gapCost149 ν^2*L^2*ε^4 :=
   r17_150_bounds p a s hp k h ht v w i
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "Kₙ" => fun n (s : 3*ε n<ν^4) => physicalHartree n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+variable {α δ : ℝ}
+local notation "wₙ" => wrappedWindow g
+
+
+example (hb : 0≤B) :
+    Result151 (m:=m) p a B (fun n _ V η => Matrix.of (faceHessian V (η/n))) :=
+  r17_151_face p a scale hd aspect hl hb
+
+example (hb : 0≤B) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+    Result151 (m:=m) p a B (fun n _ V η => Matrix.of
+      (bulkHessian V (packetHessian (wₙ n) f) B (η/n))) :=
+  r17_151_packet p a scale hd aspect hl g hg hb f hf
+
+variable (ha : 0<α) (d : 0<δ) (hb : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
+
+example (η : ℝ) :
+    ∀ᵐ t ∂volume.restrict (Ioo (0:ℝ) B),∀ v w : Fin 4,v<w →
+      Tendsto (fun n =>
+        if s : 3*ε n<ν^4 then
+          let V := W n s
+          let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
+          (∑ i,‖deriv (primitive150 V (Kₙ n s) (gap149 V ν (ε n)) (ε n)
+            A v w i) (n*t)/(ε n:ℂ)‖^2)/slabVolume n (m n)
+        else 0) atTop (𝓝 0) :=
+  (r17_151 p a scale hd aspect hl g hg ha d hb β l).1 η
+
+example :
+    ∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ η v w y z L,0≤L →
+      (if s : 3*ε n<ν^4 then
+        let V := W n s
+        let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
+        size44 (main151 V (Kₙ n s) (gap149 V ν (ε n)) (ε n)
+          A v w y z L (B*n) (η/n))
+      else 0)≤C*(ε n*n) :=
+  (r17_151 p a scale hd aspect hl g hg ha d hb β l).2.1
+
+example (η : ℝ) (v w : Fin 4) (lt : v<w) (y z : Fin 4)
+    (L : ℕ → ℝ) (hL : ∀ n,0≤L n) :
+    Tendsto (fun n =>
+      (if s : 3*ε n<ν^4 then
+        let V := W n s
+        let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
+        size44 (fun b c => ∫ t in Icc (L n) (B*n),portPhase (η/n) t*
+          ∑ i,(-deriv (primitive150 V (Kₙ n s) (gap149 V ν (ε n)) (ε n)
+            A v w i) t)*(native44 V A t y i b*native44 V A t z i c))
+      else 0)/(ε n*n)) atTop (𝓝 0) :=
+  (r17_151 p a scale hd aspect hl g hg ha d hb β l).2.2 η v w lt y z L hL
+end

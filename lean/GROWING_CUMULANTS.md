@@ -3734,6 +3734,25 @@ $$
 
 [交换两腿](SlabHeat3D/CoincidentExchange.lean)时仅对 $J$ 用对称性。由 $h'=-p$ 得到 $-c'_i$，其中 $c_i=(h(v)Jh(w)^T)_{ii}$。[逐行界](SlabHeat3D/CoincidentBounds.lean) 对 $s\ge0$ 给 $|c_i|+|c_i'|\le C\epsilon$，每个有向余项至多 $C\epsilon^4$，常数只依赖钉扎和输入矩阵界。[能量行上的等式](SlabHeat3D/CoincidentReturn.lean)允许剩余两腿给任意对交换不变的权。十二个有序选择按标签分成六对。[物理检查](PhysicalStatementChecks.lean)包括四位置全同、末腿读动量和两条剩余行读同一能量向量。
 
-**还缺的接合。** 以上结论适用于选出的同点收缩。仍须从 (148) 的完整对称化、补集和时间积分中汇总这一类及其余各类，证明 (151) 的平均小量、(152) 的矩阵及端点界，再完成 (153)–(154) 的源配对。此处没有对增长阶作新的逐次估计。
+上段完成 (149)–(150) 中选出的同点收缩。下面沿 (125) 在同一传播行上证明 (151)。
 
-**(151) 的下一步，待 Lean 验证。** 记 $U=K_H^{1/2}$。把 $J/\epsilon$ 代入原文两侧能量坐标后，动量到位置块为 $(J/\epsilon)U^{-1}$，另一块为其转置。展开前者得到 $-K_H(\Delta_q/\epsilon^2)U-3(D_\Delta/\epsilon)U^{-1}$。第一项正是 [(125) 比较所用矩阵的左下块](SlabHeat3D/Parts44Drift.lean)，第二项由对角界为 $O(\epsilon)$。须在原传播行上核对该等式，再将[交换极化比较](SlabHeat3D/Mixed44Exchange.lean)和[几乎处处时间的极限](SlabHeat3D/Transfer44Limit.lean)用于 (151)。后者保留两侧读取，须核对 (113) 所给的输入逼近。
+## R17 空间平方平均
+
+对应 [R17 (150)–(152)](../ROUND17_RIGHT_SOURCE.md#L65-L98)。写 $U=K_H^{1/2}$，$N=-K_H\Delta_q K_H$，$D_\Delta=\operatorname{diag}(\Delta_q)$（取对角矩阵）。由 (149) 得 $J=N/\epsilon-3D_\Delta$。[能量矩阵](SlabHeat3D/MeanBlocks.lean)和[两侧读取](SlabHeat3D/MeanRead.lean)给出 (125) 所用矩阵 $E$ 的精确关系
+$$
+\epsilon^2 E=\begin{pmatrix}0&(NU^{-1})^T\\ NU^{-1}&0\end{pmatrix}.
+$$
+逆平方根乘在右边。由 (150)，$c'_i/\epsilon$ 等于 $3/\epsilon$ 乘以 $D_\Delta$ 的两种交换读取之和，再减去传播后的 $E$ 的同点读取。[对角误差](SlabHeat3D/MeanDiagonal.lean)和[平方平均界](SlabHeat3D/MeanEstimate.lean)把前者的均方根控制在 $C\epsilon$。后者正好可用 [(125) 的交换比较](SlabHeat3D/Mixed44Exchange.lean)和 [(94)–(96) 的反向包分离](SlabHeat3D/Transfer44Limit.lean)，保留普通行与带 Hessian 的行。
+
+[端面及 (113) 镜像奇波包](SlabHeat3D/MeanInputs.lean)由有限平移逼近接入。[线性组合](SlabHeat3D/MeanWeights.lean)保留 [(119) 的实际频率权和 $n/(n+1)$](SlabHeat3D/MeanTotal.lean)。在 $n\epsilon_n^2\to\ell>0$ 和原横向尺寸条件下，正耦合及 Hartree 小量条件最终成立。[尾段等同](SlabHeat3D/MeanTail.lean)允许略去有限个尺寸。[原输入定理](SlabHeat3D/MeanPhysical.lean)给出每个固定测试列和频率 $\eta$、几乎每个 $a\in(0,B)$、同时对所有 $v<w$ 的
+$$
+V^{-1}\sum_i |c_i'(na)/\epsilon_n|^2\longrightarrow 0.
+$$
+
+[时间支配收敛](SlabHeat3D/MeanLimit.lean)用于上式的平方根。[两条剩余传播行](SlabHeat3D/MeanLift.lean)按原顺序张量相乘，由帧界控制[原时间积分](SlabHeat3D/MeanTime.lean)。记其归一化 Hilbert–Schmidt 范数为
+$$
+\left|\int_{L_n}^{Bn} e^{i\eta s/n}\sum_i -c'_i(s)\,y_i(s)\otimes z_i(s)\,ds\right|_V .
+$$
+[已验证的强度](SlabHeat3D/MeanStatement.lean)是固定 $\eta$ 时为 $o(\epsilon_n n)$，且对 $\eta$ 和 $L_n\ge0$ 一致为 $O(\epsilon_n n)$。未对测试列取外极限。
+
+这只处理同点导数项。还要按 (148) 的对称化汇总标签、四次项及其他二次项，并按 (152) 分部得到 $Q$、两端点和含 $\epsilon^4$ 有序余项的误差界。真实源配对及 (153)–(154) 的消去尚未完成。
