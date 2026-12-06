@@ -12712,3 +12712,66 @@ example (hn : 0<n) {B b C Z L₀ D D₀ G₀ c : ℝ}
     i r hr h hp win e σ u
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+-- (215) with the physical offset restriction, the entire product and the current divisor.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : Continuous w) :
+    ∃ c : ℝ,0≤c ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      ∀ K i : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤h → h≤(B-r)*n →
+      ∀ d : ℕ,∀ e : MarkLayout (2*(l+i)+4) d,∀ v : RelativeStep,∀ b : Fin 2 → Bool,
+        Real.sqrt n*(cLength (offset193 v W h e b
+          (state214 W (ε n) P Q K (start214 (l:=l) y) w i r))/Real.sqrt (slabVolume n (m n)))≤
+          Real.exp (c*((i:ℝ)+1)^6)*
+            ((∏ j ∈ Finset.range i,(Real.sqrt (1+damping214 l K (j+1)))⁻¹)/
+              (Real.sqrt (1+damping214 l K i))⁻¹)*(1+h)^(-((1:ℝ)/13)) := by
+  obtain ⟨c,cp,_,_,t⟩ := physical217 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw
+  refine ⟨c,cp,?_⟩
+  filter_upwards [t] with n q
+  obtain ⟨s,f⟩ := q
+  refine ⟨s,?_⟩
+  intro W η x hx y hy z hz K i r hr h hp win d e v b
+  rw [←product_eq215]
+  exact (mul_le_mul_of_nonneg_left (offset193_le v W h e b _) (Real.sqrt_nonneg n)).trans
+    (((f η x hx y hy z hz K r hr h hp win).2 i).2 e (rows193 n (m n) v) b)
+
+-- (217) with the tolerance chosen before all the physical input and reading parameters.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : Continuous w) :
+    ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      ∀ K : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤h → h≤(B-r)*n →
+      ∀ d : ℕ,∀ e : MarkLayout (2*(l+0)+4) d,∀ σ : Fin 2 → Equiv.Perm (Site n (m n)),
+      ∀ b : Fin 2 → Bool,Real.sqrt n*size193 σ W h e b
+        (state214 W (ε n) P Q K (start214 (l:=l) y) w 0 r)<δ := by
+  obtain ⟨_,_,err,zero,t⟩ := physical217 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw
+  intro δ hp
+  filter_upwards [t,zero.eventually (gt_mem_nhds hp)] with n q small
+  obtain ⟨s,f⟩ := q
+  refine ⟨s,?_⟩
+  intro W η x hx y hy z hz K r hr h ht win d e σ b
+  exact ((f η x hx y hy z hz K r hr h ht win).1 e σ b).trans_lt small
+
+end
