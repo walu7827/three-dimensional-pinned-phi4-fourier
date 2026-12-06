@@ -10773,3 +10773,37 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
         Real.sqrt n*(cLength (offset193 u (V n s) 0 e c y)/Real.sqrt (slabVolume n (m n)))<r :=
   r22_192_late p a scale hd aspect g hg ha d hB β l j η hr
 end
+
+section
+open SlabHeat3D.EulerSum
+open scoped Matrix.Norms.L2Operator
+variable {ν δ : ℝ} (p : 0<ν)
+
+example (hd : 0<δ) : ∃ P Q : Polynomial ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+    let H := physicalHartree n M p zero_le_one a s
+    let B := hartreeEnergyRoot n M p zero_le_one a s
+    (∀ i j,P.natDegree<slabSteps i j → Polynomial.aeval H P i j=0) ∧
+    (∀ i j,Q.natDegree<slabSteps i j → Polynomial.aeval H Q i j=0) ∧
+    ‖B-Polynomial.aeval H P‖≤δ ∧ ‖B⁻¹-Polynomial.aeval H Q‖≤δ :=
+  roots192 p hd
+
+example (hd : 0<δ) : ∃ P : Polynomial ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+    let H := physicalHartree n M p zero_le_one a s
+    (∀ i j,P.natDegree<slabSteps i j → Polynomial.aeval H P i j=0) ∧
+    ‖H⁻¹-Polynomial.aeval H P‖≤δ :=
+  green192 p hd
+
+example (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4) (c : Bool) (i j : Site n M) :
+    newLegEntry (hartreeEnergyRoot n M p zero_le_one a s) 0 c i j =
+      if c then 0 else (physicalHartree n M p zero_le_one a s)⁻¹ i j :=
+  new_zero192 p a s c i j
+
+example (hd : 0<δ) : ∃ r : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4) (c : Bool),
+    let B := hartreeEnergyRoot n M p zero_le_one a s
+    ∃ (F : Matrix (Site n M) (Site n M) ℝ) (L : Site n M → SlabCoord (Site n M) → ℝ),
+      (∀ i j,r<slabSteps i j → F i j=0) ∧
+      (∀ i x,r<slabSteps i (Sum.elim id id x) → L i x=0) ∧
+      (∀ v : Site n M → ℝ, (∑ i,(∑ j,(newLegEntry B 0 c i j-F i j)*v j)^2)≤δ^2*∑ j,v j^2) ∧
+      (∀ v : SlabCoord (Site n M) → ℝ, (∑ i,(∑ x,(readingRowAt B 0 c i x-L i x)*v x)^2)≤δ^2*∑ x,v x^2) :=
+  birth_rows192 p hd
+end
