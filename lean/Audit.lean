@@ -10554,3 +10554,17 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.cut222
 #print axioms SlabHeat3D.EulerSum.bounds222
 #print axioms SlabHeat3D.EulerSum.physical222
+#print axioms SlabHeat3D.EulerSum.adjoint223
+#print axioms SlabHeat3D.EulerSum.agrees223
+#print axioms SlabHeat3D.EulerSum.pair223
+#print axioms SlabHeat3D.EulerSum.budget223
+#print axioms SlabHeat3D.EulerSum.descent223
+#print axioms SlabHeat3D.EulerSum.row223
+#print axioms SlabHeat3D.EulerSum.point223
+#print axioms SlabHeat3D.EulerSum.path_deriv223
+#print axioms SlabHeat3D.EulerSum.time223
+#print axioms SlabHeat3D.EulerSum.continuous_energy223
+#print axioms SlabHeat3D.EulerSum.transfer223
+#print axioms SlabHeat3D.EulerSum.integral223
+#print axioms SlabHeat3D.EulerSum.limit223
+#print axioms SlabHeat3D.EulerSum.physical223

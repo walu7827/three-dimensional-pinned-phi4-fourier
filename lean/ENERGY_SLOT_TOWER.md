@@ -331,4 +331,24 @@ $$
  \limsup_n |\mathcal F_{j_l}(wH)|
  \le C_B e^{aB}\sum_{i\ge0}(s_i+\ell\delta j(i))N_i.
 $$
-这里 $N_i^2,L_i$ 是同一子列上两项积分的极限。依赖 $K,P$ 的粗界只用于取极限和可求和性。要让右边趋零，还须由 [(223)–(226)](../ROUND24_DRESSED.md#L199-L246) 在同一组 $N_i,L_i$ 上得到准确传递和撤参数估计。
+这里 $N_i^2,L_i$ 是同一子列上两项积分的极限。依赖 $K,P$ 的粗界只用于取极限和可求和性。下节沿用同一组 $N_i,L_i$，验证相邻层传递。
+
+## R24 相邻层能量传递
+
+[R24 §7 (223)](../ROUND24_DRESSED.md#L199-L210) 用在 (224) 的正层源项。以下 $i\ge0$ 表示前一层，$j=j(i)=2(l+i)+4$。写 $E_j$ 为含 $j!$ 和每体积归一化的实内积。保持原文的 $b=n\epsilon^2$。
+
+**精确伴随。** 对称系数 $x,y$ 分别有 $j,j+2$ 条腿。[阶乘配对](SlabHeat3D/FactorialReturn.lean#L48)含上下层阶乘之比。[R22 (195)](../ROUND22_LOCAL_CONTACTS.md#L74-L82) 中下降取正号，因此[带符号的返回](SlabHeat3D/Down195Column.lean#L38)等于负下降。两边各有两个 $V^{-1/2}$，取实部后得到[精确等式](SlabHeat3D/Transfer223Adjoint.lean#L34)
+$$
+ E_{j+2}(y,\mathsf R_j x)=-E_j(x,\mathsf D^\downarrow_{j+2}y).
+$$
+这里的伴随只作用于 (214) 系数方程。(220) 中的真实 Gibbs 下降配对继续用原来的 Gram 估计。
+
+**两个误差。** 取 $x=Z_i(r),y=Z_{i+1}(r)$。[沿用 (218) 的逐时估计](SlabHeat3D/Transfer223Descent.lean#L23)，将[含旧腿项](SlabHeat3D/Old218Physical.lean#L20)与[全新腿积分](SlabHeat3D/Ret218Input.lean#L50)代回[原下降余项](SlabHeat3D/Ret218Point.lean#L31)。任给 $d>0$，充分大尺寸时
+$$
+ |\mathsf D^\downarrow_{j+2}y+\epsilon(T_{\rm ret})_{[j]}x|_V\le\epsilon d.
+$$
+故若 $|x|_V\le C_i$，乘 $n\epsilon$ 后从升阶配对到 $bE_j(x,(T_{\rm ret})_{[j]}x)$ 的误差至多 $b j! C_i d$。再用 [(220) 第三式](SlabHeat3D/Energy220Physical.lean#L21)换成 $bE_j(x,\Lambda_{[j]}x)$。[合并估计](SlabHeat3D/Transfer223Pair.lean#L45)将层号相关的粗界全部留在趋零误差中。到加权极限时用返回算子的一致界和 $b\to\ell$ 换系数。
+
+**时间导数与同一子列。** 对 $w'$ 应用同一步，并用 (214) 轨道的导数恒等式。[逐时结论](SlabHeat3D/Transfer223Time.lean#L31)同时控制两对实际轨道，在 $[0,B]$ 上一致。两项误差各至多 $t$ 时，乘 $e^{-2ar}$ 后的[积分误差](SlabHeat3D/Transfer223Integral.lean#L36)至多 $2Bt$。因此在整条尺寸序列上，[下一层加权源项减前一层加权损失](SlabHeat3D/Transfer223Limit.lean#L22)趋零。沿 [(222)](SlabHeat3D/Limit222Physical.lean#L25) 已选子列，[两者极限同为 $L_i$](SlabHeat3D/Transfer223Physical.lean#L23)。
+
+这给出 [(224)](../ROUND24_DRESSED.md#L212-L223) 中 $k=i+1$ 的右端。左端、零层源项独立界和单腿损失上下界仍待证明，尚未撤去 $K$ 与多项式逼近。
