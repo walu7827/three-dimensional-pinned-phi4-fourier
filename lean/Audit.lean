@@ -9432,3 +9432,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.sub_size194
 #print axioms SlabHeat3D.EulerSum.close_diagonal194
 #print axioms SlabHeat3D.EulerSum.physical_diagonal194
+#print axioms SlabHeat3D.EulerSum.mean_sym196
+#print axioms SlabHeat3D.EulerSum.window196
+#print axioms SlabHeat3D.EulerSum.pair196
+#print axioms SlabHeat3D.EulerSum.cost196
+#print axioms SlabHeat3D.EulerSum.source196
+#print axioms SlabHeat3D.EulerSum.triple_size196
+#print axioms SlabHeat3D.EulerSum.triple_mean196
+#print axioms SlabHeat3D.EulerSum.fixed_offset196
+#print axioms SlabHeat3D.EulerSum.weighted_offset196
