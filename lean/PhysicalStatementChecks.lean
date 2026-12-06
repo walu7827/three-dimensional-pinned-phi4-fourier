@@ -10615,3 +10615,81 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   ⟨source190_exact (m:=m) p a scale g hl ha d hB β inv l,
     source190_mass p a scale hd aspect g hg hl ha d hB β inv l⟩
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R22 §6 before the fixed-layer substitutions, and §1 on labelled tensors. -/
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+local notation "V" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "A₀" => fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η =>
+  faceAngularDensity n (α*ε n^2) δ B η • faceHessian (V n s) (η/n)+
+    ((n:ℂ)/(n+1)) • bulkSumInput (V n s) (wrappedWindow g n) B η β l
+local notation "J₀" => fun β l (n : ℕ) =>
+  dite (3*ε n<ν^4) (fun s => time148 p (a n) s (B*n) (A₀ n s β l)) (fun _ => 0)
+local notation "G₀" => fun β l (n : ℕ) (x : ℝ) =>
+  (n:ℂ)*Set.indicator (Ici ((n:ℝ)^((9:ℝ)/10))) (J₀ β l n) ((n:ℝ)*x)
+
+
+local notation "X₀" => fun β l n s η => halfSlots (A₀ n s β l η)
+local notation "T₀" => fun β l (n : ℕ) (η : ℝ) =>
+  dite (3*ε n<ν^4) (fun s =>
+    appellStart p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1)
+      (X₀ β l n s η) (B*n)
+  ) (fun _ => 0)
+local notation "P₀" => fun β l (L n : ℕ) (η : ℝ) =>
+  dite (3*ε n<ν^4) (fun s =>
+    appellStart p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1) (X₀ β l n s η) (B*n)-
+      incomingRead p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1) (X₀ β l n s η) (B*n) 1+
+      ∑ i ∈ range (L-1),(ε n:ℂ)^i*(
+        averageRead p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1) (X₀ β l n s η) (B*n) (i+1)+
+        remainderRead p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1) (X₀ β l n s η) (B*n) (i+1))
+  ) (fun _ => 0)
+
+example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
+    (b ξ : ℝ) (x : ComplexSlots (SlabCoord (Site n M)) 2) (j : ℕ) :
+    let r := growingWindows b n
+    let w := paperWeights r (fun _ => 1) ξ
+    symSlots (∑ t,v191 U b ξ x (j+1) t)=
+      ((Real.sqrt n : ℂ)⁻¹)^(j+1) • layerY U r w x (j+1) ∧
+    symSlots (∑ t,u191 U b ξ x j t)=
+      ((Real.sqrt n : ℂ)⁻¹)^j • nextLayerX U r w x j :=
+  ⟨propagated191 U b ξ x j,(normalized191 U b ξ x j).2⟩
+
+include scale hd aspect hg
+
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ ∀ᶠ n in atTop,∀ s : 3*ε n<ν^4,
+      ∀ η : ℝ,∀ t : Path191 (j+1),
+        layerSize (u191 (V n s) B (η/n) (X₀ β l n s η) j t)+
+          layerSize (v191 (V n s) B (η/n) (X₀ β l n s η) (j+1) t)≤b η :=
+  r22_191_size p a scale hd aspect g hg ha d hB β l j
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    (∀ᶠ L in atTop,∀ᶠ n in atTop,Integrable (T₀ β l n) ∧ Integrable (P₀ β l L n)) ∧
+    (∀ᶠ L in atTop,IsBoundedUnder (· ≤ ·) atTop
+      (fun n => ‖∫ η,T₀ β l n η-P₀ β l L n η‖)) ∧
+    Tendsto (fun L => limsup (fun n => ‖∫ η,T₀ β l n η-P₀ β l L n η‖) atTop)
+      atTop (𝓝 0) :=
+  r22_truncate_200 p a scale hd aspect g hg hl ha d hB β inv l
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    (∀ᶠ L in atTop,IsBoundedUnder (· ≤ ·) atTop
+      (fun n => ‖(∫ x in Icc 0 B,G₀ β l n x)-(∫ η,P₀ β l L n η)‖)) ∧
+    Tendsto (fun L => limsup (fun n =>
+      ‖(∫ x in Icc 0 B,G₀ β l n x)-(∫ η,P₀ β l L n η)‖) atTop) atTop (𝓝 0) :=
+  mass200_truncate p a scale hd aspect g hg hl ha d hB β inv l
+end
