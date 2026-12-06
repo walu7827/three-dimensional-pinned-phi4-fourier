@@ -1,0 +1,102 @@
+# 能量张量接入真实分阶与穿越时间
+
+> 以下保留当时的有限层结果和条件。后续按 R21 第二节完成的 [R20 (176) 真实范数估计](GROWING_CUMULANTS.md)使用同一真实分阶的统一 Gram 界。当前剩余项见[六阶段总图](PROOF_MAP.md)。
+
+[physical_slot_identity](SlabHeat3D/SlotIdentity.lean) 在原三维板上直接以复能量张量驱动 [R24 (214)、(221)](../ROUND24_DRESSED.md) 的有限层系统。可给定任意连续的首层驱动和各层固定的实线性同阶算子。所有相邻驱动均由原生成元的真实升阶确定。[独立命题核对](PhysicalStatementChecks.lean) 展开了时钟、体积分母、两端源与末层系数。
+
+对 [R20 (176)](../ROUND20_TRUE_ENDPOINT.md)，已精确识别升阶，并把剩余平方误差拆为两个正交分量。下降的系数主项有同点两腿界，真实下降与该主项的配对差由相邻两阶的 Gram 偏差确定。[真实分阶坐标与下降范数](SLOT_GRAM_RETURN.md)已证明对称坐标的存在唯一性、纯动量配对和下降消失，并给出一般输入在明确静态假设下的强范数估计。[纯位置归约](POSITION_GRAM_REDUCTION.md)将所需真实度量比较化为原位置律下的试探上下界。仍需证明这些界和同阶生成元比较。
+
+## 约定与真实多项式
+
+固定 \(n,M>0,\ \nu>0,\ g,\epsilon\ge0\)。记 \(V=(n+1)M^2\)，\(\mu\) 为温度均为 1 时的真实相互作用 Gibbs 律，\(L\) 为相应的零温差微分生成元。写 \(y=(Uq,p)\)，\(A U=1\)。本文 \(A\) 表示位置坐标逆，论文同阶演化矩阵另记为 \(A_{\rm dyn}\)。令 \(a_i\) 是 \(A\) 第 \(i\) 行补零，\(b_i\) 是动量单位向量。于是 \(a_i\cdot y=q_i\)，由已有 [energy_position_read](SlabHeat3D/EnergyPolynomialRealization.lean) 给出。一般恒等式只需左逆。具体 Hartree 版本用 [已有正平方根及逆界](SlabHeat3D/HartreeEnergyRoot.lean)，沿用其条件 \(3\epsilon<\nu^4\)。
+
+令 \(J\) 是位置和动量的坐标标签并集。数组按全部有序槽 \(t:\{1,\ldots,j\}\to J\) 存储。定义
+\[
+ P_U(K)(q,p)=\sum_t K_t\prod_{r=1}^j y_{t_r},\qquad
+ O_jK=\Pi_j P_U(K).
+\]
+\(\Pi_j\) 是真实精确分阶的正交投影。Lean 中 slotObservable 的参数为低次截断 \(d=j-2\)。多项式取值没有阶乘因子。
+
+- [SlotSymmetry](SlabHeat3D/SlotSymmetry.lean) 用全部 \(j!\) 个置换平均。它保持对角取值，在有序系数平方和下收缩，对称输入保持不变。
+- [EnergySlots](SlabHeat3D/EnergySlots.lean) 证明次数。[SlotObservable](SlabHeat3D/SlotObservable.lean) 给出真实低次修正。[SlotOrthogonality](SlabHeat3D/SlotOrthogonality.lean) 进一步证明每个偶阶 \(j\ge2\) 都有代表 \(P_U(K)-b\)，其中 \(b\) 属于同奇偶的低两次空间。该代表与所有更低次的奇偶分次多项式正交，奇次使用原 Gibbs 全局变号对称。
+- [SlotLinearity](SlabHeat3D/SlotLinearity.lean) 和 [ComplexSlotFrame](SlabHeat3D/ComplexSlotFrame.lean) 实现连续线性合成及实虚部延拓。证明不要求坐标映射已有一致逆界。
+
+## 升阶与系数范数
+
+对 \(j\ge1\)，先将输入对称化为 \(K_s\)。用 \(t\) 标记余下 \(j-1\) 个槽。定义
+\[
+ T_{uwzt}=\sum_i a_i(u)a_i(w)a_i(z)K_s(b_i,t),\qquad
+ \mathsf R_j K=-j\,\operatorname{Sym}T .
+\]
+这里 \(K_s(b_i,t)\) 直接取第一个坐标为动量 \(i\) 的列。[MarkedSlots](SlabHeat3D/MarkedSlots.lean) 和 [SlotMomentum](SlabHeat3D/SlotMomentum.lean) 逐槽微分并交换到首槽，保留相同标签值的重数。[SlotInsertion](SlabHeat3D/SlotInsertion.lean)、[SlotEvaluation](SlabHeat3D/SlotEvaluation.lean) 和 [EnergyInsertion](SlabHeat3D/EnergyInsertion.lean) 证明
+\[
+ P_U(\mathsf R_j K)=-\sum_i q_i^3\partial_{p_i}P_U(K).
+\]
+低次修正经过生成元最多回到本阶。[slot_projected_upper](SlabHeat3D/SlotObservable.lean) 因此在原模型上得到
+\[
+ \Pi_{j+2}L O_jK=\epsilon O_{j+2}\mathsf R_jK\qquad (j\ge2).
+\]
+
+定义 \( |K|_{j,V}^2=(j!/V)\sum_t |K_t|^2 \)。[SlotNorm](SlabHeat3D/SlotNorm.lean) 固定其余标签，将三位置插入接到已有三列估计，求和时不对格点取上确界。结合对称化收缩、相邻阶乘之比及真实 Hartree 逆根界，[SlotFactorial](SlabHeat3D/SlotFactorial.lean) 和 [ComplexSlots](SlabHeat3D/ComplexSlots.lean) 给出实、复两种版本
+\[
+ |\mathsf R_j K|_{j+2,V}^2
+ \le \frac{j^2(j+1)(j+2)}{\nu^6}\,|K|_{j,V}^2.
+\]
+这对尺寸一致，常数随阶数增长。二升四的平方常数为 \(48/\nu^6\)。真实 \(L^2(\mu)\) 的对应估计还涉及 Gram 矩阵。
+
+## 下降与 (176) 的实际差额
+
+以下配对公式在实对称系数上验证。用 \((\cdot,\cdot)_{j,V}\) 表示上面的阶乘系数内积。[SlotContraction](SlabHeat3D/SlotContraction.lean) 构造其精确伴随 \(\mathsf R_j^*\)。先将三条位置腿按同一 \(i\) 收缩，写入动量列 \(i\)，再对称化并乘 \(-j(j+1)(j+2)\)。两阶的体积分母相同。
+
+令 \(B\) 为 \(j+2\) 阶系数，写
+\[
+ p_{qq}^2(B)=V^{-1}\sum_{t,i,z}
+ \left|\sum_{u,w}a_i(u)a_i(w)B_{uwzt}\right|^2 .
+\]
+[TwoPositionReturn](SlabHeat3D/TwoPositionReturn.lean) 用第三条位置行的平方范数界得到
+\[
+ V^{-1}\sum_t|(\mathsf R_j^*B)_t|^2
+ \le [j(j+1)(j+2)]^2\nu^{-2}\,p_{qq}^2(B).
+\]
+这是 (176) 中 \(p_2(B;0)\) 所含的一种读取。保留共同格点和全部剩余标签。这里使用不带阶乘的平方和。
+
+记
+\[
+ \Delta_j(K,H)=V^{-1}\langle O_jK,O_jH\rangle_\mu-(K,H)_{j,V}.
+\]
+[SlotDescent](SlabHeat3D/SlotDescent.lean) 将真实相邻分量的反伴随关系代入，得到 \(j\ge2\) 时的精确式
+\[
+ \frac{\langle O_jK,\Pi_j L O_{j+2}B+\epsilon O_j\mathsf R_j^*B\rangle_\mu}{V}
+ =\epsilon\left(\Delta_j(K,\mathsf R_j^*B)
+       -\Delta_{j+2}(\mathsf R_jK,B)\right).
+\]
+符号采用 \(L\) 和已含负号的 \(\mathsf R_j\)。只有控制两个真实度量偏差并把测试配对转成范数，才能给出真实下降的二阶余量。
+
+对 \(j\ge4\) 及任意同阶候选 \(C\)，令 \(w=L O_jK\)。[SlotResidual](SlabHeat3D/SlotResidual.lean) 在真实空间中证明
+\[
+ \|w-O_j C-\epsilon O_{j+2}\mathsf R_jK\|_\mu^2
+ =\|\Pi_{j-2}w\|_\mu^2+\|\Pi_jw-O_j C\|_\mu^2 .
+\]
+两侧同时除以 \(V\) 即为归一平方形式。取 \(C=\mathsf C_jK\) 时，下降项已有[带静态假设的估计](SLOT_GRAM_RETURN.md)。仍须验证这些假设，并控制同阶真实生成元与谐系数演化之间的差。
+
+## 直接在能量系数上求解 (214)
+
+[RealSlotSums](SlabHeat3D/RealSlotSums.lean) 和 [SlotFrame](SlabHeat3D/SlotFrame.lean) 在整阶真实基中展开多项式及其生成元，证明换到下一基后的坐标向量恰等于 \(\epsilon\mathsf R_j\) 作用后再取坐标。[复坐标版本](SlabHeat3D/ComplexSlotFrame.lean) 保留实虚两部分。
+
+取 \(j_i=2(k+i)+4\)，首层驱动 \(f\) 连续，各层 \(D_i\) 是给定的时间无关实线性算子，作用于复系数。[SlotContinuity](SlabHeat3D/SlotContinuity.lean) 和 [SlotDrive](SlabHeat3D/SlotDrive.lean) 在系数空间逐层构造
+\[
+ h_0=f,\quad h_{i+1}=n\epsilon\mathsf R_{j_i}X_i,\qquad
+ X_i(r)=\int_0^r e^{(r-t)D_i}h_i(t)\,dt.
+\]
+[SlotCurve](SlabHeat3D/SlotCurve.lean) 和 [SlotTower](SlabHeat3D/SlotTower.lean) 把这些解映到 \(Z_i=O_{j_i}X_i\)，证明导数、零初值和真实升阶驱动一致。这里直接合成 \(a_i=O_{j_i}D_i X_i\)，无需假设 \(D_i\) 在另一套基下的矩阵。论文取 \(D_i=nA_{{\rm dyn},[j_i]}-s_i I\)。
+
+沿用[原穿越配对及分块](GRADED_TOWER.md)的 \(\mathcal F,L^-,L^0\)，[SlotIdentity](SlabHeat3D/SlotIdentity.lean) 给出所有有限 \(m\ge0\) 的等式
+\[
+\begin{aligned}
+0={}&\mathcal F(O_{j_0}f)-n\mathcal F(L^-Z_0)\\
+ &+\sum_{i<m}\mathcal F(a_i-nL^0Z_i-nL^-Z_{i+1})\\
+ &+\mathcal F(a_m-nL^0Z_m)
+ -n\epsilon\mathcal F(O_{j_m+2}\mathsf R_{j_m}X_m).
+\end{aligned}
+\]
+这包括单层和零耦合。最后仍须构造论文指定的同阶算子和输入，证明 (173)、(175)–(176) 所需的真实估计，以及 (215)、(220) 和增长阶尾。没有据此推出穿越极限或微观直流结论。⑥.7 累计漂移保持开放。
