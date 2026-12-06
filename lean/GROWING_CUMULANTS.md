@@ -3780,4 +3780,27 @@ $$
 
 **真实源。** [逐频率等式](SlabHeat3D/Parts152Source.lean)已把 $K_{\rm same}$ 的配对写成带末端相位的真实配对差、$-\epsilon BQ$ 的源配对和误差配对，保留原体积因子。这里 $B$ 在 $BQ$ 中表示扰动算子。尚须在原频率权下消去末端、使用端面秩界和处理扰动。
 
-**剩余范围。** (148) 的完整对称化和时间截段尚须与上述有序和接合。另有两对 $\Delta$、四点块读取两条或三条 $i$ 腿的误差、四次修正和 (147) 的真实配对。完整 (152)、谐源 (153) 与真实源 (154) 尚未闭合。
+**截至上述分部步骤。** 当时尚须从 (148) 的完整截段识别这组有序项。下节完成该识别。
+
+## R17 从完整截段识别同点项
+
+[R17 (148)](../ROUND17_RIGHT_SOURCE.md#L30-L60) 的系数来自 [R15 (130)](../ROUND15_SIXTH_WINDOW.md#L23-L30)。记 $X$ 为保留原六槽次序、带相位在 $[L,T]$ 上积分的系数。原截段使用其对称平均。固定板上，对 $k=2,4$ 分别把所有大小为 $k$ 的保留标签集求和。每项取真实 Appell 多项式乘补集上的内部收缩。置换同时重标这两组标签，[整个和保持不变](SlabHeat3D/Cut148Orbit.lean)。因此[求值和积分](SlabHeat3D/Cut148Rows.lean)后可用 $X$，六槽平均的分母已抵消。单个保留集没有这个性质。
+
+在原序中，前三槽是三个 $q_l$，后三槽是传播行。[二次项的补集有四腿](SlabHeat3D/Cut148Split.lean)。记 $C_r$ 为其中真实四点块读到 $r$ 条传播行的多项式，$P$ 为两对协方差差的全部配对。于是
+$$
+\mathcal A_2(K_2)=C_1+C_2+C_3+P.
+$$
+[标签双射](SlabHeat3D/Cut148Faces.lean)和[补集重标](SlabHeat3D/Cut148Select.lean)表明，$C_1$ 中每个微分行 $v$ 恰有三个伙伴 $w$ 可选。三条同点腿全部进入四点块，余下两条行按原标签读取。[逐项展开](SlabHeat3D/Cut148Layout.lean)并[求和](SlabHeat3D/Cut148Order.lean)正好给 (149) 的同点块和 (150) 的有序系数。四个微分选择共给十二项，包括标签不同而行相同的情形。没有额外的 $3!$ 或 $2!$。
+
+[坐标变换](SlabHeat3D/Cut148Chart.lean)和[有限窗积分](SlabHeat3D/Cut148Integral.lean)给每个有序物理矩阵。真实 Gibbs 反射不变性和四行符号乘积 $-1$ 给[逐项镜像奇性](SlabHeat3D/Cut148Mirror.lean)。[换中心](SlabHeat3D/Cut148Center.lean)时，两腿 Appell 对称，Hessian 的转置和恰消去二次式的 $1/2$。由此证明 $C_1$ 正是前节的同点多项式。
+
+[原式回代](SlabHeat3D/Cut148Source.lean)保留 $0<\nu,\ 0<\epsilon,\ 3\epsilon<\nu^4,\ n>0,\ 0\le L\le T$，输入对称且镜像奇。记 $\mathcal R$ 为原真实源读数，$F$ 为 (152) 中 $Q$ 所给的二次式，$E_s$ 只含同点分部误差，$D$ 是 Hartree 扰动，$r(t)$ 为 $F$ 与时刻 $t$ 的真实源在动量反演下的双线性配对，尚未除以体积 $V=(n+1)M^2$。逐频率有
+$$
+\begin{aligned}
+\mathcal R(Z)={}&\mathcal R(\widehat Z)+\mathcal R(\mathcal A_4(K_4))
+ +\frac{e^{i\xi T}r(T)-r(0)}{V}
+ -\epsilon\mathcal R(DF)+\mathcal R(E_s)\\
+ &+\mathcal R(C_2)+\mathcal R(C_3)+\mathcal R(P).
+\end{aligned}
+$$
+这里 $C_2,C_3,P$ 尚未计入有界的总误差。要得到完整 (152)，还须按 §3 证明它们的界。四次修正、(147) 配对、(153) 与 (154) 的消去也仍待证。

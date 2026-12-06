@@ -9879,3 +9879,61 @@ example (ha : 0<α) (d : 0<δ) (hb : δ≤B)
       else 0)/(ε n*n)) atTop (𝓝 0) :=
   r17_152_generator p a scale hd aspect hl g hg ha d hb β l η L lo hi
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxSize 8192
+set_option maxHeartbeats 3000000
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "G" => gibbs n M ν 1 ε
+local notation "H" => referenceGibbs U
+local notation "K" => physicalHartree n M p zero_le_one a s
+local notation "Δ" => gap149 U ν ε
+variable (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) (L T ξ : ℝ)
+
+/- R17 (148) and (152) on the original time interval. -/
+example (k : ℕ) (hk : k=2 ∨ k=4) :
+    energyAppellTensor U G (collect148 (cut148 U A L T ξ) (inside148 U G H) k)=
+      energyAppellTensor U G (collect148
+        (fun u => ∫ t in Icc L T,portPhase ξ t*labelledSixth U A t u) (inside148 U G H) k) :=
+  unaverage148 p a s A L T ξ hk
+
+example (h : ReturnInput A) :
+    piece148 U G (raw148 U A L T ξ) (fun u b =>
+      if (b ∩ {3,4,5}).card=1 then
+        jointCumulant G (fun i x => energyChart U x (u i)) b else 0)=
+      wick152 U (∑ j : Fin 4 × Fin 3,odd152
+        (term152 U G A L T ξ j.1 (pairedTail j.1 j.2)
+          (pairedTail j.1 (pairedTail j.2 0)) (pairedTail j.1 (pairedTail j.2 1)))) :=
+  same148_exact p a s h L T ξ
+
+example (h : ReturnInput A) :
+    let X := raw148 U A L T ξ
+    energyAppellTensor U G (collect148 (cut148 U A L T ξ) (inside148 U G H) 2)=
+      wick152 U (same152 U G A L T ξ)+piece148 U G X (connected148 U G 2)+
+      piece148 U G X (connected148 U G 3)+piece148 U G X (fun u b =>
+        if hb : b.Nonempty then double148 (pair148 U G H u) b (b.min' hb) else 0) :=
+  quadratic148_exact p a s h L T ξ
+
+example (hp : 0<ε) (hn : 0<n) (h : ReturnInput A) (l : 0≤L) (u : L≤T) :
+    let X := raw148 U A L T ξ
+    let Z := cut148 U A L T ξ
+    let B := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
+    let F := wick152 U (odd152 (collect152 fun v w y z => q152 U K Δ ε A v w y z L T ξ))
+    let E := wick152 U (odd152 (collect152 fun v w y z => error152 U K Δ ε A v w y z L T ξ))
+    let D := hartreePerturbation (hartreeProfile n M p zero_le_one a s)
+    let r := truePair (n:=n) (M:=M) ν 1 ε F
+    B (energyAppellTensor U H Z)-B (energyAppellTensor U G Z)-
+      B (energyAppellTensor U G (collect148 X (inside148 U G H) 4))-
+      B (piece148 U G X (paired148 U G H))-B (piece148 U G X (connected148 U G 2))-
+      B (piece148 U G X (connected148 U G 3))+(ε:ℂ)*B (D F)-B E=
+      (portPhase ξ T*r T-r 0)/(slabVolume n M:ℂ) := by
+  intro X Z B F E D r
+  have e := r17_148_to_152 p a s hp hn h l u ξ
+  dsimp only at e
+  dsimp only [X,Z,B,F,E,D,r]
+  rw [e]
+  ring
+end
