@@ -4093,3 +4093,32 @@ $$
 3. [时间分割](SlabHeat3D/Read192Cut.lean#L24)中先抵消本层 $1/\sqrt n$。对每个固定时间先令尺寸增长，再撤去近似。用未替换的[整块算子界](SlabHeat3D/Read192Reduction.lean#L54)在 $[0,D]$ 支配积分，晚时用 (193) 随 $D$ 趋零的界。[两次极限](SlabHeat3D/Read192Sequence.lean#L16)从带原权重的积分出发，短时支配只用权重模至多一。
 
 [§4](../ROUND22_LOCAL_CONTACTS.md#L86-L94) 在 (196) 前排除含旧腿的对。[§5](../ROUND22_LOCAL_CONTACTS.md#L109-L123) 的 (197) 还要读第三腿并送回动量行，(198) 要在积分前的 $U_2$ 上取零时。全新三腿返回仍要保留。此处没有交换固定层极限与增长层求和，(200) 仍须在 (186) 的尾控制下接合。
+
+## R22 三腿读取中含旧腿的项
+
+[原文 §2 末句](../ROUND22_LOCAL_CONTACTS.md#L44)与 [§5](../ROUND22_LOCAL_CONTACTS.md#L109-L123)对两种返回使用不同的行。令 $l=j+1\ge2$，频率和 (119) 的测试列表固定。下列极限均为原板体积归一化的系数范数。
+
+1. [指定三腿](SlabHeat3D/Return197Read.lean#L20)保留共同格点和其余自由标签。若第三条是唯一旧腿，[交换第一和第三条](SlabHeat3D/Return197Labels.lean#L37)保持同点收缩不变。于是可在前两条中选到旧腿。按 (192) 取零偏移，第三条位置读取和送回行的[合计代价](SlabHeat3D/Return197Bound.lean#L53)至多为 $\mathrm{readingScale}(\nu)^2$。该界与板尺寸无关。
+2. 对 $V_l$，[(197) 的带标签项](SlabHeat3D/Return197Physical.lean#L25)送回动量，乘 $\sqrt n$ 后趋零。对 $U_l$，先在升阶后取零时。若选出一新一旧，直接用 (192) 证明中积分前的有限距离近似。若选出两旧，[让标记穿过三条新腿](SlabHeat3D/Return198Old.lean#L41)，由上一层 (193) 控制，保留动量切片的自由指标。[升阶处极限](SlabHeat3D/Return198Physical.lean#L69)送回位置，无额外 $\sqrt n$。
+3. [按原平均拆分](SlabHeat3D/Return197Average.lean#L53)所有输入置换，对输出对称化，并对 (191) 的全部微分位置路径求和。记 $T_b$ 为只留最新三腿后的和，仍用全部置换的分母 $j_l!$，$b$ 表示返回行。固定层的有限求和允许把上述极限代入。保留的每个项仍含升阶负号。
+4. 记 $c_l=j_l(j_l-1)(j_l-2)$。[第一项结论](SlabHeat3D/Return197Keep.lean#L28)为
+$$
+ \left| n^{-(l-1)/2}\mathsf D^\downarrow_{j_l}Y_l
+       -c_l\sqrt n\,T_{\rm momentum}(V_l)\right|_V\to0.
+$$
+[第二项结论](SlabHeat3D/Return197Keep.lean#L63)对 $X_2$ 取 (198) 中的一阶六到四系数。令 $R_q$ 表示读前三条位置腿、送回位置并对称化，则
+$$
+ \left| -120\epsilon R_q X_2
+        -(-120\epsilon\sqrt n)\,T_{\rm position}(U_2)\right|_V\to0.
+$$
+这里 $-120=-6\binom63$，并使用 $\epsilon\sqrt n\to\sqrt\ell$。这一步只处理指定的一阶系数。仍需从真实跨块投影导出该项并控制其余误差，才可接到 (198) 的物理范数。
+
+**最新三腿的比例和系数。** [保留置换的精确分解](SlabHeat3D/Return197Blocks.lean#L47)给出独立的前三腿置换和其余腿置换。设 $k=j_l-3$，故保留数为 $3!k!$，比例为 $\binom{j_l}{3}^{-1}$。还须证明这些项的张量相同。[逐项恒等式](SlabHeat3D/Return197Order.lean#L76)对前三腿求和换元，利用同点三个位置因子的对称性，把其余标签的重排吸收到输出对称化。故对任意一族路径张量 $Z_t$，
+$$
+ c_l T_b(Z)=6\sum_t R_b Z_t,
+$$
+其中 $R_b$ 固定读最新三腿并按 $b$ 送回，含输出对称化。[系数恒等式](SlabHeat3D/Return197Factor.lean#L26)已代回[两条实际极限](SlabHeat3D/Return197Six.lean#L28)。第一式的保留项变为 $6\sqrt n\sum_t R_{\rm momentum} V_{l,t}$，第二式的保留项变为 $-6\epsilon\sqrt n\sum_t R_q U_{2,t}$。两处张量内仍含升阶负号。
+
+**与 (195) 的接合。** 本处按 (195) 右侧的正号、三次位置收缩和动量返回直接写出算子。已有[带阶乘的升阶伴随](SlabHeat3D/FactorialReturn.lean#L24)含升阶的负号。在证明 (195) 的真实下降作用时，还须把该伴随的实虚部和[动量反演](../ROUND22_LOCAL_CONTACTS.md#L73-L82)接回本处的复张量，不能漏掉反演产生的符号。
+
+下一步按原文展开升阶，识别 $K(t)$ 与 $K_q$。在 (197) 要保留未读取各腿的完整传播。尚未完成 (197)、(198) 或 (200)。

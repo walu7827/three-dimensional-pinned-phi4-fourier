@@ -10920,3 +10920,114 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
       else 0) atTop (𝓝 0) := by
   exact r22_192 p a scale hd aspect g hg ha d hB β l j η t e hj old c u
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+local notation "R₀" => fun n => growingWindows B n
+local notation "w" => fun n η => paperWeights (R₀ n) (fun _ => 1) (η/n)
+local notation "Z₀" => fun n : ℕ => ((Real.sqrt n : ℂ)⁻¹)
+
+
+variable {n M k : ℕ} [NeZero M]
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+
+example (V : Matrix S S ℝ) (X : ComplexSlots J (k+3)) (i : S) (v : Fin k → J) :
+    send197 V true (triple197 V (Equiv.refl _) X) (slotCons (.inr i) v)=
+      ∑ z : J,∑ y : J,∑ x : J,
+        ((energyPositionRow V⁻¹ i z:ℂ)*(energyPositionRow V⁻¹ i y:ℂ)*(energyPositionRow V⁻¹ i x:ℂ))*
+          X (slotCons x (slotCons y (slotCons z v))) := by
+  change _=triple197 V (Equiv.refl _) X v i
+  simp [send197,siteReadingRow,chartEntry,apply_ite Complex.ofReal,ite_mul]
+
+example (V : Matrix S S ℝ) (X : ComplexSlots J 6) (v : Fin 4 → J) :
+    return197 V false (Equiv.refl _) X v=
+      symSlots (fun u : Fin 4 → J => ∑ i,(energyPositionRow V⁻¹ i (u 0):ℂ)*
+        triple197 V (Equiv.refl _) X (slotTail u) i) v := by
+  change symSlots (send197 V false (triple197 V (Equiv.refl _) X)) v=_
+  simp_rw [←position_site_row]
+  rfl
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η : ℝ) (hj : 0<j) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let Y := layerY V (R₀ n) (w n η) x (j+1)
+      let T := kept197 V true (v191 V B (η/n) x (j+1))
+      let c := ((layerPred j+3:ℕ):ℂ)*((layerPred j+2:ℕ):ℂ)*((layerPred j+1:ℕ):ℂ)
+      layerSize (Z₀ n ^ j • (c • return197 V true (Equiv.refl _) Y)-
+        c • ((Real.sqrt n:ℂ) • T))
+      else 0) atTop (𝓝 0) := by
+  exact r22_197_keep p a scale hd aspect g hg ha d hB β l j η hj
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
+    (η : ℝ) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let X := nextLayerX V (R₀ n) (w n η) x 1
+      let T := kept197 V false (u191 V B (η/n) x 1)
+      layerSize (((-6*(Nat.choose 6 3:ℂ))*(ε n:ℂ)) • return197 V false (Equiv.refl _) X-
+        ((-6*(Nat.choose 6 3:ℂ))*(ε n:ℂ)*(Real.sqrt n:ℂ)) • T)
+      else 0) atTop (𝓝 0) := by
+  rw [show (-6*(Nat.choose 6 3:ℂ))=(-120:ℂ) by norm_num [Nat.choose] ]
+  exact r22_198_keep p a scale hd aspect g hg ha d hB β l η
+
+example (V : Matrix S S ℝ) (b : Bool) (X : ComplexSlots J (k+3)) :
+    (((k+3:ℕ):ℂ)*((k+2:ℕ):ℂ)*((k+1:ℕ):ℂ)) •
+      (permWeight197 k • ∑ σ ∈ newest197 k,return197 V b σ X)=
+        (6:ℂ) • return197 V b (Equiv.refl _) X := by
+  simpa only [kept197,mult197,Fintype.sum_unique] using
+    (kept_six197 V b (fun _ : Unit => X))
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η : ℝ) (hj : 0<j) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let Y := layerY V (R₀ n) (w n η) x (j+1)
+      let T := ∑ t,return197 V true (Equiv.refl _) (v191 V B (η/n) x (j+1) t)
+      let c := ((layerPred j+3:ℕ):ℂ)*((layerPred j+2:ℕ):ℂ)*((layerPred j+1:ℕ):ℂ)
+      layerSize (Z₀ n ^ j • (c • return197 V true (Equiv.refl _) Y)-
+        (Real.sqrt n:ℂ) • ((6:ℂ) • T))
+      else 0) atTop (𝓝 0) := by
+  exact r22_197_six p a scale hd aspect g hg ha d hB β l j η hj
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
+    (η : ℝ) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let V := W n s
+      let x := halfSlots (F n V β l η)
+      let X := nextLayerX V (R₀ n) (w n η) x 1
+      let T := ∑ t,return197 V false (Equiv.refl _) (u191 V B (η/n) x 1 t)
+      layerSize ((-120*(ε n:ℂ)) • return197 V false (Equiv.refl _) X-
+        (-6*(ε n:ℂ)*(Real.sqrt n:ℂ)) • T)
+      else 0) atTop (𝓝 0) := by
+  exact r22_198_six p a scale hd aspect g hg ha d hB β l η
+end
