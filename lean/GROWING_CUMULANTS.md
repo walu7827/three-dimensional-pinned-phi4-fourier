@@ -3803,4 +3803,24 @@ $$
  &+\mathcal R(C_2)+\mathcal R(C_3)+\mathcal R(P).
 \end{aligned}
 $$
-这里 $C_2,C_3,P$ 尚未计入有界的总误差。要得到完整 (152)，还须按 §3 证明它们的界。四次修正、(147) 配对、(153) 与 (154) 的消去也仍待证。
+上式给出精确分拆。下节从真实源中消去 $P$。$C_2,C_3$ 的估计、四次修正、(147) 配对和完整的 (152)–(154) 仍待证。
+
+## R17 两对协方差差的收缩
+
+[R17 §3](../ROUND17_RIGHT_SOURCE.md#L47-L54) 在 [R15 (133)](../ROUND15_SIXTH_WINDOW.md#L67-L71) 中为每条内部二点边保留一个 $O(\epsilon^2)$ 因子。这里的 $P$ 指上节 (148) 中两对 $\Delta$ 的真实二次 Appell 多项式，$K_P$ 是按 (130) 原次序收集的系数。保留原板体积 $V=(n+1)M^2$。
+
+**配对和图。** [选腿](SlabHeat3D/Double148Labels.lean)先固定两个保留标签。在余下四个标签中，含最小标签的那一对先读，另两腿组成第二对。这样三种配对各出现一次。将六个标签依次放到两条自由腿和两对内部腿，[坐标双射](SlabHeat3D/Double148Contract.lean)允许不同标签取相同坐标。[收集等式](SlabHeat3D/Double148Collect.lean)直接展开上一节的 `paired148`。对 (130) 的每个微分选择，[原行张量](SlabHeat3D/Double148Tensor.lean)与[内部收缩](SlabHeat3D/Double148Glue.lean)给两个顶点、一条动量边、两条内部边和两条自由腿。
+
+**平方和体积。** [平方恒等式](SlabHeat3D/Double148Square.lean)将自由腿接到共轭图。四个顶点分别是两份 $i,l$。每份有原动量边，另有跨份自由边，故合图连通。每个顶点在原图上有三腿和一条动量边。连接后仍为四度，自环计两次。[连通与偶度](SlabHeat3D/Double148Graph.lean)对所有置换成立。由[真实协方差差的坐标变换](SlabHeat3D/Double148Gap.lean)、[行算子界](SlabHeat3D/Double148Rows.lean)及[行矩阵乘积](SlabHeat3D/Double148Frame.lean)，每条内部边的算子范数至多 $C\epsilon^2$。对八条边用 [Euler 界](SlabHeat3D/Double148Euler.lean)，得到每个有序项逐时的 HS 平方至多 $VC\epsilon^8$。这里 $C$ 只依赖钉扎参数和输入的算子界。
+
+**原截段。** 对 $0\le L\le T$，[取范数再积分](SlabHeat3D/Double148Integral.lean)。有限选腿求和后，[系数界与真实 Gibbs 界](SlabHeat3D/Double148Bound.lean)给
+$$
+ V^{-1/2}\|K_P\|_{\rm HS}\le C(T-L)\epsilon^4,\qquad
+ \left(V^{-1}\mathbb E_\mu |P|^2\right)^{1/2}
+ \le \sqrt{2 C_{\rm Gram}}\,C(T-L)\epsilon^4 .
+$$
+第二个界使用已有的真实累积量 Gram 估计。没有对整个 Gibbs 密度作体积一致比较，也没有用不同次数正交。
+
+**真实源及原极限。** [源配对](SlabHeat3D/Double148Read.lean)只再乘 $\sqrt{T/(n+1)}$。在 $T=Bn$ 下，$n\epsilon^4=(n\epsilon^2)\epsilon^2\to0$。[可测性](SlabHeat3D/Double148Frequency.lean)与[频率支配](SlabHeat3D/Double148Limit.lean)允许按原权积分。[线性](SlabHeat3D/Double148Linear.lean)来自 (130) 中恰有一条行依赖输入，所以[端面和波包](SlabHeat3D/Double148Inputs.lean)可逐个带回原权。[组合输入定理](SlabHeat3D/Double148Total.lean)保留 $n/(n+1)$。每个固定列表的双 $\Delta$ 读数最终可积且积分趋零，允许 $L=L_n$ 随板移动。再乘 (119) 的 $\epsilon^2(n+1)$ 仍趋零。
+
+[逐板等式](SlabHeat3D/Double148Remove.lean)在原零下限把剩余频率项明确写为四次项、同点项和另两类四点项。去掉双 $\Delta$ 只改变一个趋零的带号积分，因而[不改变固定列表的尺寸上极限](SlabHeat3D/Double148Transfer.lean)。[中窗定理](SlabHeat3D/Double148Middle.lean)随后才撤去测试列表。这里已消去 (154) 中的一个完整来源。完整 (152) 还需 $C_2,C_3$ 的界，(153) 的谐源配对和 (154) 的其余真实源配对仍待证。

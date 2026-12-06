@@ -9937,3 +9937,74 @@ example (hp : 0<ε) (hn : 0<n) (h : ReturnInput A) (l : 0≤L) (u : L≤T) :
   rw [e]
   ring
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R17 §3, using the graph in R15 (133) for each choice of labels. -/
+example (b : Kept148) (t : First148 b) :
+    let r := place148 ∘ orderLegs148 b t
+    Connected (start148 r) (stop148 r) ∧
+      ∀ v,Even (degree (start148 r) (stop148 r) univ v) :=
+  ⟨connectedDouble148 _,evenDouble148 _ (place148_count _)⟩
+
+section
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "G" => gibbs n M ν 1 ε
+local notation "H" => referenceGibbs U
+
+example {A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ} {d L T : ℝ}
+    (k : 0≤d) (h : PairBound A d) (l : 0≤L) (u : L≤T) (ξ : ℝ) :
+    let X := collect148 (raw148 U A L T ξ) (paired148 U G H) 2
+    let C := doubleCost148 ν d*((T-L)*ε^4)
+    cLength X/Real.sqrt (slabVolume n M)≤C ∧
+      Real.sqrt (testPower ν 1 ε (energyAppellTensor U G X))≤Real.sqrt (returnGramCost ν*2)*C :=
+  r17_double148 p a s (A:=A) k h l u ξ
+
+example (hn : 0<n) {T : ℝ} (ht : 0≤T)
+    (A : ℝ → SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
+    (η : ℝ) (h : ReturnInput (A η)) :
+    correction148 U ν ε T (η/n) (returnSixSlots U (A η) T (η/n))=
+      remaining148 U ν ε T A η+
+      sourceRead ν 1 ε T (η/n) (energyAppellTensor U G
+        (collect148 (raw148 U (Matrix.of (A η)) 0 T (η/n)) (paired148 U G H) 2)) :=
+  lowerDouble148 p a s hn ht A η h
+end
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+include scale hd aspect hg
+
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
+    let q := boardDouble148 (m:=m) p a L B (fun n V η =>
+      totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
+    (∀ᶠ n in atTop,Integrable (q n)) ∧
+      Tendsto (fun n => (ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q n η)) atTop (𝓝 0) := by
+  have v := r17_double_total p a scale lo hi hd aspect g hg ha d hB β l
+  exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      Tendsto (fun j => limsup (fun n =>
+        if s : 3*ε n<ν^4 then
+          let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+          let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+            (prescribedLists p ℓ α δ B j)
+          ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap V ν (ε n))-
+            prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+              ((∫ t in Icc 0 (B*n),time148 p (a n) s (B*n) A t)+
+                ∫ η,remaining148 V ν (ε n) (B*n) A η)‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,h,_,t⟩ := r17_middle_no_double p a scale hd aspect g hg hl ha d hB
+  exact ⟨β,h,t⟩
+end
