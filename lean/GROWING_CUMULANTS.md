@@ -4562,7 +4562,7 @@ $$
 
 ## R24 原相位的时间逼近
 
-[R24 §2](../ROUND24_DRESSED.md#L29-L41) 在 (212) 后只对固定层、固定空间输入换权。写 $w(r)=e^{i\eta(B-r)}$，$V=nM^2$，$f=O_j\operatorname{Sym}H$。由[原时钟换元](SlabHeat3D/Clock211Time.lean#L19)，$t=n(B-r)$，原配对是 $\int_0^B w(r)K_f(r)\,dr$，其中
+[R24 §2](../ROUND24_DRESSED.md#L29-L41) 在 (212) 后只对固定层、固定空间输入换权。写 $w(r)=e^{i\eta(B-r)}$，$V=(n+1)M^2$，$f=O_j\operatorname{Sym}H$。由[原时钟换元](SlabHeat3D/Clock211Time.lean#L19)，$t=n(B-r)$，原配对是 $\int_0^B w(r)K_f(r)\,dr$，其中
 
 $$
  K_f(r)=\frac nV\int (P_{n(B-r)}\sigma)(z)\, f(\Theta z)\,d\mu(z).
@@ -4585,4 +4585,4 @@ $$
        -\mathcal F_j(gP_0(C^T)_{[j]}X)\right|<\delta .
 $$
 
-第二式同时支付空间替换与时间换权。尺寸起点可依赖频率。还须证明右侧所用的两个光滑测试读数趋零，才能撤去精度得到 (211)。下一步是 (213) 的两条弱估计，随后仍需辅助传播、增长阶尾和能量系数。
+第二式同时支付空间替换与时间换权。尺寸起点可依赖频率。还须证明右侧所用的两个光滑测试读数趋零，才能撤去精度得到 (211)。[R24 (213) 第一式](GENERATOR_PARTS.md#r24-同阶漂移配对趋零)已证。第二式、辅助传播、增长阶尾和能量系数仍待证。
