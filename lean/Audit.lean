@@ -9375,3 +9375,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.pure_bound194
 #print axioms SlabHeat3D.EulerSum.pure194
 #print axioms SlabHeat3D.EulerSum.lower194
+#print axioms SlabHeat3D.EulerSum.column194
+#print axioms SlabHeat3D.EulerSum.columns194
+#print axioms SlabHeat3D.EulerSum.diagonal_identify194
+#print axioms SlabHeat3D.EulerSum.projection194
+#print axioms SlabHeat3D.EulerSum.project194
+#print axioms SlabHeat3D.EulerSum.correction194
+#print axioms SlabHeat3D.EulerSum.harmonic_column194
+#print axioms SlabHeat3D.EulerSum.sum_lower194
+#print axioms SlabHeat3D.EulerSum.physical_projection194
+#print axioms SlabHeat3D.EulerSum.return_bound194
+#print axioms SlabHeat3D.EulerSum.physical_return194
