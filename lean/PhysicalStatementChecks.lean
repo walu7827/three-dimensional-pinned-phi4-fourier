@@ -11909,3 +11909,71 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   r23_201_total p a scale hd aspect g hg ha d hB β l j
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset Filter MeasureTheory Set PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+local notation "Iₙ" => fun n => Site n (m n)
+local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
+
+include scale hd aspect hg
+
+-- R23 (202) with the untouched index inserted at its original position.
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η R : ℝ) {r : ℝ} (hr : 0<r) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ t ∈ Icc (0:ℝ) R,∀ h : Fin (layerPred j+3),
+      let A := W n s
+      let x := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
+      layerSize ((fun v => propagateSlots A t
+        (fun w => x (h.insertNth (v h) w)) (h.removeNth v))-
+        (fun v => ∑ i,(coefficientEntry A t i (v h):ℂ)*x (Function.update v h i)))<r :=
+  r23_202_total p a scale hd aspect g hg ha d hB β l j η R hr
+
+-- R23 (203) applied in (199). Expand the actual static, return and
+-- local matrix terms, with the next window, the right adjoint and ε^l.
+variable (hl : 0<ℓ)
+include hl in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    let f := fun n η => if s : 3*ε n<ν^4 then
+      let A := W n s
+      let R := growingWindows B n
+      let w := paperWeights R (fun _ => 1) (η/n)
+      let y : ComplexSlots (Jₙ n) (layerPred j+3) :=
+        layerY A R w (halfSlots (F n A β l η)) (j+1)
+      let read := fun v : ComplexSlots (Jₙ n) (layerPred j+3) =>
+        sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) A v)
+      let D := (6:ℝ) • kernel197 A 0 false-(6:ℝ) •
+        (∫ t in Icc (0:ℝ) ((B+1)*n),kernel197 A t true*(propMatrix192 A t)ᵀ)
+      (ε n:ℂ)^(j+1)*((if j=0 then 6*read (action197 A 0 false y)
+        else read (massShift194 (star194 A ν (ε n)) A y))-
+        6*read (∫ t in Icc (0:ℝ) (R (j+1)),w (j+1) t • action197 A t true y)-
+        read (∑ h,leg194 D h y))
+      else (0:ℂ)
+    (∀ᶠ n in atTop,Integrable (f n)) ∧ Tendsto (fun n => ∫ η,f n η) atTop (𝓝 0) := by
+  intro f
+  apply (r23_203 p a scale hd aspect g hg hl ha d hB β inv l j).congr (g:=f)
+  filter_upwards [fourth_boards p a scale] with n q
+  intro η
+  simp only [f,dif_pos q.1]
+  exact paired_eq203 p (a n) q.1 q.2 (d.le.trans hB) η _ j
+
+end
