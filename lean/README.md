@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①变化。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已验证 [R24 §2 在 (212) 后的时间换权](../ROUND24_DRESSED.md#L29-L41)。[两类真实输入](SlabHeat3D/Clock211Physical.lean#L24)可共用一个紧支光滑时间权。见[误差与极限次序](GROWING_CUMULANTS.md#r24-原相位的时间逼近)。(211) 的趋零、(213) 两条弱估计仍待证。②至⑥未变。
+①已证明 [R24 (213) 第一式](SlabHeat3D/Weak213Limit.lean#L24)。对每个所需固定阶，原归一 $H^1$ 有界系数的同阶漂移配对趋零。见[逐步证明与适用范围](GENERATOR_PARTS.md#r24-同阶漂移配对趋零)。三条指定腿的第二式及 (211) 仍待证。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

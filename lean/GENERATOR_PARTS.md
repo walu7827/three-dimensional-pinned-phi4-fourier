@@ -1,6 +1,6 @@
 # 穿越时钟上的真实生成元与两个端点
 
-[R24 (212)](../ROUND24_DRESSED.md) 的分部公式已对下面的可微测试证明，采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 订正的整体因子 \(n\)。这给出 (213) 第一式所需的真实生成元消失。把 \(L\) 换成分阶算子 \(\mathsf C_j\) 还有独立费用。
+[R24 (212)](../ROUND24_DRESSED.md) 的分部公式已对下面的可微测试证明，采用 [R101 §5](../ROUND101_SLOW_DRIFT.md) 订正的整体因子 \(n\)。这给出 (213) 第一式所需的真实生成元消失。对 (213) 所需的一般 \(H^1\) 分阶测试，文末给出分部和换回 \(\mathsf C_j\) 的完整费用。
 
 固定 \(n,M>0,\ \nu>0,\ g,\epsilon\ge0\)。用原三维板、温度均为 1 的两个端面浴、平衡 Gibbs 律 \(\mu\) 和真实非线性转移 \(P_t\)。记 \(V=(n+1)M^2,\ \Theta(q,p)=(q,-p)\)，\(H=L^2(\mu;\mathbb C)\)。配对对两项均线性，
 \[
@@ -49,12 +49,44 @@
 \]
 [generator_read_vanishes](SlabHeat3D/GeneratorLimit.lean) 对固定 \(B>0,\nu,g\) 和任意趋于无穷的 \(n\) 给出复读数趋零。\(M\) 可任意取正整数，\(\epsilon\) 可变且最终非负，须最终满足上述测试条件及两项 \(Q\) 一致有界。没有用 \(Z''\) 或零端点假设。
 
-## 到分阶结论还差哪一步
+## 从真实生成元换回分阶作用
 
 [clock_replacement 和 replacement_vanishes](SlabHeat3D/ReadReplacement.lean) 对连续的 \(W\) 和差 \(E=Y-W\) 使用 (212) 第一式。若 \(E\) 有平方可积导数 \(E'\) 并满足逐段积分关系，则
 \[
  |\mathcal F(Y)-\mathcal F(W)|^2\le 2Q(E)+2B^2 Q(E').
 \]
-两项趋零即可传递上面的极限。对 (213)，取 \(Z=O_j\operatorname{Sym}K,\ W=LZ,\ Y=O_j\operatorname{Sym}\mathsf C_j K\)。[R20 (176)](../ROUND20_TRUE_ENDPOINT.md) 估计的是扣除升阶后的差。[能量张量证明](ENERGY_SLOT_TOWER.md)已识别升阶并给出其系数界。[真实分阶的 (176) 误差界](SlabHeat3D/FullGradeComparison.lean)已经验证，并已用于 [R20 (178) 及 R21 (184)](GROWING_CUMULANTS.md)。对这里的 (213)，仍要控制其指定测试的同点读取和时间导数，并把系数范数转到 \(Q\)。一般 \(H^1\) 系数还需延拓或直接的弱分部。(213) 的三条指定腿平均另需衰减。
+两项趋零即可传递上面的极限。对 (213)，取 \(Z=O_j\operatorname{Sym}K,\ W=LZ,\ Y=O_j\operatorname{Sym}\mathsf C_j K\)。[R20 (176)](../ROUND20_TRUE_ENDPOINT.md) 估计的是扣除升阶后的差。[能量张量证明](ENERGY_SLOT_TOWER.md)已识别升阶并给出其系数界。[真实分阶的 (176) 误差界](SlabHeat3D/FullGradeComparison.lean)已经验证，并已用于 [R20 (178) 及 R21 (184)](GROWING_CUMULANTS.md)。下面给出 (213) 第一式如何使用该估计。
 
 (221) 所需的两个精确零端点已在[真实分阶与有限层恒等式](GRADED_TOWER.md)中证明。该推导保留首层下降和末层上升。随阶增长的尾项、完整穿越结论及后续阶段仍须沿[证明图](PROOF_MAP.md)核对。⑥.7 累计漂移保持开放。
+
+## R24 同阶漂移配对趋零
+
+[原文 (213) 第一式](../ROUND24_DRESSED.md#L43-L51)用于第二式的平均差，以及 [(220) 前后的交换子](../ROUND24_DRESSED.md#L144-L157)。[极限定理](SlabHeat3D/Weak213Limit.lean#L24)处理所需的每个固定 $j=k+2$。系数可随板变化，也可未经对称化。假设 $B>0$，$n\epsilon^2\to\ell$，并对 $Y$ 和 $Y'$ 分别有
+$$
+ \int_0^B |Y(r)|_V^2\,dr\le R,\qquad
+ \int_0^B |Y'(r)|_V^2\,dr\le R,\qquad V=(n+1)M^2 .
+$$
+[时间条件](SlabHeat3D/Weak213Time.lean#L18)取连续代表、平方可积速度及每个子区间上的原函数等式。固定 $j$ 下，(219) 使用的阶乘范数只多一个固定因子 $j!$。
+
+**真实生成元和两个端点。** [三个实线性映射](SlabHeat3D/Weak213Maps.lean#L60)分别给出 $Z=O_j\operatorname{Sym}$、$W=LZ$、$A=Z\mathsf C_j$ 在 Gibbs 空间中的值。对 $Y(r)=Y(0)+\int_0^r Y'(t)\,dt$，把固定系数的分部公式用于 $[t,B]$，在 $t<r$ 上交换积分。[所得等式](SlabHeat3D/Weak213Parts.lean#L29)正是订正的 (212) 除以 $n$，
+$$
+ \mathcal F(WY)=\int_0^B[ZY'(r),P_{n(B-r)}\sigma]\,dr
+       -[ZY(B),\sigma]+[ZY(0),P_{nB}\sigma].
+$$
+[迹界](SlabHeat3D/Weak213Energy.lean#L47)和源收缩给出上文同一个 $3/(n+1)$ 平方界。它允许非零端点，无需 $Y''$。
+
+**换回同阶作用。** 在原预算
+$\epsilon\exp(C_\nu(j+3)^4)\le1/10$
+下，$C_\nu$ 取 `fullGradeExponent ν 1`，覆盖升阶输出 $j+2$。[(176) 加回升阶](SlabHeat3D/Weak213Static.lean#L60)使用同点两腿读取界、升阶系数界和真实分阶范数，得到
+$$
+ \|ZY\|_H/\sqrt V\le\sqrt{2j!}\,|Y|_V,\qquad
+ \|(A-W)Y\|_H/\sqrt V\le c_j(\epsilon)|Y|_V,\qquad
+ c_j(\epsilon)=O_{j,\nu}(\epsilon).
+$$
+同一线性映射作用于速度，故 $Q((A-W)Y)$ 与 $Q((A-W)Y')$ 都至多为 $c_j(\epsilon)^2R$。代入 (212) 第一式和上面的分部界，[原配对](SlabHeat3D/Weak213Bound.lean#L50)满足
+$$
+ |\mathcal F_j(\mathsf C_jY)|\le
+ \sqrt{\frac{3}{n+1}\left(Bb+2\frac{2b+2B^2b}{B}\right)}
+ +\sqrt{(2+2B^2)c_j(\epsilon)^2R},\qquad b=2j!R .
+$$
+沿原序列 $\epsilon\to0$，预算最终成立，两项均趋零。Lean 在能量根尚未满足小量条件的有限前段将读数延拓为零。该结论只在固定阶使用。仍须核对各次代入的系数界、(213) 第二式及后续增长阶估计。

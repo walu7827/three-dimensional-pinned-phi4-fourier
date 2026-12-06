@@ -12417,3 +12417,40 @@ example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
   physical_clock211 p a scale hd aspect hb g hg u j h
 
 end
+section
+open SlabHeat3D.EulerSum MeasureTheory Set Filter
+open scoped Interval Topology
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+-- The corrected (212) divided by n. Both boundary values remain.
+example {ν ε B : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+    {n M k : ℕ} [NeZero M] (hn : 0<n) (hb : 0≤B)
+    {x d : ℝ → ComplexSlots (SlabCoord (Site n M)) (k+2)} (h : Time213 B x d) :
+    let Z := gradeMap213 (M:=M) (k:=k) p a s
+    let P := unitRead (M:=M) p zero_le_one a hn B
+    slabRead ν 1 ε B (fun r => generatorMap213 p a s (x r)) =
+      (∫ r in (0:ℝ)..B,P r (Z (d r)))-(P B (Z (x B))-P 0 (Z (x 0))) :=
+  parts213 p a s hn hb h
+
+-- Expand the H¹ hypotheses and the sum over all legs in (213).
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B R : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) (hb : 0<B) {k : ℕ}
+    (x d : ∀ n,3*ε n<ν^4 → ℝ → ComplexSlots (SlabCoord (Site n (m n))) (k+2))
+    (h : ∀ᶠ n in atTop,∀ s,ContinuousOn (x n s) (Icc 0 B) ∧
+      MemLp (d n s) 2 (volume.restrict (Ioc 0 B)) ∧
+      (∀ u v,0≤u → u≤v → v≤B → (∫ r in u..v,d n s r)=x n s v-x n s u) ∧
+      (∫ t in (0:ℝ)..B,(cLength (x n s t)/Real.sqrt (slabVolume n (m n)))^2)≤R ∧
+      (∫ t in (0:ℝ)..B,(cLength (d n s t)/Real.sqrt (slabVolume n (m n)))^2)≤R) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let U := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      slabRead ν 1 (ε n) B (fun t => complexObservable p zero_le_one (a n) U
+        (fun v => ∑ i,driftLeg U i (x n s t) v)) else 0) atTop (𝓝 0) := by
+  apply weak_drift213 p a scale hb x d
+  filter_upwards [h] with n q s
+  obtain ⟨c,v,t,b,e⟩ := q s
+  exact ⟨⟨c,v,t⟩,b,e⟩
+
+end
