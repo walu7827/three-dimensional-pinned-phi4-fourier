@@ -166,4 +166,28 @@ $$
 $$
 这里 $T_{\rm ret}$ 保留系数 $6$ 和上限 $(2B+1)n$。由于 $E_k$ 减去下降，代入后返回项带正号。[独立命题检查](PhysicalStatementChecks.lean)展开原有限层和积分。
 
-第二式仍需将 (194) 用于同阶作用并处理 $6K_q-T_{\rm ret}$、端面带、交换子和周期替换。这里的结论只控制固定层的时间配对。逐时能量及导数和 (221) 增长末层另待证明。
+第二式的同阶作用见下节。这里的结论只控制固定层的时间配对。逐时能量及导数和 (221) 增长末层另待证明。
+
+## R24 同阶展开与开板配对
+
+[R24 §5 (220)](../ROUND24_DRESSED.md#L138-L157) 第二式先用 [R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L72) 消去真实同阶作用。[旧结论](SlabHeat3D/Slice194Result.lean#L30)的输入是原历史 $V_l$。这里复用同一分拆和矩阵估计，将其所需的输入界直接取自 (215)。
+
+1. 固定层和截止。由 (215) 在零延迟下有 $|X|_V\le C$、$\sqrt n\,p_e(X;0)\le C$，对 $X=Z_k,Z_k^\prime$ 都成立。[分离估计](SlabHeat3D/Same220Read.lean#L39)允许在指定腿先作用漂移，保留自由腿的平方和。用同一位移截断控制[跨槽多点块及求导切片](SlabHeat3D/Same220Multi.lean#L23)。
+2. [低次投影](SlabHeat3D/Same220Lower.lean#L52)在输入侧是 $o(\epsilon)$。代回原正交 Gram 和[梯度交叉项](SlabHeat3D/Same220Weak.lean#L25)，得 $o(\epsilon^2)$。一阶选腿项再乘 Gram 差也由分离性消去。全二点项中，求导腿不能带协方差修正，减去完整 Gram 后[留下](SlabHeat3D/Same220Mass.lean#L25) $-\sum_h(D_*C^T)_h$。把候选代回同一方程并用逆界，[得到 (194)](SlabHeat3D/Same220Diagonal.lean#L24)。对每个固定次数，尺寸起点对满足上述共同界的全部对称输入一致。
+3. [识别 (221) 的真实同阶投影](SlabHeat3D/Same220Project.lean#L38)。由 R23 的静态矩阵界，[用 $6K_q$ 替换质量项](SlabHeat3D/Same220Static.lean#L30)，保留外面的 $\epsilon^2$。在 Gibbs 空间把差写成时间无关的线性算子，按体积平方根归一，[对曲线和速度](SlabHeat3D/Same220Limit.lean#L21)同为 $o(\epsilon^2)$。由 (212)，[乘 $n$ 后原配对误差趋零](SlabHeat3D/Same220Error.lean#L20)。
+4. (218) 第三式消去一阶同阶配对。$E_k$ 中下降项前的负号使返回项变为正号。[逐点合并](SlabHeat3D/Same220Join.lean#L39)后，[实际配对](SlabHeat3D/Same220Physical.lean#L22)满足
+$$
+ \mathcal F_j(E_k)=n\epsilon^2\,
+ \mathcal F_j\big((P-6K_q+T_{\rm ret})_{[j]}Z_k\big)+o(1).
+$$
+这里的 $P$ 仍作用在开板上。$6K_q-T_{\rm ret}$ 恰是 R23 的局部矩阵取参数 $2B$，[独立命题检查](PhysicalStatementChecks.lean)展开原有限层和积分上限 $(2B+1)n$。结论对两族原输入、允许的历史和频率一致。
+
+**从开板到 (220) 第二式。** 由 (215) 和 (219)，[实际层与速度](SlabHeat3D/Same220Interior.lean#L23)在整个时间窗内满足共同的大小界和 $|\mathsf C_j X|_V\le C/\sqrt n$。故可把 R23 输入估计右端的辅助频率取零，实际输入的 $\eta$ 仍任意。
+
+5. [固定端面带](SlabHeat3D/Band204Limit.lean#L45)通过[短时比较](SlabHeat3D/Bulk205Transfer.lean#L40)用于每条腿。在 $X=Z_k,Z_k^\prime$ 上，分别替换 [多项式](SlabHeat3D/Poly211Transfer.lean#L23)、[局部矩阵](SlabHeat3D/Haar205Board.lean#L21)和[交换子的两个乘序](SlabHeat3D/Polar207Transfer.lean#L20)。第二项整体由 $6K_q-T_{\rm ret}$ 换到 $B_\infty$。没有在此分别断言两者的能量极限。
+6. 记 (207) 的交换乘子为 $Z$。[不同腿的作用对消](SlabHeat3D/Same220Comm.lean#L36)后，$Z_{[j]}\mathsf C_j X$ 由 (219) 在范数中趋零。对另一个乘序 $\mathsf C_j Z_{[j]}X$，把 (213) 用在 $Z_{[j]}Z_k$ 的[真实时间配对](SlabHeat3D/Same220Time.lean#L43)上。仅后者需要弱估计。
+7. 由周期乘子的统一界、(212) 和 $n\epsilon^2\to b$，[换回给定系数](SlabHeat3D/Same220Replace.lean#L56)。[完整第二式](SlabHeat3D/Same220Second.lean#L21)为
+$$
+ \mathcal F_j(E_k)=b\,\mathcal F_j((P_{\rm per}-D)_{[j]}Z_k)+o(1).
+$$
+独立命题检查展开实际有限层、裸周期漂移和 $D$ 的调用。该结论只用于 (221) 的固定层。逐时能量及导数尚需伴随漂移和极化实部的证明，增长末层另需可求和控制。
