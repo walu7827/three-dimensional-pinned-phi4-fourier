@@ -12454,3 +12454,49 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B R : ℝ} (p : 0<ν)
   exact ⟨⟨c,v,t⟩,b,e⟩
 
 end
+section
+open SlabHeat3D.EulerSum MeasureTheory Set Filter Finset
+open scoped Interval Topology
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "J" => fun n => SlabCoord (Site n (m n))
+variable {B : ℝ}
+variable {k : ℕ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+local notation "Iₙ" => fun n => Site n (m n)
+local notation "E" => fun n => (Iₙ n → ComplexSlots (J n) k)
+
+-- Expand the marked legs and the volume-normalized tail energies.
+include scale hd aspect in
+example (hb : 0<B) {L δ : ℝ} (lp : 0≤L) (hp : 0<δ) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,0<n ∧
+      ∀ (y : Iₙ n → Iₙ n) (c : Bool) (x d : ℝ → E n),Time213 B x d →
+        (∫ t in (0:ℝ)..B,(∑ i,cMass (x t i))/slabVolume n (m n))≤L →
+        (∫ t in (0:ℝ)..B,(∑ i,cMass (d t i))/slabVolume n (m n))≤L →
+        ‖slabRead ν 1 (ε n) B (fun r => complexObservable p zero_le_one (a n) (W n s)
+          (symSlots (∑ i,attachLeg (lagRow44 (W n s) false i) (attachLeg (lagRow44 (W n s) false i) (attachLeg (lagRow44 (W n s) c (y i)) (x r i))))))‖<δ := by
+  filter_upwards [marked_small213 (m:=m) (k:=k) p a scale hd aspect hb lp hp] with n q
+  obtain ⟨s,hn,u⟩ := q
+  refine ⟨s,hn,fun y c x d h r v => u y c x d ⟨h,?_,?_⟩⟩
+  · simpa only [tail_sq213] using r
+  · simpa only [tail_sq213] using v
+
+-- Both fresh reads and the original propagated third row after removing the spatial cutoffs.
+include scale hd aspect in
+example (hb : 0<B) {t : ℝ} (ht : 0≤t) (b c : Bool)
+    (x d : ∀ n,3*ε n<ν^4 → ℝ → E n) {L₀ : ℝ} (lp : 0≤L₀)
+    (h : ∀ᶠ n in atTop,∀ s,tails213 B L₀ (x n s) (d n s)) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let U := W n s
+      slabRead ν 1 (ε n) B (fun r => complexObservable p zero_le_one (a n) U
+        (symSlots (∑ j,∑ i,((freshMatrix192 U t b i j:ℂ)*freshMatrix192 U t c i j) •
+          attachLeg (lagRow44 U false j) (attachLeg (lagRow44 U false j)
+            (attachLeg (initialReading U t i) (x n s r i)))))) else 0) atTop (𝓝 0) :=
+  contact_limit213 p a scale hd aspect hb ht b c x d lp h
+
+end
