@@ -3478,3 +3478,46 @@ $$
 $$
 
 同一结论已接到截断后的四次 Wick 投影。尚需 [R14 (125)](../ROUND14_FOURTH_RETURN.md#L84-L119) 处理长外段的真实内部收缩，随后才能令 $L$ 增大并作频率合并。此次没有证明 (128) 或六阶返回的消去。
+
+## R14 长外段的两腿收缩
+
+对应 [R14 §4](../ROUND14_FOURTH_RETURN.md#L84-L117)，用于 (127) 和 (128)。令
+$T=Bn,\ \xi=\eta/n$，记 $X=\int_L^T e^{i\xi s}T_4(s)\,ds$，积分取 $(L,T]$。
+[物理张量](SlabHeat3D/Return44LongIntegral.lean)直接使用 (123) 全部有序项。
+当 $0\le L\le T$ 时，[四腿逆能量变换](SlabHeat3D/Return44LongProjection.lean)后恰为全时段四次投影系数减去 (124) 所用的截断系数。
+
+### 谐尾界与四种跨点收缩
+
+[两条边](SlabHeat3D/Return44DecayingLeg.lean)的标签互异，至多一条来自 $b$。对来自 $a$ 的那条，分别把动量读数和协方差列识别成 (83) 的原读数。因此[逐元积矩阵](SlabHeat3D/Return44EdgeDecay.lean)满足
+$\|C(s)\|_{\rm HS}/\sqrt V\le C_0(1+s)^{-14/13}$。
+另一条边只付行平方和。[两侧行堆叠](SlabHeat3D/Return44LongEstimate.lean)保留同一对 $i,l$。由此得到
+$\|X\|/\sqrt V\le b_L=13C_1(1+L)^{-1/13}$。
+长外段的**谐**投影均方至多 $4!((1+1/\nu)^4 b_L)^2$。
+
+[二点差](SlabHeat3D/Return44TrueGap.lean)直接取真实 Gibbs 二点矩减谐参考二点矩。由 (84) 的分块算子界，$\Delta_{q_l,\cdot}$ 的行长至多 $C_\nu\epsilon^2$。[四种跨点选择](SlabHeat3D/Return44CrossTrace.lean)分别从前两槽和后两槽各取一条。收缩使 $C_{il}$ 逐元乘上 $\sum_b\Delta_{q_l b}y_i(b)$ 或同式的 $z_i$。未收缩的两行只付算子范数。相位模为一，故每种配对都满足
+$$
+  V^{-1/2}\|X:_{\rm cross}\Delta\|_{\rm HS}\le b_L C_\nu\epsilon^2 .
+$$
+[原输入的算子界](SlabHeat3D/Return44LongRows.lean)直接用于[端面和镜像奇体内两式](SlabHeat3D/Return44CrossLimit.lean)。尺寸门槛与常数均不依赖 $\eta,L$。固定任意实数 $\eta$ 和 $L\ge0$。沿原序列 $\epsilon\to0$，上述四式趋零。
+
+### 两种同点项与分部
+
+[交换标签](SlabHeat3D/Return44Exchange.lean)时保留有序余腿。记
+$E(v,w)=p(v)h(w)+h(v)p(w)$，积均为逐元积。原式 (123) 的十二项及外因子 3 合为两组，每组系数为 9。第一组用 $E(a,a)$，余腿是 $a,b$。第二组用 $E(a,b)$，余腿是 $a,a$。两组均保留 $e_l,e_l$。
+
+[同点收缩](SlabHeat3D/Return44SameTrace.lean)直接保留 $\Delta$，相当于把原文的 $\epsilon^2$ 放回 $H_*$。故收缩 $e_l,e_l$ 时，余腿 $y_i,z_i$ 前是 $\sum_l\Delta_{q_l q_l}E_{il}(v,w)$。收缩 $y_i,z_i$ 时，余下位置对角的系数为 $\sum_i t_i E_{il}$，其中 $t_i=y_i\Delta z_i^T$。
+由[两种行共同满足的导数式](SlabHeat3D/Return44EdgeDerivative.lean) $h'=-p$，
+$E_{il}=-(h_{il}(v)h_{il}(w))'$，得到 [(126)](SlabHeat3D/Return44SameRate.lean)。
+
+记 $P_l(D)=\sum_i(y_i D z_i^T)h_{il}(v)h_{il}(w)$。
+[漂移项](SlabHeat3D/Return44InnerDrift.lean)中 $C_{\rm ph}$ 由能量漂移变回物理坐标。
+[代回长外段](SlabHeat3D/Return44Parts.lean)后，第二类每组在 $L\le T$ 时都精确等于
+$$
+ e^{i\xi L}P_l(\Delta)(L)-e^{i\xi T}P_l(\Delta)(T)
+ +i\xi\int_L^T e^{i\xi s}P_l(\Delta)(s)\,ds
+ +\int_L^T e^{i\xi s}P_l(C_{\rm ph}\Delta+\Delta C_{\rm ph}^T)(s)\,ds .
+$$
+
+**接下来的原文依赖。** [R10 (84)](../ROUND10_LONG_STATIC.md#L41-L51) 的位置分部已有 [force_gap_ward](SlabHeat3D/ForceStaticDifference.lean)。用它还需要 [R11 (95)](../ROUND11_TWO_TIMES.md#L147-L155) 的带号首项和算子余项。纸面由 $T_n=-6G^{\circ3}G+O_{\rm op}(\epsilon)$ 得 $H_{*,qq}=-GT_n=6GG^{\circ3}G+O_{\rm op}(\epsilon)$。上述有界性证明没有验证这个展开。两类对角都需要 [R11 (93)–(96)](../ROUND11_TWO_TIMES.md#L136-L168) 的反向波包论证，须允许任意有界对角权。
+
+还须证明前面端点及相位项的 $O(\epsilon^2(1+|\xi|T))$ 均方根界，并证明归一化位置块 $H_*=\Delta/\epsilon^2$ 的实偶体内符号及相应的极化交换。另须逐时界用于频率支配。只有完成这些步骤并按 (103) 处理真实均方后，才能主张 (127)。

@@ -218,3 +218,4 @@ import SlabHeat3D.Return44Projection
 import SlabHeat3D.Return44Inputs
 import SlabHeat3D.Return44FixedWindow
 import SlabHeat3D.Return44BoundedInterval
+import SlabHeat3D.Return44Parts
