@@ -99,4 +99,40 @@
  -n\epsilon\mathcal F(O_{j_m+2}\mathsf R_{j_m}X_m).
 \end{aligned}
 \]
-这包括单层和零耦合。最后仍须构造论文指定的同阶算子和输入，证明 (173)、(175)–(176) 所需的真实估计，以及 (215)、(220) 和增长阶尾。没有据此推出穿越极限或微观直流结论。⑥.7 累计漂移保持开放。
+这包括单层和零耦合。指定同阶算子和输入的代入见下节。(215)、(220) 和此处的增长阶尾仍待证。没有据此推出穿越极限或微观直流结论。⑥.7 累计漂移保持开放。
+
+## R24 辅助传播与有限层代入
+
+### 从原输入开始
+
+按 [R24 §1](../ROUND24_DRESSED.md#L17-L28)，原层 $\ell\ge1$。Lean 用 $l=\ell-1$，新层 $i$ 的次数为 $2(l+i)+4=j_\ell+2i$。在 [start214](SlabHeat3D/Tower214Seed.lean#L23) 中只沿次数相等搬运原系数，乘上时钟后得到完全相同的 Gibbs 观测量。输入允许 (211) 的两种末段权，可选作用输入多项式 $P_0$ 的逐腿和。[种子对称性](SlabHeat3D/Tower214Seed.lean#L51)覆盖这四种组合，初始二次系数可取原文任一种。
+
+按 [R24 §3](../ROUND24_DRESSED.md#L54-L74) [独立选择传播多项式](SlabHeat3D/Tower214Product.lean#L47)。同一对实多项式给出所有裸周期板上至多 $\delta$ 的算子误差。开板范数界可依赖所选多项式。由 Hartree 解的横向平移不变性和非负平方根唯一性，平移保持能量根。两面摩擦只依赖纵坐标，所以[两个横向余弦平移](SlabHeat3D/Tower214Shift.lean#L61)都与 $C^T$ 对易。按多项式结构归纳后，[开板上严格成立](SlabHeat3D/Tower214Product.lean#L38)
+$$
+ A=C^T+\epsilon^2P,\qquad e^{tA}=U(t)e^{\epsilon^2tP}.
+$$
+推导没有使用开板 $P$ 的耗散性。
+
+### 三角方程和导数
+
+[同阶算子](SlabHeat3D/Tower214System.lean#L20)为 $D_i=nA_{[j(i)]}-s_i I$，方括号对全部腿相加。$i\le K$ 时 $s_i=0$，其后为 $j(i)\exp(2(7/5)^{i-K-1})$。以 $gH$ 起步，后继驱动为 $n\epsilon\mathsf R Z_i$，真实升阶仍用原能量根的逆。每个有限前缀由零初值卷积给出。[首层和后继方程](SlabHeat3D/Tower214System.lean#L63)保留原系数。由[置换对称性](SlabHeat3D/Tower214Symmetry.lean#L42)，解始终是对称系数。
+
+对 $g\in C_c^\infty(0,B)$，所有阶时间导数在零点消失。先用反向指数恢复零初值解，再对卷积求导。驱动在零点为零使导数仍有零初值。[沿升阶递推](SlabHeat3D/Tower214Time.lean#L50)得到对每个 $m$，
+$$
+ \partial_r^m Z_i[g]=Z_i[\partial_r^m g].
+$$
+[负半轴上解恒为零](SlabHeat3D/Tower214Micro.lean#L49)，对各阶导数同样适用。这给 (218) 所用的补零。时间平移误差还需统一的导数界。
+
+### 微观时间和有限层配对
+
+[逐腿乘积求导](SlabHeat3D/Tower214Tensor.lean#L42)识别方括号生成元，再把[阻尼和时间换元](SlabHeat3D/Tower214Flow.lean#L17)代入卷积。首层保留 $1/n$。后继层该因子与 $n\epsilon$ 中的 $n$ 抵消，得到 [R24 (216)](SlabHeat3D/Tower214Product.lean#L59)
+$$
+ Z_{i+1}(r)=\epsilon\int_0^{nr}e^{-s_{i+1}t/n}
+ (U(t)e^{\epsilon^2tP})^{\otimes j(i+1)}
+ \mathsf R_{j(i)} Z_i(r-t/n)\,dt .
+$$
+乘积分解只在各次升阶之间使用，保留每次升阶的位置。
+
+将这些系数代入[真实有限层恒等式](SlabHeat3D/Tower214Physical.lean#L24)，等式中的源项正是 (211) 换权后的 $\mathcal F_{j_\ell}(gH)$。任意有限末层 $m$ 都保留首层下降、全部同阶与相邻下降、阻尼和末层升阶，末层没有来自下一层的下降。见 [R24 (221)](../ROUND24_DRESSED.md#L160-L174)。
+
+**仍待验证。** (215) 所需的局部矩阵、三腿时间平方界和两腿读取，(217)–(220) 的加强估计及实际代入，随尺寸选定末层后的误差与求和极限仍缺。有限层等式本身没有给出 (211) 的消失。
