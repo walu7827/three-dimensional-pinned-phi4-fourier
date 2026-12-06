@@ -11280,3 +11280,96 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   r22_195 p a scale hd aspect g hg ha d hB β l j
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+local notation "R₀" => fun n => growingWindows B n
+local notation "w" => fun n η => paperWeights (R₀ n) (fun _ => 1) (η/n)
+
+
+example : Local194 (m:=m) (ν:=ν) (ε:=ε) (fun _ _ => 1) := identity194
+
+example : Local194 (fun n s => shortChart (W n s)) ∧
+    Local194 (fun n s => shortChart (W n s)⁻¹) ∧
+    Local194 (fun n s => (energyDriftMatrix (W n s))ᵀ) :=
+  ⟨chart194 p a,inverse194 p a,drift194 p a⟩
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+      ∀ h : Fin (layerPred j+3),∀ e : MarkLayout (layerPred j+3) (layerPred j+1),
+      ∀ z : RelativeStep,∀ c : Fin 2 → Bool,
+        let V := W n s
+        let x := halfSlots (F n V β l η)
+        let K := ((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerY V (R₀ n) (w n η) x (j+1)
+        let read := fun X => cLength (offset193 z V 0 e c X)/Real.sqrt (slabVolume n (m n))
+        read K≤t*b η ∧ read (driftLeg (k:=layerPred j+2) V h K)≤t*b η := by
+  obtain ⟨b,ib,bp,h⟩ := offsets194 p a scale hd aspect g hg ha d hB β l j _ (drift194 p a)
+  refine ⟨b,ib,bp,?_⟩
+  intro t ht
+  filter_upwards [h t ht] with n z
+  obtain ⟨s,u⟩ := z
+  refine ⟨s,?_⟩
+  intro η i e y c
+  simpa only [slabV195,leg194,driftLeg,Matrix.transpose_apply] using u η i e y c
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let V := W n s
+      let T := symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3)
+      ∃ (O : T →ₗ[ℂ] (Phase n (m n) → ℂ)) (E : T ≃ₗ[ℂ] T) (Q : T →ₗ[ℂ] T),
+        DiagonalGradeEstimate V ν 1 (ε n) (radius195 ν 1 (layerPred j)) O E Q ∧
+        ∀ η : ℝ,∃ Z : T,
+          let x := halfSlots (F n V β l η)
+          let K := ((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerY V (R₀ n) (w n η) x (j+1)
+          Z.val=(fun y => ∑ q : LegPair (layerPred j+3),twoLegAction V⁻¹ q
+            (fun z => ∑ h ∈ q.val,driftLeg V h K z) y) ∧
+          layerSize Z.val≤t*b η ∧
+          cLength ((3*(ε n:ℂ)) • ((E Z).val-Z.val))/Real.sqrt (slabVolume n (m n))≤
+            ε n^2*(t*b η) :=
+  gram_product194 p a scale hd aspect g hg ha d hB β l j
+
+open Classical
+variable {n M k l : ℕ} [NeZero M]
+local notation "J" => SlabCoord (Site n M)
+
+example (le : k≤l) (q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l)))
+    (h : q ∈ crossingPartitions (leftLabels (Fin k) (Fin l)) Finset.univ) :
+    (¬∃ b ∈ q.parts,∃ i j : Fin l,i≠j ∧ Sum.inr i ∈ b ∧ Sum.inr j ∈ b) ↔
+      k=l ∧ ∀ b ∈ q.parts,b.card=2 :=
+  blocks194 h le
+
+include p in
+example {e : ℝ} (he : 0≤e) (hs : 3*e<ν^4) (le : k≤l) (x : Fin k → J) (y : Fin l → J) :
+    let μ := gibbs n M ν 1 e
+    let S := crossingPartitions (leftLabels (Fin k) (Fin l)) Finset.univ
+    let f := fun q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l)) =>
+      ∏ b ∈ q.parts,jointCumulant μ (fun i z => energyChart 1 z (Sum.elim x y i)) b
+    (∫ z,rawAppell μ x z*rawAppell μ y z ∂μ)=
+      (if k=l then ∑ q ∈ S with (∀ b ∈ q.parts,b.card=2),f q else 0)+
+      ∑ q ∈ S with twoInputs194 q,f q :=
+  split194 p he hs le x y
+
+end
