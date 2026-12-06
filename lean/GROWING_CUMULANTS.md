@@ -3884,3 +3884,17 @@ $$
  \le C'\epsilon^2 .
 $$
 常数对允许的板、有统一算子界的输入、$0\le L\le T\le Bn$ 及实频率一致。取 $T=Bn$，[带权极限](SlabHeat3D/Cross148Limit.lean)接到[原组合输入](SlabHeat3D/Quartic148Total.lean)。每个固定列表上，乘 $\epsilon^2(n+1)$ 后真实源积分仍趋零。[中窗定理](SlabHeat3D/Cross148Middle.lean#L89)取 $L=0$，保留六阶时间积分，先取尺寸上极限再撤去列表。低次频率积分还含 $K_{ii}$ 的真实四次读数和同点二次读数，保留其带号和。
+
+## R17 两条 i 腿的四次收缩
+
+**调用位置。** [R17 §2 第三种收缩](../ROUND17_RIGHT_SOURCE.md#L44-L45)服务于[真实右槽 (154)](../ROUND17_RIGHT_SOURCE.md#L105-L120)。本轮在 (119) 中消去这一项，保持原测试、源和极限次序。
+
+**行矩阵。** [按原标签求和](SlabHeat3D/Inner148Integral.lean#L32)把 (148) 中这部分系数精确写成
+$$
+ K_{ii}=\sum_l e_l^{\otimes3}\otimes Y_l .
+$$
+这里 $e_l$ 是能量坐标中的物理位置行。对每种选腿，[逐时矩阵](SlabHeat3D/Inner148Point.lean)依次乘转置的动量边、两行与 $\Delta$ 配对所得的对角矩阵、余下的传播行。输入矩阵有统一算子界时，[逐时界](SlabHeat3D/Inner148Frame.lean)为 $C\epsilon^2$，因此[积分界](SlabHeat3D/Inner148Mirror.lean#L22)为 $C(T-L)\epsilon^2$。在 $0\le L\le T=Bn$ 和 $n\epsilon^2$ 有界时得到统一常数。原输入的镜像奇性与协方差差的镜像不变性给出[整行的镜像奇性](SlabHeat3D/Inner148Mirror.lean#L52)。
+
+**换回谐 Wick。** [分拆](SlabHeat3D/Inner148Change.lean#L53)保留全内收缩产生的常数，配对真实源后该常数精确为零。余下是每种选腿各收缩一对 $\Delta$ 的真实二次项。[读取行矩阵](SlabHeat3D/Inner148TraceSize.lean)控制归一化系数，再用已有的累积量 Gram 界和真实源估计，得到[配对误差](SlabHeat3D/Inner148Error.lean#L30)至多 $C\epsilon^2$，对频率一致。
+
+**原权与极限次序。** [谐四次式](SlabHeat3D/Inner148Harmonic.lean#L12)有三条同点位置腿。对真实源用 (120) 作一致支配，用 (121) 得到[逐频率界](SlabHeat3D/Inner148Bound.lean#L13)。在 $\xi=\eta/n$ 时先固定 $r\ge1$ 取尺寸极限，再令 $r\to\infty$。[带权积分](SlabHeat3D/Inner148Limit.lean#L20)分别用于端面和波包，按线性接回[原组合输入](SlabHeat3D/Inner148Total.lean#L90)。乘 $\epsilon^2(n+1)$ 后每个固定列表上的积分仍趋零。[中窗定理](SlabHeat3D/Inner148Middle.lean#L86)取 $L=0$，先取尺寸上极限再撤去列表。三类四次修正至此全部消去。仍须按 (152) 处理同点二次项，保留六阶时间积分。

@@ -10222,3 +10222,80 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
   obtain ⟨β,h,_,t⟩ := r17_middle_inner_same p a scale hd aspect g hg hl ha d hB
   exact ⟨β,h,t⟩
 end
+
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R17 §2, contract two i legs, retain the original row and its reflection sign. -/
+section
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "G" => gibbs n M ν 1 ε
+
+example (A : Matrix J J ℂ) {d L T : ℝ} (k : 0≤d) (h : PairBound A d) (o : ReturnInput A)
+    (l : 0≤L) (u : L≤T) (ξ : ℝ) :
+    let D := diff148 V G (referenceGibbs V)
+    let Y := innerMatrix148 V D A L T ξ
+    quarticClass148 D (raw148 V A L T ξ) 2=triple148 V Y ∧
+      ReturnFrame Y ((T-L)*(innerCost148 ν d*ε^2)) ∧
+      ∀ i b,Y (mirrorSite i) (packetMirror b)= -Y i b :=
+  ⟨innerClass148 _ _ _ _ _ _,innerMatrix148_frame p a s k h l u ξ,
+    innerMatrix148_mirror p a s o L T ξ⟩
+
+example (hn : 0<n) {B K : ℝ} (hb : 0≤B) (k : 0≤K)
+    (Y : Site n M → J → ℂ) (h : ReturnFrame Y K) (ξ : ℝ) :
+    ‖sourceRead ν 1 ε (B*n) ξ (energyAppellTensor V G (triple148 V Y))-
+      sourceRead ν 1 ε (B*n) ξ (energyAppellTensor V (referenceGibbs V) (triple148 V Y))‖≤
+      innerError148 ν B K*ε^2 :=
+  innerRead148_error p a s hn hb k h ξ
+end
+
+example {ν B R d D : ℝ} (p : 0<ν) (hb : 0<B) (hd : 0≤R) (k : 0≤d) (m : 0≤D) :
+    ∃ E C : ℝ,0<E ∧ 0≤C ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (a : 0≤ε),ε≤E →
+      ∀ (s : 3*ε<ν^4),0<n → (n:ℝ)≤R*M → (n:ℝ)*ε^2≤D →
+      ∀ A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ, ReturnInput A → PairBound A d →
+      ∀ L ξ,0≤L → L≤B*n →
+        let V := hartreeEnergyRoot n M p zero_le_one a s
+        let z := quarticRead148 2 V ν ε L (B*n) ξ A
+        ‖z‖≤C ∧ ∀ r,1≤r → r≤B*n → ‖z‖≤C*rate42 n ε ξ r :=
+  r17_inner148 p hb hd k m
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+include scale hd aspect hg
+
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
+    let q := boardQuartic148 (m:=m) p a 2 L B (fun n V η =>
+      totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
+    (∀ᶠ n in atTop,Integrable (q n)) ∧
+      Tendsto (fun n => (ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q n η)) atTop (𝓝 0) := by
+  have v := r17_inner_total (m:=m) p a scale lo hi hd aspect g hg ha d hB β l
+  exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      Tendsto (fun j => limsup (fun n =>
+        if s : 3*ε n<ν^4 then
+          let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+          let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+            (prescribedLists p ℓ α δ B j)
+          ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap V ν (ε n))-
+            prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+              ((∫ t in Icc 0 (B*n),time148 p (a n) s (B*n) A t)+
+                ∫ η,sourceRead ν 1 (ε n) (B*n) (η/n) (wick152 V (same152 V
+                  (gibbs n (m n) ν 1 (ε n)) (Matrix.of (A η)) 0 (B*n) (η/n))))‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,h,_,t⟩ := r17_middle_same_only p a scale hd aspect g hg hl ha d hB
+  exact ⟨β,h,t⟩
+end
