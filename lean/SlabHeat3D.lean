@@ -233,3 +233,4 @@ import SlabHeat3D.MeanPhysical
 import SlabHeat3D.Parts152Physical
 import SlabHeat3D.Cut148Source
 import SlabHeat3D.Double148Middle
+import SlabHeat3D.Four148Middle

@@ -3824,3 +3824,26 @@ $$
 **真实源及原极限。** [源配对](SlabHeat3D/Double148Read.lean)只再乘 $\sqrt{T/(n+1)}$。在 $T=Bn$ 下，$n\epsilon^4=(n\epsilon^2)\epsilon^2\to0$。[可测性](SlabHeat3D/Double148Frequency.lean)与[频率支配](SlabHeat3D/Double148Limit.lean)允许按原权积分。[线性](SlabHeat3D/Double148Linear.lean)来自 (130) 中恰有一条行依赖输入，所以[端面和波包](SlabHeat3D/Double148Inputs.lean)可逐个带回原权。[组合输入定理](SlabHeat3D/Double148Total.lean)保留 $n/(n+1)$。每个固定列表的双 $\Delta$ 读数最终可积且积分趋零，允许 $L=L_n$ 随板移动。再乘 (119) 的 $\epsilon^2(n+1)$ 仍趋零。
 
 [逐板等式](SlabHeat3D/Double148Remove.lean)在原零下限把剩余频率项明确写为四次项、同点项和另两类四点项。去掉双 $\Delta$ 只改变一个趋零的带号积分，因而[不改变固定列表的尺寸上极限](SlabHeat3D/Double148Transfer.lean)。[中窗定理](SlabHeat3D/Double148Middle.lean)随后才撤去测试列表。这里已消去 (154) 中的一个完整来源。完整 (152) 还需 $C_2,C_3$ 的界，(153) 的谐源配对和 (154) 的其余真实源配对仍待证。
+
+## R17 两类混合四点收缩
+
+[R17 §3](../ROUND17_RIGHT_SOURCE.md#L47-L54)按 (130) 中被四点累积量读取的 $i$ 腿数 $r$ 分类。这里处理 $r=2,3$。$r=1$ 另用 (149)–(152) 的同点分部。记 $V=(n+1)M^2$。保持 $n\le RM$、$0\le L\le T\le Bn$、输入算子范数至多 $D$。固定 $\nu>0,B,R,D$ 后，原位置衰减给统一的小耦合范围。下列常数与尺寸、截段和实频率无关。
+
+**先固定相对位移。** [标签分拆](SlabHeat3D/Four148Labels.lean)把保留的两条腿和收缩的四条腿分别按原序排列。[两类位置](SlabHeat3D/Four148Shape.lean)均可用首条 $q_l$ 作中心。[四腿换回物理坐标](SlabHeat3D/Four148Chart.lean)后，该腿给位置指标的精确选择。其余三腿保留各自的位置或动量分量。对每组分量 $b$，以 $W_b(d,l)$ 记相对位移 $d$ 的四点块。[谐端为零](SlabHeat3D/Four148Weight.lean)，所以 R21 §2 已证的累积量差界给
+$$
+ \sum_d\sup_l |W_b(d,l)|\le \epsilon C_\nu .
+$$
+[位移展开](SlabHeat3D/Four148Offsets.lean)在板外取零。坐标重合时仍按原标签求和。[原系数等式](SlabHeat3D/Four148Collect.lean)和[固定偏移的矩阵](SlabHeat3D/Four148Board.lean)将此展开接回未经平均的 (130)。撤去对称平均只在此前已证的完整多项式求值处使用。
+
+**两类矩阵。** [物理位置列](SlabHeat3D/Four148Decay.lean)由刚度乘位置协方差列恢复，使用真实边界行和界。普通传播行的两个分量都受 $C d(t)$ 控制，其中 $d(t)=(1+t)^{-14/13}$。[偏移保持算子界](SlabHeat3D/Four148Shift.lean)。最后两条收缩腿都来自 $i$，标签不同，至多一条携带输入 Hessian。取其中一条普通行的最大元界，对其余两条边在两个方向各用平方和界。这给出原文三条边逐元积的算子界。
+
+- $r=3$ 时三条边都是偏移后的传播行，与 $p(v)$ 读对角，余下两条 $q_l$。
+- $r=2$ 时三条边包括 $p(v)$，另一条被读取的 $q_l$ 只给至多一的选择因子。按 $l$ 求行平方和后再接两条自由行。
+
+[接回自由行](SlabHeat3D/Four148Attach.lean)时只出现一次 $\sqrt V$，由[原 HS 归一化](SlabHeat3D/Four148Norm.lean)消去。[固定偏移估计](SlabHeat3D/Four148Estimate.lean)按[所有标签和偏移求和](SlabHeat3D/Four148Sum.lean)后，逐时界为 $C\epsilon d(t)$。取范数后积分，$\int_0^\infty d(t)\,dt=13$。由[两类积分系数和真实 Gibbs 界](SlabHeat3D/Four148Bound.lean)，对 $r=2,3$ 分别有
+$$
+ V^{-1/2}\|K_{2,r}\|_{\rm HS}\le C\epsilon,\qquad
+ \left(V^{-1}\mathbb E_\mu|\mathcal A_2(K_{2,r})|^2\right)^{1/2}\le C'\epsilon .
+$$
+
+**代回 (119)。** [真实源配对](SlabHeat3D/Four148Read.lean)至多再付 $\sqrt{T/(n+1)}$。对 $T=Bn$，[逐频率控制](SlabHeat3D/Four148Limit.lean)与[原组合输入](SlabHeat3D/Four148Total.lean)给出每个固定列表上两类积分各自趋零，允许频率无关的移动下限。乘原前因子 $\epsilon^2(n+1)$ 后仍趋零。[零下限的中窗定理](SlabHeat3D/Four148Middle.lean)保留真实六阶时间积分，仅把低次频率积分缩到完整四次修正与同点二次项的带号和。先保持每个固定列表的尺寸上极限，再撤去列表。剩余两项仍须按 R17 §§2、4 处理。
