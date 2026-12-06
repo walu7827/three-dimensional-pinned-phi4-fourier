@@ -3290,3 +3290,46 @@ $$
 下一步在[原算子](SlabHeat3D/HartreePerturbation.lean#L19-L22)中保留符号。若一项的未配行为 $v_i$，尚须把
 $B=-\sum_l :q_l^3:_H\,\partial_{p_l}$
 代入图和。对每个被微分的标号 $i$，边系数应为 $v_i(p_l)$。若新增位置腿与原剩余标号 $j$ 收缩，另得 $(v_j\Sigma P_q^T)_l$。同一个位置出现多次仍须区分标号。[逐标号方向导数](SlabHeat3D/AppellDirection.lean#L49)允许保留这一求和。[能量坐标的插入公式](SlabHeat3D/HarmonicCreation.lean#L28)中配对核是单位阵，回到物理坐标时须恢复 $\Sigma$，并消去三条新增腿内部的配对。这里列出的是尚待接合的公式。
+
+## R14 力项与完整的 (120)
+
+[原文第一节](../ROUND14_FOURTH_RETURN.md#L30-L39)的剩余项是未乘 $\epsilon$ 的 $B P_t^H Z$。现在 [r14_120](SlabHeat3D/FourthReturnBounds.lean) 同时给出两项的真实 $L^2$ 可积性和
+
+$$
+ \|P_t^H Z\|_*+\|B P_t^H Z\|_*\le C,\qquad
+ V^{-1}\left|\operatorname{Cov}_\mu(P_t^H Z,P_{t'}^H Z)
+ -\operatorname{Cov}_H(P_t^H Z,P_{t'}^H Z)\right|\le C\epsilon .
+$$
+
+固定有限和的各图可有不同次数。常数只依赖固定指标、$\nu>0$ 和共同输入界 $L\ge1$，适用于任意板、$0\le\epsilon$ 且 $3\epsilon<\nu^4$、任意 $t,t'\ge0$ 和满足原图条件的系数。第一式只需总和镜像奇。第二式对不同输入及无奇性情形仍有[上轮的两输入估计](SlabHeat3D/WickSumBounds.lean)，第一槽取复共轭。
+
+**动量微分。** 取 $F=P_t^H Z$。谐传播已吸收到各未配行。由[原算子](SlabHeat3D/HartreePerturbation.lean#L19-L22)，
+
+$$
+ -BF=\sum_l (q_l^3-3c_lq_l)\,\partial_{p_l} F,\qquad c_l=\Sigma_{q_l q_l}.
+$$
+
+[逐标号求导](SlabHeat3D/LabelledRemoval.lean)允许同一坐标重复出现。移走第 $r$ 条腿时保留余腿各自的行，动量列 $v_r(p_l)$ 成为连到新顶点 $l$ 的边。[固定顶点标签的等式](SlabHeat3D/ForceAtoms.lean)先对原坐标求和，再将 $l$ 纳入顶点求和。零次输入的导数为零。
+
+**三条位置腿的谐 Wick 乘积。** 写 $D_l$ 为沿 $\Sigma P_q^T e_l$ 的方向导数，$A_l=q_l-D_l$。由谐分部和带标号归一化，[物理坐标插入式](SlabHeat3D/PhysicalInsertion.lean)表明 $A_l$ 在原 Wick 张量中[添一条未配位置腿](SlabHeat3D/LabelledPosition.lean)。$D_l$ 则移去一个旧标号 $j$，添边 $(v_j\Sigma P_q^T)_l$。由 $D_l A_l=A_lD_l+c_l$ 与原自洽方差，[三次乘积](SlabHeat3D/NormalCubic.lean)正好是
+
+$$
+ q_l^3-3c_lq_l=A_l^3+3A_l^2D_l+3A_lD_l^2+D_l^3 .
+$$
+
+右侧各项先收缩，再添未配腿。内部配对由 $3c_lq_l$ 消去。[逐项展开](SlabHeat3D/ForceBranches.lean)中每次收缩都对剩余标号求和，故同坐标的不同标号也保留全部重数。[原力等式](SlabHeat3D/ForceExpansion.lean)保留负号。
+
+**图条件和尺寸一致性。** 在[图的度数](SlabHeat3D/ForceGraphs.lean)中先将待处理的位置腿都记在新顶点。该点起初有一条微分边和三条待处理腿。每次收缩将两端各一条腿替成一条边，未配时直接保留位置腿，因而最终各点偶度。动量微分边始终在，三条全收缩时新顶点仍与原图相连。[边矩阵界](SlabHeat3D/ForceGraphBounds.lean)使用原动量列、位置单位行及谐二点矩阵的整块算子界。
+
+[固定有限和](SlabHeat3D/FixedGraphSums.lean)将图的指标与界放在变化参数之外。[按剩余腿展开](SlabHeat3D/ExpandedBranches.lean)与[实际传播](SlabHeat3D/PropagatedForce.lean)证明原输入满足这一表示。所有随板变化的站点求和均留在图内。[中心化估计](SlabHeat3D/ExpandedPower.lean)保留所有交叉项，常数项自动消失，最后只用总和的镜像奇性消去真实均值。由此得到第一式的力项界。[独立命题检查](PhysicalStatementChecks.lean)展开实际浴平均、力的符号和重数、三条全收缩后微分边的端点与列，以及两个平方根内各自唯一的体积因子。
+
+**下一次调用。** [R14 (121)](../ROUND14_FOURTH_RETURN.md#L41-L57) 需在 $1\le R\le T$ 时将真实源配对中的测试换成短时谐平均，误差为 $O(R(\epsilon+N^{-1/2}+|\xi|))$。均方比较还要对两段时间积分。谐均方的 $O(1/R)$ 需要按原顺序连接余腿，并在平稳谐路径的未对称张量中保留三条指定腿。上述步骤和 [R14 第三节](../ROUND14_FOURTH_RETURN.md#L59-L82) 对具体输入的应用仍待验证。
+
+接 (121) 第一段时可复用[真实源分部式](SlabHeat3D/SourceReadTime.lean#L75)、[源配对范数界](SlabHeat3D/OscillatorySource.lean#L51)和[端点源二次矩](SlabHeat3D/SourcePower.lean#L33-L46)。写 $F_t=P_t^H Z$。分部式保留 $T$ 与零时两个端点及 $-i\xi$ 项。结合 $L_H=L-\epsilon B$，待接的逐时界为
+
+$$
+ |[L_H F_t,S_\eta]|\le C\left(\frac{2}{\sqrt{n+1}}+
+ (|\xi|+\epsilon)\sqrt{\frac{T}{n+1}}\right).
+$$
+
+其中 $n+1$ 来自原板体积除以端面面积。还要验证在真实源配对下对谐传播时间求导和积分的交换，再代入 $T=Bn$。这里的 $B$ 在 $T=Bn$ 中表示固定时间窗参数，在 $L_H=L-\epsilon B$ 中表示力算子。

@@ -8528,3 +8528,74 @@ example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 
   obtain ⟨m,b⟩ := sum_transition_power hν he hs a X ht hx x odd
   exact ⟨m,Real.sqrt_le_sqrt b,sum_force_odd hν he hs a X ht odd⟩
 end
+
+section
+open SlabHeat3D.EulerSum Finset
+open scoped ComplexConjugate Matrix
+set_option maxHeartbeats 2800000
+set_option backward.isDefEq.respectTransparency false
+
+-- After all three contractions the original momentum edge still
+-- joins its old vertex to the new site, even if the degree is zero.
+example {n M k : ℕ} [NeZero M] {V E : Type*}
+    [Fintype V] [DecidableEq V] [Fintype E]
+    {ν ε L : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (X : WickDiagram n M (Fin (k+4)) V E)
+    (r : Fin (k+4)) (j : Fin (k+3)) (b : Fin (k+2)) (d : Fin (k+1))
+    (ok : X.admissible) (bd : X.Bounded L) :
+    let U := hartreeEnergyRoot n M hν zero_le_one he hs
+    let Y := (((X.attachForce r).link j none U).link b none U).link d none U
+    let e := some (some (some (none : Option E)))
+    Y.a e=some (X.r r) ∧ Y.d e=none ∧
+    (∀ i l,Y.matrix e i l=X.row r i (.inr l)) ∧
+    Y.admissible ∧ Y.Bounded (linkCost ν (linkCost ν (linkCost ν L))) := by
+  intro U Y e
+  have t := (X.pending_force r ok)
+  have u := WickDiagram.pending_link _ j none U (m:=2) t
+  have v := WickDiagram.pending_link _ b none U (m:=1) u
+  have w := WickDiagram.pending_link _ d none U (m:=0) v
+  have a := WickDiagram.Bounded.link hν he hs (bd.attachForce r) j none
+  have c := WickDiagram.Bounded.link hν he hs a b none
+  exact ⟨rfl,rfl,fun _ _ => rfl,(Y.pending_zero none).mp w,
+    WickDiagram.Bounded.link hν he hs c d none⟩
+
+-- The generator has no extra epsilon. Check its sign before taking
+-- norms, retaining each occurrence and all four multiplicities.
+example {n M k : ℕ} [NeZero M] {V E : Type*}
+    [Fintype V] [DecidableEq V] [Fintype E]
+    {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (X : WickDiagram n M (Fin (k+1)) V E) (x : Phase n M) :
+    let U := hartreeEnergyRoot n M hν zero_le_one he hs
+    let c := hartreeProfile n M hν zero_le_one he hs
+    let W := energyAppellTensor 1 (referenceGibbs U) X.tensor
+    (-(∑ l,((3*c l*x.1 l-x.1 l^3:ℝ):ℂ)*fderiv ℝ W x (momentumDirection l))=
+      ∑ r,(branch U (X.attachForce r) none 3 0 x+3*branch U (X.attachForce r) none 2 1 x+
+        3*branch U (X.attachForce r) none 1 2 x+branch U (X.attachForce r) none 0 3 x)) := by
+  refine (congrFun (force_expansion hν he hs X) x).trans ?_
+  exact sum_congr rfl fun r _ =>
+    congrFun (cubic_graph_expansion hν he hs (X.attachForce r) none) x
+
+-- R14 (120) in the original measure and physical variables. Only
+-- the total input is odd. Both norms and the covariance difference
+-- share one constant fixed before any varying input.
+example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
+    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t u : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+      (X : ∀ i,(a i).Input n M),
+      0≤t → 0≤u → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
+      let U := hartreeEnergyRoot n M hν zero_le_one he hs
+      let c := hartreeProfile n M hν zero_le_one he hs
+      let H := referenceGibbs U
+      let G := gibbs n M ν 1 ε
+      let Z := fun x => ∑ i,energyAppellTensor 1 H (X i).tensor x
+      let P := fun s x => ∫ w,Z (referencePath U (x,w) s) ∂bathLaw M
+      let B := fun x => ∑ l,((3*c l*x.1 l-x.1 l^3:ℝ):ℂ)*
+        fderiv ℝ (P t) x (momentumDirection l)
+      let cov := fun μ : Measure (Phase n M) =>
+        (∫ x,conj (P t x)*P u x ∂μ)-conj (∫ x,P t x ∂μ)*(∫ x,P u x ∂μ)
+      (∀ x,Z (slabReflection x)= -Z x) →
+      MemLp (P t) 2 G ∧ MemLp B 2 G ∧
+      Real.sqrt ((∫ x,‖P t x‖^2 ∂G)/slabVolume n M)+
+        Real.sqrt ((∫ x,‖B x‖^2 ∂G)/slabVolume n M)≤C ∧
+      ‖(cov G-cov H)/(slabVolume n M:ℂ)‖≤C*ε := by
+  exact r14_120 a ν L hν
+end
