@@ -12138,3 +12138,57 @@ example {n M : ℕ} [NeZero M] (v : SlabCoord (Site n M) → ℂ)
     infinite_action205 p v k i
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset Filter MeasureTheory Set PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+
+-- Both diagonal readings, with the original signs and the half-line integral.
+open scoped ComplexConjugate in
+include p in
+example (k : SlabWave) (s : Bool) :
+    let w := (bareFrequency ν (0,k):ℂ)
+    let σ := (waveSign s:ℂ)
+    (∑ i,conj (energyPolar s i)*(∑ j,infiniteSymbol205 ν k i j*energyPolar s j))=
+      -3*Complex.I*σ*h205 ν 0 k/w-
+        3*(∫ t in Ioi (0:ℝ),h205 ν t k*Complex.exp (-Complex.I*σ*w*t)) :=
+  diagonal_read206 p k s
+
+-- The actual fixed layer entering (210), with all legs, the next descent
+-- and the initial fourth-order term. Keep the signed frequency integral.
+variable (hl : 0<ℓ)
+include scale hd aspect hg hl in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    Tendsto (fun n => ∫ η,if s : 3*ε n<ν^4 then
+      let A := W n s
+      let x := halfSlots (F n A β l η)
+      let y := layerY A (growingWindows B n)
+        (paperWeights (growingWindows B n) (fun _ => 1) (η/n)) x (j+1)
+      let read := fun v : ComplexSlots (SlabCoord (Site n (m n))) (layerPred j+3) =>
+        sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) A v)
+      (ε n:ℂ)^(j+1)*((if j=0 then 6*read (action197 A 0 false y)
+        else read (shiftMap199 (star194 A ν (ε n)) A y))-
+        6*read (back199 p (a n) s B η x (j+1))-
+        read (∑ h : Fin (layerPred j+3),leg194 (sampled205 (diagonal206 ν)) h y))
+      else 0) atTop (𝓝 0) :=
+  (retained_fades207 p a scale hd aspect g hg hl ha d hB β inv l j).2
+
+end

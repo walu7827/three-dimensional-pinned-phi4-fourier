@@ -4452,3 +4452,26 @@ $$
 **撤去截断。** [连续符号](SlabHeat3D/Haar205Symbol.lean#L21)的位置行保留 $6h_0/\Omega$，动量行保留 $-6$ 和 $e^{-tJ}$ 的动量行。用上面的衰减和有界旋转得到[一致可积尾界](SlabHeat3D/Haar205Return.lean#L57)。反向共轭对称保证[实矩阵采样](SlabHeat3D/Haar205Multiplier.lean#L23)在任意复输入上具有[原符号的 Fourier 作用](SlabHeat3D/Haar205Symbol.lean#L57)。[Parseval](SlabHeat3D/Haar205Norm.lean#L31)两侧的网格体积相消，给出[短时周期矩阵到采样矩阵的算子误差](SlabHeat3D/Haar205Limit.lean#L66)。对给定容差，[同时选定两端尾界允许的固定截断](SlabHeat3D/Haar205Board.lean#L21)，再让尺寸增大。只有开板比较使用 (204) 的输入面带小量。
 
 **下游边界。** [紧接 (205) 的一段](../ROUND23_ONE_LEG.md#L85-L103)还需对先作用 $Z_h$ 的输入使用漂移替换。(207) 只要求不同极化块对真实源配对的贡献趋零。频率积分仍需 (201) 的支配。
+
+## R23 极化分块与固定层回代
+
+[R23 (206)–(207)](../ROUND23_ONE_LEG.md#L85-L103) 已验证。[两个分离输入](SlabHeat3D/Polar207Physical.lean#L25)与[原权合并输入](SlabHeat3D/Polar207Physical.lean#L41)均在每个固定层、固定 $\eta$ 和任一作用腿上给出 $f_j((B_\infty-D)_hV_l)=o(1)$。
+
+**极化系数。** 采用原能量坐标，$e_s=(1,-is)/\sqrt2$，$\Pi_s=e_se_s^*$。由[两侧特征值与分块](SlabHeat3D/Polar206Blocks.lean#L28)及 (205) 的绝对可积尾界，将动量行作用于 $e_s$ 后移入积分，得到
+$$
+ e_s^*B_\infty e_s=-3is\,h_0/\Omega-3\int_0^\infty h_t e^{-is\Omega t}\,dt.
+$$
+[系数及同极化块](SlabHeat3D/Polar206Diagonal.lean#L48)恢复了两个 $1/2$ 因子。对另两个块分别除以左右特征值之差，得[原文的连续乘子 $Z$](SlabHeat3D/Polar206Exchange.lean#L16)。正钉扎保证分母非零。反向波矢取共轭交换两个极化，故 $D,Z$ 都保持实场。[网格上的等式](SlabHeat3D/Polar206Grid.lean#L52)为 $B_\infty-D=JZ-ZJ$，其中 $J$ 对应裸周期漂移的转置。
+
+**先作用乘子的次序。** [三角多项式逼近](SlabHeat3D/Polar206Approx.lean#L53)在网格上用 Parseval 控制算子误差。对实输入取实部保留同一误差界。即使周期平移跨面，[到最近端面的距离变化](SlabHeat3D/Polar206Width.lean#L49)仍至多为法向位移的绝对值。于是先固定逼近精度，再把 (204) 的带宽加上多项式的支撑宽度。[比较两个乘积次序](SlabHeat3D/Polar207Transfer.lean#L20)时，(201) 和 (204) 都只施加在原 $V_l$ 上。无需假定 $Z_hV_l$ 也满足 (201)。
+
+**真实源配对。** [其他腿严格对易](SlabHeat3D/Polar207Leg.lean#L35)。设 $E=[C^T,Z]-(B_\infty-D)$，由上一步 $|E_hV_l|_V=o(1)$。[原配对等式和上界](SlabHeat3D/Polar207Pair.lean#L28)给出
+$$
+ f_j((B_\infty-D)_hV_l)=f_j(\mathsf C_j Z_hV_l)-f_j(Z_h\mathsf C_jV_l)-f_j(E_hV_l).
+$$
+若 (201) 的源和张量常数分别为 $L,b$，$\|Z\|\le C$，右侧绝对值至多
+$2(n^{-1/2}+|\eta/n|)LCb+L|E_hV_l|_V$。这证明逐频率配对消失。未主张不同极化块作用后的张量范数消失。
+
+**代回 (210)。** [恢复原系数](SlabHeat3D/Polar207Layer.lean#L38)时 $l=j+1$，$\epsilon^l$ 与 $Y_l=n^{l/2}V_l$ 合成 $(\epsilon\sqrt n)^l$。对每个固定 $l$ 恢复全部腿。[开板局部矩阵和 $D$ 的统一界](SlabHeat3D/Polar207Point.lean#L55)与 (201) 首界给出可积频率支配。结合 [MatchesTime 下的可积性与带号极限](SlabHeat3D/Polar207Integral.lean#L28)、(203) 的真实配对等式，得到[第 $l$ 层的原差](SlabHeat3D/Polar207Join.lean#L20)可积且[积分趋零](SlabHeat3D/Polar207Retained.lean#L29)。$l=1$ 使用初始四阶项，每一层都保留从 $l+1$ 返回的下降。长时 $Y_l$ 和真实源均未改动。
+
+**余项。** [(210)](../ROUND23_ONE_LEG.md#L127-L146) 仍需把 (200) 的截断取到 $L+1$，支付第 $L+1$ 层的平均与静态项，然后按原次序撤截断。[(208)–(209)](../ROUND23_ONE_LEG.md#L105-L124) 是接入 R24 还需的独立步骤。
