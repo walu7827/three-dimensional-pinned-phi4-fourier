@@ -286,3 +286,4 @@ import SlabHeat3D.Down220Physical
 import SlabHeat3D.Same220Second
 import SlabHeat3D.Energy220Physical
 import SlabHeat3D.Tail221Physical
+import SlabHeat3D.Limit222Physical
