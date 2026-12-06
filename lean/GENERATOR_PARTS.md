@@ -151,3 +151,19 @@ $$
  n\epsilon\,\mathcal F_j(\mathsf P_j Z_i)=o(1).
 $$
 容差先于频率和全部原输入选择，层号和截止先固定。该结论消去 (220) 第二式中来自 (194) 的一阶同阶项。真实生成元的二阶余项、体内替换、能量比较和增长末层仍需各自的证明。
+
+
+## R24 真实下降配对
+
+[R24 (220)](../ROUND24_DRESSED.md#L138-L157) 需要的是 [(221)](SlabHeat3D/Tower214Physical.lean#L24) 中的真实下降。固定原历史层、截止和输出层，保留两族输入、原板尺寸条件和 $n\epsilon^2\to b$。Lean 中参数 `ℓ` 表示 $b$，首式取 $b>0$。按[原层编号](ENERGY_SLOT_TOWER.md#r24-辅助传播与有限层代入)，Lean 的 `l` 比原文历史层小一，`l = 0` 对应原文第一层。尺寸起点先于频率及原输入选择。
+
+1. 用实部和虚部的[同一 Gibbs 正交投影](SlabHeat3D/Down220Projection.lean#L29)，在实际有限层上[识别生成元分块](SlabHeat3D/Down220Frame.lean#L46)。因此对曲线和速度可用同一线性算子，无需对 (195) 中逐点选取的系数求导。
+2. 对输入次数 $j+2$，从真实下降减去 $\epsilon O_j\mathsf D^\downarrow_{j+2}$。[R22 (195)](../ROUND22_LOCAL_CONTACTS.md#L73-L82) 与分阶 Gram 界给出[差的 Gibbs 范数](SlabHeat3D/Down220Board.lean#L57)。对 $Z$ 及其速度分别使用 (217) 的零延迟读取。除以 $\sqrt V$ 后，误差至多为固定层常数乘 $\epsilon^2(n^{-1/2}+\epsilon)$。[两项小量条件](SlabHeat3D/Down220Scale.lean#L48)在固定层最终同时满足。由 (212)，[乘回 $n$ 的原时间配对误差](SlabHeat3D/Down220Error.lean#L23)趋零。
+3. 用 [(212) 的阶乘时间范数界](SlabHeat3D/Down220Clock.lean#L65)接入 (218) 前两式。其 $o(\epsilon)$ 误差再乘 $n\epsilon$ 后仍趋零。[首式](SlabHeat3D/Down220Physical.lean#L21)消去第零层下降，包含输出为二次的情形。[相邻层](SlabHeat3D/Down220Physical.lean#L63)给出
+$$
+ n\mathcal F_j(\mathsf L_{j,j+2} Z_{k+1})
+ +n\epsilon^2\mathcal F_j((T_{\rm ret})_{[j]} Z_k)=o(1).
+$$
+这里 $T_{\rm ret}$ 保留系数 $6$ 和上限 $(2B+1)n$。由于 $E_k$ 减去下降，代入后返回项带正号。[独立命题检查](PhysicalStatementChecks.lean)展开原有限层和积分。
+
+第二式仍需将 (194) 用于同阶作用并处理 $6K_q-T_{\rm ret}$、端面带、交换子和周期替换。这里的结论只控制固定层的时间配对。逐时能量及导数和 (221) 增长末层另待证明。
