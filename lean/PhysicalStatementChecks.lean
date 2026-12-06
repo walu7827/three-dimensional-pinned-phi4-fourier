@@ -11788,3 +11788,63 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   discard_integral196 p a scale hd aspect g hg ha d hB β l j hj hl inv
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset Filter MeasureTheory Set PacketTopology Fin.CommRing
+open scoped Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+-- Expand the retained pairing on one board, including the last descent.
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+    (B η : ℝ) (L : ℕ) (x : ComplexSlots (SlabCoord (Site n M)) 2) :
+    let U := hartreeEnergyRoot n M p zero_le_one a s
+    let R := growingWindows B n
+    let w := paperWeights R (fun _ => 1) (η/n)
+    let Y := layerY U R w x
+    let X := nextLayerX U R w x
+    let read := sourceRead (M:=M) ν 1 ε (B*n) (η/n)
+    paper199 p a s B L η x=
+      6*(ε:ℂ)*read (physicalGrade p zero_le_one a U (action197 U 0 false (Y 1)))+
+      ∑ i ∈ range (L-1),
+        let j := i+1
+        let y : ComplexSlots (SlabCoord (Site n M)) (layerPred j+3) := Y (j+1)
+        (ε:ℂ)^i*(read (physicalGrade p zero_le_one a U
+          (layerMean U (R j) (η/n) (X j)+(ε:ℂ)^2 •
+            massShift194 (star194 U ν ε) U y))-
+          6*(ε:ℂ)*read (physicalGrade p zero_le_one a U
+            (∫ t in Set.Icc (0:ℝ) (R j),w j t • action197 U t true (Y j)))) :=
+  by intros; rfl
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+variable {B D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (hl : 0<ℓ) {α δ : ℝ}
+
+-- R22 (200) on the full weighted input, including the genuine Appell start.
+include scale hd aspect hg hl in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
+    (l : List (FixedProduct (ℓ*B))) :
+    let U := fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    let x := fun n s η => halfSlots
+      (totalInput (U n s) (wrappedWindow g n) (α*ε n^2) δ B η β l)
+    let A := fun n η => if s : 3*ε n<ν^4 then
+      let R := growingWindows B n
+      let K := nextLayerX (U n s) R (paperWeights R (fun _ => 1) (η/n)) (x n s η) 1
+      sourceRead ν 1 (ε n) (B*n) (η/n)
+        (energyAppellTensor (U n s) (gibbs n (m n) ν 1 (ε n)) K)
+      else 0
+    let V := fun L n η => if s : 3*ε n<ν^4 then
+      paper199 p (a n) s B L η (x n s η) else 0
+    (∀ᶠ L in atTop,∀ᶠ n in atTop,Integrable (A n) ∧ Integrable (V L n)) ∧
+    (∀ᶠ L in atTop,IsBoundedUnder (· ≤ ·) atTop
+      (fun n => ‖∫ η,A n η-V L n η‖)) ∧
+    Tendsto (fun L => limsup (fun n => ‖∫ η,A n η-V L n η‖) atTop)
+      atTop (𝓝 0) :=
+  r22_200 p a scale hd aspect g hg hl ha d hB β inv l
+
+end
