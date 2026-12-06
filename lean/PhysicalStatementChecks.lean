@@ -12320,3 +12320,49 @@ example : ∃ (x : SlabWave) (m : ℝ),0<m ∧
   exact h y
 
 end
+section
+open SlabHeat3D.EulerSum Filter Finset PacketTopology Matrix
+open scoped Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+
+-- Expose the same real coefficients on all boards, the negative
+-- square, the two transverse averages and the final transposed spin.
+include p in
+example {δ : ℝ} (h : 0<δ) :
+    ∃ P Q : RealPoly211,∀ (n M : ℕ) [NeZero M],
+      let A := (bareSpin (n:=n) (M:=M) ν)ᵀ
+      let E := fun T : RealPoly211 => T.eval (fun r => r • (1:Matrix
+        (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ))
+        (-(A*A)) (shift211 false) (shift211 true)
+      ‖D206 ν-(E P+E Q*A)‖≤δ :=
+  periodic_approx211 p h
+
+-- Both inputs of (111), both final weights and the actual pairing,
+-- with the polynomial chosen before η and the board limit.
+include scale hd aspect in
+example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (j : ℕ) {δ : ℝ} (h : 0<δ) :
+    ∃ P Q : RealPoly211,∀ η : ℝ,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∀ f,f=faceHessian (W n s) (η/n) ∨
+        f=productInput (W n s) (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 (W n s) B (η/n) (halfSlots f) j).val ∨
+        x=((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerIntegral (W n s) (growingWindows B n j)
+          (portPhase (η/n)) (nextLayerX (W n s) (growingWindows B n)
+            (paperWeights (growingWindows B n) (fun _ => 1) (η/n)) (halfSlots f) j) →
+      let Y := ∑ i,leg194 (D206 ν) i x
+      let Z := ∑ i,leg194 (board211 P Q (energyDriftMatrix (W n s))ᵀ) i x
+      layerSize (Y-Z)<δ ∧
+      ‖bracket196 p (a n) s B η Y-bracket196 p (a n) s B η Z‖<δ := by
+  obtain ⟨P,Q,_,_,v⟩ := physical_approx211 p a scale hd aspect hb g hg u j h
+  exact ⟨P,Q,v⟩
+
+end
