@@ -3449,3 +3449,32 @@ $$
 $$
 
 [Mean44](SlabHeat3D/Return44LocalMean.lean)逐字保留这项依赖，$D$ 可依赖已固定的图族。给定该界，已有的短平均归约允许先令尺寸增长，再令 $R$ 增长，最后缩小逼近误差。原输入的支配与近似列表无关，故无需随外时刻可测地选择列表。[固定区间积分](SlabHeat3D/Return44FixedWindow.lean)已与截断的原四次投影精确对应，并在该前提下对两类输入得到 (124)。混合协方差的衰减及其在未对称张量中的使用仍待证。长外段另需 (125)–(127)。
+
+## R14 混合协方差与固定外段消去
+
+[R14 (121) 末段](../ROUND14_FOURTH_RETURN.md#L55-L57)在 (123) 中的实际调用有两条同址位置腿，第三条腿可带另一偏移并取位置或动量。剩余腿保持原顺序。上节的 Mean44 已证，见 [r14_mean44](SlabHeat3D/Return44Mean.lean)。
+
+### 两时协方差
+
+对正时差 $h$，记向后读数 $f(s)=H(h-s)$。由漂移和转置分别作用于位置行，[四个物理块](SlabHeat3D/MixedLagDerivative.lean)在初端、末端次序下是 $f(0),-f'(0),f'(0),-f''(0)$。负时差交换两端。位置块用 (26)，一阶导数用 [R10 (83)](SlabHeat3D/NewLegCovariance.lean)。
+
+二阶导数按 [27 个原节点](SlabHeat3D/MixedBackwardNodes.lean)抽取二次 Taylor 系数。令 $b=(1+h)^{-7/162}$。当 $h\ge52$ 时，所有 $h-jb$ 都在 $[h/2,h]$ 内。漂移的尺寸一致界控制 27 阶余项。[差商主项和余项](SlabHeat3D/MixedBackwardScale.lean)分别受
+$b^{-2}(1+h)^{-7/6}$ 和 $b^{25}$ 控制，二者均为 $(1+h)^{-175/162}$。短时差直接用漂移界。合并时沿用 (83) 的可积权 $d(h)=(1+h)^{-14/13}$。
+
+### 按原顺序配对
+
+[两时矩阵减去初态投影的 Gram 矩阵](SlabHeat3D/MixedLagProjection.lean)为半正定。证明将共同观察起点移到最早时刻，保留该处全部交叉项，再用谐流收缩。[三个指定槽的乘积](SlabHeat3D/MixedTripleProjection.lean)也满足该投影比较。这样在路径空间的未对称张量内，三个指定槽始终按原顺序相配。
+
+[双时间积分](SlabHeat3D/MixedTripleIntegral.lean)将这一比较用于各实坐标。两条同址位置线给行列平方和，平移和镜像仅置换求和指标。第三条线用[混合块的逐元界](SlabHeat3D/MixedLagBound.lean)。[时间积分](SlabHeat3D/MixedTimeSchur.lean)使用 $\int_0^R d(|s-t|)\,dt\le26$。合回[复系数和余腿](SlabHeat3D/MixedTripleSignal.lean)时，余腿传播在有序张量范数下收缩。
+
+[谐平均](SlabHeat3D/MixedTripleMean.lean)使用常权 $1/R$，其平方积分为 $1/R$。最后在 Wick 读数处付对称化阶乘。[代回原图](SlabHeat3D/Return44MixedGraph.lean)时，把两幅图的同名余腿连接并识别共同基点，沿用连通偶图的 Euler 界，得到 $\sum_l\|T_l\|^2\le CV$。对整个固定图族求和，归一化谐均方至多 $D/R$，对 $1\le R\le Bn$ 一致。$D$ 可依赖选定的有限近似。奇性只对图和使用。
+
+### 代回原式
+
+[端面与体内两式](SlabHeat3D/Return44BoundedInterval.lean)均由上述估计消去旧前提。在原允许尺寸序列上，固定 $\eta,L$，取 $T=Bn,\ \xi=\eta/n$。先固定平均窗让尺寸增长，再增大平均窗，最后缩小有限平移误差。由原输入支配得到
+
+$$
+ \int_0^L e^{i\xi s}[D_{44}(s),S_\eta]\,ds\longrightarrow0 .
+$$
+
+同一结论已接到截断后的四次 Wick 投影。尚需 [R14 (125)](../ROUND14_FOURTH_RETURN.md#L84-L119) 处理长外段的真实内部收缩，随后才能令 $L$ 增大并作频率合并。此次没有证明 (128) 或六阶返回的消去。

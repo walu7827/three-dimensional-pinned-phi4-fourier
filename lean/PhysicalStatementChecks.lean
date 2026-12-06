@@ -8926,3 +8926,77 @@ example (hb : 0<B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop)
         (output44 (W n s) (faceHessian (W n s) (η/n)) t) else 0) atTop (𝓝 0) :=
   face44_window_of_mean hν a scale hb hl hm mean η L
 end
+
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
+open scoped Matrix Topology SchwartzMap
+set_option maxHeartbeats 3200000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
+local notation "H" => referenceGibbs U
+local notation "V" => slabVolume n M
+
+
+
+-- Actual momentum covariance on the original lag interval.
+example {C t : ℝ} (hc : 0≤C) (ht : 0≤t)
+    (decay : ∀ u ∈ Icc (0:ℝ) t,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (i j : S) :
+    |siteReadingRow U⁻¹ true i ⬝ᵥ oneCoefficientFlow U t (siteReadingRow U⁻¹ true j)|≤
+      momentumCost44 ν C*(1+t)^(-((175:ℝ)/162)) :=
+  momentum_decay44 hν he hs hc ht decay i j
+
+-- All four components with the signs for the backward lag.
+example (t : ℝ) (i j : S) :
+    let f := backwardReading U t (energyPositionRow U⁻¹ i) (energyPositionRow U⁻¹ j)
+    forward44 U t false false i j=f 0 ∧
+    forward44 U t true false i j=deriv f 0 ∧
+    forward44 U t false true i j= -deriv f 0 ∧
+    forward44 U t true true i j= -iteratedDeriv 2 f 0 :=
+  mixed_derivatives44 hν he hs t i j
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+    {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
+local notation "Iₙ" => fun n => Site n (m n)
+local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
+local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+
+
+
+variable {A : ℝ} (ha : 0≤A) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n)
+include hν a scale ha aspect
+
+-- The mixed mean is now a conclusion, including the uniform range of R.
+example (hb : 0≤B) {ι : Type} [Fintype ι] (u : ι → Pattern44) (r : ℕ) (K : ℝ)
+    (b : PatternFamily44 u r K) :
+    ∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ (s : 3*e n<ν^4) (R : ℝ),
+      1≤R → R≤B*n → slabPower (referenceGibbs (W n s))
+        (harmonicMean (W n s) R (localSum44 u r (W n s)))≤D/R :=
+  r14_mean44 hν a scale ha aspect hb u r K b
+
+-- Both original versions of (124) at fixed η,L. The source retains Bn.
+example (hb : 0<B) (hl : 0<ℓ) (η L : ℝ) :
+    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n<ν^4 then
+      portPhase (η/n) t*sourceRead ν 1 (e n) (B*n) (η/n)
+        (output44 (W n s) (faceHessian (W n s) (η/n)) t) else 0) atTop (𝓝 0) :=
+  (r14_124_face hν a scale ha aspect hb hl η L).1
+
+example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (η L : ℝ) :
+    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n<ν^4 then
+      portPhase (η/n) t*sourceRead ν 1 (e n) (B*n) (η/n)
+        (output44 (W n s) (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n)) t)
+      else 0) atTop (𝓝 0) :=
+  (r14_124_packet hν a scale ha aspect hb g hg f hf η L).1
+
+-- The same cutoff inside the projected Wick tensor.
+example (hb : 0<B) (hl : 0<ℓ) (η L : ℝ) :
+    Tendsto (fun n => if s : 3*e n<ν^4 then
+      sourceRead ν 1 (e n) (B*n) (η/n)
+        (energyAppellTensor (W n s) (referenceGibbs (W n s))
+          (integrated44 (W n s) (faceHessian (W n s) (η/n)) L (η/n))) else 0) atTop (𝓝 0) :=
+  (r14_124_face hν a scale ha aspect hb hl η L).2
+end
