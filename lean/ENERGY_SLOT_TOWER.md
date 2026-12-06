@@ -99,7 +99,7 @@
  -n\epsilon\mathcal F(O_{j_m+2}\mathsf R_{j_m}X_m).
 \end{aligned}
 \]
-这包括单层和零耦合。指定同阶算子和输入的代入见下节。(215) 已在下文验证，(220) 和此处的增长阶尾仍待证。没有据此推出穿越极限或微观直流结论。⑥.7 累计漂移保持开放。
+这包括单层和零耦合。指定同阶算子和输入的代入见下节。(215)、(220) 和 (221) 所需的增长阶尾已在下文验证。没有据此推出穿越极限或微观直流结论。⑥.7 累计漂移保持开放。
 
 ## R24 辅助传播与有限层代入
 
@@ -135,7 +135,7 @@ $$
 
 将这些系数代入[真实有限层恒等式](SlabHeat3D/Tower214Physical.lean#L24)，等式中的源项正是 (211) 换权后的 $\mathcal F_{j_\ell}(gH)$。任意有限末层 $m$ 都保留首层下降、全部同阶与相邻下降、阻尼和末层升阶，末层没有来自下一层的下降。见 [R24 (221)](../ROUND24_DRESSED.md#L160-L174)。
 
-(215)、(217)、(218) 第一式和 (219) 的证明见下文。(218) 后两式与 (220) 四式的实际代入见[生成元证明对照](GENERATOR_PARTS.md#r24-逐时能量与返回正号)。仍缺随尺寸选定末层后的误差与求和极限。有限层等式本身没有给出 (211) 的消失。
+(215)、(217)、(218) 第一式和 (219) 的证明见下文。(218) 后两式与 (220) 四式的实际代入见[生成元证明对照](GENERATOR_PARTS.md#r24-逐时能量与返回正号)。随尺寸选定末层后的误差与截断见下文。有限层等式本身没有给出 (211) 的消失。
 
 ## R24 局部矩阵与两腿偏移
 
@@ -291,4 +291,31 @@ $$
 3. 由核的可积界，[恢复到原上限](SlabHeat3D/Ret218Integral.lean#L45)时尾误差至多为常数乘 $(1+T)^{-1/13}$。[先选充分大的固定截点，再取尺寸极限](SlabHeat3D/Ret218Limit.lean#L35)。核界只在原开板时间范围内使用。
 4. 把[返回积分比较](SlabHeat3D/Ret218Input.lean#L50)与 (197) 的含旧腿误差相加。对时间输入及其导数分别代入，再用[实际误差的导数恒等式](SlabHeat3D/Ret218Point.lean#L22)和阶乘范数收尾。全新腿系数 $6$ 已计入 $T_{\rm ret}$。
 
-[返回矩阵的算子范数](SlabHeat3D/Ret218Norm.lean#L27)对尺寸一致有界。下游 (220) 要用的 $6K_q-T_{\rm ret}$ [恰等于](SlabHeat3D/Ret218Norm.lean#L21) R23 的 `localMatrix203` 在参数 $2B$ 处的值。该等式保留了积分上限。[(218) 第三式](GENERATOR_PARTS.md#r24-两新腿的完整配对)已将 (213) 第二式用于两新腿，完成全部固定层的真实同阶配对极限。[(220) 首式与相邻下降项](GENERATOR_PARTS.md#r24-真实下降配对)已证。[(220) 第二式的开板配对](GENERATOR_PARTS.md#r24-同阶展开与开板配对)已合并真实同阶与下降项。替换为周期乘子后得到[(220) 完整第二式](SlabHeat3D/Same220Second.lean#L21)。[(220) 逐时能量两式](GENERATOR_PARTS.md#r24-逐时能量与返回正号)也已对实际层及其导数验证。仍须完成 (221) 的末层控制及求和。
+[返回矩阵的算子范数](SlabHeat3D/Ret218Norm.lean#L27)对尺寸一致有界。下游 (220) 要用的 $6K_q-T_{\rm ret}$ [恰等于](SlabHeat3D/Ret218Norm.lean#L21) R23 的 `localMatrix203` 在参数 $2B$ 处的值。该等式保留了积分上限。[(218) 第三式](GENERATOR_PARTS.md#r24-两新腿的完整配对)已将 (213) 第二式用于两新腿，完成全部固定层的真实同阶配对极限。[(220) 首式与相邻下降项](GENERATOR_PARTS.md#r24-真实下降配对)已证。[(220) 第二式的开板配对](GENERATOR_PARTS.md#r24-同阶展开与开板配对)已合并真实同阶与下降项。替换为周期乘子后得到[(220) 完整第二式](SlabHeat3D/Same220Second.lean#L21)。[(220) 逐时能量两式](GENERATOR_PARTS.md#r24-逐时能量与返回正号)也已对实际层及其导数验证。这四式只需在固定层调用，截断依据如下。
+
+## R24 增长末层与截断
+
+[R24 §6 (221)](../ROUND24_DRESSED.md#L161-L180) 中有两个不同的层号。实际构造到随尺寸增长的 $m_n$。应用 (220) 时只保留 $0\le i<J$，其中 $J$ 在尺寸极限前固定。下面的估计均允许依赖固定的 $K,P,P_0$、原层和驱动。
+
+**原截层。** [最小整数](SlabHeat3D/GrowingCutoff.lean#L41)与 R21 相同，满足
+$2\sum_{h<h_n}\rho^h\ge(3/2)\log n$，$\rho=7/5$。
+[实际末层](SlabHeat3D/Tail221Cut.lean#L16)为 $m_n=K+h_n$。前 $K$ 个因子为一，此后 $q_{K+h+1}\le e^{-\rho^h}$，故 [$Q_{m_n}\le n^{-3/4}$](SlabHeat3D/Tail221Cut.lean#L50)。由[增长界](SlabHeat3D/CutoffGrowth.lean#L16)，$m_n=O_K(\log\log n)$，任意固定次数的多项式都是 $o(\log n)$。
+
+**原归一化和末次升阶。** [整块矩阵预算](SlabHeat3D/Tail221Degree.lean#L16)一次覆盖到 $2(l+m_n)+6$，包括两条新腿。对实际 $Z_i,Z_i'$，[共同使用 (215)](SlabHeat3D/Tail221States.lean#L21)，再将真实升阶和输出阶乘代入 [(212)](SlabHeat3D/Tail221Read.lean#L25)。$n\epsilon\le H\sqrt n$，固定常数与阶乘由六次幂吸收。[末项界](SlabHeat3D/Tail221Discount.lean#L42)为
+$$
+ \sqrt n\,e^{C(m_n+2)^6}Q_{m_n}\le n^{-1/4+o(1)}\longrightarrow0 .
+$$
+[真实末项](SlabHeat3D/Tail221Terminal.lean#L22)保留原时钟、Gibbs 观测量和 $n\epsilon$。将它与 (220) 首式一起代回[有限层恒等式](SlabHeat3D/Tower214Physical.lean#L24)，得到[去掉两端外向项的等式误差](SlabHeat3D/Tail221Balance.lean#L23)。此时 $m_n$ 层仍没有来自更高层的下降。
+
+**逐项可求和。** 对 (176) 的完整误差取[真实正交投影](SlabHeat3D/Tail221Projection.lean#L24)，升阶在两个投影中均精确消失。[(215) 的两腿读取](SlabHeat3D/Tail221Error.lean#L35)保留 $\sqrt n$，与 $n\epsilon$ 合并。由[逐时估计](SlabHeat3D/Tail221Point.lean#L28)和 [(212) 的实际调用](SlabHeat3D/Tail221Board.lean#L26)，按输入层 $i$ 分别控制含阻尼的同阶差和向下作用。两项都由下式的固定常数倍控制。
+$$
+ e^{C(i+2)^6}\left(Q_i/q_i+Q_i+s_i Q_i\right).
+$$
+其中多项式作用和阻尼各自计费，见[费用展开](SlabHeat3D/Tail221Blocks.lean#L36)。对 $i=K+h+1$，[阻尼权重](SlabHeat3D/Tail221Weights.lean#L16)至多为
+$\sqrt{j(i)}\exp(\rho^h-\sum_{r<h}\rho^r)$。因 $\rho=7/5$，指数恰为 $(5-3\rho^h)/2$。沿用 R21 的几何级数比较，得到[可求和性](SlabHeat3D/Tail221Price.lean#L102)。[实际两项的共同界](SlabHeat3D/Tail221Bounds.lean#L22)先于板尺寸、频率和输入选择。
+
+**代回原式。** 记 $S_i$ 为含阻尼的同阶差，$D_i$ 为乘 $n$ 后的下降，均按输入层编号，见[原投影定义](SlabHeat3D/Tail221Frame.lean#L29)。[截断证明](SlabHeat3D/Tail221Truncate.lean#L15)将被舍弃的普通层按 $d_i+d_{i+1}$ 控制，最后一层只付 $d_{m_n}$。于是对每个 $t>0$，所有充分大的 $J$，再对充分大的 $n$，[真实结论](SlabHeat3D/Tail221Physical.lean#L23)给出
+$$
+ \left|\mathcal F_{j_l}(wH)+\sum_{i<J}\mathcal F(S_i-D_{i+1})\right|\le t .
+$$
+这一步对两族实际输入、两种末权、可选的 $P_0$ 作用和频率一致。每个保留层都有下一层下降项，正好可用 (220) 第二式。推到 [(222)](../ROUND24_DRESSED.md#L182-L197) 还须取共同子列，并用 (173) 和 (212) 给出层号无关的极限常数。上面的粗界依赖固定辅助参数，只用于允许截断。
