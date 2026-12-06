@@ -291,4 +291,4 @@ $$
 3. 由核的可积界，[恢复到原上限](SlabHeat3D/Ret218Integral.lean#L45)时尾误差至多为常数乘 $(1+T)^{-1/13}$。[先选充分大的固定截点，再取尺寸极限](SlabHeat3D/Ret218Limit.lean#L35)。核界只在原开板时间范围内使用。
 4. 把[返回积分比较](SlabHeat3D/Ret218Input.lean#L50)与 (197) 的含旧腿误差相加。对时间输入及其导数分别代入，再用[实际误差的导数恒等式](SlabHeat3D/Ret218Point.lean#L22)和阶乘范数收尾。全新腿系数 $6$ 已计入 $T_{\rm ret}$。
 
-[返回矩阵的算子范数](SlabHeat3D/Ret218Norm.lean#L27)对尺寸一致有界。下游 (220) 要用的 $6K_q-T_{\rm ret}$ [恰等于](SlabHeat3D/Ret218Norm.lean#L21) R23 的 `localMatrix203` 在参数 $2B$ 处的值。该等式保留了积分上限。[(218) 第三式](GENERATOR_PARTS.md#r24-两新腿的完整配对)已将 (213) 第二式用于两新腿，完成全部固定层的真实同阶配对极限。(220) 的真实配对和能量比较、(221) 的末层控制仍待证。
+[返回矩阵的算子范数](SlabHeat3D/Ret218Norm.lean#L27)对尺寸一致有界。下游 (220) 要用的 $6K_q-T_{\rm ret}$ [恰等于](SlabHeat3D/Ret218Norm.lean#L21) R23 的 `localMatrix203` 在参数 $2B$ 处的值。该等式保留了积分上限。[(218) 第三式](GENERATOR_PARTS.md#r24-两新腿的完整配对)已将 (213) 第二式用于两新腿，完成全部固定层的真实同阶配对极限。[(220) 首式与相邻下降项](GENERATOR_PARTS.md#r24-真实下降配对)已证。仍须完成 (220) 第二式及能量两式和 (221) 的末层控制。
