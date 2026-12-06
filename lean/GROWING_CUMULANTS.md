@@ -4337,3 +4337,16 @@ $$
 6. 对充分大的固定 $L_0$，[保留和与 (199) 的积分差](SlabHeat3D/Join199Fixed.lean#L41)随尺寸趋零。再以 (186) 控制截断外的带号尾，得到 [(200)](SlabHeat3D/Join199Physical.lean#L28)，包括两端的最终可积性和尺寸上极限所需的有界性。没有要求固定层误差对增长层一致。
 
 **下游。** [R23 (210)](../ROUND23_ONE_LEG.md#L127-L146) 取 $L_0=L+1$，使第 $L$ 层收到下一层的下降。仍需用 (201)–(207) 合并静态项和返回项，支付末层平均、静态项及频率支配。R24 还要消去保留配对，最后才撤测试列表。(200) 本身只控制两个读取的差。
+
+
+## R23 张量与真实源的近似不变性
+
+[R23 (201)](../ROUND23_ONE_LEG.md#L15-L26) 固定任意正层 $l$，代码中 $l=j+1$，张量次数为 $2l+2$。令 $\xi=\eta/n$，$d_n=n^{-1/2}+|\xi|$。下列常数可依赖层和固定测试。尺寸阈值与 $\eta$ 无关。
+
+**张量端。** [首层整窗分部](SlabHeat3D/Invar201Time.lean#L50) 给出末端带相位的传播减去初值。[其余层](SlabHeat3D/Invar201Parts.lean#L21) 用 (178) 前的三角窗恒等式得到相位平均减去初值。收缩使两种差的体积范数都至多为 $2|X_l|_V$。乘回 $n^{-l/2}$ 后，[按 (191) 求和](SlabHeat3D/Invar201Tensor.lean#L31)同时控制 $n^{-(l-1)/2}X_l$ 和 $V_l$。因此 $|V_l|_V\le C$，$|\mathsf C V_l|_V\le d_n C$。
+
+**真实源端。** [对真实读取分部](SlabHeat3D/Invar201Source.lean#L38)保留 (176) 的升阶和余项。初值配对由次数正交消失，末端以真实收缩和面动量估计支付 $1/\sqrt{n+1}$，没有乘上 $Bn$。由 $\epsilon\sqrt n$ 有界和最终 $\epsilon\le1$ 支付升阶、一次及二次余项。对称化与生成元对易，故[对偶估计](SlabHeat3D/Invar201Dual.lean#L46)对有序 $H$ 成立，即 $|f(H)|\le L|H|_V$ 且 $|f(\mathsf C H)|\le d_n L|H|_V$。这保留了 [(207)](../ROUND23_ONE_LEG.md#L96-L103) 所需的 $H=Z_h V_l$。
+
+**代回。** [分开的端面和体输入](SlabHeat3D/Invar201Physical.lean#L26)尚未乘时钟权，可取同一个 $C$。纸面两项相加可取 $C+L$。[恢复 (111)](SlabHeat3D/Invar201Physical.lean#L51) 后，用一个非负可积的 $b(\eta)$ 替代张量界中的 $C$，对偶常数仍为 $L$。[短时积分](SlabHeat3D/Invar201Time.lean#L76)给 $|P(t)V_l-V_l|_V\le t|\mathsf C V_l|_V$。故[固定频率和固定有界时间区间](SlabHeat3D/Invar201Board.lean#L34)上误差一致趋零。这里没有对全部频率宣称一致趋零。
+
+(202) 的单腿伴随替换、(203) 的时间截尾、(207) 中开板与体内算子的比较及 (210) 的带号合并均待证。
