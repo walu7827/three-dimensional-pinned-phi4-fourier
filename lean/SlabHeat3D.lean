@@ -239,3 +239,4 @@ import SlabHeat3D.Cross148Middle
 import SlabHeat3D.Inner148Middle
 import SlabHeat3D.End152Middle
 import SlabHeat3D.Force152Middle
+import SlabHeat3D.Right154Middle

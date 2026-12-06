@@ -10458,3 +10458,82 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
   obtain ⟨β,h,_,t⟩ := r17_middle_low152 p a scale hd aspect g hg hl ha d hB
   exact ⟨β,h,t⟩
 end
+
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R17 (154) with the original sign, site volume and order of limits. -/
+section
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "J" => SlabCoord (Site n M)
+local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
+
+
+example (X : Matrix J J ℂ) (i : Site n M) :
+    (complexChart V⁻¹*hessian152 V (generator152 V X)*(complexChart V⁻¹)ᵀ)
+      (.inl i) (.inl i)=(-2:ℂ)*forceDiagonal V (wick152 V X) i :=
+  diagonal152_adjoint p a s X i
+
+example (X : Matrix J J ℂ) :
+    (Real.sqrt (slabVolume n M))⁻¹*cLength (forceDiagonal V (wick152 V X))≤
+      (1+1/ν)^4*size44 (generator152 V X) :=
+  diagonal152_size p a s X
+
+include p a s in
+example (d : Site n M → ℂ) :
+    testPower ν 1 ε (returnFluctuation ν ε d)≤
+      ((Real.sqrt (slabVolume n M))⁻¹*cLength d)^2*returnStaticCost ν :=
+  diagonal152_power p a s d
+
+example (hn : 0<n) {B : ℝ} (hb : 0≤B) (ξ : ℝ) (A : J → J → ℂ) :
+    ‖-(ε:ℂ)*sourceRead ν 1 ε (B*n) ξ
+      (forceLow152 p a s (Matrix.of A) (B*n) ξ)‖≤
+        Real.sqrt B*(3*Real.sqrt (returnStaticCost ν))*(1+1/ν)^4*
+          (ε*size44 (generator152 V (odd152 (rawQ152 p a s (Matrix.of A) (B*n) ξ)))) :=
+  lowValue152_small p a s hn hb ξ A
+end
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+include scale hd aspect hg
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (η : ℝ) :
+    Tendsto (fun n =>
+    if s : 3*ε n<ν^4 then
+      let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      let A := totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+      (-(ε n:ℂ))*sourceRead ν 1 (ε n) (B*n) (η/n)
+        (forceLow152 p (a n) s (Matrix.of A) (B*n) (η/n))
+    else 0) atTop (𝓝 0) :=
+  low152_fixed p a scale hd aspect g hg hl ha d hB β l η
+
+example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
+      (∀ j,Tendsto (fun n => ∫ η : ℝ,
+        if s : 3*ε n<ν^4 then
+          let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+          let A := totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+            (prescribedLists p ℓ α δ B j)
+          correction148 V ν (ε n) (B*n) (η/n) (returnSixSlots V A (B*n) (η/n))
+        else 0) atTop (𝓝 0)) ∧
+      Tendsto (fun j => limsup (fun n =>
+        if s : 3*ε n<ν^4 then
+          let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+          let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
+            (prescribedLists p ℓ α δ B j)
+          ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap V ν (ε n))-
+            prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
+              (∫ t in Icc 0 (B*n),time148 p (a n) s (B*n) A t)‖
+        else 0) atTop) atTop (𝓝 0) := by
+  obtain ⟨β,inv,h,_,t⟩ := r17_middle_154 p a scale hd aspect g hg hl ha d hB
+  exact ⟨β,inv,fun j => (h j).2,t⟩
+end
