@@ -4405,3 +4405,34 @@ $$
 **位置项。** $p'=\sqrt{K_H}z-\Gamma p$ 给出 $M_d\sqrt{K_H}z$ 的小量。用次数 $m$ 的多项式 $Q$ 逼近逆平方根，$M_d Q(K_H)=M_d Q(K_H)M_{d+m}$。先选精度、固定加宽量，再取尺寸趋于无穷。[算子余项](SlabHeat3D/Band204Local.lean#L55)仅付逼近误差乘以根算子界和原张量范数。[合并极限](SlabHeat3D/Band204Limit.lean#L18)使用 (201) 的两条张量估计，随后代回 [(111) 的两项](SlabHeat3D/Band204Physical.lean#L42)及[原时钟权合并项](SlabHeat3D/Band204Physical.lean#L58)。
 
 **下游。** [(205)](../ROUND23_ONE_LEG.md#L65-L84) 在有限距离逼近后要丢弃只支持于端面带的输入列。(204) 已给出所需小量。还须核对开板和体内符号的逼近、列匹配、尾界，以及先作用固定连续乘子后供 [(207)](../ROUND23_ONE_LEG.md#L85-L103) 使用的版本。未取随尺寸增长的带宽，未交换频率积分或层截断。
+
+
+## R23 短时周期比较
+
+[R23 (205)](../ROUND23_ONE_LEG.md#L65-L84) 中记 $B^{\rm per}_{n,T}$ 为裸周期板上积分只到 $T$ 的矩阵。本轮已在原输入上证明
+$$
+\forall r>0,\quad \text{对充分大的 }T,\quad \text{对充分大的 }n,\quad
+\max_h |(B^{\rm loc}_n-B^{\rm per}_{n,T})_h V_l|_V<r.
+$$
+这里固定 $l=j+1$、$\eta$，仍取 $\xi=\eta/n$。尺寸阈值可以依赖 $T$。见 [(111) 两项](SlabHeat3D/Bulk205Physical.lean#L26)和[带原时钟权的总输入](SlabHeat3D/Bulk205Physical.lean#L43)。还需把 $B^{\rm per}_{n,T}$ 与原文采样的 $B_\infty$ 比较。
+
+**两块板的共同逼近。** [原刚度减去 Hartree 偏移](SlabHeat3D/Bulk205Boundary.lean#L46)的算子误差至多 $3\epsilon/\nu^2$。两块裸板的区别只在闭合弹簧和开板摩擦。由两者的共同谱区间选[相同的多项式](SlabHeat3D/Bulk205Functional.lean#L32)逼近正负平方根。对 $0\le t\le T$，[矩阵指数](SlabHeat3D/Bulk205Algebra.lean#L93)也用共同截断阶。[逐元积](SlabHeat3D/Bulk205Product.lean#L14)按张量积限制到相同指标证明 $\|A\odot B\|\le\|A\|\|B\|$，从而逐元立方的逼近误差在有界集上一致。
+
+**远离端面的列。** 开板与有限周期板已经使用相同格点。[比较两块矩阵时](SlabHeat3D/Bulk205Match.lean#L15)只跟踪深度变化和离面后的逐项相等。若两个因子的带宽分别是 $r,s$，则乘积只需 $r+s$。周期首尾相邻的两层深度都为零。这个论证只支付两块有限板之间的差异，尚未用它识别无限晶格的周期化。[近面余项](SlabHeat3D/Bulk205Cut.lean#L23)在两个逼近误差各不超过 $e$、原算子范数各不超过 $C$ 时至多为
+$$
+2e|V_l|_V+2(C+e)|(E_d)_h V_l|_V.
+$$
+先选 $e$，再固定所得带宽 $d$，[用 (204) 取尺寸极限](SlabHeat3D/Bulk205Transfer.lean#L23)。这也给出[原张量上的漂移替换](SlabHeat3D/Bulk205Board.lean#L20)。先在同一腿作用 $Z$ 的情形仍需证明。
+
+**恢复原开板上限。** [短时返回核](SlabHeat3D/Bulk205Compare.lean#L28)保留 (203) 乘积次序。令 $f(t)=C(1+t)^{-7/6}$ 为原开板上限内的支配，$|V_l|_V\le b$。若静态差及短时被积差作用后的范数均不超过 $e$，则[整个差](SlabHeat3D/Bulk205Integral.lean#L49)至多为
+$$
+6\left(e+Te+b\int_T^\infty f(t)\,dt\right).
+$$
+只把标量支配函数积分到无穷远。原开板上限仍为 $(B+1)n$，裸周期传播只用到固定 $T$。
+
+**有限网格与下一步。** [精确网格公式](SlabHeat3D/Bulk205Symbol.lean#L42)中令 $V$ 表示板体积，$\chi_q$ 为原网格字符。由[位置行](SlabHeat3D/Bulk205Grid.lean#L26)和[余弦等式](SlabHeat3D/Bulk205Symbol.lean#L16)，有限网格上的标量是
+$$
+h_{n,t}(k)=\sum_z\chi_k(-z)
+  \left(\frac1V\sum_q\chi_q(z)\frac{\cos(t\Omega(q))}{\Omega(q)^2}\right)^3 .
+$$
+位置输出含 $6h_{n,0}/\Omega$ 乘动量输入。动量输出含 $-6\int_0^T h_{n,t}$ 乘裸旋转的动量行，旋转在积分内。下一步在紧时间上比较 $h_{n,t}$ 与原文无限晶格 $h_t$，核对有限偏移周期化、归一 Haar 及符号方向。还要证明无限晶格一侧的一致可积尾界，再接 (206)–(207)。未假定有限周期传播在长时间衰减。
