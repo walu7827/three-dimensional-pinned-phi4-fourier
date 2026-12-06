@@ -9921,3 +9921,17 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.test_order208
 #print axioms SlabHeat3D.EulerSum.loss_nonneg208
 #print axioms SlabHeat3D.EulerSum.marginal_measure208
+#print axioms SlabHeat3D.EulerSum.exchange208
+#print axioms SlabHeat3D.EulerSum.axes208
+#print axioms SlabHeat3D.EulerSum.internal_chart208
+#print axioms SlabHeat3D.EulerSum.outer_chart208
+#print axioms SlabHeat3D.EulerSum.cutoff208
+#print axioms SlabHeat3D.EulerSum.weighted_cut208
+#print axioms SlabHeat3D.EulerSum.graph_ball208
+#print axioms SlabHeat3D.EulerSum.graph_outer208
+#print axioms SlabHeat3D.EulerSum.outer_ball208
+#print axioms SlabHeat3D.EulerSum.graph_lower208
+#print axioms SlabHeat3D.EulerSum.graph_upper208
+#print axioms SlabHeat3D.EulerSum.tested_lower208
+#print axioms SlabHeat3D.EulerSum.local_loss208
+#print axioms SlabHeat3D.EulerSum.minimum_loss208

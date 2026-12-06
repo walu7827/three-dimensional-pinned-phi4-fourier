@@ -12291,3 +12291,32 @@ example {f g : SlabWave → ℂ} (c : Continuous f) (d : Continuous g) (s : Bool
   exact diagonal_loss208 p c d
 
 end
+
+section
+open SlabHeat3D.EulerSum MeasureTheory Finset
+open scoped Real ENNReal
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+variable {ν : ℝ} (p : 0<ν)
+
+-- At every outer momentum the exchange resonance is regular in
+-- an internal coordinate, with the other three legs constrained.
+include p in
+example (x : SlabWave) :
+    ∃ b,collisionPhase ν (x,b,x)=0 ∧
+      fderiv ℝ (collisionChart ν (x,b,x)) 0 (0,0,(1,0,0))≠0 :=
+  exchange208 p x
+
+-- Both polarizations attain the same strictly positive minimum of
+-- the negative real part, uniformly in the outer momentum.
+include p in
+example : ∃ (x : SlabWave) (m : ℝ),0<m ∧
+    ∀ s : Bool,-(d206 ν x s).re=m ∧ ∀ y,m≤-(d206 ν y s).re := by
+  obtain ⟨x,t,h⟩ := minimum_loss208 p
+  refine ⟨x,loss208 ν x,t,fun s => ⟨loss_both208 p x s,fun y => ?_⟩⟩
+  rw [loss_both208 p]
+  exact h y
+
+end
