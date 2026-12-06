@@ -120,4 +120,20 @@ $$
 $$
 按 [R22 (196)](../ROUND22_LOCAL_CONTACTS.md#L84-L96) 截断 $F,L$，保留完整 $G$。沿用 [R14 (121)](../ROUND14_FOURTH_RETURN.md#L42-L58) 的偏移与分量处理。[两次有限偏移求和](SlabHeat3D/Triple213Contact.lean#L88)包含端面和小周期上重复代表的处理。固定权重与移位同步作用于速度，故[每个有限和的配对趋零](SlabHeat3D/Triple213Finite.lean#L27)。[两处替换的算子误差](SlabHeat3D/Triple213Error.lean#L41)经 (212) 对函数和速度一并控制。令精度趋零，得到[固定传播时间下原配对趋零](SlabHeat3D/Triple213Physical.lean#L28)。
 
-**尚缺的代入。** [实际三角解和微观积分式](ENERGY_SLOT_TOWER.md#r24-辅助传播与有限层代入)已证。[局部矩阵与两腿偏移](ENERGY_SLOT_TOWER.md#r24-局部矩阵与两腿偏移)已证。[(215) 第一式](ENERGY_SLOT_TOWER.md#r24-增长阶全范数)已给出实际 $Z_k$ 的全范数界。第二式的[两腿读取递推](ENERGY_SLOT_TOWER.md#r24-两腿读取递推)已保留延迟与时间权。[原历史代入与 (217)](ENERGY_SLOT_TOWER.md#r24-原历史与第零层极限)已证。[(218) 第一式和 (219)](ENERGY_SLOT_TOWER.md#r24-第零层下降与谐作用)已验证系数下降与谐作用的时间范数界。[含旧腿的两腿读取](ENERGY_SLOT_TOWER.md#r24-含旧腿的两腿读取)已在固定正层的有序积分和导数上趋零。[(218) 第二式](ENERGY_SLOT_TOWER.md#r24-完整返回算子)已给出完整返回算子和阶乘时间误差。第三式还须在同阶配对上证明相应替换，并处理 $e^{\epsilon^2tP}$。还要保留 $n\epsilon\cdot\epsilon=n\epsilon^2$，完成有限传播时间积分和 $d(t)$ 尾界。(218) 第三式整体仍待证。
+**尚缺的代入。** [实际三角解和微观积分式](ENERGY_SLOT_TOWER.md#r24-辅助传播与有限层代入)已证。[局部矩阵与两腿偏移](ENERGY_SLOT_TOWER.md#r24-局部矩阵与两腿偏移)已证。[(215) 第一式](ENERGY_SLOT_TOWER.md#r24-增长阶全范数)已给出实际 $Z_k$ 的全范数界。第二式的[两腿读取递推](ENERGY_SLOT_TOWER.md#r24-两腿读取递推)已保留延迟与时间权。[原历史代入与 (217)](ENERGY_SLOT_TOWER.md#r24-原历史与第零层极限)已证。[(218) 第一式和 (219)](ENERGY_SLOT_TOWER.md#r24-第零层下降与谐作用)已验证系数下降与谐作用的时间范数界。[含旧腿的两腿读取](ENERGY_SLOT_TOWER.md#r24-含旧腿的两腿读取)已在固定正层的有序积分和导数上趋零。[(218) 第二式](ENERGY_SLOT_TOWER.md#r24-完整返回算子)已给出完整返回算子和阶乘时间误差。第三式在下节归到两条新腿。
+
+## R24 同阶配对的新旧腿分拆
+
+[R24 (218) 第三式](../ROUND24_DRESSED.md#L123-L136)供 [(220) 第二式](../ROUND24_DRESSED.md#L138-L157) 消去同阶生成元的一阶项。这里的 $\mathsf P_j$ 是 [R22 (194)](../ROUND22_LOCAL_CONTACTS.md#L49-L61) 的三倍选腿和。[Lean 定义](SlabHeat3D/Pair218Mark.lean#L25)保留每一对标签及两种漂移选择。[配对](SlabHeat3D/Pair218Read.lean#L27)使用实际 Gibbs 分阶量、对称化和原时间积分。[由 (212) 得到的界](SlabHeat3D/Pair218Read.lean#L57)同时控制系数和时间导数，保留体积归一、阶乘和分阶小量预算。
+
+**第零层。** 将 (217) 分别用于输入时间函数和它的导数，取零延迟、零位移。每对标签的两种读取经[同点送回](SlabHeat3D/Pair218Mark.lean#L44)后仍为 $o(n^{-1/2})$。固定次数求和，乘 $n\epsilon$ 后只需 $\sqrt n\,\epsilon\to\sqrt\ell$。[结果](SlabHeat3D/Pair218Zero.lean#L28)对原频率、两类输入、两种相位选择、板变换选择与截止一致。
+
+**正层。** 固定层 $i+1$ 和截止，令 $Y$ 为 (216) 对称化和升阶系数之前的有序积分。记 $k=2(l+i)+3$，输出次数为 $k+3$。[分拆](SlabHeat3D/Pair218Split.lean#L40)逐对、逐置换检查两条读取腿在置换前是否都属于前三槽。记两新腿之和为 $A Y$，其余为 $D Y$，两者均带 $3(k+1)/(k+3)!$。[原配对中的恒等式](SlabHeat3D/Pair218Board.lean#L37)为
+$$
+ n\epsilon\,\mathcal F_j(\mathsf P_j Z_{i+1})
+ + n\epsilon^2\,\mathcal F_j(A Y)
+ = -n\epsilon^2\,\mathcal F_j(D Y).
+$$
+(217) 后的加强估计适用于 $Y$ 和实际时间导数。由 (212) 和 $n\epsilon^2$ 有界，[右侧一致趋零](SlabHeat3D/Pair218Physical.lean#L24)。这里没有对 $A Y$ 假定小量。
+
+**待证。** 对 $A Y$ 截断传播时间，处理小矩阵因子和原时间平移，按 (196) 在共同基点做固定偏移近似，核对余张量及导数的堆叠平方界。将 (213) 第二式用于原配对，接回时间积分，再用 $d(t)$ 的可积尾撤截断。完成这些步骤后才能在 (220) 中消去整个同阶项。
