@@ -10693,3 +10693,83 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
       ‖(∫ x in Icc 0 B,G₀ β l n x)-(∫ η,P₀ β l L n η)‖) atTop) atTop (𝓝 0) :=
   mass200_truncate p a scale hd aspect g hg hl ha d hB β inv l
 end
+
+section
+open SlabHeat3D.EulerSum Filter PacketTopology Finset
+open scoped Topology SchwartzMap
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+set_option synthInstance.maxSize 8192
+
+/- R22 (193) and the two-old and late-time parts of (192). -/
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+local notation "V" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "A₀" => fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η =>
+  faceAngularDensity n (α*ε n^2) δ B η • faceHessian (V n s) (η/n)+
+    ((n:ℂ)/(n+1)) • bulkSumInput (V n s) (wrappedWindow g n) B η β l
+
+local notation "X₀" => fun β l n s η => halfSlots (A₀ n s β l η)
+
+example {n M k d : ℕ} [NeZero M] (u : RelativeStep) (U : Matrix (Site n M) (Site n M) ℝ)
+    (e : MarkLayout k d) (c : Fin 2 → Bool) (x : ComplexSlots (SlabCoord (Site n M)) k)
+    (v : Fin d → SlabCoord (Site n M)) (i j : Site n M)
+    (hn : (j.1.val:ℤ)-i.1.val=u.1) (hy : j.2.1-i.2.1=(u.2.1:ZMod M))
+    (hz : j.2.2-i.2.2=(u.2.2:ZMod M)) :
+    offset193 u U 0 e c x (v,i)=∑ b,
+      ((siteReadingRow U⁻¹ (c 0) i (b 0)*siteReadingRow U⁻¹ (c 1) j (b 1):ℝ):ℂ)*
+        x (putMarks e b v) := by
+  rw [offset193_at u U 0 e c x v i j hn hy hz]
+  simp only [reading_row_zero]
+
+example :
+    Tendsto (fun h : ℝ => (1+h)^(-((1:ℝ)/13))) atTop (𝓝 0) ∧
+    Tendsto (fun n : ℕ => Real.sqrt ((∫ t in Icc (0:ℝ) n,
+      ((1+t)^(-((1:ℝ)/13)))^2)/(n:ℝ))) atTop (𝓝 0) :=
+  ⟨delay193_atTop,oldFactor193_zero⟩
+
+include scale hd aspect hg
+
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,∀ t : Path191 (j+1),
+        ∀ e : MarkLayout (layerPred j+3) (layerPred j+1),∀ c : Fin 2 → Bool,∀ u : RelativeStep,
+        let x := X₀ β l n s η
+        let y := v191 (V n s) B (η/n) x (j+1) t
+        let read := fun h z => Real.sqrt n*
+          (cLength (offset193 u (V n s) h e c z)/Real.sqrt (slabVolume n (m n)))
+        (∀ h : ℝ,0≤h → (∑ i ∈ range (j+1),growingWindows B n i)+h≤(B+1)*n →
+          read h y≤b η*(1+h)^(-((1:ℝ)/13))) ∧
+        (¬(∃ r : Fin 2,(e (.inl r)).val<3) → read 0 y≤b η*oldFactor193 n) ∧
+        ((∃ r : Fin 2,(e (.inl r)).val<3) → ∀ T : ℝ,0≤T →
+          read 0 (late193 (V n s) B (η/n) x j t T)≤b η*(1+T)^(-((1:ℝ)/13))) :=
+  r22_193 p a scale hd aspect g hg ha d hB β l j
+
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η : ℝ) (t : Path191 (j+1)) (e : MarkLayout (layerPred j+3) (layerPred j+1))
+    (old : ∀ r : Fin 2,3≤(e (.inl r)).val) (c : Fin 2 → Bool) (u : RelativeStep) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      Real.sqrt n*(cLength (offset193 u (V n s) 0 e c
+        (v191 (V n s) B (η/n) (X₀ β l n s η) (j+1) t))/Real.sqrt (slabVolume n (m n)))
+      else 0) atTop (𝓝 0) :=
+  r22_192_old p a scale hd aspect g hg ha d hB β l j η t e
+    (fun hit => let ⟨r,h⟩ := hit; (not_lt_of_ge (old r)) h) c u
+
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
+    (η : ℝ) {r : ℝ} (hr : 0<r) :
+    ∃ N : ℕ,∀ᶠ T in atTop,∀ n≥N,∃ s : 3*ε n<ν^4,
+      ∀ t : Path191 (j+1),∀ e : MarkLayout (layerPred j+3) (layerPred j+1),
+      (∃ v : Fin 2,(e (.inl v)).val<3) → ∀ c : Fin 2 → Bool,∀ u : RelativeStep,
+        let x := X₀ β l n s η
+        let w := paperWeights (growingWindows B n) (fun _ => 1) (η/n) j
+        let y := (Real.sqrt n : ℂ)⁻¹ • layerIntegral (V n s) (growingWindows B n j)
+          ((Set.Ioi T).indicator w) (u191 (V n s) B (η/n) x j t)
+        Real.sqrt n*(cLength (offset193 u (V n s) 0 e c y)/Real.sqrt (slabVolume n (m n)))<r :=
+  r22_192_late p a scale hd aspect g hg ha d hB β l j η hr
+end
