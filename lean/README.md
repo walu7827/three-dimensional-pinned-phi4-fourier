@@ -2,7 +2,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①新增机器证明。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已证 [R23 (202) 的单腿伴随替换](SlabHeat3D/Leg202Physical.lean#L26)，并将 [(203) 的局部矩阵代回真实源配对](SlabHeat3D/Local203Physical.lean#L29)。下一步按 (204) 证明任意固定端面带内的质量趋零。②至⑥未变。见[原式与适用范围](GROWING_CUMULANTS.md#r23-单腿伴随与局部矩阵)。
+①已证 [R23 (204)](SlabHeat3D/Band204Physical.lean#L42)。对每个固定层、频率和带宽，任一条腿落在两端面带内的张量范数趋零。下一步按 (205) 把短时局部矩阵换成体内符号。②至⑥未变。见[原式与适用范围](GROWING_CUMULANTS.md#r23-固定端面带)。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

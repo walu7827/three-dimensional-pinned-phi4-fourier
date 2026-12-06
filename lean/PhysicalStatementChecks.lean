@@ -11977,3 +11977,57 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   exact paired_eq203 p (a n) q.1 q.2 (d.le.trans hB) η _ j
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset Filter MeasureTheory Set PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+include scale hd aspect hg
+
+-- R23 (204). Expand the projection as a restriction on the normal
+-- distance of the marked site. The other slots remain unrestricted.
+example (hb : 0<B) (u : FixedProduct (ℓ*B)) (j d : ℕ) (η : ℝ) {r : ℝ} (hr : 0<r) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ h : Fin (layerPred j+3),
+      let A := W n s
+      let V := fun f => (slabV195 A B (η/n) (halfSlots f) j).val
+      let e := fun x : ComplexSlots (SlabCoord (Site n (m n))) (layerPred j+3) =>
+        layerSize (fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤d then x v else 0)
+      e (V (faceHessian A (η/n)))<r ∧
+      e (V (productInput A (wrappedWindow g n) B η u))<r := by
+  filter_upwards [r23_204 p a scale hd aspect g hg hb u j d η hr] with n q
+  obtain ⟨s,w⟩ := q
+  refine ⟨s,fun h => ?_⟩
+  have t := w h
+  simpa only [show ∀ x : ComplexSlots (SlabCoord (Site n (m n))) (layerPred j+3),
+    leg194 (band204 d) h x=(fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤d then x v else 0) from fun x => funext (band_entry204 d h x)] using t
+
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j width : ℕ)
+    (η : ℝ) {r : ℝ} (hr : 0<r) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ h : Fin (layerPred j+3),
+      let A := W n s
+      let x := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
+      layerSize (fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤width then x v else 0)<r := by
+  filter_upwards [r23_204_total p a scale hd aspect g hg ha d hB β l j width η hr] with n q
+  obtain ⟨s,w⟩ := q
+  refine ⟨s,fun h => ?_⟩
+  have t := w h
+  rw [funext (band_entry204 width h _)] at t
+  exact t
+
+end
