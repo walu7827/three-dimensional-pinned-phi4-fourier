@@ -13526,3 +13526,87 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<�
   physical222 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K y hy lp ap dp approx
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+open scoped ContDiff
+
+open Classical
+
+-- R24 (223), with b still equal to n ε² in both comparisons.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K : ℕ)
+    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+    (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
+      f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
+    ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
+      x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
+    (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ)))
+    (lp : 0<ℓ) (i : ℕ) {t : ℝ} (tp : 0<t) :
+    ∀ᶠ n in atTop,∀ r ∈ Icc (0:ℝ) B,
+      let U := root222 (m:=m) p a n
+      let Z := path222 p a l P Q K y w n
+      let b := (n:ℝ)*ε n^2
+      (let v := (n:ℝ)*ε n*energy220 (Z (i+1) r) (complexRaise U⁻¹ (Z i r))
+       let a₁ := energy220 (Z i r) (slots203 (Z i r) (ret218 U B))
+       let a₂ := energy220 (Z i r) (slots203 (Z i r) (lossBoard220 ν))
+       |v-b*a₁|≤t ∧ |v-b*a₂|≤t ∧ |v-ℓ*a₂|≤t) ∧
+      (let v := (n:ℝ)*ε n*energy220 (deriv (Z (i+1)) r) (complexRaise U⁻¹ (deriv (Z i) r))
+       let a₁ := energy220 (deriv (Z i) r) (slots203 (deriv (Z i) r) (ret218 U B))
+       let a₂ := energy220 (deriv (Z i) r) (slots203 (deriv (Z i) r) (lossBoard220 ν))
+       |v-b*a₁|≤t ∧ |v-b*a₂|≤t ∧ |v-ℓ*a₂|≤t) :=
+  time223 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K y hy lp i tp
+
+-- The weighted source for (224) tends to the very same L i as in (222).
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K : ℕ)
+    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+    (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
+      f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
+    ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
+      x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
+    (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ)))
+    (lp : 0<ℓ) (ap : 0≤α) (dp : 0≤δ)
+    (approx : ∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
+      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) :
+    let z := fun n => ‖slabRead ν 1 (ε n) B (fun r =>
+      complexObservable p zero_le_one (a n) (root222 (m:=m) p a n) (w r • y n))‖
+    let Z := fun n i => state214 (root222 (m:=m) p a n) (ε n) P Q K
+      (start214 (l:=l) (y n)) w i
+    ∃ φ : ℕ → ℕ,StrictMono φ ∧ Tendsto (z ∘ φ) atTop (𝓝 (limsup z atTop)) ∧
+      ∃ N L : ℕ → ℝ,(∀ i,0≤N i ∧
+        Tendsto (fun n => norm222 B α (Z (φ n) i)) atTop (𝓝 (N i)) ∧
+        Tendsto (fun n => ∫ r in Icc (0:ℝ) B,Real.exp (-2*α*r)*
+          (energy220 (Z (φ n) i r) (Z (φ n) i r)+
+           energy220 (deriv (Z (φ n) i) r) (deriv (Z (φ n) i) r))) atTop (𝓝 (N i^2)) ∧
+        Tendsto (fun n => ∫ r in Icc (0:ℝ) B,ℓ*Real.exp (-2*α*r)*
+          (energy220 (Z (φ n) i r) (slots203 (Z (φ n) i r) (lossBoard220 ν))+
+           energy220 (deriv (Z (φ n) i) r)
+             (slots203 (deriv (Z (φ n) i) r) (lossBoard220 ν)))) atTop (𝓝 (L i)) ∧
+        Tendsto (fun n =>
+          let U := root222 (m:=m) p a (φ n)
+          let x := Z (φ n) i
+          let v := Z (φ n) (i+1)
+          ∫ r in Icc (0:ℝ) B,Real.exp (-2*α*r)*
+            ((φ n:ℝ)*ε (φ n)*energy220 (v r) (complexRaise U⁻¹ (x r))+
+             (φ n:ℝ)*ε (φ n)*energy220 (deriv v r) (complexRaise U⁻¹ (deriv x r))))
+          atTop (𝓝 (L i))) ∧
+      Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) ∧
+      limsup z atTop≤gradeCost220 B*Real.exp (α*B)*(∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) :=
+  physical223 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K y hy lp ap dp approx
+
+end
