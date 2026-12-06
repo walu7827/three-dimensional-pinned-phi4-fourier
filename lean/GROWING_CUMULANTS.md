@@ -4272,3 +4272,29 @@ $$
    $$\left|\sum_h S_h-3\epsilon D_{\rm pair}Y-EY-\epsilon^2\mathsf M_d V_l\right|_V=o(\epsilon^2),
      \qquad \mathsf M_d=-\sum_h(D_* C^T)_h.$$
    同一 $E$ 还保留对选中漂移的一阶乘积小量。$S_h$ 只含二点块。第三条还须处理求导后其余腿的多点块、主梯度向低次的投影和双向交叉，之后才能使用逆界得到完整 (194)。
+
+## R22 同阶生成元展开
+
+[原式 (194)](../ROUND22_LOCAL_CONTACTS.md#L46-L71)已在[原固定层](SlabHeat3D/Slice194Result.lean#L30)上验证。Lean 的层下标 $j$ 对应纸面 $l=j+1$，次数 $d=2l+2$。输入为 (191) 的 $K=V_l=n^{-l/2}Y_l$，范数为系数平方和开方后除以 $\sqrt V$。令 $C$ 为原能量漂移矩阵，$E$ 表示 (175) 的正交 Gram，$\mathsf M_d$ 表示 (194) 的二阶一体作用。
+
+**保留求导腿。** 设 $K_i(y)=K(i,y)$。对剩余标签的任意两腿布局 $e$，将 $i$ 加为第一个自由坐标得到 $\widetilde e$。[读取恒等式和近距离估计](SlabHeat3D/Slice194Near.lean#L21)把对 $i$ 的平方和还原为原张量按 $\widetilde e$ 的一次读取。仅对其余坐标换基。远距离部分仍用跨槽整块界，在求分拆和之前对 $i$ 取欧氏范数。[固定距离后再取尺寸极限](SlabHeat3D/Slice194Physical.lean#L27)，得到同阶多点二阶余项的整组范数为 $o(\epsilon^2)$，到任一低次的整组范数为 $o(\epsilon)$。没有乘上求导坐标的个数。
+
+**真实梯度交叉。** 记 $A_i(K)=\mathcal A_{d-1}K_i$，$P_i(K)=A_i(K)-O_{d-1}K_i$，$D_i(K)=\partial_i(\mathcal A_d K-O_dK)$。[低次方程](SlabHeat3D/Slice194Lower.lean#L27)给出 $P(K)$ 的归一化 Gibbs 向量范数为 $o(\epsilon)$，上一条投影梯度界给出 $D(K)$ 的同一阶小量。对任意对称输出 $H$，两者均为 $O(\epsilon)|H|_V$。以下用 $B(u,v)=\sum_{r,i} C_{ri}\int\overline{u_i}v_r\,d\mu$。将 $\partial O_d=dA-D$ 代回分部式并对低次使用正交性，[精确误差](SlabHeat3D/Slice194Entry.lean#L66)为
+$$
+ \langle O_d H,\mathsf L O_d K\rangle-d^2 B(A(H),A(K))
+ =B(D(H),D(K))-dB(D(H),P(K))-dB(P(H),D(K)).
+$$
+按原漂移矩阵界控制整个向量配对。[左侧除以体积](SlabHeat3D/Slice194CrossPhysical.lean#L28)后，绝对值至多为 $o(\epsilon^2)|H|_V$。
+
+**代回 (175)。** [求导后只在其余腿作用 Gram](SlabHeat3D/Slice194Pair.lean#L55)。恢复全部求导位置时，$d^2(d-1)!=d!\,d$，恰好对应 (173) 的 $d!$ 和 $d$ 个位置。保留全二点项及其余腿的一阶作用，再用上述多点余项界。由此得到 $E\mathsf L_{dd}K$ 的弱配对估计。将
+$$
+ Y=\mathsf C_d K+3\epsilon\,\mathrm{selectedDrift}(K)+\epsilon^2\mathsf M_d K,
+ \qquad \mathsf M_d=-\sum_h(D_* C^T)_h
+$$
+代入同一方程。前一轮的谐漂移比较和选中腿乘积估计消去前两项的误差。对最后一项用 [一体作用有界](SlabHeat3D/Slice194Mass.lean#L42)和 $E-I=O_d(\epsilon)$。以对称差本身作测试，[再用同一逆界](SlabHeat3D/Slice194Inverse.lean#L34)，得到 (194)。
+
+**量词与调用。** 固定层、正参数、窗口和有限测试列表后，有非负可积 $b(\eta)$，对每个 $t>0$，充分大尺寸时同一个真实正交表示对全部 $\eta$ 满足
+$$
+ |\mathsf L_{dd}K-Y|_V\le \epsilon^2 t\,b(\eta).
+$$
+纸面 $D_*$ 在能量坐标中为实际二点矩阵减单位阵再除以 $\epsilon^2$，零耦合处使用已证的乘回恒等式。这个包络可依赖固定层。增长层尾仍按 (186) 整体处理。移动正宽的局部控制属于②，尚待验证。[下一式 (196)](../ROUND22_LOCAL_CONTACTS.md#L84-L95)还须消去放大后的一阶项与真实温差源的配对。

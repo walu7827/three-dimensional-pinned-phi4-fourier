@@ -11599,3 +11599,90 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   physical_return194 p a scale hd aspect g hg ha d hB β l j
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open Finset MeasureTheory Set Filter PacketTopology Fin.CommRing
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate Topology Interval SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+
+variable {α δ : ℝ}
+local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let V := W n s
+        let μ := gibbs n (m n) ν 1 (ε n)
+        let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
+        let f := fun i => energyAppellTensor V μ (fun y => K (slotCons i y))-
+          physicalGrade p zero_le_one (a n) V (fun y => K (slotCons i y))
+        (∀ i,Integrable (fun x => ‖f i x‖^2) μ) ∧
+        (∑ i,∫ x,‖f i x‖^2 ∂μ)/slabVolume n (m n)≤8*(ε n*(t*b η))^2 :=
+  physical_slice_projection194 p a scale hd aspect g hg ha d hB β l j
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+        let V := W n s
+        let μ := gibbs n (m n) ν 1 (ε n)
+        let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
+        let O := physicalGrade (k:=layerPred j+2) p zero_le_one (a n) V
+        let A := fun X i => energyAppellTensor V μ (headSlices (k:=layerPred j+2) X i)
+        ∀ H : symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3),
+          ‖(∫ x,conj (O H.val x)*equilibriumAction ν 1 (ε n) (O K) x ∂μ)-
+            ((layerPred j+3:ℕ):ℂ)^2*(∑ r,∑ i,(energyDriftMatrix V r i:ℂ)*
+              (∫ x,conj (A H.val i x)*A K r x ∂μ))‖/slabVolume n (m n)≤
+            ε n^2*(t*b η)*layerSize H.val :=
+  physical_cross194 p a scale hd aspect g hg ha d hB β l j
+
+include scale hd aspect hg in
+example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
+      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let V := W n s
+      let μ := gibbs n (m n) ν 1 (ε n)
+      let T := symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3)
+      ∃ (O : T →ₗ[ℂ] (Phase n (m n) → ℂ)) (Q : T →ₗ[ℂ] T),
+        (∀ Y,IsGibbsGrade V μ Y.val (O Y)) ∧
+        (∀ Y Z,IsDiagonalOutput ν 1 (ε n) O Y Z ↔ Z=Q Y) ∧
+        (∀ H Y, (∫ x,conj (O H x)*equilibriumAction ν 1 (ε n) (O Y) x ∂μ)=
+          (∫ x,conj (O H x)*O (Q Y) x ∂μ)) ∧
+        ∀ η : ℝ,
+          let K := slabV195 V B (η/n) (halfSlots (F n V β l η)) j
+          let X : ComplexSlots (SlabCoord (Site n (m n))) (layerPred j+3) :=
+            ((Real.sqrt n:ℂ)⁻¹)^(j+1) •
+              (show ComplexSlots (SlabCoord (Site n (m n))) (layerPred j+3) from
+                layerY V (growingWindows B n)
+                  (paperWeights (growingWindows B n) (fun _ => 1) (η/n))
+                (halfSlots (F n V β l η)) (j+1))
+          let Dstar := ((ε n)^2)⁻¹ •
+            ((Matrix.of fun i r => ∫ x,energyChart V x i*energyChart V x r ∂μ)-1)
+          let P := fun y => ∑ z : LegPair (layerPred j+3),twoLegAction V⁻¹ z
+            (fun w => ∑ h ∈ z.val,driftLeg V h X w) y
+          let M := -∑ h,leg194 (Dstar*(energyDriftMatrix V)ᵀ) h X
+          let err := (Q K).val-harmonicAction V X-(3*(ε n:ℂ)) • P-(ε n:ℂ)^2 • M
+          Real.sqrt (∑ y,‖err y‖^2)/Real.sqrt (slabVolume n (m n))≤ε n^2*(t*b η) := by
+  obtain ⟨b,ib,bp,w⟩ := physical_diagonal194 p a scale hd aspect g hg ha d hB β l j
+  refine ⟨b,ib,bp,fun t ht => ?_⟩
+  filter_upwards [w t ht] with n h
+  obtain ⟨s,O,_,Q,diag,err⟩ := h
+  exact ⟨s,O,Q,diag.grade,diag.projection,
+    fun H Y => ((diag.projection Y (Q Y)).mpr rfl H).2.2,err⟩
+
+end
