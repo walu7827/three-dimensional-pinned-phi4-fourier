@@ -12366,3 +12366,54 @@ example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
   exact ⟨P,Q,v⟩
 
 end
+section
+open SlabHeat3D.EulerSum Filter Finset PacketTopology Matrix
+open MeasureTheory Set
+open scoped Interval ContDiff Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+variable {B : ℝ}
+variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+
+-- Expose the time reversal, clock, volume and finite-board coefficient in (102).
+include p in
+example {n M : ℕ} [NeZero M] {e : ℝ} (he : 0≤e) (hn : 0<n) (hb : 0≤B)
+    (η : ℝ) {f : Phase n M → ℂ} (hf : MemLp f 2 (gibbs n M ν 1 e))
+    {g : ℝ → ℂ} (hg : Continuous g) :
+    ‖sourceRead ν 1 e (B*n) (η/n) f -
+      (∫ r in (0:ℝ)..B,g r*(((n:ℝ)/slabVolume n M) •
+        (∫ x, (trueSource ν 1 e (n*(B-r)) x:ℂ)*f (momentumReverse x) ∂gibbs n M ν 1 e)))‖^2 ≤
+      (∫ r in (0:ℝ)..B,‖portPhase η (B-r)-g r‖^2)*
+        ((n:ℝ)/(n+1)*((∫ x,‖f x‖^2 ∂gibbs n M ν 1 e)/slabVolume n M)) :=
+  source_clock_error211 p he hn hb η hf hg
+
+-- One fixed smooth weight handles both final segments and both sums over legs.
+include scale hd aspect in
+example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (j : ℕ) {δ : ℝ} (h : 0<δ) :
+    ∃ P Q : RealPoly211,
+      (∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
+        ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) ∧
+      ∀ η : ℝ,∃ w : ℝ → ℂ,ContDiff ℝ ∞ w ∧ HasCompactSupport w ∧ tsupport w ⊆ Ioo 0 B ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ∀ f,f=faceHessian (W n s) (η/n) ∨
+          f=productInput (W n s) (wrappedWindow g n) B η u →
+        ∀ x,x=(slabV195 (W n s) B (η/n) (halfSlots f) j).val ∨
+          x=((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerIntegral (W n s) (growingWindows B n j)
+          (portPhase (η/n)) (nextLayerX (W n s) (growingWindows B n)
+            (paperWeights (growingWindows B n) (fun _ => 1) (η/n)) (halfSlots f) j) →
+        let Y := ∑ i,leg194 (D206 ν) i x
+        let Z := ∑ i,leg194 (board211 P Q (energyDriftMatrix (W n s))ᵀ) i x
+        let F := fun z => slabRead ν 1 (ε n) B (fun r =>
+          complexObservable p zero_le_one (a n) (W n s) (d:=layerPred j+1) (w r • z))
+        ‖bracket196 p (a n) s B η x-F x‖<δ ∧
+        ‖bracket196 p (a n) s B η Y-F Z‖<δ :=
+  physical_clock211 p a scale hd aspect hb g hg u j h
+
+end

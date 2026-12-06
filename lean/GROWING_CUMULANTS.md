@@ -4560,4 +4560,29 @@ $$
 
 **恢复 (210)。** [平均项](SlabHeat3D/Poly211Weights.lean#L24)在 $l=i+2$ 乘 $(\epsilon\sqrt n)^i n/R_l$，其中 $n/R_l=\exp(\mathrm{windowExponent}(i))$。[单腿项](SlabHeat3D/Poly211Weights.lean#L46)在 $l=j+1$ 乘 $(\epsilon\sqrt n)^{j+1}$。两系数[逐固定层有界](SlabHeat3D/Poly211Weights.lean#L62)。未交换撤去逼近、尺寸极限与增长层截断的次序。
 
-**余项。** 还要对恒等和固定多项式输入证明 (211)。下一步按 [R24 §2](../ROUND24_DRESSED.md#L29-L51) 处理原相位与紧支光滑时间权的接合，复用已有 (102)、(212) 和真实分阶恒等式。后续仍需 (213)、辅助传播与增长阶尾、精确能量系数以及撤去参数。
+## R24 原相位的时间逼近
+
+[R24 §2](../ROUND24_DRESSED.md#L29-L41) 在 (212) 后只对固定层、固定空间输入换权。写 $w(r)=e^{i\eta(B-r)}$，$V=nM^2$，$f=O_j\operatorname{Sym}H$。由[原时钟换元](SlabHeat3D/Clock211Time.lean#L19)，$t=n(B-r)$，原配对是 $\int_0^B w(r)K_f(r)\,dr$，其中
+
+$$
+ K_f(r)=\frac nV\int (P_{n(B-r)}\sigma)(z)\, f(\Theta z)\,d\mu(z).
+$$
+
+$\Theta$ 是动量反演。这里是双线性配对。用 [(102)](WEIGHTED_SOURCE.md) 的时钟平方界和 Cauchy–Schwarz 得到[有限板误差](SlabHeat3D/Clock211Time.lean#L44)
+
+$$
+ \left|[f,S_\eta]-\int_0^B g(r)K_f(r)\,dr\right|^2
+ \le \|w-g\|_{L^2(0,B)}^2\frac{n}{n+1}\frac{1}{V}\int |f|^2\,d\mu .
+$$
+
+[截断](SlabHeat3D/Clock211Cut.lean#L21)取光滑函数乘 $w$，支撑紧含于 $(0,B)$，只在两端长度各 $d$ 的区间付出至多 $2d$ 的平方误差。无需在端点逼近导数。[分阶代表](SlabHeat3D/Clock211Grade.lean#L38)用实部、虚部的正交投影和唯一性识别 Gibbs 等价类。反演保持 Gibbs 测度，故[换权积分](SlabHeat3D/Clock211Grade.lean#L70)恰是[分阶恒等式](SlabHeat3D/SlotIdentity.lean#L50)使用的同一个时间读数。
+
+[固定层界](SlabHeat3D/Clock211Power.lean#L37)在原分阶小量条件下用 $2j! |H|_V^2$ 控制归一平方范数。沿给定序列该条件最终成立。[代回 (211)](SlabHeat3D/Clock211Physical.lean#L24)时，先定精度与空间多项式，再逐固定 $\eta$ 选同一个 $g$，最后增大尺寸。两类 (111) 输入、两种末段权都满足
+
+$$
+ \left|[O_j\operatorname{Sym}X,S_\eta]-\mathcal F_j(gX)\right|<\delta,\qquad
+ \left|[O_j\operatorname{Sym}D_{[j]}X,S_\eta]
+       -\mathcal F_j(gP_0(C^T)_{[j]}X)\right|<\delta .
+$$
+
+第二式同时支付空间替换与时间换权。尺寸起点可依赖频率。还须证明右侧所用的两个光滑测试读数趋零，才能撤去精度得到 (211)。下一步是 (213) 的两条弱估计，随后仍需辅助传播、增长阶尾和能量系数。

@@ -268,3 +268,4 @@ import SlabHeat3D.Top210Physical
 import SlabHeat3D.Loss208Measure
 import SlabHeat3D.Pos208Minimum
 import SlabHeat3D.Poly211Weights
+import SlabHeat3D.Clock211Physical

@@ -9977,3 +9977,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.mean_eq211
 #print axioms SlabHeat3D.EulerSum.diagonal_eq211
 #print axioms SlabHeat3D.EulerSum.weights_bound211
+#print axioms SlabHeat3D.EulerSum.phase_smooth211
+#print axioms SlabHeat3D.EulerSum.smooth_weight211
+#print axioms SlabHeat3D.EulerSum.source_clock211
+#print axioms SlabHeat3D.EulerSum.source_clock_error211
+#print axioms SlabHeat3D.EulerSum.observable_grade211
+#print axioms SlabHeat3D.EulerSum.slab_clock211
+#print axioms SlabHeat3D.EulerSum.fixed_clock211
+#print axioms SlabHeat3D.EulerSum.physical_clock211
