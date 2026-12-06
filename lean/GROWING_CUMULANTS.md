@@ -4475,3 +4475,29 @@ $2(n^{-1/2}+|\eta/n|)LCb+L|E_hV_l|_V$。这证明逐频率配对消失。未主�
 **代回 (210)。** [恢复原系数](SlabHeat3D/Polar207Layer.lean#L38)时 $l=j+1$，$\epsilon^l$ 与 $Y_l=n^{l/2}V_l$ 合成 $(\epsilon\sqrt n)^l$。对每个固定 $l$ 恢复全部腿。[开板局部矩阵和 $D$ 的统一界](SlabHeat3D/Polar207Point.lean#L55)与 (201) 首界给出可积频率支配。结合 [MatchesTime 下的可积性与带号极限](SlabHeat3D/Polar207Integral.lean#L28)、(203) 的真实配对等式，得到[第 $l$ 层的原差](SlabHeat3D/Polar207Join.lean#L20)可积且[积分趋零](SlabHeat3D/Polar207Retained.lean#L29)。$l=1$ 使用初始四阶项，每一层都保留从 $l+1$ 返回的下降。长时 $Y_l$ 和真实源均未改动。
 
 **余项。** [(210)](../ROUND23_ONE_LEG.md#L127-L146) 仍需把 (200) 的截断取到 $L+1$，支付第 $L+1$ 层的平均与静态项，然后按原次序撤截断。[(208)–(209)](../ROUND23_ONE_LEG.md#L105-L124) 是接入 R24 还需的独立步骤。
+
+
+## R23 撤去层截断
+
+[R23 §6](../ROUND23_ONE_LEG.md#L127-L146) 的 [`r23_210`](SlabHeat3D/Top210Physical.lean#L48) 对每个固定的原合并测试给出
+$$
+\lim_{L\to\infty}\limsup_n
+\left|\int\big([\mathcal A_6X_2,S_\eta]-[W_L,S_\eta]\big)\,d\eta\right|=0 .
+$$
+Lean 同时验证先后充分大的 $L,n$ 下两项可积，且内层取上极限的实数列最终有上界。开板时钟、真实 Gibbs 源和 (119) 的合并权都保留。
+
+**边界层。** 在 [R22 (200)](SlabHeat3D/Join199Physical.lean#L28) 取 $L_0=L+1$。记 $m_l,t_l$ 为带原系数的平均和静态读数，$t_1$ 为初始四阶项，$e_l$ 为本层静态项减去来自下一层的下降及单腿和读数。[逐层等式](SlabHeat3D/Top210Terms.lean#L38)相加得到[逐频率恒等式](SlabHeat3D/Top210Sum.lean#L24)
+$$
+ [\mathcal V_{L+1},S_\eta]-[W_L,S_\eta]
+ =\sum_{l=1}^L e_l+m_{L+1}+t_{L+1}.
+$$
+$e_L$ 包含最后一次下降。用 (202)–(207) 的[已证固定层替换](SlabHeat3D/Polar207Retained.lean#L29)，对每个固定 $L$，[有限和的带号积分](SlabHeat3D/Top210Fixed.lean#L38)趋零。
+
+**两项上界。** 平均直接用 (184) 的第一项。[静态项](SlabHeat3D/Top210Static.lean#L21)先用 (183) 的整层界，再对 $j_l$ 条腿求和。矩阵范数由 (197) 在零时的界及 (203) 的静态误差一致控制。[次数和阶乘](SlabHeat3D/Top210Cost.lean#L14)随 (173) 一起吸收进 $e^{C(l+1)^6}$。令 $i=L-1$，用 (185) 前的同一可求和序列，得到[与截断无关的常数](SlabHeat3D/Top210Board.lean#L22)和 $u_i\to0$，使
+$$
+ |m_{L+1}+t_{L+1}|\le u_i |K|_V
+ \le u_i\sqrt{2}\,b(\eta)/2 .
+$$
+这里 $K$ 是初始二槽输入，$b$ 是 (191) 的可积支配。每个 $i$ 的尺寸门槛可以不同。[积分界](SlabHeat3D/Top210Integral.lean#L26)因此允许先取尺寸上极限，再撤去截断。
+
+**下游。** [R24 (211)](../ROUND24_DRESSED.md#L15-L24) 仍须证明两类固定层读数消失。[R24 代回 (210)](../ROUND24_DRESSED.md#L250) 才能消去整个六阶积分。损失边际 (208) 和辅助传播 (209) 仍是这一步的独立输入。
