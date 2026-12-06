@@ -8467,3 +8467,64 @@ example (V E W D : Type*) [Fintype V] [DecidableEq V] [Fintype E]
   intro n M _ ε he hs X Y hx hy x y
   exact wick_covariance_bound X Y hν he hs hx hy x y
 end
+
+section
+open SlabHeat3D.EulerSum Finset
+open scoped ComplexConjugate Matrix
+set_option maxHeartbeats 2400000
+set_option backward.isDefEq.respectTransparency false
+
+-- Check the actual bath average and physical basis columns, including
+-- the order of the two indices on E(t).
+example (n M k : ℕ) [NeZero M] {ν ε t : ℝ} (hν : 0<ν) (he : 0≤ε)
+    (hs : 3*ε<ν^4) (ht : 0≤t) (V E : Type*) [Fintype V] [DecidableEq V] [Fintype E]
+    (X : WickDiagram n M (Fin k) V E) (x : Phase n M) :
+    let U := hartreeEnergyRoot n M hν zero_le_one he hs
+    let H := referenceGibbs U
+    (∫ w,energyAppellTensor 1 H X.tensor (referencePath U (x,w) t) ∂bathLaw M)=
+      energyAppellTensor 1 H (fun a =>
+        ∑ f : V → Site n M,((∏ v,X.weight v (f v))*
+          (∏ e,X.matrix e (f (X.a e)) (f (X.d e))))*
+          ∏ i,∑ j,X.row i (f (X.r i)) j*
+            (energyChart 1 (hartreeState U U⁻¹ t (nativeColumn (a i))) j:ℂ)) x := by
+  exact congrFun (diagram_transition hν he hs X ht) x
+
+-- Each law uses its own means. Both times and all coefficients are
+-- chosen after the constant, and neither sum needs a parity hypothesis.
+example {ι κ : Type*} [Fintype ι] [Fintype κ] (a : ι → DiagramShape)
+    (b : κ → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
+    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t u : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+      (X : ∀ i,(a i).Input n M) (Y : ∀ j,(b j).Input n M),
+      0≤t → 0≤u → (∀ i,(X i).admissible) → (∀ j,(Y j).admissible) →
+      (∀ i,(X i).Bounded L) → (∀ j,(Y j).Bounded L) →
+      let U := hartreeEnergyRoot n M hν zero_le_one he hs
+      let f := harmonicTransition U t (fun z => ∑ i,(X i).test U z)
+      let g := harmonicTransition U u (fun z => ∑ j,(Y j).test U z)
+      let cov := fun μ : Measure (Phase n M) =>
+        (∫ x,conj (f x)*g x ∂μ)-conj (∫ x,f x ∂μ)*(∫ x,g x ∂μ)
+      ‖(cov (gibbs n M ν 1 ε)-cov (referenceGibbs U))/(slabVolume n M:ℂ)‖≤C*ε := by
+  refine ⟨∑ i,∑ j,differenceBound (a i) (b j) ν L,?_⟩
+  intro n M _ ε t u he hs X Y ht hu hx hy x y
+  dsimp only
+  rw [mul_comm _ ε]
+  exact (sum_two_time_bound hν he hs a X b Y ht hu hx hy x y).2
+
+-- Only the full input is odd. Recover the unsquared norm with one
+-- volume divisor under the square root. Check force parity separately.
+example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
+    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+      (X : ∀ i,(a i).Input n M),
+      0≤t → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
+      let U := hartreeEnergyRoot n M hν zero_le_one he hs
+      let Z := fun z => ∑ i,(X i).test U z
+      let f := harmonicTransition U t Z
+      let B := hartreePerturbation (hartreeProfile n M hν zero_le_one he hs)
+      (∀ z,Z (slabReflection z)= -Z z) →
+      MemLp f 2 (gibbs n M ν 1 ε) ∧
+      Real.sqrt ((∫ z,‖f z‖^2 ∂gibbs n M ν 1 ε)/slabVolume n M)≤C ∧
+      (∀ z,B f (slabReflection z)= -B f z) := by
+  refine ⟨Real.sqrt (∑ i,∑ j,covarianceBound (a i) (a j) ν L),?_⟩
+  intro n M _ ε t he hs X ht hx x U Z f B odd
+  obtain ⟨m,b⟩ := sum_transition_power hν he hs a X ht hx x odd
+  exact ⟨m,Real.sqrt_le_sqrt b,sum_force_odd hν he hs a X ht odd⟩
+end

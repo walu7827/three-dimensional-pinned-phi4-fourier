@@ -210,3 +210,4 @@ import SlabHeat3D.PrescribedBath
 import SlabHeat3D.MiddleReturnLimit
 import SlabHeat3D.PhysicalGraphComparison
 import SlabHeat3D.WickCovarianceBound
+import SlabHeat3D.WickSumBounds

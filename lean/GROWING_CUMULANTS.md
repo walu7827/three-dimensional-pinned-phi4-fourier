@@ -3267,3 +3267,26 @@ $C,C'$ 是在固定分拆和位置、动量分量选择上的有限和，只依�
 **尚缺的调用。** 还须把两段 $P_t^H$ 在原输入上识别为未配行右乘 $E(t)$，验证同一输入界与时间无关。对 $B P_t^H Z$ 须保留动量微分边、新增三条位置腿及其与剩余腿的全部谐收缩。固定有限和使用中心化，镜像奇性在总和上去均值，才能回到 (120) 的两个原范数。完整 (120)、(121) 和四阶消去 (128) 仍待证。
 
 **下一步可直接复用的原证明。** [harmonic_wick_transition](SlabHeat3D/ConditionalWick.lean#L53) 已在每个初态上证明任意次数的谐 Wick 传播，系数用[能量坐标](SlabHeat3D/CoefficientKernel.lean#L45-L55)。这里的图以原坐标读出。须对同一谐律逐腿接上[坐标变换](SlabHeat3D/EnergyAppell.lean#L32)及其逆向，核对行右乘与系数转置的方向。正向、逆向和中间演化的整块范数分别已有 [physical_chart_bound](SlabHeat3D/EnergyChartMatrix.lean#L41)、[inverse_chart_bound](SlabHeat3D/TwoLegBound.lean#L31) 和 [coefficient_array_contract](SlabHeat3D/CoefficientKernel.lean#L45)。剩下的接合要保留原图顶点求和和固定次数下的整块行界。
+
+## R14 两时间传播与镜像去均值
+
+[R14 (120)](../ROUND14_FOURTH_RETURN.md#L30-L39) 允许两段时间独立，图和次数在取尺寸极限前固定。取 $\nu>0$、$0\le\epsilon$、$3\epsilon<\nu^4$，原权、边矩阵和行的分量块共用上界 $L\ge1$。固定有限和允许不同项有不同的次数、顶点和边。以下常数只依赖这些固定指标、$\nu,L$。随板尺寸增长的次数仍用 R21 第二节的统一估计。
+
+**原行怎样传播。** 令 $D$ 为能量坐标变换，$S(t)$ 为能量坐标中的谐演化。[原物理基列](SlabHeat3D/PhysicalEvolution.lean)给出 $E(t)=D^{-1}S(t)D$。[坐标变换](SlabHeat3D/DiagramChart.lean)始终保持同一谐 Wick 减项。把[各行右乘](SlabHeat3D/DiagramRows.lean)展开后，已有的浴条件平均给出[逐初态恒等式](SlabHeat3D/DiagramTransition.lean)。每条未配行变成 $vE(t)$，所有顶点权和内部边不变。由能量收缩和正逆坐标界得到整块算子界。将输入列按位置、动量零延拓再限制到输出分量，得到[传播后的共同行界](SlabHeat3D/DiagramColumnBound.lean)，与时间和尺寸无关。
+
+**两态比较。** 对任意 $t,t'\ge0$，将上述两组行代入[静态比较](SlabHeat3D/WickCovarianceBound.lean)，得到[两图的估计](SlabHeat3D/TwoTimeWick.lean)。写 $F=P_t^H Z$、$G=P_{t'}^H Y$。[有限和的证明](SlabHeat3D/WickSumBounds.lean)保留不同图之间的交叉项，第一槽取复共轭。两种律分别减去各自的均值乘积，得
+
+$$
+ V^{-1}|\operatorname{Cov}_\mu(F,G)|\le C,\qquad
+ V^{-1}|\operatorname{Cov}_\mu(F,G)-\operatorname{Cov}_H(F,G)|\le C'\epsilon .
+$$
+
+这一步不需要奇性，取 $Y=Z$ 即为 (120) 第二式。它给出 [(121)](../ROUND14_FOURTH_RETURN.md#L41-L57) 中两时间积分所需的逐时误差。
+
+**总和去均值。** [谐传播与反射交换](SlabHeat3D/MirrorWickTransition.lean)，故只要 $Z$ 的总和镜像奇，$F$ 也镜像奇。取 $G=F$，由真实 Gibbs 反射不变性，[真实均值为零](SlabHeat3D/FiniteWickCentering.lean)。于是 $F\in L^2(\mu)$ 且 $\|F\|_*^2=V^{-1}\int |F|^2\,d\mu\le C$。[原命题检查](PhysicalStatementChecks.lean)直接展开浴平均、两态均值和平方根内的体积因子，常数在尺寸、耦合、两段时间和输入系数之前选定。
+
+**第一式还缺力项。** 已证 [$BF$ 仍镜像奇](SlabHeat3D/WickSumTransition.lean)。还须按原文写出动量微分边及新增三条位置腿与原剩余腿的谐收缩，证明每项的图条件和共同界。三条全收缩时仍保留微分边。中心化消去常数后才可用总和奇性得到 $\|BF\|_*$ 一致界。(121) 的生成元误差和短时平均尚待接入。
+
+下一步在[原算子](SlabHeat3D/HartreePerturbation.lean#L19-L22)中保留符号。若一项的未配行为 $v_i$，尚须把
+$B=-\sum_l :q_l^3:_H\,\partial_{p_l}$
+代入图和。对每个被微分的标号 $i$，边系数应为 $v_i(p_l)$。若新增位置腿与原剩余标号 $j$ 收缩，另得 $(v_j\Sigma P_q^T)_l$。同一个位置出现多次仍须区分标号。[逐标号方向导数](SlabHeat3D/AppellDirection.lean#L49)允许保留这一求和。[能量坐标的插入公式](SlabHeat3D/HarmonicCreation.lean#L28)中配对核是单位阵，回到物理坐标时须恢复 $\Sigma$，并消去三条新增腿内部的配对。这里列出的是尚待接合的公式。
