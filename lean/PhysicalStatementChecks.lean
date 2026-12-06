@@ -10807,3 +10807,66 @@ example (hd : 0<δ) : ∃ r : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0�
       (∀ v : SlabCoord (Site n M) → ℝ, (∑ i,(∑ x,(readingRowAt B 0 c i x-L i x)*v x)^2)≤δ^2*∑ x,v x^2) :=
   birth_rows192 p hd
 end
+
+section
+open SlabHeat3D.EulerSum
+open scoped Matrix.Norms.L2Operator
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1500000
+variable {ν δ t : ℝ} (p : 0<ν)
+
+example (n M : ℕ) [NeZero M] (B : Matrix (Site n M) (Site n M) ℝ)
+    (x y : SlabCoord (Site n M)) :
+    oneCoefficientFlow B t (Pi.single y 1) x=
+      NormedSpace.exp (t • (energyDriftMatrix B)ᵀ) x y :=
+  congrArg (fun A => A x y) (coefficient_exp192 B t)
+
+example (hd : 0<δ) :
+    ∃ r : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+      let B := hartreeEnergyRoot n M p zero_le_one a s
+      ∃ F : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,
+        (∀ x y,r<slabSteps (Sum.elim id id x) (Sum.elim id id y) → F x y=0) ∧
+        ∀ v : SlabCoord (Site n M) → ℝ,
+          (∑ x,(∑ y,(coefficientEntry B t x y-F x y)*v y)^2)≤δ^2*∑ y,v y^2 := by
+  obtain ⟨r,h⟩ := flow192 p t hd
+  refine ⟨r,?_⟩
+  intro n M _ ε a s
+  obtain ⟨F,u,b⟩ := h n M a s
+  exact ⟨F,u,array192 b⟩
+
+example (n M : ℕ) [NeZero M] (B : Matrix (Site n M) (Site n M) ℝ)
+    (L : Matrix (Site n M) (SlabCoord (Site n M)) ℝ) (j : Site n M) (x : SlabCoord (Site n M)) :
+    oldRow192 B L j x=
+      (∑ i,L j (.inl i)*siteReadingRow B⁻¹ false i x)+
+      ∑ i,L j (.inr i)*siteReadingRow B⁻¹ true i x := by
+  simpa only [reading_row_zero] using old_row_expand192 B L j x
+
+example (ht : 0≤t) (hd : 0<δ) :
+    ∃ R : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4)
+      {k : ℕ} (e : MarkLayout (k+3) (k+1)) (r : Fin 2) (c : Fin 2 → Bool),
+      let B := hartreeEnergyRoot n M p zero_le_one a s
+      ∃ (F : Matrix (Site n M) (Site n M) ℝ)
+        (L : Matrix (Site n M) (SlabCoord (Site n M)) ℝ),
+        (∀ i j,R<slabSteps i j → F i j=0) ∧
+        (∀ i x,R<slabSteps i (Sum.elim id id x) → L i x=0) ∧
+        ‖F‖≤readingScale ν ^ 2+1 ∧ ‖L‖≤readingScale ν*forwardCost ν 1+1 ∧
+        ∀ (u : RelativeStep) (X : ComplexSlots (SlabCoord (Site n M)) (k+1))
+          (f : Fin (k+1)) (z : Fin (k+3)),
+          (e (.inl r)).val<3 → (e (.inr f)).val<3 → z.val<3 →
+          z≠e (.inl r) → z≠e (.inr f) →
+          cLength (offset193 u B 0 e c (propagateSlots B t (rawRise B⁻¹ X))) /
+            Real.sqrt (slabVolume n M) ≤
+          cLength (mixedStack192 (rows193 n M u) B e r f z X F (oldRow192 B L)) /
+            Real.sqrt (slabVolume n M)+δ*layerSize X := by
+  obtain ⟨R,h⟩ := replace_rise192 p ht hd
+  refine ⟨R,?_⟩
+  intro n M _ ε a s k e r c
+  obtain ⟨F,L,hf,hl,b,d,q⟩ := h n M a s e r c
+  refine ⟨F,L,hf,hl,b,d,?_⟩
+  intro u X f z hm hw hz zm zf
+  apply (offset193_le _ _ _ _ _ _).trans
+  have v := div_le_div_of_nonneg_right (q (rows193 n M u) X f z hm hw hz zm zf)
+    (Real.sqrt_nonneg (slabVolume n M))
+  rw [add_div,mul_div_assoc] at v
+  exact v
+end
