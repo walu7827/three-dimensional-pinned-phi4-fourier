@@ -9645,3 +9645,76 @@ example :
   obtain ⟨β,inv,_,lim⟩ := r17_middle_expansion p a scale hd aspect hl g hg ha d hB
   exact ⟨β,inv,lim⟩
 end
+
+section
+open SlabHeat3D.EulerSum Finset Matrix
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+local notation "K" => physicalHartree n M p zero_le_one a s
+local notation "G" => gibbs n M ν 1 ε
+local notation "Δ" => gap149 U ν ε
+local notation "B" => sym149 K Δ ε
+local notation "R" => rem149 Δ
+
+-- All four sites can agree. The three pairings still contribute separately.
+example (hp : 0<ε) (l : S) :
+    jointCumulant G (fun _ : Fin 4 => fun x => x.1 l) univ=
+      (B*K⁻¹) l l-3*Δ l l*Δ l l := by
+  have h := r17_149_cumulant p a s hp (b:=univ) (by decide)
+    (Finset.mem_univ (0 : Fin 4)) (fun _ => siteLeg l) l (.inl l)
+    (fun _ _ _ => site_leg_apply l) (fun _ => rfl)
+  simp only [site_leg_apply,block149,Sum.elim_inl,Matrix.add_apply,rem149,Matrix.smul_apply,
+    smul_eq_mul,diagonal_mul,diag_apply] at h
+  rw [h]
+  ring
+
+example (hp : 0<ε) (l j : S) :
+    jointCumulant G (fun r : Fin 4 => fun x => if r=0 then x.2 j else x.1 l) univ=0 := by
+  let F := fun r : Fin 4 => if r=0 then energyLeg (1 : Matrix S S ℝ) (.inr j) else siteLeg l
+  have h := r17_149_cumulant p a s hp (b:=univ) (by decide)
+    (Finset.mem_univ (0 : Fin 4)) F l (.inr j)
+    (by intro r _ ne x; simp [F,ne,site_leg_apply]) (by simp [F])
+  have e (r : Fin 4) (x : Phase n M) : F r x=(if r=0 then x.2 j else x.1 l) := by
+    by_cases z : r=0
+    · simp only [F,if_pos z]; rfl
+    · simp [F,z,site_leg_apply]
+  simp_rw [e] at h
+  exact h
+
+example (hp : 0<ε) :
+    Bᵀ=B ∧ ‖energyOp (fun i j => (B i j:ℂ))‖≤symCost149 ν*ε ∧
+    ‖energyOp (fun i j => (R i j:ℂ))‖≤3*gapCost149 ν^2*ε^4 :=
+  ⟨sym149_transpose p a s,r17_149_norm p a s hp⟩
+
+-- Read the two surviving rows on the same energy vector. Exchanging
+-- the contracted labels preserves this weight, even when rows coincide.
+example (hp : 0<ε) (A : J → J → ℂ) (t : ℝ) (i : S) (x : J → ℂ) :
+    let f := fun v w : Fin 4 =>
+      ∏ y ∈ (univ.erase v).erase w,fourLabelRows U A t i y ⬝ᵥ x
+    (∑ v,∑ w ∈ univ.erase v,f v w*ordered150 U G A t i v w)=
+      ∑ v,∑ w ∈ univ.filter (v < ·),f v w*
+        (-deriv (primitive150 U K Δ ε A v w i) t+
+          (error150 Δ (native44 U A t v) (native44 U A t w) i+
+           error150 Δ (native44 U A t w) (native44 U A t v) i)) := by
+  intro f
+  apply r17_150_energy p a s hp A t i f
+  intro v w
+  have e : ((univ : Finset (Fin 4)).erase v).erase w=(univ.erase w).erase v := by
+    ext y
+    simp only [mem_erase]
+    tauto
+  unfold f
+  rw [e]
+
+example (hp : 0<ε) {A : J → J → ℂ} {d t : ℝ} (k : 0≤d) (h : PairBound A d)
+    (ht : 0≤t) (v w : Fin 4) (i : S) :
+    let L := longRows44 ν d
+    let f := primitive150 U K Δ ε A v w i
+    ‖f t‖+‖deriv f t‖≤symCost149 ν*(L^4+2*L^3)*ε ∧
+    ‖error150 Δ (native44 U A t v) (native44 U A t w) i‖≤3*gapCost149 ν^2*L^2*ε^4 :=
+  r17_150_bounds p a s hp k h ht v w i
+end
