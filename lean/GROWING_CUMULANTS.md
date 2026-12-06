@@ -3392,3 +3392,33 @@ $$
 $$
 
 三项保留同一真实源和终时。这个等式保留了每一项的符号。(119) 外层的频率权、有限和、因子 $\epsilon^2N$ 与极限次序保持原样。第一项已按 (122) 处理。第二项还缺 [固定外段 (124)](../ROUND14_FOURTH_RETURN.md#L75-L82) 和 [长外段至 (128)](../ROUND14_FOURTH_RETURN.md#L83-L133)。第三项原样留给后续六次返回。
+
+## R14 四次输出的有限平移逼近
+
+[原文 (123) 至 (124)](../ROUND14_FOURTH_RETURN.md#L71-L82) 要在固定外时刻 $t$ 和频率 $\eta$ 下，先选有限平移，再令尺寸增长。对端面和体内两种输入，[`fixed44_face` 与 `fixed44_packet`](SlabHeat3D/Return44Inputs.lean) 已给出这一步及固定区间支配。对任意 $r>0$，存在一组不随板尺寸改变的平移偏移量，使得在所有充分大的板上，谐均方误差除以 $V$、真实均方误差除以 $V$ 和真实源读数的绝对误差都小于 $r$。源的终时始终是 $Bn$，频率是 $\eta/n$。支配界在选取外时刻前成立。
+
+### 两条边与两条余腿
+
+令 $Q=(\Sigma P_q^\top)^\top$。把四条带标签的行和 $Q$ 换成近似行，设每个矩阵及近似的算子范数至多 $K$，每个差的 Hilbert–Schmidt 范数除以 $\sqrt V$ 至多 $d$。对每个有序选择，令 $C_{il}=p_{il}(v)h_{il}(w)$。[行堆叠](SlabHeat3D/Return44Stack.lean)将张量积限制在两个行指标相同处。[矩阵证明](SlabHeat3D/Return44Matrix.lean)把四个槽分成两对，得到
+
+$$
+ (e\otimes e)^\top C^\top (y\otimes z).
+$$
+
+这里每个张量积均按行堆叠。$p$ 是动量列，$h$ 是与 $Q$ 的行配对。沿用 R9 的矩阵乘积差和逐元乘积差，先控制 $C$ 的误差，再用 $C$ 的算子界控制两条余腿的误差。对 (123) 的全部有序选择求和并保留系数 $3$，得到 $\|T_4-T'_4\|_{\rm HS}/\sqrt V\le180K^4d$。常数只需独立于尺寸。
+
+### 镜像、真实误差与支配
+
+[镜像证明](SlabHeat3D/Return44Reflection.lean)追踪唯一变号的旧行。它可落在任一边或余腿上，整个原张量都是奇的。取近似的镜像奇部不会增大到原张量的距离。[差的图展开](SlabHeat3D/Return44ApproxGraph.lean)使用同一对求和指标，镜像作用于开放列。[均方估计](SlabHeat3D/Return44Power.lean)先合并带号系数，再作逆坐标变换。由谐 Wick 等距和对称化收缩，归一化谐均方误差至多
+
+$$
+ 4!\left[(1+1/\nu)^4\,180K^4d\right]^2.
+$$
+
+[代入 (120)](SlabHeat3D/Return44Difference.lean) 时保留差的全部交叉项。奇性保证总和在两种平衡下均值为零。因此真实归一化均方误差只需再加 $C(\nu,K)\epsilon$。由 (102)，取平方根后乘 $\sqrt{Bn/(n+1)}$ 控制原读数之差。[支配界](SlabHeat3D/Return44Domination.lean)直接作用于原输入，对全部非负外时刻使用同一常数。
+
+### 两种原输入与剩余步骤
+
+[物理行](SlabHeat3D/Return44Covariance.lean)从两时协方差 $X(t)$ 和正向能量坐标矩阵 $D$ 恢复 $E(t)=X(t)D^2$。$Q$ 取 $X(0)$ 的位置行，末条输入行取 $A D E(t)$ 的动量行。[R9 的固定时间近似](SlabHeat3D/Return44Finite.lean)、[端面 (51) 和体内 (113) 的 Fejér 近似](SlabHeat3D/Return44Polynomials.lean)经[行选择与乘积](SlabHeat3D/Return44ShiftRows.lean)给出固定平移。算子界先于容差选定。尺寸门槛可依赖已选多项式。体内测试使用纸面规定的镜像奇性，由[板测试对称性](SlabHeat3D/ParitySymbols.lean)给出。对 Hartree 小量范围外的有限前缀，证明仅在辅助序列上补零，再把结论逐板移回原序列。
+
+(124) 仍缺固定平移项本身的消去。须展开共同基点的偏移，控制跨周期接缝的行，再用 (121) 的固定偏移和混合分量估计。原文对一阶导数调用 [R10 (83)](SlabHeat3D/BackwardDecay.lean)，二阶导数还需按 [R14 第 2 节](../ROUND14_FOURTH_RETURN.md#L55-L57) 用节点 $0,\ldots,26$ 验证可积衰减。随后用支配收敛处理固定外段。长外段的 (125)–(127)、频率合并 (128) 和六次返回仍待证。

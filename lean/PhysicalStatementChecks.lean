@@ -8784,3 +8784,76 @@ example {A : J → J → ℂ} (sym : ∀ i j,A i j=A j i)
       sourceRead ν 1 ε T ξ (energyAppellTensor U H (returnSixSlots U A T ξ)) :=
   projected_source_split hν he hs sym odd hn ht ξ
 end
+
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
+open scoped Matrix Topology SchwartzMap
+set_option maxHeartbeats 3200000
+set_option backward.isDefEq.respectTransparency false
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+local notation "S" => Site n M
+local notation "J" => SlabCoord S
+local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
+local notation "H" => referenceGibbs U
+local notation "V" => slabVolume n M
+
+-- The physical volume divides the square error only once. All ordered
+-- choices and the factor 3 of (123) are included in physical44.
+example {A B : Fin 4 → S → J → ℂ} {Q Z : S → J → ℂ} {K d : ℝ}
+    (a : ∀ j,RowHSApprox V (A j) (B j) K d) (c : RowHSApprox V Q Z K d) :
+    (Real.sqrt V)⁻¹*Real.sqrt (∑ b,‖physical44 A Q b-physical44 B Z b‖^2)≤180*K^4*d :=
+  physical44_gap a c
+
+example (i : S) (b : J) :
+    cov44 U i b=nativeTwoTime U (physicalHartree n M hν zero_le_one he hs)⁻¹ 0 (.inl i) b :=
+  congrFun (congrFun (cov44_zero hν he hs) i) b
+
+example {A : J → J → ℂ} (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j)
+    (t : ℝ) {R : Fin 4 → S → J → ℂ} {Q : S → J → ℂ} {K d : ℝ}
+    (a : ∀ j,RowHSApprox V (native44 U A t j) (R j) K d)
+    (b : RowHSApprox V (cov44 U) Q K d) :
+    let g := energyAppellTensor 1 H ((1/2:ℂ) •
+      (physical44 R Q-physical44 R Q ∘ flip44))
+    slabPower H (output44 U A t-g)≤24*((1+1/ν)^4*(180*K^4*d))^2 ∧
+    slabPower (gibbs n M ν 1 ε) (output44 U A t-g)≤
+      24*((1+1/ν)^4*(180*K^4*d))^2+ε*comparison44 ν (approx44Cost K) DifferenceLabels44 := by
+  simpa only [trueError44,harmonicError44,show (Nat.factorial 4:ℝ)=24 by norm_num [Nat.factorial]]
+    using approximation44_power hν he hs odd t a b
+
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+    {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
+local notation "Iₙ" => fun n => Site n (m n)
+local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
+local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+
+-- In the face read the shifts precede the size threshold and the
+-- source still runs to Bn. Each physical column has a finite expansion.
+example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η t : ℝ) (ht : 0≤t)
+    (r : ℝ) (hr : 0<r) :
+    ∃ (R : ∀ n,Fin 4 → Iₙ n → Jₙ n → ℂ) (Q : ∀ n,Iₙ n → Jₙ n → ℂ),
+      (∀ j,∃ f,HasShortRows (m:=m) (fun n => R n j) f) ∧ (∃ f,HasShortRows Q f) ∧
+      ∀ᶠ n in atTop,∃ s : 3*e n<ν^4,
+        ‖sourceRead ν 1 (e n) (B*n) (η/n) (output44 (W n s) (faceHessian (W n s) (η/n)) t)-
+          sourceRead ν 1 (e n) (B*n) (η/n) (approximation44 (W n s) (R n) (Q n))‖<r := by
+  obtain ⟨_,_,_,h⟩ := fixed44_face hν a scale hb hl hm η
+  obtain ⟨R,Q,g,v⟩ := h t ht r hr
+  refine ⟨R,Q,g.1,g.2,?_⟩
+  filter_upwards [v] with n b
+  obtain ⟨s,u⟩ := b
+  exact ⟨s,u.2.2.2.2⟩
+
+example (hb : 0≤B) {D : ℝ} (hd : 0≤D)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
+    (η : ℝ) :
+    FixedApprox44 (m:=m) hν a B η (fun n W' => Matrix.of
+      (bulkHessian W' (packetHessian (wrappedWindow g n) f) B (η/n))) :=
+  fixed44_packet hν a scale hb hd aspect g hg f hf η
+
+example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η : ℝ) :
+    ∃ C : ℝ,∀ᶠ n in atTop,∃ s : 3*e n<ν^4,∀ t,0≤t →
+      ‖sourceRead ν 1 (e n) (B*n) (η/n)
+        (output44 (W n s) (faceHessian (W n s) (η/n)) t)‖≤C := by
+  obtain ⟨K,_,h,_⟩ := fixed44_face hν a scale hb hl hm η
+  exact ⟨domination44 ν B K,h⟩
+end
