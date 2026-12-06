@@ -4298,3 +4298,18 @@ $$
  |\mathsf L_{dd}K-Y|_V\le \epsilon^2 t\,b(\eta).
 $$
 纸面 $D_*$ 在能量坐标中为实际二点矩阵减单位阵再除以 $\epsilon^2$，零耦合处使用已证的乘回恒等式。这个包络可依赖固定层。增长层尾仍按 (186) 整体处理。移动正宽的局部控制属于②，尚待验证。[下一式 (196)](../ROUND22_LOCAL_CONTACTS.md#L84-L95)还须消去放大后的一阶项与真实温差源的配对。
+
+## R22 固定偏移的真实源配对
+
+[R22 §4 (196)](../ROUND22_LOCAL_CONTACTS.md#L84-L95) 要在 [R20 (178)](../ROUND20_TRUE_ENDPOINT.md#L102-L118) 的同阶项中消去一次作用。这里验证固定偏移之后所需的配对。两条送回腿正是同一基点 $i$ 的位置行 $q_i$。第三条物理行 $b_{y(i)}$ 可以是位置或动量。取任意固定余腿数 $k$，令
+$$
+ X_n=\operatorname{Sym}\sum_i q_i\otimes q_i\otimes b_{y(i)}\otimes w_i H_i,\qquad
+ \sup_i|w_i|\le D,\qquad V^{-1}\sum_i\sum_v|H_i(v)|^2\le L.
+$$
+这里 $V$ 是板体积。权重可含端面掩码，余腿可随整个板变化。固定偏移在第三腿上只通过位点映射 $y$ 进入已有的混合三腿界。两条送回腿保持原文调用处的同点位置结构。
+
+1. [三角权与同点读取](SlabHeat3D/Avg196Window.lean#L35) 保持对称性，三角积分系数至多为 $R|X_n|_V$。在零时刻用两条行的算子界控制 (176) 的同点项。[一次生成元操作](SlabHeat3D/Avg196Source.lean#L28) 直接代入 [带号 (178)](SlabHeat3D/SignedSourceStep.lean#L29)。初端因次数正交为零，末端费用含 $(n+1)^{-1/2}$，升阶项含 $\epsilon$，余项含 $\epsilon$ 和 $\epsilon^2$。固定次数的统一 Gram 小量条件由 $\epsilon_n\to0$ 最终满足。
+2. [原系数和谐平均](SlabHeat3D/Avg196Triple.lean#L27) 先用一条位置行合成，其余两行按单行平方和控制，得到 $|X_n|_V\le C_\nu D\sqrt L$。把相位放入 [混合三腿积分](SlabHeat3D/MixedTripleMean.lean#L47)，按 [R14 (121)](../ROUND14_FOURTH_RETURN.md#L42-L57) 与 [R19 (167)](../ROUND19_FIRST_FULL_RETURN.md#L41-L48) 所需的两时估计，积分平方范数只付 $R$。除以平均长度并对称化后得到 $|\overline X_n|_V\le C D\sqrt{L/R}$。
+3. [真实源极限](SlabHeat3D/Avg196Physical.lean#L36) 使用原板的衰减、正交范数与源界。对固定 $\eta$，记录长度 $Bn$，频率 $\eta/n$，沿 $n\epsilon_n^2\to\ell$、$n\le D' M$ 的板，固定 $R$ 先令尺寸增长，再令 $R$ 增大。[带权形式](SlabHeat3D/Avg196Physical.lean#L95) 得到 $[O_{k+3}X_n,S_\eta]\to0$。定义在 Hartree 小量范围外的零值只影响有限前段，证明中从尺度推出最终进入该范围。
+
+**未接入处。** 还要从 $\sqrt n\,\mathsf P_j V_l$ 在固定传播时间的两条读取和第三条传播行构造上述有限偏移和，证明误差一致可去，再撤去时间限制并保留可积频率支配。因此 (196) 整式、(199)–(200) 的真实配对仍待证。(194) 的二阶一体项继续保留。

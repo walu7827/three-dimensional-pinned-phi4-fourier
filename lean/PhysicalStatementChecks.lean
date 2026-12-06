@@ -11686,3 +11686,49 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
     fun H Y => ((diag.projection Y (Q Y)).mpr rfl H).2.2,err⟩
 
 end
+
+section
+open SlabHeat3D.EulerSum Filter Finset
+open scoped Topology
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1800000
+
+-- R22 (196), one fixed averaging interval on the real source.
+example {n M k : ℕ} [NeZero M] {ν ε B R L : ℝ} (p : 0<ν) (a : 0≤ε)
+    (s : 3*ε<ν^4) (hn : 0<n) (ξ : ℝ) (hb : 0≤B) (hr : 0<R) (hk : 2≤k)
+    (sm : ε*Real.exp (fullGradeExponent ν 1*(((k+3:ℕ):ℝ)+1)^4)≤1/10)
+    (x : symmetricTensors (SlabCoord (Site n M)) (k+1))
+    (h : layerSize x.val≤L) :
+    let U := hartreeEnergyRoot n M p zero_le_one a s
+    let F := fun X => sourceRead ν 1 ε (B*n) ξ (physicalGrade p zero_le_one a U X)
+    ‖F x.val-F ((R:ℂ)⁻¹ • layerIntegral U R (portPhase ξ) x.val)‖≤
+      Real.sqrt (1/((n:ℝ)+1))*(Real.sqrt (2*((k+1).factorial:ℝ))*(R*L))+
+      ε*(Real.sqrt B*(Real.sqrt (2*((k+3).factorial:ℝ))*
+        (((k:ℝ)+1)*Real.sqrt ((1/ν^2)^3)*(R*L))))+
+      Real.sqrt B*(Real.exp (fullGradeExponent ν 1*(((k+3:ℕ):ℝ)+1)^4)*
+        (ε*(readingScale ν^2*(R*L))+ε^2*(R*L))) :=
+  source196 p a s hn ξ hb hr hk sm x h
+
+-- Keep the two returned positions, either shifted component, the
+-- original physical volume and an arbitrary square-summable tail.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {k : ℕ} {ν ℓ B D C L : ℝ}
+    (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0≤B) (η : ℝ)
+    (y : ∀ n,Site n (m n) → Site n (m n)) (c : ℕ → Bool)
+    (w : ∀ n,3*ε n<ν^4 → Site n (m n) → ℂ)
+    (H : ∀ n,3*ε n<ν^4 → Site n (m n) → ComplexSlots (SlabCoord (Site n (m n))) k)
+    (hp : 0≤C)
+    (b : ∀ᶠ n in atTop,∀ s,(∀ i,‖w n s i‖≤C) ∧
+      (∑ i,∑ v,‖H n s i v‖^2)/slabVolume n (m n)≤L) :
+    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      let U := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      let Q := siteReadingRow U⁻¹ false
+      let X := symSlots (∑ i,attachLeg (Q i) (attachLeg (Q i)
+        (attachLeg (siteReadingRow U⁻¹ (c n) (y n i)) (w n s i • H n s i))))
+      sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) U X)
+      else 0) atTop (𝓝 0) :=
+  weighted_offset196 p a scale hd aspect hb η y c w H hp b
+
+end
