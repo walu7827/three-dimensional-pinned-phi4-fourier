@@ -3201,3 +3201,41 @@ $$
  < C_*\|\phi_*-\phi_m\|_{\mathscr Y}+r .
 $$
 [原次序的 (119)](SlabHeat3D/MiddleReturnLimit.lean)先取尺寸上极限，再令 $m$ 增大。为在 Lean 中写全自然数序列，Hartree 小量条件以外的误差定义为零。同一定理证明充分大时该条件成立，并核对同一输入的投影与可积性。[独立命题检查](PhysicalStatementChecks.lean)展开两类 Hessian、原频率、真实源和完整极限。仍缺返回本身趋零。此处未假定未知响应收敛，也未对高阶返回施加测试范数下一致有界的条件。
+
+## R14 连通偶度图与相对位移
+
+**调用。** [R13 (119)](SlabHeat3D/MiddleReturnLimit.lean) 还含真实四、六阶返回。[R14 (120)](../ROUND14_FOURTH_RETURN.md#L16-L39) 用 [R11 第二、三节](../ROUND11_TWO_TIMES.md#L49-L69) 的相对位移展开和 Euler 回路体积估计，为 (121) 的真实源平均及 (128) 的四阶消去提供范数与协方差控制。本轮验证到一个连通分拆图的带号估计。
+
+**回路。** 顶点集 $X$ 非空，边集 $E$ 独立编号，两端为 $a_e,b_e$。自环在度数中计两次，允许重边。连通性表示没有非空真子集对所有边封闭。[不重边的行走](SlabHeat3D/EulerTrail.lean)可以在已访问顶点插入不相交的闭行走。[逐边删除](SlabHeat3D/EulerExcursion.lean)保持剩余奇度只可能在起点与当前点。只要两点不同，当前点就还有可用边。取使用边数最多且余图为偶度的闭行走，若仍有可插入的回路即矛盾。连通性给出[经过全部边与顶点的回路](SlabHeat3D/EulerCircuit.lean)，调用者无需另给回路。
+
+**复制与取迹。** [标签操作](SlabHeat3D/EulerRegister.lean)在基向量上记录每个顶点的空位或站点。第一次经过且还会重访时写入活动标签，再次经过要求相等，末次核对后清空。固定活动标签时，写入在通过核对的基向量上单射，所以复制和伴随核对均无额外范数代价。边矩阵只作用于活动标签，逆向通过时转置，保留复数符号。
+
+[逐步乘积](SlabHeat3D/EulerTransfer.lean)只在第一次经过时计顶点权。在回路任一切口，恰好在两边都出现的顶点有已存标签。[一致性等式](SlabHeat3D/EulerLabels.lean)及[基向量展开](SlabHeat3D/EulerExpansion.lean)证明，每次矩阵乘法的下一活动指标等于下一顶点的标签。起终存储全空，起终活动指标相等。逐项取迹恰好恢复原和。[R11 体积界](SlabHeat3D/EulerVolume.lean)为
+$$
+ \left|\sum_{f:X\to\Lambda}\prod_{v\in X}w_v(f_v)
+              \prod_{e\in E} A_e(f_{a_e},f_{b_e})\right|
+ \le |\Lambda|\prod_v D_v\prod_e C_e ,
+ \qquad |w_v|\le D_v,\quad \|A_e\|_{\rm op}\le C_e .
+$$
+唯一的 $|\Lambda|=(n+1)M^2$ 来自起点取迹，与原协方差分母相消。
+
+**多点块。** 固定各腿的位置或动量分量，以第一次出现的站点为中心。法向用 $[-n,n]$ 的[带号位移](SlabHeat3D/SlabOffsets.lean)，横向保留周期并用最短代表元计算距离。每个位移在任一端固定时，另一端至多有一个可能值。[越界行置零](SlabHeat3D/OffsetRows.lean)的平移不增加矩阵算子范数。
+
+对块权 $W(p,z)$ 记固定位移 $d$ 的系数为 $W_d(p)$。图估计需要
+$$
+ |W_d(p)|\le B(d)\quad\text{对所有中心 }p,\qquad \sum_d B(d)\le C .
+$$
+固定中心之后才估计绝对和，无法直接交换最大值和位移求和。[位移乘积界](SlabHeat3D/OffsetWeight.lean)使用 (58) 的锚点指数衰减，给出共用的 $B(d)$。对[真实与谐累积量之差](SlabHeat3D/CumulantOffsets.lean)，沿原 Hartree 插值微分一次。保留所有原腿的位移指数，只先求和新增插入点，再在单位插值区间上取差，得到带 $\epsilon$ 的同类界。两端分别识别为原 Gibbs 律和原 Hartree 谐律。
+
+**回到未平移的单图。** [精确展开](SlabHeat3D/OffsetExpansion.lean)先固定全部相对位移，连接多点块的行取相应平移。对每组位移先用带号体积界，再[对位移绝对求和](SlabHeat3D/OffsetGraphBound.lean)。[逐因子替换](SlabHeat3D/GraphReplacement.lean)和[图差值界](SlabHeat3D/GraphDifference.lean)保留每一项的一处两态差。[实际坐标顶点](SlabHeat3D/PhysicalVertex.lean)和[两态比较](SlabHeat3D/VertexComparison.lean)允许各腿站点重合，普通顶点只带逐点权。
+
+[单图定理](SlabHeat3D/PhysicalGraphComparison.lean)对边矩阵两态范数至多 $C_e$、差至多 $\epsilon C_e$ 的图，记 $P$ 为各边的算子范数界、顶点权界和固定块阶数所需累积量常数的乘积，则
+$$
+ |Q_\mu|/|\Lambda|\le P,\qquad
+ |Q_\mu-Q_H|/|\Lambda|\le (|X|+|E|)\epsilon P .
+$$
+[独立检查](PhysicalStatementChecks.lean)展开原顶点求和、度数、法向位移、原坐标累积量和两态图和。上述 $X,E$ 与分量选择在 (120) 中按固定次数处理。
+
+**尚缺的调用。** 还要把真实中心化配对逐项写成上述图，证明其连通性、偶度与实际边矩阵界，包括内部二点 $\Delta$ 和跨槽二点。再作用一次力时，要追踪微分边、三条位置腿的收缩和中心化去常数。完整 (120)、(121) 和 (128) 尚未由此得到。
+
+下次从 [R11 第二节](../ROUND11_TWO_TIMES.md#L49-L53) 的两组生成函数比较系数。这里的 Wick 消去因子取谐律，联合矩取真实律。中心化只消去完全断开的分拆，故要求**至少一个块跨槽**，其余块可以留在同槽。已有 [two_slot_expansion](SlabHeat3D/CrossLog.lean) 用同一律消去两槽的全部纯项，要求**每个块跨槽**。可复用有标号的子集乘法和矩与累积量互换，须另保留同槽累积量及内部二点修正。

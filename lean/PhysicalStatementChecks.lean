@@ -8321,3 +8321,61 @@ example :
   middle_return_limit p he scale hl hr aspect g hg ha hd hB
 
 end
+
+section
+open SlabHeat3D.EulerSum Finset
+set_option maxHeartbeats 1400000
+set_option backward.isDefEq.respectTransparency false
+variable {V E : Type*} [Fintype V] [DecidableEq V] [Nonempty V] [Fintype E] [DecidableEq E]
+  {n M : ℕ} [NeZero M]
+local notation "SiteI" => Site n M
+
+-- The sum uses all site assignments once, with edge multiplicities and both ends
+-- of a loop counted in the degree. No traversal is supplied by the caller.
+example (a b : E → V)
+    (even : ∀ v,Even (∑ e,((if a e=v then 1 else 0)+(if b e=v then 1 else 0) : ℕ)))
+    (conn : ∀ t : Finset V,t.Nonempty → (∀ e,a e ∈ t ↔ b e ∈ t) → ∀ v,v ∈ t)
+    (A : E → SiteI → SiteI → ℂ) (w : V → SiteI → ℂ) (C : E → ℝ) (D : V → ℝ)
+    (c : ∀ e,‖energyOp (A e)‖≤C e) (d : ∀ v i,‖w v i‖≤D v) :
+    ‖(∑ f : V → SiteI,(∏ v,w v (f v)) * ∏ e,A e (f (a e)) (f (b e))) /
+      (slabVolume n M : ℂ)‖ ≤ (∏ v,D v)*∏ e,C e :=
+  slab_graph_bound (a:=a) (b:=b) even conn c d
+
+-- The normal coordinate is signed and has no wrap. Missing rows are zero.
+example (u : Offset n M) (A : SiteI → SiteI → ℂ) :
+    ‖energyOp (fun p j => ∑ q : SiteI,
+      if ((⟨n+q.1.val-p.1.val,by omega⟩ : Fin (2*n+1)),
+        q.2.1-p.2.1,q.2.2-p.2.2)=u then A q j else 0)‖≤‖energyOp A‖ :=
+  shift_rows_bound u A
+
+example {L : Type*} [Fintype L] [DecidableEq L] (μ : Measure (Phase n M))
+    (b : Option L → Bool) (w : SiteI → ℂ) (p : SiteI) (z : L → SiteI) :
+    physicalVertex μ b w p z =
+      if Fintype.card L=0 then w p else
+        w p*(jointCumulant μ (fun i x => energyChart 1 x
+          (if b i then Sum.inr (i.elim p z) else Sum.inl (i.elim p z))) univ : ℂ) := rfl
+
+-- Expand the original graph with unshifted occurrence labels. Both endpoint laws
+-- and the precise hypotheses still required of the edges are visible here.
+example {ν g ε : ℝ} (p : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    {K : V → Type*} [∀ v,Fintype (K v)] [∀ v,DecidableEq (K v)]
+    (a b : E → V) (leg : ∀ e,Option (K (a e)))
+    (even : AllEven a b univ) (conn : Connected a b)
+    (component : ∀ v,Option (K v) → Bool)
+    (w : V → SiteI → ℂ) (D : V → ℝ) (d : ∀ v i,‖w v i‖≤D v)
+    (A A' : E → SiteI → SiteI → ℂ) (C : E → ℝ)
+    (c : ∀ e,‖energyOp (A e)‖≤C e) (c' : ∀ e,‖energyOp (A' e)‖≤C e)
+    (dc : ∀ e,‖energyOp (A' e-A e)‖≤ε*C e) :
+    let Q := fun (μ : Measure (Phase n M)) (P : E → SiteI → SiteI → ℂ) =>
+      ∑ f : V → SiteI,∑ z : ∀ v,K v → SiteI,
+        (∏ v,physicalVertex μ (component v) (w v) (f v) (z v)) *
+        ∏ e,P e ((leg e).elim (f (a e)) (z (a e))) (f (b e))
+    let realSum := Q (gibbs n M ν g ε) A'
+    let harmonicSum := Q (referenceGibbs (hartreeEnergyRoot n M p hg he hs)) A
+    let bound := (∏ v,D v*vertexCost ν g (Fintype.card (K v)))*(∏ e,C e)
+    ‖realSum/(slabVolume n M:ℂ)‖≤bound ∧
+    ‖(realSum-harmonicSum)/(slabVolume n M:ℂ)‖≤
+      ((Fintype.card V:ℝ)+Fintype.card E)*(ε*bound) :=
+  physical_graph_comparison p hg he hs leg even conn component d c c' dc
+
+end

@@ -208,3 +208,4 @@ import SlabHeat3D.PhysicalFaceWeak
 import SlabHeat3D.PrescribedTimeTest
 import SlabHeat3D.PrescribedBath
 import SlabHeat3D.MiddleReturnLimit
+import SlabHeat3D.PhysicalGraphComparison
