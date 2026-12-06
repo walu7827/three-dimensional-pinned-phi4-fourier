@@ -12587,3 +12587,53 @@ example {ν : ℝ} (p : 0<ν) (P Q : RealPoly211) (B : ℝ) :
   exact ((b n M a s).2 t ht bt).2 e x h dp q σ c
 
 end
+section
+open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology MeasureTheory Set Filter Finset
+open scoped Matrix Matrix.Norms.L2Operator Topology SchwartzMap FourierTransform
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxSize 8192
+
+-- R24 §4, (167) after propagation on the three new position legs.
+example {n M : ℕ} [NeZero M] {ν ε R B C : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+    (P Q : RealPoly211) (hr : 0<R) (hc : 0≤C) (bp : 0≤B) (scale : ε^2*R≤B)
+    {X : Type} [Fintype X] (b : X → Site n M → ℝ → ℂ)
+    (h : ∀ v i,MemLp (b v i) 2 (volume.restrict (Icc (0:ℝ) R))) :
+    let W := hartreeEnergyRoot n M p zero_le_one a s
+    let F := board211 P Q (energyDriftMatrix W)ᵀ
+    let d := fun t i => NormedSpace.exp (t • drift214 W ε P Q) *ᵥ energyPositionRow W⁻¹ i
+    (∀ t ∈ Icc (0:ℝ) R,positionMaximum W W⁻¹ t≤C*(1+t)^(-((7:ℝ)/6))) →
+    cLength (fun y : X × SlabCoord (Site n M) × SlabCoord (Site n M) × SlabCoord (Site n M) =>
+      ∫ t in Icc (0:ℝ) R,∑ i,((d t i y.2.1:ℂ)*d t i y.2.2.1*d t i y.2.2.2)*b y.1 i t)≤
+      Real.exp (B*‖F‖)^3 * Real.sqrt (12*(C*(1/ν^2)^2)*
+        (∫ t in Icc (0:ℝ) R,∑ v,∑ i,‖b v i t‖^2)) := by
+  intro W F d decay
+  exact (birth215 p a s P Q hr hc bp scale decay h).plain
+
+-- The first bound of (215) with the original volume and every damping factor visible.
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
+    (w : ℝ → ℂ) (cw : Continuous w) :
+    ∃ c : ℝ,0≤c ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+      ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
+      ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
+      ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
+      ∀ K i : ℕ,∀ r ∈ Icc (0:ℝ) B,
+        cLength (state214 W (ε n) P Q K (start214 (l:=l) y) w i r)/Real.sqrt (slabVolume n (m n))≤
+          Real.exp (c*((i:ℝ)+1)^6)*
+            ∏ j ∈ Finset.range i,(Real.sqrt (1+damping214 l K (j+1)))⁻¹ := by
+  obtain ⟨c,cp,t⟩ := first215 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw
+  refine ⟨c,cp,?_⟩
+  filter_upwards [t] with n h
+  obtain ⟨s,v⟩ := h
+  refine ⟨s,?_⟩
+  intro W η f hf x hx y hy K i r hr
+  rw [←product_eq215]
+  exact v η f hf x hx y hy K i r hr
+
+end

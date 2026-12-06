@@ -2,13 +2,13 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①变化。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-①已按 [R24 §4](../ROUND24_DRESSED.md#L83-L106) 证明 (215) 所用的局部矩阵界，并把 (216) 的两条读取腿展开为可求和的偏移。见[证明对照](ENERGY_SLOT_TOWER.md#r24-局部矩阵与两腿偏移)。三腿时间平方估计、完整增长阶界、末层误差和 (211) 的趋零仍待证。②至⑥未变。
+①已证明 [R24 (215)](../ROUND24_DRESSED.md#L83-L107) 第一式。对原输入，$|Z_k(r)|_V\le e^{C(k+1)^6}Q_k$，允许层数随尺寸增长。见[证明对照](ENERGY_SLOT_TOWER.md#r24-增长阶全范数)。第二式的两腿读取、末层误差和 (211) 的趋零仍待证。②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
 [真实分阶坐标与下降范数](SLOT_GRAM_RETURN.md)给出每阶唯一的对称系数、动量腿精确递推和纯动量输入下降为零。一般输入在 R21 范围内的下降强界见[真实下降项](SlabHeat3D/ReturnStarComparison.lean)。
 
-[能量张量与真实分阶](ENERGY_SLOT_TOWER.md)已将复系数三角系统接入 R24 (221)，给出任意阶升阶的尺寸一致系数界和下降项的精确度量误差。证明复用[有限层物理恒等式](GRADED_TOWER.md)、[真实加权源](WEIGHTED_SOURCE.md)与[生成元分部](GENERATOR_PARTS.md)。R20 (176) 的真实范数估计已验证。指定同阶传播的构造已接入，(215) 的界仍待证。较早的增长阶尾见 [R21 (185)–(186)](SlabHeat3D/SignedTailLimit.lean)。
+[能量张量与真实分阶](ENERGY_SLOT_TOWER.md)已将复系数三角系统接入 R24 (221)，给出任意阶升阶的尺寸一致系数界和下降项的精确度量误差。证明复用[有限层物理恒等式](GRADED_TOWER.md)、[真实加权源](WEIGHTED_SOURCE.md)与[生成元分部](GENERATOR_PARTS.md)。R20 (176) 的真实范数估计已验证。指定同阶传播已接入，(215) 第一式已证，两腿读取界仍待证。较早的增长阶尾见 [R21 (185)–(186)](SlabHeat3D/SignedTailLimit.lean)。
 
 ## 持续目标与工作要求
 
