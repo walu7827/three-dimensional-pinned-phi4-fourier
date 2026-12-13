@@ -36,7 +36,7 @@ def run():
         (work / "sections").mkdir()
         for f in FILES:
             shutil.copyfile(f, work / f.relative_to(ROOT))
-        env = dict(os.environ, SOURCE_DATE_EPOCH="1796328000")
+        env = dict(os.environ, SOURCE_DATE_EPOCH="1797076800")
         result = subprocess.run(cmd, cwd=work, env=env, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True)
         (out / "build.log").write_text(result.stdout)
@@ -61,7 +61,8 @@ def run():
         os.replace(work / "main.pdf", OUT)
         version = subprocess.check_output([cmd[0], "--version" if tex else "-v"],
                                           text=True).strip().splitlines()[0]
-        docs = FILES + [OUT, ROOT / "build.py"]
+        docs = FILES + [OUT, ROOT / "build.py", ROOT / "supplement.py",
+                        ROOT / "Slab_Technical_Derivations.zip", ROOT / "check_contact.py"]
         manifest = dict(engine=version, citations=len(cited),
                         sha256={str(f.relative_to(ROOT)): sha(f) for f in docs})
         (ROOT / "BUILD_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")

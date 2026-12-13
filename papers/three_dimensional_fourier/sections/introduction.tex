@@ -17,13 +17,35 @@ $\ell\simeq n\eps^2$, where $n$ counts bonds between the faces.
 We first increase the sample size at fixed $\ell$ and then study thick
 samples. The measuring time grows with the sample in the first limit.
 
-\paragraph{What the measurement determines.}
-The first result identifies the limiting conductance at every fixed
-kinetic thickness. For example, one can measure for $n\log n$ units of
-lattice time on an $n$-bond sample. One may put the measuring plane next to a reservoir,
-at the centre, or at a location that changes with the size of the sample.
-One may also leave the temperatures equal and measure fluctuations. The
-second result gives two observable consequences of the curve,
+\paragraph{What is proved unconditionally.}
+For example, set the observation time equal to $n\log n$ and let $Y_j$
+be the heat crossing plane $j$. Our central conclusion is
+\[
+ \boxed{\displaystyle
+  \lim_{\ell\to\infty}\limn
+  \frac{\eps^2 n}{M^2 t}\left.\partial_d\E_dY_j(t)\right|_{d=0}
+   =\ip{v}{\A_-^{-1}v}\in(0,\infty),\qquad t=n\log n .}
+\]
+Here the inner limit has $n\eps^2\to\ell$ and $M\asymp n$.
+The cut can move with the sample. The collision operator $\A$ and the
+reflection coefficient are fixed by the Hamiltonian and bath friction
+before the current is evaluated. There is no hypothesis on kinetic
+convergence, decorrelation of the microscopic current, or uniform
+relaxation to a steady state. The extended lattice estimates proved in
+the companion derivations form part of the proof.
+
+There are two distinct difficulties in this assertion. A kinetic-time
+limit at fixed $\eps^2t$ cannot be evaluated at $\eps^2t\sim\ell\log n$
+by pointwise convergence. Conversely a long-time estimate at each fixed
+size may lose all control as the size grows. We transfer a bounded
+approximate solution of the microscopic equation to an interval of
+times that grows with the sample. A separate measurement at positive
+frequency identifies its scalar value. This is why the experiment can
+be specified before any unknown mixing time is known.
+
+\paragraph{What a finite slab measures.}
+The argument determines the entire limiting conductance curve at fixed
+kinetic thickness. In particular it separates two observable quantities,
 \begin{equation}\label{eq:intercept}
  \lim_{\ell\to\infty}\ell\G=K,\qquad
  \lim_{\ell\to\infty}\big(\G^{-1}-\ell/K\big)=R_\infty>0 .
@@ -61,11 +83,10 @@ boundary temperature jump.
 \draw[arr] (a)--node[lab,above]{wait} (b);
 \draw[arr] (a)--node[lab]{controlled times\\$t/n\to\infty$} (c);
 \draw[arr] (c)--node[lab]{$n\eps^2$\\$\to\ell$} (d);
-\draw[->,thick,dashed,rust] (b)--node[lab,text=rust,left=4pt,align=right]{same limit?\\open signed return} (d);
+\draw[->,thick,dashed,rust] (b)--node[lab,text=rust,left=4pt,align=right]{same limit?\\open} (d);
 \draw[arr] (d.south)--++(0,-.33)-| (e.north);
 \end{tikzpicture}
-\caption{Two experiments with different orders of limits. Solid arrows
-use the microscopic estimates specified in the text. The dashed arrow asks
+\caption{Two experiments with different orders of limits. The lower route gives the measured law. The dashed arrow asks
 whether waiting indefinitely on each sample changes the answer.}
 \label{fig:routes}
 \end{figure}
@@ -101,13 +122,16 @@ matching conductance at fixed kinetic thickness is a hypothesis.
 In three dimensions a summable dispersive bound
 \cite{CI} also enters the passage from the crystal to the slab.
 
-\paragraph{Where the proof lies.}
-The notation S$j$ refers to derivation $j$ in the accompanying supplement. The microscopic work is concentrated in the approximation of one Poisson
-equation in the Gibbs space. Section~\ref{sec:micro} states the precise
-estimate, explains its construction and proves how it controls growing
-records. The long lattice estimates are supplied separately in the
-technical derivations indexed in Appendix~\ref{app:sources}. The transfer
-to all sections and the two-current analysis are proved here.
-Section~\ref{sec:dc} treats the other order of limits. No convergence of
-the full time-dependent phonon field is required. No assertion about
-arbitrary fixed anharmonicity as $n\to\infty$ is made.
+\paragraph{The proof and its scope.}
+Section~\ref{sec:heat} identifies the response and controls stored
+energy for every cut. Section~\ref{sec:micro} proves the long-record
+estimate and identifies the scalar conductance by the crossing
+experiment. Sections~\ref{sec:kin} and \ref{sec:contacts} compute the
+coefficient and the contact terms. Section~\ref{sec:dc} identifies the
+term that can survive at later times. Appendices~\ref{app:crossing}
+and \ref{app:construction} give the microscopic arguments for the
+crossing limit and the approximate solution. We use S$j$ for a numbered
+technical derivation in the accompanying proof supplement. Its precise
+role and equation numbers are given in Appendix~\ref{app:sources}.
+The kinetic passage is for the heat observable. A general limit of the
+microscopic phase-space distribution is unnecessary.

@@ -6,7 +6,7 @@
 \definecolor{sea}{HTML}{006862}
 \definecolor{rust}{HTML}{994517}
 \hypersetup{linkcolor=deep,citecolor=sea,urlcolor=sea,
- pdftitle={Fourier's law and contact resistance in a three-dimensional anharmonic crystal over many transit times},
+ pdftitle={Fourier's law on growing time intervals in a three-dimensional anharmonic crystal},
  pdfauthor={Wenyi Lu}}
 \theoremstyle{plain}
 \newtheorem{estimate}[theorem]{Microscopic estimate}
@@ -23,39 +23,45 @@
 \newcommand{\limn}{\lim_{n\to\infty}^{(\ell)}}
 \newcommand{\D}{\mathcal D}
 \newcommand{\noteq}[2]{S#1, (#2)}
-\title{Fourier's law and contact resistance in a three-dimensional anharmonic crystal over many transit times}
+\title{Fourier's law on growing time intervals\\in a three-dimensional anharmonic crystal}
 \author{Wenyi Lu\\[2pt]{\small Brown University (wenyi\_lu@alumni.brown.edu)}}
-\date{December 3, 2026}
+\date{December 12, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We derive a Fourier law for heat measured over many transit times in a
-pinned cubic crystal. The interior evolves by Hamilton's equations with
-a weak quartic force. Only the two end faces are coupled to Langevin baths.
-Start the crystal in Gibbs equilibrium and measure the linear response
-of the heat crossing any section. For a sample of $n$ bonds one may, for
-example, observe for $n\log n$ units of lattice time. As $n\eps^2\to\ell$,
-where $\eps$ is the quartic coupling, every section gives the same
-conductance per unit area $\G$. We identify it with the conductance of
-a reflecting four-phonon slab using a microscopic polynomial estimate
-developed in the accompanying technical derivations.
+We prove a Fourier law for the linear response of a three-dimensional
+pinned quartic lattice with Hamiltonian bulk dynamics and Langevin
+reservoirs on its two end faces. Let $n$ be the number of longitudinal
+bonds and $\eps$ the anharmonicity. Start from Gibbs equilibrium and
+observe the heat for time $ns$. Along every sequence with aspect
+ratio bounded above and below by positive constants and $n\eps^2\to\ell\in(0,\infty)$, the conductance per unit area
+converges to the same $G_\ell$ at every cross-section and at the baths.
+This holds uniformly for diverging $s$ up to
+$\exp((\log n)^\beta)$ for any fixed $0<\beta<1/11$.
+The corresponding equilibrium heat variances give the same limit.
+In particular, at time $n\log n$ the conductivity multiplied by
+$\eps^2$ tends, in the subsequent thick-slab limit, to a finite
+strictly positive constant $K$.
 
-Increasing the kinetic thickness $\ell$ then gives
+The result is unconditional in this observation regime. We derive the
+scalar transport response from the interacting dynamics, including the
+four-phonon gain terms and reflection at the physical faces. The proof
+controls a polynomial approximation to the boundary source in the true
+Gibbs norm. Momentum reversal makes the error that accumulates with
+observation time quadratic in the residual. We obtain
 \[
- \G^{-1}=\ell/K+R_\infty-\Xi/\ell+O(\ell^{-2}),
- \qquad 0<K,R_\infty<\infty,\quad \Xi\ge0 .
+  G_\ell^{-1}=\ell/K+R_\infty-\Xi/\ell+O(\ell^{-2}),
+  \qquad 0<K,R_\infty<\infty,\quad \Xi\ge0 .
 \]
-The slope measures bulk scattering and the intercept measures the two
-contacts. At prescribed energy and phonon number currents the two
-boundary layers decouple exponentially. Allowing the number current to
-adjust produces the coefficient $\Xi$, which can be isolated by combining
-heat measurements at three thicknesses. The same law holds for equilibrium
-heat fluctuations. For the experiment that waits for stationarity on each
-finite crystal first, we isolate one remaining signed correlation whose
-vanishing would give the same conductance curve.
+The bulk coefficient is an inverse moment of the collision operator.
+At every positive kinetic thickness the conductance is strictly below
+the collisionless value for the same faces.
+The contact correction comes from relaxation of the phonon-number
+current. Taking infinite time on each finite crystal before the size
+limit remains open.
 \end{abstract}
-\noindent\textbf{Keywords.} Fourier's law, anharmonic crystals, linear response,
-phonon transport, contact resistance, observation time.
+\noindent\textbf{Keywords.} Fourier's law, anharmonic crystal, linear response,
+kinetic limit, phonon scattering, thermal boundary resistance.
 \clearpage
 \input{sections/introduction}
 \input{sections/model}
@@ -64,10 +70,9 @@ phonon transport, contact resistance, observation time.
 \input{sections/collision}
 \input{sections/contact}
 \input{sections/steady}
-\clearpage
 \appendix
+\input{sections/crossing}
 \input{sections/technical}
-\clearpage
 \input{sections/sources}
 \clearpage
 \bibliographystyle{plainnat}

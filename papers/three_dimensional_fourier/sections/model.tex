@@ -52,7 +52,7 @@ A transit is a time of order $n$ in lattice units. Different velocities
 give different crossing times, including arbitrarily slow grazing rays.
 
 \begin{theorem}[Microscopic Fourier law on growing records]\label{th:main}
-Fix $\ell$ and $0<\beta<1/100$. For $t=ns$ with
+Fix $\ell>0$ and $0<\beta<1/11$. For $t=ns$ with
 $s\to\infty$ and $s\le\exp((\log n)^\beta)$,
 \begin{equation}\label{eq:main}
  \limn\ \max_{Y\in\{Q,Y_0,\ldots,Y_{n-1}\}}
@@ -102,17 +102,28 @@ $\lim_{\ell\to\infty}\ell^2(K/\ell-\limn J_t(Y_j))=K L_\infty$.
 This is an iterated measurement. Resolving this correction along a single
 joint sequence would require errors $o(\ell^{-2})$ in conductance.
 
-\begin{theorem}[Stationary order of limits]\label{th:dc}
-For each fixed finite sample with $\eps>0$ the derivative of the stationary
-section current per area equals $G_n^{\dc}=\lim_{t\to\infty}V_t$ and is
-strictly between zero and $1/2$. For a given $\ell$, the identity
-$\limn G_n^{\dc}=\G$ holds if and only if the signed return in
-\eqref{eq:return} tends to zero along every admissible sequence.
-If this holds at every $\ell$, both \eqref{eq:intercept} and
-\eqref{eq:Gexp} apply to the stationary order as well.
-\end{theorem}
+\begin{corollary}[A measurement at prescribed times]\label{cor:measurement}
+Take $t_n=n\log n$. For any sequence of cuts $j_n$ the two conductivities
+in linear response satisfy
+\[
+ \lim_{\ell\to\infty}\limn
+ \frac{\eps^2 n}{M^2 t_n}\,
+     \left.\partial_d\E_d Y_{j_n}(t_n)\right|_{d=0}
+ =
+ \lim_{\ell\to\infty}\limn
+ \frac{\eps^2 n}{2M^2 t_n}\,\E_0 Y_{j_n}(t_n)^2=K .
+\]
+Replacing $Y_{j_n}$ by the oriented bath heat gives the same limits.
+\end{corollary}
+\begin{proof}
+For every fixed $\beta>0$, $\log\log n=o((\log n)^\beta)$.
+Apply Theorem~\ref{th:main} at this time, then use
+$\ell G_\ell\to K$ from Theorem~\ref{th:contact}.
+\end{proof}
 
-The first assertion of Theorem~\ref{th:dc} uses a separate finite-system
-estimate. The vanishing in its second assertion is open. Matching the
-whole curve at every thickness is stronger than matching its leading
-thick-sample slope.
+The result concerns the conductance inferred from an imposed difference
+of reservoir temperatures. Its macroscopic content is the proportionality
+of current to that difference divided by length, in the stated limits.
+It does not assert a spatially resolved temperature profile or a limit
+at fixed nonzero anharmonicity. In particular, the order of the two
+limits in Corollary~\ref{cor:measurement} is part of the conclusion.

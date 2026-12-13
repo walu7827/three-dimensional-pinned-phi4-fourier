@@ -19,8 +19,11 @@ polynomial degree $j$ in $\mu$.
 \subsection{The lattice estimate used in the proof}
 
 \begin{estimate}[Polynomial approximation of the boundary source,
-technical derivations S42--S47 and S56]\label{est:p}
-At fixed kinetic thickness put $k=\lceil(\log n)^{1/100}\rceil$.
+S42--S47, S56 and S99]\label{est:p}
+For sufficiently large $n$ at fixed kinetic thickness put
+\begin{equation}\label{eq:cut}
+ k=\left\lfloor\frac{(\log n)^{1/11}}{\log(2+\log n)}\right\rfloor .
+\end{equation}
 For some $b>0$ write $\delta_n=e^{-bk}$. There are centred polynomials
 $p_n,z_n$, constructed by finite matrix operations, such that
 \begin{align}
@@ -28,13 +31,14 @@ $p_n,z_n$, constructed by finite matrix operations, such that
  \|p_n\|+\|Xp_n\|+\delta_n^{-1}\|z_n\|\le C_\ell,\label{eq:p}\\
  g_n:=\half-\ip{B}{p_n}&\longrightarrow\G .\label{eq:gn}
 \end{align}
-The constants can depend on bounds for the aspect ratio. The error in
-\eqref{eq:gn} is qualitative.
+The constants can depend on bounds for the aspect ratio. The convergence in
+\eqref{eq:gn} is qualitative. The sign convention is
+$z_n=-w$ in S99 (2461).
 \end{estimate}
 
-The distinction between the two lines matters. The limit in
-\eqref{eq:gn} is obtained in the effective quadratic matrix, with the bath
-source acting on both sides. The estimate in \eqref{eq:p} makes that matrix
+The distinction between the two lines matters. The scalar in
+\eqref{eq:gn} can be calculated on a finite quadratic space, with the
+bath source acting on both sides. The estimate in \eqref{eq:p} makes that matrix
 useful for the actual dynamics. Replacing the anharmonic force by a change
 of spring constant would miss the four-leg contribution to the matrix.
 Appendix~\ref{app:construction} gives the construction and identifies
@@ -47,49 +51,70 @@ $\mathcal T_s=\int_0^s(1-r/s)U_r\,dr$. By \eqref{eq:V},
 \[
  V_{ns}=\half-\ip{B}{\mathcal T_s B}.
 \]
-The triangle weight is fixed by the experiment. Integration by parts gives
+Write $\bar U_s=s^{-1}\int_0^s U_r\,dr$. The triangular weight is
+fixed by the experiment. On the generator domain, integration gives
 \[
- \mathcal T_s B-p_n=-s^{-1}\int_0^s U_r p_n\,dr+\mathcal T_s z_n .
+ \K\mathcal T_s=I-\bar U_s,\qquad
+ \K\bar U_s=s^{-1}(I-U_s).
 \]
-For any $f$ the contraction and \eqref{eq:energy} give
-$\int_0^s\|XU_r f\|^2dr\le\|f\|^2/2$ by density.
-Consequently
+With $p=p_n$ and $z=z_n$ the first substitution yields
+$V_{ns}-g_n=\ip{B}{\bar U_s p}-\ip{B}{\mathcal T_s z}$.
+Now use $B=\K^*\Theta p+\Theta z$ in the left slot as well. This gives
+the exact signed identity
+\begin{align}
+ V_{ns}-g_n
+ &=s^{-1}\ip{\Theta p}{(I-U_s)p}+\ip{\Theta z}{\bar U_s p}
+   \label{eq:twoslot}\\
+ &\quad-\ip{\Theta p}{(I-\bar U_s)z}
+       -\ip{\Theta z}{\mathcal T_s z} .\nonumber
+\end{align}
+The argument only applies the generator to polynomials and integrated
+semigroup orbits. Since $\|U_r\|\le1$ and $\|\mathcal T_s\|\le s/2$,
 \begin{equation}\label{eq:record}
  |V_{ns}-g_n|
- \le\|h\|\|X(\mathcal T_s B-p_n)\|
- \le C_\ell(s^{-1/2}+\delta_n\sqrt s).
+ \le 2\|p\|^2/s+3\|p\|\|z\|+s\|z\|^2/2
+ \le C_\ell(s^{-1}+\delta_n+s\delta_n^2).
 \end{equation}
-The first error is the cost of preparation. The second is the accumulated
-cost of the residual force. Using the face dissipation changes the time
-factor in that cost from $s$ to $\sqrt s$.
+Only the last term grows with time. Applying momentum reversal before
+estimating the pairing removes the large norm of the original face
+source from that term.
 
-\begin{proof}[Proof of Theorem~\ref{th:main} given the lattice estimate]
-For $s\ge1$, Proposition~\ref{pr:store} and $V_{ns}\le1/2$ allow the
-same error bound for $J_{ns}(Y_j)$ and $F_{ns}(Y_j)$. In particular
+\begin{proof}[Proof of the observation limit in Theorem~\ref{th:main}]
+For $s\ge1$, Proposition~\ref{pr:store} and $V_{ns}\le1/2$ give
+$\sqrt{F_{ns}(Y_j)}\le C$ and hence
+$|F_{ns}(Y_j)-V_{ns}|\le C s^{-1/2}$. Uniformly for $1\le a\le b'$,
 \begin{equation}\label{eq:budget}
- \sup_{a\le s\le b'}\max_Y |J_{ns}(Y)-\G|
- \le C_\ell(a^{-1/2}+\delta_n\sqrt{b'})+|g_n-\G|,
- \qquad 1\le a\le b' .
+ \begin{split}
+ \sup_{a\le s\le b'}\max_Y
+  \big(|J_{ns}(Y)-\G|+|F_{ns}(Y)-\G|\big)
+ \le {}& C_\ell\big(a^{-1/2}+\delta_n+b'\delta_n^2\big)\\
+       &+2|g_n-\G| .
+ \end{split}
 \end{equation}
-The same bound holds for fluctuations. In the stated interval
-$\delta_n^2 b'\to0$. This proves \eqref{eq:main}. The kinetic analysis
-below proves \eqref{eq:intercept}. Multiplying the first limit by
-$n\eps^2\to\ell$ and then increasing $\ell$ gives the conductivity.
+Indeed the same storage bound applies directly to section response.
+For $\beta<1/11$ one has $(\log n)^\beta=o(k)$, so
+$\delta_n^2\exp((\log n)^\beta)\to0$. Taking $a\to\infty$ now proves
+\eqref{eq:main}. The identification of $g_n$ below uses observations
+at strictly positive width only. The final conductivity assertion
+follows by multiplying by $n\eps^2\to\ell$ and applying
+Theorem~\ref{th:contact}.
 \end{proof}
 
 \paragraph{How the time restriction enters.}
 Any diverging lower endpoint and upper endpoint $o(\delta_n^{-2})$
-work in \eqref{eq:budget}. For example, the choice $s\asymp\delta_n^{-1}$
-balances the two explicit errors. It gives no rate for $|g_n-\G|$.
-Taking $s\to\infty$ with $n$ fixed would lose the second bound in
-\eqref{eq:record}. This is the precise place where a question about
-stationary transport survives.
+work in \eqref{eq:budget}. For the bath alone $s\asymp\delta_n^{-1}$
+makes the explicit error in \eqref{eq:record} of order $\delta_n$.
+There is no such asserted rate for $|g_n-\G|$.
+The time bound is sufficient. Its failure at a later time would only
+indicate that the estimate no longer determines the answer.
 
 \subsection{The transient measured on the crossing scale}
 There is a complementary identification for $t=\tau/\eps^2$ with
-$\tau$ fixed. We state it to specify the kinetic interpretation of
-\eqref{eq:gn}. The technical derivations S24--S25 give, locally uniformly
-for $\tau>0$,
+$\tau$ fixed. Write $G_\ell(\alpha)$ for the slab measurement at kinetic
+width $\alpha$, defined in \eqref{eq:primal}.
+
+\begin{proposition}[Crossing response and positive widths]\label{pr:cross}
+Locally uniformly for $\tau>0$,
 \begin{equation}\label{eq:cross}
  \limn V_{\tau/\eps^2}=\frac1\tau\int_0^\tau
   \sum_b t_b\int_{\rm out}|v|(1-\mathcal R)(t_b-H_b(u,k))\,dk\,du .
@@ -97,21 +122,52 @@ for $\tau>0$,
 Here $t_L=1/2$, $t_R=-1/2$, and $H$ starts at zero and solves
 $(\partial_u+v\partial_x+\A)H=0$ with the incoming condition
 \eqref{eq:incoming} below. This statement refers to bath heat.
-The possible storage error explains why it is useful to prove the
-growing-time estimate separately.
+For every sequence $\alpha_n\to\alpha>0$,
+\[
+ G_n(\alpha_n\eps^2)\longrightarrow G_\ell(\alpha).
+\]
+\end{proposition}
 
-For $z>0$ define the physical admittance
+\begin{proof}
+Appendix~\ref{app:crossing} proves \eqref{eq:cross} using S1--S25.
+
+For $z>0$ the physical admittance is
 \[
  G_n(z)=\half-D^{-1}\ip{\sigma}{(z-L)^{-1}\sigma}
        =\int_0^\infty y e^{-y}V_{y/z}\,dy .
 \]
-The identity follows by Fubini in \eqref{eq:V}. Dominated convergence in
-\eqref{eq:cross} gives $G_n(\alpha\eps^2)\to G_\ell(\alpha)$ at every
-fixed $\alpha>0$. Here the stationary equation for the normalized Laplace
-transform has $\A+\alpha$ in place of $\A$. To see this first take
+Indeed the remaining kernel after exchanging integrals in
+\eqref{eq:V} is $\int_{zu}^\infty(y-zu)e^{-y}\,dy=e^{-zu}$.
+For $z=\alpha_n\eps^2$ the kinetic time at fixed $y>0$ is
+$y/\alpha_n\to y/\alpha$. On $a\le y\le b$ the convergence follows
+from \eqref{eq:cross}. The two discarded tails together cost at most
+$[1-(1+a)e^{-a}+(1+b)e^{-b}]/2$ on either side. Let $a\downarrow0$
+and $b\uparrow\infty$. If $J(u)$ denotes the instantaneous bath
+flux in \eqref{eq:cross}, the resulting average is
+$\alpha\int_0^\infty e^{-\alpha u}J(u)\,du$. The stationary equation
+for this normalized Laplace transform has $\A+\alpha$ in place of $\A$. To see this first take
 $\alpha>\|\A\|$ and integrate the characteristic expansion term by term.
 The identity extends to all positive $\alpha$ by real analyticity.
 On the measured side the limiting record in \eqref{eq:cross} is bounded,
 and on the slab side the coercive form below has a locally analytic inverse.
-In particular $G_\ell(\alpha)\to\G$ as $\alpha\downarrow0$. This agrees
-with the growing-time experiment.
+For the continuation one can use the integral of the bounded
+time average in \eqref{eq:cross}, so no assertion on the growth of a
+pointwise trace at infinite time is required.
+\end{proof}
+
+\subsection{Identifying the scalar conductance}
+Let $\lambda>0$ be a width in transit units and
+$R_\lambda=(\K+\lambda)^{-1}$. Taking the real energy gives
+$\|XR_\lambda f\|^2\le\|R_\lambda f\|\|f\|\le\lambda^{-1}\|f\|^2$.
+Since $R_\lambda B-p_n=R_\lambda(z_n-\lambda p_n)$,
+\begin{equation}\label{eq:bridge}
+ |G_n(\lambda/n)-g_n|
+ \le \|h\|\,\|XR_\lambda(z_n-\lambda p_n)\|
+ \le C_\ell(\sqrt\lambda+\delta_n/\sqrt\lambda).
+\end{equation}
+Fix $\alpha>0$ and set $\lambda=\alpha n\eps^2$. Proposition~\ref{pr:cross}
+gives $\limsup_n|g_n-G_\ell(\alpha)|\le C_\ell\sqrt{\alpha\ell}$.
+The variational argument in Section~\ref{sec:kin} gives continuity at
+$\alpha=0$. Sending $\alpha\downarrow0$ proves \eqref{eq:gn}.
+This completes the identification without a microscopic estimate
+at zero width.

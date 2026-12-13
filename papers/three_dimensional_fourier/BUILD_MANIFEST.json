@@ -2,19 +2,23 @@
   "engine": "tectonic 0.15.0Tectonic 0.15.0",
   "citations": 13,
   "sha256": {
-    "main.tex": "23d406d358002ac065726bf15141e38a042cd1a5c54485f0a10191ddf6dbd60b",
+    "main.tex": "7f2277e3b6df96f594dd91912580c8b9f6e764edc4900a2f07414103885f413b",
     "preamble.tex": "d8113cfa0346f8b77f946ebb3e483d1638c4f0b81543fb8faf942f673be17591",
     "references.bib": "8b8ef0aad7b4232112788c9fc3a1e0a29dc227d80af31c86140166289a443c64",
     "sections/collision.tex": "cccdd7cbed43e4152ba4d4e2fa91e1940346194efcb54c4ae63e4e85c96a874f",
     "sections/contact.tex": "bec292f4697c88da086ed64f3f61e8ce7f09aad1e4ca119b98475df45762a44a",
-    "sections/introduction.tex": "8b5137330d6833920000360dbd0a881f69d7f9eccc566ac54910f1e7ed4a44ee",
-    "sections/microscopic.tex": "7205233fa154bd8457c5aa833496ea697a67229411b70990b4fd5bf63e9e03a7",
-    "sections/model.tex": "ccc3b8069ecd5f0b1654df0de04be11d412b15c599b2cbf8838b66c9d8f661ad",
+    "sections/crossing.tex": "acca1bdbf8c2d9f7a10f836d34bab3eb832962e443e6eae6047a400b70bfdfc0",
+    "sections/introduction.tex": "aadcc9049923afa708bf0a1718113443b1a0605690681c88ecdbfc5441a5703b",
+    "sections/microscopic.tex": "734952c1e41e54a3ea250d30976db5ca4bd51ab3a80b67d6e6af9cb6cd35280e",
+    "sections/model.tex": "ba25dbf9e0cfc91a398de696cdf89be54d2b4055e68920d8eac4ca6ed64c9d8a",
     "sections/response.tex": "acf0cccebf199523fbd0548ff50deb6709b58ab85f29c16850a8cdeb86487ff3",
-    "sections/sources.tex": "c165417d4ee70bcfa8cae89d4c35a74652e9b47452aded799a0f8a8135412b51",
-    "sections/steady.tex": "51f9b15f7d11f071f5bab7fb5f05a3a767b86862b64599855e1d1e39c5753d6b",
-    "sections/technical.tex": "3a9ce13f479215406d39ff921817e464da425af8c4b1eecbc1046d1e0a32b9b8",
-    "Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf": "64acbee699da9b709bd1b928771bc7388c8a6c35136f3e08d186029e1a1f8b42",
-    "build.py": "f4ca94165c14799079d689d22627a01f418e8e64c989ce115662e27834c68a6e"
+    "sections/sources.tex": "92ff8569e12bed8413ab9d772520ea4ed6ff4bd24d422a9615ad447af632359c",
+    "sections/steady.tex": "d37c9e299be415fdee125b0b3b6e56a9a2ccef176d9eb8b5fbfd1fc4b0d2aacf",
+    "sections/technical.tex": "abe24ccf688897e40116aa7872462f174d853c3d1636c9c825426acedd61d9ab",
+    "Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf": "e045e7ac9a651467bb51fadcb1283668707fb87edf2866ef1af34cd2fbf13115",
+    "build.py": "23900f141ad677f458cc9534c3115c60b4aa1b919bf7d67710c7615edd15a007",
+    "supplement.py": "3df88f3312c4ee305f7adf1a1f0acb4e5b9b476b36e3e746c4bb0bb0d7557359",
+    "Slab_Technical_Derivations.zip": "c705173b6bf732ce63ee40dc45552d492d29504ac1bdd8342e8fc43987e24dd1",
+    "check_contact.py": "666f39ab3de512d8b0b189f4a79616056555e44f2b48d2ee1e9219d4226107a3"
   }
 }

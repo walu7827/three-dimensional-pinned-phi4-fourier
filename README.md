@@ -2,6 +2,8 @@
 
 研究对象是有正 pinning 的确定性三维最近邻立方晶格，格点势含 εq⁴/4，两个自由端面接 Langevin 浴，横向周期，截面积 M²，M 与法向键数 n 同阶。目标是对真实 Gibbs 准备的单位面积净热，证明有限晶格先取温差导数和 DC、再取 ε²n→ℓ 的响应 G₃(ℓ) 存在，接合真实 NESS，并证明 ℓG₃(ℓ)→K₃,₁₁∈(0,∞)。K 由预定的三维四声子算子 A₃ 和真实法向电流给定。目标处于开放状态。
 
+**[英文论文 PDF](papers/three_dimensional_fourier/Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf)**　[定理、中文说明及证明附件](papers/three_dimensional_fourier/README.md)。在三维确定性体动力学上，无条件证明了增长观测时间窗内的线性响应 Fourier 定律。以 $t=n\log n$ 为例，先令 $n\varepsilon^2\to\ell$，再取厚板极限，所有截面的响应与平衡热涨落给出同一个有限正的归一化热导系数。逐板先取无限时间的⑥.7 仍开放。
+
 **当前关口**　[R153 式 (3324)、(3351)–(3354)](ROUND153_JOINT_RETURN.md) 已排除任意联合占比趋零的横模组。穿板端保留的高次响应总和严格为负，等于 $G_\ell-C_{\rm free}$。仍须证明逐板稳态的高次和扣除时间差分二次读数后等于同一值。
 
 可复用结果按问题编入[统一武器库的三维分册](https://github.com/walu7827/hilbert-sixth-fourier/blob/main/harnessing_framework/archive/collections/THREE_DIMENSIONAL_FOURIER.md)。[R104–R105](https://github.com/walu7827/hilbert-sixth-fourier/pull/310)、[R106–R107](https://github.com/walu7827/hilbert-sixth-fourier/pull/312)、[R108–R113](https://github.com/walu7827/hilbert-sixth-fourier/pull/313)、[R114](https://github.com/walu7827/hilbert-sixth-fourier/pull/314) 和 [R115](https://github.com/walu7827/hilbert-sixth-fourier/pull/315) 与 [R116–R122](https://github.com/walu7827/hilbert-sixth-fourier/pull/316)、[R123–R124](https://github.com/walu7827/hilbert-sixth-fourier/pull/318)、[R125](https://github.com/walu7827/hilbert-sixth-fourier/pull/319)、[R126–R127](https://github.com/walu7827/hilbert-sixth-fourier/pull/321) 和 [R128–R131 的六次返回、薄层位置与中间时间净热](https://github.com/walu7827/hilbert-sixth-fourier/pull/322)、[R132–R134 的双站力交换、位置梯度与浴面动能](https://github.com/walu7827/hilbert-sixth-fourier/pull/323) 和 [R134–R142 的跨模热交换、内截面净流与逐板直流](https://github.com/walu7827/hilbert-sixth-fourier/pull/324) 以及 [R143–R148 的穿板截面、深部稳态与连通四点响应](https://github.com/walu7827/hilbert-sixth-fourier/pull/325) 包含固定源版本、公式位置、适用条件及未付项。[R149–R153 的四点权、浴面反射、全板力矩与联合横模响应](https://github.com/walu7827/hilbert-sixth-fourier/pull/326) 收录在第 377–418 张卡。原始推导和实验由本仓库维护。
@@ -15,8 +17,8 @@
 | 1　微观链 → 穿越时间动理学响应 | ✅ 纸面证明 | [穿板净热匹配 R24](ROUND24_DRESSED.md) |
 | 2　任意固定正频宽响应 | ✅ 纸面证明 | [完整正频宽响应 R25](ROUND25_POSITIVE_WIDTH.md) |
 | 3　有限尺寸 NESS 存在、唯一及线性响应 | ✅ 纸面证明 | [有限板直流 R26](ROUND26_FINITE_DC.md) · [实际稳态导数 R50](ROUND50_RESONANT_ACTIONS.md) |
-| 4　随尺寸增长的长时间观测 Fourier 定律 | ✅ 纸面证明 | [增长时间窗 R56](ROUND56_CROSS.md) · [扩大时间窗 R99 (2460)–(2463)](ROUND99_DELAYED_HEAT.md) · [论文定理 2.1](papers/three_dimensional_fourier/sections/model.tex) |
-| 5　动理学方程 → 厚板 Fourier 系数 | ✅ 纸面证明 | [厚板极限 R27](ROUND27_KINETIC_DC.md) · [接触修正，论文定理 2.2](papers/three_dimensional_fourier/sections/contact.tex) |
+| 4　随尺寸增长的长时间观测 Fourier 定律 | ✅ 纸面证明 | [增长时间窗 R56](ROUND56_CROSS.md) · [扩大时间窗 R99 (2460)–(2463)](ROUND99_DELAYED_HEAT.md) · [论文定理 2.1 和推论 2.3](papers/three_dimensional_fourier/sections/model.tex) |
+| 5　动理学方程 → 厚板 Fourier 系数 | ✅ 纸面证明 | [厚板极限 R27](ROUND27_KINETIC_DC.md) · [两种守恒流与接触修正，论文定理 2.2](papers/three_dimensional_fourier/sections/contact.tex) |
 | 6　微观长时间响应 → 真正稳态直流 | 🟡 唯一核心缺口 | [展开第⑥行进度](#stage-6-progress) |
 
 **第 3、4、6 行问的是三个不同的实验问题。** 第 3 行保证每个固定样品都有稳态电导。第 4 行让观测时长随样品增长，例如取 $t=n\log n$，已能测到预测值。第 6 行要证明，先让每块样品无限等待，再令 $n\varepsilon^2\to\ell$，其电导仍趋于同一个 $G_\ell$。这对每个固定 $\ell>0$ 成立后，第 5 行就给出原模型的厚板 Fourier 系数。表中纸面证明的状态不含全链独立复核。

@@ -1,0 +1,373 @@
+\section{From the interacting bath measurement to transport}\label{app:crossing}
+
+This appendix proves Proposition~\ref{pr:cross} up to the Laplace transform
+performed in the text. We specify the lattice estimates from the accompanying
+technical volume at the steps where they enter. The central issue is that the
+response to the original reservoir perturbation occurs on both sides of the
+weak evolution. A test determined entirely by the limiting equation removes
+the unknown quadratic response. It still leaves a higher-degree response to
+the \emph{original} perturbation.
+
+\subsection{Combining the two weak equations}
+Write $N=n+1$, $\mathcal V=ND$ and
+$[f,g]=\mathcal V^{-1}\E_\mu[f\,\Theta g]$, extended bilinearly.
+Thus $[P_t f,g]=[f,P_tg]$. A star on a norm here means division of
+the $L^2(\mu)$ norm by $\sqrt{\mathcal V}$. Use the harmonic stiffness
+$H_*$ of Appendix~\ref{app:construction}, its Gibbs law and semigroup
+$P^H$. With $c_i=(H_*^{-1})_{ii}$ the difference of generators is exactly
+$\eps\mathcal B$, where
+$\mathcal B=-\sum_i(q_i^3-3c_iq_i)\partial_{p_i}$.
+Write $V^H$ for the corresponding harmonic heat measurement.
+
+Fix $0<d_0<A$, $\alpha>0$, $T=An$, $\xi=\eta/n$. Define
+\[
+ I_n=[\alpha d_0 n\eps^2,\alpha A n\eps^2],\qquad
+ I=[\alpha d_0\ell,\alpha A\ell],\qquad
+ L_n=\int_{I_n} ye^{-y}(V^H_{y/(\alpha\eps^2)}-V_{y/(\alpha\eps^2)})\,dy .
+\]
+Let $h_0,h_1$ be the free and collisional driven slab solutions from
+zero, with the same reflection law. Denote their time-averaged bath
+fluxes in \eqref{eq:cross} by $\bar J_0,\bar J_1$. Use the coordinate
+$X=x/\ell$ in the space-time inner product with measure $db\,dX\,dk$
+for $0<b<\ell A$. Restrict to the mirror-odd, transversely even sector.
+Let $U_0$ transport with homogeneous reflection and let $\vartheta$
+reverse the normal wave number. Set
+\[
+ (\mathcal W h)(b)=\int_0^b U_0(w)\A h(b-w)\,dw,\qquad
+ p_I(b)=-\ell\int_I ye^{-y}
+   \frac{{\bf1}_{b\le y/\alpha}}{y/\alpha}
+       \A\vartheta h_0(y/\alpha-b)\,dy .
+\]
+The factor $\ell$ restores $dx$ in the measurement. Duhamel's formula
+and the free adjoint flux identity (S1, (11)) give
+\begin{equation}\label{eq:window}
+ (I_{\rm op}+\mathcal W)h_1=h_0,\qquad
+ (p_I,h_1)=\int_I ye^{-y}(\bar J_0-\bar J_1)(y/\alpha)\,dy .
+\end{equation}
+Here $I_{\rm op}$ denotes the identity.
+
+For a smooth symbol $g$ write $\Q_n(g)$ for the two-polarization
+quadratic observable defined just before S12, (106). Its normalization is fixed
+by the volume inner product. In particular $h_n$ is the Riesz
+representative of the finite-crystal response
+\[
+ (g,h_n(b))_{X,k}=\left[\Q_n(g),\int_0^{nb/\ell}P_u\sigma\,du\right].
+\] The estimates (102),
+(107) give $\|h_n\|\le C_A$ and $\|S_\eta\|_*\le C_A$, where
+\[
+ S_\eta=\int_0^T e^{i\xi v}P_v\sigma\,dv,\quad
+ F_\partial=\int_0^\infty e^{i\xi t}P_t^H\sigma\,dt,\quad
+ F_g=\frac1n\int_0^T e^{i\xi t}P_t^H\Q_n(g)\,dt .
+\]
+For either input $F$ put
+\[
+ D_F=\int_0^T e^{i\xi u}\mathcal B P_u^H\mathcal B F\,du,\qquad
+ \mathcal R_n(F;\eta)=[(\Pi^H_4+\Pi^H_6)D_F,S_\eta].
+\]
+Only the projections here are harmonic Wick projections.
+
+The two scalar weights on positive times are
+\[
+ k_\psi(a)=\int_{\ell a}^{\ell A}\psi(b)\,db,\qquad
+ k_n(a)=\int_{d_0}^A \nu^2 h e^{-\nu h}(1-a/h)_+\,dh,\qquad
+ \nu=\alpha n\eps^2 ,
+\]
+with $k_\psi=0$ for $a>A$. Extend their constant and affine parts
+respectively across zero and cut off smoothly on the negative axis.
+Write $k(a)=\int e^{i\eta a}b(\eta)\,d\eta$. The density $\beta_\psi$
+for $k_\psi$ has rapid decay for smooth compactly supported $\psi$.
+For $k_n$, the second derivative on positive times is
+$\nu^2 e^{-\nu a}{\bf1}_{d_0<a<A}$, of uniformly bounded variation.
+Thus its density $b_n$ admits the majorant $C(1+|\eta|)^{-3}$.
+
+Expand $P_t Q$ about $P_t^H Q$ twice. Use detailed balance to move
+the remaining true propagator to $\sigma$. With
+$(Q,k,F,c)=(\sigma,k_n,F_\partial,1)$ or
+$(\Q_n(g),k_\psi,F_g,n)$, the identity is
+\begin{align*}
+ &\int_0^\infty k(t/n)[(P_t-P_t^H)Q,\sigma]\,dt\\
+ &\qquad=c\int_\R b(\eta)\left\{
+  \eps\int_0^T e^{i\xi u}[P_u^H\mathcal B F,\sigma]\,du+
+  \eps^2[D_F,S_\eta]\right\}\,d\eta .
+\end{align*}
+All time increments are nonnegative. Fourier inversion kills their
+sum above $T$, allowing the separate intervals in the definitions of
+the tests. For the face input the left side multiplied by $N$ equals
+$L_n$ by \eqref{eq:V}. For a volume test it measures the difference
+from the harmonic response integrated against $\psi$. In both cases
+pairing a quadratic with $\sigma$ reads only its momentum Hessian.
+
+The reflected wave packets of S6, (44)--(51), give the transported
+symbol $\int_0^A e^{i\eta a}U_0(\ell a)^*g\,da$ for $F_g$.
+Each encounter contributes the reflected energy fraction. The linear
+force term vanishes after averaging by S13, (114). For the quadratic
+return, (115) gives the negative collision form, with all permutations
+at the two force vertices. In the volume test, integration by parts
+uses $-\partial_b k_\psi(a+b/\ell)=\psi(\ell a+b)$ and $h_n(0)=0$.
+The term moved to the left is therefore
+\[
+ \ell\int_0^A\!\int_0^{\ell A}\psi(\ell a+b)
+        (\A U_0(\ell a)^*g,h_n(b))_{X,k}\,db\,da
+       =(\psi g,\mathcal W h_n),
+\]
+up to $o(1)$ from $n\eps^2\to\ell$, extending $\psi$ by zero.
+For the face test the same integration gives the reversed free
+solution in $p_I$. We obtain S13, (116)--(117),
+\begin{align*}
+ (\psi g,(I_{\rm op}+\mathcal W)h_n-h_0)
+   &=\eps^2 n\int_{\R}\beta_\psi(\eta)\mathcal R_n(F_g;\eta)\,d\eta+o(1),\\
+ L_n&=(p_I,h_n)+\eps^2 N\int_{\R}b_n(\eta)
+                             \mathcal R_n(F_\partial;\eta)\,d\eta+o(1).
+\end{align*}
+
+Since $\|\mathcal W^j\|\le(\ell A\|\A\|)^j/j!$, choose finite smooth
+tensor sums $\phi_m=\sum_a\psi_a g_a$ tending to
+$(I_{\rm op}+\mathcal W^*)^{-1}p_I$. For fixed $m$ put
+$F_{m,n}=b_nF_\partial+(n/N)\sum_a\beta_{\psi_a}F_{g_a}$.
+Subtract \eqref{eq:window} from the second identity and apply the
+first to $\phi_m$. The error of replacing the exact adjoint test is
+bounded by $C\|\phi_m-(I_{\rm op}+\mathcal W^*)^{-1}p_I\|$. Hence
+\begin{equation}\label{eq:combined}
+ \lim_{m\to\infty}\limsup_n
+ \left|L_n-(p_I,h_1)-\eps^2N\int_\R
+                       \mathcal R_n(F_{m,n};\eta)\,d\eta\right|=0 .
+\end{equation}
+No convergence of $h_n$ was used.
+
+\subsection{Reduction to a finite list of true Gibbs tests}
+We detail the estimates needed to pass from harmonic to true orthogonal
+degree. The fourth-degree pairing vanishes after frequency integration
+by S14, (128). The sixth-degree term reduces by (146), (154) to
+$[\mathcal A_6 X_2,S_\eta]$, with $\mathcal A_6$ the Gibbs Appell polynomial
+of S17 at $U=0$. This step removes internal contractions. Keeping an
+uncentred harmonic polynomial here would allow even a constant contraction
+to carry a factor of volume.
+
+Use the tensor convention of Appendix~\ref{app:construction}, with
+$|Y|_{\mathcal V}^2=\mathcal V^{-1}\sum |Y_{i_1\ldots i_j}|^2$ and
+$\|Y\|_j^2=j!|Y|_{\mathcal V}^2$. Let $\mathsf C_j$ propagate the $j$
+harmonic legs and let $\mathsf R_j$ be the degree-raising part of
+$\mathcal B$. Thus $O_jY$ is a true orthogonal polynomial, and
+$\mathsf R_j$ acts on its leading coefficient. Start with the quartic
+coefficient $X_1$ of $\mathcal B F$. With $\rho=7/5$ take
+\[
+ j_l=2l+2,\quad R_1=T,\quad R_l=n e^{-2\rho^{l-2}}\ (l\ge2),\quad
+ Y_l=\int_0^{R_l}w_l(t)e^{t\mathsf C_{j_l}}X_l\,dt,\quad
+ X_{l+1}=\mathsf R_{j_l}Y_l .
+\]
+Here $w_1=e^{i\xi t}$ and $w_l=(1-t/R_l)e^{i\xi t}$ subsequently.
+For $l\ge2$ let $\overline Y_l$ use the weight $e^{i\xi t}/R_l$.
+Then $(\mathsf C_{j_l}+i\xi)Y_l=\overline Y_l-X_l$.
+The following two estimates control the iteration.
+
+\paragraph{Uniform control in degree (S20--S21).}
+Strong convexity gives one-site $L^r$ bounds $C\sqrt r$. In the
+moment-partition expression for an $r$-point cumulant, split the sites
+into two groups at separation of order $\mathrm{diam}/r$.
+Terms with exact independence between the groups cancel. The
+covariance estimate across the split bounds the cumulant by
+$(Cr)^{Cr}e^{-c\,\mathrm{diam}/r}$. Summing all sites with one fixed
+preserves a bound of the same type, including the insertions produced
+by two coupling derivatives. In the Gram matrix of the Gibbs Appell
+polynomials used in S20, only partitions connecting the two slots
+remain, with each block meeting both. Fixing one slot therefore anchors
+every block of the other. The row and column estimates, including
+factorials, give a Schur bound on the \emph{whole} matrix through degree
+$J$. One inversion of the lower-degree block gives the projections and
+the second-order remainder in (174)--(176), within the budget
+$\exp(C(J+1)^4)$ of S21, Section~2, when
+$\eps\exp(C(J+1)^4)$ is small. This is enough for the increasing degrees
+used here. It avoids any estimate on a global density ratio.
+
+\paragraph{Propagation after a rise (S19--S23).}
+Three new position legs share a site. In the squared time integral
+one uses a pointwise bound on one propagator and Parseval on the other
+two, then sums over the shared site. This is the three-leg estimate
+(167). It costs $\sqrt{R_l}$ per time interval, as opposed to $R_l$.
+The two-leg restrictions in (177), (183) retain the shared site during
+subsequent rises. When three legs are read back, the return on one old
+leg has the complex multiplier $D_{\rm leg}$ of (206). Its real part
+is $-\lambda$ and its imaginary part is kept. Write a subscript $[j]$
+for the sum of the actions on the individual legs.
+
+In this notation S23, (210), for every fixed $m$, gives
+\begin{align*}
+ W_L&=\sum_{l=2}^L\eps^{l-2}O_{j_l}\overline Y_l+
+       \sum_{l=1}^L\eps^l O_{j_l}(D_{{\rm leg},[j_l]}Y_l),\\
+ 0&=\lim_{L\to\infty}\limsup_n
+      \left|\int_\R \big([\mathcal A_6 X_2,S_\eta]-[W_L,S_\eta]\big)\,d\eta\right|.
+\end{align*}
+Here the inputs and weights of $F_{m,n}$ are restored by linearity.
+One iterates through level $L+1$ to retain its descent to $L$.
+The omitted averages and static terms are controlled by products of
+$\eps\sqrt{R_l}$ from (183)--(185). The absolute value is outside
+the integral. We next show why each retained pairing disappears.
+
+\subsection{Why the higher-degree tests disappear}
+Fix $l,\eta$ and either input from (111). Let $H$ denote
+$n^{-l/2}Y_l$, also allowing the last interval to carry pure phase
+or the multiplier $D_{{\rm leg},[j_l]}$ to be applied. We prove
+\begin{equation}\label{eq:vanish}
+ [O_{j_l}H,S_\eta]\longrightarrow0 .
+\end{equation}
+For this step replace the optional multiplier to arbitrary accuracy
+by a fixed real polynomial $P_0$ in the harmonic one-leg generator
+$C^T$ and the two transverse cosine shifts. On the periodic dispersion
+surface its real part and its imaginary part divided by the signed
+frequency are continuous functions of the three cosines. These cosines
+are recovered from the two transverse ones and $\Omega^2$.
+The passage back to the slab costs $o(1)$ on the specified inputs by
+(201), (204)--(205). This approximation can be removed at the end by
+(102).
+
+For $0\le r\le A$ define
+\[
+ \mathcal F(Z)=n\int_0^A[Z(r),P_{n(A-r)}\sigma]\,dr,\qquad
+ \mathcal F_j(Y)=\mathcal F(O_j\operatorname{Sym}Y).
+\]
+The integrated source estimate (102) and differentiation give
+\begin{align*}
+ |\mathcal F(Z)|&\le C_A\|Z\|_{H^1(0,A;*)},\\
+ \mathcal F((\partial_r-nL)Z)&=
+ n\big([Z(A),\sigma]-[Z(0),P_{nA}\sigma]\big).
+\end{align*}
+The factor $n$ in the second line is essential (S24, (212)).
+After division by $n$ the endpoint pairings are $O(N^{-1/2})$ for
+bounded traces. This gives $\mathcal F_j(\mathsf C_jY)=o(1)$ on
+bounded $H^1$ families at fixed degree, using (176). The other test in
+(213) has three legs at fixed offsets from one site. Averaging over
+a harmonic interval of length $R$ leaves an $O(R^{-1/2})$ norm by
+(167), while the difference is in the range of $\mathsf C_j$ on a
+bounded family for fixed $R$. Take $n$ large first.
+To obtain \eqref{eq:vanish} it suffices to prove
+$\mathcal F_{j_l}(gH)\to0$ for smooth $g$ supported inside $(0,A)$.
+Indeed $g(r)=e^{i\eta(A-r)}$ gives the desired pairing, and (102)
+allows approximation in $L^2$ of the scalar weight.
+
+Choose a second polynomial $P$ of the same type with periodic error
+at most $\gamma$ for $D_{\rm leg}$. Fix an integer $K_0$ and set
+\[
+ J_i=j_l+2i,\qquad s_i=0\quad(i\le K_0),\qquad
+ s_{K_0+h}=J_{K_0+h}\exp(2\rho^{h-1})\quad(h\ge1).
+\]
+Starting from zero at $r=0$ solve the triangular system
+\begin{equation}\label{eq:triangular}
+ (\partial_r-n(C^T+\eps^2P)_{[J_i]}+s_i)Z_i
+ =\begin{cases}
+ gH & i=0,\\
+ n\eps\mathsf R_{J_{i-1}}Z_{i-1} & i\ge1 .
+ \end{cases}
+\end{equation}
+The damping acts solely on the tests. Stop at $m=K_0+h$ for the first
+$h$ with $2\sum_{v=1}^h\rho^{v-1}\ge(3/2)\log n$. Then
+$m=O_{K_0}(\log\log n)$ and $Q_m\le n^{-3/4}$, where
+$Q_i=\prod_{v=1}^i(1+s_v)^{-1/2}$.
+By (215) the coefficient norms, including a time derivative, are
+bounded by $\exp(C(i+1)^6)Q_i$ for fixed polynomials and $K_0$.
+This follows by applying the three-leg estimate with the damping
+inside the squared time integral. The loss from reading two specified
+legs is at most the replacement of $Q_i$ by $Q_{i-1}$ in the
+corresponding $n^{-1/2}$ estimate.
+
+Apply the differentiated identity to $\sum_{i=0}^m O_{J_i}Z_i$.
+Both endpoints vanish, by zero initial data and by orthogonality to
+$\sigma$ at the final time. All rises except the last cancel in
+\eqref{eq:triangular}. The last costs
+$O(n\eps\exp(C(m+1)^6)Q_m)=o(1)$.
+For each fixed $i$, the remaining descent and diagonal terms are
+computed in (218)--(220). In the descent from $i+1$ any old leg among
+the three read legs gives $o(\eps)$. Reading all three new legs yields
+$-\eps(T_{\rm ret})_{[J_i]}Z_i+o(\eps)$ for the leading descent,
+where the factor six from symmetrization is included in $T_{\rm ret}$.
+The real part paired with $Z_i$ equals that of
+$\Lambda_{[J_i]}$ up to $o(1)$, with $\Lambda$ the nonnegative
+multiplier $\lambda$ of (208). The static term supplies the rest of
+the complex multiplier. The two weak tests of (213) remove the
+off-diagonal commutator and local terms. Thus the error in the source
+pairing at this level is bounded by the damping and the multiplier
+error $n\eps^2\gamma J_i$, times the test norm, up to $o(1)$.
+
+Here is the summation argument that permits removal of both errors.
+Pass along a subsequence realizing the upper limit and then diagonally
+so that for each fixed $i$ the following limits exist.
+\begin{align*}
+ N_i^2&=\lim_n\int_0^A e^{-2ar}\!
+                  \sum_{Y=Z_i,Z_i'}\|Y\|_{J_i}^2\,dr,\\
+ L_i&=\lim_n n\eps^2\int_0^A e^{-2ar}\!
+          \sum_{Y=Z_i,Z_i'}\ip{Y}{\Lambda_{[J_i]}Y}_{J_i}\,dr .
+\end{align*}
+For fixed $K_0,P$, both $s_i Q_i$ and $Q_{i-1}$ are summable even
+after multiplication by $\exp(C(i+1)^6)$, since $\rho<2$.
+Consequently (221)--(222) give
+\[
+ \limsup_n|\mathcal F_{j_l}(gH)|
+ \le C_A e^{aA}\sum_{i\ge0}(s_i+\ell\gamma J_i)N_i .
+\]
+In the factorial inner product the adjoint of a rise is exactly
+the negative leading descent. Pairing \eqref{eq:triangular} with
+$Z_i$ therefore transfers the preceding loss with coefficient one,
+by (223). Apply the same argument to $Z_i'$ and integrate with the
+weight $e^{-2ar}$. The final energy is nonnegative, so with
+$c=\ell\|\lambda\|_\infty$,
+\[
+ (a+s_i-\ell\gamma J_i)N_i^2+L_i
+ \le\begin{cases}C_{g,H}N_0&i=0,\\L_{i-1}&i\ge1,\end{cases}
+ \qquad 0\le L_i\le cJ_iN_i^2 .
+\]
+Choose $a>40c+1$, then $\gamma\le(K_0+1)^{-2}$ small enough that
+$\ell\gamma J_i\le(a+s_i)/2$. The initial energy is bounded
+independently of $P,K_0$. For $i\ge1$ we obtain
+\[
+ L_i\le\frac{L_{i-1}}{1+(a+s_i)/(2cJ_i)},\qquad
+ N_i^2\le\frac{2L_{i-1}}{a+s_i}.
+\]
+Through $K_0$ the product decays as $(1+i)^{-a/(4c)}$, so the
+undamped part of the sum is $O(\gamma)$. Beyond $K_0$ the $h$th
+term is at most
+\[
+ C^h\sqrt{J_{K_0+h} L_{K_0}}\,
+ \exp\left(\rho^{h-1}-\sum_{v=1}^{h-1}\rho^{v-1}\right).
+\]
+Its sum is $O(\sqrt{(1+K_0)L_{K_0}})=o(1)$ as $K_0\to\infty$.
+Removing $P_0$ proves \eqref{eq:vanish}. Crucially, constants in the
+initial summable majorant can depend on $P,K_0$, whereas the last
+energy inequalities are uniform in these choices.
+
+For fixed $l$, $\eps^{l-2}n^{l/2}/R_l$ for the averages and
+$\eps^l n^{l/2}$ for the one-leg terms are bounded. The bounds
+(102), (173), (177) with the outer Fourier weights give domination.
+Thus we may take the size limit at fixed $m,L$, then $L\to\infty$,
+then $m\to\infty$ in \eqref{eq:combined}. This proves S24, (227).
+
+\subsection{Recovering the harmonic reading and individual times}
+Let $e_r$ be layer energy including half of each incident spring,
+$w(X)=1/2-X$, $E_w=\sum_r w(r/n)e_r$. Pathwise conservation gives
+\[
+ Q(t)=E_w(t)-E_w(0)+n^{-1}\int_0^t\sum_{j=0}^{n-1}I_j(u)\,du .
+\]
+Both terms survive on a crossing interval. In harmonic energy coordinates
+the derivative of the covariance is the integral of the propagated
+signed face covariance (S25, (230)). Its norm is at most $1/2$ by
+dissipation. The two volume traces of the reflected packet estimate
+(S6, (44)--(51) and S25, (231)) give
+\[
+ \limn V^H_{\tau/\eps^2}
+ =\frac1\tau\int w(x/\ell)h_0(\tau,x,k)\,dx\,dk
+ +\frac1{\tau\ell}\int_0^\tau\!\int v h_0(u,x,k)\,dx\,dk\,du
+ =\bar J_0(\tau).
+\]
+For the last equality integrate free transport against $w(x/\ell)$.
+The incoming law supplies the two boundary terms. Using the volume
+identity avoids reading a thin face from a volume-norm approximation.
+
+It follows that $V_{\tau/\eps^2}$ converges in integrals on every
+compact positive time interval with weight $\alpha^2\tau e^{-\alpha\tau}$
+to $\bar J_1(\tau)$. Endpoint shifts are harmless since $0\le V\le1/2$.
+Stationary increments and the reverse triangle inequality give
+\[
+ \left|\sqrt{tV_t}-\sqrt{uV_u}\right|\le\sqrt{(t-u)/2}
+ \qquad(t\ge u>0).
+\]
+After rescaling this gives local equicontinuity away from zero.
+The positive weight identifies every subsequential limit with the
+continuous Volterra response $\bar J_1$. This proves \eqref{eq:cross}.
