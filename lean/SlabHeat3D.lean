@@ -299,3 +299,14 @@ import SlabHeat3D.Crossing230Frame
 import SlabHeat3D.Crossing231Polar
 import SlabHeat3D.Crossing232Free
 import SlabHeat3D.Crossing232Volume
+import SlabHeat3D.Crossing229Storage
+import SlabHeat3D.Crossing229Derivative
+import SlabHeat3D.Crossing229Impulse
+import SlabHeat3D.Crossing229Sum
+import SlabHeat3D.Crossing229Balance
+import SlabHeat3D.Crossing229Trace
+import SlabHeat3D.Crossing229Matrices
+import SlabHeat3D.Crossing229Forms
+import SlabHeat3D.Crossing229Physical
+import SlabHeat3D.Crossing231Local
+import SlabHeat3D.Crossing231Uniform

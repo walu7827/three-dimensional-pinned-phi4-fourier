@@ -4,7 +4,7 @@
 
 **[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①变化。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
 
-M5 与①已共用 [R24 (227)](SlabHeat3D/Return227Physical.lean#L61)、[谐板协方差的单射线极限](SlabHeat3D/Crossing230Frame.lean#L31)与[固定正时间窗上的带权差](SlabHeat3D/Crossing233Fixed.lean#L25)。[(232) 推出 (233)](SlabHeat3D/Crossing233Physical.lean#L39) 已验证。新增[(231) 的帧迹极限](SlabHeat3D/Crossing231Limit.lean)、[(232) 的输运等式](SlabHeat3D/Crossing232Free.lean)和[两项时间缩放](SlabHeat3D/Crossing232Volume.lean)。尚须证明谐板 (229) 的协方差读数、两矩阵一致界和波包符号。M0–M4、M6–M7 与②至⑥未变。
+M5 与①已共用 [R24 (227)](SlabHeat3D/Return227Physical.lean#L61)、[谐板协方差的单射线极限](SlabHeat3D/Crossing230Frame.lean#L31)与[固定正时间窗上的带权差](SlabHeat3D/Crossing233Fixed.lean#L25)。[(232) 推出 (233)](SlabHeat3D/Crossing233Physical.lean#L39) 已验证。新增[(231) 的帧迹极限](SlabHeat3D/Crossing231Limit.lean)、[(232) 的输运等式](SlabHeat3D/Crossing232Free.lean)和[两项时间缩放](SlabHeat3D/Crossing232Volume.lean)。[(229) 的两个协方差读数](SlabHeat3D/Crossing229Physical.lean) 已证。[两矩阵一致界](SlabHeat3D/Crossing231Uniform.lean) 已证。尚须证明两个波包符号。M0–M4、M6–M7 与②至⑥未变。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 

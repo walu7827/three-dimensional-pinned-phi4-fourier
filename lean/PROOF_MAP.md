@@ -30,7 +30,7 @@
 
 | 总图 | 本轮变化与已验证范围 | 在所选证明中还缺什么 |
 |---|---|---|
-| ① 穿越时间 | **新增** [(231) 帧迹极限](SlabHeat3D/Crossing231Limit.lean)、[两读数的缩放极限](SlabHeat3D/Crossing232Volume.lean)及 [(232) 末等号](SlabHeat3D/Crossing232Free.lean)。已有 [(232) 推出 (233)](SlabHeat3D/Crossing233Physical.lean#L39)。 | (229) 对应的协方差读数、两矩阵一致界与对角符号，进而去掉 (233) 的谐基准前提。 |
+| ① 穿越时间 | **新增** [(229) 的实际储能和总流配对](SlabHeat3D/Crossing229Physical.lean)与[(231) 两个一致界](SlabHeat3D/Crossing231Uniform.lean)。已证 [(231) 帧迹极限](SlabHeat3D/Crossing231Limit.lean)、[两读数的缩放极限](SlabHeat3D/Crossing232Volume.lean)及 [(232) 末等号](SlabHeat3D/Crossing232Free.lean)。已有 [(232) 推出 (233)](SlabHeat3D/Crossing233Physical.lean#L39)。 | 两个对角符号，进而去掉 (233) 的谐基准前提。 |
 | ② 正频宽 | 未变，尚未验证所需极限。 | R25 (234)–(235) 在移动正宽下的极限、两端截断及其在 (567) 的使用。 |
 | ③ 逐板稳态 | 未变，已证有限时响应与等温 Gibbs 定态。异温逐板稳态待证。 | 可控性、高能回程、唯一 NESS、温差导数与同板 DC。 |
 | ④ 增长记录 | 未变，已证有限窗截面与浴热的比较。 | (2461) 所需原板试探、残差和 $g_p\to G_\ell$。 |
@@ -44,14 +44,23 @@
 | ⑥.6 时间与频率 | 未变，待证 | (2493)、(2499)–(2502) 的匹配带归约与总误差。 |
 | ⑥.7 累计漂移 | 未变，纸面开放，超出本次范围 | 证明 (2502) 整个带号积分趋零。 |
 
+### M5 / ① R25 (229) 与 (230) 的精确连接
+
+- 目标为 R25 (232) 左端的谐板读数，供 (233) 使用。
+- 原关口为[能量恒等式](../ROUND25_POSITIVE_WIDTH.md#L15-L35)在层依赖 Hartree 刚度下的温差导数。只用谐板，真实板按 (227) 接入。
+- [work229](SlabHeat3D/Crossing229Storage.lean) 平分每根弹簧，横向键抵消。[energy_deriv229](SlabHeat3D/Crossing229Derivative.lean) 给出两端耗散与总流项。
+- [harmonic_balance229](SlabHeat3D/Crossing229Balance.lean) 对带号端面脉冲求和后积分。[trace229](SlabHeat3D/Crossing229Trace.lean) 用两槽速度反转得到 (230) 的有限时间归一迹。
+- [两个矩阵](SlabHeat3D/Crossing229Matrices.lean) 保留层权之差的完整修正。[原坐标检验](SlabHeat3D/Crossing229Physical.lean) 用原对称键流和自洽层势，没有丢掉储能或取长时极限。
+- [harmonic_trace229](SlabHeat3D/Crossing229Physical.lean) 对任意正时间实现 (229)。系数为 $(n+1)/T$ 和 $(n+1)/(nT)$，两迹均含 $1/(2(n+1)M^2)$。[(231) 的两矩阵界](SlabHeat3D/Crossing231Uniform.lean) 只依赖固定钉扎参数。用 [局部键界](SlabHeat3D/Crossing231Local.lean) 控制法向和与差，正反向能量坐标控制位置和刚度。尚需波包符号。
+
 ### M5 / ① R25 §2 两个体积读数
 
 - 目标为[英文附录的谐板热流与逐时恢复](../papers/three_dimensional_fourier/sections/crossing.tex#L336)，供 (cross) 使用。
 - 原关口为[(229)–(232)](../ROUND25_POSITIVE_WIDTH.md#L23-L71) 的谐基准。单射线收敛需要在同一帧上积分。
-- [volume_pair231](SlabHeat3D/Crossing231Limit.lean) 排除掠射与端点碰壁的零测集合，使用有限时间矩阵界、两极化与法向反射保测得到归一迹极限。
-- [volume_bath232](SlabHeat3D/Crossing232Volume.lean) 分别使用 $(n+1)\epsilon^2\to\ell$、$(n+1)/n\to 1$ 和总流的时间支配收敛。还要代入两个实际矩阵的界与符号。
+- [volume_pair231](SlabHeat3D/Crossing231Polar.lean) 排除掠射与端点碰壁的零测集合，使用有限时间矩阵界、两极化与法向反射保测得到归一迹极限。
+- [volume_bath232](SlabHeat3D/Crossing232Volume.lean) 分别使用 $(n+1)\epsilon^2\to\ell$、$(n+1)/n\to 1$ 和总流的时间支配收敛。还要代入两个实际矩阵的符号。
 - [free_bath232](SlabHeat3D/Crossing232Free.lean) 沿逆行特征逐段积分，保留反射与碰壁注入。它证明 (232) 末等号，不涉及 DC。
-- 下一步仍在①。要将 (229) 的储能和总流写成 (230) 的配对，代入上述两个体积测试。原浴响应的 (233) 仍有谐基准这一前提。
+- (229) 的两项精确配对见上节。还需代入两个对角符号。原浴响应的 (233) 仍有谐基准这一前提。
 
 ### M5 / ① R25 的谐板波包和原响应
 
