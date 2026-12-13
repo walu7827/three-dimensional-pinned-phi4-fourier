@@ -1,0 +1,52 @@
+\section{Formal verification}\label{sec:formal}
+
+The proof is being verified in Lean~4 (toolchain v4.29.0) on top of
+mathlib and a formal construction of Brownian motion with continuous
+paths. The Lean development lives in the directory \texttt{lean/} of the
+three-dimensional research repository. It does not import the
+one-dimensional project. Its endpoint is Theorem~\ref{th:main}, and it
+covers only the steps of the present proof. These are the crossing
+response (Appendix~\ref{app:crossing}), its positive-width
+identification (Proposition~\ref{pr:cross}), the growing-record
+argument of Section~\ref{sec:micro} with
+Estimate~\ref{est:p}, and the slab coefficient of
+Section~\ref{sec:kin}. The stationary question of Section~\ref{sec:dc}
+is not part of it.
+
+\paragraph{The model in Lean.}
+The formal statements are about the original dynamics, not about an
+abstract semigroup. The declaration \texttt{preparedLaw} is the product
+of the Gibbs law $\mu$ with independent standard Brownian motions on the
+face sites. \texttt{microPath} is the unique global solution of the
+equations in Section~\ref{sec:model} at bias $d$, and \texttt{recordQ}
+is the oriented Stratonovich bath heat $Q$. Section currents and the
+normalization by $M^2t$ are spelled out in the checking file
+\texttt{PhysicalStatementChecks.lean}, which restates each verified
+result in the notation of this paper.
+
+\paragraph{What is verified.}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+\toprule
+Result in this paper & Status of the Lean proof\\
+\midrule
+Lemma~\ref{le:heat} & Verified: \texttt{physical\_net\_heat\_response},
+\texttt{physical\_heat\_correlation\_derivative}.\\[3pt]
+Proposition~\ref{pr:store} & Verified, with one constant for all sizes,
+cuts and couplings $0\le\eps\le1$: \texttt{physical\_uniform\_plane\_storage}.\\[3pt]
+Appendix~\ref{app:crossing} & Partly verified: collision loss (S23, (208)),
+the descent tower through (210), and the fixed-frequency source pairing
+(S24, (211), (226)). The frequency integral leading to (227) is in progress.\\[3pt]
+Proposition~\ref{pr:cross}, Estimate~\ref{est:p}, Section~\ref{sec:kin} &
+In progress.\\
+\bottomrule
+\end{tabular}
+\end{center}
+% TODO(submission): update this table and the sentence below when the
+% formal proof of Theorem~\ref{th:main} is complete; quote its Lean statement.
+
+Every verified declaration depends only on the three standard axioms of
+Lean and mathlib (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). The audit files \texttt{Audit.lean} and
+\texttt{AuditUnion.lean} check this for the full list of declarations.

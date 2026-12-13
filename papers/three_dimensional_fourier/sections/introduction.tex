@@ -92,27 +92,64 @@ whether waiting indefinitely on each sample changes the answer.}
 \end{figure}
 
 \paragraph{Relation to earlier work.}
-The passage from particle dynamics through a kinetic equation to a
+Deriving Fourier's law from a deterministic bulk dynamics is a standing
+problem of mathematical physics \cite{BLRB2000,LLP2003,Dhar2008}; the
+passage from particle dynamics through a kinetic equation to a
 macroscopic law is one concrete aspect of Hilbert's sixth problem
-\cite{Hilbert1902}. The phonon collision formalism and its connection to
-conductivity have a long history. Spohn \cite{Spohn2006} develops the
-weakly anharmonic kinetic theory. Aoki, Lukkarinen and Spohn
-\cite{AokiLukkarinenSpohn2006} compare a kinetic conductivity with
-simulations of quartic chains. Bricmont and Kupiainen
-\cite{BKclosure,BricmontKupiainen2008} study closure equations for
-boundary-driven oscillators and relaxation in phonon kinetics. These works
-motivate the candidate operator and its inverse moment.
+\cite{Hilbert1902}. We compare the present result with four lines of work.
 
-Rigorous kinetic limits for weak waves include the equilibrium lattice
-analysis of Lukkarinen and Spohn \cite{LukkarinenSpohn2011} and the
-wave kinetic derivation of Deng and Hani \cite{DengHani2023}.
+\emph{Phonon kinetic theory.} Spohn \cite{Spohn2006} develops the weakly
+anharmonic phonon Boltzmann equation and its link to lattice dynamics.
+Aoki, Lukkarinen and Spohn \cite{AokiLukkarinenSpohn2006} compare a kinetic
+conductivity with simulations of quartic chains, Lukkarinen and Spohn
+\cite{LukkarinenSpohnFPU2008} identify anomalous kinetic transport in the
+FPU-$\beta$ chain, and Bricmont and Kupiainen
+\cite{BKclosure,BricmontKupiainen2008} study closure equations and
+relaxation for the kinetic equation. These works take the kinetic
+equation as the starting point. Here the collision operator, with its gain
+terms, is derived from the Hamiltonian for the observable that defines
+the conductivity.
+
+\emph{Rigorous kinetic limits for waves.} Lukkarinen and Spohn
+\cite{LukkarinenSpohn2011} derive the linearized kinetic equation for
+equilibrium time correlations of the discrete nonlinear Schr\"odinger
+equation on the kinetic time scale. Deng and Hani derive the wave kinetic
+equation for the full range of scaling laws \cite{DengHani2023} and up to
+any fixed multiple of the kinetic time \cite{DengHaniLong2023}. For
+periodic $\beta$-FPUT chains the rigorous kinetic description reaches a
+fractional power of the kinetic time \cite{Wu2025FPUT,VassilevWu2026}.
+All of these concern spatially homogeneous or periodic systems and times
+of at most kinetic order. The present limit holds for a finite crystal
+driven only at its two faces, and it holds on observation times that
+exceed the crossing time by a diverging factor. This extra time is what
+allows the slab to reach its kinetic steady state, so that a conductance
+rather than a transient is identified.
+
+\emph{Equilibrium hydrodynamic limits for particles.} The closest
+structural precedent is the hard-sphere programme of Bodineau, Gallagher
+and Saint-Raymond. Starting from equilibrium they obtain Brownian motion
+for a tagged particle \cite{BGSR2016} and the linear Stokes--Fourier
+equations for fluctuations \cite{BGSR2017} on times that grow slowly with
+the number of particles; see also \cite{BGSS2024}. Deng, Hani and Ma
+\cite{DengHaniMa2025} derive the nonlinear fluid equations through the
+long-time Boltzmann limit. Our theorem is the analogue of the
+equilibrium linear-response results for an anharmonic crystal, in which
+scattering is produced by the four-phonon interaction of waves rather than by
+binary collisions of particles. It adds open faces with physical
+reservoirs, and it identifies the reservoir conductance and the contact
+resistance. In contrast to \cite{BGSR2017}, the macroscopic limit
+$\ell\to\infty$ is taken after the microscopic limit.
+
+\emph{Stochastic and externally forced models.} Fourier's law and its
+anomalous counterparts have been proved when the bulk dynamics is
+perturbed by a conservative noise \cite{BernardinOlla2005,BBO2006}.
 Canestrari, Liverani and Olla \cite{CLO} obtain a diffusive heat
 equation for deterministic dynamics with external chaotic forcing.
-The scattering studied here comes from the quartic interaction itself.
-Our observable is a single boundary response in a finite, open slab.
-The faces affect both the forcing and the propagator. Related microscopic
-scattering at a Langevin thermostat is studied in
-\cite{KomorowskiOllaRyzhikSpohn2020}. For the contact problem we build on the
+Related microscopic scattering at a Langevin thermostat is studied in
+\cite{KomorowskiOllaRyzhikSpohn2020}. In the present model the bulk is
+Hamiltonian and all scattering comes from the quartic interaction itself.
+
+For the contact problem we build on the
 resistance viewpoint of the one-dimensional companion
 \cite{LuContacts2026}. There the one-dimensional contact length saturates with an
 $O(1/\ell)$ bound. The two-current formula below identifies the
@@ -128,7 +165,8 @@ energy for every cut. Section~\ref{sec:micro} proves the long-record
 estimate and identifies the scalar conductance by the crossing
 experiment. Sections~\ref{sec:kin} and \ref{sec:contacts} compute the
 coefficient and the contact terms. Section~\ref{sec:dc} identifies the
-term that can survive at later times. Appendices~\ref{app:crossing}
+term that can survive at later times. Section~\ref{sec:formal} reports the status of the
+formal verification in Lean. Appendices~\ref{app:crossing}
 and \ref{app:construction} give the microscopic arguments for the
 crossing limit and the approximate solution. We use S$j$ for a numbered
 technical derivation in the accompanying proof supplement. Its precise
