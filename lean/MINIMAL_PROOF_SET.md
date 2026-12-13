@@ -1,10 +1,14 @@
 # 论文定理 2.1 的最小 Lean 证明集合
 
-2026-12-13 用户确认：Lean 的终点改为[三维论文](../papers/three_dimensional_fourier/main.tex)的定理 2.1 与推论 2.3，只含六阶段的 ①②④⑤。③ 有限板 NESS 与 ⑥.1–⑥.7 不在本集合内，但它们所在的完整集合（[PROOF_MAP.md](PROOF_MAP.md)，终点 R100 (2502)）作为并行的 B 线继续推进，不降级。纸面附件 `Slab_Technical_Derivations.zip` 与武器库不改动。
+2026-12-13 用户确认，当前按本集合推进[三维论文](../papers/three_dimensional_fourier/main.tex)的定理 2.1 与推论 2.3。保留[完整路线图](PROOF_MAP.md)及其全部已证结果与待办。最小集合只涉及①②④⑤，③ 与⑥无需先行闭合。
 
 ## 终点陈述
 
 对固定 $\ell>0$ 与 $0<\beta<1/11$，沿任意满足 $n\to\infty$、$c\le M/n\le C$、$n\varepsilon^2\to\ell$ 的序列，取 $t=ns$，$s\to\infty$ 且 $s\le\exp((\log n)^\beta)$，则浴热与全部截面的 $J_t$、$F_t$ 一致收敛到 $G_\ell$（论文式 (main)）；再有 $\ell G_\ell\to K=\langle v,A_-^{-1}v\rangle\in(0,\infty)$。Lean 中须对 `preparedLaw`、`microPath`、`recordQ` 和截面流陈述，归一化按 `PhysicalStatementChecks.lean` 现有写法。$G_\ell$ 以论文 (form)、(wall)、(primal) 的变分式定义。
+
+## 当前优先项
+
+按依赖表建议，先做 [M2，论文 §4.2](../papers/three_dimensional_fourier/sections/microscopic.tex#L45-L99)。从原浴热三角公式出发，在左右两槽代入原近似 Poisson 方程，先保留四项符号得到 (twoslot)，再取范数得到 (record)。接入 M1 的截面储能界得到 (budget)。M3、M4 的试探与残差估计和 M6 的正宽识别仍须各自证明。M5 已提供 M6 调用的 (cross)。
 
 ## 依赖表（按论文证明顺序）
 
@@ -30,7 +34,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 
 ## M5 与完整集合①共用的验证
 
-本轮只推进 M5。M0、M1 的已证范围不变，M2–M4、M6、M7 未变。详细依赖见[六阶段对照](PROOF_MAP.md#本轮按六阶段核对)。
+M0、M1、M5 已验证。M2–M4、M6、M7 仍待完成。M5 与①使用同一个定理，详细依赖见[六阶段对照](PROOF_MAP.md#本轮按六阶段核对)。
 
 - R24 (227) 及 R25 的固定时间窗差已在原模型证明。前者保留任意正参数，后者取 $\alpha=1$，用同一个上端和任意内点下端识别连续极限。原始温差导数、面积和观测时间见 [PhysicalStatementChecks.lean](PhysicalStatementChecks.lean)。
 - [论文附录 A 最后一节](../papers/three_dimensional_fourier/sections/crossing.tex#L336) 对应的谐板恒等式、两个归一体积迹和自由输运边界等式已完成。由 (232) 与带权差推出 (233)，预定出射热平均在每个正时间紧区间上都是同一极限。
