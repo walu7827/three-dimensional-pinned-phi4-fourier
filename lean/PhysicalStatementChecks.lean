@@ -13779,3 +13779,16 @@ example {u : ℝ} (a : ∀ n,0≤ε n)
   fixed_gap233 zero_lt_one a scale hd aspect hl hu hB
 
 end
+
+section
+open PacketTopology
+/-- R25 (232), second equality. Position is X = x/ℓ. Writing both
+symbols here checks the factor ℓ in storage and the sign of velocity. -/
+example {ℓ T : ℝ} (hl : 0<ℓ) :
+    let w := fun x : PacketPoint => ((1/2-x.1 : ℝ):ℂ)
+    let v := fun x : PacketPoint => (((fourier 1 x.2.1).im/bareFrequency 1 x : ℝ):ℂ)
+    ((ℓ:ℂ)*zeroCollisionPair 1 ℓ T w+(∫ t in Ioc 0 T,zeroCollisionPair 1 ℓ t v))/(T:ℂ)
+      = bathAverage 1 (freeExit 1 ℓ) T :=
+  free_bath232 zero_lt_one hl T
+
+end

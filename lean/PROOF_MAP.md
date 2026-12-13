@@ -30,7 +30,7 @@
 
 | 总图 | 本轮变化与已验证范围 | 在所选证明中还缺什么 |
 |---|---|---|
-| ① 穿越时间 | **新增** [R25 (230) 右端矩阵的单射线作用](SlabHeat3D/Crossing230Frame.lean#L31)、[(227) 在固定端点上的带权差](SlabHeat3D/Crossing233Fixed.lean#L25)及[(232) 推出 (233)](SlabHeat3D/Crossing233Physical.lean#L39)。 | 谐板的 (229) 与协方差读数的连接、(231) 两个体积迹、(232) 自由输运边界等式和无前提 (233)。 |
+| ① 穿越时间 | **新增** [(231) 帧迹极限](SlabHeat3D/Crossing231Limit.lean)、[两读数的缩放极限](SlabHeat3D/Crossing232Volume.lean)及 [(232) 末等号](SlabHeat3D/Crossing232Free.lean)。已有 [(232) 推出 (233)](SlabHeat3D/Crossing233Physical.lean#L39)。 | (229) 对应的协方差读数、两矩阵一致界与对角符号，进而去掉 (233) 的谐基准前提。 |
 | ② 正频宽 | 未变，尚未验证所需极限。 | R25 (234)–(235) 在移动正宽下的极限、两端截断及其在 (567) 的使用。 |
 | ③ 逐板稳态 | 未变，已证有限时响应与等温 Gibbs 定态。异温逐板稳态待证。 | 可控性、高能回程、唯一 NESS、温差导数与同板 DC。 |
 | ④ 增长记录 | 未变，已证有限窗截面与浴热的比较。 | (2461) 所需原板试探、残差和 $g_p\to G_\ell$。 |
@@ -44,7 +44,14 @@
 | ⑥.6 时间与频率 | 未变，待证 | (2493)、(2499)–(2502) 的匹配带归约与总误差。 |
 | ⑥.7 累计漂移 | 未变，纸面开放，超出本次范围 | 证明 (2502) 整个带号积分趋零。 |
 
-**下一步仍在①。** [R25 (229)–(232)](../ROUND25_POSITIVE_WIDTH.md#L23-L71) 要把带权储能、总流与同一个有符号协方差配对，并在精确帧下取两个体积迹极限。纸面与机器的差距集中在谐基准。
+### M5 / ① R25 §2 两个体积读数
+
+- 目标为[英文附录的谐板热流与逐时恢复](../papers/three_dimensional_fourier/sections/crossing.tex#L336)，供 (cross) 使用。
+- 原关口为[(229)–(232)](../ROUND25_POSITIVE_WIDTH.md#L23-L71) 的谐基准。单射线收敛需要在同一帧上积分。
+- [volume_pair231](SlabHeat3D/Crossing231Limit.lean) 排除掠射与端点碰壁的零测集合，使用有限时间矩阵界、两极化与法向反射保测得到归一迹极限。
+- [volume_bath232](SlabHeat3D/Crossing232Volume.lean) 分别使用 $(n+1)\epsilon^2\to\ell$、$(n+1)/n\to 1$ 和总流的时间支配收敛。还要代入两个实际矩阵的界与符号。
+- [free_bath232](SlabHeat3D/Crossing232Free.lean) 沿逆行特征逐段积分，保留反射与碰壁注入。它证明 (232) 末等号，不涉及 DC。
+- 下一步仍在①。要将 (229) 的储能和总流写成 (230) 的配对，代入上述两个体积测试。原浴响应的 (233) 仍有谐基准这一前提。
 
 ### M5 / ① R25 的谐板波包和原响应
 
@@ -53,7 +60,7 @@
 - [fixed_gap233](SlabHeat3D/Crossing233Fixed.lean#L25) 取 (227) 的 $\alpha=1$，以 (44) 控制谐板，原板用 $0\le V\le1/2$，端点从 $n\varepsilon^2(\delta,B)$ 移到 $(u,\ell B)$。定理不含谐基准收敛假设。
 - [提取连续极限](SlabHeat3D/Crossing233Compact.lean#L18)使用原热增量的平方根模量。[子窗唯一性](SlabHeat3D/Crossing233Identify.lean)对下限求导，在两端用连续性。固定同一 $B$ 保持预定响应不变。[r25_233_of_232](SlabHeat3D/Crossing233Physical.lean#L39) 需要且仅留下区间上的 (232) 作为额外输入。
 - (230) 右端的[有限时间矩阵](SlabHeat3D/Crossing230Matrix.lean)及[速度反转](SlabHeat3D/Crossing230Reversal.lean#L24)均有 $1/2$ 界。按 (47)–(50) 在同一开间隙中允许观察时刻移动，保留截止时刻前的所有碰壁，撤掉窗外误差。[covariance_packet230](SlabHeat3D/Crossing230Frame.lean#L31) 对两极化的周期波包给出位置 $\ell X$、时间 $\tau$ 的反向特征值 zeroCollisionStep。这里使用每块板在 Hartree 定义域内的序列，物理极限只需最终成立，需在迹极限中消去有限前缀。
-- 剩余的 (229)–(232) 必须使用相同的 $M^2$ 与 $(n+1)M^2$ 归一。单射线结论尚未完成帧积分，也没有从体积逼近直接读取薄面。③、⑥与论文 A 线分开，⑥.7 仍开放。
+- 剩余的 (229)–(232) 必须使用相同的 $M^2$ 与 $(n+1)M^2$ 归一。帧积分见上节，仍须识别两项实际测试。③、⑥与论文 A 线分开，⑥.7 仍开放。
 
 ### ① R24 §8 代回 (227) 与 R25 §3 平稳增量
 
