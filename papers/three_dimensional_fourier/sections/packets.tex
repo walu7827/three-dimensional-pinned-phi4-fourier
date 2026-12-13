@@ -1,0 +1,297 @@
+\section{The flux identity and boundary wave packets}\label{app:packets}
+
+This appendix gives English proofs of the kinetic flux identity used
+in \eqref{eq:window} (S1, (11)) and of the reflected wave-packet
+description of the face readout (S6, (44)--(54)). The notation is that
+of Appendices~\ref{app:crossing} and \ref{app:prop}: $E(a)$ is the
+harmonic drift, $D_H=\mathrm{diag}(H_*^{1/2},I)$ the change to energy
+coordinates, $S(a)=D_HE(a)D_H^{-1}$, $\Gamma$ the diagonal face friction,
+$\mathcal R$ the reflectivity \eqref{eq:wall}, $U_0$ transport with
+homogeneous reflection and $\vartheta$ reversal of the normal wave
+number.
+
+\subsection{The kinetic flux identity}
+
+For $a\in[0,1]$ let $h_a$ solve
+$(\partial_\tau+v\partial_x)h_a=-a\A h_a$ on $0<x<\ell$ from zero, with
+$h_{\rm in}=\mathcal Rh_{\rm out}+(1-\mathcal R)t_b$. Define the face
+readout $\mathcal Bf=\frac12\sum_bt_b'\int_{\rm out}|v|(1-\mathcal R)f_b\,dk$,
+$t_b'=2t_b=\pm1$, and the bath flux
+$J_a(\tau)=\frac12\sum_bt_b'\int_{\rm out}|v|(1-\mathcal R)(t_b-h_{a,b}(\tau))\,dk$,
+with time average $\bar J_a$.
+
+\begin{lemma}[S1, (11)]\label{le:flux}
+For $f\in L^2_{x,k}$ and $t\ge0$,
+$\int_0^t\mathcal BU_0(w)f\,dw=(\vartheta h_0(t),f)_{x,k}$. Consequently
+\[
+ \bar J_0(\tau)-\bar J_a(\tau)=-\frac a\tau\int_0^\tau
+ (\vartheta h_0(\tau-r),\A h_a(r))_{x,k}\,dr ,
+\]
+and \eqref{eq:window} holds.
+\end{lemma}
+
+\begin{proof}
+The first identity is the Green formula for transport. On a
+characteristic with finitely many reflections it is a finite sum: the
+contribution of $f$ at $(x,k)$ reaches face $b$ after the reflections
+already taken, weighted by the product of reflectivities and the outgoing
+factor $|v|(1-\mathcal R)$. Reversing the characteristic and the normal
+wave number exchanges incoming and outgoing traces, so the same sum is
+the value at $(x,\vartheta k)$ at time $t$ of the solution from zero with
+inhomogeneous incoming data $(1-\mathcal R)t_b$, that is
+$\vartheta h_0(t)$. Grazing characteristics form a null set, and the
+finite-reflection sums converge in $L^2$ by contraction.
+
+Duhamel's formula gives $h_a(\tau')-h_0(\tau')=-a\int_0^{\tau'}
+U_0(\tau'-r)\A h_a(r)\,dr$, so
+$J_0(\tau')-J_a(\tau')=\mathcal B(h_a-h_0)(\tau')$. Averaging over
+$\tau'\in[0,\tau]$, exchanging the order of integration and applying the
+first identity gives the second. With $a=1$, the definition of
+$\mathcal W$ in Appendix~\ref{app:crossing} is exactly
+$(I_{\rm op}+\mathcal W)h_1=h_0$. Inserting the second identity with
+$\tau=y/\alpha$ into $\int_Iye^{-y}(\bar J_0-\bar J_1)(y/\alpha)\,dy$,
+using self-adjointness of $\A$ and $(\cdot,\cdot)_{x,k}=\ell(\cdot,\cdot)_{X,k}$,
+gives $(p_I,h_1)$.
+\end{proof}
+
+\subsection{The face readout operator}
+
+Put $T(a)=\Gamma P_pS(a)$ and let $J$ be $+1$ on the left face and $-1$
+on the right. The quadratic coefficient matrix of
+$F_\partial=\int_0^\infty e^{i\xi t}P_t^H\sigma\,dt$ in physical
+coordinates is $F_n(\xi)=D_HL_n(\xi)D_H$, with
+\begin{equation}\label{eq:pk-L}
+ L_n(\xi)=\int_0^\infty e^{i\xi a}T(a)^*JT(a)\,da .
+\end{equation}
+
+\begin{lemma}[S6, (44)]\label{le:readout}
+$S(a)$ is a contraction with $S(a)^*=\Theta S(a)\Theta$, and
+$2\int_b^cT^*T\,da=S(b)^*S(b)-S(c)^*S(c)$. Hence $\|L_n(\xi)\|\le1/2$
+for real $\xi$.
+\end{lemma}
+
+\begin{proof}
+In energy coordinates the harmonic drift is a skew part plus the
+friction $-P_p^T\Gamma P_p$; the momentum reversal $\Theta$ maps the skew
+part to its negative and fixes the friction, which gives the adjoint
+relation. Since $\Gamma^2=\Gamma$,
+$\frac d{da}\|S(a)v\|^2=-2\|T(a)v\|^2$, and integration gives the
+identity. By Cauchy--Schwarz,
+$|\ip u{L_nv}|\le(\int\|Tu\|^2)^{1/2}(\int\|Tv\|^2)^{1/2}
+\le\frac12\|u\|\|v\|$.
+\end{proof}
+
+\subsection{The symbol of the face readout}
+
+Fix a record parameter $\tau>0$, $t=\tau/\eps^2$ and $\xi=\lambda/t$ with
+$\lambda$ real. For $X\in(0,1)$, $x=\ell X$, a wave vector $k=(k_1,p)$
+and a polarization $s=\pm1$ let $e_s=(1,-is)^T/\sqrt2$. Follow the ray
+from $x$ with normal velocity $sv(k)$ and specular reflection. Let it hit
+faces of sign $\eta_j$ at kinetic times $d_j$, $j\ge1$, and define the
+signed measure and its transform
+\begin{equation}\label{eq:pk-symbol}
+ d\mathfrak b_s(X,k)=\tfrac12\sum_{j\ge1}\eta_j(1-\mathcal R)
+ \mathcal R^{j-1}\delta_{d_j},\qquad
+ f_s(X,k)=\int e^{i\lambda d/\tau}\,d\mathfrak b_s(d).
+\end{equation}
+Its total variation is at most $1/2$, and $f_s(X,-k)=f_{-s}(X,k)$.
+Grazing rays form a null set and are given the value zero.
+
+\begin{proposition}[S6, (45)--(51)]\label{pr:packets}
+\textup{(i)} Let $v_n$ be a normalized packet of polarization $s$,
+transverse plane wave $p_n\to p$, normal carrier $k_1$ (not grazing),
+normal centre $b_0/n\to X$ and width $w=n^{3/4}$, with Schwartz envelope
+whose Fourier transform is smooth with compact support. Then
+$\|(L_n(\lambda/t)-f_s(X,k))v_n\|\to0$.
+
+\textup{(ii)} Let $L(X,k)=\sum_sf_s(X,k)e_se_s^*$ and let $P_j$ be
+matrix trigonometric polynomials with uniform sup bound and
+$P_j\to L$ in $L^2$. With $\mathrm{Op}_n$ the quantization that freezes
+$X=r/N$ at the output row and acts in $k$ by periodic translations,
+\[
+ \lim_{j\to\infty}\limsup_nV^{-1/2}
+ \|L_n(\lambda/t)-\mathrm{Op}_n(P_j)\|_{\rm HS}=0,\qquad
+ \limsup_n\|\mathrm{Op}_n(P_j)\|\le\sup\|P_j\| .
+\]
+The same holds after replacing $D_H$ by the bare periodic multiplier
+$\mathrm{diag}(\Omega,1)$, at a cost $O(\eps+N^{-1/2})$ in normalized
+Hilbert--Schmidt norm.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: approximate solution.} Let $m$ be the constant mass of
+\eqref{eq:prop-mass} and $\omega_m(h,p)$ the corresponding dispersion.
+Fix $J_0$ and a stopping time strictly between the $J_0$-th and the
+$(J_0+1)$-st wall hit, at positive macroscopic distance from both. Let
+$b^{\rm wall}_j\in\{0,n\}$ be the layer of the $j$-th wall, $\delta_j=\mp1$
+its outward normal, and $b_j=2b^{\rm wall}_j-b_{j-1}$. Omitting the common
+transverse wave, take the displacement to be the sum over $j\le J_0$ of
+\[
+ q^{(j)}(a,r)=\int\frac{\sqrt w\,\hat g(w(h-k_1))}{\sqrt2\,\omega_m(h,p_n)}
+ \prod_{l=1}^j\mathfrak r_l(h)\,
+ e^{i(-1)^jh(r-b_j)-is\omega_m(h,p_n)a}\,\frac{dh}{2\pi},
+\]
+\[
+ \mathfrak r_l(h)=-\frac{e^{i\delta_l(-1)^{l-1}h}-1-is\omega_m}
+ {e^{-i\delta_l(-1)^{l-1}h}-1-is\omega_m},
+\]
+and the momentum its time derivative. Each component solves the
+constant-mass bulk equation. At the $l$-th wall the packets $l-1$ and $l$
+have the same spatial phase, and $\mathfrak r_l$ is chosen so that the
+ghost-site condition $q_{\rm ghost}=q_{\rm wall}-\partial_aq_{\rm wall}$
+of the Langevin face holds. The denominators do not vanish near the
+carrier, and $|\mathfrak r_l(k_1)|^2=\mathcal R(k)+o(1)$.
+
+\emph{Step 2: accuracy.} With $V_n=s\partial_h\omega_m(k_1,p_n)$, the
+centre of packet $j$ moves along $b_j+(-1)^jV_na$. Since $a=O(n)$ and
+$n/w^2\to0$, the Taylor remainder of the phase and its derivatives are
+$O(n/w^2)$, so displacements, momenta and finitely many neighbouring
+values obey the envelope bound
+$C_Pw^{-1/2}(1+|r-b_j-(-1)^jV_na|/w)^{-P}$. At a fixed macroscopic time
+away from wall hits only one packet has non-vanishing norm, and it
+equals, up to $o(1)$ in $\ell^2$, the packet with the same envelope,
+moved centre, mirrored carrier, product of reflection amplitudes and a
+scalar phase. In energy coordinates $H_*^{1/2}$ may be replaced by
+$\omega_m(k_1,p_n)$ on such packets, since
+$\|(H_*-\omega_m^2)f\|=o(1)$ by \eqref{eq:prop-mass} and the envelope
+bound. Unpaired residuals appear only at the face behind the initial
+packet and in front of the last one, where the packets are at distance
+$cn$, so their $L^1_a\ell^2$ norm tends to zero. The layer potential
+$v_j$ of \eqref{eq:prop-mass} leaves a residual with
+$\int\|vq^{(j)}(a)\|_2\,da\le C\eps\sqrt w=o(1)$: integrate the moving
+envelope of width $w$ and height $w^{-1/2}$ in time for each layer and
+sum with $|v_j|$, using the nonzero normal velocity. Duhamel's formula
+with the contraction of Lemma~\ref{le:readout} and Minkowski's
+inequality then show that the exact solution and the construction
+differ by $o(1)$ in energy norm uniformly in time and in
+$L^2_a$ of the face momenta.
+
+\emph{Step 3: return.} At a fixed macroscopic time $a/n$ away from wall
+hits, after $j$ hits,
+\begin{equation}\label{eq:pk-return}
+ S(a)^*S(a)v_n=\mathcal R^jv_n+o(1).
+\end{equation}
+Indeed, apply $\Theta$ to the single moving packet $S(a)v_n$: the
+polarization becomes $e_{-s}$, the carrier is unchanged and the group
+velocity is reversed. Propagating for time $a$ retraces the path with the
+same $j$ reflections and the envelope mirrors cancel. The final $\Theta$
+restores the polarization, so $S(a)^*S(a)v_n=\Theta S(a)\Theta S(a)v_n$ is
+collinear with $v_n$ up to $o(1)$, with coefficient
+$\lim\|S(a)v_n\|^2=\mathcal R^j$. If an amplitude vanishes, contraction
+gives the same conclusion.
+
+\emph{Step 4: readout.} Around each wall hit take disjoint small
+macroscopic intervals. Outside them the face signal has vanishing $L^2$
+mass, and inside the $j$-th one the other face has vanishing mass. By
+\eqref{eq:pk-L} and Cauchy--Schwarz these masses control the vector norm
+of the integral applied to $v_n$. On the $j$-th interval replace $J$ by
+$\eta_j$ and the phase by $e^{i\lambda d_j/\tau}$, with an error that
+vanishes as the interval shrinks. Lemma~\ref{le:readout} and
+\eqref{eq:pk-return} identify the contribution as the $j$-th term of
+\eqref{eq:pk-symbol} times $v_n$. The part after the stopping time has
+norm at most $\mathcal R^{J_0/2}/2$. Taking $n\to\infty$, then shrinking
+the intervals and letting $J_0\to\infty$ proves (i). No uniformity in
+grazing velocities is needed.
+
+\emph{Step 5: Hilbert--Schmidt convergence.} Periodize a discrete
+normal envelope, normalize it on one period, translate it to every
+integer centre and multiply by $e^{ik_1r}$. Integrating over continuous
+$k_1$ with normalized Haar measure removes the off-diagonal terms and the
+sum over centres gives the identity. With two polarizations and the unit
+transverse basis, the normalized squared Hilbert--Schmidt norm is the
+average over this frame. Wrapped tails are $o(1)$. Writing the sums over
+centres and transverse modes as integrals over cells, (i) holds almost
+everywhere, and Lemma~\ref{le:readout} with the finite-translation bound
+dominates the error for fixed $j$. This gives the first statement in
+(ii), the walls and grazing set being null.
+
+For the norm bound use the localization by indicator functions of all
+sliding normal intervals of length $L$, scaled by $L^{-1/2}$, whose
+squares sum to one. For a translation by $h$ the commutator has
+square-sum norm at most $2|h|/L$. After localization freeze the
+position coefficient at the start of the interval, with error
+$O_j((L+1)/N)$, and bound the constant-coefficient convolution by its
+discrete Fourier supremum. Let $L\to\infty$ with $L/N\to0$. Finally
+$H_*-(\text{bare periodic stiffness})$ has normalized Hilbert--Schmidt
+norm $O(\eps+N^{-1/2})$, and the positive square roots inherit this bound
+through difference quotients in the two spectral bases.
+\end{proof}
+
+\subsection{The four-leg contraction}
+
+With $D(k)=\mathrm{diag}(\Omega(k),1)$ put
+$Y(X,k)=P_pD(k)L(X,k)D(k)$ and $Z=Y\Theta$. By
+Proposition~\ref{pr:packets}(ii) and the normalized Hilbert--Schmidt
+continuity of the quartic tests, the cross-slot contraction of the two
+Wick monomials ${:}q^3Y{:}$ and ${:}q^3Z{:}$ after harmonic propagation
+over a fixed time $u$ converges to its locally translation-invariant
+version averaged over $X$; frozen coefficients are legitimate because
+a fixed polynomial has finitely many translations.
+
+\begin{lemma}[S6, (53)--(54)]\label{le:four-leg}
+For fixed $X,\lambda,\tau$, with
+$D_\pm=\sum_is_i\Omega_if_{\pm s_i}(X,k_i)$, the contraction per unit
+volume equals
+\[
+ -\frac3{32}\sum_{s\in\{\pm1\}^4}\int_{\sum k_i=0}
+ e^{-iu\sum s_i\Omega_i}\frac{D_+D_-}{\prod_i\Omega_i^2}\,dk_0dk_1dk_2 ,
+\]
+and its integral over $u\ge0$, averaged in $X$, is
+$-\int_0^1(f_+(X,\cdot),\A f_-(X,\cdot))\,dX$, with $\A$ the operator
+of \eqref{eq:form}.
+\end{lemma}
+
+\begin{proof}
+Each line carries the bare two-time covariance
+$\sum_se^{-isu\Omega_i}e_se_s^*$ in energy coordinates, and a displacement
+reads $D^{-1}e_s$ with amplitude $1/(\sqrt2\,\Omega_i)$. Replacing one
+displacement by $Y$ in the left slot multiplies by
+$-is_i\Omega_if_{s_i}(X,k_i)$. The right slot reads
+$D^{-1}\overline{e_{s_i}}$ at wave number $-k_i$, which $\Theta$ maps back
+to $D^{-1}e_{s_i}$, so its ratio is $-is_i\Omega_if_{-s_i}(X,k_i)$. The
+product of the two ratios carries a minus sign. Averaging the special leg
+over four positions in each slot and summing over $4!$ pairings gives
+the factor $4!/(4^2\,2^4)=3/32$. Reversing all $s_i$ exchanges $D_+$ and
+$D_-$ and changes the sign of both, so the exponential may be replaced
+by a cosine even for complex $f_s$.
+
+By Lemma~\ref{le:decay} the $X$-averaged contraction is integrable in
+$u$. Insert $e^{-\gamma u}$ and integrate over $u\ge0$; this gives
+$\gamma/(\gamma^2+\Phi_s^2)$ with $\Phi_s=\sum s_i\Omega_i$. Strict
+subadditivity of $\Omega$ (Section~\ref{sec:kin}) excludes zeros of the
+sign patterns other than two-to-two. The six two-to-two patterns
+coincide after $k_i\mapsto s_ik_i$ and relabelling, with constraint
+$k_0+k_1=k_2+k_3$, and the two sums read $f_+$ and $f_-$ because
+$f_s(X,-k)=f_{-s}(X,k)$.
+
+To remove $\gamma$, put $\delta_\gamma(a)=\gamma/[\pi(\gamma^2+a^2)]$. Each
+single-leg marginal of $\delta_\gamma(\Phi)\,dk_0dk_1dk_2$ has bounded
+density: fixing one leg, the phase convolution of the other three is
+bounded in Fourier space by one $\ell^\infty$ decay bound
+$(1+|u|)^{-7/6}$ and two Parseval bounds, which is integrable in time.
+Hence no weak limit charges the set where some leg has
+$\det\nabla^2\Omega=0$, since that analytic determinant is not
+identically zero. At the remaining critical points of $\Phi$ the mixed
+Hessian block in the two free wave numbers is $\pm\nabla^2\Omega(k_3)$,
+of rank three, so the full Hessian has rank at least three. A Morse
+splitting with parameters gives local coordinates $Q(y)+c(z)$ with
+$y\in\R^3$ and nondegenerate diagonal $Q$. For $|y|<r$, fixing one
+direction and using polar coordinates in two directions of equal sign,
+the one-dimensional mass of $\delta_\gamma$ is one, so the measure of
+$\{|y|<r\}$ is at most $Cr$ uniformly in $\gamma$. A countable cover
+removes the critical set. The unique limit is therefore the coarea
+measure on the regular surface. The coefficient is
+$-6\pi\cdot(3/32)=-9\pi/16$ (six sign patterns, each giving $\pi\delta(\Phi)$), which with \eqref{eq:form} gives the
+claim.
+\end{proof}
+
+In the record clock, the two hitting measures combine through
+\[
+ \int e^{i\lambda(d+d')/\tau}d\mu_1(\lambda)=(1-(d+d')/\tau)_+
+ =\frac1\tau\int_0^\tau{\bf1}_{d\le\tau-r}{\bf1}_{d'\le r}\,dr ,
+\]
+and reading incoming values backward along characteristics gives
+$h_0(x,r,k)=\mathfrak b_-([0,r])$ and $\vartheta h_0(x,r,k)=\mathfrak
+b_+([0,r])$. This turns Lemma~\ref{le:four-leg} into the single-collision
+term $-\frac1\tau\int_0^\tau(\vartheta h_0(\tau-r),\A h_0(r))_{x,k}\,dr$,
+which is the derivative of Lemma~\ref{le:flux} at $a=0$.
