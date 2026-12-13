@@ -35,12 +35,13 @@ Lemma~\ref{le:heat} & Verified: \texttt{physical\_net\_heat\_response},
 \texttt{physical\_heat\_correlation\_derivative}.\\[3pt]
 Proposition~\ref{pr:store} & Verified, with one constant for all sizes,
 cuts and couplings $0\le\eps\le1$: \texttt{physical\_uniform\_plane\_storage}.\\[3pt]
-Appendix~\ref{app:crossing} & Partly verified: collision loss (Lemma~\ref{le:lambda}),
-the descent tower through Proposition~\ref{pr:WL}, and the fixed-frequency source pairing
-(Lemmas~\ref{le:F-weak} and \ref{le:transfer}). The frequency integral
-that completes Appendix~\ref{app:crossing} is in progress.\\[3pt]
-Proposition~\ref{pr:cross}, Estimate~\ref{est:p}, Section~\ref{sec:kin} &
-In progress.\\
+Crossing response \eqref{eq:cross} in Proposition~\ref{pr:cross}
+& Verified in \texttt{r25\_233}. The bath heat response converges
+uniformly on every compact interval of positive kinetic times.
+The proof includes the frequency integral, both harmonic volume
+traces and the recovery of individual times.\\[3pt]
+Positive widths in Proposition~\ref{pr:cross}, Estimate~\ref{est:p}
+and Section~\ref{sec:kin} & The Lean proofs remain incomplete.\\
 \bottomrule
 \end{tabular}
 \end{center}
