@@ -1,0 +1,473 @@
+\section{Propagator and tensor estimates}\label{app:prop}
+
+This appendix gives English proofs of the harmonic propagator bounds and
+the tensor estimates used in Appendices~\ref{app:crossing} and
+\ref{app:construction}. It replaces S4 (Sections~2--6), S14
+(Sections~1--2), S19 (Section~2) and S20 (Sections~1--3) of the
+supplement. Inputs that are still taken from the supplement are cited
+there by their S-number.
+
+\subsection{Notation}
+Write $N=n+1$, $D=M^2$ and $V=ND$. Let $H_*=I-\Delta_{\rm lat}+3\eps\,
+\mathrm{diag}(c_i)$, $c_i=(H_*^{-1})_{ii}$, be the self-consistent harmonic
+stiffness of Appendix~\ref{app:construction}, $\Gamma$ the diagonal face
+friction, and $E(t)$ the linear drift of the harmonic dynamics with
+generator $L_H=L-\eps\mathcal B$, written as a $2\times2$ block matrix in
+$(q,p)$. The harmonic equilibrium two-time position covariance is
+$H(t)=E^{qq}(t)H_*^{-1}$. For a tensor $K$ with indices in $\Lambda$ we
+write $|K|_V=V^{-1/2}\|K\|_{\rm HS}$. Constants may depend on the window
+multiple $A$ (with $t\le An$), on the bounds for $M/n$, and on fixed
+degrees, but not on $n$, $M$, $\eps$ or lattice sites.
+
+\subsection{Decay of the slab propagator}
+
+\begin{lemma}[S4, (26)]\label{le:decay}
+For $0\le t\le An$,
+\[
+ \max_{i,j\in\Lambda}|H_{ij}(t)|\le C_A(1+t)^{-7/6}.
+\]
+\end{lemma}
+
+Since $\|H(t)\|_{\rm op}\le C$ by conservation of mechanical energy, the
+lemma gives in particular
+$(V^{-1}\sum_{ij}|H_{ij}(t)|^4)^{1/2}\le\max_{ij}|H_{ij}(t)|\,|H(t)|_V$.
+The corresponding bound $C(1+t)^{-14/13}$ for the mixed position--momentum
+entries (S10, (83)) is used below as well.
+
+\begin{proof}
+\emph{Step 1: the self-consistent mass is constant away from the faces.}
+Let $\bar c$ be the self-consistent variance on the three-dimensional
+torus of the same size, so that $m=3\eps\bar c$ is a constant mass, and
+put $d_j=\min(j,n-j)$ for the normal layer $j$. For small $\eps$,
+\begin{equation}\label{eq:prop-mass}
+ v_j:=3\eps(c_j-\bar c),\qquad |v_j|\le C\eps e^{-\kappa d_j}.
+\end{equation}
+Both fixed points are unique by contraction in the supremum norm, so the
+slab solution is invariant under transverse translations and symmetric
+under the normal mirror. For any nonnegative diagonal mass increment,
+the inverse stiffness has row sums with weight $e^{\kappa\,{\rm dist}}$
+bounded uniformly: in the Neumann series of the diagonal and the
+adjacency matrix one step has row sum at most $6/7$ and moves by at most
+one bond. At fixed $\bar c$ the resolvent identity writes the difference
+of the slab and torus inverses through a matrix supported on the two
+faces, so its diagonal entries are $O(e^{-\kappa d_j})$. The slab
+self-consistency map is Lipschitz with constant $C\eps$ in the norm
+$\max_j e^{\kappa d_j}|f_j|$, after decreasing $\kappa$, since its
+kernel is a product of two inverse matrix entries times $3\eps$. This
+proves \eqref{eq:prop-mass}.
+
+Put $R=\lfloor n/5\rfloor$ and set $v_j=0$ for $d_j>R$. This changes the
+initial covariance by $O(\eps e^{-\kappa R})$ in operator norm and, by
+Duhamel's formula and the uniform energy norm, the drift by
+$O(t\eps e^{-\kappa R})$, which is negligible for $t\le An$.
+
+\emph{Step 2: exact normal resolvent.}
+Fix a transverse wave vector $p$ and put
+$d=1+m+2(2-\cos p_1-\cos p_2)$. Let $K_p$ be the truncated stiffness of
+this transverse mode and, for the Laplace variable $z$,
+\begin{equation}\label{eq:prop-res}
+ G(z)=(z^2+z\Gamma+K_p)^{-1},\qquad
+ \widehat H_p(z)=\big(K_p^{-1}-G(z)\big)/z ,
+\end{equation}
+the second identity following from $\widehat E^{qq}=G(z)(z+\Gamma)$. Let
+$\rho$ be the small root of $\rho+\rho^{-1}=2+d+z^2$; outside the two cuts
+$z=\pm i\sqrt{d+2-2\cos\theta}$, $0\le\theta\le\pi$, one has $|\rho|<1$.
+With $b=1-z$ the left homogeneous solution is
+$u_{-1}=b$, $u_0=1$, $u_{j+1}=(\rho+\rho^{-1}+v_j)u_j-u_{j-1}$; the ghost
+value $b$ encodes both the missing spring at the free end and the Langevin
+friction. Summation gives
+\[
+ u_i=\frac{A_i\rho^{-i}+B_i\rho^i}{1-\rho^2},\quad
+ A_i=1-b\rho+\sum_{r<i}v_ru_r\rho^{r+1},\quad
+ B_i=b\rho-\rho^2-\sum_{r<i}v_ru_r\rho^{1-r}.
+\]
+For $i>R$ write $A,B_*$ for these coefficients. The two left solutions
+$f^\pm_j=\rho^{\pm j}g^\pm_j$ equal to $\rho^{\pm j}$ in the central region
+satisfy
+$f^\pm_j=\rho^{\pm j}+\sum_{j<r\le R}
+\frac{\rho^{-(r-j)}-\rho^{r-j}}{\rho^{-1}-\rho}v_rf^\pm_r$.
+The right solutions follow by reflection. The discrete Wronskian in the
+centre is $(A^2\rho^{-n}-B_*^2\rho^n)/[\rho(1-\rho^2)]$; with
+$Q=(B_*/A)^2\rho^{2n}$ this gives, for $i\le n/2\le j$ and $i\le j\le n/2$
+respectively,
+\begin{equation}\label{eq:prop-green}
+ G_{ij}=\frac{\rho(1-\rho^2)\rho^nu_iu_{n-j}}{A^2(1-Q)},\qquad
+ G_{ij}=\frac{\rho u_i(Af^+_j+B_*\rho^{2n}f^-_j)}{A^2(1-Q)},
+\end{equation}
+and the remaining entries by transposition and reflection. These formulas
+hold also when a point lies on a face or $i=j$.
+
+\emph{Step 3: finitely many round trips and a contour shift.}
+There is $\eta>0$ such that $|A|\ge c>0$ on the physical sheet for
+$|\Re z|\le\eta$, including both banks of the cuts, uniformly in $p$ and
+small $\eps$. Indeed $1-b\rho=0$ on the imaginary axis would force
+$\Re\rho^{-1}=1$, hence $\cos\theta=1$ and $z=0$, which pinning excludes;
+off the axis $\rho$ is real and $\rho<1$ at zero frequency, and
+$b\rho=O(1/|z|)$ at infinity. Compactness and continuity up to the banks
+give the lower bound for $1-b\rho$, and the estimates below give
+$A-(1-b\rho)=O(\eps)$.
+
+Put $U_j=\rho^ju_j$. The potential-free part is bounded by $C(1+j)$, and
+the kernel multiplying $v_rU_r$ in the variation-of-constants sum has
+modulus at most $j-r$. A discrete Gronwall argument with
+$\sum(1+r)|v_r|\le C\eps$ gives $|U_j|\le C(1+j)$, hence $|A_i|\le C$,
+$|\rho^{2i}B_i|\le C$, $|\rho^{2R}B_*|\le C$, $|g^+_j|\le C$ and
+$|\rho|^{2(R-j)_+}|g^-_j|\le C$. Therefore $|Q|\le C|\rho|^{2n-4R}$. On
+the lines $\Re z=\pm\eta$ and at $z=0$ one has $|\rho|\le q<1$, and every
+factor in \eqref{eq:prop-green} other than $(1-Q)^{-1}$ is
+$O((1+|z|)^{-2})$: the cross-half terms carry the power $j-i$, as does the
+same-half term with $f^+$, and the term with $f^-$ retains at least
+$n-4R$ powers after removing the growth of $B_*$ and $g^-$.
+
+Replace $(1-Q)^{-1}$ by $\sum_{r<J}Q^r$ and call the result $G^{[J]}$. On
+the right line and at zero the error is
+$C_J(1+|z|)^{-2}q^{J(2n-4R)}$. Choose a fixed $J=J(A)$ with
+$e^{\eta An}q^{J(2n-4R)}$ exponentially small. By \eqref{eq:prop-res},
+inverting $-G^{[J]}(z)/z$ on the right line and adding $K_p^{-1}$ gives
+$H_p(t)$ for $0<t\le An$ up to an exponentially small error. Shift the
+contour to the left line. The residue $-G^{[J]}(0)$ at zero cancels
+$K_p^{-1}=G(0)$ up to an exponentially small error, the left line
+contributes $O_J(e^{-\eta t})$, and the two cuts remain.
+
+\emph{Step 4: the cuts and grazing rays.}
+Expanding \eqref{eq:prop-green} with $J$ round trips, every term has the
+form $\frac{\rho}{1-\rho^2}\rho^La(\rho,z,p)$ with an integer length $L$
+(for instance $2rn+n\pm i\pm(n-j)$ across the halves) and an amplitude $a$
+that is a finite product of $A_i,B_i,A,B_*,g^\pm_j$ and $A^{-1}$. On the
+cut, $\rho=e^{\pm i\theta}$ and $z=\pm i\omega_m$ with
+$\omega_m(\theta,p)^2=d+2-2\cos\theta$, these amplitudes are smooth
+periodic functions with derivatives of every fixed order bounded
+uniformly: differentiating the recursion for $U_j$ gives
+$|\partial^kU_j|\le C_k(1+j)^{k+1}$, and the moments of
+\eqref{eq:prop-mass} control the resulting sums. On the two banks
+$\rho/(1-\rho^2)=\pm(2i\sin\theta)^{-1}$. With
+$d\omega_m=\sin\theta\,d\theta/\omega_m$ the difference of the banks
+combines two half circles into a full circle, and the jump of each term
+across the two cuts equals
+\begin{equation}\label{eq:prop-cut}
+ \sum_{\sigma=\pm1}\int_{-\pi}^{\pi}
+ e^{iL\theta+i\sigma t\omega_m(\theta,p)}
+ \frac{a(e^{i\theta},i\sigma\omega_m,p)}{2\omega_m^2}\,\frac{d\theta}{2\pi}.
+\end{equation}
+For $a=1$ this is the Fourier coefficient of $\cos(t\omega_m)/\omega_m^2$.
+The factor $\sin\theta$ has cancelled, so grazing rays need no separate
+treatment.
+
+The transverse sum $M^{-2}\sum_pe^{ip\cdot r_\perp}$ turns
+\eqref{eq:prop-cut} into a sum over images $r_\perp+Mh$, $h\in\mathbb Z^2$,
+of three-dimensional Fourier coefficients. If $|r_\perp+Mh|\ge C(1+t)$,
+integration by parts in a transverse variable gives
+$O((1+|r_\perp+Mh|)^{-P})$ for every $P$. Since $t\le An$ and $M\asymp n$,
+only finitely many images, depending on $A$ and the aspect ratio, remain.
+
+\emph{Step 5: a dispersive estimate uniform in the mass.}
+It remains to show, for amplitudes with uniformly bounded derivatives
+and small $|m|$,
+\begin{equation}\label{eq:prop-disp}
+ \sup_{X\in\mathbb Z^3}\left|\int_{\T^3}e^{iX\cdot k-it\omega_m(k)}
+ a(k)\,dk\right|\le C_a(1+t)^{-7/6},\qquad
+ \omega_m^2=7+m-2\textstyle\sum_r\cos k_r .
+\end{equation}
+At $m=0$ this is the estimate of Cuenin and Ikromov \cite{CI}. We need it
+uniformly near $m=0$, with $mt$ possibly large. Put $v=X/t$; for large
+$|v|$ integrate by parts, so it suffices to work locally near $m=0$,
+bounded $v$ and a point of the torus. Away from stationary points
+integrate by parts. At a stationary point of $\omega_m-v\cdot k$ split off
+the nondegenerate directions by the Morse lemma with parameters; each
+gives $t^{-1/2}$ and leaves an amplitude with uniformly bounded
+derivatives.
+
+With $c_r=\cos k_r$, $s_r=\sin k_r$ and $W=\omega_m$, the Hessian times
+$W$ is $\mathrm{diag}(c)-ss^T/W^2$. It has rank at least two unless all
+three cosines vanish; if exactly one vanishes, it has full rank.
+For a rank-two point we show that the one-variable remainder has a
+nonzero derivative of order at most six. The order of vanishing of that
+derivative equals the dimension of the local quotient algebra of the
+gradient equations, which analytic changes of variables preserve. With
+$w=W^2$ the gradient equations are $s_r=v_r\sqrt w$, i.e.
+$c_r^2=1-v_r^2w$ and $w=7+m-2\sum c_r$. If all $c_r\ne0$, solve
+$c_r=c_r(w)$; the $k$-th derivative of
+$F(w)=w-7-m+2\sum c_r(w)$ for $k=2,3,4$ is a nonzero constant times
+$\sum_rc_r(v_r^2/c_r^2)^k$, and the vanishing of all three would, by a
+Vandermonde argument on the distinct ratios, force $F'=1$, a
+contradiction; so $F$ vanishes to order at most four. If exactly two
+cosines vanish, say $v_1^2=v_2^2=1/w_0$, put $u=c_1$; then
+$w=w_0(1-u^2)$, $c_2=\pm u$, and the remaining equation vanishes to order
+one on the branch $c_2=u$ and at most four on $c_2=-u$, since
+$c_3(u)^2=c_3(0)^2+v_3^2w_0u^2$ makes the quartic term nonzero when the
+quadratic one cancels. The multiplicity is at most five, and the van der
+Corput lemma of order at most six with two quadratic directions gives
+$t^{-1-1/6}=t^{-7/6}$.
+
+The rank-one case occurs only when all cosines vanish. After a sign change
+all sines are positive. Splitting one nondegenerate direction leaves a
+two-variable phase $f$ whose cubic part at the centre is a nonzero
+multiple of $\sum u_r^3$ restricted to $\sum u_r=0$; this has three
+distinct real zero lines and is equivalent to $P(x,y)=x^3-3xy^2$. Near
+the centre one may translate to the point where the trace-free part of
+$D^2f$ vanishes, so that $D^2f=hI$ and the cubic part is close to $P$. On
+dyadic annuli $|u|\asymp r\ge C|h|$, rescaling by $r$ gives a normalized
+Hessian close to $D^2P(U)$ with eigenvalues $\pm6|U|$, hence a
+contribution $Cr^2\min(1,(tr^3)^{-1})$; summing over $r$ gives
+$O(t^{-2/3})$. On the ball $r=|h|$ the rescaled phase is close to
+$\pm|U|^2/2+P(U)$, whose degenerate points have rank one and a nonzero
+third derivative along the kernel, or else a nonzero fourth derivative
+$-3P_{eef_1}^2/\lambda$ after eliminating the other eigendirection; this
+gives $Cr^2\min(1,(tr^3)^{-3/4})=O(t^{-2/3})$. Large linear terms are
+handled by integration by parts. Together with the split direction this
+gives $t^{-1/2-2/3}=t^{-7/6}$. A finite cover gives one neighbourhood of
+$m=0$. This proves \eqref{eq:prop-disp} and the lemma; $t=0$ follows from
+the bound on the initial covariance.
+\end{proof}
+
+\begin{remark}\label{re:decay-A}
+The constant in Lemma~\ref{le:decay} depends on $A$ through the number
+$J(A)$ of round trips kept in Step~3. Appendix~\ref{app:construction}
+uses windows whose length grows slowly with $n$ (the transit time $B_*=k$
+there); the dependence on the window is accounted for in the cost bound
+S99, (2462). Its English proof is not yet included here.
+\end{remark}
+
+The supplement (S4, Section~7) also checks \eqref{eq:prop-green} and the
+contour formula against direct matrix computations for $n=M=20$; this
+check plays no role in the proof.
+
+\subsection{Connected Wick tests}
+
+Use the rows $a_i=(P_qE(s))_i$ and $b_i=(YE(s))_i$ of S10, (85), with
+$P_q$ the position projection and $Y$ a bounded row matrix, and let
+$\Delta=\mu(ZZ^T)-\Sigma$ be the difference of the interacting and
+harmonic static covariances, $\|\Delta\|_{\rm op}\le C\eps^2$ (S10,
+(84)). A \emph{connected Wick test} is a harmonic Wick polynomial
+represented by a connected graph whose vertices carry summed lattice
+labels and an even number of incident edges and free legs, whose edges
+are matrices of bounded operator norm, and whose free legs carry bounded
+row matrices. The norm $\|\cdot\|_*$ is the $L^2(\mu)$ norm divided by
+$\sqrt V$.
+
+\begin{lemma}[S14, (120)]\label{le:graph}
+For a mirror-odd connected Wick test $Z$ of fixed degree and all
+$t,t'\ge0$,
+\[
+ \|P^H_tZ\|_*+\|\mathcal BP^H_tZ\|_*\le C,\qquad
+ \big|V^{-1}\mathrm{Cov}_\mu(P^H_tZ,P^H_{t'}Z)
+      -V^{-1}\mathrm{Cov}_H(P^H_tZ,P^H_{t'}Z)\big|\le C\eps .
+\]
+\end{lemma}
+
+\begin{proof}
+Harmonic propagation multiplies each free row on the right by $E(t)$, so
+it preserves the class. In a centred pairing, contract internal pairs with
+$\Delta$ and the remaining pairs with the true covariance; multi-point
+blocks are summed over relative displacements with the exponential
+cumulant bound S7, (58). Every block has an even number of legs, the
+centred graphs that remain are connected, and the Euler-circuit bound of
+S11 shows that each graph, divided by $V$, is bounded. The difference of
+the two states contains at least one additional factor $O(\eps)$, from
+S7, (58), S10, (84) and the vanishing of harmonic higher cumulants.
+Applying $\mathcal B$ attaches the differentiated leg to a new vertex that
+carries three further position legs; the harmonic Wick product may connect
+some of them to the existing legs by $\Sigma$, which preserves
+connectivity and even degree, and the constant that may appear is
+removed by centring.
+\end{proof}
+
+\begin{lemma}[S14, (121)]\label{le:three-src}
+Let $Z$ be as in Lemma~\ref{le:graph} with three position legs at a common
+site, the other legs arbitrary. With $S_\eta$ as in
+Appendix~\ref{app:crossing}, for $1\le R\le T$,
+\[
+ |[Z,S_\eta]|\le C\big\{R^{-1/2}+\sqrt\eps+R(\eps+N^{-1/2}+|\xi|)\big\}.
+\]
+The same holds, with a constant depending on the approximation, when the
+three legs carry fixed offsets and position or momentum components.
+\end{lemma}
+
+\begin{proof}
+Replace $Z$ by its harmonic time average over $[0,R]$. Since
+$[LZ',S_\eta]=[Z',e^{i\xi T}P_T\sigma-\sigma]-i\xi[Z',S_\eta]$, the
+replacement costs $O(R(\eps+N^{-1/2}+|\xi|))$ by $L_H=L-\eps\mathcal B$,
+Lemma~\ref{le:graph}, the integrated source bound S12, (102), and
+$\|\sigma\|_*\le CN^{-1/2}$. By Lemma~\ref{le:graph} the mean square of
+the average may be computed harmonically at a cost $O(\eps)$.
+
+Write the unsymmetrized coefficient as $\sum_le_l^{\otimes3}\otimes T_l$.
+Joining equal free legs of $Z$ and its conjugate, and identifying the two
+labels $l$, gives again a connected even graph, so
+$\sum_l\|T_l\|^2_{\rm HS}\le CV$. Regard the linear coordinates of the
+stationary harmonic path as vectors in one Gaussian Hilbert space. The
+Wick tensor at time $t$ conditioned on the initial state is $P^H_tZ$, and
+conditioning is a contraction, so the harmonic mean square of the
+average is bounded by a factorial times the squared norm of the
+\emph{unsymmetrized} average on path space. At time difference $h$ the
+three marked lines give the entrywise cube $H(h)^{\circ3}$, whose operator
+norm is at most $C(1+|h|)^{-7/6}$ by Lemma~\ref{le:decay} (two lines by
+row and column sums, the third by the maximal entry). The other lines
+give a bounded tensor product of two-time covariances. The time average
+over $[0,R]$ thus has squared norm $O(1/R)$.
+
+For offsets and derivatives use the blocks $H,H',-H',-H''$. The second
+derivative is replaced by a backward difference quotient on nodes
+$0,\dots,26$ with step $(1+h)^{-7/162}$, whose error is
+$O((1+h)^{-175/162})$ and whose main term obeys the same bound, by
+Lemma~\ref{le:decay} and the bounded drift; first derivatives use S10,
+(83).
+\end{proof}
+
+\subsection{Square-integrated readings and the three-leg estimate}
+
+\begin{lemma}[S19, (166)--(167)]\label{le:threeleg}
+\textup{(i)} For every phase-space vector $v$,
+\[
+ \int_0^T\max_i|(P_qE(a)v)_i|^2\,da\le C\|v\|^2 .
+\]
+\textup{(ii)} If an unsymmetrized tensor is written as
+$\sum_le_l^{\otimes3}\otimes T_l(a)$, with $e_l$ the position rows and
+$T_l(a)$ allowed to depend on $a$, then
+\[
+ \left|\int_0^T(E(a)^T)^{\otimes j}\sum_le_l^{\otimes3}\otimes T_l(a)\,da
+ \right|_V^2
+ \le C_j\int_0^TV^{-1}\sum_l\|T_l(a)\|^2_{\rm HS}\,da .
+\]
+Bounded phases and indicator functions of intervals may be absorbed in
+$T_l(a)$.
+\end{lemma}
+
+\begin{proof}
+(i) On the real Gaussian Hilbert space of the stationary harmonic path
+take any measurable choice $i(a)$. The analysis operator with rows
+$q_{i(a)}(a)$, composed with its adjoint, has the kernel
+$\mathrm{Cov}(q_{i(a)}(a),q_{i(a')}(a'))$, which is bounded by
+$C(1+|a-a'|)^{-7/6}$ by Lemma~\ref{le:decay}; Schur's test bounds it
+uniformly. Applying the analysis operator to the initial linear quantity
+$(\Sigma^{-1}v)\cdot Z_0$, whose norm is at most $C\|v\|$, gives exactly
+the required readings. Complex vectors are treated by linearity, and the
+site may be chosen optimally at each time. No stationarity of the slab
+drift itself is assumed.
+
+(ii) Work first with the unsymmetrized tensor on the stationary path and
+project to the initial state at the end. The time inner product of the
+first three legs is the entrywise cube of a two-time covariance, whose
+operator norm is integrable by Lemma~\ref{le:decay}; the remaining legs
+contribute a bounded tensor product. Schur's test for the resulting
+convolution in time gives the bound.
+\end{proof}
+
+The point of (ii) is that a time integral of length $R$ costs only
+$\sqrt R$ in $|\cdot|_V$, instead of $R$, as long as three legs created
+at the same site are propagated together.
+
+\subsection{The true graded generator}\label{sec:prop-graded}
+
+Use energy coordinates $x=D_HZ_0$, in which the harmonic static
+covariance is the identity, the harmonic drift is $C$ and
+$S(t)=e^{tC}$ is a contraction. Put $a_l=D_H^{-1}P_q^Te_l$ and
+$b_l=P_p^Te_l$, so that $a_l^Tx=q_l$, $b_l^Tx=p_l$ and $C^Ta_l=b_l$. For
+a symmetric tensor $K$ of degree $j$ let $O_jK$ be the polynomial with
+top homogeneous part $K:x^{\otimes j}$ that is orthogonal in $L^2(\mu)$
+to all polynomials of lower degree, and let $\mathcal A_j$ be the Gibbs
+Appell polynomials of S15. For two marked legs $r,l$ let
+$\mathsf D_{rl}$ act on these legs by
+$\sum_i(a_i\otimes a_i)(a_i\otimes a_i)^T$.
+
+\begin{lemma}[S20, (173)--(176)]\label{le:graded}
+For fixed $j$,
+\begin{align*}
+ &\|(\mathcal A_j-O_j)K\|_*\le C_j\eps|K|_V,\qquad
+ \ip{O_jH}{O_jK}_\mu=j!\ip{H}{M_jK},\\
+ &M_j=I-3\eps\textstyle\sum_{r<l}\mathsf D_{rl}+O^{\rm op}_j(\eps^2).
+\end{align*}
+Let $\mathsf C_j=\sum_r(C^T)_r$ and let $\mathsf R_j$ read a momentum
+column $b_i$ at one leg, replace it by three legs $a_i$, sum over $i$ and
+legs, and change sign. Let $p_2(K;h)$ be the largest normalized
+Hilbert--Schmidt norm obtained by reading two marked legs of $K$ at a
+common site $i$ by $a_i^TS(h)^T$ or $b_i^TS(h)^T$, keeping $i$ and the
+other legs as indices. Then
+\[
+ \|LO_jK-O_j\mathsf C_jK-\eps O_{j+2}\mathsf R_jK\|_*
+ \le C_j\{\eps p_2(K;0)+\eps^2|K|_V\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The first two statements follow by applying the cross-slot Schur bound
+S17, (147), to the full Gram matrix through degree $j$: harmonically it
+is the identity after factorial normalization, every interacting
+correction contains a block of size $O(\eps)$, and the change to energy
+coordinates is a bounded tensor product. By S10, (84), two-point blocks
+have no first-order correction. The harmonic interpolating potential is,
+up to a constant, $\sum_i:q_i^4:_H/4$, and one variation of a four-point
+cumulant gives $-6\eps\sum_ia_i^{\otimes4}$ with an $O(\eps^2)$ error in
+the cross-slot matrix norm (S7, (58)). At equal degrees the only
+first-order block is a two-by-two four-point block; the combinatorial
+factor $\binom j2(j-2)!/j!=1/2$ gives $-3\eps\sum\mathsf D_{rl}$.
+
+Because the generator and its adjoint $L^*=\Theta L\Theta$ raise degree
+by at most two and preserve the global sign parity, $LO_j$ has
+components only in true degrees $j+2$, $j$ and $j-2$. The top component
+is exactly $\eps\mathsf R_j$. For the diagonal part, integration by parts
+in $\mu$ gives
+$\ip{f}{Lg}_\mu=\mu\big((\nabla_xf)^TC^T\nabla_xg\big)$, the mixed second
+derivatives cancelling and the force being the true potential gradient.
+Using the expansion of $M_j$ on both sides,
+\[
+ \mathsf L_{jj}=\mathsf C_j+3\eps\textstyle\sum_{r<l}\mathsf D_{rl}
+ \big((C^T)_r+(C^T)_l\big)+O^{\rm op}_j(\eps^2),
+\]
+whose first-order term is bounded by $C_j\eps p_2(K;0)$. The descending
+part is, up to $O^{\rm op}_j(\eps^2)$, the adjoint of the rise under
+momentum reversal, $\eps\frac{j!}{(j-2)!}\Theta^{\otimes(j-2)}
+\mathsf R^*_{j-2}\Theta^{\otimes j}$, and is also bounded by
+$C_j\eps p_2(K;0)$, since reading three legs at a common site is
+controlled by reading two.
+\end{proof}
+
+\begin{lemma}[S20, (177)]\label{le:twoleg}
+Let $X_1$ be the harmonic quartic coefficient of the face input. For
+$l=1,\dots,k$, with $j_l=2l+2$, weights $|w_l|\le1$ and $R_l\ge1$ with
+$\sum_lR_l\le C_0n$, put
+\[
+ Y_l=\int_0^{R_l}w_l(t)e^{t\mathsf C_{j_l}}X_l\,dt,\qquad
+ X_{l+1}=\mathsf R_{j_l}Y_l .
+\]
+With $M(l)=\prod_{b\le l}\sqrt{R_b}$ and $r(l)=\min_{b\le l}R_b$,
+\[
+ |Y_l|_V+|X_{l+1}|_V\le C_kM(l),\qquad
+ \sup_{0\le h\le C_0n-\sum_{b\le l}R_b}p_2(Y_l;h)\le C_kM(l)/\sqrt{r(l)} .
+\]
+The second bound holds for every unsymmetrized monomial and after any
+permutation of legs.
+\end{lemma}
+
+\begin{proof}
+After each rise the unsymmetrized tensor contains exactly one new group of
+three position legs at a common site, and the remaining legs, stacked at
+that site, have squared norm bounded by that of the previous tensor.
+Keeping these three legs together, Lemma~\ref{le:threeleg}(ii) costs
+$C\sqrt{R_l}$ for the time integral. This gives the first bound.
+
+For the second, fix two marked legs and write
+$X_l=\sum_ia_i^{\otimes3}\otimes T_i$ with
+$V^{-1}\sum_i\|T_i\|^2_{\rm HS}\le C_kM(l-1)^2$.
+
+If at least one marked leg is new, an unmarked new leg remains; stacked
+after time $t$, it gives a bounded map from the label $i$ back to a free
+leg, so the label $i$ may be kept. The marked new leg contributes a
+harmonic two-time covariance from $i$ to the reading site, whose largest
+entry is at most $C(1+t+h)^{-14/13}$ by Lemma~\ref{le:decay} and S10,
+(83). The other marked leg is controlled by its row-stacking norm, and the
+remaining legs act boundedly. The time integral is then at most
+$C_kM(l-1)$. This includes the case $l=1$.
+
+If both marked legs are old, read them from $T_i$ at a common site after
+the additional time $t+h$, treating that site as a free label. These
+readings do not involve the leg chosen for the next rise, so they can be
+done on $Y_{l-1}$ before taking the column $b_i$. By induction the stacked
+norm is at most $C_kM(l-1)/\sqrt{r(l-1)}$. The unread old legs then act by
+$S(t)^T$, which is bounded, and the three new legs are intact, so
+Lemma~\ref{le:threeleg}(ii) applies to them with cost $\sqrt{R_l}$: only
+these three legs are placed at time $t$ on the stationary path, while the
+already processed tensor is a time-dependent coefficient in a fixed
+Hilbert space. A bound for $h=0$ alone would not allow the induction in
+this second case.
+\end{proof}
