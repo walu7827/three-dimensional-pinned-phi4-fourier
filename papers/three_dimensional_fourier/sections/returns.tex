@@ -1,0 +1,458 @@
+\section{Quadratic returns and the higher-degree reductions}\label{app:returns}
+
+This appendix gives English proofs of the steps of
+Appendix~\ref{app:crossing} between the two weak equations and the
+graded iteration. It covers the quadratic response $h_n$ (S12,
+(103), (106)--(107)), the one-force face term and the complete quadratic
+return (S13, (114)--(115), with S9, (75)--(80)), the vanishing of the
+fourth-degree pairing (S14, (122)--(128)) and the reduction of the
+sixth-degree pairing to a Gibbs Appell polynomial (S17, (146)--(154)).
+Notation is that of Appendices~\ref{app:crossing}, \ref{app:prop},
+\ref{app:packets} and \ref{app:gibbs}; in particular $T=An$,
+$\xi=\eta/n$, $d(s)=(1+s)^{-14/13}$, and $F$ is one of the two inputs
+$F_\partial,F_g$.
+
+\subsection{Quadratic Wick tests in the interacting state}
+
+Quadratic and quartic polynomials below are harmonic Wick polynomials
+$Q_2,Q_4$ with symmetric coefficients $H_2,H_4$ in physical coordinates;
+$\|\cdot\|_2$ is the Hilbert--Schmidt norm and $H_4:\Delta$ the contraction
+of two legs with $\Delta$.
+
+\begin{lemma}[S12, (103)]\label{le:wick-cov}
+\begin{align*}
+ &|(\Cov_\mu-\Cov_H)(Q_2,\tilde Q_2)|\le C\eps\|H_2\|_2\|\tilde H_2\|_2,\qquad
+ \Var_\mu(Q_4)^{1/2}\le C(\|H_4\|_2+\|H_4:\Delta\|_2),\\
+ &|\Cov_\mu(Q_2,Q_4)|\le C\|H_2\|_2\big(\eps\|H_4\|_2+\|H_4:\Delta\|_2\big).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Expand in joint cumulants of the coordinates. Centring removes the terms
+in which the two slots are disconnected. Inside one slot only two-point
+blocks $\Delta$ can occur, since a four-point block would exhaust a
+quartic slot and odd blocks vanish. Contract the internal blocks first;
+every remaining block meets both slots and, with one slot fixed, has
+bounded absolute row and column sums by Lemmas~\ref{le:cum-order} and
+\ref{le:Delta}. Schur's test gives the second bound. In the first,
+the difference of the two states puts a factor $\eps$ on at least one
+block. In the third, if there is no internal block, four legs cannot be
+paired with two by two-point blocks alone, so a higher block with a
+factor $\eps$ occurs.
+\end{proof}
+
+\subsection{The quadratic response}
+
+Let $\mathcal X$ be the closure of bounded smooth symbols $g(X,k)$ that
+are odd under exchange of the faces, $(X,k_1)\mapsto(1-X,-k_1)$, and even
+under transverse reflections, with inner product in $dX\,dk$. For
+$g\in\mathcal X$ use the frame of Proposition~\ref{pr:packets}(ii):
+discrete centres, continuous normal carrier, discrete transverse waves,
+two polarizations, frame vectors $v$ with $\int vv^*\,d\nu_n(v)=I$.
+Average the branch symbol $g(X,\pm k)$ over position and transverse cells
+to obtain coefficients $g_v$, form $\int g_vvv^*\,d\nu_n(v)$, take the
+transpose-symmetric and mirror-odd part, and average with the conjugate
+map to preserve reality. Call the resulting harmonic Wick quadratic test
+$\Q_n(g)$.
+
+\begin{lemma}[S12, (106)--(107)]\label{le:hn}
+\textup{(i)} The matrix of $\Q_n(g)$ in energy coordinates has normalized
+Hilbert--Schmidt norm at most $\sqrt2\|g\|_2$, and its symbol in the sense
+of Proposition~\ref{pr:packets}(ii) is the diagonal pair
+$g(X,k),g(X,-k)$.
+
+\textup{(ii)} Define $h_n(b)\in\mathcal X$ by
+$(g,h_n(b))_{X,k}=[\Q_n(g),\int_0^{nb/\ell}P_u\sigma\,du]$. Then $h_n$ is
+the derivative in the face bias of the expectation of $\Q_n(g)$ at
+microscopic time $nb/\ell$, divided by $V$, and
+\[
+ h_n(0)=0,\qquad\|h_n(b)-h_n(c)\|_2\le C_\ell|b-c|^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+(i) The analysis operator of the frame is an isometry; multiplying by
+$g_v$ and synthesizing gives squared Hilbert--Schmidt norm at most
+$\int|g_v|^2d\nu_n$, and averaging over cells is controlled by Jensen.
+For a smooth trigonometric $g$ compare with the finite-translation
+quantization of Proposition~\ref{pr:packets}(ii): on frame packets both
+act by the symbol at the centre, so the normalized inner product tends to
+the sum of the squared norms of the two branches, as does each squared
+norm. Hence their difference tends to zero, and continuity in $L^2$
+extends this to all of $\mathcal X$.
+
+(ii) Since $P_u^*=\Theta P_u\Theta$ and $\Theta\sigma=\sigma$, the
+interpretation follows from \eqref{eq:duhamel}. By
+Lemma~\ref{le:source}, $\|\int_{nb/\ell}^{nc/\ell}P_u\sigma\,du\|_*\le
+C|b-c|^{1/2}$, since $D/V=1/N$ and $n/N\le1$. Lemma~\ref{le:wick-cov} and
+(i) bound $\|\Q_n(g)\|_*\le C\|g\|_2$, and Riesz representation gives
+the bound.
+\end{proof}
+
+The lemma asserts no uniform bound on time derivatives of $h_n$ and no
+equation for $h_n$.
+
+\subsection{The one-force face term}
+
+Write $Y_F$ for the momentum rows of the physical matrix of $F$ and
+$d_{Fi}=\mu_H[q_i\partial_{p_i}F]$. Both inputs have bounded matrices and
+$\max_i|d_{Fi}|\le Cm_F$, with $m_\partial=\min(1,|\eta|/n)$ and
+$m_g=\min(1,(1+|\eta|)/n)$. For $F_\partial$ this is the bound on the
+quadratic Wick coefficient of the face input. For $F_g$ put
+$x_i(s)=\mu_H[{:}q_i^2{:}_HP^H_s\Q_n(g)]$; then $|x_i|\le C_g$, harmonic
+reversal gives $x_i'=-2\mu_H[q_i\partial_{p_i}P^H_s\Q_n(g)]$, and
+integration by parts costs $O(1/n)$ at each end.
+
+\begin{lemma}[S13, (114)]\label{le:one-force}
+With $G_F(u)=P^H_u\mathcal BF$,
+$\int_0^T|[G_F(u),\sigma]|\,du\le C(m_F+\eps^2)$.
+\end{lemma}
+
+\begin{proof}
+Interacting momenta are independent standard Gaussians. Integrating by
+parts twice in each face momentum replaces two legs of the Wick test by
+the corresponding momentum columns. The quadratic part leaves only
+$d_{Fi}$; the quartic part leaves a harmonic Wick pair of two rows whose
+interacting expectation is $O(\eps^2)$ entrywise by
+Lemma~\ref{le:Delta}. Cauchy--Schwarz over sites and faces bounds the
+integrand by $CV^{-1}(m_F+\eps^2)\|E(u)P_p^T\Gamma\|_{\rm HS}^2$, and the
+time integral of this squared norm is at most $CV$ by
+Lemma~\ref{le:readout}.
+\end{proof}
+
+After multiplication by $N\eps$ or $n\eps$ and integration against
+$b_n$ or $\beta_\psi$ this vanishes.
+
+\subsection{The complete quadratic return}
+
+Let $f_g(\eta)=\int_0^Ae^{i\eta a}U_0(\ell a)^*g\,da$ and let $f_+(\eta)$ be
+the positive-branch symbol \eqref{eq:pk-symbol} of $F_\partial$ at
+$\lambda=\eta\tau/\ell$.
+
+\begin{proposition}[S13, (115)]\label{pr:quad-return}
+With $f=f_+$ for $F_\partial$ and $f=f_g$ for $F_g$,
+\[
+ \int b(\eta)[\Pi^H_2D_F,S_\eta]\,d\eta
+ =-\int b(\eta)[\Q_n(\A f),S_\eta]\,d\eta+o(1).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Symbol of $F_g$.} Fix $a$. Replace the matrix of $\Q_n(g)$ by a
+smooth finite-translation approximation; by Lemma~\ref{le:readout} the
+error remains small after $S(na)$ acts on both sides. On a frame packet,
+$S(na)$ produces the packet at the end of the forward specular ray times
+a phase and the product of reflection amplitudes; the diagonal symbol
+reads its endpoint value, and $S(na)^*$ returns it with the factor
+$\mathcal R^j$ by \eqref{eq:pk-return}. The frame integral then gives
+normalized Hilbert--Schmidt convergence of the matrix of $F_g$ to the
+symbol of $f_g$, as in Proposition~\ref{pr:packets}(ii).
+
+\emph{Quadratic input.} Differentiating the quadratic part of
+$\mathcal BF$ and contracting once gives the quadratic output
+$-9\sum_{il}d_{Fi}\,\partial_u(H_{il}(u)^2){:}q_l^2{:}_H$. Since
+$\sum_i|H_{il}|^2\le C$, its time integral has diagonal coefficients at
+most $Cm_F\min(T,1+|\xi|T)$. These tend to zero for fixed $\eta$ and are
+dominated by $C(1+|\eta|)$, so the contribution vanishes after the
+frequency integral, using $\|S_\eta\|_*\le C$ (Lemma~\ref{le:source}).
+
+\emph{Long outer times of the quartic input.} After differentiation one
+leg is removed and two are contracted with ${:}q_l^3{:}$, leaving one
+propagated leg and one $q_l$. The coefficient is a finite sum of
+entrywise products of three lines from $i$ to $l$, at least two of which
+are position rows, followed by matrix products with bounded rows. By
+Corollary~\ref{co:mixed} one line is bounded by its maximal entry
+$Cd(u)$, the other two by row and column square sums. Hence the operator
+norm of the quadratic coefficient is at most $Cd(u)$, and the part with
+$u>L$ costs $C(1+L)^{-1/13}$ by Lemma~\ref{le:wick-cov}. It remains to
+treat $u\le L$ with $L$ fixed.
+
+\emph{Bounded outer times: tensor approximation.} In energy coordinates
+put $a_i=D_H^{-1}P_q^Te_i$, $b_i=P_p^Te_i$ and $l_i=D_H^{-1}Y_F^Te_i$. For
+row matrices $C_1,\dots,C_j$ the matrix whose rows are the tensor products
+of rows has operator norm at most $\prod\|C_i\|$, being a restriction of
+a tensor product. Reading $1+j$ legs of the input by rows
+$b_i\otimes a_i^{\otimes j}$ and returning $3-j$ legs by the transpose of
+$a_i^{\otimes(3-j)}$ is therefore bounded on Hilbert--Schmidt tensors, and
+changing one row matrix changes the result by the Hilbert--Schmidt norm
+of that change times bounded factors. Consequently, at fixed $u$, all
+matrices may be replaced by finite-translation approximations of
+uniformly bounded operator norm with arbitrarily small normalized
+Hilbert--Schmidt error, and the slow positions frozen to a common $X$.
+In the frozen limit $a_i^Tl_i=0$, since the cross symbol of a position
+and that momentum row is odd under $k\mapsto-k$. The quartic and sextic
+outputs at fixed $u$ vanish: the largest entry of $S(v)$ tends to zero
+for $v=w/\eps^2$, and a cross-slot Wick contraction with two lines in
+Hilbert--Schmidt norm and the others by the largest entry is $o(V)$.
+Thus, at fixed $u\le L$, the quadratic output has a local symbol $T_u(X,k)$
+with $T_u(X,-k)=T_u(X,k)^T$.
+
+\emph{Off-diagonal polarizations.} Let $P_\sigma=e_\sigma e_\sigma^*$ and
+let $C=\sum_\sigma(-i\sigma\Omega)P_\sigma$ be the bare energy drift
+symbol. For the off-diagonal part $T^\perp$ put
+$Q=\sum_{\sigma\ne\sigma'}P_\sigma T^\perp P_{\sigma'}/(i(\sigma-\sigma')
+\Omega)$, so that $C^*Q+QC=T^\perp$; the denominators are bounded away from
+zero. Approximating $Q$ by finite translations, the corresponding test
+$U_Q$ satisfies $\|L_HU_Q-\text{(off-diagonal test)}\|_*\to0$, and $U_Q$
+may be taken transpose-symmetric and mirror-odd. Write
+$L_HU_Q=LU_Q-\eps\mathcal BU_Q$; the second term is $O_Q(\eps)$ in pairing
+with $S_\eta$. Detailed balance gives
+\[
+ [LU_Q,S_\eta]=[U_Q,e^{i\xi T}P_T\sigma-\sigma]-i\xi[U_Q,S_\eta]
+ =O_Q(N^{-1/2}+|\xi|),
+\]
+since $\|\sigma\|_*=O(N^{-1/2})$. Removing the approximation and
+dominating the frequency integral by the uniform pairing bound, the
+off-diagonal part vanishes.
+
+\emph{Diagonal part.} Let $d_u(X,k)=e_+^*T_u(X,k)e_+$. For a symbol $h$
+let $Q_h$ be the energy quadratic form with branch symbols
+$h(k),h(-k)$, which is invariant under the bare harmonic flow $P^0$.
+By the quadratic Wick inner product,
+$\int h\,d_u\,dk=\E_0[Q_h\mathcal BP^0_u\mathcal BQ_f]$. With
+$D_4=\frac14\sum_i{:}q_i^4{:}$ Gaussian integration by parts gives
+$\mathcal B^*=-\mathcal B-L_0D_4$, where $L_0$ is the bare generator,
+which is skew with $L_0Q_h=0$. Hence
+\begin{equation}\label{eq:ret-split}
+ \int h\,d_u\,dk=-\E_0[\mathcal BQ_h\,P^0_u\mathcal BQ_f]
+ +\partial_u\E_0[Q_hD_4\,P^0_u\mathcal BQ_f] .
+\end{equation}
+At $u=0$ the second term vanishes by joint spatial and momentum
+reversal, which preserves $Q_h,D_4$ and reverses $\mathcal BQ_f$. Both
+pairings in \eqref{eq:ret-split} are bounded by
+$C(1+u)^{-7/6}\|h\|_2\|f\|_2$ per site: in each contraction one position
+line uses the infinite-lattice $\ell^\infty$ decay and two use $\ell^2$,
+or two use the maximal entry and two use $\ell^2$. The time integral of
+the first pairing is computed as in Lemma~\ref{le:four-leg}: the left
+replacement ratio is $-i\sigma_j\Omega_jf_{\sigma_j}$ and the right one
+$+i\sigma_j\Omega_jh_{\sigma_j}$, the two signs of $\mathcal B$ cancel,
+and the coefficient is $+9\pi/16$, that is $\ip h{\A f}$. Therefore
+\[
+ \Big\|\int_0^Ld_u(X,\cdot)\,du+\A f\Big\|_2\le C(1+L)^{-1/6}\|f\|_2 .
+\]
+Finally the diagonal symbol is transported by the open-slab harmonic
+flow: on frame packets the initial row reads the initial scalar, the
+final row reads the endpoint of the forward specular ray, and the squared
+packet norm gives $\mathcal R^j$, so the pairing with $S_\eta$ is read by
+$\Q_n$ of the transported symbol. Letting $n\to\infty$ at fixed $L$ and
+then $L\to\infty$ gives the claim.
+\end{proof}
+
+With Lemma~\ref{le:hn} and Lemma~\ref{le:one-force}, the identity of
+Appendix~\ref{app:crossing} for the two inputs and integration by parts
+in the record variable give the two weak equations displayed there.
+The frequency integral of the sign-reversed right side of
+Proposition~\ref{pr:quad-return} reads $dh_n(b)$ against
+$k_\psi(a+b/\ell)$; integration by parts uses
+$-\partial_bk_\psi(a+b/\ell)=\psi(\ell a+b)$ and $h_n(0)=0$, and
+$\eps^2n/\ell\to1$ with Lemma~\ref{le:hn} replaces the outer factor.
+
+\subsection{Opposite polarizations}
+
+\begin{lemma}[S11, (93)--(96)]\label{le:opposite}
+Let $B_n$ be a bounded matrix whose energy-coordinate version
+$D_HB_nD_H$ has, in the sense of Proposition~\ref{pr:packets}(ii), a bulk
+symbol $\beta(k)\big(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\big)$ in
+the basis $e_+,e_-$ with $\beta$ real, even and continuous. Let $L,L'$ be
+row matrices with finite-translation approximations in the same sense.
+Then for fixed $\eta$ and almost every $a\in(0,A)$,
+\[
+ V^{-1}\sum_i\big|(LE(na)B_nE(na)^TL'^T)_{ii}\big|\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For a diagonal $A_n$ with $\|A_n\|\le1$ the weighted sum equals
+\[
+ V^{-1}\mathrm{Tr}\big[S(na)^*D_H^{-1}L'^TA_nLD_H^{-1}S(na)\,(D_HB_nD_H)\big].
+\]
+All static matrices except $A_n$ may be replaced by bounded
+finite-translation approximations; by Cauchy--Schwarz for the trace the
+normalized Hilbert--Schmidt errors pass through uniformly in $A_n$, and
+no smoothness of $A_n$ is needed. Compute the trace on the frame of
+Proposition~\ref{pr:packets}. The last factor maps a frame packet to the
+packet with the same centre and carrier and the opposite polarization,
+times a scalar. By Steps~1--2 of that proof, at a non-grazing time
+avoiding wall hits the two packets are concentrated at
+$\mathrm{fold}(X+av(k))$ and $\mathrm{fold}(X-av(k))$, where fold reflects
+$\R$ into $[0,1]$ with period two. These differ unless $X$ is an endpoint
+or $av(k)$ is an integer, a null set. The envelopes have width $o(n)$, and
+a bounded diagonal weight and finitely many translations cannot connect
+them, so the inner product vanishes uniformly in $A_n$. Choosing $A_n$ to
+cancel the phases of the diagonal gives the claim.
+\end{proof}
+
+\subsection{The fourth-degree pairing}
+
+\begin{proposition}[S14, (128)]\label{pr:fourth}
+For every fixed $m$,
+$\eps^2N\int[\Pi^H_4D_{F_{m,n}(\eta)},S_\eta]\,d\eta\to0$.
+\end{proposition}
+
+\begin{proof}
+Write $\Pi^H_4D_F=\int_0^Te^{i\xi s}(D_{42}(s)+D_{44}(s))\,ds$ according
+to the degree of the input. Let $p_{il}(v)$ denote the line from $i$ to
+$l$ produced by differentiating the row $v$, and $h_{il}(w)$ the
+two-time covariance line produced by a single contraction.
+
+\emph{Quadratic input.} The coefficient of $D_{42}$ is
+$6\sum_{il}d_{Fi}\,p_{il}(a)\,e_l^{\otimes3}\otimes a_i$. Divided by $m_F$
+it is a test with three position legs at a common site, so
+Lemma~\ref{le:three-src} applies; $Tm_F\le C(1+|\eta|)$ dominates the
+frequency integral. Fixing $R$, letting $n\to\infty$ and then
+$R\to\infty$ shows that this part vanishes.
+
+\emph{Quartic input, bounded times.} The coefficient of $D_{44}$ is a sum
+over a differentiated row $v$, a contracted row $w$ and two remaining rows
+$y,z$ of
+\begin{equation}\label{eq:ret-44}
+ 3\sum_{il}p_{il}(v)h_{il}(w)\,e_l^{\otimes2}\otimes y_i\otimes z_i .
+\end{equation}
+Put $C_{il}=p_{il}(v)h_{il}(w)$. Changing one row matrix changes $C$ in
+normalized Hilbert--Schmidt norm by at most the change of that row, and
+the stacked tensors $e_l^{\otimes2}$ and $y_i\otimes z_i$ are bounded;
+changing $y$ or $z$ uses the bounded operator norm of $C$ (from absolute
+row and column sums). With the true-state comparison of
+Lemma~\ref{le:graph}, all matrices may be replaced by finite-translation
+approximations at fixed $s$; then $i,l$ are at bounded distance, and
+Lemma~\ref{le:three-src} applies term by term. Hence
+$\int_0^Le^{i\xi s}[D_{44}(s),S_\eta]\,ds\to0$ for each fixed $L$.
+
+\emph{Quartic input, long times.} At least one of the two lines from $i$
+to $l$ in $C$ comes from a position row, so
+$V^{-1/2}\|C\|_{\rm HS}\le Cd(s)$ and the harmonic tensor norm of
+\eqref{eq:ret-44} has the same decay. To control the interacting norm
+by Lemma~\ref{le:wick-cov} one needs, with $T_4(s)$ the summed
+coefficient, for fixed $L$ and $\eta$,
+\begin{equation}\label{eq:ret-Delta}
+ V^{-1/2}\Big\|\int_L^Te^{i\xi s}T_4(s):\Delta\,ds\Big\|_{\rm HS}\to0 .
+\end{equation}
+The bound $\|\Delta\|\le C\eps^2$ times the full time length would leave
+a constant. If $\Delta$ joins an $e_l$ leg with $y_i$ or $z_i$, $C$ is
+multiplied entrywise by an $O(\eps^2)$ matrix and the result is
+integrable. If $\Delta$ joins the two $e_l$ legs, put
+$H_\Delta=\Delta/\eps^2$. By the proof of Lemma~\ref{le:Delta} its
+position block is $6GG^{\circ3}G+O_{\rm op}(\eps)$ with $G=H_*^{-1}$,
+which has a constant-coefficient real even bulk symbol. Combining the
+terms in which the differentiated and contracted rows are exchanged, the
+coefficient divided by $\eps^2$ is the diagonal of a matrix of the form
+$L\,E(s)B\,E(s)^TL'^T$ with inner matrix
+$P_p^T\mathrm{diag}(d^*)P_q\Sigma+\Sigma P_q^T\mathrm{diag}(d^*)P_p$,
+$d^*_l=(H_\Delta)_{q_lq_l}$. In energy coordinates its bulk symbol only
+exchanges the two polarizations. By Lemma~\ref{le:opposite} the mean absolute value of this diagonal
+tends to zero for almost every macroscopic time. If $\Delta$ joins $y_i$ and $z_i$, put $t_i(s)=y_iH_\Delta z_i^T$;
+after combining exchanged terms the coefficient divided by $\eps^2$ is
+$-\sum_it_i(s)\partial_s(h_{il}(v)h_{il}(w))$. Integrating by parts in
+$s$, the endpoints and phase derivative cost $C\eps^2(1+|\xi|T)$, and
+$t_i'$ is again a polarization-exchanging diagonal with inner matrix
+$C_{\rm ph}H_\Delta+H_\Delta C_{\rm ph}^T$, which vanishes on average for
+almost every macroscopic time by Lemma~\ref{le:opposite}. Dominated convergence with
+$\eps^2T=O(1)$ gives \eqref{eq:ret-Delta}; without integration by parts
+the left side is bounded uniformly in frequency.
+
+By Lemma~\ref{le:wick-cov} and \eqref{eq:ret-Delta},
+$\limsup_n\|\int_L^Te^{i\xi s}D_{44}(s)\,ds\|_*\le C(1+L)^{-1/13}$.
+Combining the three parts with Lemma~\ref{le:source} and the frequency
+domination ($b_n$ decays like $|\eta|^{-3}$, the other weights are
+Schwartz), and letting $L\to\infty$ after $n\to\infty$, proves the
+claim.
+\end{proof}
+
+\subsection{The sixth-degree pairing}
+
+Fix an input $F$ and its frequency weight $b$. Let $X(s)$ be the sextic
+coefficient of $\Pi^H_6\mathcal BP^H_s\mathcal BF$ and, for
+$0\le U\le T$,
+\[
+ Z=\int_U^Te^{i\xi s}{:}X(s){:}_H\,ds,\qquad
+ \widehat Z=\mathcal A_6(K),\qquad K=\int_U^Te^{i\xi s}X(s)\,ds .
+\]
+By the three-leg estimate, Lemma~\ref{le:threeleg}(ii),
+$|K|_V\le C\sqrt n$.
+
+\begin{proposition}[S17, (146)--(154)]\label{pr:sixth}
+$\int b(\eta)[Z-\widehat Z,S_\eta]\,d\eta\to0$ and
+$\int b(\eta)[Z,F_\partial]\,d\eta\to0$.
+\end{proposition}
+
+\begin{proof}
+The expansion of the harmonic Wick polynomial in Gibbs Appell polynomials
+gives $Z=\widehat Z+\mathcal A_4(K_4)+\mathcal A_2(K_2)$, where $K_4$
+contracts one pair of legs with $\Delta$ and $K_2$ contracts two pairs
+with $\Delta$ or four legs with an interacting four-point cumulant, all
+choices of legs included; the constant vanishes by mirror symmetry.
+
+\emph{Quartic correction.} The graph bound of Lemma~\ref{le:graph} and
+$\Delta=O_{\rm op}(\eps^2)$ give $|K_4|_V\le C\eps^2T\le C$, so its pairing
+with any quadratic test of bounded matrix vanishes by
+Lemma~\ref{le:cross-slot}. For the pairing with $S_\eta$ classify the
+contracted legs. Two $l$ legs: the first time integral in
+Lemma~\ref{le:threeleg}(ii) still applies, giving a tensor bound
+$C\eps^2\sqrt n$. One $l$ and one $i$ leg: $p_{il}(v)$ is multiplied
+entrywise by a line from $i$ to $l$, at least one of which is an
+ordinary position row whose maximal entry is at most $C\eps^2d(s)$ when
+$\Delta$ sits on it (the absolute row and column sums of $\Delta/\eps^2$
+are bounded); the result is integrable. Two $i$ legs: the remaining
+tensor is $\sum_le_l^{\otimes3}\otimes M_l$ with bounded row matrix $M$, of
+norm $O(\eps^2)$ per unit time and bounded after integration; it may be
+replaced by the harmonic Wick quartic at a further cost $O(\eps^2)$ and
+then vanishes against $S_\eta$ by Lemma~\ref{le:three-src}.
+
+\emph{Quadratic correction.} Two pairs of $\Delta$ cost at most
+$C\eps^4T$. A four-point cumulant reading the six legs is classified by
+the number of $i$ legs it contains. Three $i$ legs: three lines from $i$
+to the block, at least two of them position rows, have operator norm
+$Cd(s)$; the time integral is $O(\eps)$. Two $i$ legs: three lines from $i$
+to $l$ including $p(v)$, with normalized Hilbert--Schmidt norm
+$Cd(s)$; again $O(\eps)$. One $i$ leg: the other three are the same
+$q_l$, and one needs $T^{(4)}_{lj}=\kappa_\mu(q_l,q_l,q_l,q_j)$. From the
+integration by parts in Lemma~\ref{le:Delta}, with $\Delta_q$ the position
+block and $D_\Delta=\mathrm{diag}((\Delta_q)_{ll})$,
+\[
+ T^{(4)}=JG-3D_\Delta\Delta_q,\qquad
+ J=-\eps^{-1}H_*\Delta_qH_*-3D_\Delta=J^T,\qquad\|J\|\le C\eps .
+\]
+The symmetry of $J$ is needed: an entrywise bound $O(\eps)$ on the
+cumulant would leave a growing term. With $v$ the differentiated leg and
+$w$ the $i$ leg in the block, combining the exchange of $v$ and $w$ gives
+the coefficient $-c_i'(s)$ with $c_i(s)=(h(v)Jh(w)^T)_{ii}$, multiplying
+$y_i\otimes z_i$, and $|c_i|+|c_i'|\le C\eps$. The bulk symbol of
+$J/\eps$ is real, even and constant-coefficient, so the inner matrix of
+$c_i'$ only exchanges polarizations and Lemma~\ref{le:opposite}
+gives $V^{-1}\sum_i|c_i'(na)/\eps|^2\to0$ for almost every $a$.
+
+Integrating by parts in $s$ with the quadratic test
+$Q=\sum_{\{v,w\}}\int_U^Te^{i\xi s}\sum_ic_i(s){:}(y_iZ_0)(z_iZ_0){:}_H\,ds$,
+\[
+ \mathcal A_2(K_2)=(L_H+i\xi)Q+E_2,\qquad
+ \|E_2\|_*\le C(\eps+\eps^4T),\qquad\|\mathrm{mat}(Q)\|_{\rm op}\le C\eps T,
+\]
+and for fixed $\eta$ the matrix of $L_HQ$ has normalized Hilbert--Schmidt
+norm $o(\eps n)$.
+
+\emph{Face input on the right.} By Lemma~\ref{le:cross-slot},
+$[\widehat Z,F_\partial]=O(\eps^2\sqrt n)$. For $\mathcal A_2(K_2)$
+transfer the pairing to the harmonic state by Lemma~\ref{le:wick-cov}
+at cost $o(\eps^2n)$; there $(L_H+i\xi)F_\partial=-\sigma$ and harmonic
+detailed balance give $[(L_H+i\xi)Q,F_\partial]_H=-[Q,\sigma]_H$, which
+reads only the face momentum diagonal and is at most $C\eps T/N$.
+
+\emph{True source on the right.} By detailed balance,
+$[(L_H+i\xi)Q,S_\eta]=[Q,e^{i\xi T}P_T\sigma-\sigma]-\eps[\mathcal BQ,S_\eta]$.
+After integration against $b$ the endpoint term is exactly zero, because
+all outer times are nonnegative and adding $T$ puts the record kernel
+beyond its support; the $\sigma$ term has the same face-rank bound. In
+$\eps\mathcal BQ$, the quartic part is a test with three position legs
+at a common site and a bounded row matrix, since
+$\eps\|\mathrm{mat}(Q)\|\le C$, so it vanishes by
+Lemma~\ref{le:three-src}. Its quadratic part has coefficients
+$\eps\,\mu_H(q_lp_lQ)$, whose mean square is controlled through
+$L_H^*{:}q_l^2{:}_H=-2q_lp_l$ by $\eps$ times the normalized
+Hilbert--Schmidt norm of $L_HQ$, which is $o(1)$ for fixed $\eta$;
+$\eps\|\mathrm{mat}(Q)\|$ dominates the frequency integral.
+\end{proof}
+
+Consequently, after a Duhamel step for the true source, the
+sixth-degree term reduces to $[\mathcal A_6X_2,S_\eta]$ with the
+quartic input $X_1$ of $\mathcal BF$ raised once, as used in
+Appendix~\ref{app:crossing}.

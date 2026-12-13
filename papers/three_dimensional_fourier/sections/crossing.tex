@@ -47,13 +47,12 @@ and the free adjoint flux identity (Lemma~\ref{le:flux}) give
 Here $I_{\rm op}$ denotes the identity.
 
 For a smooth symbol $g$ write $\Q_n(g)$ for the two-polarization
-quadratic observable defined just before S12, (106). Its normalization is fixed
+quadratic observable of Lemma~\ref{le:hn}. Its normalization is fixed
 by the volume inner product. In particular $h_n$ is the Riesz
 representative of the finite-crystal response
 \[
  (g,h_n(b))_{X,k}=\left[\Q_n(g),\int_0^{nb/\ell}P_u\sigma\,du\right].
-\] Lemma~\ref{le:source} and the estimate S12,
-(107), give $\|h_n\|\le C_A$ and $\|S_\eta\|_*\le C_A$, where
+\] Lemmas~\ref{le:source} and \ref{le:hn} give $\|h_n\|\le C_A$ and $\|S_\eta\|_*\le C_A$, where
 \[
  S_\eta=\int_0^T e^{i\xi v}P_v\sigma\,dv,\quad
  F_\partial=\int_0^\infty e^{i\xi t}P_t^H\sigma\,dt,\quad
@@ -100,8 +99,8 @@ pairing a quadratic with $\sigma$ reads only its momentum Hessian.
 The reflected wave packets of Proposition~\ref{pr:packets} give the transported
 symbol $\int_0^A e^{i\eta a}U_0(\ell a)^*g\,da$ for $F_g$.
 Each encounter contributes the reflected energy fraction. The linear
-force term vanishes after averaging by S13, (114). For the quadratic
-return, (115) gives the negative collision form, with all permutations
+force term vanishes after averaging by Lemma~\ref{le:one-force}. For the quadratic
+return, Proposition~\ref{pr:quad-return} gives the negative collision form, with all permutations
 at the two force vertices. In the volume test, integration by parts
 uses $-\partial_b k_\psi(a+b/\ell)=\psi(\ell a+b)$ and $h_n(0)=0$.
 The term moved to the left is therefore
@@ -112,7 +111,7 @@ The term moved to the left is therefore
 \]
 up to $o(1)$ from $n\eps^2\to\ell$, extending $\psi$ by zero.
 For the face test the same integration gives the reversed free
-solution in $p_I$. We obtain S13, (116)--(117),
+solution in $p_I$. We obtain
 \begin{align*}
  (\psi g,(I_{\rm op}+\mathcal W)h_n-h_0)
    &=\eps^2 n\int_{\R}\beta_\psi(\eta)\mathcal R_n(F_g;\eta)\,d\eta+o(1),\\
@@ -137,9 +136,9 @@ No convergence of $h_n$ was used.
 \subsection{Reduction to a finite list of true Gibbs tests}
 We detail the estimates needed to pass from harmonic to true orthogonal
 degree. The fourth-degree pairing vanishes after frequency integration
-by S14, (128). The sixth-degree term reduces by (146), (154) to
+by Proposition~\ref{pr:fourth}. The sixth-degree term reduces by Proposition~\ref{pr:sixth} to
 $[\mathcal A_6 X_2,S_\eta]$, with $\mathcal A_6$ the Gibbs Appell polynomial
-of Definition~\ref{de:appell} (S17 at $U=0$). This step removes internal contractions. Keeping an
+of Definition~\ref{de:appell}. This step removes internal contractions. Keeping an
 uncentred harmonic polynomial here would allow even a constant contraction
 to carry a factor of volume.
 
@@ -204,7 +203,7 @@ $\eps\sqrt{R_l}$ from Lemma~\ref{le:unequal} and S21, (184)--(185). The absolute
 the integral. We next show that each retained pairing vanishes.
 
 \subsection{Vanishing of the higher-degree tests}
-Fix $l,\eta$ and either input from (111). Let $H$ denote
+Fix $l,\eta$ and either input $F_\partial,F_g$. Let $H$ denote
 $n^{-l/2}Y_l$, also allowing the last interval to carry pure phase
 or the multiplier $D_{{\rm leg},[j_l]}$ to be applied. We prove
 \begin{equation}\label{eq:vanish}
