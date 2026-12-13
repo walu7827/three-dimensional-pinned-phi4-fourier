@@ -13761,4 +13761,21 @@ example {n M : ℕ} [NeZero M] (hn : 0<n) {e : ℝ} (he : 0<e)
     |Real.sqrt (t*J ((1/e^2)*t))-Real.sqrt (s*J ((1/e^2)*s))|≤Real.sqrt (|t-s|/2) :=
   flux233_modulus (M:=M) zero_lt_one he.le hn (c:=1/e^2) (by positivity) hs ht
 
+/-- M5, R25 §3. The difference limit uses the original heat,
+with the fixed positive kinetic endpoints. No (232) premise. -/
+example {u : ℝ} (a : ∀ n,0≤ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hl : 0<ℓ) (hu : 0<u) (hB : u≤ℓ*B) :
+    let V := fun (n : ℕ) (t : ℝ) =>
+      let T := t/ε n^2
+      deriv (fun d => ∫ z,recordQ 1 1 (ε n) T.toNNReal (microPath 1 1 (ε n) d z)
+        ∂preparedLaw n (m n) 1 1 (ε n)) 0/((m n:ℝ)^2*T)
+    Tendsto (fun n => ∫ t in u..ℓ*B,((t*Real.exp (-t):ℝ):ℂ)*
+      (harmonicScaled233 (m:=m) zero_lt_one a n t-(V n t:ℂ))) atTop
+      (𝓝 (∫ t in u..ℓ*B,((t*Real.exp (-t):ℝ):ℂ)*
+        (bathAverage 1 (freeExit 1 ℓ) t-
+          bathAverage 1 (drivenExit 1 ℓ (drivenSourceField zero_lt_one ℓ B)) t))) :=
+  fixed_gap233 zero_lt_one a scale hd aspect hl hu hB
+
 end

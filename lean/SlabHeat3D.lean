@@ -293,3 +293,6 @@ import SlabHeat3D.Decay226Source
 import SlabHeat3D.Return227Physical
 import SlabHeat3D.Crossing233Increment
 import SlabHeat3D.Crossing233Scale
+import SlabHeat3D.Crossing233Scaled
+import SlabHeat3D.Crossing233Physical
+import SlabHeat3D.Crossing230Frame
