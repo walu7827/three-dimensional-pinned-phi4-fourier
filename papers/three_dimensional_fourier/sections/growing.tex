@@ -1,0 +1,583 @@
+\section{The growing-degree test}\label{app:growing}
+
+This appendix proves the growing-degree estimate \eqref{eq:weak} used
+in Appendix~\ref{app:construction}. It gives English proofs of the
+three-leg weak test (S43, (580)--(590); S44, (616)--(617)), of the
+commuting form of the one-leg insertions and of the face-layer
+estimates (S56, (1022)--(1030)), of the coarse bound and the parameter
+count (S44, (619)--(624); S56, (1031); S99, (2460)--(2462)), and of the
+energy estimate that removes the last insertion (S44, (625)--(630); S56,
+(1032)--(1033)). The directional weight and the reading back into the
+true generator follow in Appendix~\ref{app:directional}.
+
+Notation is that of Appendices~\ref{app:construction}, \ref{app:prop},
+\ref{app:returns} and \ref{app:dressed}. We use energy coordinates, the
+factorial tensor norm $\|\cdot\|_j$ (often written $\|\cdot\|$), $C$ for
+the harmonic drift with face friction, $U(t)=e^{tC^T}$ for the one-leg
+coefficient propagation, $\mathsf C_j=\sum_{i\le j}(C^T)_i$, and a
+subscript $[j]$ for the sum of a one-leg operator over the $j$ legs.
+$\mathsf R_j$ is the rise without the factor $\eps$, $O_j$ the true
+orthogonal realization of Lemma~\ref{le:graded}, and $b_0=n\eps^2$.
+Write $L_n=\log n$. The parameters $k$, $u_*$, $d_*$, $B_*$, $T_*$,
+$P_*$, $j_i$, $s_i$ and $m$ are those of
+Appendix~\ref{app:construction}; recall $k^{11}u_*^3=o(L_n)$ by
+\eqref{eq:cut}.
+
+\paragraph{Two conventions.} A \emph{coarse factor} is a quantity at
+most $\exp(Ck^{11}u_*^3)$; coarse factors are $n^{o(1)}$, and a fixed
+power of a coarse factor is again one. An error is \emph{negligible} if
+it is at most $n^{-c+o(1)}$ for a fixed $c>0$ that may change from line
+to line. A negligible error multiplied by a coarse factor stays
+negligible. Negative powers of $k$, of $T_*$ or of $\log k$ are never
+called negligible.
+
+\subsection{The three-leg weak test}
+
+Fix $x$ in degrees $2$ through $d_*$ with $\|x\|+\|\Pi_W\K^*x\|\le1$.
+Since $\K=-nL$, this gives $\|\Pi_iL^*x\|\le1/n$ for every degree $i$
+of $W$. Write $x_j$ for the top coefficient of $\Pi_jx$. For three
+marked slots $I$ of a degree-$j$ tensor, each read by a position or
+momentum column at the sites $i,i+d_1,i+d_2$ (offsets arbitrary,
+transversely periodic, zero outside the slab), stack the result over $i$
+and the remaining legs. Let $d_j(x)$ be the largest norm of such a
+reading of $x_j$, over all choices of slots, components and offsets.
+
+For marked legs $a<b$ let $\mathsf D_{ab}$ be as in
+Lemma~\ref{le:graded} and put
+\[
+ \mathsf B_j=\mathsf C_j+\eps\mathsf P_j,\qquad
+ \mathsf P_j=3\sum_{a<b}\mathsf D_{ab}\big((C^T)_a+(C^T)_b\big),\qquad
+ V_j(t)=e^{t\mathsf B_j}.
+\]
+This keeps the same-degree first-order action of the true generator
+(Lemma~\ref{le:graded}).
+
+\begin{lemma}[S43, Section 2]\label{le:gr-V}
+There are $c,C>0$ such that $\|V_l(t)\|+\|V_l(t)^*\|\le C$ for
+$0\le l\le j$ and $0\le t\le h$, whenever $\eps(j+1)^2\le c$ and
+$\eps^2h(j+1)^6\le c$.
+\end{lemma}
+
+\begin{proof}
+Let $M=I-3\eps\sum_{a<b}\mathsf D_{ab}$. Each reading has operator norm
+at most one, since a row tensor product is a restriction of a tensor
+product, so $I/2\le M\le2I$ under the first condition. Expanding
+$M\mathsf B_j$, the products of two first-order terms have norm at most
+$C\eps^2(j+1)^4$. The real part of the zero- and first-order terms is
+\[
+ -\sum_l\Gamma_{p,l}\Big(I-3\eps\sum_{a<b,\ l\notin\{a,b\}}
+ \mathsf D_{ab}\Big)\le0 ,
+\]
+since the real part of $C^T$ is minus the face momentum projection
+$\Gamma_p$ and the bracket commutes with it on leg $l$. Hence the
+$M$-energy grows at most by the factor $\exp(C\eps^2(j+1)^4t)$, which
+is bounded for $t\le h$. The adjoint is treated in the same way.
+\end{proof}
+
+Let $V^{(I)}(t)=U_I(t)^{\otimes3}\otimes V_{j-3}(t)$, where only the
+three marked legs are free, and let $D_I$ be a three-leg reading as
+above. Let $E_J$ insert equal-site physical columns into the slots $J$
+($|J|=2$ or $3$) and sum over the site. Put $\varrho(t)=(1+t)^{-14/13}$.
+
+\begin{lemma}[S43, (584)--(587)]\label{le:gr-read}
+For $h$ as in Lemma~\ref{le:gr-V} and $h\le n$:
+\begin{enumerate}
+\item $\int_0^n\|D_IU(t)^{\otimes3}f\|^2dt\le C\|f\|^2$, and the same
+for the adjoint propagation;
+\item if $I\cap J\ne\varnothing$ then $\|D_IV^{(I)}(t)E_J\|\le
+C\varrho(t)$;
+\item $\int_0^h(\|D_IV_j(t)f\|^2+\|D_IV_j(t)^*f\|^2)\,dt\le C\|f\|^2$;
+\item if $|J|=3$ and $I\cap J=\varnothing$ then
+$\int_0^h|\ip{g}{D_IV^{(I)}(t)E_Jf}|\,dt\le C\|f\|\|g\|$, also with any
+time weight of modulus at most one.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{le:decay} and Corollary~\ref{co:mixed}, every entry of
+$U(t)$ or $U(t)^*$ between two physical columns is at most
+$C\varrho(t)$, and the matrices are uniformly bounded. (i) is the dual
+form of Lemma~\ref{le:threeleg}(ii): put the three linear quantities on
+three independent stationary harmonic paths; the two-time kernel of the
+reading is the entrywise product of three such matrices, whose absolute
+row and column sums are at most $C\varrho(|t-u|)$ (one maximal entry,
+two square sums). Schur's test in time and projection to the initial
+state give (i); the adjoint follows by reversing the momenta. Extra
+Hilbert labels on which everything acts as the identity are allowed.
+
+(ii) Factor out the propagation of the unread legs. Let $r=|I\cap J|$,
+$l$ the input and $i$ the output site; the overlapping legs give $r$
+entries $m_{il}(t)$. If both $I$ and $J$ have legs outside the overlap,
+read the non-overlapping $I$-legs, stack by $(i,l)$, multiply by one
+maximal entry and synthesize the non-overlapping $J$-legs at $l$; both
+the analysis and the synthesis operators are bounded. If only $I$ has
+such legs then $r=2$; stack by $(i,l)$ and sum over $l$, each row
+product having norm at most $C\varrho(t)$. If neither has, the kernel is
+an entrywise product of three entries and (i) applies.
+
+(iii) Write Duhamel's formula relative to $V^{(I)}$. The difference of
+generators contains only pairs meeting $I$, at most $C(j+1)$ terms with
+a factor $\eps$; by (ii) and Lemma~\ref{le:gr-V} its reading is at most
+$C\eps(j+1)\|\varrho\|_{L^1}\|f\|$ at every time. Square, integrate up
+to $h$ and use $\eps^2h(j+1)^6\le c$. The adjoint is expanded in the
+same order.
+
+(iv) Write the operator as $A(t)\otimes B(t)$ with
+$A(t)=D_IU_I(t)^{\otimes3}$ and $B(t)=V_{j-3}(t)E_J$. Put $A(t)$ on the
+input and $B(t)^*$ on the test side and pair in the common space of
+reading labels and unread legs. The first is square integrable by (i),
+the second by the adjoint form of (iii), and Cauchy--Schwarz in time
+gives the bound. Neither the initial nor the test tensor needs to be a
+product. Only the time integral of the pairing is bounded, not that of
+the operator norm.
+\end{proof}
+
+\begin{lemma}[S43, (588)--(590); S44, (616)--(617)]\label{le:gr-weak}
+For even $4\le j\le4k+12$,
+\begin{equation}\label{eq:gr-weak}
+ d_j(x)\le n^{-1/2}e^{C(k+1)^5},\qquad
+ |\ip{x}{O_j\mathsf C_jY}|\le n^{-1/2}e^{C(k+1)^5}\|Y\|_j
+\end{equation}
+for every tensor $Y$ of degree $j$. The same holds for $\Theta x$.
+\end{lemma}
+
+\begin{proof}
+Let $E_i=\exp(C_0(i+3)^4)$ bound the Gram, inverse Gram and action
+constants of Lemmas~\ref{le:graded} and~\ref{le:budget} at degree $i$;
+the smallness condition $\eps E_{d_*+3}=o(1)$ holds because $d_*=O(k)$
+and $k^4=o(L_n)$. In degree $i$ of $W$, Lemma~\ref{le:graded} and
+$\|\Pi_iL^*x\|\le1/n$ give
+\[
+ \mathsf B_ix_i=-\eps\mathsf R_{i-2}x_{i-2}+F_i,\qquad
+ \|F_i\|_i\le E_i\big(n^{-1}+\eps\,d_{i+2}(x)\big)
+\]
+for the adjoint equation, after applying $\Theta$, which preserves the
+degrees and the three-leg readings and satisfies
+$L^*\Theta=\Theta L$. Here the descent reads three equal-site
+position legs of $x_{i+2}$; its remainder after the true Gram
+correction is $O(E_i\eps^2)$ on a general input. For $i=4$ the full
+quadratic term enters.
+
+For a marked $I$ let $\mathsf B^{(I)}$ be the generator of $V^{(I)}$
+and, for admissible $h\le n$,
+\[
+ x_i=h^{-1}\int_0^hV^{(I)}(t)x_i\,dt
+ -\int_0^h(1-t/h)V^{(I)}(t)\mathsf B^{(I)}x_i\,dt .
+\]
+Replace $\mathsf B^{(I)}x_i$ by the equation above minus the
+same-degree pairs meeting $I$, and read with $D_I$. The first term
+costs $Ch^{-1/2}$ by Lemma~\ref{le:gr-read}(i), the $F_i$ term
+$C\sqrt h\,\|F_i\|_i$, the same-degree pairs are integrated with (ii),
+and the rise with (ii) or (iv) according as $I$ meets its three new legs
+or not. Hence
+\[
+ d_i(x)\le E_i\big[h^{-1/2}+\eps+\sqrt h/n+\eps\sqrt h\,d_{i+2}(x)\big].
+\]
+Given the starting degree $j$, use at degree $i=j+2h'$ the parameters
+$A_i=C_1(k+1)^5(11/10)^{h'}$ and $h=ne^{-2A_i}$, up to the last index
+with $A_i\le L_n/4$. This takes at most $20\log(2+L_n)$ steps, so all
+degrees stay inside $W$ by the definition of $d_*$. For $C_1$ large,
+$A_i$ absorbs $\log E_i$ and the fixed constants, and
+\[
+ d_i(x)\le n^{-1/2}e^{2A_i}+e^{-A_i/2}d_{i+2}(x).
+\]
+Iterating, the $i$-th term has exponent $2A_i-\frac12\sum_{j\le
+l<i}A_l$, and the sum is at most $\exp(C(k+1)^5)$. The final reading
+is bounded by the norm of the last solution, and the product in front
+of it is at most $n^{-1}$ because the last $A_i$ exceeds $L_n/4.4$
+while $A_j=o(L_n)$. This proves the first bound.
+
+For the second replace $O_j\mathsf C_j$ by $LO_j$. The neighbouring
+degrees are in $W$ and are controlled by Lemma~\ref{le:graded} and the
+first bound, and the three-leg reading may be taken with the true Gram
+at the cost allowed by Lemma~\ref{le:graded}.
+\end{proof}
+
+\subsection{Commuting one-leg insertions}
+
+Let $d_s^T(k)$ be the symbol $d_s$ of \eqref{eq:dr-dleg} with the time
+integral cut at $T$, and $D_T$ the corresponding polarization-diagonal
+multiplier. It is bounded uniformly in $T$, even in each axis, and
+$d_{-s}^T=\overline{d_s^T}$.
+
+\begin{lemma}[S56, (1023)]\label{le:gr-fourier}
+There are real coefficients $a_{\nu z}$, real times $\tau_\nu$ and
+transverse shifts $z\in\mathbb Z^2$ with
+\[
+ \sup_{s,k}\Big|d_s^T(k)-\sum_{\nu,z}a_{\nu z}e^{i\tau_\nu s\Omega(k)}
+ e^{iz\cdot k_\perp}\Big|\le T^{-2},\qquad
+ \#\{(\nu,z)\}+\sum|a_{\nu z}|+\max(|\tau_\nu|+|z|)\le T^{C_0}.
+\]
+The family may be taken invariant under the reflections of $z$.
+\end{lemma}
+
+\begin{proof}
+Every first derivative in $k$ of the truncated integrand is at most
+$C(1+T)^C$: differentiating the oscillating phase adds one factor of
+time. On $1\le|\xi|\le\sqrt{13}$ write the first wave number as
+\[
+ \arccos\Big(\mathrm{clip}_{[-1,1]}\big((7-2\cos k_2-2\cos k_3-\xi^2)/2
+ \big)\Big)
+\]
+and put $s=\mathrm{sign}\,\xi$. This expresses $d_s^T$ as a
+$\frac12$-H\"older function of $(\xi,k_\perp)$ with constant at most
+$C(1+T)^C$, including the points where the normal group velocity
+vanishes. Extend it constantly from the nearest endpoint on each side,
+multiply by a fixed even cutoff vanishing near zero and near the seam of
+a period-$16$ box, and take product Fej\'er means of order $N$ in the
+three variables. The half-moment of the Fej\'er kernel gives the uniform
+error $C(1+T)^CN^{-1/2}$; take $N$ a large fixed power of $T$. The
+coefficients are bounded by the supremum of the function; reflection and
+conjugation symmetry make them real, and the times are $2\pi\nu/16$.
+\end{proof}
+
+Let $H=T^{C_0}\ge\max|\tau_\nu|$ and let $S_z$ be the transverse
+translation. Define
+\begin{equation}\label{eq:gr-P}
+ \mathcal P_j=\sum_{i=1}^j\sum_{\nu,z}a_{\nu z}
+ \big(S_zU(H+\tau_\nu)\big)_i\prod_{l\ne i}U(H)_l .
+\end{equation}
+All times are nonnegative. Transverse translations commute with the
+open-slab drift, so $\mathcal P_j$ commutes exactly with $\mathsf C_j$
+and preserves the permutation symmetry and the reflections. Each term
+shifts one leg, but every leg has evolved for the common time $H$;
+Lemma~\ref{le:gr-shift} below removes this common time where it is
+used.
+
+For a matrix $A$ put $\|A\|_{\rm off}=\sum_z\sup_x|A_{x,x+z}|$, with
+both components, zero outside the slab and the shortest periodic
+representative. It bounds the absolute row and column sums and allows
+one to fix the offset first and use square sums afterwards.
+
+\begin{lemma}[S56, (1025)]\label{le:gr-cost}
+For $0\le t\le2H$, $\|U(t)\|_{\rm off}\le C(1+H)^C$, and the same holds
+for bare periodic propagation in both time directions. Consequently,
+expanding \eqref{eq:gr-P} into products of one-leg factors and summing
+all offsets absolutely costs at most $\exp(C(j+1)\log(2+T))$.
+\end{lemma}
+
+\begin{proof}
+The entries are at most one, and the exponential locality of the
+one-leg propagation gives $|U(t)_{x,x+z}|\le Ce^{Ct-c|z|}$. Sum
+separately inside and outside distance $C'(1+t)$. The exponential bound
+is only used outside the propagation distance; $e^{CH}$ is never
+treated as an affordable constant.
+\end{proof}
+
+\subsection{Face layers and the removal of the common time}
+
+In this subsection $Z$ is a tensor of degree $j\le d_*$ with
+\begin{equation}\label{eq:gr-coarse-in}
+ \|Z\|+\sqrt n\,\|\mathsf C_jZ\|\le\text{coarse factor}.
+\end{equation}
+Lemma~\ref{le:gr-coarse} below establishes this for the tensors of the
+recursion without using the present subsection.
+
+\begin{lemma}[S56, (1027)--(1028)]\label{le:gr-layer}
+For a marked leg $i$ and a normal layer $l$ let $E_{i,l}$ keep only
+that layer on leg $i$, all transverse coordinates and all other legs.
+Then
+\[
+ \sum_i\|(\Gamma_p)_iZ\|^2\le n^{-1/2+o(1)},\qquad
+ \|\mathsf C_j^0Z\|+\|\mathsf C_j^*Z\|\le n^{-1/4+o(1)},\qquad
+ \sup_{i,l}\|E_{i,l}Z\|\le n^{-1/32+o(1)} ,
+\]
+where $\mathsf C_j^0$ is the sum of the free-end bare harmonic
+generators without friction.
+\end{lemma}
+
+\begin{proof}
+The first bound is $-\Re\ip{Z}{\mathsf C_jZ}$. The skew parts of the
+open and free-end one-leg generators differ by $C\eps$, by the shift of
+the self-consistent stiffness and the operator Lipschitz bound of the
+square root on a positive spectral interval; with the friction this
+gives the second bound. Decompose $\mathsf C_j^0$ into free-end
+cosines, transverse Fourier modes and polarizations. The part where the
+total signed frequency exceeds $n^{-1/8}$ in absolute value has norm at
+most $n^{-1/8+o(1)}$. Fix all spectral indices of the other legs and the
+transverse wave number and sign of leg $i$. The remaining normal angles
+$\pi h/(n+1)$ then lie in an interval of length $Cn^{-1/8}$, so there
+are at most $C(1+n^{1-1/16})$ of them, and each normalized cosine is at
+most $\sqrt{2/(n+1)}$ on the given layer. Cauchy--Schwarz over these
+normal indices and orthogonality in the unrestricted ones give the
+third bound. No independence of the leg frequencies and no many-body
+gap is used.
+\end{proof}
+
+Thus any number of layers that is a fixed power of $T_*$ can be removed
+at a cost that is a negative power of the thickness. Let $J$ be the
+bare periodic one-leg generator, with spectrum $is\Omega(k)$, and
+$\mathsf J_j=J_{[j]}$.
+
+\begin{lemma}[S56, (1029)--(1030)]\label{le:gr-shift}
+For $Z$ as in \eqref{eq:gr-coarse-in} and $T\le T_*$,
+\[
+ \|(\mathsf C_j-\mathsf J_j)Z\|+\|\mathsf J_jZ\|\le n^{-1/32+o(1)},
+ \qquad
+ \|\mathcal P_jZ-(D_T)_{[j]}Z\|\le jT^{-2}\|Z\|+n^{-1/32+o(1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Replace the open-slab self-consistent stiffness by the bare one, keeping
+the friction; the generators differ by $O(\eps)$ and the propagations,
+which are contractions, by $Ct\eps$ by Duhamel. Between the bare open
+slab and the periodic lattice only the cut bonds, the free-end diagonal
+and the friction differ, all at the faces. The difference of the
+positive and negative square roots of the stiffness has a kernel
+decaying exponentially in the sum of the depths and transversely: use a
+fixed contour on a common positive spectral interval, where the
+difference of resolvents inserts the stiffness difference at the face,
+and conjugate the resolvent kernels by a small exponential weight. These
+differences acting on $Z$ are paid by Lemma~\ref{le:gr-layer}, which
+gives the first bound.
+
+For the second, replace \eqref{eq:gr-P} factor by factor by periodic
+propagation. For $t\le2H$ use Duhamel for the cut bonds. On input
+columns farther than $C_1(H+L_n^2)$ from the faces the exponential
+propagation bounds give an operator difference $O(e^{-cL_n^2})$ for
+$C_1$ large; the remaining columns are summed with
+Lemma~\ref{le:gr-layer} and the contractivity of both propagations. The
+other factors are contractions commuting with the layer projection.
+The time costs of $j$, of the coefficient sum, of the band width, of $H$
+and of the self-consistent difference are $n^{o(1)}$. On the periodic
+lattice \eqref{eq:gr-P} equals $e^{H\mathsf J_j}$ times the
+factor-by-factor sum of the expansion of Lemma~\ref{le:gr-fourier},
+whose norm is at most $Cj$. Unitarity and the first bound give
+$\|(e^{H\mathsf J_j}-I)Z\|\le H\|\mathsf J_jZ\|$, which is paid. The
+error of Lemma~\ref{le:gr-fourier} multiplies the actual norm $\|Z\|$.
+Delaying only the marked factor would not work: a single-leg frequency
+is not small.
+\end{proof}
+
+\begin{lemma}[S56, Section 3.2]\label{le:gr-loc}
+Let $B_{\rm loc}=6K_q-T_{\rm ret}$ with $T_{\rm ret}$ as in
+Lemma~\ref{le:fixed-level}, both cut at $T\le T_*$. For $Z$ as in
+\eqref{eq:gr-coarse-in}, every degree-$j$ test $x$ as above and
+$\Lambda=\lambda$ the loss multiplier of Lemma~\ref{le:lambda},
+\begin{align*}
+ \|\mathcal P_jZ\|&\le Cj\|Z\|+\text{negligible},\\
+ |\ip{x}{O_j(\mathcal P_j-B_{\rm loc})_{[j]}Z}|
+ &\le CjT^{-1/6}\|Z\|+\text{negligible},\\
+ \big|b_0\Re\ip{Z}{(T_{\rm ret})_{[j]}Z}-b_0\ip{Z}{\Lambda_{[j]}Z}\big|
+ &\le CjT^{-1/6}\|Z\|^2+\text{negligible},\\
+ \big|b_0\Re\ip{Z}{\mathcal P_jZ}+b_0\ip{Z}{\Lambda_{[j]}Z}\big|
+ &\le CjT^{-1/6}\|Z\|^2+\text{negligible}.
+\end{align*}
+The relative errors multiply the actual norm of $Z$, not a coarse
+factor. By Lemma~\ref{le:lambda} there are $0<c<C$ with
+$cj\|Z\|^2\le\ip{Z}{\Lambda_{[j]}Z}\le Cj\|Z\|^2$.
+\end{lemma}
+
+\begin{proof}
+The first line is Lemma~\ref{le:gr-shift} with the boundedness of $D_T$.
+For the others, cut $T_{\rm ret}$ and the infinite-lattice symbol at
+$T$; the tails are at most $CT^{-1/6}$ in one-leg operator norm by the
+integrable maximal entry and two row and column square sums
+(Lemma~\ref{le:decay}). After the cut, the mass difference costs
+$C(1+T)^C\eps$; entrywise products are compressions of tensor products
+along the diagonal, so this bound also applies to the cubes. The cut
+bonds are treated as in Lemma~\ref{le:gr-shift}: far columns by the
+exponential estimate, near columns by bounded entries and polynomial
+row costs within the propagation distance. Since the longest time is
+$T$, mixing different periodic images costs $O(e^{CT-cn})$. Hence the
+cut open-slab operators and the sampled infinite-lattice ones differ on
+$Z$ by $n^{-1/32+o(1)}$.
+
+The polarization-diagonal part of the cut symbol is $D_T$. For the
+off-diagonal part write, as in Lemma~\ref{le:offdiag-leg}, $[J,H_i']$ on
+leg $i$, with divisor $\pm2i\Omega$; $H_i'$ is uniformly bounded with a
+negligible tail beyond distance $C(T+L_n^2)$. Replace the commutator by
+$[\mathsf C_j,(H'_i)]$ at the cost above; the pairing then vanishes up
+to negligible errors by Lemma~\ref{le:gr-weak}, \eqref{eq:gr-coarse-in}
+or Lemma~\ref{le:gr-layer}. If the tensor is not symmetric, project to
+symmetric tensors first; the projection commutes with the sum over legs
+and does not increase norms. The equal-time term $6K_q$ is purely
+imaginary on the polarization diagonal and the real part of the
+truncated return is $\lambda$ up to $CT^{-1/6}$, which gives the last
+two lines. The bounds for $\Lambda$ are Lemma~\ref{le:lambda}.
+\end{proof}
+
+\subsection{The recursion and the coarse bound}
+
+With $\chi$, $s_i$, $j_i$ and $m$ as in
+Appendix~\ref{app:construction}, let $Z_{i,l}$, $0\le i\le m$,
+$0\le l\le P_*$, solve the recursion displayed there, with
+$\mathcal P_j$ from \eqref{eq:gr-P} at $T=T_*$ and $H=T_*^{C_0}$, and put
+$Z_i=\sum_lZ_{i,l}$.
+
+\begin{lemma}[S44, (620)--(621); S56, (1031); S99, (2462)]
+\label{le:gr-coarse}
+Each $Z_{i,l}$ and each $Z_i$ satisfies \eqref{eq:gr-coarse-in}, and so
+do their time derivatives. Within a time interval of length $t$ spent at
+level $i$, $l'$ insertions give exactly
+\[
+ e^{-s_it/n}\,U(t)^{\otimes j_i}\,\frac{(\eps^2t)^{l'}}{l'!}\,
+ \mathcal P_{j_i}^{l'} .
+\]
+\end{lemma}
+
+\begin{proof}
+The displayed formula holds because $\mathcal P_j$ commutes with
+$\mathsf C_j$. Expanding by Lemma~\ref{le:gr-cost}, each term is a
+product of one-leg factors commuting with the propagation of that
+interval, so it can be placed after it, and after an additional common
+harmonic time $h$ also after $t+h$. Thus the time-square estimate of
+Lemma~\ref{le:threeleg}(ii) for the three new legs acts on the same
+duration, and the offsets of any two-leg reading (Lemma~\ref{le:twoleg})
+are summed at the end with Lemma~\ref{le:gr-cost}. Insertions are never
+moved across a rise. The scalar $(\eps^2t)^{l'}/l'!$ enters the time
+input of Lemma~\ref{le:threeleg}.
+
+The open-slab propagation up to time $(2B_*+2)n$ costs $e^{C(1+B_*)}$:
+in the reflection expansion of Lemma~\ref{le:decay} take
+$\lceil C(1+B_*)\rceil$ round trips and the end potential cut at
+$C\log n$; each reflection factor and its fixed derivatives are
+bounded. Now count. The logarithm of the product of all costs, even if
+paid once more for every level, is at most
+\[
+ C(m+2)\big[(m+2)^7(1+B_*)+\log s_m
+ +(P_*+1)(d_*+1)\{ku_*+\log(2+B_*+m+P_*)\}\big]
+ \le Ck^{11}u_*^3 .
+\]
+The first term contains all choices of rises, the time-square
+estimates and the reflections; the second the time derivatives and the
+penalty at the last level; the third the choice of leg, the absolute
+offset sums of Lemma~\ref{le:gr-cost} with $\log T_*=ku_*$, and the
+allocation of the insertions between levels. It is multiplied by the
+$d_*+1$ legs that one insertion may involve; the total number of
+insertions is never raised to a power per level. The Gram constants
+$e^{C(j+3)^4}$ of Lemma~\ref{le:budget}, permutations and fixed
+derivatives are within the budget since $d_*=O(k)$. Applying
+$\mathsf C_j$ and dividing the recursion by $n$ gives the bound on
+$\sqrt n\|\mathsf C_jZ\|$, with the time derivative falling on $\chi$.
+Lemma~\ref{le:gr-shift} is not used here.
+\end{proof}
+
+The degree-by-degree identities of the true generator on these tensors
+are now those of Proposition~\ref{pr:retained} and
+Lemma~\ref{le:fixed-level}, with errors measured by the two conventions
+above. We record the form used below.
+
+\begin{lemma}[S44, (622)--(624)]\label{le:gr-identities}
+Let $\mathsf L_{i,j}$ be the coefficient blocks of $L$ in the true
+orthogonal realization and $\mathsf D^\downarrow=-\mathsf R^*$ in the
+factorial inner product. Up to errors that are negligible after
+multiplication by the coarse factors,
+\begin{align*}
+ n\mathsf L_{2,4}Z_{0,l}&=-\mathbf1_{l=0}\,b_0\chi D_nF,\\
+ n\eps\mathsf D^\downarrow Z_{i,l}
+ &=-b_0(T_{\rm ret})_{[j_{i-1}]}Z_{i-1,l}\qquad(i>0),\\
+ n(\mathsf L_{j-2,j}-\eps\mathsf D^\downarrow)Z&=0,\\
+ n(\mathsf L_{jj}-\mathsf C_j)Z&=n\eps\mathsf P_jZ+6b_0(K_q)_{[j]}Z,
+ \qquad n\eps\,\ip{x}{O_j\mathsf P_jZ}=0,\\
+ n\eps\,\ip{Z_{0,l}}{\mathsf R_2F}&=\mathbf1_{l=0}\,b_0\chi\ip{D_nF}{F},
+\end{align*}
+where $D_n$ is the quadratic operator of Lemma~\ref{le:return-positive}
+and $\mathsf P_j$ the two-leg action of Lemma~\ref{le:graded}.
+\end{lemma}
+
+\begin{proof}
+Each two-leg reading at any offset, after an additional harmonic time
+$h$, costs $\sqrt n$ times a coarse factor times
+$(1+h)^{-1/20}+n^{-1/20}$. With a new leg this is the integrable
+maximal entry of Lemma~\ref{le:gr-read} with an unread new leg kept as
+label; with two old legs it is the time-square average of
+Lemma~\ref{le:threeleg} over the previous level, which costs
+$[n^{-1}\int_0^{B_*n}(1+t+h)^{-1/10}dt]^{1/2}\le C\sqrt{1+B_*}\,n^{-1/20}$.
+
+At each outermost reading cut at $U_*=n^{1/10000}$. Beyond $U_*$ the
+cost above, multiplied by $\sqrt n$, is negligible when a new leg is
+read, and the time average covers two old legs. Below $U_*$, a term
+with $l'\ge1$ insertions in the current interval gains $U_*/n$; removing
+the scalar damping costs $s_mU_*/n$ and removing the time shift of the
+previous level costs $U_*/n$ times the coarse bound on the derivative.
+In this short interval the read one-leg matrices may be restricted to
+distance $n^{2/10000}$ at cost $e^{C(1+t)-cn^{2/10000}}$. When one new
+and one old leg are read and $i>0$, reading the rise leg and the old leg
+at the previous level gains $n^{-1/2}$ (Lemma~\ref{le:twoleg}). When a
+same-degree first-order term reads and returns two position legs, at
+least one remaining new leg sits at a fixed offset from the same base
+point, and Lemma~\ref{le:gr-weak} pays $n^{-1/2}$ times a coarse factor.
+Fixing the base point, at most twenty relative offsets of size
+$O(n^{2/10000})$ are enumerated, so these losses are at most
+$U_*n^{60\cdot2/10000}$ times a coarse factor, which the gains absorb.
+
+For the static parts, the separated inputs in the proofs of
+Lemmas~\ref{le:second-order} and~\ref{le:newest} are paid by the
+two-leg readings above, summed over all relative offsets with the
+cross-slot absolute bounds of Lemmas~\ref{le:cross-slot}
+and~\ref{le:budget}; this gives the third and fourth lines, with the
+remaining equal-time term from $-D_{\rm stat}C^T=6K_q+O(\eps)$. The
+first descent keeps both complete pairings, as in
+Lemma~\ref{le:four-leg}, after the insertions and time shift are removed
+as above; this gives the first and last lines with
+$\|D_n\|\le C$ (Lemma~\ref{le:return-positive}). For $i>0$, a descent
+containing an old leg is read first through that pair; a descent of
+three new legs has symmetry factor six and gives $T_{\rm ret}$, where
+the other legs' propagation is replaced at cost $(1+t)n^{-1/4}$ times a
+coarse factor for $t\le U_*$ and the kernel is completed from $U_*$ to
+$n$ at cost $U_*^{-c}$. The factors $n\eps$ and $\eps$ of the rise
+combine to $b_0$.
+\end{proof}
+
+\subsection{Removing the last insertion}
+
+\begin{lemma}[S44, (627)--(630); S56, (1032)--(1033)]
+\label{le:gr-sum}
+Let $Y=\sum_{i,l}4^l\|Z_{i,l}\|^2$. Then
+\[
+ \sup_{r\le B_*}Y(r)\le e^{C(1+B_*)(m+1)},\qquad
+ \sup_i\|b_0\mathcal P_{j_i}Z_{i,P_*}\|\le e^{-cP_*}.
+\]
+Write $\eta_*$ for additive errors at most $Ce^{-cP_*}$ ($c$ may
+decrease). With $N_i=\|Z_i\|^2$ and $A_i=b_0\ip{Z_i}{\Lambda_{[j_i]}
+Z_i}$, and $\delta_1=CT_*^{-1/6}$,
+\[
+ \tfrac12N_i'+s_iN_i+(1-\delta_1)A_i\le(1+\delta_1)A_{i-1}
+ +C\mathbf1_{i=0}\chi^2+\eta_*,\qquad A_{-1}=0,
+\]
+and consequently
+\[
+ \sup_{r\le B_*}\sum_iN_i(r)+\sum_is_i\int_0^{B_*}N_i\,dr\le CB_*,
+ \qquad\int_0^{B_*}N_m\,dr\le CB_*e^{-k^8}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take the real energy of each $Z_{i,l}$. The input work at the first
+level is controlled by the last line of Lemma~\ref{le:gr-identities}.
+At higher levels the rise and the descent are coefficient adjoints, and
+Lemma~\ref{le:gr-identities} gives
+\[
+ n\eps\Re\ip{Z_{i,l}}{\mathsf R_{j_{i-1}}Z_{i-1,l}}
+ =b_0\Re\ip{Z_{i-1,l}}{(T_{\rm ret})_{[j_{i-1}]}Z_{i-1,l}}
+\]
+up to negligible errors: in the last interval only the allocation
+without insertions gives the main term, so the previous level carries
+the same $l$. Weighting by $4^l$, the work entering from $l-1$ is
+bounded by the first line of Lemma~\ref{le:gr-loc} and costs the factor
+$4^l/4^{l-1}=4$; the rest is controlled by
+Lemma~\ref{le:gr-loc} and the dissipation of $\mathsf C_j$. Hence
+$Y'\le C(1+(m+1)Y)$, which gives the first bound. Negligible errors
+multiplied by $4^{P_*}$ stay negligible since $P_*$ is a coarse
+exponent. The second bound then follows from the first line of
+Lemma~\ref{le:gr-loc}: the norm of $Z_{i,P_*}$ is at most
+$2^{-P_*}\sqrt{\sup Y}$ and $P_*/(k(m+1))\to\infty$. From here on
+the last insertion is paired only with summed tensors and is never
+multiplied by the coarse bound.
+
+For the summed tensors, the identity above holds with $Z_i$ in place of
+$Z_{i,l}$ and contains all cross terms between different insertion
+numbers. The work of the insertions at level $i$ is
+$-A_i$ up to $\delta_1j_iN_i$ by the last line of Lemma~\ref{le:gr-loc},
+and the descent from level $i+1$ is $A_i$ up to the same error by the
+third line. Both coefficients tend to one because they come from the
+same loss multiplier; a plain product of norms would lose a factor
+growing exponentially with the number of levels. Since
+$A_i\ge cj_iN_i$, the error $\delta_1j_iN_i$ is absorbed in
+$\delta_1A_i$ after increasing $C$. Summing with weights
+$[(1-\delta_1)/(1+\delta_1)]^i\in[\frac12,1]$ (as $m\delta_1\to0$) and
+integrating in time gives the last display, with $s_m\ge e^{k^8}$ for
+the final level.
+\end{proof}

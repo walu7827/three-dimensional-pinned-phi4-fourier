@@ -1,0 +1,435 @@
+\section{The directional weight}\label{app:directional}
+
+This appendix proves the energy estimate with exponential decay in the
+degree that the reading back in Appendix~\ref{app:construction} needs.
+It gives English proofs of the face estimates (S45, (648)--(653)), of the
+realization of a one-leg directional weight and its transport
+derivative (S45, (654)--(656); S46, (684)--(687)), of the weighted
+three-leg return and its accessibility (S45, (657), (664); S46,
+(688)--(691)), of the strict inequality (S46, (692)--(693)) and of the
+product energy (S46, (694)--(697); S56, Section 4.2, (1034)--(1035)). We
+continue with the notation and the two conventions of
+Appendix~\ref{app:growing}; $\eta_*$ is the additive error of
+Lemma~\ref{le:gr-sum}, which may be multiplied by $C^{d_*}$, $s_m$ or
+$e^{Ck^8}$ after decreasing its constant.
+
+Summing the recursion over $l$ gives
+\begin{equation}\label{eq:dir-sum}
+ Z_i'=n\mathsf C_{j_i}Z_i-s_iZ_i+b_0\mathcal P_{j_i}Z_i+I_i+e_i,
+ \quad I_0=n\eps\chi\,\mathsf R_2O_2^{-1}F,\quad
+ I_i=n\eps\mathsf R_{j_{i-1}}Z_{i-1},
+\end{equation}
+with $\|e_i\|\le\eta_*$ by Lemma~\ref{le:gr-sum}. Let $B_1=C^T$ be the
+one-leg generator, so $B_1+B_1^*=-2\Gamma$ with $\Gamma$ the projection
+onto the face momenta, and put $\mathfrak d_j(Z)=\ip{Z}{\Gamma_{[j]}Z}$.
+On a marked leg we also use the coordinates
+$(m_1,p)=(K_H^{1/2}z,p)$, in which $B_1(m_1,p)=(-K_Hp,m_1-\Gamma p)$;
+$K_H$ is the open-slab self-consistent stiffness.
+
+\subsection{Face costs}
+
+Let $E_d$ restrict to layers within distance $d$ of a face and
+$D_\kappa$ multiply layer $l$ (counted from the nearest face) by
+$e^{-\kappa l}$.
+
+\begin{lemma}[S45, (650)--(651)]\label{le:dir-face}
+For a marked leg $i$, fixed $a_1,\kappa>0$ and fixed $d$, with constants
+independent of the number of legs,
+\begin{align*}
+ n\|(D_{a_1})_i\mathsf C_{j_i}Z_i\|^2
+ &\le C\mathbf1_{i=0}\chi^2+\eta_*,\\
+ n\|(E_d)_iZ_i\|^2
+ &\le C_dn\mathfrak d_{j_i}(Z_i)+C_d\mathbf1_{i=0}\chi^2+\eta_*,\\
+ n\eps\|(D_\kappa)_iZ_i\|^2
+ &\le C_\kappa\eps n\mathfrak d_{j_i}(Z_i)+\eta_* .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Solve \eqref{eq:dir-sum} for $\mathsf C_jZ_i$. Apart from $I_i$ every
+term is divided by $n$ and costs $n^{-1}$ times a coarse factor. For
+$i=0$ the rise is bounded. For $i>0$, if the marked leg is old use the
+face-band smallness of Lemma~\ref{le:gr-layer} at the previous level;
+if it is new, its position column is exponentially localized at the
+rise site, so double the band and use the same bound on the momentum
+leg read at the previous level. This gives the first line.
+
+For the other two, let $C'$ be the sum of the generators of the other
+legs and $D'=-(C'+C'^*)/2$. On each slab $e^{tC'}\to0$: a purely
+imaginary eigenvalue of one leg has vanishing face momentum, and the
+layer-by-layer recursion from $B_1$ then makes both components vanish;
+tensor products give the rest. The map
+$(\mathcal Vy)(\xi)=(2\pi)^{-1/2}\int_0^\infty e^{-it\xi}(2D')^{1/2}
+e^{tC'}y\,dt$ is an isometry by Plancherel and the real energy, and
+$z_\xi=\mathcal VZ_i$ satisfies, on the marked leg,
+\[
+ (B_1+i\xi)z_\xi=\mathcal V(\mathsf C_jZ_i)(\xi)+g,\qquad
+ g=(2\pi)^{-1/2}(2D')^{1/2}Z_i,\qquad\|g\|^2\le C\mathfrak d_j(Z_i).
+\]
+This avoids paying $\|D'Z_i\|^2$, which would carry a factor of the
+number of legs. For $|\xi|>R$, $R$ large, the resolvent has exponential
+row and column sums at most $C/|\xi|$ by a Neumann series, and
+$\int_R^\infty\xi^{-2}d\xi<\infty$. For $|\xi|\le R$ eliminate $m_1$:
+\[
+ (K_H-\xi^2-i\xi\Gamma)p=i\xi f_p-f_m,\qquad m_1=f_p+(\Gamma-i\xi)p .
+\]
+Solving inward from the face to a fixed depth costs $C_{d,R}$ times the
+face momentum and the right-hand side in the band; integrating in $\xi$
+and using the isometry and the first line gives the second line.
+
+For the exponential weight separate transverse modes. The normal
+diagonal is $a_\perp+3\eps\bar c+v_l$ with
+$a_\perp=7-2\cos k_2-2\cos k_3$ and $\sum_l|v_l|\le C\eps$
+(Lemma~\ref{le:decay}). If $|a_\perp+3\eps\bar c-\xi^2|\le2+\delta$,
+recur from each face to the middle; the $h$-th power of the bare
+recursion matrix is at most $C(1+h)e^{C\sqrt\delta h}\le C_\kappa
+e^{\kappa h/2}$ for $\delta$ small, and a discrete Gronwall argument
+with the summable $v_l$ bounds the $D_\kappa$-weighted norm by the face
+momenta and the full right-hand side. Otherwise the interior matrix is
+at distance at least $\delta/2$ from zero and the face momenta serve as
+Dirichlet data. Integrating over the bounded frequencies gives the third
+line, whose factor $\eps$ absorbs the coarse factor.
+\end{proof}
+
+\subsection{Realization of a directional weight}
+
+In bare periodic energy coordinates use the plane waves $e^{ik\cdot l}$
+and polarizations $e_s$ with $Je_s=is\Omega e_s$; the normal velocity of
+forward coefficient propagation is $v_s(k)=-s\,\partial_1\Omega(k)$. Let
+$x\in[0,1]$ be the normal layer divided by $n$. A \emph{symbol} is a
+real diagonal function
+\begin{equation}\label{eq:dir-symbol}
+ a_s(t,x,k)=\Omega(k)^2E(t,x,k)+s\Omega(k)O(t,x,k),
+\end{equation}
+a finite sum of products of smooth functions of $(t,x)$ with
+trigonometric polynomials in $k$, even for $E$ and odd for $O$, so that
+$a_{-s}(t,x,-k)=a_s(t,x,k)$. Its realization $A_a$ is the bounded
+self-adjoint one-leg matrix with quadratic form
+\[
+ \ip{m_1}{E_nm_1}+\ip{p}{(K_HE_n+E_nK_H)p}/2+2\Re\ip{m_1}{iO_np},
+\]
+with midpoint kernels $E_n,O_n$; its interior principal symbol is $a$.
+We write $[a]_i$ for the symmetric product of the position factors and
+the periodically sampled wave-number factors on leg $i$. On the tensors
+$Z_i$ the two differ by $\eta_*$, because the kernels can be moved past
+position multipliers and the slab changed as in
+Lemma~\ref{le:gr-loc}, at the cost of the face band and of $O(\eps)$.
+
+Two levels of precision are used. (P1) For a fixed finite family of
+continuous symbols, a nonnegative scalar inequality may be used as a
+quadratic form on $Z_i$ with an arbitrary prescribed relative error
+$\zeta\|Z_i\|^2$ and an additive $\eta_*$: approximate each wave-number
+factor uniformly, freeze $x$ on normal blocks of length
+$\lfloor\sqrt n\rfloor$ with a smooth partition of unity, and use the
+Fourier transform for the frozen diagonal symbol. This is uniform in the
+other legs as Hilbert labels, and is used only after the terms growing
+with $j$ have been removed. (P2) For kernels cut at $T_*$ the actual
+operator order is kept; freezing midpoints and commuting fixed smooth
+position multipliers costs $n^{-1}e^{CT_*}$, which is a coarse factor
+over $n$, and off-diagonal polarization terms are removed by the
+commutator argument of Lemma~\ref{le:gr-loc}, also in the presence of a
+fixed diagonal weight on another leg.
+
+\begin{lemma}[S46, (684)--(685)]\label{le:dir-boundary}
+Let $P_l(y)=\Gamma B_1^ly$ and $D_BH=B_1^*H+HB_1$. For each fixed depth
+$d_0$ there are $q$, $C$ with
+$\|E_{d_0}(m_1,p)\|^2\le C\sum_{l\le q}\|P_l(y)\|^2$. For every
+$\delta_b>0$ there are a bounded self-adjoint $H_b$, a sum of finitely
+many quadratic forms in face derivatives, $h_b=q+1$ and $C_b$ such that
+\[
+ C\sum_{l\le q}\|P_l(y)\|^2\le C_b\|P_0(y)\|^2
+ +\delta_b\|P_{h_b}(y)\|^2+\ip{y}{D_BH_by}.
+\]
+\end{lemma}
+
+\begin{proof}
+From $p''=-K_Hp-\Gamma p'$ solve inward layer by layer: the block on
+the same layer is bounded and the coupling to the next layer is one.
+Apply the same recursion to time derivatives and recover $m_1$ from the
+first derivative; $q=2d_0+1$ suffices. For the second inequality, along
+$e^{tB_1}y$,
+$\|P_l\|^2=\frac d{dt}\Re\ip{P_{l-1}}{P_l}-\Re\ip{P_{l-1}}{P_{l+1}}$.
+Pay the cross term by $\frac\delta2\|P_{l+1}\|^2+\frac1{2\delta}
+\|P_{l-1}\|^2$ and absorb half of the latter by induction with precision
+$\delta$; substituting from low to high orders, with arbitrary precision
+at the last step, gives the claim. All face forms use fixed distances
+and are exponentially local in energy coordinates.
+\end{proof}
+
+Given a symbol $b$ on a fixed interval $t\in[0,T_0]$ of remaining time,
+put, with the constants of Lemma~\ref{le:dir-boundary},
+\begin{equation}\label{eq:dir-S}
+ S(t)=I+\tau\big(A_b(t)-H_b+\delta_b(B_1^{h_b})^*B_1^{h_b}\big),\qquad
+ a_s=1+\tau\big(b_s+\delta_b\Omega^{2h_b}\big),
+\end{equation}
+choosing first $h_b$ from the symbol, then $\delta_b$ arbitrarily small,
+then a fixed $\tau>0$ so small that $I/2\le S\le3I/2$ and $\tau C_b\le
+\frac12$. Since $D_B((B_1^{h_b})^*B_1^{h_b})=-2(B_1^{h_b})^*\Gamma
+B_1^{h_b}$, the high face derivatives are absorbed, and $-H_b$ cancels
+the total derivative exactly.
+
+\begin{lemma}[S45, (656); S46, (687)]\label{le:dir-transport}
+With $S_{\ne i}=\prod_{h\ne i}S_h$ and
+$\langle H\rangle_Z=\Re\ip{Z}{HZ}$,
+\[
+ \sum_i\big\langle S_{\ne i}\{nD_BS-\partial_tS\}_i\big\rangle_{Z_i}
+ \le\sum_i\big\langle S_{\ne i}[v_s\partial_xa_s-\partial_ta_s]_i
+ \big\rangle_{Z_i}-n\sum_i\langle S_{\ne i}\Gamma_i\rangle_{Z_i}
+ +\eta_* .
+\]
+\end{lemma}
+
+\begin{proof}
+Differentiate the realization with $B_1$; all matrices have finite
+range. Terms confined to a fixed face band, coming from the cut bonds,
+the free ends and the friction, are bounded above by
+$nC\|E_{d_0}(m_1,p)\|^2$ and paid by Lemma~\ref{le:dir-boundary} and
+\eqref{eq:dir-S}, leaving the term $-n\Gamma$ on each leg; replacing
+$S_{\ne i}$ by $\prod S_h^{1/2}$ on both sides costs only the factor
+$2^{j}$ in the band, and the remaining at least half of the face
+friction pays it. The tail $v_l$ of the self-consistent potential costs
+$C^jn\eps\|(D_\kappa)_iZ\|^2$ per leg, which is at most
+$C^j\eps n\mathfrak d_j(Z)+\eta_*$ by Lemma~\ref{le:dir-face}; since
+$\sum_i\langle S_{\ne i}\Gamma_i\rangle_Z\ge2^{1-j}\mathfrak d_j(Z)$
+and $C^j2^j\eps=o(1)$, this is also absorbed. The fixed-band part of
+Lemma~\ref{le:dir-face} is never used for this tail.
+
+In the interior expand the midpoint coefficients to first order in
+$1/n$; the second-order remainder times $n$ is negligible. The zeroth
+order vanishes identically because at a frozen position the weight
+commutes with the rotation of the constant mass. For the first-order
+term, on the infinite constant-mass lattice the linear part is the
+symmetric product of the layer index $X$ with $\partial_xa$, divided by
+$n$, plus a translation-invariant matrix divided by $n$. The commutator
+of the latter with $J$ vanishes on the polarization diagonal, and
+$[X,is\Omega]=-s\partial_1\Omega$ gives the diagonal value
+$v_s\partial_xa_s$. The remaining off-diagonal terms no longer carry the
+factor $n$ and are removed with precision (P2), carrying $S_{\ne i}$ on
+the other legs, since $\|[\mathsf C_j,S_{\ne i}]Z\|$ is negligible. The
+symbol of $(B_1^{h_b})^*B_1^{h_b}$ is $\Omega^{2h_b}$. Changing the
+whole open-slab operator to the periodic one before multiplying by $n$
+would not be controlled by this argument.
+\end{proof}
+
+\subsection{The weighted return}
+
+For a positive symbol $a$ define the continuous representative of
+\begin{equation}\label{eq:dir-J}
+ \mathcal J(a)_s(t,x,k)=\frac{3\pi}8\sum_{\sigma\in\{\pm1\}^3}\int
+ \frac{\delta_{\rm reg}(\sum_i\sigma_i\Omega_i-s\Omega(k))}
+ {\prod_i\Omega_i^2}\prod_{i=1}^3a_{\sigma_i}(t,x,k_i)\,dk_1dk_2,
+\end{equation}
+$k_3=k-k_1-k_2$, as in Lemma~\ref{le:lambda}. Then $\mathcal
+J(1)=\lambda$; since the measure is nonnegative with mass $\lambda(k)$,
+$\mathcal J$ is Lipschitz with a uniform second-order Taylor remainder
+on uniformly bounded weights. Its first variation at $a=1$ in the
+direction $g$ is
+\[
+ J_g=\frac{3\pi}8\sum_\sigma\int\frac{\delta_{\rm reg}(\cdots)}
+ {\prod\Omega_i^2}\sum_{i=1}^3g_{\sigma_i}(k_i)\,dk_1dk_2,\qquad
+ J_1=3\lambda,
+\]
+and $J_g\ge0$ for $g\ge0$.
+
+\begin{lemma}[S45, (664)]\label{le:dir-access}
+Let $\psi_+\ge0$ be smooth, supported in $v>v_*>0$ and strictly positive
+on an accessible open interval of normal velocities, and
+$\psi_-(v)=\psi_+(-v)$. For any $D$ put
+$g^0_s(x,k)=e^{Dx}\psi_+(v_s(k))+e^{D(1-x)}\psi_-(v_s(k))$. Then
+$J_{g^0}\ge c_0>0$.
+\end{lemma}
+
+\begin{proof}
+Fix $(s,k)$. Choose $p$ whose normal velocity lies in the open interval
+or its reflection with $\nabla\Omega(p)\ne\nabla\Omega(k)$, which the
+open interval and the nonlinearity of the dispersion allow. The new legs
+$(-p,k,p)$ with signs $(-s,s,s)$ are resonant, and after fixing the
+first new leg the gradient in the second is nonzero. Near this point
+the resonant set is a regular sheet on which at least one new leg has
+weight bounded below, uniformly for nearby $k$ and all $x$. A local
+smooth positive cutoff projected to the input wave number has a
+continuous density that is positive at the point; continuity of the
+representative and compactness conclude. This is a reading on the new
+legs; it holds even where the complete four-leg difference vanishes.
+\end{proof}
+
+Write $\mathcal S_j=S^{\otimes j}$ and $N^S_i=\langle\mathcal
+S_{j_i}\rangle_{Z_i}$, with the weights evaluated at the reading time.
+
+\begin{lemma}[S46, (689)--(691)]\label{le:dir-return}
+For every prescribed $\zeta>0$ and $n$ large,
+\begin{align*}
+ b_0\Re\ip{\mathcal S_jZ_i}{\mathcal P_jZ_i}
+ &=-b_0\sum_h\langle S_{\ne h}[\lambda a]_h\rangle_{Z_i}+\mathcal R_i,\\
+ \Re\ip{\mathcal S_{j+2}Z_{i+1}}{I_{i+1}}
+ &=b_0\sum_h\langle S_{\ne h}[\mathcal J(a)]_h\rangle_{Z_i}
+ +\mathcal R_i\qquad(i<m),\\
+ |\mathcal R_i|\le\zeta jN^S_i+\eta_*,&\qquad
+ |\Re\ip{\mathcal S_4Z_0}{I_0}|\le C\chi^2+\eta_*,
+\end{align*}
+with $j=j_i$.
+\end{lemma}
+
+\begin{proof}
+Move the next rise to its coefficient adjoint and, as in the proof of
+Lemma~\ref{le:gr-identities}, keep in the latest interval only the
+pairing of three new legs. Every output leg now carries a factor $S$,
+each with exponential row and column sums bounded by a fixed constant;
+the weights on read slots are expanded in physical rows and summed
+with the offsets, and those on unread legs stay bounded operators at the
+output. All additive errors of Lemma~\ref{le:gr-identities} therefore
+cost at most an extra $C^j$, and an enumeration of three more offsets
+in the short interval costs $Cn^{36/10000}$, compatible with the gain
+$n^{-1/2}$. At the first level all pairings are kept; after inserting
+one output $S$ between physical columns the integrable maximal entry
+$C\varrho(t)$ persists by Lemma~\ref{le:gr-read}, which gives the last
+bound.
+
+For the pairing of three new legs the combinatorial factor is six. After
+moving the propagation of the other legs (Lemma~\ref{le:newest}), with
+$S_{\ne h}$ only multiplying the output, the completed kernel is the
+one-leg matrix $T_{\rm ret}$ in which the entrywise cube is replaced by
+$(a_l^*SU(t')a_p)^3$, with $U(t')^*$ kept on the right. All three
+position kernels change, so a linear variation does not suffice.
+
+Each one-leg comparison is made on $Y_h=S_{\ne h}^{1/2}Z_i$, for which
+$\frac12\|Y_h\|^2\le N^S_i\le\frac32\|Y_h\|^2$. The square root acts on
+the other legs only, so it enlarges the face band of the marked leg by
+at most $C^j$, which is used for additive errors only; errors paid in
+operator norm on the marked leg multiply $\|Y_h\|^2$ directly. In
+particular the weighted kernel from $T_*$ to $n$ costs
+$CT_*^{-1/20}\|Y_h\|^2$, without a factor $C^j$. Below $T_*$ change the
+marked leg to bare periodic propagation and freeze $x$ as in
+Lemma~\ref{le:gr-loc}; the off-diagonal polarization terms cancel in
+the original pairing with $S_{\ne h}$ as in
+Lemma~\ref{le:dir-transport}. The diagonal real part is now the
+half-line integral of a convolution of three weighted amplitudes
+$\sum_\sigma a_\sigma e^{i\sigma t\Omega}/(2\Omega^2)$; the dispersive
+bound gives an integrable tail, and removing the width as in
+Lemma~\ref{le:lambda} gives \eqref{eq:dir-J}. The same treatment of
+$\mathcal P_j$, with the truncated diagonal multiplier commuting with
+$S_h$ up to additive errors, leaves the real part $-\lambda a$, with
+periodic approximation and tail at most $CT_*^{-1/6}\|Y_h\|^2$. The
+fixed scalar symbol inequalities used later are applied on $Y_h$ with
+precision (P1).
+\end{proof}
+
+\subsection{The strict inequality}
+
+Let $0<b_-\le b_0\le b_+$ and $\lambda_+=\max\lambda$.
+
+\begin{lemma}[S46, (692)--(693)]\label{le:dir-strict}
+There are fixed $T_0,\xi_0>0$ and a symbol of the form
+\eqref{eq:dir-S}, piecewise smooth and continuous in $t$, such that
+\[
+ a(0)\ge1+\xi_0,\qquad a(T_0)\le1-\xi_0,\qquad
+ -\partial_ta_s+v_s\partial_xa_s+2b_0\{\mathcal J(a)_s-\lambda a_s\}
+ \le-\xi_0\quad(0<t<T_0).
+\]
+\end{lemma}
+
+\begin{proof}
+With $\psi_\pm$ as in Lemma~\ref{le:dir-access}, let $d_s(x)$ be the
+remaining flight time to the face in the direction of $v_s$:
+$(1-x)/v_s$ for $v_s>0$ and $-x/v_s$ for $v_s<0$. Let $0\le H\le1$ be
+smooth, zero on $(-\infty,0]$ and one on $[1,\infty)$, and put
+\[
+ g_s(t,x,k)=\big(e^{Dx}\psi_+(v_s)+e^{D(1-x)}\psi_-(v_s)\big)
+ H(t-d_s(x)).
+\]
+Since $v_s\partial_xd_s=-1$, $(v_s\partial_x-\partial_t)g_s=D|v_s|g_s$,
+$g(0)=0$ and $J_g\ge0$. Take $Dv_*>2b_+\lambda_++1$. For
+$t\ge T_1=1+1/v_*$ every ray reaching a face has done so, and
+Lemma~\ref{le:dir-access} gives $J_g\ge c_0$.
+
+Try the first-order perturbation $b=f(t)-g$. Since $J_1=3\lambda$, the
+first variation of the left-hand side is
+\[
+ -f'+4b_0\lambda f-(D|v_s|-2b_0\lambda)g_s-2b_0J_g .
+\]
+Put $P=4b_+\lambda_+$ and $m_0=b_-c_0$. On $[0,T_1]$ solve
+$f'=Pf+\delta$, $f(0)=\delta$, with $\delta>0$ so small that
+$Pf(T_1)\le m_0/2$; after $T_1$ let $f'=-m_0/2$ until $f=-\delta$, at
+time $T_0$. The expression is at most $-\delta$ before $T_1$ and at most
+$-m_0$ after, while $b(0)=\delta$ and $b(T_0)\le-\delta$.
+
+Approximate $g$ with its first derivatives in $x$ and $t$ to a fixed
+small accuracy by a symbol: $g_{-s}(t,x,-k)=g_s(t,x,k)$, so split into
+half sum and half difference, divide by the powers of $\Omega$ and
+truncate Fourier series in $k$ and polynomial approximations in
+$(t,x)$; the corners of $f$ are kept. By the mass bound for $\mathcal J$
+more than half of the strict margins survive. Choose $h_b$ and then
+$\delta_b$ so that the added symbol in \eqref{eq:dir-S} keeps the
+margin; by the second-order Taylor bound for $\mathcal J$, a fixed small
+$\tau$ gives the claim with $\xi_0$ a small multiple of $\tau$. None of
+these choices depends on $k$ or $n$. The endpoint inequalities are
+statements about interior symbols, not about the open-slab matrix.
+\end{proof}
+
+\subsection{The product energy}
+
+\begin{proposition}[S46, (694)--(697); S56, (1034)--(1035)]
+\label{pr:dir-energy}
+There are fixed $c_2,c_3,c_4>0$ with
+\[
+ \sup_{0\le r\le B_*}\sum_ie^{c_2j_i}\|Z_i(r)\|^2\le C\|F\|^2,\qquad
+ \sum_ie^{c_2j_i}\|Z_i(B_*)\|^2\le Ce^{-c_3k}\|F\|^2,
+\]
+\[
+ \sum_ie^{c_4j_i}s_i\int_0^{B_*}\|Z_i\|\,dr\le Ce^{-c_4k}\|F\| .
+\]
+\end{proposition}
+
+\begin{proof}
+Normalize $\|F\|=1$. Fix $r_1\le B_*$, put $r_0'=\max(0,r_1-T_0)$ and
+use on $[r_0',r_1]$ the weight of Lemma~\ref{le:dir-strict} at remaining
+time $t=r_1-r$, with $\mathcal H(r)=\sum_i\langle\mathcal
+S_{j_i}(r_1-r)\rangle_{Z_i(r)}$. Differentiate with \eqref{eq:dir-sum}.
+The weight derivative and the harmonic terms give the left-hand side of
+Lemma~\ref{le:dir-transport}; the same-degree work and the input of the
+next level are given by Lemma~\ref{le:dir-return}, the first level
+costs $C\chi^2+\eta_*$, and at the last level $\mathcal J(a)\ge0$ allows
+the main term of the second line to be added to the upper bound. The
+term $s_i$ is dissipative and the last insertion is in $\eta_*$. On each
+leg the main term is then the quadratic form, on $Y_h$, of the symbol in
+Lemma~\ref{le:dir-strict}; with $\zeta$ much smaller than $\xi_0$,
+\[
+ \mathcal H'(r)+\xi_1\sum_ij_iN^S_i(r)\le C\chi(r)^2+\eta_* .
+\]
+The weight is used only at the readings of instantaneous work, never
+across a stretch of harmonic history.
+
+Compare the endpoints leg by leg. If $P$ applies $S(0)$ on any subset of
+the other legs, (P1) on $P^{1/2}Z$ gives $\langle PS_h(0)\rangle_Z\ge
+(1+\xi_0/2)\langle P\rangle_Z-\eta_*$; the boundary correction $H_b$
+costs only additive face terms. Similarly at $T_0$. Iterating $j$ times
+costs $C^j\eta_*$. Hence, for a fixed small $c_2$ and
+$E(r)=\sum_ie^{c_2j_i}\|Z_i(r)\|^2$,
+\[
+ E(r_1)\le\mathbf1_{r_1\ge T_0}\,qE(r_1-T_0)
+ +C\int_{r_0'}^{r_1}\chi^2+\eta_*,\qquad q=(1-\xi_0/2)^4<1,
+\]
+with zero initial data on the first short interval; four is the least
+number of legs. Iterating over $[0,B_*]$ gives the uniform bound. Since
+$\chi$ vanishes on the second half, at $r_1=B_*$ there are at least
+$\lfloor B_*/(2T_0)\rfloor$ intervals that pay only $q$ and additive
+errors, which gives the endpoint bound with $B_*=k$.
+
+For the penalties put $V_i=\int_0^{B_*}\|Z_i\|^2$ and
+$L_i=\int_0^{B_*}A_i$ with $A_i$ as in Lemma~\ref{le:gr-sum}. By the
+uniform bound $L_k\le CB_*j_ke^{-c_2j_k}$, and for $i>k$
+Lemma~\ref{le:gr-sum} gives
+\[
+ s_iV_i+(1-\delta_1)L_i\le(1+\delta_1)L_{i-1}+B_*\eta_*,\qquad
+ L_i\le Cj_iV_i .
+\]
+Ignoring additive errors, $L_{k+h-1}^{1/2}\le L_k^{1/2}C_1^h
+\exp(-\sum_{i=1}^{h-1}(7/5)^{i-1})$, and passing to
+$s_{k+h}\int\|Z_{k+h}\|$ costs a further $C\sqrt{B_*s_{k+h}}
+=C\sqrt{B_*j_{k+h}}\exp((7/5)^{h-1})$. Since $7/5<2$ these terms are
+summable in $h$. The additive errors are iterated separately; all
+factors are bounded, $m=k+O(\log k)$ and $s_m\le e^{Ck^8}$, so they stay
+in $\eta_*$. For $i\le k$ there is no penalty. Decreasing $c_4$ gives
+the last bound. The bound $\int\|Z_i\|^2\le CB_*$ of
+Lemma~\ref{le:gr-sum} alone would not give it.
+\end{proof}
