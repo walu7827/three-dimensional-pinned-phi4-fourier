@@ -2,12 +2,10 @@
 
 This appendix proves the energy estimate with exponential decay in the
 degree that the reading back in Appendix~\ref{app:construction} needs.
-It gives English proofs of the face estimates (S45, (648)--(653)), of the
-realization of a one-leg directional weight and its transport
-derivative (S45, (654)--(656); S46, (684)--(687)), of the weighted
-three-leg return and its accessibility (S45, (657), (664); S46,
-(688)--(691)), of the strict inequality (S46, (692)--(693)) and of the
-product energy (S46, (694)--(697); S56, Section 4.2, (1034)--(1035)). We
+It treats the face estimates, the realization of a one-leg directional
+weight and its transport derivative, the weighted three-leg return and
+its accessibility, a strict inequality for the weight, and the product
+energy. We
 continue with the notation and the two conventions of
 Appendix~\ref{app:growing}; $\eta_*$ is the additive error of
 Lemma~\ref{le:gr-sum}, which may be multiplied by $C^{d_*}$, $s_m$ or
@@ -32,7 +30,7 @@ Let $E_d$ restrict to layers within distance $d$ of a face and
 $D_\kappa$ multiply layer $l$ (counted from the nearest face) by
 $e^{-\kappa l}$.
 
-\begin{lemma}[S45, (650)--(651)]\label{le:dir-face}
+\begin{lemma}\label{le:dir-face}
 For a marked leg $i$, fixed $a_1,\kappa>0$ and fixed $d$, with constants
 independent of the number of legs,
 \begin{align*}
@@ -130,7 +128,7 @@ over $n$, and off-diagonal polarization terms are removed by the
 commutator argument of Lemma~\ref{le:gr-loc}, also in the presence of a
 fixed diagonal weight on another leg.
 
-\begin{lemma}[S46, (684)--(685)]\label{le:dir-boundary}
+\begin{lemma}\label{le:dir-boundary}
 Let $P_l(y)=\Gamma B_1^ly$ and $D_BH=B_1^*H+HB_1$. For each fixed depth
 $d_0$ there are $q$, $C$ with
 $\|E_{d_0}(m_1,p)\|^2\le C\sum_{l\le q}\|P_l(y)\|^2$. For every
@@ -168,7 +166,7 @@ then a fixed $\tau>0$ so small that $I/2\le S\le3I/2$ and $\tau C_b\le
 B_1^{h_b}$, the high face derivatives are absorbed, and $-H_b$ cancels
 the total derivative exactly.
 
-\begin{lemma}[S45, (656); S46, (687)]\label{le:dir-transport}
+\begin{lemma}\label{le:dir-transport}
 With $S_{\ne i}=\prod_{h\ne i}S_h$ and
 $\langle H\rangle_Z=\Re\ip{Z}{HZ}$,
 \[
@@ -231,7 +229,7 @@ direction $g$ is
 \]
 and $J_g\ge0$ for $g\ge0$.
 
-\begin{lemma}[S45, (664)]\label{le:dir-access}
+\begin{lemma}\label{le:dir-access}
 Let $\psi_+\ge0$ be smooth, supported in $v>v_*>0$ and strictly positive
 on an accessible open interval of normal velocities, and
 $\psi_-(v)=\psi_+(-v)$. For any $D$ put
@@ -256,7 +254,7 @@ legs; it holds even where the complete four-leg difference vanishes.
 Write $\mathcal S_j=S^{\otimes j}$ and $N^S_i=\langle\mathcal
 S_{j_i}\rangle_{Z_i}$, with the weights evaluated at the reading time.
 
-\begin{lemma}[S46, (689)--(691)]\label{le:dir-return}
+\begin{lemma}\label{le:dir-return}
 For every prescribed $\zeta>0$ and $n$ large,
 \begin{align*}
  b_0\Re\ip{\mathcal S_jZ_i}{\mathcal P_jZ_i}
@@ -318,7 +316,7 @@ precision (P1).
 
 Let $0<b_-\le b_0\le b_+$ and $\lambda_+=\max\lambda$.
 
-\begin{lemma}[S46, (692)--(693)]\label{le:dir-strict}
+\begin{lemma}\label{le:dir-strict}
 There are fixed $T_0,\xi_0>0$ and a symbol of the form
 \eqref{eq:dir-S}, piecewise smooth and continuous in $t$, such that
 \[
@@ -368,7 +366,7 @@ statements about interior symbols, not about the open-slab matrix.
 
 \subsection{The product energy}
 
-\begin{proposition}[S46, (694)--(697); S56, (1034)--(1035)]
+\begin{proposition}
 \label{pr:dir-energy}
 There are fixed $c_2,c_3,c_4>0$ with
 \[

@@ -1,10 +1,8 @@
 \section{Propagator and tensor estimates}\label{app:prop}
 
-This appendix gives English proofs of the harmonic propagator bounds and
-the tensor estimates used in Appendices~\ref{app:crossing} and
-\ref{app:construction}. It replaces S4 (Sections~2--6), S14
-(Sections~1--2), S19 (Section~2) and S20 (Sections~1--3) of the
-supplement. Static Gibbs estimates are proved in Appendix~\ref{app:gibbs}.
+This appendix proves the harmonic propagator bounds and the tensor
+estimates used in Appendices~\ref{app:crossing} and
+\ref{app:construction}. Static Gibbs estimates are proved in Appendix~\ref{app:gibbs}.
 
 \subsection{Notation}
 Write $N=n+1$, $D=M^2$ and $V=ND$. Let $H_*=I-\Delta_{\rm lat}+3\eps\,
@@ -20,7 +18,7 @@ degrees, but not on $n$, $M$, $\eps$ or lattice sites.
 
 \subsection{Decay of the slab propagator}
 
-\begin{lemma}[S4, (26)]\label{le:decay}
+\begin{lemma}\label{le:decay}
 For $0\le t\le An$,
 \[
  \max_{i,j\in\Lambda}|H_{ij}(t)|\le C_A(1+t)^{-7/6}.
@@ -228,7 +226,7 @@ cost bound of Lemma~\ref{le:gr-coarse}, whose proof explains the choice
 of the number of round trips.
 \end{remark}
 
-\begin{corollary}[S10, (83)]\label{co:mixed}
+\begin{corollary}\label{co:mixed}
 For $0\le u\le An$ the rows $a_i=(P_qE(u))_i$ satisfy
 $\max_{i,k}|a_{ik}|\le C_A(1+u)^{-14/13}$.
 \end{corollary}
@@ -248,10 +246,6 @@ The choice $h=(1+u)^{-7/78}$ balances both terms at $(1+u)^{-14/13}$. For
 $u<12$ the entries are bounded.
 \end{proof}
 
-The supplement (S4, Section~7) also checks \eqref{eq:prop-green} and the
-contour formula against direct matrix computations for $n=M=20$; this
-check plays no role in the proof.
-
 \subsection{Connected Wick tests}
 
 Use the rows $a_i=(P_qE(s))_i$ and $b_i=(YE(s))_i$, with
@@ -265,7 +259,7 @@ are matrices of bounded operator norm, and whose free legs carry bounded
 row matrices. The norm $\|\cdot\|_*$ is the $L^2(\mu)$ norm divided by
 $\sqrt V$.
 
-\begin{lemma}[S14, (120)]\label{le:graph}
+\begin{lemma}\label{le:graph}
 For a mirror-odd connected Wick test $Z$ of fixed degree and all
 $t,t'\ge0$,
 \[
@@ -292,7 +286,7 @@ connectivity and even degree, and the constant that may appear is
 removed by centring.
 \end{proof}
 
-\begin{lemma}[S14, (121)]\label{le:three-src}
+\begin{lemma}\label{le:three-src}
 Let $Z$ be as in Lemma~\ref{le:graph} with three position legs at a common
 site, the other legs arbitrary. With $S_\eta$ as in
 Appendix~\ref{app:crossing}, for $1\le R\le T$,
@@ -336,7 +330,7 @@ Corollary~\ref{co:mixed}.
 
 \subsection{Square-integrated readings and the three-leg estimate}
 
-\begin{lemma}[S19, (166)--(167)]\label{le:threeleg}
+\begin{lemma}\label{le:threeleg}
 \textup{(i)} For every phase-space vector $v$,
 \[
  \int_0^T\max_i|(P_qE(a)v)_i|^2\,da\le C\|v\|^2 .
@@ -390,7 +384,7 @@ Appell polynomials of Definition~\ref{de:appell}. For two marked legs $r,l$ let
 $\mathsf D_{rl}$ act on these legs by
 $\sum_i(a_i\otimes a_i)(a_i\otimes a_i)^T$.
 
-\begin{lemma}[S20, (173)--(176)]\label{le:graded}
+\begin{lemma}\label{le:graded}
 For fixed $j$,
 \begin{align*}
  &\|(\mathcal A_j-O_j)K\|_*\le C_j\eps|K|_V,\qquad
@@ -442,7 +436,7 @@ $C_j\eps p_2(K;0)$, since reading three legs at a common site is
 controlled by reading two.
 \end{proof}
 
-\begin{lemma}[S20, (177)]\label{le:twoleg}
+\begin{lemma}\label{le:twoleg}
 Let $X_1$ be the harmonic quartic coefficient of the face input. For
 $l=1,\dots,k$, with $j_l=2l+2$, weights $|w_l|\le1$ and $R_l\ge1$ with
 $\sum_lR_l\le C_0n$, put

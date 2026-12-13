@@ -1,9 +1,8 @@
 \section{The graded iteration}\label{app:graded}
 
-This appendix gives English proofs of the one-step identity of the
-graded iteration (S20, (178)--(179)), the tail bound for increasing
-degree (S21, (184)--(185)), and the removal of mixed contractions with
-the identification of the retained returns (S22, (191)--(200)). Notation
+This appendix proves the one-step identity of the graded iteration,
+the tail bound for increasing degree, and the removal of mixed
+contractions with the identification of the retained returns. Notation
 is that of Appendices~\ref{app:crossing}, \ref{app:prop},
 \ref{app:gibbs} and \ref{app:returns}. In particular $j_l=2l+2$,
 $X_1$ is the quartic coefficient of $\mathcal BF$, $Y_l$, $X_{l+1}$ and
@@ -12,7 +11,7 @@ frequency weight $b_n$ or $\beta_\psi$ of the input.
 
 \subsection{One step and the tail bound}
 
-\begin{lemma}[S20, (178)]\label{le:onestep}
+\begin{lemma}\label{le:onestep}
 For $l\ge2$,
 \[
  [O_{j_l}X_l,S_\eta]=[O_{j_l}\overline Y_l,S_\eta]
@@ -40,7 +39,7 @@ integration against $b$. Taking norms before this integration would
 lose the cancellation.
 \end{proof}
 
-\begin{lemma}[S20, (179); S21, (184)--(185)]\label{le:tail}
+\begin{lemma}\label{le:tail}
 Let the first interval carry the weight $w(s)e^{i\xi s}$ with $w\in
 L^2[0,T]$ independent of $\eta$, and let $R_l=ne^{-a_l}$ with
 $a_l=2\rho^{l-2}$, $\rho=7/5$, for $l\ge2$. Let $k$ be the least integer
@@ -103,7 +102,7 @@ corrections of the first $L$ levels in the exact identity of
 Lemma~\ref{le:onestep}, the omitted signed total tends to zero in the
 iterated limit $\lim_{L\to\infty}\limsup_n$.
 
-\begin{corollary}[S21, (187)--(189)]\label{co:density}
+\begin{corollary}\label{co:density}
 Write $\int b[\mathcal A_6(\int_0^Tw(s)e^{i\xi s}X(s)\,ds),S_\eta]\,d\eta
 =\int_0^Tw(s)j_n(s)\,ds$. Then
 $\int_0^{n^{9/10}}|j_n|\,ds=o(1)$, $\int_{n^{9/10}}^T|j_n|^2\,ds\le C/n$,
@@ -140,7 +139,7 @@ $\mathsf R_{j_l-2}$ are called the \emph{newest} legs and the others
 \emph{old}; labels are kept and symmetrization is performed only after
 the contraction pattern is fixed.
 
-\begin{lemma}[S22, (192)--(193)]\label{le:old-legs}
+\begin{lemma}\label{le:old-legs}
 Read two specified legs of $V_l$, $l\ge2$, at a fixed relative offset and
 fixed components, keeping the common site as a free index. If at least
 one of the two legs is old, $\sqrt n$ times the normalized norm of the
@@ -190,7 +189,7 @@ by Lemma~\ref{le:Delta}, and define
  H(a_p,a_p,a_p,\cdot).
 \]
 
-\begin{lemma}[S22, (194)--(196)]\label{le:second-order}
+\begin{lemma}\label{le:second-order}
 For $j=j_l$ and fixed $l$, in the notation of Lemma~\ref{le:graded},
 \[
  (\mathsf L_{jj}-\mathsf C_j)V_l=\eps\mathsf P_jV_l+\eps^2\mathsf M_jV_l
@@ -256,7 +255,7 @@ Lemma~\ref{le:decay}, and for $m$ legs
 $\mathsf T_m(t)=\sum_{h=1}^m(K(t))_h\prod_{r\ne h}(S(t)^T)_r$ and
 $\mathsf Q_m=\sum_{h=1}^m(K_q)_h$.
 
-\begin{lemma}[S22, (197)--(198)]\label{le:newest}
+\begin{lemma}\label{le:newest}
 For fixed $l\ge2$,
 \[
  \Big|\mathsf D^\downarrow_{j_l}Y_l+6\int_0^{R_l}w_l(t)\mathsf
@@ -290,7 +289,7 @@ coefficient positive, and at this step the returned row is $a_p$, which
 is the difference between $K_q$ and $K(0)$.
 \end{proof}
 
-\begin{proposition}[S22, (199)--(200)]\label{pr:retained}
+\begin{proposition}\label{pr:retained}
 For fixed $L_0\ge2$ put
 \begin{align*}
  \mathcal V_{L_0}={}&6\eps O_4(\mathsf Q_4Y_1)
@@ -323,4 +322,4 @@ After the one-body terms $\mathsf M$, $\mathsf T$ and $\mathsf Q$ are
 combined into a single multiplier on each leg, this is the expansion
 $W_L$ of Appendix~\ref{app:crossing}; that combination, the comparison
 of its real part with the collision operator, and the summation argument
-are the content of S23--S24.
+are proved in Appendix~\ref{app:dressed}.

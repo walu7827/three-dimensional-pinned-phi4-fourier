@@ -1,8 +1,8 @@
 \section{The flux identity and boundary wave packets}\label{app:packets}
 
-This appendix gives English proofs of the kinetic flux identity used
-in \eqref{eq:window} (S1, (11)) and of the reflected wave-packet
-description of the face readout (S6, (44)--(54)). The notation is that
+This appendix proves the kinetic flux identity used in
+\eqref{eq:window} and the reflected wave-packet description of the face
+readout. The notation is that
 of Appendices~\ref{app:crossing} and \ref{app:prop}: $E(a)$ is the
 harmonic drift, $D_H=\mathrm{diag}(H_*^{1/2},I)$ the change to energy
 coordinates, $S(a)=D_HE(a)D_H^{-1}$, $\Gamma$ the diagonal face friction,
@@ -20,7 +20,7 @@ $t_b'=2t_b=\pm1$, and the bath flux
 $J_a(\tau)=\frac12\sum_bt_b'\int_{\rm out}|v|(1-\mathcal R)(t_b-h_{a,b}(\tau))\,dk$,
 with time average $\bar J_a$.
 
-\begin{lemma}[S1, (11)]\label{le:flux}
+\begin{lemma}\label{le:flux}
 For $f\in L^2_{x,k}$ and $t\ge0$,
 $\int_0^t\mathcal BU_0(w)f\,dw=(\vartheta h_0(t),f)_{x,k}$. Consequently
 \[
@@ -64,7 +64,7 @@ coordinates is $F_n(\xi)=D_HL_n(\xi)D_H$, with
  L_n(\xi)=\int_0^\infty e^{i\xi a}T(a)^*JT(a)\,da .
 \end{equation}
 
-\begin{lemma}[S6, (44)]\label{le:readout}
+\begin{lemma}\label{le:readout}
 $S(a)$ is a contraction with $S(a)^*=\Theta S(a)\Theta$, and
 $2\int_b^cT^*T\,da=S(b)^*S(b)-S(c)^*S(c)$. Hence $\|L_n(\xi)\|\le1/2$
 for real $\xi$.
@@ -97,7 +97,7 @@ signed measure and its transform
 Its total variation is at most $1/2$, and $f_s(X,-k)=f_{-s}(X,k)$.
 Grazing rays form a null set and are given the value zero.
 
-\begin{proposition}[S6, (45)--(51)]\label{pr:packets}
+\begin{proposition}\label{pr:packets}
 \textup{(i)} Let $v_n$ be a normalized packet of polarization $s$,
 transverse plane wave $p_n\to p$, normal carrier $k_1$ (not grazing),
 normal centre $b_0/n\to X$ and width $w=n^{3/4}$, with Schwartz envelope
@@ -228,7 +228,7 @@ over a fixed time $u$ converges to its locally translation-invariant
 version averaged over $X$; frozen coefficients are legitimate because
 a fixed polynomial has finitely many translations.
 
-\begin{lemma}[S6, (53)--(54)]\label{le:four-leg}
+\begin{lemma}\label{le:four-leg}
 For fixed $X,\lambda,\tau$, with
 $D_\pm=\sum_is_i\Omega_if_{\pm s_i}(X,k_i)$, the contraction per unit
 volume equals

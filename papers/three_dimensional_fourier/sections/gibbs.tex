@@ -1,12 +1,11 @@
 \section{Static estimates for the interacting Gibbs measure}\label{app:gibbs}
 
-This appendix gives English proofs of the static Gibbs estimates used in
+This appendix proves the static Gibbs estimates used in
 Appendices~\ref{app:crossing} and \ref{app:prop}: the local cumulant
-bound (S7, Section~2, (58)), the covariance correction (S10, (84)), the
-Euler-circuit graph bound (S11, Section~3), the integrated source
-bound (S12, (102)), the Gibbs Appell polynomials and their cross-slot
-Schur bound (S15, Section~3; S17, (147)), the degree budget
-(S21, Section~2) and the unequal-time iteration (S21, (183)).
+bound, the covariance correction, the Euler-circuit graph bound, the
+integrated source bound, the Gibbs Appell polynomials and their
+cross-slot Schur bound, the degree budget and the unequal-time
+iteration.
 No global density ratio between the interacting and the harmonic
 Gibbs measures is used anywhere.
 
@@ -79,12 +78,12 @@ Thus $A=\mathrm{diag}(K,I)$, which is positive definite, and the theorem
 gives the bound with $A^{-1}=\mathrm{diag}(K^{-1},I)$.
 \end{proof}
 
-S7 obtains the same bound from a gradient-flow representation of the
+The same bound also follows from a gradient-flow representation of the
 covariance; the reference above makes that step standard.
 
 \subsection{Local cumulants}
 
-\begin{lemma}[S7, (58)]\label{le:cumulant}
+\begin{lemma}\label{le:cumulant}
 Let $P_1,\dots,P_r$, $r\ge2$, be single-site polynomials at sites
 $x_1,\dots,x_r$ with $d=\mathrm{diam}\{x_1,\dots,x_r\}$. Then, uniformly in
 $h$, the volume and the sites,
@@ -169,7 +168,7 @@ formula of order $r-1$ in $h$ with integral remainder and
 Lemma~\ref{le:cumulant} give the claim.
 \end{proof}
 
-\begin{lemma}[S10, (84)]\label{le:Delta}
+\begin{lemma}\label{le:Delta}
 Let $\Delta=\mu(ZZ^T)-\Sigma$. Its momentum and mixed blocks vanish, and
 its position block satisfies
 $|\Delta_{ij}|\le C\eps^2e^{-c|i-j|}$. In particular
@@ -193,7 +192,7 @@ bound, and Schur's test gives the operator bound.
 
 \subsection{The Euler-circuit bound}
 
-\begin{lemma}[S11, Section 3]\label{le:euler}
+\begin{lemma}\label{le:euler}
 Let $G$ be a finite connected multigraph, loops allowed, in which every
 vertex has even degree. Assign to each edge $e=(u,v)$ a matrix
 $T_e\in\mathbb C^{\Lambda\times\Lambda}$ and to each vertex a diagonal weight
@@ -231,7 +230,7 @@ self-loops may be absorbed into diagonal weights by reading the diagonal.
 
 \subsection{The integrated source bound}
 
-\begin{lemma}[S12, (102)]\label{le:source}
+\begin{lemma}\label{le:source}
 For every interval $I$ and every bounded measurable weight $w$ on $I$,
 \[
  \Big\|\int_Iw(u)P_u\sigma\,du\Big\|_{L^2(\mu)}
@@ -259,7 +258,7 @@ second statement.
 
 \subsection{Gibbs Appell polynomials}
 
-\begin{definition}[S15, Section 3]\label{de:appell}
+\begin{definition}\label{de:appell}
 For $t\in\R^{\Lambda\times\{q,p\}}$ put
 $\mathcal A(t,Z)=e^{t\cdot Z}/\mu(e^{t\cdot Z})$. For a symmetric tensor $K$
 of degree $j$ let $\mathcal A_jK$ be the contraction of $K$ with the
@@ -276,7 +275,7 @@ expresses each harmonic Wick polynomial as $\mathcal A_jK$ plus lower
 $\mathcal A_{j-2i}$ terms, whose coefficients contract $K$ with $\Delta$
 and with interacting cumulants of order at least four.
 
-\begin{lemma}[S15, Section 3; S17, (147)]\label{le:cross-slot}
+\begin{lemma}\label{le:cross-slot}
 \textup{(i)} For $j,k\ge1$,
 \[
  \mu\big(\mathcal A_jH\,\mathcal A_kG\big)=\sum_\pi\big\langle H,
@@ -323,7 +322,7 @@ Lemma~\ref{le:cum-order}; this is used in Lemma~\ref{le:graded}.
 
 \subsection{Degree budget}
 
-\begin{lemma}[S21, Section 2]\label{le:budget}
+\begin{lemma}\label{le:budget}
 There is $C$ such that, for every $J$ with $\eps\exp(C(J+1)^4)\le1/10$,
 the constants in Lemma~\ref{le:graded} for all degrees $j\le J$ may be
 taken at most $\exp(C(J+1)^4)$.
@@ -381,7 +380,7 @@ independent of the frequency. Put $d(s)=(1+s)^{-14/13}$,
 \]
 with $R_l\ge1$ nonincreasing for $l\ge2$ and $\sum_{l\ge2}R_l\le n$.
 
-\begin{lemma}[S21, (183)]\label{le:unequal}
+\begin{lemma}\label{le:unequal}
 For $l\ge2$, with the extra time $h$ ranging over the remaining
 $(A+1)n$ budget,
 \[
