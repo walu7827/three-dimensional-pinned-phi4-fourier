@@ -1,0 +1,202 @@
+\section{Inputs to the stability of the quadratic matrix}\label{app:stability}
+
+This appendix states and proves the estimates of S38, (434)--(438) and
+S42, (543)--(561) that enter the proof of \eqref{eq:stable} in
+Appendix~\ref{app:construction}. The spectral description of the exact
+stiffness $H=(\E_\mu qq^T)^{-1}$ in each transverse mode is taken from
+S37, (411)--(416), and is the only input from the archive used here:
+in each real transverse mode $H$ has eigenvalues
+$\lambda_j=h(-2\cos\theta_j)$, $0\le j<N$, with $h(x)=a+x+\eps f(x)$ for a
+real-analytic $f$, $\theta_j\asymp(j+1)/N$, $\pi-\theta_j\asymp(N-j)/N$,
+$|\theta_j-\theta_l|\asymp|j-l|/N$, and real unit eigenvectors with face
+amplitudes $|\psi_j(i)|\le C(1+\min(i,n-i))d_j/\sqrt N$,
+$d_j=\min(1,\theta_j/\eps,\pi-\theta_j)$.
+
+\subsection{The quadratic form and the selected pairs}
+
+Write $T=-L$, $\partial$ for the face momentum gradient, and work in the
+symmetry sector of Appendix~\ref{app:construction}.
+
+\begin{lemma}[S38, (434)]\label{le:quad-form}
+For quadratic polynomials $u,v$,
+$\ip u{Tv}=\mu[\partial_qu\cdot\partial_pv-\partial_pu\cdot\partial_qv
++\partial u\cdot\partial v]$. The right side depends only on the
+covariance of $\mu$, so it equals the bilinear form of the Gaussian
+model with stiffness $H$ and the same face friction.
+\end{lemma}
+
+\begin{proof}
+Integrate by parts in $\mu$: the Hamiltonian part of $L$ is
+$p\cdot\partial_q-\partial_qU\cdot\partial_p$, and
+$\mu[(\partial_qU\cdot\partial_pv)u]=\mu[\partial_q\cdot(u\,\partial_pv)]$;
+the second derivatives of quadratics are constants and cancel in the
+antisymmetric combination. The friction part gives $\partial u\cdot\partial
+v$. All terms are expectations of products of two linear functions.
+\end{proof}
+
+In a transverse mode, mirror oddness allows only pairs $j,l$ of opposite
+parity, each with a four-dimensional real coordinate space (position or
+momentum on each leg). In the Gaussian inner product the conservative
+part $K_0$ is skew on it, with frequencies
+$\pm\sqrt{\lambda_j}\pm\sqrt{\lambda_l}$. Put $t=|j-l|$ and
+$m=\min(j+l+2,2N-j-l)$.
+
+\begin{lemma}[S38, (435), (438); S42, (559)]\label{le:gap-face}
+$|\sqrt{\lambda_j}-\sqrt{\lambda_l}|\ge ctm/N^2$, and $m\ge t$. Let $E$
+select opposite polarizations with both normal angles in
+$[\theta_*,\pi-\theta_*]$, and let $B_0$ be the face momentum derivative.
+Then $\|K_0^{-1}E\|\le C_{\theta_*}N$ and
+$\|B_0K_0^{-1}E\|\le C_{\theta_*}\sqrt N$.
+\end{lemma}
+
+\begin{proof}
+The lower bound on $h'$ and the angle spacing control the difference of
+the angles; the difference of cosines also contains the sine of the
+half sum, which is comparable to $m/N$; eigenvalues lie in a fixed
+positive compact interval. On the range of $E$ one has $m\ge
+c_{\theta_*}N$ and $t\ge1$, so each four-dimensional block of $K_0^{-1}$
+has norm at most $CN^2/(tm)\le C_{\theta_*}N$, and $E$ commutes with
+$K_0$. For the face derivative fix the undifferentiated leg $l$, apply
+Cauchy--Schwarz in the differentiated leg $j$ with the face amplitudes,
+and sum over $l$ and transverse modes:
+$\|B_0K_0^{-1}E\|^2\le CN^3\sup_l\sum_{j}d_j^2/(t^2m^2)$. With $m\ge
+c_{\theta_*}N$ the sum over $t\ge1$ of $t^{-2}$ gives $C_{\theta_*}N$.
+The derivative contracts only momentum coordinates, two contractions per
+pair, so no dimension factor appears.
+\end{proof}
+
+\subsection{The truncated return}
+
+Let $\mathsf R_2$ be the exact ascent without the factor $\eps$ and
+$D_n=\int_0^n\mathsf R_2^*e^{t\mathsf C_4}\mathsf R_2\,dt$ as in
+Appendix~\ref{app:construction}.
+
+\begin{lemma}[S42, (543)]\label{le:return-tail}
+For fixed $A_0>0$ and $H\ge1$,
+$\limsup_n\|\int_H^{A_0n}\mathsf R_2^*e^{t\mathsf C_4}\mathsf R_2\,dt\|\le
+C_{A_0}H^{-1/6}$; the same holds for the coefficient adjoint.
+\end{lemma}
+
+\begin{proof}
+$\mathsf R_2$ replaces a momentum leg by three position legs $a_i$ at a
+common site; $\mathsf R_2^*=-\mathsf D_4^\downarrow$ reads three legs at a
+common site $p$ by $a_p$ and returns a momentum row. After propagation
+for time $t$, consider the legs read by $\mathsf R_2^*$. If they are the
+three new legs, the result is the entrywise cube of the position block of
+the propagator, whose operator norm is at most $C(1+t)^{-7/6}$ by
+Lemma~\ref{le:decay} (one factor by its maximal entry, two by row and
+column sums). Otherwise at least one read leg is new and one is old; the
+new one gives a position line with maximal entry $C(1+t)^{-7/6}$, the
+other lines and the unread new legs act by bounded row stacks. Hence the
+integrand has norm at most $C_{A_0}(1+t)^{-7/6}$ on $[0,(A_0+1)n]$ by
+Lemma~\ref{le:decay} with window $A_0+1$, and its integral over
+$[H,A_0n]$ is at most $C_{A_0}H^{-1/6}$.
+\end{proof}
+
+\subsection{Approximate null vectors}
+
+\begin{lemma}[S42, (550)--(552)]\label{le:fibre}
+Let $u$ be quadratic coefficients in Hartree energy coordinates with
+$\|u\|_2\le C$ and $\|\mathsf C_2u\|_2=o(1)$. Then each leg has
+vanishing norm in every face band of fixed width, and on the periodic
+grid of normal length $N$, $\|(J_1+J_2)u\|_2=o(1)$ with $J$ as in
+Lemma~\ref{le:bulk-symbol}. The same-polarization part vanishes, and the
+opposite-polarization part is described by functions $f_p(k)$ at total
+momentum $p=(p_1,0,0)$, the legs carrying $k$ and $p-k$, with
+\[
+ \sum_p\|f_p\|^2=\|u\|_2^2+o(1),\qquad
+ \sum_p\|(\Omega(k)-\Omega(p-k))f_p\|^2=o(1).
+\]
+Moreover $D_nu$ and $D_n^*u$ may be computed, up to $o(1)$ in
+coefficient norm, by truncating at a fixed time $H$, using the bare
+periodic stiffness and frictionless propagation, letting $n\to\infty$
+and then $H\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The hypothesis gives, at each fixed time, a vanishing two-leg loss, and
+the single-leg loss is controlled by it; the layer-by-layer argument of
+Lemma~\ref{le:face-band} then gives the face-band statement. On the
+periodic grid the fixed-range operators differ only in face bands, and
+replacing Hartree by bare stiffness costs $O(\eps)$, which gives the
+statement for $J_1+J_2$. Same polarizations have frequency sum at least
+two, so their norm tends to zero. Transverse translation invariance
+forces total momentum $(p_1,0,0)$. With the unit Fourier basis and
+$e_s=(1,-is)/\sqrt2$, set $f_p(k)=\sqrt{NM^2}\,a_p(k)$ for the
+opposite-polarization Hessian entry $a_p(k)$ with probability weights
+on the grid; $2!$ times the squared tensor equals half the squared
+Hessian, which gives the norm identity, and $(J_1+J_2)u=o(1)$ gives the
+second. For the last statement truncate with Lemma~\ref{le:return-tail};
+on a fixed time interval propagations, stiffness powers and the
+matrices involved are uniform limits of finite-range expressions, row
+tensor products are restrictions of tensor products, and along each
+pairing every output leg is at bounded distance from an input leg, so
+only inputs near the faces see the changed bonds. The short-time cutoff
+is never removed on a long-time periodic slab.
+\end{proof}
+
+\begin{lemma}[S42, (553)--(555)]\label{le:return-positive}
+Let $u$ be as in Lemma~\ref{le:fibre}, let $\Pi$ be the projection onto
+$\mathrm{span}\{1,\Omega^{-1}\}$ and $P_{\rm dif}$ the projection onto
+opposite polarizations. Then $\liminf_n\Re\ip u{D_n^*u}_2\ge0$, and if
+this real part tends to zero, then for every fixed $\eta>0$
+\[
+ \sum_{|p|\ge\eta}\|f_p\|^2+\sum_p\|(I-\Pi)f_p\|^2
+ +\|P_{\rm dif}D_n^*u\|_2^2\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+At a fixed time $t$ the opposite-to-opposite compression consists of a
+multiplication and an integral kernel. When the three common-site legs
+pair with the three common-site legs at the other vertex, the
+multiplication is
+$3h_t(k)e^{-it\Omega(p-k)}+3h_t(p-k)e^{it\Omega(k)}$ with $h_t$ as in
+Lemma~\ref{le:bulk-symbol}: the full pairing gives $3!$ times the
+entrywise cube of position correlations, whose multiplier is $h_t$, the
+diagonal polarization projection of the momentum leg gives $1/2$, and
+the two derivative positions of the Hessian add. When two common-site
+legs pair and two cross, the input and output spectators carry
+different wave vectors; with these and $p$ fixed one free
+three-dimensional variable remains, and the normalizations of the two
+ascents give probability weights for both the kernel and the free sum.
+Hence the cross part is a Riemann sum of a continuous kernel, uniformly
+in $t$ in compact sets and in $p$, with operator norm integrable in time
+($C(1+t)^{-7/3}$, two free legs). At $p=0$ the full compression
+integrated up to $H$ tends in norm, as $H\to\infty$, to $\A$: the
+multiplication gives $2\lambda$ by Lemma~\ref{le:lambda}, and
+simultaneous reversal of signs and wave vectors cancels the sine parts,
+leaving the cosine and the polarized form \eqref{eq:form}.
+
+For $|p|<\eta$ with $\eta$ small and $n$ large, continuity and the kernel
+bound replace the compression by its $p=0$ value up to $\delta\|f_p\|$,
+hence by $\A f_p$ for large $H$. For $|p|\ge\eta$ one has
+$|\Omega(k)-\Omega(p-k)|\ge c|\sin(p_1/2)\sin(k_1-p_1/2)|$, so the relative
+number of grid points with mismatch at most $d$ is $C_\eta d+C/N$;
+Cauchy--Schwarz with the bounded kernel gains the square root of this
+fraction, and the rest has vanishing norm by Lemma~\ref{le:fibre} for
+fixed $d$. In the same region the real part of the multiplication may
+use one frequency for both legs, and approaches
+$\lambda(k)+\lambda(p-k)\ge2\lambda_*$. Summing, the real part controls
+$c\sum\|(I-\Pi)f_p\|^2$ on the inner region by Proposition~\ref{pr:gap}
+and $2\lambda_*\sum\|f_p\|^2$ on the outer region, up to an arbitrarily
+small error. This gives both statements; for the output use $\A\Pi=0$
+inside and the vanishing mass outside. The same holds for $D_n$.
+\end{proof}
+
+\begin{lemma}[S42, (561)]\label{le:inner-band}
+If in addition $\|Eu\|=o(1)$ for the projection $E$ of
+Lemma~\ref{le:gap-face}, then for smooth $\psi$ supported in $(-1,1)$,
+$\sum_p\|\psi(-2\cos k_1)\psi(-2\cos(p_1-k_1))f_p(k)\|^2=o(1)$.
+\end{lemma}
+
+\begin{proof}
+Use on each leg the multiplier $\psi(H-a_\perp)$ with
+$a_\perp=7-2\cos k_2-2\cos k_3$. By the spectral description of $H$ its
+eigenvalues are $a_\perp-2\cos\theta_j+O(\eps)$, so for $\theta_*$ small
+the product of the two multipliers acts within the range of $E$ on
+opposite polarizations, and the result vanishes. Since no factor $n$ is
+present, polynomial approximation, $H-K=O_{\rm op}(\eps)$ and the face
+band statement of Lemma~\ref{le:fibre} replace it by the bare periodic
+multiplier.
+\end{proof}

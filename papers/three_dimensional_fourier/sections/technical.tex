@@ -17,7 +17,7 @@ to $j-2,j,j+2$. Indeed it raises ordinary degree by at most two, as
 does its adjoint, and it preserves parity. This observation allows a finite
 test with an error measured in the full Hilbert space.
 
-For precision we describe the coefficient convention of S20 and S42.
+For precision we describe the coefficient convention of Lemma~\ref{le:graded}.
 Take the harmonic reference stiffness
 $H_*=I-\Delta_{\rm lat}+3\eps\,\mathrm{diag}((H_*^{-1})_{ii})$
 with the same free and periodic boundaries. The fixed point is unique
@@ -38,7 +38,7 @@ This keeps the exact interacting covariance in the term multiplied by
 $n$. The Gram estimates are on specified polynomial degrees. No
 volume-independent bound on the ratio of the full Gibbs densities is used.
 
-The stability input (S42, (542)--(556), with momentum reversal) is
+The stability input, with momentum reversal, is
 \begin{equation}\label{eq:stable}
  \|K_e^{-1}\|+\|K_e^{-1}B\|\le C_\ell .
 \end{equation}
@@ -49,22 +49,22 @@ coordinates of the exact stiffness $H_{\rm ex}=(\E_\mu qq^T)^{-1}$.
 Let $K_0$ be the skew part in the Gaussian coefficient form, $B_0$ the
 face momentum derivative, $M_G=I+O(\eps)$ the true Gram matrix, and
 $d$ the true adjoint return applied to $u$ in these coordinates.
-The identity S38, (434), gives S42, (557),
+The identity of Lemma~\ref{le:quad-form} gives
 \[
  n(-K_0+B_0^*B_0)u+n\eps^2 M_G d=o(1).
 \]
-The return is uniformly bounded by the three-leg estimate of S42.
+The return is uniformly bounded by Lemma~\ref{le:return-tail}.
 Its coordinates can be changed back to $H_*$ with $o(1)$ error since
 it carries only $n\eps^2$. The real part gives
 $\sqrt n\|B_0u\|=O(1)$, and the equation implies $\|K_0u\|=o(1)$.
 
 In the periodic representation the surviving components have opposite
 polarizations. Write $f_p(k)$ for their coefficients at total momentum
-$p$. By (550)--(552) their squared norms sum to $1+o(1)$, with vanishing
+$p$. By Lemma~\ref{le:fibre} their squared norms sum to $1+o(1)$, with vanishing
 mass away from $\Omega(k)=\Omega(p-k)$. The loss and compact cross
-estimates (553)--(554) give $\liminf\Re\ip{u}{D_n^*u}_2\ge0$ in the
+estimates of Lemma~\ref{le:return-positive} give $\liminf\Re\ip{u}{D_n^*u}_2\ge0$ in the
 tensor metric. Hence the energy equation forces this real part to
-zero and $\sqrt n\|B_0u\|\to0$. The equality case of (554) now gives
+zero and $\sqrt n\|B_0u\|\to0$. The equality case of Lemma~\ref{le:return-positive} now gives
 three conclusions. Mass with $|p|\ge\eta$ vanishes for every $\eta>0$,
 the squared distances to the cell representations of
 $\Span\{1,\Omega^{-1}\}$ sum to $o(1)$, and
@@ -74,7 +74,7 @@ terms.
 
 We explain why these are the equality conditions. Truncate the
 return at a fixed microscopic time $H$ using the $O(H^{-1/6})$ tail
-in (543). In this interval (550)--(551) allow replacement at the faces
+in Lemma~\ref{le:return-tail}. In this interval Lemma~\ref{le:fibre} allows replacement at the faces
 by the periodic lattice on the specified approximate null vectors.
 The opposite-polarization block in each momentum fibre consists of
 a multiplication operator and a continuous cross kernel. At $p=0$
@@ -95,8 +95,8 @@ by transverse translation invariance. On this set
 The relative number of grid points at mismatch at most $a$ is
 $O_\eta(a)+O(N^{-1})$. Cauchy--Schwarz applied to the bounded
 short-time cross kernel gains the square root of this fraction.
-The complement has vanishing input norm by (552) for fixed $a$.
-Send $a$ to zero. In the diagonal phase (555) one may replace
+The complement has vanishing input norm by Lemma~\ref{le:fibre} for fixed $a$.
+Send $a$ to zero. In the diagonal phase of Lemma~\ref{le:return-positive} one may replace
 one frequency by the other at fixed $H$ by the same mismatch bound.
 Its real part then approaches $\lambda(k)+\lambda(p-k)$, uniformly
 positive. Consequently the real energy controls mass in the outer
@@ -110,7 +110,7 @@ To finish, restrict the two normal angles in the exact stiffness basis
 to $[\theta_*,\pi-\theta_*]$ for fixed small $\theta_*>0$. Denote this
 restriction on opposite polarizations by $E$. Mirror oddness forces
 the two normal indices to have opposite parity. The spacings and face
-amplitudes in (435), (438) then give
+amplitudes of Lemma~\ref{le:gap-face} then give
 \[
  \|K_0^{-1}E\|\le C_{\theta_*}N,\qquad
  \|B_0K_0^{-1}E\|\le C_{\theta_*}\sqrt N .
@@ -118,7 +118,7 @@ amplitudes in (435), (438) then give
 Apply these bounds to the equation for $u$ to obtain $\|Eu\|=o(1)$.
 For nonzero smooth $\psi$ supported in $(-1,1)$ the two interior
 cutoffs give the multiplier $\psi(-2\cos k_1)^2$ in the limit
-$p\to0$, by (561). This multiplier is bounded below in norm on
+$p\to0$, by Lemma~\ref{le:inner-band}. This multiplier is bounded below in norm on
 the unit sphere of the two-dimensional invariant space, since its
 basis functions are independent on any open set. Thus all the mass
 vanishes, a contradiction. This use of an interior band avoids
