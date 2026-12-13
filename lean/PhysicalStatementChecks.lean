@@ -13792,3 +13792,14 @@ example {ℓ T : ℝ} (hl : 0<ℓ) :
   free_bath232 zero_lt_one hl T
 
 end
+
+/-- R25 (229) in the original area normalization, with both Hessians
+evaluated on the same finite-time bracket. -/
+example {n M : ℕ} [NeZero M] (hn : 0<n) {ε T : ℝ} (a : 0≤ε)
+    (s : 3*ε<(1:ℝ)^4) (ht : 0<T) :
+    let V := hartreeEnergyRoot n M zero_lt_one zero_le_one a s
+    let E := fun t => reversedQuadraticTrace (bracket230 V t) (storageMat229 V)
+    let I := fun t => reversedQuadraticTrace (bracket230 V t) (currentMat229 V)
+    1/2-tentReading (harmonicCorr233 V) T =
+      (((n:ℂ)+1)*E T+((n:ℂ)+1)/n*(∫ t in (0:ℝ)..T,I t))/(T:ℂ) :=
+  harmonic_trace229 zero_lt_one a s hn ht
