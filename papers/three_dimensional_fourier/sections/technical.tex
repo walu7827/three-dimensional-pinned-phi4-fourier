@@ -4,8 +4,8 @@ We give the construction behind \eqref{eq:p}, and a way to deduce
 \eqref{eq:gn} directly from the positive-width measurement. This separates
 three substantial lattice estimates supplied in the technical derivations.
 They are the crossing limit \eqref{eq:cross}, stability of a quadratic
-matrix, and a weak estimate on a growing space of polynomials. In particular
-none of these inputs asks for an inverse estimate on all functions at
+matrix, and a weak estimate on a growing space of polynomials. None of
+these inputs requires an inverse estimate on all functions at
 zero frequency.
 
 \subsection{The quadratic matrix}
@@ -43,7 +43,7 @@ The stability input (S42, (542)--(556), with momentum reversal) is
  \|K_e^{-1}\|+\|K_e^{-1}B\|\le C_\ell .
 \end{equation}
 
-Here is the stability argument. Suppose that $K_e^*$ has unit vectors
+We now prove \eqref{eq:stable}. Suppose that $K_e^*$ has unit vectors
 $u$ with $K_e^*u=o(1)$. For the term of size $n$ change to energy
 coordinates of the exact stiffness $H_{\rm ex}=(\E_\mu qq^T)^{-1}$.
 Let $K_0$ be the skew part in the Gaussian coefficient form, $B_0$ the
@@ -72,7 +72,7 @@ $\|P_{\rm dif}M_Gd\|=o(1)$ for the opposite-polarization projection.
 The equality case uses the full first descent, including its cross
 terms.
 
-We spell out why these are the equality conditions. Truncate the
+We explain why these are the equality conditions. Truncate the
 return at a fixed microscopic time $H$ using the $O(H^{-1/6})$ tail
 in (543). In this interval (550)--(551) allow replacement at the faces
 by the periodic lattice on the specified approximate null vectors.
@@ -128,7 +128,7 @@ Finite dimensionality gives the inverse bound. Taking the energy of
 $K_e^*u=f$ now gives $\|X(K_e^*)^{-1}f\|\le C_\ell\|f\|$.
 Testing against $h$ proves the second bound of \eqref{eq:stable}.
 
-\subsection{Where scattering enters}
+\subsection{Normalization of the collision operator}
 The coefficient in \eqref{eq:form} comes from the first ascent to four
 legs and the full descent to two. For orientation, writing
 $q=(a+\bar a)/\sqrt{2\Omega}$ in Fourier variables gives a resonant cubic
@@ -140,9 +140,9 @@ including the Gaussian permutations and symmetrization over tested legs.
 The six assignments and the real half-line time integral
 $\pi\delta(\Phi)$ give $6\pi(3/32)=9\pi/16$.
 The equilibrium occupations $1/\Omega_i$ give the second set of inverse
-frequencies in the denominator. The
-distributional calculation explains the normalization. Controlling its
-use at finite size and summing the returns requires more work.
+frequencies in the denominator. This formal calculation fixes the normalization; its justification at
+finite size, including the summation of returns, is the subject of
+S4--S6 and Appendix~\ref{app:crossing}.
 
 In S4--S6 the reflected propagator is estimated on a fixed multiple of
 the crossing time. An integrable maximum entry paired with two square
@@ -155,7 +155,7 @@ higher degrees. Dropping the cross terms at the first descent would
 destroy the two invariants.
 
 The corresponding time-dependent calculation is
-\eqref{eq:window}--\eqref{eq:combined}. In particular the single-leg
+\eqref{eq:window}--\eqref{eq:combined}; the single-leg
 multiplier used at later levels does not replace the first descent.
 
 \subsection{A growing-degree test and a finite minimization}
@@ -173,10 +173,9 @@ estimate needed for the construction is S56, (1036), with the parameters of S99,
    \left(\delta_n\|x\|_-+\|\Pi_W\K^*x\|_-\right).
 \end{equation}
 The test $x$ is arbitrary through degree $d_*$. It includes the last
-degree reached from $W$. This last allowance is essential for the
-unprojected residual.
+degree reached from $W$. This is needed for the unprojected residual.
 
-We give the degree and time bookkeeping since it determines the range
+We record the degree and time bookkeeping, which determines the range
 of Theorem~\ref{th:main}. In S44--S47 the forced tensor equations are
 integrated against a smooth time envelope. Pairing against $x$ moves
 their interior evolution onto $\Pi_W\K^*x$. The uncancelled terms are
@@ -237,8 +236,7 @@ contains an insertion, and the complete return if it does not.
 \paragraph{Relative errors and the end of the evolution.}
 The tail bound $CT_*^{-1/6}$ is a relative estimate on the actual
 tensor. After norm conversion it costs
-$\exp(-ku_*/6+O(k))=o(e^{-bk})$. It is essential here to have
-summed the tensors before applying this bound. With the level and insertion indices above, (1032) gives
+$\exp(-ku_*/6+O(k))=o(e^{-bk})$. The tensors must be summed before this bound is applied. With the level and insertion indices above, (1032) gives
 \[
  \sup_t\sum_{i,l}4^l\|Z_{i,l}(t)\|^2\le e^{C(1+B_*)(m+1)} .
 \]
@@ -247,7 +245,7 @@ $C(m+1)2^{-P_*}e^{C(1+B_*)(m+1)}+n^{-c_0+o(1)}$ for some $c_0>0$.
 This absorbs the later factor $\exp(Ck^8+O(d_*))$ because
 $P_*/k^8\to\infty$.
 
-\paragraph{Why the final time value is small.}
+\paragraph{The final time value.}
 We recall how the strict inequality of S46, (692), enters. Let $a_s$
 be the weight of a leg with polarization $s$ and longitudinal velocity
 $v_s$ at normalized position $x$. In this paragraph $t$ measures

@@ -2,7 +2,7 @@
 
 This appendix proves Proposition~\ref{pr:cross} up to the Laplace transform
 performed in the text. We specify the lattice estimates from the accompanying
-technical volume at the steps where they enter. The central issue is that the
+technical volume at the steps where they enter. The difficulty is that the
 response to the original reservoir perturbation occurs on both sides of the
 weak evolution. A test determined entirely by the limiting equation removes
 the unknown quadratic response. It still leaves a higher-degree response to
@@ -201,9 +201,9 @@ Here the inputs and weights of $F_{m,n}$ are restored by linearity.
 One iterates through level $L+1$ to retain its descent to $L$.
 The omitted averages and static terms are controlled by products of
 $\eps\sqrt{R_l}$ from (183)--(185). The absolute value is outside
-the integral. We next show why each retained pairing disappears.
+the integral. We next show that each retained pairing vanishes.
 
-\subsection{Why the higher-degree tests disappear}
+\subsection{Vanishing of the higher-degree tests}
 Fix $l,\eta$ and either input from (111). Let $H$ denote
 $n^{-l/2}Y_l$, also allowing the last interval to carry pure phase
 or the multiplier $D_{{\rm leg},[j_l]}$ to be applied. We prove
@@ -231,7 +231,7 @@ The integrated source estimate (102) and differentiation give
  \mathcal F((\partial_r-nL)Z)&=
  n\big([Z(A),\sigma]-[Z(0),P_{nA}\sigma]\big).
 \end{align*}
-The factor $n$ in the second line is essential (S24, (212)).
+Note the factor $n$ in the second line (S24, (212)).
 After division by $n$ the endpoint pairings are $O(N^{-1/2})$ for
 bounded traces. This gives $\mathcal F_j(\mathsf C_jY)=o(1)$ on
 bounded $H^1$ families at fixed degree, using (176). The other test in
@@ -287,7 +287,7 @@ off-diagonal commutator and local terms. Thus the error in the source
 pairing at this level is bounded by the damping and the multiplier
 error $n\eps^2\gamma J_i$, times the test norm, up to $o(1)$.
 
-Here is the summation argument that permits removal of both errors.
+Both errors are removed by the following summation argument.
 Pass along a subsequence realizing the upper limit and then diagonally
 so that for each fixed $i$ the following limits exist.
 \begin{align*}
@@ -329,9 +329,8 @@ term is at most
  \exp\left(\rho^{h-1}-\sum_{v=1}^{h-1}\rho^{v-1}\right).
 \]
 Its sum is $O(\sqrt{(1+K_0)L_{K_0}})=o(1)$ as $K_0\to\infty$.
-Removing $P_0$ proves \eqref{eq:vanish}. Crucially, constants in the
-initial summable majorant can depend on $P,K_0$, whereas the last
-energy inequalities are uniform in these choices.
+Removing $P_0$ proves \eqref{eq:vanish}. The constants in the initial summable majorant may depend on $P,K_0$,
+but the final energy inequalities are uniform in these choices.
 
 For fixed $l$, $\eps^{l-2}n^{l/2}/R_l$ for the averages and
 $\eps^l n^{l/2}$ for the one-leg terms are bounded. The bounds

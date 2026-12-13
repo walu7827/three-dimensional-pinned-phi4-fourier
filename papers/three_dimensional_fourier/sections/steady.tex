@@ -1,20 +1,19 @@
 \section{Consequences and the other order of limits}\label{sec:dc}
 
-\subsection{What the experiment distinguishes}
-Theorems~\ref{th:main} and \ref{th:contact} identify a transport
-coefficient through a finite experiment on each crystal. The observation
-can last for a diverging number of transit times. The coefficient is
-independent of the section, and its first boundary correction is
-measurable in the iterated limit of Section~\ref{sec:model}.
-Consider first the collisionless kinetic slab with identical faces.
+\subsection{Comparison with ballistic transport}
+Theorems~\ref{th:main} and \ref{th:contact} identify the transport
+coefficient from a finite experiment on each crystal, lasting a diverging
+number of transit times; the coefficient does not depend on the section,
+and its first boundary correction is measurable in the iterated limit.
+Consider the collisionless kinetic slab with identical faces.
 Its conductance $C_f$ depends only on the dispersion and the Langevin
 impedance. At every fixed $\ell>0$, Theorem~\ref{th:contact} implies
 \[
  \frac{C_f-\G}{C_f}\ \ge\
  \frac{\ell C_f}{K+\ell C_f}>0 .
 \]
-Thus the observed loss relative to ballistic transmission survives
-the weak-coupling limit. For example, at thickness $\ell=K/C_f$
+Thus the loss relative to ballistic transmission survives the
+weak-coupling limit; at thickness $\ell=K/C_f$
 the measured conductance is at most half the collisionless value.
 The positive intercept in \eqref{eq:intercept} also shows why
 identifying the conductivity from a single finite kinetic thickness
@@ -31,11 +30,9 @@ Indeed, for a positive width $\lambda_n$ in transit units,
  \quad\Longrightarrow\quad
  G_n(\lambda_n/n)\longrightarrow G_\ell
 \]
-by \eqref{eq:bridge}. This identifies an explicit way to let both
-width and inverse size tend to zero.
+by \eqref{eq:bridge}. Thus width and inverse size may tend to zero together.
 
-The other order of limits poses a distinct mathematical question.
-To see exactly what is missing, let $G_n^{\dc}=\lim_{s\to\infty}V_{ns}$
+The other order of limits is a different problem. Let $G_n^{\dc}=\lim_{s\to\infty}V_{ns}$
 on a fixed sample. The fixed-sample results of S26, S28, S31 and S50
 justify the integrated semigroup on the centred polynomial inputs
 below and identify this value with the stationary linear response.
@@ -50,5 +47,4 @@ The first term is $O_\ell(\delta_n)$. On every interval of length
 $o(\delta_n^{-2})$ the integral is $o(1)$ by contraction. No estimate
 here controls its total signed value on the whole half-line uniformly
 in size. The stationary version would require that value to tend to
-zero. This is the precise place where the observation regime of the
-present Fourier law ends.
+zero. This is where the present argument stops.

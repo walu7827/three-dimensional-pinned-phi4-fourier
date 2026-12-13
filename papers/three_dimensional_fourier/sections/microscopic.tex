@@ -1,4 +1,4 @@
-\section{Why the crystal can be observed for many transits}\label{sec:micro}
+\section{Long observation times}\label{sec:micro}
 
 Measure time in units of $n$ and put
 \[
@@ -16,7 +16,7 @@ generator domain, since derivatives of the cutoff in face momenta are
 $O(R^{-1/2})$. All quantities are real. Let $\Pi_j$ denote orthogonal
 polynomial degree $j$ in $\mu$.
 
-\subsection{The lattice estimate used in the proof}
+\subsection{The approximate Poisson solution}
 
 \begin{estimate}[Polynomial approximation of the boundary source,
 S42--S47, S56 and S99]\label{est:p}
@@ -36,16 +36,15 @@ The constants can depend on bounds for the aspect ratio. The convergence in
 $z_n=-w$ in S99 (2461).
 \end{estimate}
 
-The distinction between the two lines matters. The scalar in
-\eqref{eq:gn} can be calculated on a finite quadratic space, with the
-bath source acting on both sides. The estimate in \eqref{eq:p} makes that matrix
-useful for the actual dynamics. Replacing the anharmonic force by a change
+The scalar in \eqref{eq:gn} is computed on a finite quadratic space,
+with the bath source on both sides; \eqref{eq:p} is what relates this
+matrix to the actual dynamics. Replacing the anharmonic force by a change
 of spring constant would miss the four-leg contribution to the matrix.
 Appendix~\ref{app:construction} gives the construction and identifies
 the separate long estimates on which it rests. The proof of the
 observation law uses no bound on the inverse of the full $\K$.
 
-\subsection{Turning a static approximation into a measured current}
+\subsection{From the approximate solution to the response}
 For $s>0$ set $U_r=e^{-r\K}$ and
 $\mathcal T_s=\int_0^s(1-r/s)U_r\,dr$. By \eqref{eq:V},
 \[
@@ -75,9 +74,9 @@ semigroup orbits. Since $\|U_r\|\le1$ and $\|\mathcal T_s\|\le s/2$,
  \le 2\|p\|^2/s+3\|p\|\|z\|+s\|z\|^2/2
  \le C_\ell(s^{-1}+\delta_n+s\delta_n^2).
 \end{equation}
-Only the last term grows with time. Applying momentum reversal before
-estimating the pairing removes the large norm of the original face
-source from that term.
+Only the last term grows with $s$. It is quadratic in $z$ because
+momentum reversal was used before estimating the pairing, which removes
+the large norm of $B$ from it.
 
 \begin{proof}[Proof of the observation limit in Theorem~\ref{th:main}]
 For $s\ge1$, Proposition~\ref{pr:store} and $V_{ns}\le1/2$ give
@@ -100,15 +99,15 @@ follows by multiplying by $n\eps^2\to\ell$ and applying
 Theorem~\ref{th:contact}.
 \end{proof}
 
-\paragraph{How the time restriction enters.}
+\paragraph{Remark on the time window.}
 Any diverging lower endpoint and upper endpoint $o(\delta_n^{-2})$
 work in \eqref{eq:budget}. For the bath alone $s\asymp\delta_n^{-1}$
 makes the explicit error in \eqref{eq:record} of order $\delta_n$.
 There is no such asserted rate for $|g_n-\G|$.
-The time bound is sufficient. Its failure at a later time would only
-indicate that the estimate no longer determines the answer.
+The bound on the time window is only sufficient: beyond it the estimate
+no longer determines the limit, which need not mean that the limit changes.
 
-\subsection{The transient measured on the crossing scale}
+\subsection{The crossing time scale}
 There is a complementary identification for $t=\tau/\eps^2$ with
 $\tau$ fixed. Write $G_\ell(\alpha)$ for the slab measurement at kinetic
 width $\alpha$, defined in \eqref{eq:primal}.
@@ -155,7 +154,7 @@ time average in \eqref{eq:cross}, so no assertion on the growth of a
 pointwise trace at infinite time is required.
 \end{proof}
 
-\subsection{Identifying the scalar conductance}
+\subsection{Identification of the limit}
 Let $\lambda>0$ be a width in transit units and
 $R_\lambda=(\K+\lambda)^{-1}$. Taking the real energy gives
 $\|XR_\lambda f\|^2\le\|R_\lambda f\|\|f\|\le\lambda^{-1}\|f\|^2$.
@@ -169,5 +168,4 @@ Fix $\alpha>0$ and set $\lambda=\alpha n\eps^2$. Proposition~\ref{pr:cross}
 gives $\limsup_n|g_n-G_\ell(\alpha)|\le C_\ell\sqrt{\alpha\ell}$.
 The variational argument in Section~\ref{sec:kin} gives continuity at
 $\alpha=0$. Sending $\alpha\downarrow0$ proves \eqref{eq:gn}.
-This completes the identification without a microscopic estimate
-at zero width.
+No microscopic estimate at zero width is needed.

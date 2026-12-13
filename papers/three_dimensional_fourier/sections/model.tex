@@ -1,4 +1,4 @@
-\section{The experiment and the main results}\label{sec:model}
+\section{Setting and main results}\label{sec:model}
 
 Let $\Lambda=\{0,\ldots,n\}\times(\mathbb Z/M\mathbb Z)^2$, $D=M^2$.
 The normal ends are free. Sum each nearest-neighbour bond once, with
@@ -23,7 +23,7 @@ we differentiate in $d$. At reference temperature $T_0$ the rescaling
 of $p,q$ by $\sqrt{T_0}$ gives $\eps$ equal to the physical quartic
 coupling times $T_0$. The rescaling cancels in current divided by bias.
 
-\subsection{Three ways to read the heat}
+\subsection{Heat records}
 Let $Q_L,Q_R$ denote inward heats, each defined by summing
 $\int p_i\circ(-p_i\,dt+\sqrt{2T_i}\,dW_i)$ over its face.
 The oriented bath heat is $Q=(Q_L-Q_R)/2$. With $e_1$ the normal lattice
@@ -38,8 +38,8 @@ Positive current goes to the right. For a heat record $Y$ set
  \qquad F_t(Y)=\frac{\E_0 Y(t)^2}{2Dt},\qquad V_t=F_t(Q).
 \end{equation}
 There is one factor of face area. All the equilibrium heats have zero mean.
-The three readings of interest are bath response, section response and
-equilibrium fluctuations of either heat.
+We consider three readings: the response of the bath heat, the response
+of a section current, and the equilibrium fluctuations of either.
 
 \subsection{Order of limits}
 Write $\limn$ for the limit along any sequence with
@@ -74,7 +74,7 @@ Here $v$ is the normal group velocity and $\A_-$ is the odd part of the
 four-phonon collision operator under normal reflection. In physical terms,
 $nJ_t$ is the conductivity inferred from the imposed temperature difference
 over the full sample. Its leading weak-coupling scale is $\eps^{-2}$.
-The exponent in the admissible time interval is a sufficient choice.
+We do not claim that the exponent $1/11$ is optimal.
 
 \begin{theorem}[Resistance and the second current]\label{th:contact}
 Let $C_f=\half\int w\,dk$ with $w$ the face weight in \eqref{eq:wall}.
@@ -102,8 +102,8 @@ requires evaluating this pairing for the infinite crystal.
 Thus $L_\infty=KR_\infty$ is an extrapolation length for the \emph{pair}
 of faces. In particular,
 $\lim_{\ell\to\infty}\ell^2(K/\ell-\limn J_t(Y_j))=K L_\infty$.
-This is an iterated measurement. Resolving this correction along a single
-joint sequence would require errors $o(\ell^{-2})$ in conductance.
+This is an iterated limit; resolving the correction along a single joint
+sequence would require conductance errors $o(\ell^{-2})$.
 
 \begin{corollary}[A measurement at prescribed times]\label{cor:measurement}
 Take $t_n=n\log n$. For any sequence of cuts $j_n$ the two conductivities
@@ -124,9 +124,9 @@ Apply Theorem~\ref{th:main} at this time, then use
 $\ell G_\ell\to K$ from Theorem~\ref{th:contact}.
 \end{proof}
 
-The result concerns the conductance inferred from an imposed difference
-of reservoir temperatures. Its macroscopic content is the proportionality
-of current to that difference divided by length, in the stated limits.
-It does not assert a spatially resolved temperature profile or a limit
-at fixed nonzero anharmonicity. In particular, the order of the two
-limits in Corollary~\ref{cor:measurement} is part of the conclusion.
+These results concern the conductance inferred from an imposed
+difference of reservoir temperatures: in the stated limits the current
+is proportional to that difference divided by the length. We do not
+obtain a spatially resolved temperature profile or a limit at fixed
+anharmonicity, and the order of the two limits in
+Corollary~\ref{cor:measurement} is part of the statement.
