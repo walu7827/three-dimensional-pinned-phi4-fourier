@@ -13736,3 +13736,29 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   physical211 p a scale hd aspect lp hb g hg u l η
 
 end
+
+section
+open SlabHeat3D.EulerSum
+open scoped Topology
+variable {m : ℕ → ℕ} [∀ n, NeZero (m n)] {ε : ℕ → ℝ} {D ℓ α δ B : ℝ}
+
+/-- R24 (227). No test list, width limit, or assumed harmonic-to-kinetic
+matching. The observation is free minus interacting, in area units. -/
+example (a : ∀ n,0≤ε n) (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+    Tendsto (fun n => if s : 3*ε n<(1:ℝ)^4 then
+      middleReading (α*ε n^2) (δ*n) (B*n)
+        (faceCorrelationGap (hartreeEnergyRoot n (m n) zero_lt_one zero_le_one (a n) s) 1 (ε n))
+      else 0) atTop (𝓝 (bathWindowGap 1 ℓ α δ B (drivenSourceField zero_lt_one ℓ B))) :=
+  r24_227 zero_lt_one a scale hd aspect hl ha d hB
+
+/-- R25 immediately before (233) for the unmodified biased heat law. -/
+example {n M : ℕ} [NeZero M] (hn : 0<n) {e : ℝ} (he : 0<e)
+    {s t : ℝ} (hs : 0<s) (ht : 0<t) :
+    let J := fun u : ℝ =>
+      deriv (meanPhysicalHeat n M 1 1 e u.toNNReal) 0/((M:ℝ)^2*u)
+    |Real.sqrt (t*J ((1/e^2)*t))-Real.sqrt (s*J ((1/e^2)*s))|≤Real.sqrt (|t-s|/2) :=
+  flux233_modulus (M:=M) zero_lt_one he.le hn (c:=1/e^2) (by positivity) hs ht
+
+end

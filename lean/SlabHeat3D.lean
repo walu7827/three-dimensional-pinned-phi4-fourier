@@ -290,3 +290,6 @@ import SlabHeat3D.Limit222Physical
 import SlabHeat3D.Transfer223Physical
 import SlabHeat3D.Balance225Physical
 import SlabHeat3D.Decay226Source
+import SlabHeat3D.Return227Physical
+import SlabHeat3D.Crossing233Increment
+import SlabHeat3D.Crossing233Scale
