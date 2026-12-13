@@ -10,9 +10,12 @@ linearly with the thickness, and what fixes its intercept?
 
 We address this question for a three-dimensional crystal in which each site
 has one scalar displacement. Pinning prevents acoustic singularities.
-A weak quartic force scatters the harmonic waves. Randomness enters through
-the initial Gibbs law and the two reservoirs. All forces in the interior
-are Hamiltonian. Length in units of the scattering scale is
+A weak quartic force scatters the harmonic waves. Randomness enters only
+through the initial Gibbs law and the two reservoirs. All forces in the
+interior are Hamiltonian, and no noise is added to the bulk. The
+dissipation that produces a finite conductivity is therefore not put
+into the model by hand. It emerges from four-phonon scattering, which
+we derive from the dynamics. Length in units of the scattering scale is
 $\ell\simeq n\eps^2$, where $n$ counts bonds between the faces.
 We first increase the sample size at fixed $\ell$ and then study thick
 samples. The measuring time grows with the sample in the first limit.
@@ -31,7 +34,8 @@ The cut can move with the sample. The collision operator $\A$ and the
 reflection coefficient are fixed by the Hamiltonian and bath friction
 before the current is evaluated. There is no hypothesis on kinetic
 convergence, decorrelation of the microscopic current, or uniform
-relaxation to a steady state. The extended lattice estimates proved in
+relaxation to a steady state, and there is no stochastic term in the
+bulk. The extended lattice estimates proved in
 the companion derivations form part of the proof.
 
 There are two distinct difficulties in this assertion. A kinetic-time
@@ -143,11 +147,23 @@ $\ell\to\infty$ is taken after the microscopic limit.
 \emph{Stochastic and externally forced models.} Fourier's law and its
 anomalous counterparts have been proved when the bulk dynamics is
 perturbed by a conservative noise \cite{BernardinOlla2005,BBO2006}.
+In those models the noise supplies the scattering that makes the
+conductivity finite, and the conductivity is controlled by the noise
+strength. In the present model the noise sits only in the two face
+reservoirs, which drive the crystal and absorb its heat but do not
+scatter phonons in the interior. In \cite{CLO} the bulk is
+deterministic but driven by an external chaotic forcing. To our knowledge
+Theorem~\ref{th:main} is the first derivation of a finite normal
+conductivity for an anharmonic crystal with deterministic bulk dynamics.
+For gases the deterministic precedent is the hard-sphere work
+\cite{BGSR2016,BGSR2017} discussed above, in which scattering likewise
+comes from the dynamics. As there, our statement is an iterated limit:
+the size limit at fixed kinetic thickness precedes the thick-slab
+limit.
 Canestrari, Liverani and Olla \cite{CLO} obtain a diffusive heat
 equation for deterministic dynamics with external chaotic forcing.
 Related microscopic scattering at a Langevin thermostat is studied in
-\cite{KomorowskiOllaRyzhikSpohn2020}. In the present model the bulk is
-Hamiltonian and all scattering comes from the quartic interaction itself.
+\cite{KomorowskiOllaRyzhikSpohn2020}. 
 
 For the contact problem we build on the
 resistance viewpoint of the one-dimensional companion
