@@ -1,13 +1,10 @@
 \section{The growing-degree test}\label{app:growing}
 
 This appendix proves the growing-degree estimate \eqref{eq:weak} used
-in Appendix~\ref{app:construction}. It gives English proofs of the
-three-leg weak test (S43, (580)--(590); S44, (616)--(617)), of the
-commuting form of the one-leg insertions and of the face-layer
-estimates (S56, (1022)--(1030)), of the coarse bound and the parameter
-count (S44, (619)--(624); S56, (1031); S99, (2460)--(2462)), and of the
-energy estimate that removes the last insertion (S44, (625)--(630); S56,
-(1032)--(1033)). The directional weight and the reading back into the
+in Appendix~\ref{app:construction}: the three-leg weak test, the
+commuting form of the one-leg insertions, the face-layer estimates, the
+coarse bound with the parameter count, and the energy estimate that
+removes the last insertion. The directional weight and the reading back into the
 true generator follow in Appendix~\ref{app:directional}.
 
 Notation is that of Appendices~\ref{app:construction}, \ref{app:prop},
@@ -52,7 +49,7 @@ Lemma~\ref{le:graded} and put
 This keeps the same-degree first-order action of the true generator
 (Lemma~\ref{le:graded}).
 
-\begin{lemma}[S43, Section 2]\label{le:gr-V}
+\begin{lemma}\label{le:gr-V}
 There are $c,C>0$ such that $\|V_l(t)\|+\|V_l(t)^*\|\le C$ for
 $0\le l\le j$ and $0\le t\le h$, whenever $\eps(j+1)^2\le c$ and
 $\eps^2h(j+1)^6\le c$.
@@ -79,7 +76,7 @@ three marked legs are free, and let $D_I$ be a three-leg reading as
 above. Let $E_J$ insert equal-site physical columns into the slots $J$
 ($|J|=2$ or $3$) and sum over the site. Put $\varrho(t)=(1+t)^{-14/13}$.
 
-\begin{lemma}[S43, (584)--(587)]\label{le:gr-read}
+\begin{lemma}\label{le:gr-read}
 For $h$ as in Lemma~\ref{le:gr-V} and $h\le n$:
 \begin{enumerate}
 \item $\int_0^n\|D_IU(t)^{\otimes3}f\|^2dt\le C\|f\|^2$, and the same
@@ -132,7 +129,7 @@ product. Only the time integral of the pairing is bounded, not that of
 the operator norm.
 \end{proof}
 
-\begin{lemma}[S43, (588)--(590); S44, (616)--(617)]\label{le:gr-weak}
+\begin{lemma}\label{le:gr-weak}
 For even $4\le j\le4k+12$,
 \begin{equation}\label{eq:gr-weak}
  d_j(x)\le n^{-1/2}e^{C(k+1)^5},\qquad
@@ -200,7 +197,7 @@ integral cut at $T$, and $D_T$ the corresponding polarization-diagonal
 multiplier. It is bounded uniformly in $T$, even in each axis, and
 $d_{-s}^T=\overline{d_s^T}$.
 
-\begin{lemma}[S56, (1023)]\label{le:gr-fourier}
+\begin{lemma}\label{le:gr-fourier}
 There are real coefficients $a_{\nu z}$, real times $\tau_\nu$ and
 transverse shifts $z\in\mathbb Z^2$ with
 \[
@@ -249,7 +246,7 @@ both components, zero outside the slab and the shortest periodic
 representative. It bounds the absolute row and column sums and allows
 one to fix the offset first and use square sums afterwards.
 
-\begin{lemma}[S56, (1025)]\label{le:gr-cost}
+\begin{lemma}\label{le:gr-cost}
 For $0\le t\le2H$, $\|U(t)\|_{\rm off}\le C(1+H)^C$, and the same holds
 for bare periodic propagation in both time directions. Consequently,
 expanding \eqref{eq:gr-P} into products of one-leg factors and summing
@@ -273,7 +270,7 @@ In this subsection $Z$ is a tensor of degree $j\le d_*$ with
 Lemma~\ref{le:gr-coarse} below establishes this for the tensors of the
 recursion without using the present subsection.
 
-\begin{lemma}[S56, (1027)--(1028)]\label{le:gr-layer}
+\begin{lemma}\label{le:gr-layer}
 For a marked leg $i$ and a normal layer $l$ let $E_{i,l}$ keep only
 that layer on leg $i$, all transverse coordinates and all other legs.
 Then
@@ -309,7 +306,7 @@ at a cost that is a negative power of the thickness. Let $J$ be the
 bare periodic one-leg generator, with spectrum $is\Omega(k)$, and
 $\mathsf J_j=J_{[j]}$.
 
-\begin{lemma}[S56, (1029)--(1030)]\label{le:gr-shift}
+\begin{lemma}\label{le:gr-shift}
 For $Z$ as in \eqref{eq:gr-coarse-in} and $T\le T_*$,
 \[
  \|(\mathsf C_j-\mathsf J_j)Z\|+\|\mathsf J_jZ\|\le n^{-1/32+o(1)},
@@ -350,7 +347,7 @@ Delaying only the marked factor would not work: a single-leg frequency
 is not small.
 \end{proof}
 
-\begin{lemma}[S56, Section 3.2]\label{le:gr-loc}
+\begin{lemma}\label{le:gr-loc}
 Let $B_{\rm loc}=6K_q-T_{\rm ret}$ with $T_{\rm ret}$ as in
 Lemma~\ref{le:fixed-level}, both cut at $T\le T_*$. For $Z$ as in
 \eqref{eq:gr-coarse-in}, every degree-$j$ test $x$ as above and
@@ -406,7 +403,7 @@ $0\le l\le P_*$, solve the recursion displayed there, with
 $\mathcal P_j$ from \eqref{eq:gr-P} at $T=T_*$ and $H=T_*^{C_0}$, and put
 $Z_i=\sum_lZ_{i,l}$.
 
-\begin{lemma}[S44, (620)--(621); S56, (1031); S99, (2462)]
+\begin{lemma}
 \label{le:gr-coarse}
 Each $Z_{i,l}$ and each $Z_i$ satisfies \eqref{eq:gr-coarse-in}, and so
 do their time derivatives. Within a time interval of length $t$ spent at
@@ -459,7 +456,7 @@ are now those of Proposition~\ref{pr:retained} and
 Lemma~\ref{le:fixed-level}, with errors measured by the two conventions
 above. We record the form used below.
 
-\begin{lemma}[S44, (622)--(624)]\label{le:gr-identities}
+\begin{lemma}\label{le:gr-identities}
 Let $\mathsf L_{i,j}$ be the coefficient blocks of $L$ in the true
 orthogonal realization and $\mathsf D^\downarrow=-\mathsf R^*$ in the
 factorial inner product. Up to errors that are negligible after
@@ -523,7 +520,7 @@ combine to $b_0$.
 
 \subsection{Removing the last insertion}
 
-\begin{lemma}[S44, (627)--(630); S56, (1032)--(1033)]
+\begin{lemma}
 \label{le:gr-sum}
 Let $Y=\sum_{i,l}4^l\|Z_{i,l}\|^2$. Then
 \[

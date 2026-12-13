@@ -1,59 +1,5 @@
-\section{Guide to the technical derivations}\label{app:sources}
+\section{A numerical check of the contact calculation}\label{app:sources}
 
-The companion archive \texttt{Slab\_Technical\_Derivations.zip} contains
-the original mathematical derivations, in Chinese with numbered formulas.
-The identifier S$j$ means the file beginning with \texttt{ROUND}$j$
-followed by an underscore. Equation numbers in the table refer to that
-archive. Its index fixes the source revision and file hashes. Earlier
-intermediate targets in those files retain their historical wording.
-
-\begin{center}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
-\toprule
-Use in this paper & Derivation and equation numbers\\
-\midrule
-Crossing response, Appendix~\ref{app:crossing} &
-S1 (11) and S6 (44)--(54) are proved in Appendix~\ref{app:packets};
-S9 (75)--(80), S11 (93)--(96), S12 (103), (106)--(107), S13
-(110)--(119), S14 (122)--(128) and S17 (146)--(154) in
-Appendix~\ref{app:returns};
-S4 (26), S10 (83), S14 (120)--(121) and
-S19 (166)--(167) are proved in Appendix~\ref{app:prop}; S7 (58),
-S10 (84), S11 Section~3, S12 (102), S15 Section~3 and S17 (147) in
-Appendix~\ref{app:gibbs}.\\[4pt]
-Growing degrees, true Gibbs measure &
-S21 Section~2 and (183) are proved in Appendix~\ref{app:gibbs};
-S20 (178)--(179), S21 (184)--(189) and S22 (191)--(200) in
-Appendix~\ref{app:graded}; S23 (201)--(210), S24 (212)--(227)
-(with the corrected factor $n$ in (212)) and S25 (228)--(231) in
-Appendix~\ref{app:dressed}.\\[4pt]
-Polynomial construction, Appendix~\ref{app:construction} &
-S38 (434)--(438) and S42 (543)--(561) are proved in
-Appendix~\ref{app:stability}, together with S37 (411)--(416); S43 (580)--(590), S44 (615)--(634), S56
-(1022)--(1033) and S99 (2460)--(2462) in Appendix~\ref{app:growing};
-S45 (648)--(664), S46 (684)--(697) and S56 (1034)--(1035) in
-Appendix~\ref{app:directional}; S47 (714)--(717) and S56
-(1036)--(1037) in Appendix~\ref{app:construction}.\\[4pt]
-Slab and boundary resistance &
-S1 (11), S27 (251)--(262) fix the conventions.
-Sections~\ref{sec:kin} and \ref{sec:contacts} give the proofs.\\[4pt]
-Fixed sample, Section~\ref{sec:dc} only &
-S26 (238)--(249), S28 (275), S31 (309), S50 (828)--(830)
-and (862)--(867).\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The first three rows supply the extended lattice estimates for the
-growing-time theorem. The fixed-sample results enter only the discussion
-of the opposite order of limits. The archive includes S1--S99 to
-preserve internal references. Later parts of S99 concerning the
-stationary problem are unnecessary here. The contact calculation
-below checks the variational identities on a finite surrogate space.
-It supplies no numerical premise for the microscopic limit.
-
-\subsection*{Reproducing the contact calculation}
 For the check, choose a finite even space with two independent null
 vectors and a positive odd collision matrix. Give the velocities nonzero
 magnitudes and use the same wall on both faces. Solve the even problem on
@@ -66,7 +12,8 @@ $\sqrt\lambda\tanh(h\sqrt\lambda)$. In both cases the reduction to scalar
 modes is by conjugation with the inverse square root of the derivative
 matrix followed by orthogonal diagonalization.
 
-The script \texttt{check\_contact.py} compares these constructions at
+The script \texttt{check\_contact.py}, distributed with the source of
+this paper, compares these constructions at
 39 thicknesses in each of six examples. Three examples have $b=0$ by
 construction. The two excess resistances agree to within $3\times10^{-12}$
 in absolute units in the reference run. The script also checks the

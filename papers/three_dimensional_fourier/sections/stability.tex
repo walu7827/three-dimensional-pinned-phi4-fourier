@@ -1,10 +1,9 @@
 \section{Inputs to the stability of the quadratic matrix}\label{app:stability}
 
-This appendix states and proves the estimates of S38, (434)--(438) and
-S42, (543)--(561) that enter the proof of \eqref{eq:stable} in
-Appendix~\ref{app:construction}, together with the spectral description
-of the exact stiffness $H=(\E_\mu qq^T)^{-1}$ in each transverse mode
-(S37, (411)--(416)), which is proved first.
+This appendix proves the estimates that enter the proof of
+\eqref{eq:stable} in Appendix~\ref{app:construction}, starting with the
+spectral description of the exact stiffness $H=(\E_\mu qq^T)^{-1}$ in
+each transverse mode.
 
 \subsection{Spectral description of the static stiffness}
 
@@ -22,7 +21,7 @@ most $Ce^{-s|i-j|}$. Products of an end-bounded matrix with
 exponentially banded matrices are end-bounded, by geometric sums. We
 write $O_{\rm end}(\eps)$ for $\eps$ times an end-bounded matrix.
 
-\begin{lemma}[S37, (411)]\label{le:st-symbol}
+\begin{lemma}\label{le:st-symbol}
 There is a real-analytic $f$, bounded on a fixed complex neighbourhood
 of $[-2,2]$ uniformly in $\eps\le1$, such that
 \[
@@ -91,7 +90,7 @@ image at distance one contributes at least $1/a^2$. Averaging over the
 modes gives $V^{(0)}_{00}\ge3/121$.
 \end{proof}
 
-\begin{lemma}[S37, (412)--(416)]\label{le:st-spec}
+\begin{lemma}\label{le:st-spec}
 Let $\eps\to0$ with $N\eps\to\infty$. The eigenvalues of $H$ in the
 mode can be labelled $\lambda_j=h(-2\cos\theta_j)$, $0\le j<N$, with
 \[
@@ -190,7 +189,7 @@ to $y$, and normalization gives the claim.
 Write $T=-L$, $\partial$ for the face momentum gradient, and work in the
 symmetry sector of Appendix~\ref{app:construction}.
 
-\begin{lemma}[S38, (434)]\label{le:quad-form}
+\begin{lemma}\label{le:quad-form}
 For quadratic polynomials $u,v$,
 $\ip u{Tv}=\mu[\partial_qu\cdot\partial_pv-\partial_pu\cdot\partial_qv
 +\partial u\cdot\partial v]$. The right side depends only on the
@@ -214,7 +213,7 @@ part $K_0$ is skew on it, with frequencies
 $\pm\sqrt{\lambda_j}\pm\sqrt{\lambda_l}$. Put $t=|j-l|$ and
 $m=\min(j+l+2,2N-j-l)$.
 
-\begin{lemma}[S38, (435), (438); S42, (559)]\label{le:gap-face}
+\begin{lemma}\label{le:gap-face}
 $|\sqrt{\lambda_j}-\sqrt{\lambda_l}|\ge ctm/N^2$, and $m\ge t$. Let $E$
 select opposite polarizations with both normal angles in
 $[\theta_*,\pi-\theta_*]$, and let $B_0$ be the face momentum derivative.
@@ -244,7 +243,7 @@ Let $\mathsf R_2$ be the exact ascent without the factor $\eps$ and
 $D_n=\int_0^n\mathsf R_2^*e^{t\mathsf C_4}\mathsf R_2\,dt$ as in
 Appendix~\ref{app:construction}.
 
-\begin{lemma}[S42, (543)]\label{le:return-tail}
+\begin{lemma}\label{le:return-tail}
 For fixed $A_0>0$ and $H\ge1$,
 $\limsup_n\|\int_H^{A_0n}\mathsf R_2^*e^{t\mathsf C_4}\mathsf R_2\,dt\|\le
 C_{A_0}H^{-1/6}$; the same holds for the coefficient adjoint.
@@ -268,7 +267,7 @@ $[H,A_0n]$ is at most $C_{A_0}H^{-1/6}$.
 
 \subsection{Approximate null vectors}
 
-\begin{lemma}[S42, (550)--(552)]\label{le:fibre}
+\begin{lemma}\label{le:fibre}
 Let $u$ be quadratic coefficients in Hartree energy coordinates with
 $\|u\|_2\le C$ and $\|\mathsf C_2u\|_2=o(1)$. Then each leg has
 vanishing norm in every face band of fixed width, and on the periodic
@@ -308,7 +307,7 @@ only inputs near the faces see the changed bonds. The short-time cutoff
 is never removed on a long-time periodic slab.
 \end{proof}
 
-\begin{lemma}[S42, (553)--(555)]\label{le:return-positive}
+\begin{lemma}\label{le:return-positive}
 Let $u$ be as in Lemma~\ref{le:fibre}, let $\Pi$ be the projection onto
 $\mathrm{span}\{1,\Omega^{-1}\}$ and $P_{\rm dif}$ the projection onto
 opposite polarizations. Then $\liminf_n\Re\ip u{D_n^*u}_2\ge0$, and if
@@ -357,7 +356,7 @@ small error. This gives both statements; for the output use $\A\Pi=0$
 inside and the vanishing mass outside. The same holds for $D_n$.
 \end{proof}
 
-\begin{lemma}[S42, (561)]\label{le:inner-band}
+\begin{lemma}\label{le:inner-band}
 If in addition $\|Eu\|=o(1)$ for the projection $E$ of
 Lemma~\ref{le:gap-face}, then for smooth $\psi$ supported in $(-1,1)$,
 $\sum_p\|\psi(-2\cos k_1)\psi(-2\cos(p_1-k_1))f_p(k)\|^2=o(1)$.

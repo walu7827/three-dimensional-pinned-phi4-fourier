@@ -1,9 +1,8 @@
 \section{The one-leg multiplier and the dressed propagation}\label{app:dressed}
 
-This appendix gives English proofs of the one-leg multiplier (S23,
-(201)--(210)), of the estimates for the dressed triangular system used in
-the summation argument (S24, (212)--(223)), and of the volume readings of
-the harmonic reference (S25, (228)--(231)). Notation is that of
+This appendix proves the properties of the one-leg multiplier, the
+estimates for the dressed triangular system used in the summation
+argument, and the volume readings of the harmonic reference. Notation is that of
 Appendices~\ref{app:crossing}, \ref{app:packets}, \ref{app:returns} and
 \ref{app:graded}; $U(t)=S(t)^T=e^{tC^T}$ acts on coefficients, a
 subscript $h$ means action on leg $h$, and $[j]$ the sum over the $j$ legs.
@@ -13,7 +12,7 @@ subscript $h$ means action on leg $h$, and $[j]$ the sum over the $j$ legs.
 Fix $l\ge1$, $j=j_l$, an input and $\eta$, and write
 $f_j(H)=[O_j(\mathrm{Sym}\,H),S_\eta]$.
 
-\begin{lemma}[S23, (201)--(202)]\label{le:near-inv}
+\begin{lemma}\label{le:near-inv}
 $|V_l|_V+\|f_j\|\le C_l$ and
 $|\mathsf C_jV_l|_V+\|f_j\mathsf C_j\|\le C_l(n^{-1/2}+|\xi|)$, with the
 functional norm dual to $|\cdot|_V$. Consequently, on every fixed time
@@ -46,7 +45,7 @@ combine into the single one-leg operator
  B_n^{\rm loc}=6K_q-6\int_0^{(A+1)n}K(t)U(t)^*\,dt .
 \end{equation}
 
-\begin{lemma}[S23, (204)]\label{le:face-band}
+\begin{lemma}\label{le:face-band}
 Let $E_d$ project onto phase-space coordinates within normal distance $d$
 of a face, $d$ fixed. Then $|(E_d)_hV_l|_V=o(1)$ for every leg $h$.
 \end{lemma}
@@ -81,7 +80,7 @@ real, even and continuous. Let
 \]
 sampled on the periodic grid.
 
-\begin{lemma}[S23, (205)]\label{le:bulk-symbol}
+\begin{lemma}\label{le:bulk-symbol}
 $|(B_n^{\rm loc}-B_\infty)_hV_l|_V=o(1)$ and $|(C^T-J)_hV_l|_V=o(1)$, also
 after any fixed continuous matrix multiplier acts on leg $h$.
 \end{lemma}
@@ -113,7 +112,7 @@ and
 This is the polarization-diagonal part of $B_\infty$, and it preserves
 real tensors.
 
-\begin{lemma}[S23, (207)]\label{le:offdiag-leg}
+\begin{lemma}\label{le:offdiag-leg}
 $f_j((B_\infty-D_{\rm leg})_hV_l)=o(1)$.
 \end{lemma}
 
@@ -128,7 +127,7 @@ $o(1)$ by Lemma~\ref{le:near-inv}. Only the pairing is small, not the
 tensor norm.
 \end{proof}
 
-\begin{lemma}[S23, (208)--(209)]\label{le:lambda}
+\begin{lemma}\label{le:lambda}
 $\lambda(k)=-\Re d_s(k)$ does not depend on $s$ and is the continuous
 representative of
 \[
@@ -167,7 +166,7 @@ multiplier is at most $-\lambda_*$, so differentiating the squared norm
 gives the bound.
 \end{proof}
 
-\begin{proposition}[S23, (210)]\label{pr:WL}
+\begin{proposition}\label{pr:WL}
 With
 $W_L=\sum_{l=2}^L\eps^{l-2}O_{j_l}\overline Y_l
 +\sum_{l=1}^L\eps^lO_{j_l}(\mathsf D^{\rm leg}_{j_l}Y_l)$ and the input
@@ -200,7 +199,7 @@ Let $\mathcal F$, $\mathcal F_j$, $P$, $s_i$, $J_i$ and the system
 \eqref{eq:triangular} be as in Appendix~\ref{app:crossing}, and write
 $Q_i=\prod_{v\le i}(1+s_v)^{-1/2}$, $q_i=(1+s_i)^{-1/2}$, $Q_0=1$.
 
-\begin{lemma}[S24, (212)--(213)]\label{le:F-weak}
+\begin{lemma}\label{le:F-weak}
 $|\mathcal F(Z)|\le C_A\|Z\|_{H^1(0,A;*)}$ and
 $\mathcal F((\partial_r-nL)Z)=n([Z(A),\sigma]-[Z(0),P_{nA}\sigma])$. For
 fixed $j$ and coefficients $Y$ bounded in $H^1$,
@@ -225,7 +224,7 @@ average has $H^1$ norm $O(R^{-1/2})$ by Lemma~\ref{le:threeleg}(ii)
 first, then $R\to\infty$.
 \end{proof}
 
-\begin{lemma}[S24, (215)--(217)]\label{le:dressed-norm}
+\begin{lemma}\label{le:dressed-norm}
 For $0\le r\le A$, $|Z_i(r)|_V\le C_iQ_i$ and
 $\sqrt n\,p_e(Z_i(r);0)\le C_iQ_i/q_i$, with $C_i\le\exp(C(i+1)^6)$ for
 fixed $P$ and $K_0$, uniformly in fixed offsets $e$; the same holds for
@@ -261,7 +260,7 @@ acting on one leg, and for $j=J_i$ put
 $E_i=n((\mathsf A_P)_{[j]}-\mathsf L_{jj})Z_i-n\mathsf L_{j,j+2}Z_{i+1}$ with
 $\mathsf A_P=C^T+\eps^2P$ and $b=n\eps^2$.
 
-\begin{lemma}[S24, (218)--(220)]\label{le:fixed-level}
+\begin{lemma}\label{le:fixed-level}
 For each fixed $i$, in normalized $H^1$ norm,
 $\mathsf D^\downarrow_{j_l}Z_0=o(\eps)$,
 $\mathsf D^\downarrow_{J_i+2}Z_{i+1}=-\eps(T_{\rm ret})_{[J_i]}Z_i+o(\eps)$,
@@ -306,7 +305,7 @@ diagonal part of $T_{\rm ret}$ is $\Lambda$. The last line is the periodic
 approximation error of $P$.
 \end{proof}
 
-\begin{lemma}[S24, (221)--(223)]\label{le:transfer}
+\begin{lemma}\label{le:transfer}
 Applying the differentiated identity of Lemma~\ref{le:F-weak} to
 $\sum_{i\le m}O_{J_i}Z_i$ gives
 \[
@@ -342,7 +341,7 @@ Appendix~\ref{app:crossing}.
 
 \subsection{Volume readings of the harmonic reference}
 
-\begin{lemma}[S25, (230)--(231)]\label{le:volume-read}
+\begin{lemma}\label{le:volume-read}
 In harmonic energy coordinates the bias derivative of the covariance is
 \[
  H_n(t)=\int_0^tS(u)P_p^T\Gamma J\Gamma P_pS(u)^*\,du

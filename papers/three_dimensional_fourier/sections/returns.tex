@@ -1,12 +1,10 @@
 \section{Quadratic returns and the higher-degree reductions}\label{app:returns}
 
-This appendix gives English proofs of the steps of
-Appendix~\ref{app:crossing} between the two weak equations and the
-graded iteration. It covers the quadratic response $h_n$ (S12,
-(103), (106)--(107)), the one-force face term and the complete quadratic
-return (S13, (114)--(115), with S9, (75)--(80)), the vanishing of the
-fourth-degree pairing (S14, (122)--(128)) and the reduction of the
-sixth-degree pairing to a Gibbs Appell polynomial (S17, (146)--(154)).
+This appendix proves the steps of Appendix~\ref{app:crossing} between
+the two weak equations and the graded iteration: the quadratic response
+$h_n$, the one-force face term and the complete quadratic return, the
+vanishing of the fourth-degree pairing and the reduction of the
+sixth-degree pairing to a Gibbs Appell polynomial.
 Notation is that of Appendices~\ref{app:crossing}, \ref{app:prop},
 \ref{app:packets} and \ref{app:gibbs}; in particular $T=An$,
 $\xi=\eta/n$, $d(s)=(1+s)^{-14/13}$, and $F$ is one of the two inputs
@@ -19,7 +17,7 @@ $Q_2,Q_4$ with symmetric coefficients $H_2,H_4$ in physical coordinates;
 $\|\cdot\|_2$ is the Hilbert--Schmidt norm and $H_4:\Delta$ the contraction
 of two legs with $\Delta$.
 
-\begin{lemma}[S12, (103)]\label{le:wick-cov}
+\begin{lemma}\label{le:wick-cov}
 \begin{align*}
  &|(\Cov_\mu-\Cov_H)(Q_2,\tilde Q_2)|\le C\eps\|H_2\|_2\|\tilde H_2\|_2,\qquad
  \Var_\mu(Q_4)^{1/2}\le C(\|H_4\|_2+\|H_4:\Delta\|_2),\\
@@ -55,7 +53,7 @@ transpose-symmetric and mirror-odd part, and average with the conjugate
 map to preserve reality. Call the resulting harmonic Wick quadratic test
 $\Q_n(g)$.
 
-\begin{lemma}[S12, (106)--(107)]\label{le:hn}
+\begin{lemma}\label{le:hn}
 \textup{(i)} The matrix of $\Q_n(g)$ in energy coordinates has normalized
 Hilbert--Schmidt norm at most $\sqrt2\|g\|_2$, and its symbol in the sense
 of Proposition~\ref{pr:packets}(ii) is the diagonal pair
@@ -103,7 +101,7 @@ $x_i(s)=\mu_H[{:}q_i^2{:}_HP^H_s\Q_n(g)]$; then $|x_i|\le C_g$, harmonic
 reversal gives $x_i'=-2\mu_H[q_i\partial_{p_i}P^H_s\Q_n(g)]$, and
 integration by parts costs $O(1/n)$ at each end.
 
-\begin{lemma}[S13, (114)]\label{le:one-force}
+\begin{lemma}\label{le:one-force}
 With $G_F(u)=P^H_u\mathcal BF$,
 $\int_0^T|[G_F(u),\sigma]|\,du\le C(m_F+\eps^2)$.
 \end{lemma}
@@ -129,7 +127,7 @@ Let $f_g(\eta)=\int_0^Ae^{i\eta a}U_0(\ell a)^*g\,da$ and let $f_+(\eta)$ be
 the positive-branch symbol \eqref{eq:pk-symbol} of $F_\partial$ at
 $\lambda=\eta\tau/\ell$.
 
-\begin{proposition}[S13, (115)]\label{pr:quad-return}
+\begin{proposition}\label{pr:quad-return}
 With $f=f_+$ for $F_\partial$ and $f=f_g$ for $F_g$,
 \[
  \int b(\eta)[\Pi^H_2D_F,S_\eta]\,d\eta
@@ -249,7 +247,7 @@ $\eps^2n/\ell\to1$ with Lemma~\ref{le:hn} replaces the outer factor.
 
 \subsection{Opposite polarizations}
 
-\begin{lemma}[S11, (93)--(96)]\label{le:opposite}
+\begin{lemma}\label{le:opposite}
 Let $B_n$ be a bounded matrix whose energy-coordinate version
 $D_HB_nD_H$ has, in the sense of Proposition~\ref{pr:packets}(ii), a bulk
 symbol $\beta(k)\big(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\big)$ in
@@ -284,7 +282,7 @@ cancel the phases of the diagonal gives the claim.
 
 \subsection{The fourth-degree pairing}
 
-\begin{proposition}[S14, (128)]\label{pr:fourth}
+\begin{proposition}\label{pr:fourth}
 For every fixed $m$,
 $\eps^2N\int[\Pi^H_4D_{F_{m,n}(\eta)},S_\eta]\,d\eta\to0$.
 \end{proposition}
@@ -370,7 +368,7 @@ $0\le U\le T$,
 By the three-leg estimate, Lemma~\ref{le:threeleg}(ii),
 $|K|_V\le C\sqrt n$.
 
-\begin{proposition}[S17, (146)--(154)]\label{pr:sixth}
+\begin{proposition}\label{pr:sixth}
 $\int b(\eta)[Z-\widehat Z,S_\eta]\,d\eta\to0$ and
 $\int b(\eta)[Z,F_\partial]\,d\eta\to0$.
 \end{proposition}
