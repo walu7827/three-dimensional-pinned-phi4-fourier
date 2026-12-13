@@ -2,15 +2,188 @@
 
 This appendix states and proves the estimates of S38, (434)--(438) and
 S42, (543)--(561) that enter the proof of \eqref{eq:stable} in
-Appendix~\ref{app:construction}. The spectral description of the exact
-stiffness $H=(\E_\mu qq^T)^{-1}$ in each transverse mode is taken from
-S37, (411)--(416), and is the only input from the archive used here:
-in each real transverse mode $H$ has eigenvalues
-$\lambda_j=h(-2\cos\theta_j)$, $0\le j<N$, with $h(x)=a+x+\eps f(x)$ for a
-real-analytic $f$, $\theta_j\asymp(j+1)/N$, $\pi-\theta_j\asymp(N-j)/N$,
-$|\theta_j-\theta_l|\asymp|j-l|/N$, and real unit eigenvectors with face
-amplitudes $|\psi_j(i)|\le C(1+\min(i,n-i))d_j/\sqrt N$,
-$d_j=\min(1,\theta_j/\eps,\pi-\theta_j)$.
+Appendix~\ref{app:construction}, together with the spectral description
+of the exact stiffness $H=(\E_\mu qq^T)^{-1}$ in each transverse mode
+(S37, (411)--(416)), which is proved first.
+
+\subsection{Spectral description of the static stiffness}
+
+Fix a real transverse mode. Then the harmonic stiffness is $K=aI+P$
+with $3\le a\le11$, where $P$ is the free path matrix on the layers
+$0,\dots,n$ ($-1$ off the diagonal, $-1$ at the two end diagonal
+entries, zero elsewhere), $N=n+1$. A layer matrix has an \emph{end
+bound} if its entries are at most
+\begin{equation}\label{eq:st-end}
+ C\{e^{-s(i+j)}+e^{-s(2n-i-j)}\},\qquad 0\le i,j\le n ,
+\end{equation}
+with $s>0$ independent of the size and the mode; compositions may
+decrease $s$. It is \emph{exponentially banded} if its entries are at
+most $Ce^{-s|i-j|}$. Products of an end-bounded matrix with
+exponentially banded matrices are end-bounded, by geometric sums. We
+write $O_{\rm end}(\eps)$ for $\eps$ times an end-bounded matrix.
+
+\begin{lemma}[S37, (411)]\label{le:st-symbol}
+There is a real-analytic $f$, bounded on a fixed complex neighbourhood
+of $[-2,2]$ uniformly in $\eps\le1$, such that
+\[
+ H=h(P)+\eps V,\qquad h(x)=a+x+\eps f(x),\qquad
+ V=V^{(0)}+O_{\rm end}(\eps),
+\]
+where $V^{(0)}$ is diagonal with entries
+$3\big((K^{-1}_{\rm slab})_{ii}^{\rm site}-(K^{-1}_\infty)_{00}^{\rm
+site}\big)$, the difference of the harmonic single-site variances of
+the slab and of the infinite column with the same transverse period.
+$V^{(0)}$ is end-bounded, nonnegative, and $V^{(0)}_{00}\ge3/121$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma=\mu[qq^T]$ and $N_3=\mu[q^{\circ3}q^T]$. Since
+$\mu[(Kq+\eps q^{\circ3})q^T]=I$, $H=K+\eps N_3H$. Both $\Sigma$ and
+$N_3$, and their first derivatives in the quartic coefficient, are
+exponentially banded in physical distance: this is
+Lemma~\ref{le:cumulant}, the derivative inserting $-\sum_zq_z^4/4$ into
+a two-point cumulant and the sum over the insertion keeping a fixed
+fraction of the diameter. All constants are uniform for $0\le\eps\le1$.
+
+Compare with a long column. Cut the two groups of bonds just outside
+the slab and lower their strength continuously from one to zero. Each
+step inserts the cumulant of a local squared bond, and the mixed
+derivative one more quartic insertion. Pinning stays positive and the
+comparison of Lemma~\ref{le:cumulant} applies: the jump rates lie in
+$[0,1]$ and the degrees are bounded, so for a small exponential weight
+in physical distance the heat kernel has row sums at most
+$e^{(-1+Cs)t}$. Summing over the insertion and the cut bonds, with part
+of the diameter paying the distance of the two points and part the
+distance of the first point to the nearest cut bond, the differences of
+the kernels and their derivatives are at most
+$C\exp[-s(\mathrm{dist}(i,j)+\min(i,n-i))]$. The same estimate shows
+that longer columns form a Cauchy sequence, which defines the infinite
+column, invariant under normal translations and the mirror. Summing
+over the transverse Fourier modes costs nothing but a smaller $s$, and
+on layer matrices these differences satisfy \eqref{eq:st-end}.
+
+In the norm of absolute row and column sums with a small exponential
+weight, $\Sigma-K^{-1}=O(\eps)$, so a Neumann series around $K^{-1}$
+makes $\Sigma^{-1}$ and its derivative exponentially banded; likewise on
+the column. The difference between the slab inverse and the restricted
+column inverse is end-bounded: multiply the restricted column inverse by
+the slab covariance; the excess over the identity consists of the end
+difference just proved and of convolutions crossing the ends and
+returning, and multiplying by the slab inverse on the left preserves
+the bound. The same holds for $N_3H$ and its derivative.
+
+On the column, $N_3H$ is an even convolution in the normal direction
+with multiplier $f(-2\cos\theta)$, and exponential decay gives the
+uniform analytic neighbourhood (for instance by Chebyshev series). Its
+restriction to the slab differs from $f(P)$ by an end-bounded matrix
+with end-bounded derivative, because $P$ is the even extension by half a
+lattice step at each end followed by periodization with period $2N$;
+the two reflected images and the far periodic images are controlled by
+the exponential tail of the convolution. At zero quartic coefficient
+Gaussian pairing gives $N_3H=3\,\mathrm{diag}(\mu q_i^2)$, whose column
+symbol is constant, and the end bound on the first derivative gives the
+claim with the stated $V^{(0)}$.
+
+Finally $K^{-1}$ satisfies the same reflection formula. The normal
+kernel of the harmonic column inverse in each mode is nonnegative
+(Neumann series around $aI$), and at the first layer the extra mirror
+image at distance one contributes at least $1/a^2$. Averaging over the
+modes gives $V^{(0)}_{00}\ge3/121$.
+\end{proof}
+
+\begin{lemma}[S37, (412)--(416)]\label{le:st-spec}
+Let $\eps\to0$ with $N\eps\to\infty$. The eigenvalues of $H$ in the
+mode can be labelled $\lambda_j=h(-2\cos\theta_j)$, $0\le j<N$, with
+\[
+ 0<\theta_j<\pi,\quad\theta_j\asymp\frac{j+1}N,\quad
+ \pi-\theta_j\asymp\frac{N-j}N,\quad
+ |\theta_j-\theta_l|\asymp\frac{|j-l|}N,
+\]
+and the real unit eigenvectors satisfy
+\[
+ |\psi_j(i)|\le\frac C{\sqrt N}\,(1+\min(i,n-i))\,d_j,\qquad
+ d_j=\min(1,\theta_j/\eps,\pi-\theta_j).
+\]
+No spectral gap is assumed.
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to a second-order difference equation.} For
+$x=-2\cos\theta$ let $G_x(z)=(h(z)-h(x))/(z-x)$, the derivative at
+$z=x$. It is $1+O(\eps)$ on a fixed complex neighbourhood, so
+$G_x(P)^{-1}-I$ and its first $\theta$-derivative are $O(\eps)$ and
+exponentially banded (uniform analyticity, the propagation radius of
+Chebyshev polynomials and exponential tails). Thus $Hy=h(x)y$ is
+equivalent to
+\[
+ (P-x)y=-\eps W_\theta y,\qquad W_\theta=G_x(P)^{-1}V
+ =V^{(0)}+O_{\rm end}(\eps),
+\]
+also for the first $\theta$-derivative of the remainder. $W_\theta$ is
+mirror symmetric; split it exactly as $W^L+W^R$, sharing each entry in
+proportion to the two weights of \eqref{eq:st-end}, with $W^R$ the
+mirror image of $W^L$. Then $|W^L_{ij}|\le Ce^{-s(i+j)}$, its zeroth
+order is nonnegative, and its first diagonal entry is bounded below by
+Lemma~\ref{le:st-symbol}.
+
+Let $s_m(\theta)=\sin(m\theta)/\sin\theta$ and, for $-1\le i\le N$,
+\[
+ (D_\theta y)_i=\sum_{k>i}s_{k-i}(\theta)(W^Ly)_k
+ +\sum_{k<i}s_{i-k}(\theta)(W^Ry)_k,\qquad0\le k<N .
+\]
+Since $|s_m|\le m$ and $|\partial_\theta s_m|\le Cm^2$, the exponential
+weights make $D_\theta$ and its derivative uniformly bounded in the
+maximum norm. For $u_i=\cos((i+\frac12)\theta)$ or
+$\sin((i+\frac12)\theta)$ solve $y=u+\eps D_\theta y$ in the slab by a
+Neumann series and define the two outer values by the same formula. By
+the sine recursion,
+$y_{i+1}-2\cos\theta\,y_i+y_{i-1}=\eps(W_\theta y)_i$, so $y$ is an
+eigenvector exactly when $y_{-1}=y_0$ and $y_N=y_{N-1}$.
+
+\emph{End equations and counting.} Let $b_c,b_s$ be
+$(D_\theta y)_{-1}-(D_\theta y)_0$ for the cosine and sine inputs. They
+and their first derivatives are bounded: use the norm
+$\max_i|y_i|/(1+i)$ in the slab, in which $D_\theta$ and its derivative
+stay bounded because $(1+j)/(1+i)\le1+|i-j|$ is absorbed by the end
+weights, and the derivatives of the inputs are bounded; this avoids
+paying $N$ from the far end. We have $b_s(0)=0$, $b_c(\pi)=0$ and
+$b_c(0)=\sum_{k,j}W^L_{kj}(0)+O(\eps)\ge c_0>0$, because at zero
+frequency the difference of the sine kernels of the two left rows is
+identically one, the cosine solution is $1+O(\eps)$, and
+Lemma~\ref{le:st-symbol} applies. Define on $(0,\pi)$
+\[
+ \phi(\theta)=\arctan\frac{\eps b_c(\theta)}
+ {2\sin(\theta/2)-\eps b_s(\theta)},\qquad
+ -\tfrac\pi2<\phi<\tfrac\pi2 .
+\]
+The denominator is comparable to $\theta$, $\phi(0+)=\pi/2$ and
+$\phi(\pi-)=0$. Near the low end $b_c$ is bounded below, so
+$|\phi'|\le C/\eps$; elsewhere $\phi'=O(\eps)$, and
+$|\phi|\le C\eps(\pi-\theta)$ near $\pi$.
+
+With the input $u_i=\cos((i+\frac12)\theta-\phi)$ one gets $y_{-1}=y_0$,
+since the uncorrected cosine has end difference zero and the sine
+$-2\sin(\theta/2)$. If
+\[
+ N\theta-2\phi(\theta)=j\pi,
+\]
+the input has mirror parity $(-1)^j$, which $D_\theta$ preserves, so the
+right end condition also holds. The left side is strictly increasing
+with derivative comparable to $N$ and limits $-\pi$ and $N\pi$, which
+gives exactly $N$ distinct frequencies and the statements on
+$\theta_j$. Since $h'\ge\frac12$ the eigenvalues are distinct. The
+input has squared norm $N/2+\sin(2\phi)/(2\sin\theta)$, with remainder
+$O(1/\eps)$ at the low end and $O(\eps)$ at the high end, and
+$\|y-u\|_\infty\le C\eps$ in the slab, so $\|y\|_2\asymp\sqrt N$ as
+$N\eps\to\infty$. These $N$ solutions exhaust the dimension.
+
+For the amplitudes, $|\cos\phi|\le C\min(1,\theta/\eps)$ at the low end;
+at the high end the half-integer cosine vanishes at $\pi$ and
+$|\phi|\le C\eps(\pi-\theta)$. With the mirror this gives
+$|u_i|\le C(1+\min(i,n-i))d_j$. The maximum norm with this layer weight
+again makes $D_\theta$ bounded, the Neumann series transfers the bound
+to $y$, and normalization gives the claim.
+\end{proof}
 
 \subsection{The quadratic form and the selected pairs}
 
