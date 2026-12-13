@@ -1,0 +1,412 @@
+\section{Static estimates for the interacting Gibbs measure}\label{app:gibbs}
+
+This appendix gives English proofs of the static Gibbs estimates used in
+Appendices~\ref{app:crossing} and \ref{app:prop}: the local cumulant
+bound (S7, Section~2, (58)), the covariance correction (S10, (84)), the
+Euler-circuit graph bound (S11, Section~3), the integrated source
+bound (S12, (102)), the Gibbs Appell polynomials and their cross-slot
+Schur bound (S15, Section~3; S17, (147)), the degree budget
+(S21, Section~2) and the unequal-time iteration (S21, (183)).
+No global density ratio between the interacting and the harmonic
+Gibbs measures is used anywhere.
+
+\subsection{Interpolation and moments}
+Let $K=I-\Delta_{\rm lat}$ be the stiffness of \eqref{eq:H} at $\eps=0$,
+with free normal ends, so that $K_{ii}=1+\deg(i)$, $K_{ij}=-1$ for
+neighbours and $K\ge I$. Let $H_*=K+3\eps\,\mathrm{diag}(c)$,
+$c_i=(H_*^{-1})_{ii}$, be the self-consistent harmonic stiffness and put
+\[
+ \chi_i=q_i^3-3c_iq_i,\qquad
+ W_i=\tfrac14q_i^4-\tfrac32c_iq_i^2,\qquad
+ U_h=\tfrac12q^TH_*q+h\eps\textstyle\sum_iW_i,\quad 0\le h\le1 .
+\]
+Thus $U_1$ is the potential of \eqref{eq:H} up to a constant. Let
+$\mu_h$ be the phase-space measure with density proportional to
+$e^{-U_h-|p|^2/2}$, so $\mu_1=\mu$ and $\mu_0=\mu_H$ is the harmonic
+Gibbs measure with covariance $\Sigma=\mathrm{diag}(H_*^{-1},I)$. Write
+$\kappa_h$ for joint cumulants under $\mu_h$ and $Z=(q,p)$ for the
+phase-space coordinates. The position Hessian is
+\begin{equation}\label{eq:gibbs-hess}
+ \nabla_q^2U_h=K+3(1-h)\eps\,\mathrm{diag}(c)+3h\eps\,\mathrm{diag}(q_i^2)\ \ge K .
+\end{equation}
+The inverse $K^{-1}$ is entrywise nonnegative and
+$(K^{-1})_{ij}\le Ce^{-\kappa|i-j|}$: write $K=7I-\mathcal N$ with
+$\mathcal N$ the adjacency matrix plus the nonnegative diagonal
+$6-\deg(i)$, whose rows sum to $6$, and expand in a Neumann series;
+the same holds for $H_*^{-1}$. A \emph{single-site polynomial} is a
+polynomial in $(q_i,p_i)$ for one site $i$; all such polynomials below
+have fixed degree and uniformly bounded coefficients.
+
+\begin{lemma}[Moments]\label{le:gibbs-mom}
+For $0\le h\le1$, every site $i$ and every integer $m\ge1$,
+$\mu_h(q_i^{2m})\le(2m-1)!!$. In particular
+$\|q_i\|_{L^r(\mu_h)}+\|p_i\|_{L^r(\mu_h)}\le C\sqrt r$.
+\end{lemma}
+
+\begin{proof}
+Momenta are standard Gaussian. Integration by parts in $q_i$ gives
+$\mu_h(q_i^{2m-1}\partial_iU_h)=(2m-1)\mu_h(q_i^{2m-2})$, with
+$\partial_iU_h=(Kq)_i+3(1-h)\eps c_iq_i+h\eps q_i^3$. The last two terms
+contribute nonnegatively. Choose $i$ maximizing $M_m=\mu_h(q_i^{2m})$.
+By H\"older,
+$|\mu_h(q_i^{2m-1}q_j)|\le M_m^{(2m-1)/2m}\mu_h(q_j^{2m})^{1/2m}\le M_m$, so
+$\mu_h(q_i^{2m-1}(Kq)_i)\ge(1+\deg i)M_m-\deg(i)M_m=M_m$. Hence
+$M_m\le(2m-1)\max_j\mu_h(q_j^{2m-2})$, and induction gives the claim.
+\end{proof}
+
+\begin{lemma}[Covariance]\label{le:gibbs-cov}
+For smooth $f,g$ of polynomial growth and $0\le h\le1$,
+\[
+ |\mathrm{Cov}_{\mu_h}(f,g)|\le\sum_{i,j}(K^{-1})_{ij}
+ \|\partial_{q_i}f\|_{L^2(\mu_h)}\|\partial_{q_j}g\|_{L^2(\mu_h)}
+ +\sum_i\|\partial_{p_i}f\|_{L^2(\mu_h)}\|\partial_{p_i}g\|_{L^2(\mu_h)} .
+\]
+\end{lemma}
+
+\begin{proof}
+This is the covariance estimate of Menz and Otto in the form stated in \cite{Menz2014}, applied
+for the product space $\R^{\Lambda}\times\R^{\Lambda}$. Its hypotheses are
+a Poincar\'e constant $\varrho_k$ for each conditional single-coordinate
+law, uniform in the other coordinates, bounds $\kappa_{kl}$ on the mixed
+second derivatives of the log-density, and positive definiteness of the
+matrix $A$ with $A_{kk}=\varrho_k$, $A_{kl}=-\kappa_{kl}$. By
+\eqref{eq:gibbs-hess} the conditional law of $q_i$ has a log-concave density
+with second derivative at least $K_{ii}$, so $\varrho=K_{ii}$ by the
+Brascamp--Lieb inequality \cite{BrascampLieb1976}. The conditional law of
+$p_i$ is standard Gaussian, $\varrho=1$. The only nonzero mixed
+derivatives are $\partial_{q_i}\partial_{q_j}U_h=K_{ij}$ for $i\ne j$.
+Thus $A=\mathrm{diag}(K,I)$, which is positive definite, and the theorem
+gives the bound with $A^{-1}=\mathrm{diag}(K^{-1},I)$.
+\end{proof}
+
+S7 obtains the same bound from a gradient-flow representation of the
+covariance; the reference above makes that step standard.
+
+\subsection{Local cumulants}
+
+\begin{lemma}[S7, (58)]\label{le:cumulant}
+Let $P_1,\dots,P_r$, $r\ge2$, be single-site polynomials at sites
+$x_1,\dots,x_r$ with $d=\mathrm{diam}\{x_1,\dots,x_r\}$. Then, uniformly in
+$h$, the volume and the sites,
+\begin{equation}\label{eq:cum-decay}
+ |\kappa_h(P_1,\dots,P_r)|\le C_re^{-\kappa d/r},
+\end{equation}
+\begin{equation}\label{eq:cum-deriv}
+ \partial_h\kappa_h(P_1,\dots,P_r)=-\eps\sum_z\kappa_h(P_1,\dots,P_r,W_z).
+\end{equation}
+Consequently, after decreasing $\kappa$,
+$|\kappa_1-\kappa_0|(P_1,\dots,P_r)\le C_r\eps e^{-\kappa d/(r+1)^2}$,
+and the same holds for $a$ derivatives in $h$ with $\eps^a$.
+\end{lemma}
+
+\begin{proof}
+\emph{Two points.} For products $F,G$ of boundedly many single-site
+polynomials supported on sets $S,S'$, Lemma~\ref{le:gibbs-cov} and
+Lemma~\ref{le:gibbs-mom} with H\"older give
+$|\mathrm{Cov}_{\mu_h}(F,G)|\le C\sum_{i\in S,j\in S'}(K^{-1})_{ij}
+\le C|S||S'|e^{-\kappa\,\mathrm{dist}(S,S')}$, since momentum
+derivatives at different sites do not pair.
+
+\emph{Splitting.} Join two of the points when their distance is less than
+$d/r$. If the resulting graph were connected, any two points would be
+joined by at most $r-1$ edges, so their distance would be less than $d$.
+Hence there is a partition $\{1,\dots,r\}=S\cup S'$ into nonempty sets
+with $\mathrm{dist}\ge d/r$. In the moment--cumulant formula
+\[
+ \kappa_h(P_1,\dots,P_r)=\sum_\pi(-1)^{|\pi|-1}(|\pi|-1)!
+ \prod_{B\in\pi}\mu_h\Big(\prod_{k\in B}P_k\Big)
+\]
+replace every moment by $\mu_h(\prod_{B\cap S}P_k)\,
+\mu_h(\prod_{B\cap S'}P_k)$. Each replacement costs a covariance across the
+split, $O(e^{-\kappa d/r})$, times bounded moments. After all
+replacements the formula computes the joint cumulant of the same
+variables under the product of the marginal laws of the two groups. A
+joint cumulant of two independent nonempty groups vanishes. This proves
+\eqref{eq:cum-decay}.
+
+\emph{Derivative.} For a polynomial $F$,
+$\partial_h\mu_h(F)=-\eps\,\mathrm{Cov}_{\mu_h}(F,\sum_zW_z)$, by
+differentiation under the integral in finite volume. Put $Y=-\eps\sum_zW_z$
+and write $X_A=\prod_{k\in A}P_k$. The moment--cumulant formula for
+$A\cup\{y\}$ gives
+$\mathrm{Cov}(X_A,Y)=\sum_{\pi}\sum_{B\in\pi}\kappa(P_B,Y)
+\prod_{B'\ne B}\kappa(P_{B'})$, the sum over partitions $\pi$ of $A$,
+because subtracting $\mu(X_A)\mu(Y)$ removes the partitions in which $y$
+is a singleton. Differentiating $\mu(X_A)=\sum_\pi\prod_B\kappa(P_B)$
+and arguing by induction on $|A|$, all terms agree except the one-block
+partition, which gives \eqref{eq:cum-deriv}. No exponential moment of the
+quartic tests is needed. The sum over $z$ converges uniformly by
+\eqref{eq:cum-decay} with $r+1$ points.
+
+\emph{Summation.} Since the diameter of $\{x_1,\dots,x_r,z\}$ is at least
+$\frac12(d+\mathrm{dist}(z,x_1))$, half the exponent controls the
+original diameter and the other half the sum over $z$; the cubic growth
+of lattice balls costs only a constant. Integrating in $h$ gives the
+consequence; higher derivatives are iterated in the same way, since
+$W_z$ does not depend on $h$.
+\end{proof}
+
+\begin{lemma}[Order in $\eps$]\label{le:cum-order}
+For $r\ge2$ and phase-space coordinates $Z_{k_1},\dots,Z_{k_{2r}}$,
+\[
+ |\kappa_\mu(Z_{k_1},\dots,Z_{k_{2r}})|\le C_r\eps^{r-1}e^{-c_r\,{\rm diam}},
+\]
+and the coefficient of $\eps^{r-1}$ together with the Taylor remainder of
+order $r$ obey bounds of the same form. Cumulants of odd order vanish.
+\end{lemma}
+
+\begin{proof}
+Odd cumulants vanish by the symmetry $Z\mapsto-Z$. Cumulants containing a
+momentum and any other variable except the same momentum vanish, since
+momenta are independent standard Gaussians. For positions, iterate
+\eqref{eq:cum-deriv}: the $a$-th derivative at $h=0$ is
+$(-\eps)^a\sum_{z_1,\dots,z_a}\kappa_0(q_{k_1},\dots,q_{k_{2r}},W_{z_1},\dots,
+W_{z_a})$. Under $\mu_0$ one has $W_z=\frac14{:}q_z^4{:}_H$ up to a
+constant, so this is a connected Gaussian cumulant without
+self-contractions. It has $2r+a$ vertices and $r+2a$ edges, and
+connectedness requires $r+2a\ge2r+a-1$, that is $a\ge r-1$. Taylor's
+formula of order $r-1$ in $h$ with integral remainder and
+Lemma~\ref{le:cumulant} give the claim.
+\end{proof}
+
+\begin{lemma}[S10, (84)]\label{le:Delta}
+Let $\Delta=\mu(ZZ^T)-\Sigma$. Its momentum and mixed blocks vanish, and
+its position block satisfies
+$|\Delta_{ij}|\le C\eps^2e^{-c|i-j|}$. In particular
+$\|\Delta\|_{\rm op}\le C\eps^2$.
+\end{lemma}
+
+\begin{proof}
+Integration by parts gives $\mu(q_i\partial_jU_1)=\delta_{ij}$ with
+$\partial_jU_1=(H_*q)_j+\eps\chi_j$, so
+\[
+ \mu(qq^T)H_*+\eps\,\mu(q\chi^T)=I,\qquad
+ \Delta_q=-\eps\,\mu(q\chi^T)H_*^{-1}.
+\]
+Harmonically $\mu_0(q_i\chi_j)=3c_j(H_*^{-1})_{ij}-3c_j(H_*^{-1})_{ij}=0$,
+because $c_j=(H_*^{-1})_{jj}$. Hence
+$\mu(q_i\chi_j)=(\kappa_1-\kappa_0)(q_i,\chi_j)$, which is at most
+$C\eps e^{-c|i-j|}$ by Lemma~\ref{le:cumulant}. Multiplication by
+$\eps$ and by the exponentially decaying $H_*^{-1}$ gives the entrywise
+bound, and Schur's test gives the operator bound.
+\end{proof}
+
+\subsection{The Euler-circuit bound}
+
+\begin{lemma}[S11, Section 3]\label{le:euler}
+Let $G$ be a finite connected multigraph, loops allowed, in which every
+vertex has even degree. Assign to each edge $e=(u,v)$ a matrix
+$T_e\in\mathbb C^{\Lambda\times\Lambda}$ and to each vertex a diagonal weight
+$w_v$. Then
+\[
+ \Big|\sum_{x:V(G)\to\Lambda}\prod_vw_v(x_v)\prod_{e=(u,v)}(T_e)_{x_ux_v}\Big|
+ \le|\Lambda|\prod_e\|T_e\|_{\rm op}\prod_v\|w_v\|_\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose an Euler circuit $v_0\xrightarrow{e_1}v_1\to\cdots
+\xrightarrow{e_m}v_m=v_0$ and traverse each edge in that direction,
+transposing $T_e$ if necessary. Let $J:\ell^2(\Lambda)\to
+\ell^2(\Lambda)^{\otimes2}$, $e_x\mapsto e_x\otimes e_x$, which is an
+isometry; $J^*$ checks equality of two labels. Build an operator $X$ on
+$\ell^2(\Lambda)$ step by step. The \emph{active} factor carries the
+current label. At the start apply $J$ to store the label of $v_0$. At
+step $k$ apply $T_{e_k}$ to the active factor. On arriving at $v_k$ for
+$k<m$: at its first visit, if it will be visited again, apply $J$ to store
+its label in a new factor; at an intermediate visit apply $J^*$ to the
+active and the stored factor and then $J$; at its last visit apply $J^*$
+only. Multiply by $w_{v_k}$ at one visit of each vertex. At $k=m$ apply
+$J^*$ to the active factor and the stored label of $v_0$. Stored factors
+are acted on by the identity in the meantime. Every factor has norm at
+most one or $\|T_e\|$, $\|w_v\|_\infty$, so $\|X\|$ is at most the
+product. Expanding $X$ in the basis shows that $\mathrm{Tr}\,X$ is exactly
+the sum on the left, since the checks force all visits of a vertex to
+carry the same label. Finally $|\mathrm{Tr}\,X|\le|\Lambda|\|X\|$.
+\end{proof}
+
+The bound keeps the signs of the matrix products; no absolute values are
+taken. Divided by $V=|\Lambda|$ it is uniform in the volume. Vertices with
+self-loops may be absorbed into diagonal weights by reading the diagonal.
+
+\subsection{The integrated source bound}
+
+\begin{lemma}[S12, (102)]\label{le:source}
+For every interval $I$ and every bounded measurable weight $w$ on $I$,
+\[
+ \Big\|\int_Iw(u)P_u\sigma\,du\Big\|_{L^2(\mu)}
+ \le\sqrt D\Big(\int_I|w(u)|^2\,du\Big)^{1/2}.
+\]
+The same holds for $P_u^*$.
+\end{lemma}
+
+\begin{proof}
+Shift $I$ to $[0,t]$. Under the stationary equilibrium dynamics,
+$dQ=-\sigma\,du+d\mathcal M$ with a martingale $\mathcal M$ whose
+expected quadratic variation has density $D$, as in the proof of
+Lemma~\ref{le:heat}. Reverse the path on $[0,t]$ together with all
+momenta, and reverse the time argument of the weight. The equilibrium
+path law is invariant under this map. The Stratonovich face heat
+$p_i\circ(dp_i+\partial_{q_i}H\,du)$ changes sign, and the weighted
+integral of $\sigma$ is unchanged because $\sigma$ is even in $p$. Hence
+$\int_0^tw(u)\sigma(X_u)\,du$ is the average of two weighted martingale
+terminal values, one in each time direction, each with second moment
+at most $D\int|w|^2$. The two martingales need not be independent.
+Taking the conditional expectation given $X_0$ gives the bound for
+$\int w(u)P_u\sigma\,du$, and $P_u^*\sigma=\Theta P_u\sigma$ gives the
+second statement.
+\end{proof}
+
+\subsection{Gibbs Appell polynomials}
+
+\begin{definition}[S15, Section 3]\label{de:appell}
+For $t\in\R^{\Lambda\times\{q,p\}}$ put
+$\mathcal A(t,Z)=e^{t\cdot Z}/\mu(e^{t\cdot Z})$. For a symmetric tensor $K$
+of degree $j$ let $\mathcal A_jK$ be the contraction of $K$ with the
+$j$-th derivative of $\mathcal A$ in $t$ at $t=0$.
+\end{definition}
+
+The quartic confinement makes $e^{t\cdot Z}$ integrable for all real
+$t$, and only finitely many derivatives at $t=0$ are used. $\mathcal A_jK$
+is a polynomial with top part $K:Z^{\otimes j}$, and $\mu(\mathcal A_jK)=0$
+for $j\ge1$, since $\mu(\mathcal A(t,\cdot))=1$. Under $\mu_H$ these are the
+harmonic Wick polynomials. The identity
+$e^{t\cdot Z-t^T\Sigma t/2}=\mathcal A(t,Z)\,\mu(e^{t\cdot Z-t^T\Sigma t/2})$
+expresses each harmonic Wick polynomial as $\mathcal A_jK$ plus lower
+$\mathcal A_{j-2i}$ terms, whose coefficients contract $K$ with $\Delta$
+and with interacting cumulants of order at least four.
+
+\begin{lemma}[S15, Section 3; S17, (147)]\label{le:cross-slot}
+\textup{(i)} For $j,k\ge1$,
+\[
+ \mu\big(\mathcal A_jH\,\mathcal A_kG\big)=\sum_\pi\big\langle H,
+ \mathfrak B_\pi G\big\rangle ,
+\]
+where $\pi$ runs over partitions of the $j+k$ legs into blocks each of
+which meets both slots, and $\mathfrak B_\pi$ is the tensor product of
+the corresponding joint cumulants of coordinates.
+
+\textup{(ii)} With $[f,g]=V^{-1}\mu(f\,\Theta g)$ and for even
+$j,k\le J_0$, $J_0$ fixed,
+\[
+ |[\mathcal A_jH,\mathcal A_kG]|\le C\eps^{|j-k|/2}|H|_V|G|_V .
+\]
+In particular $\|\mathcal A_jH\|_*\le C|H|_V$.
+\end{lemma}
+
+\begin{proof}
+(i) With $\Lambda_\mu(t)=\log\mu(e^{t\cdot Z})$,
+$\mu(\mathcal A(t,\cdot)\mathcal A(s,\cdot))=\exp\big(\Lambda_\mu(t+s)
+-\Lambda_\mu(t)-\Lambda_\mu(s)\big)$. The Taylor coefficients of the exponent
+are the cumulants with at least one variable from each slot, and
+expanding the exponential produces partitions into such blocks.
+
+(ii) $\Theta$ commutes with the construction, since $\mu$ is
+$\Theta$-invariant, so $\Theta\mathcal A_kG=\mathcal A_k(\Theta^{\otimes k}G)$.
+A block with $a\ge1$ legs in the first slot and $b\ge1$ in the second has
+even size $a+b=2r$. Regard it as a matrix from the second-slot indices
+to the first. Fixing all indices of one slot anchors the block, so by
+Lemmas~\ref{le:cum-order} and \ref{le:Delta} its absolute row and column
+sums are at most $C\eps^{r-1}$ (for $r=1$ the block is a covariance with
+bounded row sums). Schur's test bounds each block, the tensor product
+of blocks, composed with permutations of legs, has operator norm at most
+the product, and there are finitely many partitions. Thus
+$|\mu(\mathcal A_jH\,\Theta\mathcal A_kG)|\le C\eps^{\sum(r-1)}
+\|H\|_{\rm HS}\|G\|_{\rm HS}$. Finally
+$|a-b|\le a+b-2=2(r-1)$ for $a,b\ge1$, so $\sum(r-1)\ge|j-k|/2$.
+\end{proof}
+
+At equal degrees there is no small factor, and the harmonic Gram matrix
+is $j!$ times the symmetrization. The interacting corrections at equal
+degree start at order $\eps$ through two-by-two four-point blocks, by
+Lemma~\ref{le:cum-order}; this is used in Lemma~\ref{le:graded}.
+
+\subsection{Degree budget}
+
+\begin{lemma}[S21, Section 2]\label{le:budget}
+There is $C$ such that, for every $J$ with $\eps\exp(C(J+1)^4)\le1/10$,
+the constants in Lemma~\ref{le:graded} for all degrees $j\le J$ may be
+taken at most $\exp(C(J+1)^4)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Moments and cumulants.} By Lemma~\ref{le:gibbs-mom}, a product of
+$r$ single-site polynomials of degree at most four, and its single-site
+derivatives, have $L^2(\mu_h)$ norm at most $(Cr)^{Cr}$. The
+covariance across the split in the proof of Lemma~\ref{le:cumulant}
+involves at most $r^2$ pairs of sites and a decay rate independent of
+the degree. The moment--cumulant formula has at most $r^r$ partitions
+with coefficients at most $r!$. Hence
+$|\kappa_h(P_1,\dots,P_r)|\le(Cr)^{Cr}e^{-c\,{\rm diam}/r}$. Since the
+diameter is at least $\frac1{r-1}\sum_k|x_k-x_1|$, summing over all points
+but one gives $\prod_k\sum_xe^{-c|x|/r^2}\le(Cr^6)^r$. The same holds
+after one or two derivatives in $h$, each adding a quartic site and a
+factor $\eps$.
+
+\emph{Gram matrix.} In the Gram matrix of $\mathcal A_j$, $j\le J$,
+every block meets both slots (Lemma~\ref{le:cross-slot}(i)). The block
+sizes sum to at most $2J$, the number of partitions is at most
+$(2J)^{2J}$, and the change to energy coordinates is a bounded tensor
+product. After factorial normalization, the whole Gram matrix through
+degree $J$, its first-order coefficient in $\eps$ and the second-order
+Taylor remainder divided by $\eps^2$ therefore have operator norm at most
+$\exp(C(J+1)^2)$. Only two derivatives in $h$ are used; no convergence of
+a perturbation series is needed.
+
+\emph{Orthogonalization.} Harmonically the normalized Gram matrix is the
+identity. Under the smallness condition every principal lower-degree
+block has inverse of norm at most two, and the projection onto all lower
+degrees needs one block inversion. Thus $\mathcal A_j-O_j$ has
+coefficients $O(\eps\exp(C(J+1)^2))$ and the remainder in $M_j$ is
+$O(\eps^2\exp(C(J+1)^2))$. The generator computation in
+Lemma~\ref{le:graded} composes a bounded number of these operators and
+inverses with sums over at most $J^2$ pairs of legs and the symmetric
+averages $\mathsf R_j$ of at most $j$ bounded substitutions. Each step
+multiplies the bound by at most $\exp(C(J+1)^2)$, which stays within
+$\exp(C(J+1)^4)$.
+\end{proof}
+
+The lemma does not assert that the interacting Gram matrices approach the
+identity uniformly in all degrees; it is used only for
+$J=O(\log\log n)$.
+
+\subsection{Unequal time integrals}
+
+Use the iteration of Lemma~\ref{le:twoleg}, but with the first interval
+$[0,T]$ carrying an arbitrary weight $w(s)e^{i\xi s}$, $w\in L^2[0,T]$
+independent of the frequency. Put $d(s)=(1+s)^{-14/13}$,
+\[
+ D_w=\|w\|_{L^2[0,T]},\qquad A_w=\int_0^Td(s)|w(s)|\,ds,\qquad
+ P_l=\prod_{h=2}^l\sqrt{R_h},\quad P_1=1,
+\]
+with $R_l\ge1$ nonincreasing for $l\ge2$ and $\sum_{l\ge2}R_l\le n$.
+
+\begin{lemma}[S21, (183)]\label{le:unequal}
+For $l\ge2$, with the extra time $h$ ranging over the remaining
+$(A+1)n$ budget,
+\[
+ |Y_l|_V+|X_{l+1}|_V\le C_lD_wP_l,\qquad
+ \sup_hp_2(Y_l;h)\le C_lP_l\big(A_w+D_w/\sqrt{R_l}\big),
+\]
+and at the first level $\sup_hp_2(Y_1;h)\le C_1A_w$. One may take
+$C_l=\exp(C(l+1)^6)$ as long as the highest degree satisfies the
+condition of Lemma~\ref{le:budget}.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{le:threeleg}(ii) holds with an $L^2$ time weight, which gives
+the first bound at level one with $D_w$, and the rises proceed as in
+Lemma~\ref{le:twoleg}. At level one at least one of the two marked legs
+is a new position leg, so the reading bound in the proof of
+Lemma~\ref{le:twoleg} becomes $\int_0^Td(s+h)|w(s)|\,ds\le A_w$. At
+later levels, if both marked legs are old, the inherited bound is
+multiplied by $C\sqrt{R_l}$; if a marked leg is new, the time integral
+taken in absolute value gives $C_lD_wP_{l-1}$, which is at most
+$C_lP_lD_w/\sqrt{R_l}$. Every symmetrization is an average. Each
+summation chooses one raising position among at most the current degree,
+keeping two marked legs costs at most the square of the degree, and
+unread propagated legs act by contractions in energy coordinates. With
+Lemma~\ref{le:budget} for the static constants, the level-$l$ constant is
+at most $\exp(C(l+1)^6)$. The constant must be taken level by level; it
+is not enlarged to that of the last level.
+\end{proof}
