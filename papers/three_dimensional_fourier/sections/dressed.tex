@@ -1,0 +1,379 @@
+\section{The one-leg multiplier and the dressed propagation}\label{app:dressed}
+
+This appendix gives English proofs of the one-leg multiplier (S23,
+(201)--(210)), of the estimates for the dressed triangular system used in
+the summation argument (S24, (212)--(223)), and of the volume readings of
+the harmonic reference (S25, (228)--(231)). Notation is that of
+Appendices~\ref{app:crossing}, \ref{app:packets}, \ref{app:returns} and
+\ref{app:graded}; $U(t)=S(t)^T=e^{tC^T}$ acts on coefficients, a
+subscript $h$ means action on leg $h$, and $[j]$ the sum over the $j$ legs.
+
+\subsection{Approximate invariance and the local operator}
+
+Fix $l\ge1$, $j=j_l$, an input and $\eta$, and write
+$f_j(H)=[O_j(\mathrm{Sym}\,H),S_\eta]$.
+
+\begin{lemma}[S23, (201)--(202)]\label{le:near-inv}
+$|V_l|_V+\|f_j\|\le C_l$ and
+$|\mathsf C_jV_l|_V+\|f_j\mathsf C_j\|\le C_l(n^{-1/2}+|\xi|)$, with the
+functional norm dual to $|\cdot|_V$. Consequently, on every fixed time
+interval, $U(t)^{\otimes j}V_l=V_l+o(1)$ and, for each leg $h$,
+$\prod_{r\ne h}U_r(t)V_l=U_h(t)^*V_l+o(1)$.
+\end{lemma}
+
+\begin{proof}
+The first bounds are Lemmas~\ref{le:twoleg}, \ref{le:graded} and
+\ref{le:source}. For $\mathsf C_jV_l$ integrate by parts in the time
+integral defining $Y_l$; the endpoints are bounded by $|X_l|_V$. For
+$f_j\mathsf C_j$ replace $O_j\mathsf C_j$ by $LO_j$ at cost $O_j(\eps)$
+(Lemma~\ref{le:graded}) and use detailed balance with
+$(L+i\xi)S_\eta=e^{i\xi T}P_T\sigma-\sigma$; both endpoints are
+$O(N^{-1/2})$ in normalized norm. For the last statement,
+$0\le I-U_h^*U_h\le I-(U^{\otimes j})^*U^{\otimes j}\le I$ and the middle
+form vanishes on $V_l$, so $(I-U_h^*U_h)V_l=o(1)$; apply $U_h^*$ to
+$U^{\otimes j}V_l=V_l+o(1)$.
+\end{proof}
+
+By Lemma~\ref{le:Delta} and the first-order expansion of $\Delta$, in
+energy coordinates $D_*=6\sum_{p,i}a_p(G_{pi})^3a_i^T+O_{\rm op}(\eps)$
+with $G=H_*^{-1}$, and $-D_*C^T=6K_q+O_{\rm op}(\eps)$ since $Ca_i=-b_i$.
+By Lemma~\ref{le:near-inv} the integral in Lemma~\ref{le:newest}, acting
+on $V_l$, may replace the propagation of the other legs by $U(t)^*$ on
+the chosen leg. The static term $\eps^2\mathsf M$ of
+Proposition~\ref{pr:retained} and the return of the next level thus
+combine into the single one-leg operator
+\begin{equation}\label{eq:dr-loc}
+ B_n^{\rm loc}=6K_q-6\int_0^{(A+1)n}K(t)U(t)^*\,dt .
+\end{equation}
+
+\begin{lemma}[S23, (204)]\label{le:face-band}
+Let $E_d$ project onto phase-space coordinates within normal distance $d$
+of a face, $d$ fixed. Then $|(E_d)_hV_l|_V=o(1)$ for every leg $h$.
+\end{lemma}
+
+\begin{proof}
+Treat the other legs as Hilbert-space valued. The norm loss in the proof
+of Lemma~\ref{le:near-inv} gives
+$\int_0^1|(\Gamma^{1/2}P_pU(t))_hV_l|_V^2\,dt=o(1)$, since the momentum
+block of $C^T+C$ is $-2\Gamma$. All fixed-order time derivatives of the
+integrand are uniformly bounded, so every fixed derivative at $t=0$ also
+tends to zero. The momentum and position energy components of the leg
+satisfy $p'=H_*^{1/2}z-\Gamma p$ and $p''=-H_*p-\Gamma p'$. On the faces
+all fixed derivatives of $p$ vanish in the limit; the normal coupling to
+the next layer is $-1$ and the transverse operator is bounded, so the
+second equation propagates this layer by layer to any fixed depth, and
+the first gives the same for $H_*^{1/2}z$. Uniform approximation of
+$H_*^{-1/2}$ by finite-range matrices completes the proof.
+\end{proof}
+
+With the bare dispersion and normalized Haar measure put
+\[
+ J(k)=\begin{pmatrix}0&-\Omega\\\Omega&0\end{pmatrix},\quad
+ H_t(x)=\int e^{ik\cdot x}\frac{\cos(t\Omega(k))}{\Omega(k)^2}\,dk,\quad
+ h_t(k)=\sum_{x\in\mathbb Z^3}e^{-ik\cdot x}H_t(x)^3 ,
+\]
+so that $\|h_t\|_\infty\le C(1+t)^{-7/6}$ by the dispersive bound used in
+Lemma~\ref{le:decay} and Parseval for the other two factors, and $h_t$ is
+real, even and continuous. Let
+\[
+ B_\infty(k)=6\begin{pmatrix}0&h_0/\Omega\\0&0\end{pmatrix}
+ -6\int_0^\infty h_t(k)\begin{pmatrix}0&0\\0&1\end{pmatrix}e^{-tJ(k)}\,dt ,
+\]
+sampled on the periodic grid.
+
+\begin{lemma}[S23, (205)]\label{le:bulk-symbol}
+$|(B_n^{\rm loc}-B_\infty)_hV_l|_V=o(1)$ and $|(C^T-J)_hV_l|_V=o(1)$, also
+after any fixed continuous matrix multiplier acts on leg $h$.
+\end{lemma}
+
+\begin{proof}
+Truncate both time integrals at a fixed time. Approximate $H_*^{\pm1/2}$
+and the matrix exponential by polynomials and use that entrywise cubes
+are uniformly continuous in operator norm on bounded sets, being
+compressions of tensor products. The truncated operators then become
+fixed combinations of finite-range matrix products, entrywise products
+and sums; removing the $O(\eps)$ self-consistent diagonal costs $o(1)$.
+Away from the faces their columns coincide with those of the infinite
+lattice, and periodic sampling equals periodization of the
+finite-range kernels; only columns in a face band of fixed width differ,
+which is negligible by Lemma~\ref{le:face-band}. On the infinite
+lattice the same approximations have uniform symbol errors. Remove the
+truncation with the integrable bounds on the slab (Lemma~\ref{le:decay})
+and for $h_t$. No decay of long-time periodic propagation is used.
+\end{proof}
+
+\subsection{The polarization-diagonal multiplier}
+
+Let $\Pi_s$ be the spectral projection of $J$ for $is\Omega$, $s=\pm1$,
+and
+\begin{equation}\label{eq:dr-dleg}
+ D_{\rm leg}(k)=\sum_sd_s(k)\Pi_s,\qquad
+ d_s=-3is\frac{h_0}{\Omega}-3\int_0^\infty h_te^{-is\Omega t}\,dt .
+\end{equation}
+This is the polarization-diagonal part of $B_\infty$, and it preserves
+real tensors.
+
+\begin{lemma}[S23, (207)]\label{le:offdiag-leg}
+$f_j((B_\infty-D_{\rm leg})_hV_l)=o(1)$.
+\end{lemma}
+
+\begin{proof}
+Since $\Omega\ge1$, the bounded multiplier
+$Z=\sum_{s\ne r}\Pi_sB_\infty\Pi_r/(i(s-r)\Omega)$ satisfies
+$B_\infty-D_{\rm leg}=JZ-ZJ$. Replacing $J$ by $C^T$ costs $o(1)$ by
+Lemma~\ref{le:bulk-symbol}, also after $Z$; the other legs commute with
+$Z_h$. Hence the pairing equals
+$f_j(\mathsf C_jZ_hV_l)-f_j(Z_h\mathsf C_jV_l)+o(1)$, and both terms are
+$o(1)$ by Lemma~\ref{le:near-inv}. Only the pairing is small, not the
+tensor norm.
+\end{proof}
+
+\begin{lemma}[S23, (208)--(209)]\label{le:lambda}
+$\lambda(k)=-\Re d_s(k)$ does not depend on $s$ and is the continuous
+representative of
+\[
+ \lambda(k_0)=\frac{9\pi}8\int\frac{\delta_{\rm reg}(\Omega_0+\Omega_1
+ -\Omega_2-\Omega_3)}{\Omega_1^2\Omega_2^2\Omega_3^2}\,dk_1dk_2,\qquad
+ k_3=k_0+k_1-k_2 .
+\]
+In particular $2\lambda$ is the sum of the four diagonal terms of the
+loss in \eqref{eq:form}. Moreover $\lambda_*=\min\lambda>0$, and with
+$\mathsf D^{\rm leg}_j=\sum_{h\le j}(D_{\rm leg})_h$,
+$\|\exp\{t(\mathsf C_j+\eps^2\mathsf D^{\rm leg}_j)\}\|\le
+e^{-j\eps^2\lambda_*t}$ for $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+Insert $e^{-ut}$, $u>0$, in \eqref{eq:dr-dleg} and take real parts.
+$h_t$ is a convolution of three factors $\cos(t\Omega)/\Omega^2$;
+expanding the cosines gives eight sign patterns of weight $1/8$, and with
+the outer phase $e^{-i\Omega_0t}$ the half-line integral gives
+$\pi\delta_u$. By strict subadditivity only the three patterns with two
+plus signs and one minus sign can resonate; reversing the momentum of
+the minus leg gives the constraint. The removal of the width in the
+proof of Lemma~\ref{le:four-leg} applies to the same positive measure
+with bounded continuous weight, and the coefficient is
+$3\cdot3\pi/8$. Integrable time domination makes the limit uniform in
+$k_0$. In \eqref{eq:form} each of the four diagonal squares removes one
+factor $\Omega_i^2$, which gives $2\lambda$.
+
+For positivity, given $k_0$ choose $k_1$ with $v(k_1)\ne v(k_0)$ and put
+$k_2=k_0$, $k_3=k_1$. This point is resonant and the energy gradient in
+$k_2$ is $v(k_1)-v(k_0)\ne0$, so the implicit function theorem gives a
+local coarea lower bound that is continuous and positive near $k_0$;
+compactness gives $\lambda_*>0$. This says nothing about a gap of $\A$.
+Finally $\mathsf C_j$ is dissipative and the Hermitian part of each leg
+multiplier is at most $-\lambda_*$, so differentiating the squared norm
+gives the bound.
+\end{proof}
+
+\begin{proposition}[S23, (210)]\label{pr:WL}
+With
+$W_L=\sum_{l=2}^L\eps^{l-2}O_{j_l}\overline Y_l
++\sum_{l=1}^L\eps^lO_{j_l}(\mathsf D^{\rm leg}_{j_l}Y_l)$ and the input
+$F_{m,n}$, for every fixed $m$,
+\[
+ \lim_{L\to\infty}\limsup_n\Big|\int\big([\mathcal A_6X_2,S_\eta]
+ -[W_L,S_\eta]\big)\,d\eta\Big|=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{pr:retained} with $L_0=L+1$, keeping the descent
+from level $L+1$ to $L$ and dropping the average and the static term of
+level $L+1$. Their cost is at most $C_l\eps\sqrt n\prod_{h=2}^lq_h$ with
+$l=L+1$, by Lemmas~\ref{le:unequal} and \ref{le:tail} and
+$\|\mathsf M_j\|\le Cj$, and tends to zero as $L\to\infty$ after the size
+limit. On each retained level combine the descent from the next level
+with the static term of this level (for $l=1$ with the initial quartic
+term of Lemma~\ref{le:newest}); both carry $\eps^l$. By
+Lemmas~\ref{le:near-inv}--\ref{le:offdiag-leg} they act as
+$\mathsf D^{\rm leg}_{j_l}$ on $Y_l$ up to $o(1)$ in the pairing, since
+$\eps^ln^{l/2}$ is bounded. Bulk multipliers are used only for
+short-time operators; the long open-slab propagation in $Y_l$ and the
+true propagation in $S_\eta$ are not replaced.
+\end{proof}
+
+\subsection{The dressed triangular system}
+
+Let $\mathcal F$, $\mathcal F_j$, $P$, $s_i$, $J_i$ and the system
+\eqref{eq:triangular} be as in Appendix~\ref{app:crossing}, and write
+$Q_i=\prod_{v\le i}(1+s_v)^{-1/2}$, $q_i=(1+s_i)^{-1/2}$, $Q_0=1$.
+
+\begin{lemma}[S24, (212)--(213)]\label{le:F-weak}
+$|\mathcal F(Z)|\le C_A\|Z\|_{H^1(0,A;*)}$ and
+$\mathcal F((\partial_r-nL)Z)=n([Z(A),\sigma]-[Z(0),P_{nA}\sigma])$. For
+fixed $j$ and coefficients $Y$ bounded in $H^1$,
+$\mathcal F_j(\mathsf C_jY)=o(1)$; and $\mathcal F_j(Y)=o(1)$ if three
+specified legs of $Y$ sit at fixed offsets from a common site and the
+remainder, stacked at that site, has bounded normalized square sum in
+$H^1$.
+\end{lemma}
+
+\begin{proof}
+The first bound follows by integrating by parts against the primitive of
+the true source and Lemma~\ref{le:source} on subintervals with a trace
+inequality; the identity by differentiating and detailed balance. For
+the first weak statement replace $O_j\mathsf C_j$ by $LO_j$ at cost
+$O_j(\eps)$, including the time derivative, use the identity and divide
+by $n$; the endpoint pairings are $O(N^{-1/2})$. In
+$\mathcal F(\partial_rO_jY)/n$ only the $L^1$ norm of $Y'$ is needed. For
+the second replace $Y$ by $R^{-1}\int_0^RU(t)^{\otimes j}Y\,dt$; the
+difference is $\mathsf C_j$ applied to an $H^1$-bounded family, and the
+average has $H^1$ norm $O(R^{-1/2})$ by Lemma~\ref{le:threeleg}(ii)
+(offsets and components as in Lemma~\ref{le:three-src}). Let $n\to\infty$
+first, then $R\to\infty$.
+\end{proof}
+
+\begin{lemma}[S24, (215)--(217)]\label{le:dressed-norm}
+For $0\le r\le A$, $|Z_i(r)|_V\le C_iQ_i$ and
+$\sqrt n\,p_e(Z_i(r);0)\le C_iQ_i/q_i$, with $C_i\le\exp(C(i+1)^6)$ for
+fixed $P$ and $K_0$, uniformly in fixed offsets $e$; the same holds for
+fixed numbers of time derivatives. For each fixed $i$,
+$\sqrt n\,p_e(Z_i(r);h)\to0$ as $h\to\infty$ uniformly, and readings of
+two old legs, or one old and one new leg, are $o(1)$ even at $h=0$.
+\end{lemma}
+
+\begin{proof}
+$H_*^{\pm1/2}$, $P$, $P_0$ and $e^{vP}$ for bounded $v$ have
+exponentially weighted absolute row and column sums, and they commute
+with $U$, so they can be moved to the outside of any read leg at fixed
+cost. At level $i\ge1$,
+$Z_i(r)=\eps\int_0^{nr}e^{-s_it/n}U_P(t)^{\otimes J_i}
+\mathsf R_{J_{i-1}}Z_{i-1}(r-t/n)\,dt$ with $U_P(t)=U(t)e^{\eps^2tP}$.
+Expanding $e^{\eps^2tP}$ leg by leg puts operator powers outside the time
+integral and scalars $(\eps^2t)^m/m!$ into the weight, at cost
+$\exp(A\ell\|P\|)$ per leg. The three new legs at a common site are
+treated by Lemma~\ref{le:threeleg}(ii) with the weight
+$e^{-s_it/n}$, whose $L^2(0,An)$ norm times $\eps$ is at most $Cq_i$.
+This gives the first bound. Two-leg readings follow the proof of
+Lemma~\ref{le:old-legs}, with the damping inside the square integral,
+and give the second. Level $0$ is a $1/n$ time average applied to $H$,
+for which Lemma~\ref{le:old-legs} gives the uniform decay in $h$; the
+recursion propagates it to each fixed level, and the case of one old
+and one new leg is reduced, after truncating $t$ and finite-range
+approximation, to a pair of readings on the previous level. The degree
+costs are absorbed by Lemma~\ref{le:budget}.
+\end{proof}
+
+Let $T_{\rm ret}=6\int_0^{(2A+1)n}K(t)U(t)^*\,dt$, $\Lambda=\lambda$
+acting on one leg, and for $j=J_i$ put
+$E_i=n((\mathsf A_P)_{[j]}-\mathsf L_{jj})Z_i-n\mathsf L_{j,j+2}Z_{i+1}$ with
+$\mathsf A_P=C^T+\eps^2P$ and $b=n\eps^2$.
+
+\begin{lemma}[S24, (218)--(220)]\label{le:fixed-level}
+For each fixed $i$, in normalized $H^1$ norm,
+$\mathsf D^\downarrow_{j_l}Z_0=o(\eps)$,
+$\mathsf D^\downarrow_{J_i+2}Z_{i+1}=-\eps(T_{\rm ret})_{[J_i]}Z_i+o(\eps)$,
+$\|\mathsf C_{J_i}Z_i\|_{H^1}=O_i(n^{-1/2})$, and
+\begin{align*}
+ &n\eps\,\mathcal F_j(\mathsf P_jZ_i)=o(1),\qquad
+ n\mathcal F_{j_l-2}(\mathsf L_{j_l-2,j_l}Z_0)=o(1),\\
+ &\mathcal F_j(E_i)=b\,\mathcal F_j((P_{\rm per}-D_{\rm leg})_{[j]}Z_i)+o(1),\\
+ &\Re\ip{Z_i}{(T_{\rm ret})_{[j]}Z_i}_j=\ip{Z_i}{\Lambda_{[j]}Z_i}_j+o(1),\\
+ &\Re\ip{Z_i}{P_{[j]}Z_i}_j\le-\ip{Z_i}{\Lambda_{[j]}Z_i}_j
+ +j\gamma\|Z_i\|_j^2+o(1),
+\end{align*}
+uniformly in $r$ and also for $Z_i'$. Here $P_{\rm per}$ is the bare
+periodic multiplier of $P$ and $\gamma$ its periodic error.
+\end{lemma}
+
+\begin{proof}
+The first statement follows from Lemma~\ref{le:dressed-norm} at level
+$0$ and the three-leg reading bound. For the second, a descent reading an
+old leg vanishes by Lemma~\ref{le:dressed-norm}; if all three read legs
+are new, the counting of Lemma~\ref{le:newest} gives $-6$ with the other
+legs propagated along the same time. Truncate $t$ by the two-new-leg
+bound, remove $e^{-s_{i+1}t/n}$ and $e^{\eps^2tP}$ on the bounded
+interval, and replace $Z_i(r-t/n)$ by $Z_i(r)$, extending by zero to
+negative times since $g$ vanishes near zero. The system gives
+$\|\mathsf C_{J_i}Z_i\|_{H^1}=O_i(n^{-1/2})$, so
+Lemma~\ref{le:near-inv} applies at each time and to derivatives, and the
+truncation is removed. The pairing with $\mathsf P_j$ is
+Lemma~\ref{le:second-order} combined with Lemma~\ref{le:F-weak}.
+
+By separation (Lemma~\ref{le:dressed-norm}),
+Lemma~\ref{le:second-order} holds for $Z_i$ and its derivative, with
+$\mathsf M_j$ replaced by $6(K_q)_{[j]}$. The face-band statement of
+Lemma~\ref{le:face-band} holds for every leg and derivative, so the
+short-time bulk replacement of Lemma~\ref{le:bulk-symbol} applies to $P$,
+$6K_q$ and $T_{\rm ret}$, and $6K_q-T_{\rm ret}$ gives $B_\infty$.
+Off-diagonal polarization blocks are commutators with $\mathsf C_j$ as in
+Lemma~\ref{le:offdiag-leg}, handled in the pairing by
+Lemma~\ref{le:F-weak} and in the energy by $\mathsf C_j^*Z_i=o(1)$. The
+polarization-diagonal block of $6K_q$ is purely imaginary, so the real
+diagonal part of $T_{\rm ret}$ is $\Lambda$. The last line is the periodic
+approximation error of $P$.
+\end{proof}
+
+\begin{lemma}[S24, (221)--(223)]\label{le:transfer}
+Applying the differentiated identity of Lemma~\ref{le:F-weak} to
+$\sum_{i\le m}O_{J_i}Z_i$ gives
+\[
+ 0=\mathcal F_{j_l}(gH)-n\mathcal F_{j_l-2}(\mathsf L_{j_l-2,j_l}Z_0)
+ +\sum_{i=0}^m\mathcal F_{J_i}(E_i-s_iZ_i)
+ -n\eps\,\mathcal F_{J_m+2}(\mathsf R_{J_m}Z_m),
+\]
+the last term being $O(\sqrt n\exp(C(m+2)^6)Q_m)=o(1)$. In the factorial
+inner product $\mathsf R_j^*=-\mathsf D^\downarrow_{j+2}$, and for
+$i\ge1$
+\[
+ n\eps\,\Re\ip{Z_i}{\mathsf R_{J_{i-1}}Z_{i-1}}_{J_i}
+ =b\,\ip{Z_{i-1}}{\Lambda_{[J_{i-1}]}Z_{i-1}}_{J_{i-1}}+o(1),
+\]
+also for time derivatives.
+\end{lemma}
+
+\begin{proof}
+Both endpoints vanish: at $r=0$ by zero initial data and at $r=A$
+because the orthogonal polynomials are orthogonal to $\sigma$. All rises
+except the last cancel in \eqref{eq:triangular}; the last is bounded by
+Lemmas~\ref{le:F-weak} and \ref{le:dressed-norm} and the degree budget.
+The adjoint relation is the coefficient identity in
+Lemma~\ref{le:second-order}. The transfer identity follows from the
+second statement of Lemma~\ref{le:fixed-level} applied to the descent of
+$Z_i$, and then its real-part statement. Its coefficient is exactly one.
+For fixed $K_0,P$ the costs of the diagonal, descending and damping
+terms are summable in $i$, so the identity may be truncated at a fixed
+level before the size limit, which gives the bound on
+$\limsup_n|\mathcal F_{j_l}(gH)|$ and the energy inequalities stated in
+Appendix~\ref{app:crossing}.
+\end{proof}
+
+\subsection{Volume readings of the harmonic reference}
+
+\begin{lemma}[S25, (230)--(231)]\label{le:volume-read}
+In harmonic energy coordinates the bias derivative of the covariance is
+\[
+ H_n(t)=\int_0^tS(u)P_p^T\Gamma J\Gamma P_pS(u)^*\,du
+ =\Theta\Big(\int_0^tT(u)^*JT(u)\,du\Big)\Theta,\qquad\|H_n(t)\|\le\tfrac12 .
+\]
+For $t=\tau/\eps^2$,
+\[
+ \frac{\delta\E E^H_w(t)}{ND}\to\int_0^1\!\!\int w(X)h_0(\tau,\ell X,k)\,dk\,dX,
+ \qquad
+ \frac{\delta\E I^H(t)}{ND}\to\int_0^1\!\!\int v(k)h_0(\tau,\ell X,k)\,dk\,dX .
+\]
+\end{lemma}
+
+\begin{proof}
+The bath noise covariance is twice the temperature, so the bias
+derivative gives the face sign $J$; Lemma~\ref{le:readout} gives the norm
+bound. On a packet of Proposition~\ref{pr:packets} at a non-grazing
+time $\tau$ that is not a hitting time, the same proof shows that the
+bracket acts by $\sum_{d_i<\tau}\eta_i(1-\mathcal R)\mathcal R^{i-1}/2$ up to
+$o(1)$; the conjugation by $\Theta$ reverses the ray, so the multiplier
+is the incoming free solution $h_0(\tau,\ell X,sk)$. Write
+$E^H_w$ and $I^H$ as $x^TBx/2$ with uniformly bounded Hessians. On bulk
+packets the diagonal expectation of the first tends to $w(X)$, since the
+unweighted energy Hessian is the identity and the weight may be frozen on
+width $o(n)$. For the current, the position and momentum amplitudes tend
+to $1/(\sqrt2\Omega)$ and $-is/\sqrt2$ and the normal shift gives
+$e^{ik_1}$, so the symmetric bond current has expectation
+$-\Re\big(\frac{is}{2\Omega}(1+e^{-ik_1})(e^{ik_1}-1)\big)=sv(k)$.
+Compute $\mathrm{Tr}(BH_n)/(2ND)$ on the frame of
+Proposition~\ref{pr:packets}; uniform bounds give dominated convergence
+along rays, and the two polarizations cancel the $1/2$. The volume trace
+is used because a thin face cannot be read from a normalized volume
+approximation.
+\end{proof}

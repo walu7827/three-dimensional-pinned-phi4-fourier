@@ -185,11 +185,11 @@ two, then sums over the shared site. This is the three-leg estimate,
 Lemma~\ref{le:threeleg}(ii). It costs $\sqrt{R_l}$ per time interval, as opposed to $R_l$.
 The two-leg restrictions of Lemmas~\ref{le:twoleg} and \ref{le:unequal} retain the shared site during
 subsequent rises. When three legs are read back, the return on one old
-leg has the complex multiplier $D_{\rm leg}$ of (206). Its real part
+leg has the complex multiplier $D_{\rm leg}$ of \eqref{eq:dr-dleg}. Its real part
 is $-\lambda$ and its imaginary part is kept. Write a subscript $[j]$
 for the sum of the actions on the individual legs.
 
-In this notation S23, (210), for every fixed $m$, gives
+In this notation Proposition~\ref{pr:WL}, for every fixed $m$, gives
 \begin{align*}
  W_L&=\sum_{l=2}^L\eps^{l-2}O_{j_l}\overline Y_l+
        \sum_{l=1}^L\eps^l O_{j_l}(D_{{\rm leg},[j_l]}Y_l),\\
@@ -216,7 +216,7 @@ surface its real part and its imaginary part divided by the signed
 frequency are continuous functions of the three cosines. These cosines
 are recovered from the two transverse ones and $\Omega^2$.
 The passage back to the slab costs $o(1)$ on the specified inputs by
-(201), (204)--(205). This approximation can be removed at the end by
+Lemmas~\ref{le:near-inv}, \ref{le:face-band} and \ref{le:bulk-symbol}. This approximation can be removed at the end by
 Lemma~\ref{le:source}.
 
 For $0\le r\le A$ define
@@ -230,11 +230,11 @@ The integrated source estimate, Lemma~\ref{le:source}, and differentiation give
  \mathcal F((\partial_r-nL)Z)&=
  n\big([Z(A),\sigma]-[Z(0),P_{nA}\sigma]\big).
 \end{align*}
-Note the factor $n$ in the second line (S24, (212)).
+Note the factor $n$ in the second line (Lemma~\ref{le:F-weak}).
 After division by $n$ the endpoint pairings are $O(N^{-1/2})$ for
 bounded traces. This gives $\mathcal F_j(\mathsf C_jY)=o(1)$ on
 bounded $H^1$ families at fixed degree, using Lemma~\ref{le:graded}. The other test in
-(213) has three legs at fixed offsets from one site. Averaging over
+Lemma~\ref{le:F-weak} has three legs at fixed offsets from one site. Averaging over
 a harmonic interval of length $R$ leaves an $O(R^{-1/2})$ norm by
 Lemma~\ref{le:threeleg}(ii), while the difference is in the range of $\mathsf C_j$ on a
 bounded family for fixed $R$. Take $n$ large first.
@@ -261,7 +261,7 @@ The damping acts solely on the tests. Stop at $m=K_0+h$ for the first
 $h$ with $2\sum_{v=1}^h\rho^{v-1}\ge(3/2)\log n$. Then
 $m=O_{K_0}(\log\log n)$ and $Q_m\le n^{-3/4}$, where
 $Q_i=\prod_{v=1}^i(1+s_v)^{-1/2}$.
-By (215) the coefficient norms, including a time derivative, are
+By Lemma~\ref{le:dressed-norm} the coefficient norms, including a time derivative, are
 bounded by $\exp(C(i+1)^6)Q_i$ for fixed polynomials and $K_0$.
 This follows by applying the three-leg estimate with the damping
 inside the squared time integral. The loss from reading two specified
@@ -274,14 +274,14 @@ $\sigma$ at the final time. All rises except the last cancel in
 \eqref{eq:triangular}. The last costs
 $O(n\eps\exp(C(m+1)^6)Q_m)=o(1)$.
 For each fixed $i$, the remaining descent and diagonal terms are
-computed in (218)--(220). In the descent from $i+1$ any old leg among
+computed in Lemma~\ref{le:fixed-level}. In the descent from $i+1$ any old leg among
 the three read legs gives $o(\eps)$. Reading all three new legs yields
 $-\eps(T_{\rm ret})_{[J_i]}Z_i+o(\eps)$ for the leading descent,
 where the factor six from symmetrization is included in $T_{\rm ret}$.
 The real part paired with $Z_i$ equals that of
 $\Lambda_{[J_i]}$ up to $o(1)$, with $\Lambda$ the nonnegative
-multiplier $\lambda$ of (208). The static term supplies the rest of
-the complex multiplier. The two weak tests of (213) remove the
+multiplier $\lambda$ of Lemma~\ref{le:lambda}. The static term supplies the rest of
+the complex multiplier. The two weak tests of Lemma~\ref{le:F-weak} remove the
 off-diagonal commutator and local terms. Thus the error in the source
 pairing at this level is bounded by the damping and the multiplier
 error $n\eps^2\gamma J_i$, times the test norm, up to $o(1)$.
@@ -297,7 +297,7 @@ so that for each fixed $i$ the following limits exist.
 \end{align*}
 For fixed $K_0,P$, both $s_i Q_i$ and $Q_{i-1}$ are summable even
 after multiplication by $\exp(C(i+1)^6)$, since $\rho<2$.
-Consequently (221)--(222) give
+Consequently Lemma~\ref{le:transfer} gives
 \[
  \limsup_n|\mathcal F_{j_l}(gH)|
  \le C_A e^{aA}\sum_{i\ge0}(s_i+\ell\gamma J_i)N_i .
@@ -305,7 +305,7 @@ Consequently (221)--(222) give
 In the factorial inner product the adjoint of a rise is exactly
 the negative leading descent. Pairing \eqref{eq:triangular} with
 $Z_i$ therefore transfers the preceding loss with coefficient one,
-by (223). Apply the same argument to $Z_i'$ and integrate with the
+by Lemma~\ref{le:transfer}. Apply the same argument to $Z_i'$ and integrate with the
 weight $e^{-2ar}$. The final energy is nonnegative, so with
 $c=\ell\|\lambda\|_\infty$,
 \[
@@ -335,7 +335,7 @@ For fixed $l$, $\eps^{l-2}n^{l/2}/R_l$ for the averages and
 $\eps^l n^{l/2}$ for the one-leg terms are bounded. The bounds
 Lemmas~\ref{le:source}, \ref{le:graded} and \ref{le:twoleg} with the outer Fourier weights give domination.
 Thus we may take the size limit at fixed $m,L$, then $L\to\infty$,
-then $m\to\infty$ in \eqref{eq:combined}. This proves S24, (227).
+then $m\to\infty$ in \eqref{eq:combined}. This proves that the retained pairings vanish.
 
 \subsection{Recovering the harmonic reading and individual times}
 Let $e_r$ be layer energy including half of each incident spring,
@@ -345,9 +345,9 @@ $w(X)=1/2-X$, $E_w=\sum_r w(r/n)e_r$. Pathwise conservation gives
 \]
 Both terms survive on a crossing interval. In harmonic energy coordinates
 the derivative of the covariance is the integral of the propagated
-signed face covariance (S25, (230)). Its norm is at most $1/2$ by
+signed face covariance (Lemma~\ref{le:volume-read}). Its norm is at most $1/2$ by
 dissipation. The two volume traces of the reflected packet estimate
-(Proposition~\ref{pr:packets} and S25, (231)) give
+(Lemma~\ref{le:volume-read}) give
 \[
  \limn V^H_{\tau/\eps^2}
  =\frac1\tau\int w(x/\ell)h_0(\tau,x,k)\,dx\,dk
