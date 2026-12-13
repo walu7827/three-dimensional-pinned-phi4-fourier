@@ -169,22 +169,22 @@ covariance estimate across the split bounds the cumulant by
 $(Cr)^{Cr}e^{-c\,\mathrm{diam}/r}$. Summing all sites with one fixed
 preserves a bound of the same type, including the insertions produced
 by two coupling derivatives. In the Gram matrix of the Gibbs Appell
-polynomials used in S20, only partitions connecting the two slots
+polynomials of Section~\ref{sec:prop-graded}, only partitions connecting the two slots
 remain, with each block meeting both. Fixing one slot therefore anchors
 every block of the other. The row and column estimates, including
 factorials, give a Schur bound on the \emph{whole} matrix through degree
 $J$. One inversion of the lower-degree block gives the projections and
-the second-order remainder in (174)--(176), within the budget
+the second-order remainder in Lemma~\ref{le:graded}, within the budget
 $\exp(C(J+1)^4)$ of S21, Section~2, when
 $\eps\exp(C(J+1)^4)$ is small. This is enough for the increasing degrees
 used here. It avoids any estimate on a global density ratio.
 
-\paragraph{Propagation after a rise (S19--S23).}
+\paragraph{Propagation after a rise (S21--S23).}
 Three new position legs share a site. In the squared time integral
 one uses a pointwise bound on one propagator and Parseval on the other
-two, then sums over the shared site. This is the three-leg estimate
-(167). It costs $\sqrt{R_l}$ per time interval, as opposed to $R_l$.
-The two-leg restrictions in (177), (183) retain the shared site during
+two, then sums over the shared site. This is the three-leg estimate,
+Lemma~\ref{le:threeleg}(ii). It costs $\sqrt{R_l}$ per time interval, as opposed to $R_l$.
+The two-leg restrictions of Lemma~\ref{le:twoleg} and S21, (183) retain the shared site during
 subsequent rises. When three legs are read back, the return on one old
 leg has the complex multiplier $D_{\rm leg}$ of (206). Its real part
 is $-\lambda$ and its imaginary part is kept. Write a subscript $[j]$
@@ -234,10 +234,10 @@ The integrated source estimate (102) and differentiation give
 Note the factor $n$ in the second line (S24, (212)).
 After division by $n$ the endpoint pairings are $O(N^{-1/2})$ for
 bounded traces. This gives $\mathcal F_j(\mathsf C_jY)=o(1)$ on
-bounded $H^1$ families at fixed degree, using (176). The other test in
+bounded $H^1$ families at fixed degree, using Lemma~\ref{le:graded}. The other test in
 (213) has three legs at fixed offsets from one site. Averaging over
 a harmonic interval of length $R$ leaves an $O(R^{-1/2})$ norm by
-(167), while the difference is in the range of $\mathsf C_j$ on a
+Lemma~\ref{le:threeleg}(ii), while the difference is in the range of $\mathsf C_j$ on a
 bounded family for fixed $R$. Take $n$ large first.
 To obtain \eqref{eq:vanish} it suffices to prove
 $\mathcal F_{j_l}(gH)\to0$ for smooth $g$ supported inside $(0,A)$.
@@ -334,7 +334,7 @@ but the final energy inequalities are uniform in these choices.
 
 For fixed $l$, $\eps^{l-2}n^{l/2}/R_l$ for the averages and
 $\eps^l n^{l/2}$ for the one-leg terms are bounded. The bounds
-(102), (173), (177) with the outer Fourier weights give domination.
+(102), Lemmas~\ref{le:graded} and \ref{le:twoleg} with the outer Fourier weights give domination.
 Thus we may take the size limit at fixed $m,L$, then $L\to\infty$,
 then $m\to\infty$ in \eqref{eq:combined}. This proves S24, (227).
 
