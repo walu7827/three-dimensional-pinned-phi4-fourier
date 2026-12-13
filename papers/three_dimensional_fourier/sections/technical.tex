@@ -144,7 +144,7 @@ frequencies in the denominator. This formal calculation fixes the normalization;
 finite size, including the summation of returns, is the subject of
 Lemma~\ref{le:decay}, Appendix~\ref{app:packets} and Appendix~\ref{app:crossing}.
 
-In Lemma~\ref{le:decay}, S5 and Appendix~\ref{app:packets} the reflected propagator is estimated on a fixed multiple of
+In Lemma~\ref{le:decay}, Lemma~\ref{le:gr-read} and Appendix~\ref{app:packets} the reflected propagator is estimated on a fixed multiple of
 the crossing time. An integrable maximum entry paired with two square
 sums gives a tail of order $T^{-1/6}$ after cutting a return at microscopic
 time $T$. Reflection retains the transverse wave vector. For a short
@@ -167,7 +167,7 @@ With $k$ from \eqref{eq:cut}, let
 Only even degrees in the specified sector are used. On degrees through
 $d_*$ put $\|x\|_\pm^2=\sum_j e^{\pm cj}\|\Pi_j x\|^2$ for small fixed
 $c>0$. For a quadratic $F$, put $D_F=(\K-K_e)F$. The growing-degree
-estimate needed for the construction is S56, (1036), with the parameters of S99, (2460)--(2462),
+estimate needed for the construction is
 \begin{equation}\label{eq:weak}
  |\ip{x}{D_F}|\le C_\ell\|F\|
    \left(\delta_n\|x\|_-+\|\Pi_W\K^*x\|_-\right).
@@ -176,7 +176,7 @@ The test $x$ is arbitrary through degree $d_*$. It includes the last
 degree reached from $W$. This is needed for the unprojected residual.
 
 We record the degree and time bookkeeping, which determines the range
-of Theorem~\ref{th:main}. In S44--S47 the forced tensor equations are
+of Theorem~\ref{th:main}. In Appendices~\ref{app:growing} and~\ref{app:directional} the forced tensor equations are
 integrated against a smooth time envelope. Pairing against $x$ moves
 their interior evolution onto $\Pi_W\K^*x$. The uncancelled terms are
 the first return, the final time value, artificial damping and the last
@@ -194,7 +194,7 @@ $s_m\ge\exp(k^8)$. Thus $m=k+O(\log k)$ and $\log s_m\le Ck^8$.
 
 With $\chi(r)=\chi_0(r/B_*)$ for a fixed nonnegative smooth bump
 in the first half of the unit interval and $b_0=n\eps^2$, the test is
-given by the finite recursion of S56, (1031),
+given by the finite recursion
 \begin{align*}
  (\partial_r-n\mathsf C_{j_i}+s_i)Z_{i,l}
  &= {\bf1}_{i=l=0}\,n\eps\chi\,\mathsf R_2 O_2^{-1} F\\
@@ -203,40 +203,40 @@ given by the finite recursion of S56, (1031),
  Z_i&=\sum_{l=0}^{P_*} Z_{i,l},\qquad 0\le i\le m .
 \end{align*}
 Here $Z_{i,-1}=0$, the initial data vanish, and $\mathcal P_j$ is the
-commuting approximation in (1024) to the sum of single-leg returns.
+commuting approximation \eqref{eq:gr-P} to the sum of single-leg returns.
 Each insertion raises $l$ by one, while a rise preserves $l$.
 
 \paragraph{Errors with a power of size.}
-Using frequency and the transverse wave numbers as in S56, (1023),
+Using frequency and the transverse wave numbers as in Lemma~\ref{le:gr-fourier},
 approximate the truncated multiplier to $T_*^{-2}$. The coefficient sum,
 translations and common positive time shifts are bounded by a fixed
 power of $T_*$. Within a single interval the $r$ insertions have the
 ordered factor $(\eps^2t)^r/r!$. The same time must act on all three
 new legs. Commutation is only used within an interval, before the next
 rise. Including reflected propagation, allocation of insertions, leg
-choices, shifts, time derivatives and the final penalty, (2462) bounds
+choices, shifts, time derivatives and the final penalty, Lemma~\ref{le:gr-coarse} bounds
 the logarithm of the expansion cost by
 \begin{align*}
  C(m+2)\big[ &(m+2)^7(1+B_*)+\log s_m\\
  &+(P_*+1)(d_*+1)\{ku_*+\log(2+B_*+m+P_*)\}\big]
  \le C' k^{11}u_*^3=o(\log n).
 \end{align*}
-Here $d_*=O(k)$ asymptotically. In the weak three-leg test (616)--(617)
+Here $d_*=O(k)$ asymptotically. In the weak three-leg test of Lemma~\ref{le:gr-weak}
 start at $j\le4k+12$ and use
 $A_{j+2h}=C_1(k+1)^5(11/10)^h$ up to the last value at most
 $(\log n)/4$. At most $20\log(2+\log n)$ extra steps fit inside
 $d_*$. Its cost is $n^{-1/2}\exp(C(k+1)^5)$, and
 $\eps\exp(C(d_*+3)^4)=o(1)$ suffices for the Gibbs matrix estimates.
-Thus the face restriction (1027) still gives $n^{-1/32+o(1)}$.
+Thus the face restriction of Lemma~\ref{le:gr-layer} still gives $n^{-1/32+o(1)}$.
 Restoring the free ends, undoing the common shift and applying the
-short-time and offset cutoffs (623)--(624) preserve negative powers
+short-time and offset cutoffs of Lemma~\ref{le:gr-identities} preserve negative powers
 of size. The most recent interval retains a factor $\eps^2 t$ if it
 contains an insertion, and the complete return if it does not.
 
 \paragraph{Relative errors and the end of the evolution.}
 The tail bound $CT_*^{-1/6}$ is a relative estimate on the actual
 tensor. After norm conversion it costs
-$\exp(-ku_*/6+O(k))=o(e^{-bk})$. The tensors must be summed before this bound is applied. With the level and insertion indices above, (1032) gives
+$\exp(-ku_*/6+O(k))=o(e^{-bk})$. The tensors must be summed before this bound is applied. With the level and insertion indices above, Lemma~\ref{le:gr-sum} gives
 \[
  \sup_t\sum_{i,l}4^l\|Z_{i,l}(t)\|^2\le e^{C(1+B_*)(m+1)} .
 \]
@@ -246,11 +246,11 @@ This absorbs the later factor $\exp(Ck^8+O(d_*))$ because
 $P_*/k^8\to\infty$.
 
 \paragraph{The final time value.}
-We recall how the strict inequality of S46, (692), enters. Let $a_s$
+We recall how the strict inequality of Lemma~\ref{le:dir-strict} enters. Let $a_s$
 be the weight of a leg with polarization $s$ and longitudinal velocity
 $v_s$ at normalized position $x$. In this paragraph $t$ measures
 remaining time to a chosen endpoint. The weighted three-leg return
-$\mathcal J(a)$ of (688) inserts the product of three weights on
+$\mathcal J(a)$ of \eqref{eq:dir-J} inserts the product of three weights on
 the new legs. In particular $\mathcal J(1)=\lambda$.
 For fixed $T_0,\xi_0>0$ the weight satisfies
 \[
@@ -269,14 +269,14 @@ $(v_s\partial_x-\partial_t)g_s=D_0|v_s|g_s$.
 For large fixed $D_0$ this dominates the single-leg loss there.
 The variation of $\mathcal J$ in $g$ is nonnegative and, after
 $1+1/v_*$, strictly positive uniformly by the accessibility estimate
-(664). Thus the perturbation $f(t)-g$ can start with $f>0$,
+of Lemma~\ref{le:dir-access}. Thus the perturbation $f(t)-g$ can start with $f>0$,
 grow until that time and then decrease to a negative value while
-keeping the variation strictly negative, as in (693).
-The face adjustments in (686)--(691) preserve a fixed margin.
+keeping the variation strictly negative, as in the proof of Lemma~\ref{le:dir-strict}.
+The face adjustments in \eqref{eq:dir-S} and Lemmas~\ref{le:dir-transport}--\ref{le:dir-return} preserve a fixed margin.
 
 In the tensor energy the weight acts on the output. Square roots on
 the other legs allow the single-leg relative errors to be charged
-to the weighted norm. For the product energy $E$ this gives (695) on
+to the weighted norm. For the product energy $E$ this gives, as in Proposition~\ref{pr:dir-energy}, on
 successive fixed intervals,
 \[
  E(r)\le q E(r-T_0)+C\int_{r-T_0}^{r}\chi(u)^2\,du+\eta_n ,
@@ -289,8 +289,8 @@ The endpoint comparison of the product weights gives, for some $c_i>0$,
  \sup_{0\le r\le B_*}\sum_i e^{c_2j_i}\|Z_i(r)\|^2\le C\|F\|^2,\qquad
  \sum_i e^{c_2 j_i}\|Z_i(B_*)\|^2\le Ce^{-c_3 k}\|F\|^2 .
 \]
-Here the first bound uses (695) also on intervals ending earlier.
-Summing the damping errors in (1035) uses $7/5<2$ as in
+Here the first bound uses the same inequality also on intervals ending earlier.
+Summing the damping errors in Proposition~\ref{pr:dir-energy} uses $7/5<2$ as in
 Appendix~\ref{app:crossing}. For unit input the last uncancelled rise
 costs $Ck\exp(C(k+1)^5-k^8/2)$.
 

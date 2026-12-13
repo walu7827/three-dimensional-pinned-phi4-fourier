@@ -18,8 +18,7 @@ polynomial degree $j$ in $\mu$.
 
 \subsection{The approximate Poisson solution}
 
-\begin{estimate}[Polynomial approximation of the boundary source,
-S42--S47, S56 and S99]\label{est:p}
+\begin{estimate}[Polynomial approximation of the boundary source]\label{est:p}
 For sufficiently large $n$ at fixed kinetic thickness put
 \begin{equation}\label{eq:cut}
  k=\left\lfloor\frac{(\log n)^{1/11}}{\log(2+\log n)}\right\rfloor .
@@ -32,16 +31,15 @@ $p_n,z_n$, constructed by finite matrix operations, such that
  g_n:=\half-\ip{B}{p_n}&\longrightarrow\G .\label{eq:gn}
 \end{align}
 The constants can depend on bounds for the aspect ratio. The convergence in
-\eqref{eq:gn} is qualitative. The sign convention is
-$z_n=-w$ in S99 (2461).
+\eqref{eq:gn} is qualitative.
 \end{estimate}
 
 The scalar in \eqref{eq:gn} is computed on a finite quadratic space,
 with the bath source on both sides; \eqref{eq:p} is what relates this
 matrix to the actual dynamics. Replacing the anharmonic force by a change
 of spring constant would miss the four-leg contribution to the matrix.
-Appendix~\ref{app:construction} gives the construction and identifies
-the separate long estimates on which it rests. The proof of the
+Appendix~\ref{app:construction} gives the construction; the estimates on
+which it rests are proved in Appendices~\ref{app:packets}--\ref{app:prop}. The proof of the
 observation law uses no bound on the inverse of the full $\K$.
 
 \subsection{From the approximate solution to the response}
