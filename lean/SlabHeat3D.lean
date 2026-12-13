@@ -296,3 +296,6 @@ import SlabHeat3D.Crossing233Scale
 import SlabHeat3D.Crossing233Scaled
 import SlabHeat3D.Crossing233Physical
 import SlabHeat3D.Crossing230Frame
+import SlabHeat3D.Crossing231Polar
+import SlabHeat3D.Crossing232Free
+import SlabHeat3D.Crossing232Volume
