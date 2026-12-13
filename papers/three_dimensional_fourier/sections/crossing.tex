@@ -52,8 +52,8 @@ by the volume inner product. In particular $h_n$ is the Riesz
 representative of the finite-crystal response
 \[
  (g,h_n(b))_{X,k}=\left[\Q_n(g),\int_0^{nb/\ell}P_u\sigma\,du\right].
-\] The estimates (102),
-(107) give $\|h_n\|\le C_A$ and $\|S_\eta\|_*\le C_A$, where
+\] Lemma~\ref{le:source} and the estimate S12,
+(107), give $\|h_n\|\le C_A$ and $\|S_\eta\|_*\le C_A$, where
 \[
  S_\eta=\int_0^T e^{i\xi v}P_v\sigma\,dv,\quad
  F_\partial=\int_0^\infty e^{i\xi t}P_t^H\sigma\,dt,\quad
@@ -139,7 +139,7 @@ We detail the estimates needed to pass from harmonic to true orthogonal
 degree. The fourth-degree pairing vanishes after frequency integration
 by S14, (128). The sixth-degree term reduces by (146), (154) to
 $[\mathcal A_6 X_2,S_\eta]$, with $\mathcal A_6$ the Gibbs Appell polynomial
-of S17 at $U=0$. This step removes internal contractions. Keeping an
+of Definition~\ref{de:appell} (S17 at $U=0$). This step removes internal contractions. Keeping an
 uncentred harmonic polynomial here would allow even a constant contraction
 to carry a factor of volume.
 
@@ -160,7 +160,7 @@ For $l\ge2$ let $\overline Y_l$ use the weight $e^{i\xi t}/R_l$.
 Then $(\mathsf C_{j_l}+i\xi)Y_l=\overline Y_l-X_l$.
 The following two estimates control the iteration.
 
-\paragraph{Uniform control in degree (S20--S21).}
+\paragraph{Uniform control in degree.}
 Strong convexity gives one-site $L^r$ bounds $C\sqrt r$. In the
 moment-partition expression for an $r$-point cumulant, split the sites
 into two groups at separation of order $\mathrm{diam}/r$.
@@ -175,7 +175,7 @@ every block of the other. The row and column estimates, including
 factorials, give a Schur bound on the \emph{whole} matrix through degree
 $J$. One inversion of the lower-degree block gives the projections and
 the second-order remainder in Lemma~\ref{le:graded}, within the budget
-$\exp(C(J+1)^4)$ of S21, Section~2, when
+$\exp(C(J+1)^4)$ of Lemma~\ref{le:budget}, when
 $\eps\exp(C(J+1)^4)$ is small. This is enough for the increasing degrees
 used here. It avoids any estimate on a global density ratio.
 
@@ -184,7 +184,7 @@ Three new position legs share a site. In the squared time integral
 one uses a pointwise bound on one propagator and Parseval on the other
 two, then sums over the shared site. This is the three-leg estimate,
 Lemma~\ref{le:threeleg}(ii). It costs $\sqrt{R_l}$ per time interval, as opposed to $R_l$.
-The two-leg restrictions of Lemma~\ref{le:twoleg} and S21, (183) retain the shared site during
+The two-leg restrictions of Lemmas~\ref{le:twoleg} and \ref{le:unequal} retain the shared site during
 subsequent rises. When three legs are read back, the return on one old
 leg has the complex multiplier $D_{\rm leg}$ of (206). Its real part
 is $-\lambda$ and its imaginary part is kept. Write a subscript $[j]$
@@ -200,7 +200,7 @@ In this notation S23, (210), for every fixed $m$, gives
 Here the inputs and weights of $F_{m,n}$ are restored by linearity.
 One iterates through level $L+1$ to retain its descent to $L$.
 The omitted averages and static terms are controlled by products of
-$\eps\sqrt{R_l}$ from (183)--(185). The absolute value is outside
+$\eps\sqrt{R_l}$ from Lemma~\ref{le:unequal} and S21, (184)--(185). The absolute value is outside
 the integral. We next show that each retained pairing vanishes.
 
 \subsection{Vanishing of the higher-degree tests}
@@ -218,14 +218,14 @@ frequency are continuous functions of the three cosines. These cosines
 are recovered from the two transverse ones and $\Omega^2$.
 The passage back to the slab costs $o(1)$ on the specified inputs by
 (201), (204)--(205). This approximation can be removed at the end by
-(102).
+Lemma~\ref{le:source}.
 
 For $0\le r\le A$ define
 \[
  \mathcal F(Z)=n\int_0^A[Z(r),P_{n(A-r)}\sigma]\,dr,\qquad
  \mathcal F_j(Y)=\mathcal F(O_j\operatorname{Sym}Y).
 \]
-The integrated source estimate (102) and differentiation give
+The integrated source estimate, Lemma~\ref{le:source}, and differentiation give
 \begin{align*}
  |\mathcal F(Z)|&\le C_A\|Z\|_{H^1(0,A;*)},\\
  \mathcal F((\partial_r-nL)Z)&=
@@ -241,7 +241,7 @@ Lemma~\ref{le:threeleg}(ii), while the difference is in the range of $\mathsf C_
 bounded family for fixed $R$. Take $n$ large first.
 To obtain \eqref{eq:vanish} it suffices to prove
 $\mathcal F_{j_l}(gH)\to0$ for smooth $g$ supported inside $(0,A)$.
-Indeed $g(r)=e^{i\eta(A-r)}$ gives the desired pairing, and (102)
+Indeed $g(r)=e^{i\eta(A-r)}$ gives the desired pairing, and Lemma~\ref{le:source}
 allows approximation in $L^2$ of the scalar weight.
 
 Choose a second polynomial $P$ of the same type with periodic error
@@ -334,7 +334,7 @@ but the final energy inequalities are uniform in these choices.
 
 For fixed $l$, $\eps^{l-2}n^{l/2}/R_l$ for the averages and
 $\eps^l n^{l/2}$ for the one-leg terms are bounded. The bounds
-(102), Lemmas~\ref{le:graded} and \ref{le:twoleg} with the outer Fourier weights give domination.
+Lemmas~\ref{le:source}, \ref{le:graded} and \ref{le:twoleg} with the outer Fourier weights give domination.
 Thus we may take the size limit at fixed $m,L$, then $L\to\infty$,
 then $m\to\infty$ in \eqref{eq:combined}. This proves S24, (227).
 

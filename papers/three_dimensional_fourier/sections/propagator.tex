@@ -4,8 +4,7 @@ This appendix gives English proofs of the harmonic propagator bounds and
 the tensor estimates used in Appendices~\ref{app:crossing} and
 \ref{app:construction}. It replaces S4 (Sections~2--6), S14
 (Sections~1--2), S19 (Section~2) and S20 (Sections~1--3) of the
-supplement. Inputs that are still taken from the supplement are cited
-there by their S-number.
+supplement. Static Gibbs estimates are proved in Appendix~\ref{app:gibbs}.
 
 \subsection{Notation}
 Write $N=n+1$, $D=M^2$ and $V=ND$. Let $H_*=I-\Delta_{\rm lat}+3\eps\,
@@ -31,8 +30,8 @@ For $0\le t\le An$,
 Since $\|H(t)\|_{\rm op}\le C$ by conservation of mechanical energy, the
 lemma gives in particular
 $(V^{-1}\sum_{ij}|H_{ij}(t)|^4)^{1/2}\le\max_{ij}|H_{ij}(t)|\,|H(t)|_V$.
-The corresponding bound $C(1+t)^{-14/13}$ for the mixed position--momentum
-entries (S10, (83)) is used below as well.
+The corresponding bound for the mixed position--momentum entries,
+Corollary~\ref{co:mixed}, is used below as well.
 
 \begin{proof}
 \emph{Step 1: the self-consistent mass is constant away from the faces.}
@@ -228,17 +227,37 @@ there); the dependence on the window is accounted for in the cost bound
 S99, (2462). Its English proof is not yet included here.
 \end{remark}
 
+\begin{corollary}[S10, (83)]\label{co:mixed}
+For $0\le u\le An$ the rows $a_i=(P_qE(u))_i$ satisfy
+$\max_{i,k}|a_{ik}|\le C_A(1+u)^{-14/13}$.
+\end{corollary}
+
+\begin{proof}
+The position block is $E^{qq}(u)=H(u)H_*$, and $H_*$ has finite range and
+bounded entries, so Lemma~\ref{le:decay} bounds it by $C(1+u)^{-7/6}$.
+For the momentum block, $\E[q(u)p(0)^T]=E^{qp}(u)$ since the momentum
+covariance is the identity. Differentiating the stationarity relation
+$\E[q(u+r)q(r)^T]=H(u)$ in $r$ and using $\dot q=p$ gives
+$E^{qp}(u)=-H'(u)$. For $u\ge12$ approximate $H'(u)$ by the
+differentiation formula on the nodes $u-jh$, $0\le j\le12$. Its error is
+at most $Ch^{12}$, because all derivatives of $H$ have bounded entries
+(the drift matrix is bounded), and its main term is at most
+$Ch^{-1}\max_{v\in[u-12h,u]}\max_{ij}|H_{ij}(v)|\le Ch^{-1}(1+u)^{-7/6}$.
+The choice $h=(1+u)^{-7/78}$ balances both terms at $(1+u)^{-14/13}$. For
+$u<12$ the entries are bounded.
+\end{proof}
+
 The supplement (S4, Section~7) also checks \eqref{eq:prop-green} and the
 contour formula against direct matrix computations for $n=M=20$; this
 check plays no role in the proof.
 
 \subsection{Connected Wick tests}
 
-Use the rows $a_i=(P_qE(s))_i$ and $b_i=(YE(s))_i$ of S10, (85), with
+Use the rows $a_i=(P_qE(s))_i$ and $b_i=(YE(s))_i$, with
 $P_q$ the position projection and $Y$ a bounded row matrix, and let
 $\Delta=\mu(ZZ^T)-\Sigma$ be the difference of the interacting and
-harmonic static covariances, $\|\Delta\|_{\rm op}\le C\eps^2$ (S10,
-(84)). A \emph{connected Wick test} is a harmonic Wick polynomial
+harmonic static covariances, $\|\Delta\|_{\rm op}\le C\eps^2$
+(Lemma~\ref{le:Delta}). A \emph{connected Wick test} is a harmonic Wick polynomial
 represented by a connected graph whose vertices carry summed lattice
 labels and an even number of incident edges and free legs, whose edges
 are matrices of bounded operator norm, and whose free legs carry bounded
@@ -260,11 +279,11 @@ Harmonic propagation multiplies each free row on the right by $E(t)$, so
 it preserves the class. In a centred pairing, contract internal pairs with
 $\Delta$ and the remaining pairs with the true covariance; multi-point
 blocks are summed over relative displacements with the exponential
-cumulant bound S7, (58). Every block has an even number of legs, the
-centred graphs that remain are connected, and the Euler-circuit bound of
-S11 shows that each graph, divided by $V$, is bounded. The difference of
+cumulant bound of Lemma~\ref{le:cumulant}. Every block has an even number of legs, the
+centred graphs that remain are connected, and the Euler-circuit bound,
+Lemma~\ref{le:euler}, shows that each graph, divided by $V$, is bounded. The difference of
 the two states contains at least one additional factor $O(\eps)$, from
-S7, (58), S10, (84) and the vanishing of harmonic higher cumulants.
+Lemmas~\ref{le:cumulant}, \ref{le:cum-order}, \ref{le:Delta} and the vanishing of harmonic higher cumulants.
 Applying $\mathcal B$ attaches the differentiated leg to a new vertex that
 carries three further position legs; the harmonic Wick product may connect
 some of them to the existing legs by $\Sigma$, which preserves
@@ -287,7 +306,7 @@ three legs carry fixed offsets and position or momentum components.
 Replace $Z$ by its harmonic time average over $[0,R]$. Since
 $[LZ',S_\eta]=[Z',e^{i\xi T}P_T\sigma-\sigma]-i\xi[Z',S_\eta]$, the
 replacement costs $O(R(\eps+N^{-1/2}+|\xi|))$ by $L_H=L-\eps\mathcal B$,
-Lemma~\ref{le:graph}, the integrated source bound S12, (102), and
+Lemma~\ref{le:graph}, the integrated source bound, Lemma~\ref{le:source}, and
 $\|\sigma\|_*\le CN^{-1/2}$. By Lemma~\ref{le:graph} the mean square of
 the average may be computed harmonically at a cost $O(\eps)$.
 
@@ -310,8 +329,8 @@ For offsets and derivatives use the blocks $H,H',-H',-H''$. The second
 derivative is replaced by a backward difference quotient on nodes
 $0,\dots,26$ with step $(1+h)^{-7/162}$, whose error is
 $O((1+h)^{-175/162})$ and whose main term obeys the same bound, by
-Lemma~\ref{le:decay} and the bounded drift; first derivatives use S10,
-(83).
+Lemma~\ref{le:decay} and the bounded drift; first derivatives use
+Corollary~\ref{co:mixed}.
 \end{proof}
 
 \subsection{Square-integrated readings and the three-leg estimate}
@@ -366,7 +385,7 @@ $b_l=P_p^Te_l$, so that $a_l^Tx=q_l$, $b_l^Tx=p_l$ and $C^Ta_l=b_l$. For
 a symmetric tensor $K$ of degree $j$ let $O_jK$ be the polynomial with
 top homogeneous part $K:x^{\otimes j}$ that is orthogonal in $L^2(\mu)$
 to all polynomials of lower degree, and let $\mathcal A_j$ be the Gibbs
-Appell polynomials of S15. For two marked legs $r,l$ let
+Appell polynomials of Definition~\ref{de:appell}. For two marked legs $r,l$ let
 $\mathsf D_{rl}$ act on these legs by
 $\sum_i(a_i\otimes a_i)(a_i\otimes a_i)^T$.
 
@@ -390,15 +409,15 @@ other legs as indices. Then
 \end{lemma}
 
 \begin{proof}
-The first two statements follow by applying the cross-slot Schur bound
-S17, (147), to the full Gram matrix through degree $j$: harmonically it
+The first two statements follow by applying the cross-slot Schur bound,
+Lemma~\ref{le:cross-slot}, to the full Gram matrix through degree $j$: harmonically it
 is the identity after factorial normalization, every interacting
 correction contains a block of size $O(\eps)$, and the change to energy
-coordinates is a bounded tensor product. By S10, (84), two-point blocks
+coordinates is a bounded tensor product. By Lemma~\ref{le:Delta}, two-point blocks
 have no first-order correction. The harmonic interpolating potential is,
 up to a constant, $\sum_i:q_i^4:_H/4$, and one variation of a four-point
 cumulant gives $-6\eps\sum_ia_i^{\otimes4}$ with an $O(\eps^2)$ error in
-the cross-slot matrix norm (S7, (58)). At equal degrees the only
+the cross-slot matrix norm (Lemmas~\ref{le:cumulant} and \ref{le:cum-order}). At equal degrees the only
 first-order block is a two-by-two four-point block; the combinatorial
 factor $\binom j2(j-2)!/j!=1/2$ gives $-3\eps\sum\mathsf D_{rl}$.
 
@@ -454,8 +473,7 @@ If at least one marked leg is new, an unmarked new leg remains; stacked
 after time $t$, it gives a bounded map from the label $i$ back to a free
 leg, so the label $i$ may be kept. The marked new leg contributes a
 harmonic two-time covariance from $i$ to the reading site, whose largest
-entry is at most $C(1+t+h)^{-14/13}$ by Lemma~\ref{le:decay} and S10,
-(83). The other marked leg is controlled by its row-stacking norm, and the
+entry is at most $C(1+t+h)^{-14/13}$ by Corollary~\ref{co:mixed}. The other marked leg is controlled by its row-stacking norm, and the
 remaining legs act boundedly. The time integral is then at most
 $C_kM(l-1)$. This includes the case $l=1$.
 
