@@ -1,6 +1,6 @@
 # 论文定理 2.1 的最小 Lean 证明集合
 
-2026-12-13 用户确认：Lean 的终点改为[三维论文](../papers/three_dimensional_fourier/main.tex)的定理 2.1 与推论 2.3，只含六阶段的 ①②④⑤。③ 有限板 NESS 与 ⑥.1–⑥.7 不在本集合内。已有的 ③、⑥ 相关 Lean 结果和 [PROOF_MAP.md](PROOF_MAP.md) 原样保留，不删除，只移出待办队列。纸面附件 `Slab_Technical_Derivations.zip` 与武器库不改动。
+2026-12-13 用户确认：Lean 的终点改为[三维论文](../papers/three_dimensional_fourier/main.tex)的定理 2.1 与推论 2.3，只含六阶段的 ①②④⑤。③ 有限板 NESS 与 ⑥.1–⑥.7 不在本集合内，但它们所在的完整集合（[PROOF_MAP.md](PROOF_MAP.md)，终点 R100 (2502)）作为并行的 B 线继续推进，不降级。纸面附件 `Slab_Technical_Derivations.zip` 与武器库不改动。
 
 ## 终点陈述
 
@@ -21,7 +21,7 @@
 
 M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假设接口并完成组装，再逐项替换为证明。最后的组装定理不得带任何未证假设。
 
-## 移出队列（保留已有结果）
+## 不在本集合、由完整集合 B 继续推进的部分
 
 - ③ 有限板 NESS、可控性、唯一性与温差导数（R26、R50）。
 - ⑥.1–⑥.6：R94 (2360)–(2361)、R98、R99 (2464)、R100 (2484)–(2502)。
