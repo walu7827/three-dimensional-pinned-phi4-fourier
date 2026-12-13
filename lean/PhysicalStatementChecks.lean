@@ -13803,3 +13803,26 @@ example {n M : ℕ} [NeZero M] (hn : 0<n) {ε T : ℝ} (a : 0≤ε)
     1/2-tentReading (harmonicCorr233 V) T =
       (((n:ℂ)+1)*E T+((n:ℂ)+1)/n*(∫ t in (0:ℝ)..T,I t))/(T:ℂ) :=
   harmonic_trace229 zero_lt_one a s hn ht
+
+section
+open Filter PacketTopology
+open scoped Topology
+/-- Equation (cross), R25 (233). The response is the derivative at
+zero bias of the heat of the original slab started in preparedLaw.
+The prescribed outgoing field is taken on the observation interval. -/
+example {m : ℕ → ℕ} [∀ n, NeZero (m n)] {ε : ℕ → ℝ}
+    {ℓ D u v : ℝ} (a : ∀ n, 0≤ε n) (hl : 0<ℓ)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop, (n:ℝ)≤D*m n)
+    (hu : 0<u) (hv : u<v) :
+    TendstoUniformlyOn (fun n t =>
+      let T := t/ε n^2
+      let Q := fun d => ∫ z,recordQ 1 1 (ε n) T.toNNReal
+        (microPath 1 1 (ε n) d z) ∂preparedLaw n (m n) 1 1 (ε n)
+      ((deriv Q 0/((m n:ℝ)^2*T):ℝ):ℂ))
+      (fun t =>
+        let H := drivenExit 1 ℓ (drivenSourceField zero_lt_one ℓ (t/ℓ))
+        (∫ s in Ioc 0 t,∫ w,exitFactor 1 w*(impactSign (exitSide w)/2-H (s,w)) ∂waveLaw)/(t:ℂ))
+      atTop (Icc u v) :=
+  r25_233 zero_lt_one a scale hd aspect hl hu hv
+end
