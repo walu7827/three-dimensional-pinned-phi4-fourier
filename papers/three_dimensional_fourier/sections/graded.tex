@@ -1,0 +1,326 @@
+\section{The graded iteration}\label{app:graded}
+
+This appendix gives English proofs of the one-step identity of the
+graded iteration (S20, (178)--(179)), the tail bound for increasing
+degree (S21, (184)--(185)), and the removal of mixed contractions with
+the identification of the retained returns (S22, (191)--(200)). Notation
+is that of Appendices~\ref{app:crossing}, \ref{app:prop},
+\ref{app:gibbs} and \ref{app:returns}. In particular $j_l=2l+2$,
+$X_1$ is the quartic coefficient of $\mathcal BF$, $Y_l$, $X_{l+1}$ and
+$\overline Y_l$ are as in Appendix~\ref{app:crossing}, and $b$ is the
+frequency weight $b_n$ or $\beta_\psi$ of the input.
+
+\subsection{One step and the tail bound}
+
+\begin{lemma}[S20, (178)]\label{le:onestep}
+For $l\ge2$,
+\[
+ [O_{j_l}X_l,S_\eta]=[O_{j_l}\overline Y_l,S_\eta]
+ -[O_{j_l}Y_l,e^{i\xi T}P_T\sigma-\sigma]
+ +\eps[O_{j_l+2}X_{l+1},S_\eta]+E_l,
+\]
+with $|E_l|\le C_{j_l}(\eps p_2(Y_l;0)+\eps^2|Y_l|_V)$. The $\sigma$ term
+vanishes exactly, and the term with $P_T\sigma$ vanishes after
+integration against $b$.
+\end{lemma}
+
+\begin{proof}
+Since $(\mathsf C_{j_l}+i\xi)Y_l=\overline Y_l-X_l$, apply
+Lemma~\ref{le:graded} to $O_{j_l}Y_l$ and move the true generator to
+$S_\eta$ by detailed balance, using
+$(L+i\xi)S_\eta=e^{i\xi T}P_T\sigma-\sigma$. The rise is
+$\eps O_{j_l+2}\mathsf R_{j_l}Y_l=\eps O_{j_l+2}X_{l+1}$, and the
+diagonal, descending and second-order parts form $E_l$. The pairing
+with $\sigma$ vanishes because $\sigma$ has degree two and $O_{j_l}$ is
+orthogonal to lower degrees. All operations, including the orthogonal
+projections, are complex linear in the input. The input and all weights
+$w_l$ involve only nonnegative times, so adding $T$ puts the record
+kernel outside its support, and the $P_T\sigma$ term is zero after
+integration against $b$. Taking norms before this integration would
+lose the cancellation.
+\end{proof}
+
+\begin{lemma}[S20, (179); S21, (184)--(185)]\label{le:tail}
+Let the first interval carry the weight $w(s)e^{i\xi s}$ with $w\in
+L^2[0,T]$ independent of $\eta$, and let $R_l=ne^{-a_l}$ with
+$a_l=2\rho^{l-2}$, $\rho=7/5$, for $l\ge2$. Let $k$ be the least integer
+with $\sum_{l=2}^ka_l\ge\frac32\log n$, so $k=O(\log\log n)$. With
+$D_w,A_w$ as in Lemma~\ref{le:unequal},
+$q_l=\eps\sqrt{R_l}$ and $C_l=\exp(C(l+1)^6)$,
+\begin{align*}
+ \Big|\int b(\eta)[\mathcal A_6X_2,S_\eta]\,d\eta\Big|
+ \le{}&C\eps D_w+\sum_{l=2}^kC_l\Big[\frac{D_w}{\sqrt{R_l}}
+ \prod_{h=2}^{l-1}q_h+\Big(A_w+\frac{D_w}{\sqrt{R_l}}+\eps D_w\Big)
+ \prod_{h=2}^lq_h\Big]\\
+ &+C_{k+1}D_w\prod_{h=2}^kq_h ,
+\end{align*}
+and the last term is at most $(D_w/\sqrt n)\,n^{-1/4+o(1)}$. Hence
+$|\int b[\mathcal A_6X_2,S_\eta]\,d\eta|\le C(n^{-1/2}D_w+A_w)$.
+
+If instead the first interval is $[0,U]$ with $|w|\le1$ and $R_l=R\ge U$
+for $2\le l\le k$ with $k$ fixed, then with $q=\eps\sqrt R$,
+\[
+ \Big|\int b[\mathcal A_6X_2,S_\eta]\,d\eta\Big|\le C_k\Big[\eps\sqrt U
+ +\sum_{l=2}^k\big\{\sqrt{U/R}\,q^{l-2}+(1+\eps\sqrt U)q^{l-1}\big\}
+ +\sqrt Uq^{k-1}\Big].
+\]
+For fixed $0<\delta<1$, $U=n^{1-\delta}$, $R=n^{1-\delta/2}$ and
+$k>1+2(1-\delta)/\delta$ the right side tends to zero.
+\end{lemma}
+
+\begin{proof}
+The first term is the cost of replacing $\mathcal A_6$ by $O_6$, by
+Lemma~\ref{le:graded} and Lemma~\ref{le:source}. Iterate
+Lemma~\ref{le:onestep} up to $l=k$, the $l$-th step carrying
+$\eps^{l-2}$. By Lemma~\ref{le:unequal} the average at level $l$ costs
+the first term in the bracket and the error $E_l$ the second. The final
+rise $\eps^{k-1}[O_{2k+4}X_{k+1},S_\eta]$ is bounded by
+Lemma~\ref{le:source} and Lemma~\ref{le:unequal}, giving the last term.
+The maximal degree $2k+4$ satisfies the condition of
+Lemma~\ref{le:budget}. By minimality of $k$,
+$a_k\le2+(\rho-1)\frac32\log n$, so the last interval is at least
+$e^{-2}n^{2/5}$, and $\sum_{l\ge2}e^{-a_l}<1$. With
+$A'_l=\sum_{h=2}^la_h$ one has $\prod_{h=2}^lq_h\le C^le^{-A'_l/2}$, so
+the most expensive average term is at most
+$C_lC^l(D_w/\sqrt n)\exp(-(A'_{l-1}-a_l)/2)$. Since $\rho<2$,
+$A'_{l-1}-a_l\ge c\rho^l$ for large $l$, which makes the sum over $l$
+finite even with the factor $\exp(C(l+1)^6)$. The last term is
+$C_{k+1}C^kD_wn^{-3/4}$, and $(\log\log n)^6=o(\log n)$.
+
+For the second bound use the same iteration with equal lengths: by
+Lemma~\ref{le:twoleg} the average at level $l$ costs
+$C_k\sqrt{U/R}\,q^{l-2}$, the error $C_k(1+\eps\sqrt U)q^{l-1}$, and the
+final rise $C_k\sqrt Uq^{k-1}$ by Lemma~\ref{le:source}. With the stated
+choices $q=O(n^{-\delta/4})$ and $\sqrt{U/R}=n^{-\delta/4}$.
+\end{proof}
+
+The bound shows only that the higher rises are summable; the averages
+and descents of the first levels may still have a nonzero total over
+macroscopic intervals. The same summable tail gives the following signed
+statement, used in Appendix~\ref{app:crossing}: if $\|w\|_\infty\le1$ and
+one keeps the averages, diagonal terms, descents and orthogonalization
+corrections of the first $L$ levels in the exact identity of
+Lemma~\ref{le:onestep}, the omitted signed total tends to zero in the
+iterated limit $\lim_{L\to\infty}\limsup_n$.
+
+\begin{corollary}[S21, (187)--(189)]\label{co:density}
+Write $\int b[\mathcal A_6(\int_0^Tw(s)e^{i\xi s}X(s)\,ds),S_\eta]\,d\eta
+=\int_0^Tw(s)j_n(s)\,ds$. Then
+$\int_0^{n^{9/10}}|j_n|\,ds=o(1)$, $\int_{n^{9/10}}^T|j_n|^2\,ds\le C/n$,
+and for measurable $E_n\subset[0,T]$,
+$\int_{E_n}|j_n|\,ds\le o(1)+C\sqrt{|E_n|/n}$.
+\end{corollary}
+
+\begin{proof}
+On $[0,n^{9/10}]$ the second bound of Lemma~\ref{le:tail} with
+$\delta=1/10$ holds for every $|w|\le1$ supported there, because $w$
+enters only the first square bound and the frequency integral; choosing
+$w$ independent of $\eta$ to cancel the phase of $j_n$ gives the first
+claim. For $w$ supported in $[n^{9/10},T]$, Cauchy--Schwarz gives
+$A_w\le D_w(\int_{n^{9/10}}^\infty d(s)^2ds)^{1/2}\le CD_wn^{-(9/10)(15/26)}$,
+which is $O(D_w/\sqrt n)$ since $(9/10)(15/26)>1/2$. Lemma~\ref{le:tail}
+and $L^2$ duality give the second claim, and the third by Cauchy--Schwarz.
+\end{proof}
+
+Thus no set of total length $o(n)$ carries a nonzero part of the
+sixth-degree reading, and the left cut-off may be moved to any
+$U_n=o(n)$ or to $\lambda n$ with $\lambda\downarrow0$ after the size
+limit.
+
+\subsection{Mixed contractions}
+
+Fix $l$ and the input. With $a'_l=2\rho^{l-2}$ and $R_l=ne^{-a'_l}$ put
+\[
+ V_l=n^{-l/2}Y_l,\qquad U_l=n^{-(l-1)/2}X_l=\mathsf R_{j_l-2}V_{l-1}
+ \quad(l\ge2).
+\]
+For fixed $l$ these are bounded and $p_2(V_l;h)=O_l(n^{-1/2})$ by
+Lemma~\ref{le:twoleg}. The three legs created in $U_l$ by
+$\mathsf R_{j_l-2}$ are called the \emph{newest} legs and the others
+\emph{old}; labels are kept and symmetrization is performed only after
+the contraction pattern is fixed.
+
+\begin{lemma}[S22, (192)--(193)]\label{le:old-legs}
+Read two specified legs of $V_l$, $l\ge2$, at a fixed relative offset and
+fixed components, keeping the common site as a free index. If at least
+one of the two legs is old, $\sqrt n$ times the normalized norm of the
+result tends to zero. If both are newest, it is bounded, and the part of
+the level-$l$ integral with $t>D$ has a bound vanishing as $D\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $P_l(h)$ be the largest such reading after an extra time $h$, over
+leg choices, components and offsets. The proof of
+Lemma~\ref{le:twoleg} gives
+\[
+ \sqrt nP_1(h)\le C\int_0^Td(t+h)\,dt,\qquad
+ \sqrt nP_l(h)\le C_l\Big\{\int_0^{R_l}d(t+h)\,dt
+ +\Big(\int_0^{R_l}P_{l-1}(t+h)^2\,dt\Big)^{1/2}\Big\},
+\]
+the first term from a new leg and the second for two old legs; offsets
+restrict rows and do not increase operator norms. By induction
+$\sqrt nP_l(h)$ is bounded and tends to zero as $h\to\infty$, uniformly.
+Hence the second term tends to zero even at $h=0$, which proves the
+case of two old legs.
+
+For one new and one old leg, first remove $t>D$ by the first term and
+fix $t$. The rise from $V_{l-1}$ to $U_l$ has read a momentum at a site
+$i$ and created three rows $a_i$; the new leg read at $j$ gives a two-point
+matrix at fixed time $t$. Since $H_*$, $H_*^{-1}$, $H_*^{\pm1/2}$ and
+propagation over a fixed time are uniform operator-norm limits of
+finite-range matrices (pinning, local stiffness, continuous functional
+calculus and the exponential series), this matrix may be restricted to
+$|i-j|$ bounded, and the old leg replaced by an initial-time row at
+bounded distance from $j$. For each fixed displacement the old-leg reading
+and the momentum reading before the rise form a pair of readings of
+$V_{l-1}$ at a fixed offset, which costs $O_l(n^{-1/2})$; returning the
+unused new legs is bounded. Removing the approximation and integrating
+over $0\le t\le D$ cancels the $1/\sqrt n$ in front of the level
+integral.
+\end{proof}
+
+Let $D_*=D_H\Delta D_H/\eps^2$ in energy coordinates, a bounded operator
+by Lemma~\ref{le:Delta}, and define
+\[
+ \mathsf P_j=3\sum_{r<h}\mathsf D_{rh}\big((C^T)_r+(C^T)_h\big),\qquad
+ \mathsf M_j=-\sum_{h=1}^j(D_*C^T)_h,
+\]
+\[
+ \mathsf D^\downarrow_jH=j(j-1)(j-2)\,\mathrm{Sym}\sum_pb_p\otimes
+ H(a_p,a_p,a_p,\cdot).
+\]
+
+\begin{lemma}[S22, (194)--(196)]\label{le:second-order}
+For $j=j_l$ and fixed $l$, in the notation of Lemma~\ref{le:graded},
+\[
+ (\mathsf L_{jj}-\mathsf C_j)V_l=\eps\mathsf P_jV_l+\eps^2\mathsf M_jV_l
+ +o(\eps^2),\qquad
+ \mathsf L_{j-2,j}V_l=\eps\mathsf D^\downarrow_jV_l+o(\eps^2)
+\]
+in $|\cdot|_V$, and $[O_j(\sqrt n\,\mathsf P_jV_l),S_\eta]\to0$ for fixed
+$\eta$.
+\end{lemma}
+
+\begin{proof}
+Call a bounded family of tensors \emph{separated} if every reading of two
+legs at a fixed offset tends to zero. By Lemma~\ref{le:old-legs}, $V_l$ is
+separated, and this persists under bounded operators acting on one leg
+that are uniform limits of finite-range matrices. In the equal-degree
+Gram matrix of $\mathcal A_j$, every multi-point block meets both slots,
+so at equal degree some multi-point block contains at least two input
+legs. Beyond the identity and the first-order term of
+Lemma~\ref{le:graded}, the only second-order term not requiring two
+input legs to be close is the replacement of one two-point edge by
+$\eps^2D_*$, giving $\eps^2\sum_r(D_*)_r$; the remaining terms, divided by
+$\eps^2$, read two input legs at a summable offset and are
+$o(\eps^2)$ on separated inputs (Lemmas~\ref{le:cumulant},
+\ref{le:cum-order} and \ref{le:cross-slot}). Cross Gram blocks to lower
+degree also read two input legs, so the lower-degree projections of
+separated inputs are $o(\eps)$, and orthogonalization changes the Gram
+matrix by $o(\eps^2)$. In the integration-by-parts formula for the
+generator, the same separation argument shows that the only extra
+second-order term is a single two-point correction that cannot fall on
+the differentiated leg. The first line of the generator thus gains
+$\eps^2\sum_h\sum_{r\ne h}(D_*)_r(C^T)_hV_l$, and left multiplication by
+the inverse Gram matrix subtracts $\eps^2\sum_{h,r}(D_*)_r(C^T)_hV_l$,
+which gives the first identity. For the descent, the reversal formula of
+Lemma~\ref{le:graded} gives $\eps\mathsf D^\downarrow_jV_l$, the sign
+coming from reversal of the returned momentum row; since the first-order
+part of $M_j-I$ reads two input legs and $\mathsf D^\downarrow_jV_l=o(1)$,
+both Gram corrections are $o(\eps^2)$.
+
+For the last claim, by Lemma~\ref{le:old-legs} only the reading of two
+newest legs can contribute, and $t$ may be fixed. Then $\mathsf P_j$ reads
+the two newest legs at a site and returns two position legs there; the
+third newest leg is a row propagated over the fixed time $t$. After
+finite-range approximation the three legs sit at fixed offsets from a
+common site and the stacked remainder has bounded square sum. For any
+such tensor $H_n$, averaging once over a harmonic interval of length $R$
+as in Lemma~\ref{le:onestep} costs $O_{R,j}(\eps+N^{-1/2})$ for the
+replacement of the generator and the endpoints, and the average has norm
+$C_j/\sqrt R$ by Lemma~\ref{le:threeleg}(ii). Letting $R\to\infty$ after
+$n\to\infty$ and removing the approximations gives the claim, with
+frequency domination from Lemma~\ref{le:old-legs} and
+Lemma~\ref{le:source}.
+\end{proof}
+
+\subsection{Return of the newest three legs}
+
+Define the one-body matrices in phase space
+\[
+ K(t)=\sum_{p,i}b_p\big(a_p^TS(t)^Ta_i\big)^3b_i^T,\qquad
+ K_q=\sum_{p,i}a_p\big(a_p^Ta_i\big)^3b_i^T ,
+\]
+so that $\|K(t)\|\le C(1+t)^{-7/6}$ on $[0,(A+1)n]$ by
+Lemma~\ref{le:decay}, and for $m$ legs
+$\mathsf T_m(t)=\sum_{h=1}^m(K(t))_h\prod_{r\ne h}(S(t)^T)_r$ and
+$\mathsf Q_m=\sum_{h=1}^m(K_q)_h$.
+
+\begin{lemma}[S22, (197)--(198)]\label{le:newest}
+For fixed $l\ge2$,
+\[
+ \Big|\mathsf D^\downarrow_{j_l}Y_l+6\int_0^{R_l}w_l(t)\mathsf
+ T_{j_l-2}(t)Y_{l-1}\,dt\Big|_V=o(n^{(l-1)/2}),
+\]
+and $\|\mathcal A_6X_2-O_6X_2-6\eps O_4(\mathsf Q_4Y_1)\|_*\to0$.
+\end{lemma}
+
+\begin{proof}
+If one of the three read legs is old, choose a pair containing it and
+apply Lemma~\ref{le:old-legs}; the third leg is read and the momentum row
+returned at bounded cost. If all three are newest, after
+symmetrization the proportion of terms in which the three specified legs
+are exactly the newest ones is $\binom{j_l}3^{-1}$, and with the factor
+of $\mathsf D^\downarrow$ this gives $6$; the previous rise contributes a
+minus sign. On the leg differentiated at the previous rise, reading
+$b_i$ and propagating the three rows $a_i$ for time $t$ to be read at
+$a_p$ and returned as $b_p$ is exactly $K(t)$, while the other legs keep
+their propagation $S(t)^T$; summing over the previous differentiated
+positions gives $\mathsf T$.
+
+For the second claim, by Lemma~\ref{le:cross-slot} the only first-order
+block from degree six to four is the three-to-one four-point block, whose
+matrix is $-6\eps\sum_ia_i^{\otimes4}$ by Lemma~\ref{le:cum-order}. Its
+projection to degree four, choosing three input legs and one output leg
+and dividing by $4!$, has coefficient $-6\eps\binom63$. Lower-degree Gram
+corrections cost $O(\eps^2|X_2|_V)=o(1)$. As above, readings containing
+an old leg vanish on $U_2$; the proportion of the newest three legs
+cancels the binomial coefficient, the sign of the rise makes the
+coefficient positive, and at this step the returned row is $a_p$, which
+is the difference between $K_q$ and $K(0)$.
+\end{proof}
+
+\begin{proposition}[S22, (199)--(200)]\label{pr:retained}
+For fixed $L_0\ge2$ put
+\begin{align*}
+ \mathcal V_{L_0}={}&6\eps O_4(\mathsf Q_4Y_1)
+ +\sum_{l=2}^{L_0}\eps^{l-2}\Big\{O_{j_l}\big(\overline Y_l
+ +\eps^2\mathsf M_{j_l}Y_l\big)\\
+ &\qquad-6\eps O_{j_l-2}\Big(\int_0^{R_l}w_l(t)\mathsf
+ T_{j_l-2}(t)Y_{l-1}\,dt\Big)\Big\},
+\end{align*}
+with the input $F_{m,n}$ inserted. Then for every fixed $m$,
+\[
+ \lim_{L_0\to\infty}\limsup_n\Big|\int\big([\mathcal A_6X_2,S_\eta]
+ -[\mathcal V_{L_0},S_\eta]\big)\,d\eta\Big|=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Start from the exact identity of Lemma~\ref{le:onestep}, without
+discarding error terms. The signed tail beyond $L_0$ levels is
+controlled by Lemma~\ref{le:tail}. On the retained levels apply
+Lemmas~\ref{le:second-order} and \ref{le:newest}. Second-order operator
+errors at level $l$ are multiplied by $\eps^{l-2}n^{l/2}\eps^2=O_l(1)$
+and are $o(1)$; first-order errors are paid by
+Lemmas~\ref{le:old-legs}, \ref{le:second-order} and \ref{le:newest}. The
+endpoint phases vanish after the frequency integral. The size limit is
+taken before $L_0\to\infty$, so no uniformity of the fixed-level
+estimates in $L_0$ is needed.
+\end{proof}
+
+After the one-body terms $\mathsf M$, $\mathsf T$ and $\mathsf Q$ are
+combined into a single multiplier on each leg, this is the expansion
+$W_L$ of Appendix~\ref{app:crossing}; that combination, the comparison
+of its real part with the collision operator, and the summation argument
+are the content of S23--S24.
