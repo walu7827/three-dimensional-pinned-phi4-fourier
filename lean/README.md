@@ -1,10 +1,10 @@
 # 三维板的 Lean 形式化
 
-**两条线并行：** (A) [论文定理 2.1 的最小证明集合](MINIMAL_PROOF_SET.md)（M0–M7，只含①②④⑤）；(B) 下文从稳态主结论倒推的完整集合，终点 R100 (2502)，继续有效。
+**当前按[最小证明集合](MINIMAL_PROOF_SET.md)的 M0–M7 推进。** 目标为论文定理 2.1 与推论 2.3。M0、M1、M5 已验证。按依赖表建议，优先处理 M2，即[论文 §4.2](../papers/three_dimensional_fourier/sections/microscopic.tex#L45-L99) 的双槽恒等式、记录误差与统一时间窗估计。
 
-**[从稳态主结论倒推的路径](PROOF_MAP.md)与[六阶段进度](PROOF_MAP.md#本轮按六阶段核对)**。本轮只有①变化。按[项目长期指令](AGENTS.md)，只做这条纸面证明实际调用的步骤，终点为 R100 (2502) 的归约。⑥.7累计漂移仍是纸面缺口。
+[完整六阶段路线图](PROOF_MAP.md)及其[稳态进度](PROOF_MAP.md#本轮按六阶段核对)保留。两条路线共用①②④⑤。③、⑥不计入论文最小集合，⑥.7 累计漂移仍开放。
 
-**M5／① 已完成。** [r25_233](SlabHeat3D/Crossing233.lean#L30) 证明命题 4.2 式 (17)，即 R25 (233)。令 $T=\tau/\epsilon^2$，原浴热的零温差响应除以 $M^2T$，在任意 $0<u\le\tau\le v$ 上一致收敛到给定的动理学浴平均。见[原物理量检查](PhysicalStatementChecks.lean#L13810)。证明使用 [R24 (227)](SlabHeat3D/Return227Physical.lean#L61)、[两个体积符号](SlabHeat3D/Crossing231Symbols.lean#L25)、[谐板极限 (232)](SlabHeat3D/Crossing232Limit.lean#L31) 和[逐时恢复](SlabHeat3D/Crossing233Physical.lean#L39)。M0–M4、M6–M7 与②至⑥未变。下一项为 M6／② 的移动正宽识别。
+**M5／① 已完成。** [r25_233](SlabHeat3D/Crossing233.lean#L30) 证明命题 4.2 式 (17)，即 R25 (233)。令 $T=\tau/\epsilon^2$，原浴热的零温差响应除以 $M^2T$，在任意 $0<u\le\tau\le v$ 上一致收敛到给定的动理学浴平均。见[原物理量检查](PhysicalStatementChecks.lean#L13810)。证明使用 [R24 (227)](SlabHeat3D/Return227Physical.lean#L61)、[两个体积符号](SlabHeat3D/Crossing231Symbols.lean#L25)、[谐板极限 (232)](SlabHeat3D/Crossing232Limit.lean#L31) 和[逐时恢复](SlabHeat3D/Crossing233Physical.lean#L39)。M6／② 的移动正宽识别将直接调用此结论。
 
 [一次位置界](LINEAR_POSITION_GRAM.md)和[位置试探归约](POSITION_GRAM_REDUCTION.md)保留为历史结果。停止逐次扩展位置特例。
 
@@ -14,7 +14,7 @@
 
 ## 持续目标与工作要求
 
-从原三维稳态 Fourier 结论倒推，在独立 Lean 包中验证 R100 (2502) 及此前实际需要的纸面依赖。阶段、卡和旧记录用于定位。未被调用的加强版或并行论证不列入待办，已完成的结果保留。
+当前从定理 2.1 和推论 2.3 倒推，只做所选纸面证明需要的步骤。原稳态路线保留至 R100 (2502) 及其实际依赖。阶段、卡和旧记录用于定位，已完成的结果保留。
 
 从待证的论文公式往回找所需输入。先复用本包、一维武器库或上游库已有定理，核对原模型、假设、归一化和极限次序。只在具体推理缺少可用定理时补引理，保持论文需要的强度。若遇到纸面论证本身的缺口，记录具体原句、所缺假设及其影响。进度以原文哪一步已在真实模型上验证、哪一步还缺什么来报告。
 
