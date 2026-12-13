@@ -1,75 +1,70 @@
-\section{From a heat measurement to a constitutive law}
+\section{Introduction}
 
-Suppose the temperatures of two opposite faces of a crystal are separated
-by a small amount. A calorimeter counts what leaves one reservoir and enters
-the other. An observer inside the crystal counts the energy crossing a plane.
-At short times these experiments can disagree because the intervening
-material stores heat. At long times a different question arises. How long
-must one wait before the reciprocal of the measured conductance grows
-linearly with the thickness, and what fixes its intercept?
+Let the two end faces of a crystal be held at slightly different
+temperatures. One may measure the conductance either by the heat that
+leaves one reservoir and enters the other, or by the energy crossing a
+plane inside the crystal. At short times the two readings differ because
+the material stores heat; at long times the question is how long one
+must wait before the reciprocal of the measured conductance grows
+linearly with the thickness, and what determines its intercept.
 
-We address this question for a three-dimensional crystal in which each site
-has one scalar displacement. Pinning prevents acoustic singularities.
-A weak quartic force scatters the harmonic waves. Randomness enters only
-through the initial Gibbs law and the two reservoirs. All forces in the
-interior are Hamiltonian, and no noise is added to the bulk. The
-dissipation that produces a finite conductivity is therefore not put
-into the model by hand. It emerges from four-phonon scattering, which
-we derive from the dynamics. Length in units of the scattering scale is
-$\ell\simeq n\eps^2$, where $n$ counts bonds between the faces.
-We first increase the sample size at fixed $\ell$ and then study thick
-samples. The measuring time grows with the sample in the first limit.
+We study this question for a three-dimensional pinned lattice with one
+scalar displacement per site and a weak quartic on-site force. Pinning
+removes acoustic singularities. The interior evolves by Hamilton's
+equations; randomness enters only through the Gibbs initial law and the
+Langevin reservoirs on the two end faces. No noise acts in the bulk, so
+the scattering that makes the conductivity finite is not built into the
+model: it is the four-phonon scattering of the quartic interaction, and
+we derive it from the dynamics. Let $n$ be the number of bonds between
+the faces and $\ell\simeq n\eps^2$ the thickness in units of the
+scattering length. We first let the sample grow at fixed $\ell$, with an
+observation time that grows with the sample, and then let $\ell\to\infty$.
 
-\paragraph{What is proved unconditionally.}
-For example, set the observation time equal to $n\log n$ and let $Y_j$
-be the heat crossing plane $j$. Our central conclusion is
+For instance, take the observation time $t=n\log n$ and let $Y_j$ be the
+heat crossing plane $j$. Then
 \[
- \boxed{\displaystyle
   \lim_{\ell\to\infty}\limn
   \frac{\eps^2 n}{M^2 t}\left.\partial_d\E_dY_j(t)\right|_{d=0}
-   =\ip{v}{\A_-^{-1}v}\in(0,\infty),\qquad t=n\log n .}
+   =\ip{v}{\A_-^{-1}v}\in(0,\infty),\qquad t=n\log n ,
 \]
-Here the inner limit has $n\eps^2\to\ell$ and $M\asymp n$.
-The cut can move with the sample. The collision operator $\A$ and the
-reflection coefficient are fixed by the Hamiltonian and bath friction
-before the current is evaluated. There is no hypothesis on kinetic
-convergence, decorrelation of the microscopic current, or uniform
-relaxation to a steady state, and there is no stochastic term in the
-bulk. The extended lattice estimates proved in
-the companion derivations form part of the proof.
+where the inner limit is taken with $n\eps^2\to\ell$ and $M\asymp n$,
+and the plane may move with the sample. The collision operator $\A$ and
+the reflection coefficient of the faces are determined by the
+Hamiltonian and the bath friction. The statement is unconditional: it
+assumes neither kinetic convergence, nor decorrelation of the
+microscopic current, nor relaxation to a steady state uniformly in the
+size. Some of the lattice estimates are proved in the accompanying
+technical derivations (see Appendix~\ref{app:sources}).
 
-There are two distinct difficulties in this assertion. A kinetic-time
-limit at fixed $\eps^2t$ cannot be evaluated at $\eps^2t\sim\ell\log n$
-by pointwise convergence. Conversely a long-time estimate at each fixed
-size may lose all control as the size grows. We transfer a bounded
-approximate solution of the microscopic equation to an interval of
-times that grows with the sample. A separate measurement at positive
-frequency identifies its scalar value. This is why the experiment can
-be specified before any unknown mixing time is known.
+Two obstacles have to be overcome. A kinetic limit at fixed $\eps^2t$
+says nothing by itself at $\eps^2t\sim\ell\log n$; on the other hand,
+a long-time estimate on a fixed crystal may deteriorate as the crystal
+grows. We construct a bounded approximate solution of the microscopic
+Poisson equation for the face source and show that it controls the
+response on time intervals that grow with the sample. Its scalar value
+is identified separately, by a measurement at positive frequency, so
+that no mixing time enters the statement.
 
-\paragraph{What a finite slab measures.}
-The argument determines the entire limiting conductance curve at fixed
-kinetic thickness. In particular it separates two observable quantities,
+The same argument gives the whole limiting conductance curve at fixed
+kinetic thickness, and in particular
 \begin{equation}\label{eq:intercept}
  \lim_{\ell\to\infty}\ell\G=K,\qquad
  \lim_{\ell\to\infty}\big(\G^{-1}-\ell/K\big)=R_\infty>0 .
 \end{equation}
-The slope measures scattering in the bulk. The intercept measures both
-contacts together. The same microscopic conventions fix both numbers.
-In particular, a fit of a collision time or a boundary accommodation
-parameter plays no role.
+The slope is a bulk quantity and the intercept is the combined
+resistance of the two contacts. Both are fixed by the microscopic model;
+no collision time or accommodation coefficient is fitted.
 
-\paragraph{Why two currents matter.}
-A four-phonon collision in this model has two incoming and two outgoing
-waves. In addition to energy it conserves phonon number. Both fluxes are
-therefore constant through a stationary kinetic slab. The reservoirs
-prescribe a temperature bias and leave the number flux free to adjust.
-If both fluxes were held fixed, the two contacts would decouple exponentially
-fast with distance. Allowing the second flux to adjust produces a term
-of order $1/\ell$ in the resistance when the contact couples the two
-currents. We give its coefficient as a nonnegative quadratic expression. This distinguishes two
-physical causes of finite-size corrections without having to resolve a
-boundary temperature jump.
+The next correction involves a second conserved current. A four-phonon
+collision has two incoming and two outgoing waves, so it conserves phonon
+number as well as energy, and both fluxes are constant across a
+stationary kinetic slab. The reservoirs impose a temperature difference
+and leave the number flux free. If both fluxes were prescribed, the two
+contacts would decouple exponentially fast in the thickness. Letting the
+number flux adjust produces a term of order $1/\ell$ in the resistance
+whenever a contact couples the two currents; we express its coefficient
+as a nonnegative quadratic quantity. This separates two sources of
+finite-size corrections without reference to a boundary temperature jump.
 
 \begin{figure}[t]
 \centering
@@ -90,102 +85,89 @@ boundary temperature jump.
 \draw[->,thick,dashed,rust] (b)--node[lab,text=rust,left=4pt,align=right]{same limit?\\open} (d);
 \draw[arr] (d.south)--++(0,-.33)-| (e.north);
 \end{tikzpicture}
-\caption{Two experiments with different orders of limits. The lower route gives the measured law. The dashed arrow asks
-whether waiting indefinitely on each sample changes the answer.}
+\caption{Two orders of limits. This paper follows the lower route. The dashed arrow is the open question whether waiting indefinitely on each sample changes the answer.}
 \label{fig:routes}
 \end{figure}
 
 \paragraph{Relation to earlier work.}
-Deriving Fourier's law from a deterministic bulk dynamics is a standing
-problem of mathematical physics \cite{BLRB2000,LLP2003,Dhar2008}; the
-passage from particle dynamics through a kinetic equation to a
-macroscopic law is one concrete aspect of Hilbert's sixth problem
-\cite{Hilbert1902}. We compare the present result with four lines of work.
+The derivation of Fourier's law from a microscopic dynamics is a
+long-standing problem \cite{BLRB2000,LLP2003,Dhar2008}, and the passage
+from particles through a kinetic equation to a macroscopic law is part of
+Hilbert's sixth problem \cite{Hilbert1902}.
 
-\emph{Phonon kinetic theory.} Spohn \cite{Spohn2006} develops the weakly
-anharmonic phonon Boltzmann equation and its link to lattice dynamics.
-Aoki, Lukkarinen and Spohn \cite{AokiLukkarinenSpohn2006} compare a kinetic
-conductivity with simulations of quartic chains, Lukkarinen and Spohn
-\cite{LukkarinenSpohnFPU2008} identify anomalous kinetic transport in the
-FPU-$\beta$ chain, and Bricmont and Kupiainen
-\cite{BKclosure,BricmontKupiainen2008} study closure equations and
-relaxation for the kinetic equation. These works take the kinetic
-equation as the starting point. Here the collision operator, with its gain
-terms, is derived from the Hamiltonian for the observable that defines
-the conductivity.
+The phonon Boltzmann equation for weakly anharmonic lattices and its
+relation to the lattice dynamics are developed by Spohn \cite{Spohn2006}.
+Aoki, Lukkarinen and Spohn \cite{AokiLukkarinenSpohn2006} compare the
+kinetic conductivity with simulations of quartic chains, Lukkarinen and
+Spohn \cite{LukkarinenSpohnFPU2008} obtain anomalous kinetic transport for
+the FPU-$\beta$ chain, and Bricmont and Kupiainen
+\cite{BKclosure,BricmontKupiainen2008} study closures and relaxation for
+the kinetic equation. In these works the kinetic equation is the starting
+point; here the collision operator, including the gain terms, is derived
+from the Hamiltonian for the observable that defines the conductivity.
 
-\emph{Rigorous kinetic limits for waves.} Lukkarinen and Spohn
+Among rigorous kinetic limits for waves, Lukkarinen and Spohn
 \cite{LukkarinenSpohn2011} derive the linearized kinetic equation for
 equilibrium time correlations of the discrete nonlinear Schr\"odinger
-equation on the kinetic time scale. Deng and Hani derive the wave kinetic
-equation for the full range of scaling laws \cite{DengHani2023} and up to
-any fixed multiple of the kinetic time \cite{DengHaniLong2023}. For
-periodic $\beta$-FPUT chains the rigorous kinetic description reaches a
-fractional power of the kinetic time \cite{Wu2025FPUT,VassilevWu2026}.
-All of these concern spatially homogeneous or periodic systems and times
-of at most kinetic order. The present limit holds for a finite crystal
-driven only at its two faces, and it holds on observation times that
-exceed the crossing time by a diverging factor. This extra time is what
-allows the slab to reach its kinetic steady state, so that a conductance
-rather than a transient is identified.
+equation on the kinetic time scale, and Deng and Hani derive the wave
+kinetic equation for the full range of scaling laws \cite{DengHani2023}
+and up to any fixed multiple of the kinetic time \cite{DengHaniLong2023}.
+For periodic $\beta$-FPUT chains the kinetic description is justified up
+to a fractional power of the kinetic time \cite{Wu2025FPUT,VassilevWu2026}.
+These results concern homogeneous or periodic systems on times of at
+most kinetic order. Our crystal is driven only at its faces, and the
+observation time exceeds the crossing time by a diverging factor; this
+is what allows the slab to reach its kinetic steady state, so that a
+conductance rather than a transient is identified.
 
-\emph{Equilibrium hydrodynamic limits for particles.} The closest
-structural precedent is the hard-sphere programme of Bodineau, Gallagher
-and Saint-Raymond. Starting from equilibrium they obtain Brownian motion
-for a tagged particle \cite{BGSR2016} and the linear Stokes--Fourier
-equations for fluctuations \cite{BGSR2017} on times that grow slowly with
-the number of particles; see also \cite{BGSS2024}. Deng, Hani and Ma
-\cite{DengHaniMa2025} derive the nonlinear fluid equations through the
-long-time Boltzmann limit. Our theorem is the analogue of the
-equilibrium linear-response results for an anharmonic crystal, in which
-scattering is produced by the four-phonon interaction of waves rather than by
-binary collisions of particles. It adds open faces with physical
-reservoirs, and it identifies the reservoir conductance and the contact
-resistance. In contrast to \cite{BGSR2017}, the macroscopic limit
-$\ell\to\infty$ is taken after the microscopic limit.
+The closest precedent in structure is the work of Bodineau, Gallagher
+and Saint-Raymond on hard spheres. Starting from equilibrium, they obtain
+Brownian motion of a tagged particle \cite{BGSR2016} and the linear
+Stokes--Fourier equations for fluctuations \cite{BGSR2017} on times growing
+slowly with the number of particles; see also \cite{BGSS2024}. Deng, Hani
+and Ma \cite{DengHaniMa2025} derive the nonlinear fluid equations through
+the long-time Boltzmann limit. Theorem~\ref{th:main} plays the role of
+the equilibrium linear-response results for an anharmonic crystal, with
+scattering produced by the four-phonon interaction of waves instead of
+binary collisions. It also treats open faces coupled to reservoirs and
+identifies the contact resistance. Unlike \cite{BGSR2017}, where the
+hydrodynamic limit is joint, we take $\ell\to\infty$ after the size limit.
 
-\emph{Stochastic and externally forced models.} Fourier's law and its
-anomalous counterparts have been proved when the bulk dynamics is
-perturbed by a conservative noise \cite{BernardinOlla2005,BBO2006}.
-In those models the noise supplies the scattering that makes the
-conductivity finite, and the conductivity is controlled by the noise
-strength. In the present model the noise sits only in the two face
-reservoirs, which drive the crystal and absorb its heat but do not
-scatter phonons in the interior. In \cite{CLO} the bulk is
-deterministic but driven by an external chaotic forcing. To our knowledge
+For lattice models, Fourier's law and its anomalous counterparts have
+been proved when the bulk dynamics is perturbed by a conservative noise
+\cite{BernardinOlla2005,BBO2006}. There the noise provides the scattering
+and sets the conductivity. Canestrari, Liverani and Olla \cite{CLO}
+obtain a diffusive heat equation for a deterministic bulk driven by an
+external chaotic forcing. In the present model the only noise is in the
+face reservoirs, which drive the crystal and absorb heat but do not
+scatter phonons in the interior. To our knowledge
 Theorem~\ref{th:main} is the first derivation of a finite normal
-conductivity for an anharmonic crystal with deterministic bulk dynamics.
-For gases the deterministic precedent is the hard-sphere work
-\cite{BGSR2016,BGSR2017} discussed above, in which scattering likewise
-comes from the dynamics. As there, our statement is an iterated limit:
-the size limit at fixed kinetic thickness precedes the thick-slab
-limit.
-Canestrari, Liverani and Olla \cite{CLO} obtain a diffusive heat
-equation for deterministic dynamics with external chaotic forcing.
-Related microscopic scattering at a Langevin thermostat is studied in
-\cite{KomorowskiOllaRyzhikSpohn2020}. 
+conductivity for an anharmonic crystal with deterministic bulk dynamics;
+for gases, the deterministic precedent is \cite{BGSR2016,BGSR2017}.
+Scattering at a Langevin thermostat is studied in
+\cite{KomorowskiOllaRyzhikSpohn2020}.
 
-For the contact problem we build on the
-resistance viewpoint of the one-dimensional companion
-\cite{LuContacts2026}. There the one-dimensional contact length saturates with an
-$O(1/\ell)$ bound. The two-current formula below identifies the
-coefficient of this order and gives a way of measuring it with three
-thicknesses. In the one-dimensional microscopic study \cite{LuBridge},
-matching conductance at fixed kinetic thickness is a hypothesis.
-In three dimensions a summable dispersive bound
-\cite{CI} also enters the passage from the crystal to the slab.
+For the contacts we use the resistance formulation of the
+one-dimensional companion paper \cite{LuContacts2026}, where the contact
+length saturates with an $O(1/\ell)$ bound; the two-current formula
+below identifies the coefficient at this order and shows how to measure
+it from three thicknesses. In the one-dimensional microscopic study
+\cite{LuBridge}, agreement of the conductance at fixed kinetic thickness
+is assumed. In three dimensions a summable dispersive bound \cite{CI}
+enters the passage from the crystal to the slab.
 
-\paragraph{The proof and its scope.}
-Section~\ref{sec:heat} identifies the response and controls stored
-energy for every cut. Section~\ref{sec:micro} proves the long-record
-estimate and identifies the scalar conductance by the crossing
-experiment. Sections~\ref{sec:kin} and \ref{sec:contacts} compute the
-coefficient and the contact terms. Section~\ref{sec:dc} identifies the
-term that can survive at later times. Section~\ref{sec:formal} reports the status of the
-formal verification in Lean. Appendices~\ref{app:crossing}
-and \ref{app:construction} give the microscopic arguments for the
-crossing limit and the approximate solution. We use S$j$ for a numbered
-technical derivation in the accompanying proof supplement. Its precise
-role and equation numbers are given in Appendix~\ref{app:sources}.
-The kinetic passage is for the heat observable. A general limit of the
-microscopic phase-space distribution is unnecessary.
+\paragraph{Organization.}
+Section~\ref{sec:model} states the results. Section~\ref{sec:heat}
+relates the response to equilibrium correlations and controls the stored
+energy at every section. Section~\ref{sec:micro} proves the long-record
+estimate and identifies the conductance through the crossing experiment.
+Sections~\ref{sec:kin} and \ref{sec:contacts} treat the collision
+operator, the slab problem and the contact terms. Section~\ref{sec:dc}
+discusses the other order of limits, and Section~\ref{sec:formal}
+reports on the formal verification in Lean.
+Appendices~\ref{app:crossing} and \ref{app:construction} contain the
+microscopic arguments for the crossing limit and for the approximate
+solution. We write S$j$ for a numbered derivation in the accompanying
+supplement; Appendix~\ref{app:sources} lists where each is used. The
+kinetic limit is established only for the heat observable, which is all
+that is needed.

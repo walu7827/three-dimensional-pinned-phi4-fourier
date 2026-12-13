@@ -30,8 +30,8 @@ $\mathcal N=\Span\{\chi_1,\chi_2\}$ with $\chi_1=1$,
 $\chi_2=\Omega^{-1}$. On $\mathcal N^\perp$ it has a positive lower bound.
 \end{proposition}
 \begin{proof}
-We give the details because the odd inverse and the inverse on the even
-complement enter different parts of the contact calculation.
+We give the proof in some detail, since both the odd inverse and the
+inverse on the even complement are used in Section~\ref{sec:contacts}.
 For smooth $a$ the infinite lattice estimate of Cuenin and Ikromov
 \cite{CI}, with smooth multipliers by Fourier convolution, gives
 \[
@@ -45,7 +45,7 @@ give an integrable bound uniform in the fixed leg and $u$. Each one-leg
 marginal therefore has a bounded continuous limiting density for smooth
 product weights.
 
-No singular mass remains. In any weak limit the set
+There is no singular part. In any weak limit the set
 $\det\nabla^2\Omega(k^{(3)})=0$ is null by the marginal bound and
 analyticity, since the Hessian is nonsingular at zero. Elsewhere the mixed
 Hessian between two free legs has rank three. Near a critical point the
@@ -69,7 +69,7 @@ width in norm give a compact operator. Thus $\A=m+\text{compact}$.
 
 If the form vanishes, $f_0^\sharp+f_1^\sharp=f_2^\sharp+f_3^\sharp$
 almost everywhere on the regular surface, where $f^\sharp=\Omega f$.
-This identity gives a smooth representative. Indeed choose $p$ near zero
+We first show that $f^\sharp$ has a smooth representative. Choose $p$ near zero
 with invertible velocity derivative and $V(p)\ne V(k)$. Move the last
 two legs slightly on the local resonance surface, keeping the first two
 fixed. The last three velocities can then be made pairwise distinct.
@@ -89,7 +89,7 @@ The compact perturbation description gives the gap. Reflection symmetry
 follows directly from the dispersion.
 \end{proof}
 
-\subsection{From the Langevin face to a quadratic minimum}
+\subsection{Boundary condition and variational formula}
 For $\theta=|k_1|$, put $a=1-\cos\theta$. A time-harmonic incoming wave
 and its reflected wave satisfy the free-end equation with the friction
 term $-i\Omega$ in the boundary impedance. More explicitly, after removing
@@ -102,7 +102,7 @@ The energy reflectivity and the weight of a face are
  \qquad w=|v|\frac{1-\mathcal R}{1+\mathcal R}
  =v^2\frac{2\Omega^2}{a^2+\Omega^2+\sin^2\theta}.
 \end{equation}
-In particular $w/v^2$ extends between positive constants. Equilibrium
+The ratio $w/v^2$ is bounded above and below by positive constants. Equilibrium
 fixes the complementary emission factor. For outward normals
 $n_L=-1,n_R=1$ the slab problem at width $\alpha\ge0$ is
 \begin{equation}\label{eq:incoming}
@@ -125,7 +125,7 @@ Set $B_\alpha=(\A_-+\alpha)^{-1}$. Then
  &+\sum_b\int w(E_b-t_b)^2\,dk\bigg\},\qquad \G=G_\ell(0).
  \end{split}
 \end{equation}
-To verify this representation let $\Pi$ project onto $\mathcal N$.
+To verify \eqref{eq:primal}, let $\Pi$ be the projection onto $\mathcal N$.
 The homogeneous form controls $(1-\Pi)E$, $vE'$ and one trace of $vE$,
 hence $vE$ in the slab. Multiplication by $v$ is bounded below on
 the finite-dimensional $\mathcal N$, so this controls $E$ as well.

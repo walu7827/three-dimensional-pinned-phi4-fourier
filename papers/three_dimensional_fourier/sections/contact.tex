@@ -1,11 +1,11 @@
 \section{Contact resistance with two conserved currents}\label{sec:contacts}
 
-This section proves Theorem~\ref{th:contact}. The key is to prescribe
-both currents temporarily. The two faces then contribute independent
-quadratic costs up to an exponentially small error. The physical choice of
-number current is made only after those costs have been calculated.
+We prove Theorem~\ref{th:contact}. The idea is to prescribe both
+currents first. The two faces then contribute independent quadratic
+costs up to an exponentially small error, and the number current is
+optimized at the end.
 
-\subsection{A minimum principle at unit heat flux}
+\subsection{A dual variational principle}
 Let $\A_+^\dagger$ invert $\A_+$ on $\mathcal N^\perp$ and vanish on
 $\mathcal N$. Define, for odd $f$,
 \[
@@ -41,7 +41,7 @@ The three equality relations follow respectively from the face equation,
 $vE'=-\A_- O$ and $vO'=-\A_+ E$.
 \end{proof}
 
-\subsection{Subtracting the bulk cost exactly}
+\subsection{Separation of the bulk cost}
 The positive definite matrix and the least costly field at current $a$
 are
 \[
@@ -92,12 +92,12 @@ limit. For comparison, setting the collision operator to zero and summing
 successive reflections gives exactly $C_f$ for the ballistic conductance.
 In particular $\G\le(C_f^{-1}+\ell/K)^{-1}$ at every thickness.
 
-\paragraph{Why prescribe both currents first.}
+\paragraph{Remark.}
 For a fixed pair of currents the deviation $u$ has zero flux against
 \emph{both} invariants at every depth. Cutting it off in space preserves
 that condition. Cutting off a deviation carrying number current would
-create a source of phonon number. This explains why the following
-localization argument is made before minimization over $z$.
+create a source of phonon number. For this reason the localization below
+is carried out before minimizing over $z$.
 
 \subsection{Boundary separation and relaxation of the number flux}
 \begin{lemma}\label{le:exp}
@@ -127,8 +127,7 @@ following identities exactly with $\Cmat_{\ell/2}$ in place of
 $\Cmat_\infty$ in all three coefficients and with zero remainders.
 Lemma~\ref{le:exp} then gives, for some $c>0$,
 \begin{equation}\label{eq:schur}
- \boxed{\displaystyle
- R(\ell)=R_\infty-\frac{4b^2}{\ell m+2d_c}+O(e^{-c\ell})},
+ R(\ell)=R_\infty-\frac{4b^2}{\ell m+2d_c}+O(e^{-c\ell}),
  \qquad
  z_{\rm opt}=-\frac{2b}{\ell m+2d_c}+O(e^{-c\ell}).
 \end{equation}
@@ -136,7 +135,7 @@ Thus $\Xi=4b^2/m$. Expansion and reciprocation prove
 \eqref{eq:Rexp}--\eqref{eq:Gexp} and complete the proof of
 Theorem~\ref{th:contact}.
 
-\paragraph{A test using only thickness and heat.}
+\paragraph{Measuring $\Xi$.}
 The two limits
 \[
  \lim_{\ell\to\infty}\ell[R_\infty-R(\ell)]=\Xi,\qquad
@@ -154,5 +153,5 @@ this model. Heat alone determines $b^2/m$, leaving the sign of $b$
 undetermined. If $b=0$ the residual approach of the resistance is
 exponential. We have not evaluated $b$ for the specified dispersion.
 The subtraction in \eqref{eq:three} requires absolute resistance errors
-$o(1/\ell)$, or conductance errors $o(\ell^{-3})$. This is a stringent
-requirement for a finite experiment.
+$o(1/\ell)$, or conductance errors $o(\ell^{-3})$, which is demanding
+in practice.
