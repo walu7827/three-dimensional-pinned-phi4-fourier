@@ -381,6 +381,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cos_sub_lower
 #print axioms SlabHeat3D.gap_face_m_ge_t
 #print axioms SlabHeat3D.gap_face_sqrt_spacing
+#print axioms SlabHeat3D.o2Lin_injective_on
+#print axioms SlabHeat3D.generator_add'
+#print axioms SlabHeat3D.physicalFourthReturn_add
+#print axioms SlabHeat3D.physicalO2_source
+#print axioms SlabHeat3D.transitSource_inSector
+#print axioms SlabHeat3D.effectiveMatrix
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate

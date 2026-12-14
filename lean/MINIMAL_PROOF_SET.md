@@ -61,7 +61,8 @@ M0、M1、M2、M5 已验证。M3、M4、M6、M7 仍待完成。M5 与①使用�
 | 无穷格点色散估计 | collision.tex | 常振幅 `scalar_decay`，带状解析振幅 `remove_periodic_amplitude`；一般光滑振幅未有 |
 | le:st-symbol、le:st-spec | stability.tex | 未开始 |
 | le:fibre、le:return-positive、le:inner-band | stability.tex | 未开始 |
-| $K_e$、$H_{\rm ex}$、$\Pi_2$、对称扇区的定义及反证组装 | technical.tex | 未开始 |
+| $K_e$、$\Pi_2$、对称扇区的定义与 (stable) 的陈述 | technical.tex | **已定义** [EffectiveMatrix.lean](SlabHeat3D/EffectiveMatrix.lean)：扇区 `InSector`（横向平移、坐标反射不变，法向镜像变号）；`quadSpace` 为扇区内 $O_2$ 的像（$O_2$ 在对称系数上单射，`o2Lin_injective_on`）；`effectiveMatrix` $=P_{\Pi_2}(\mathcal KO_2+n\varepsilon^2O_2D_n)O_2^{-1}$；热源 $B=O_2C_B$ 在扇区内（`physicalO2_source`、`transitSource_inSector`）；目标命题 `StableEstimate ℓ` |
+| 反证组装 | technical.tex | 未开始 |
 
 **纸面需注意之处。** pr:gap 的证明引用外部估计（Cuenin–Ikromov），形式化时须自行证明光滑振幅版本；其“$f^\sharp$ 有光滑代表元”和“紧扰动给出谱隙”两步在论文中只有概述。(stable) 的反证在 $n\to\infty$ 的子列上进行，各引理中的 $o(1)$ 须按同一子列和固定 $H$、$\eta$、$\theta_*$ 的取极限次序陈述。
 
