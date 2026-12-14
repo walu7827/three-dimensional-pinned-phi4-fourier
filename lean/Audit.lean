@@ -10862,3 +10862,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.ursell_decay
 #print axioms SlabHeat3D.Bonded.quart_observable_deriv
 #print axioms SlabHeat3D.Bonded.slab_column_quartic_deriv
+#print axioms SlabHeat3D.Bonded.slab_column_limit
+#print axioms SlabHeat3D.Bonded.colLim_shift
+#print axioms SlabHeat3D.Bonded.colLim_mirror
+#print axioms SlabHeat3D.Bonded.slab_column_limit_lip
+#print axioms SlabHeat3D.Bonded.gibbs_mirror
