@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Algebra.BigOperators.Fin
 
 /-! # M3, Lemma st-spec: the sine-kernel reduction
 
