@@ -58,6 +58,7 @@ import SlabHeat3D.TwoSlotRecord
 import SlabHeat3D.QuadForm
 import SlabHeat3D.StableInverse
 import SlabHeat3D.GapFaceSpacing
+import SlabHeat3D.GapFaceBlock
 import SlabHeat3D.EffectiveMatrix
 import SlabHeat3D.GramO2
 import SlabHeat3D.SpecRecursion
