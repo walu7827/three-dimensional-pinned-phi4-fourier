@@ -351,4 +351,4 @@ import SlabHeat3D.Crossing232Physical
 import SlabHeat3D.Crossing232Limit
 import SlabHeat3D.Crossing233
 import SlabHeat3D.TransverseInvariance
-import SlabHeat3D.Bonded.CutInterpolation
+import SlabHeat3D.Bonded.CutCovariance

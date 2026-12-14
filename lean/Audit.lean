@@ -10856,3 +10856,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.static_gradient_covariance
 #print axioms SlabHeat3D.Bonded.static_rank_decay
 #print axioms SlabHeat3D.Bonded.cut_observable_deriv
+#print axioms SlabHeat3D.Bonded.four_connected_bound
