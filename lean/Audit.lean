@@ -411,6 +411,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gibbs_cov_pos
 #print axioms SlabHeat3D.reflMat_eigen
 #print axioms SlabHeat3D.reflMat_end
+#print axioms SlabHeat3D.gibbs_cov_decay
+#print axioms SlabHeat3D.gibbsN3_decay
+#print axioms SlabHeat3D.exact_stiffness_banded
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate
