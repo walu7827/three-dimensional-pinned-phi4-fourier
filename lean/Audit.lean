@@ -416,6 +416,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.exact_stiffness_banded
 #print axioms SlabHeat3D.slab_inverse
 #print axioms SlabHeat3D.slab_inverse_diag
+#print axioms SlabHeat3D.harmonic_green_modes
+#print axioms SlabHeat3D.harmonic_site_modes
+#print axioms SlabHeat3D.endPotential0_nonneg
+#print axioms SlabHeat3D.endPotential0_first
+#print axioms SlabHeat3D.endPotential0_end
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate
@@ -3003,7 +3008,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.site_leg_apply
 #print axioms SlabHeat3D.site_leg_decode
 #print axioms SlabHeat3D.harmonic_vector_energy
-#print axioms SlabHeat3D.harmonic_site_variance
+#print axioms SlabHeat3D.harmonic_site_modes
 #print axioms SlabHeat3D.linear_label_growth
 #print axioms SlabHeat3D.linear_appell_growth
 #print axioms SlabHeat3D.linear_label_direction

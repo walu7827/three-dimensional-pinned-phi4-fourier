@@ -75,6 +75,8 @@ import SlabHeat3D.ReflectedConvolution
 import SlabHeat3D.StSymbolDecay
 import SlabHeat3D.StSymbolInverse
 import SlabHeat3D.HarmonicColumn
+import SlabHeat3D.TransverseModes
+import SlabHeat3D.StSymbolV0
 import SlabHeat3D.GibbsDegreeParity
 import SlabHeat3D.FiniteFourthReturn
 import SlabHeat3D.FourthPolynomialDrift
