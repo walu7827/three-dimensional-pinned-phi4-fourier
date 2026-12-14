@@ -64,6 +64,7 @@ import SlabHeat3D.SpecRecursion
 import SlabHeat3D.SpecNeumann
 import SlabHeat3D.SpecCalculus
 import SlabHeat3D.SpecEnds
+import SlabHeat3D.SpecMirror
 import SlabHeat3D.GibbsDegreeParity
 import SlabHeat3D.FiniteFourthReturn
 import SlabHeat3D.FourthPolynomialDrift

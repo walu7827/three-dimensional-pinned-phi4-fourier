@@ -396,6 +396,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.functional_reduction
 #print axioms SlabHeat3D.fullSolve_fixed
 #print axioms SlabHeat3D.left_end_equation
+#print axioms SlabHeat3D.fullSolve_mirror
+#print axioms SlabHeat3D.right_end_equation
+#print axioms SlabHeat3D.quantized_eigenvector
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate
