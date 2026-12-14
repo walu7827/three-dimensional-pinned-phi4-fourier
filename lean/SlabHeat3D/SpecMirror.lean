@@ -144,10 +144,10 @@ theorem right_end_equation {s C : ℝ} (hs : 0<s) (hC : 0 ≤ C)
   rw [a,b,hleft]
 
 /-- **Eigenvectors from the quantization condition.** If
-`2sin(θ/2)-εb_s>0`, `sin θ ≠ 0` and `Nθ-2φ(θ)=jπ` for the end phase `φ`,
+`2sin(θ/2)-εb_s>0` and `Nθ-2φ(θ)=jπ` for the end phase `φ`,
 then the solution with input `cos((i+½)θ-φ)` solves `(P-x)y=-εWy`,
 `x=-2cos θ`, `W=W^L+W^R`. -/
-theorem quantized_eigenvector {s C : ℝ} (hs : 0<s) (hC : 0 ≤ C) (hθ : Real.sin θ ≠ 0)
+theorem quantized_eigenvector {s C : ℝ} (hs : 0<s) (hC : 0 ≤ C)
     (hL : ∀ k j,|WL k j| ≤ C*Real.exp (-s*(((k:ℕ)+(j:ℕ) : ℕ):ℝ)))
     (hR : ∀ k j,|WR k j| ≤ C*Real.exp (-s*(((N-1-(k:ℕ))+(N-1-(j:ℕ)) : ℕ):ℝ)))
     (hε : |ε| *duhamelConst s C<1)
@@ -169,7 +169,7 @@ theorem quantized_eigenvector {s C : ℝ} (hs : 0<s) (hC : 0 ≤ C) (hθ : Real.
     have e1 : (((i+1:ℤ):ℝ)+1/2)*θ-φ=(((i:ℝ)+1/2)*θ-φ)+θ := by push_cast; ring
     have e2 : (((i-1:ℤ):ℝ)+1/2)*θ-φ=(((i:ℝ)+1/2)*θ-φ)-θ := by push_cast; ring
     simp only [phaseInput]; rw [e1,e2]; exact key _
-  exact (sine_reduction hθ WL WR _ y hu hfix).2 hl hr
+  exact (sine_reduction WL WR _ y hu hfix).2 hl hr
 
 end
 end SlabHeat3D

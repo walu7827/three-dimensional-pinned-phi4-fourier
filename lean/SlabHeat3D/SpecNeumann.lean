@@ -36,12 +36,15 @@ theorem abs_sin_nat_mul_le (θ : ℝ) (m : ℕ) : |Real.sin (m*θ)| ≤ m*|Real.
           · exact Real.abs_cos_le_one _
       _ ≤ (m+1)*|Real.sin θ| := by linarith
 
+theorem sineSum_abs_le (θ : ℝ) (m : ℕ) : |sineSum θ m| ≤ m := by
+  unfold sineSum
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  calc (∑ k ∈ range m,|Real.cos (((m:ℝ)-1-2*k)*θ)|) ≤ ∑ k ∈ range m,(1:ℝ) :=
+        sum_le_sum fun k _ => Real.abs_cos_le_one _
+    _ = m := by simp
+
 theorem sineKernel_abs_le (θ : ℝ) (m : ℕ) : |sineKernel θ m| ≤ m := by
-  unfold sineKernel
-  by_cases h : Real.sin θ=0
-  · simp [h]
-  · rw [abs_div,div_le_iff₀ (abs_pos.mpr h)]
-    exact_mod_cast abs_sin_nat_mul_le θ m
+  simpa [sineKernel] using sineSum_abs_le θ m
 
 theorem sineKernel_abs_le_int (θ : ℝ) {m : ℤ} (hm : 0 ≤ m) : |sineKernel θ m| ≤ m := by
   obtain ⟨k,rfl⟩ := Int.eq_ofNat_of_zero_le hm
@@ -272,7 +275,7 @@ theorem duhamel_solution {s C ε θ : ℝ} (hs : 0<s) (hC : 0 ≤ C) {N : ℕ} {
 /-- The solution of `y=u+εD_θy` satisfies the inhomogeneous recursion in
 the slab and, under the two end conditions, the reduced eigen-equation
 `(P-x)y=-εWy`. -/
-theorem duhamel_solution_reduction {s C ε θ : ℝ} (hs : 0<s) (hC : 0 ≤ C) (hθ : Real.sin θ ≠ 0) {N : ℕ}
+theorem duhamel_solution_reduction {s C ε θ : ℝ} (hs : 0<s) (hC : 0 ≤ C) {N : ℕ}
     {WL WR : Matrix (Fin N) (Fin N) ℝ}
     (hL : ∀ k j,|WL k j| ≤ C*Real.exp (-s*(((k:ℕ)+(j:ℕ) : ℕ):ℝ)))
     (hR : ∀ k j,|WR k j| ≤ C*Real.exp (-s*(((N-1-(k:ℕ))+(N-1-(j:ℕ)) : ℕ):ℝ)))
@@ -286,7 +289,7 @@ theorem duhamel_solution_reduction {s C ε θ : ℝ} (hs : 0<s) (hC : 0 ≤ C) (
         (pathMatrix N-(-2*Real.cos θ) • (1 : Matrix (Fin N) (Fin N) ℝ)) *ᵥ slabVec N y=
           -(ε • ((WL+WR) *ᵥ slabVec N y))) := by
   obtain ⟨y,hy,bnd,_⟩ := duhamel_solution (θ:=θ) hs hC hL hR hε u
-  exact ⟨y,bnd,sine_reduction hθ WL WR u y hu hy⟩
+  exact ⟨y,bnd,sine_reduction WL WR u y hu hy⟩
 
 end
 end SlabHeat3D
