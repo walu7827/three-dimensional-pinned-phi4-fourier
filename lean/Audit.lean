@@ -10861,3 +10861,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.slab_column_two_point
 #print axioms SlabHeat3D.Bonded.ursell_decay
 #print axioms SlabHeat3D.Bonded.quart_observable_deriv
+#print axioms SlabHeat3D.Bonded.slab_column_quartic_deriv

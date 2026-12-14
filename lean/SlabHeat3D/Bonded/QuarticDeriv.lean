@@ -20,11 +20,14 @@ local notation "Ph" => Phase n M
 local notation "TG" => Function.HasTemperateGrowth
 local notation "J₀" => Set.Icc (0:ℝ) 1
 
+omit [BondWeights n] in
 /-- The quartic energy `∑_z q_z^4/4`. -/
 def quartE (q : Field n M) : ℝ := ∑ s,q s^4/4
 
+omit [BondWeights n] in
 theorem quartE_nonneg (q : Field n M) : 0≤quartE q := by unfold quartE; positivity
 
+omit [BondWeights n] in
 theorem quartE_growth : TG (fun x : Ph => quartE x.1) := by
   unfold quartE
   refine Function.HasTemperateGrowth.sum fun s _ => ?_
