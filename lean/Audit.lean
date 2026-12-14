@@ -403,6 +403,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.row_wlip
 #print axioms SlabHeat3D.endB_angle
 #print axioms SlabHeat3D.endB_cos_zero
+#print axioms SlabHeat3D.endB_phaseHyp
+#print axioms SlabHeat3D.st_spec_frequencies
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate

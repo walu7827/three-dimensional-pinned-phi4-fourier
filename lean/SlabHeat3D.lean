@@ -67,6 +67,7 @@ import SlabHeat3D.SpecEnds
 import SlabHeat3D.SpecMirror
 import SlabHeat3D.SpecWeighted
 import SlabHeat3D.SpecAngle
+import SlabHeat3D.SpecCount
 import SlabHeat3D.GibbsDegreeParity
 import SlabHeat3D.FiniteFourthReturn
 import SlabHeat3D.FourthPolynomialDrift
