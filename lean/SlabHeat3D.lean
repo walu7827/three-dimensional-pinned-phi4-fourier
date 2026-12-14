@@ -62,6 +62,7 @@ import SlabHeat3D.EffectiveMatrix
 import SlabHeat3D.GramO2
 import SlabHeat3D.SpecRecursion
 import SlabHeat3D.SpecNeumann
+import SlabHeat3D.SpecCalculus
 import SlabHeat3D.GibbsDegreeParity
 import SlabHeat3D.FiniteFourthReturn
 import SlabHeat3D.FourthPolynomialDrift

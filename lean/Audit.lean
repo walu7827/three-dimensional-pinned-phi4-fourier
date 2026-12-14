@@ -393,6 +393,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.duhamelRow_sum_le
 #print axioms SlabHeat3D.duhamel_neumann
 #print axioms SlabHeat3D.duhamel_solution_reduction
+#print axioms SlabHeat3D.functional_reduction
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate
