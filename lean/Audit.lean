@@ -10858,3 +10858,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.cut_observable_deriv
 #print axioms SlabHeat3D.Bonded.four_connected_bound
 #print axioms SlabHeat3D.Bonded.cut_comparison
+#print axioms SlabHeat3D.Bonded.slab_column_two_point
