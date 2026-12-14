@@ -387,6 +387,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physicalO2_source
 #print axioms SlabHeat3D.transitSource_inSector
 #print axioms SlabHeat3D.effectiveMatrix
+#print axioms SlabHeat3D.o2_isGibbsGrade
+#print axioms SlabHeat3D.o2_gram
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate

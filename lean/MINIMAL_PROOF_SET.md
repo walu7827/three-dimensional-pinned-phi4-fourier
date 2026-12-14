@@ -52,7 +52,7 @@ M0、M1、M2、M5 已验证。M3、M4、M6、M7 仍待完成。M5 与①使用�
 | le:gap-face 块范数 $\lVert K_0^{-1}E\rVert\le CN$、$\lVert B_0K_0^{-1}E\rVert\le C\sqrt N$ | stability.tex | 未开始 |
 | le:gibbs-mom、le:gibbs-cov | gibbs.tex | 已有 `static_position_even_moment`、`static_gradient_covariance` |
 | le:cumulant | gibbs.tex | 衰减 `static_rank_decay`、导数 `hartree_cumulant_variations` 已有；逐点的 $|\kappa_1-\kappa_0|$ 推论只有求和形式 |
-| le:Delta、le:graded、le:cross-slot | gibbs.tex、propagator.tex | 算子范数 $\lVert\Delta\rVert\le C\varepsilon^2$（`star_norm194`）、Gram 展开 `orthogonal_two_leg_expansion`、`full_grade_comparison` 已有；$\Delta$ 的逐元指数衰减未有 |
+| le:Delta、le:graded、le:cross-slot | gibbs.tex、propagator.tex | 算子范数 $\lVert\Delta\rVert\le C\varepsilon^2$（`star_norm194`）、Gram 展开 `orthogonal_two_leg_expansion`、`full_grade_comparison` 已有；在二阶对 $K_e$ 所用的 $O_2$ 的特化 $|\langle O_2C,O_2C'\rangle_\mu-2\langle C,C'\rangle|\le2\varepsilon r\lVert C\rVert\lVert C'\rVert$ 已验证（[GramO2.lean](SlabHeat3D/GramO2.lean) `o2_gram`）；$\Delta$ 的逐元指数衰减未有 |
 | $O_2,O_4$、$R_2$、$e^{tC_4}$、$D_n$ | technical.tex | 已有 `physicalO2`、`energyR2`、`fourthHarmonicFlow`、`physicalFourthReturn`（Hartree 根 $U$） |
 | le:decay、le:return-tail | propagator.tex、stability.tex | 已有 `slab_position_decay`、`slab_return_tail` |
 | le:face-band、le:bulk-symbol、le:offdiag-leg | dressed.tex | 已有 `r23_204`、`r23_205`、`r23_207`，但只对穿板输入 $V_l$；le:fibre 需要对任意满足 $\lVert C_2u\rVert=o(1)$ 的二次 $u$ |
