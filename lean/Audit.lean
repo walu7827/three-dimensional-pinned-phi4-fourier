@@ -370,6 +370,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_two_slot_budget
 #print axioms SlabHeat3D.cut_window_vanishes
 #print axioms SlabHeat3D.physical_observation_limit
+#print axioms SlabHeat3D.mixed_direction_symm
+#print axioms SlabHeat3D.gibbs_hamilton_pair
+#print axioms SlabHeat3D.physical_quad_form
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate

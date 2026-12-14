@@ -17,7 +17,7 @@ M2 已验证，见下方 [M2 一节](#m2论文-42-已验证)。下一步按依�
 | M0 | 引理 3.1 有限记录恒等式 | R1 (1)、(5) | 已验证 `physical_net_heat_response`、`physical_heat_correlation_derivative` |
 | M1 | 命题 3.2 任意截面储能 | 论文证明 | 已验证 `physical_uniform_plane_storage` |
 | M2 | 第 4.2 节 (twoslot)、(record)、(budget) | 论文证明；需 $\mathcal K^*=\Theta\mathcal K\Theta$、(energy) 和多项式上的半群积分 | **已验证** [physical_two_slot_identity](SlabHeat3D/TwoSlotRecord.lean)、[physical_two_slot_record](SlabHeat3D/TwoSlotRecord.lean)、[physical_two_slot_budget](SlabHeat3D/TwoSlotRecord.lean)；(main) 的极限 [physical_observation_limit](SlabHeat3D/TwoSlotRecord.lean) 只以估计 4.1 接口 `PoissonApproximation` 为前提 |
-| M3 | 估计 4.1：二次矩阵稳定性 (stable) | R38 (433)–(434)，R42 (542)–(561) | 未开始 |
+| M3 | 估计 4.1：二次矩阵稳定性 (stable) | R38 (433)–(434)，R42 (542)–(561) | 进行中：引理 quad-form 第一式已验证 |
 | M4 | 估计 4.1：增长次数的弱估计与多项式构造 | R44 (615)–(635)，R46–R47 (685)–(717)，R56 (1022)–(1037)，R99 §1 (2460)–(2462) | 未开始，最重的一块 |
 | M5 | ① 附录 A：穿板响应 (cross) | R1 (11)，R4 (26)–(27)，R6 (44)–(53)，R8–R13 (110)–(119)，R14 (128)，R17 (146)、(154)，R19 (167)，R20–R21，R22–R23 (194)–(210)，R24 (211)–(227)，R25 (228)–(233) | **已验证** [r25_233](SlabHeat3D/Crossing233.lean#L30)，含 [R24 (227)](SlabHeat3D/Return227Physical.lean#L61)、[R25 (232)](SlabHeat3D/Crossing232Limit.lean#L31)。原热响应的[展开检查](PhysicalStatementChecks.lean#L13810)涵盖论文式 (17)。 |
 | M6 | ② 正宽识别 (bridge) 与 Laplace 变换 | R25 (234)–(235)，移动 $\alpha_n\to\alpha>0$ 与两端截断 | 未开始 |
@@ -39,6 +39,13 @@ M0、M1、M2、M5 已验证。M3、M4、M6、M7 仍待完成。M5 与①使用�
 - R24 (227) 及 R25 的固定时间窗差已在原模型证明。前者保留任意正参数，后者取 $\alpha=1$，用同一个上端和任意内点下端识别连续极限。原始温差导数、面积和观测时间见 [PhysicalStatementChecks.lean](PhysicalStatementChecks.lean)。
 - [论文附录 A 最后一节](../papers/three_dimensional_fourier/sections/crossing.tex#L336) 对应的谐板恒等式、两个归一体积迹和自由输运边界等式已完成。由 (232) 与带权差推出 (233)，预定出射热平均在每个正时间紧区间上都是同一极限。
 - 这完成命题 4.2 的第一部分。第二部分的移动正宽识别属于 M6。论文定理 2.1 和推论 2.3 仍有 M3、M4、M6、M7 待证。
+
+## M3，论文附录 B（二次矩阵稳定性），进行中
+
+(stable) 的反证依赖附录 B 的七条输入：le:st-symbol、le:st-spec、le:quad-form、le:gap-face、le:return-tail、le:fibre、le:return-positive、le:inner-band，以及 collision 节的命题 pr:gap。本轮只完成 le:quad-form 的第一式。
+
+- [QuadForm.lean](SlabHeat3D/QuadForm.lean) 的 `physical_quad_form`：对原零偏置生成元 $L$ 和相互作用 Gibbs 律 $\mu$，$\langle u,-Lv\rangle=\mu[\partial_qu\cdot\partial_pv-\partial_pu\cdot\partial_qv+\partial u\cdot\partial v]$，其中 $\partial$ 只取两侧物理面上的动量导数。论文对二次多项式陈述；这里对全部光滑温和增长检验函数成立，二次多项式是特例。证法与论文相同：在 $\mu$ 中分部积分，Hamilton 部分逐点对位置和动量方向各用一次 `gibbs_direction_ibp`，混合二阶导因对称（`mixed_direction_symm`）相消，热浴部分即 `gibbs_reservoir_form`。
+- 未完成：quad-form 第二式（二次检验时右端只依赖协方差，故等于刚度 $H$ 的 Gaussian 型），以及其余各引理和 (stable) 的反证组装。
 
 ## 进度报告
 
