@@ -352,4 +352,4 @@ import SlabHeat3D.Crossing232Limit
 import SlabHeat3D.Crossing233
 import SlabHeat3D.TransverseInvariance
 import SlabHeat3D.Bonded.CutFactor
-import SlabHeat3D.Bonded.ColumnLimit
+import SlabHeat3D.Bonded.InverseCompare

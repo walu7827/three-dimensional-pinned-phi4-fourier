@@ -10867,3 +10867,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.colLim_mirror
 #print axioms SlabHeat3D.Bonded.slab_column_limit_lip
 #print axioms SlabHeat3D.Bonded.gibbs_mirror
+#print axioms SlabHeat3D.Bonded.slab_column_inverse
