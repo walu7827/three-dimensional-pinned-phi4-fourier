@@ -432,22 +432,23 @@ theorem cut_gap_sum {a : ℝ} (ha : 0≤a) (hLN : L+N≤n) (i : Site N M) :
     _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast card) (Real.exp_pos _).le
 
 /-- **Slab against long column (Lemma st-symbol, first step).** The
-two-point functions of the slab and of any longer column containing it
-differ by at most `C e^{-a d(i,j)/3} e^{-a min(i,N-i)/6}`, uniformly in
-the column, the slab, the period and the position of the slab. -/
-theorem slab_column_two_point {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hLN : L+N≤n)
-    (i j : Site N M) :
-    |(∫ x,x.1 (slabSite hLN i)*x.1 (slabSite hLN j) ∂SlabHeat3D.gibbs n M ν g ε)-
-      ∫ u,u.1 i*u.1 j ∂SlabHeat3D.gibbs N M ν g ε|≤
+moments `μ[q_i^p q_j]` (`p=1`: `Σ`; `p=3`: `N₃`) of the slab and of
+any longer column containing it differ by at most
+`C e^{-a d(i,j)/3} e^{-a min(i,N-i)/6}`, uniformly in the column, the
+slab, the period and the position of the slab. -/
+theorem slab_column_two_point {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) {p : ℕ} (hp : Odd p)
+    (hp4 : p≤4) (hLN : L+N≤n) (i j : Site N M) :
+    |(∫ x,x.1 (slabSite hLN i)^p*x.1 (slabSite hLN j) ∂SlabHeat3D.gibbs n M ν g ε)-
+      ∫ u,u.1 i^p*u.1 j ∂SlabHeat3D.gibbs N M ν g ε|≤
       2*cutConst ν g*Real.exp (-slabDecayRate ν g*slabDistance i j/3)*
         Real.exp (-slabDecayRate ν g*((min i.1.val (N-i.1.val) : ℕ) : ℝ)/6) := by
   have a0 := (slab_decay_pos hν hg).le
   have C0 : 0≤cutConst ν g := by
     unfold cutConst; have := splitConst_nonneg hν hg; positivity
-  have z := cut_zero_slab hν hg he hLN (fun u => u.1 i*u.1 j)
+  have z := cut_zero_slab hν hg he hLN (fun u => u.1 i^p*u.1 j)
   simp only [split_apply_fst_q] at z
   rw [← cut_one_law (cutSet L N n),← z]
-  refine (cut_comparison hν hg he (cutSet L N n) _ _).trans ?_
+  refine (cut_comparison hν hg he hp hp4 (cutSet L N n) _ _).trans ?_
   rw [slab_distance_embed]
   have := cut_gap_sum a0 hLN i
   calc cutConst ν g*Real.exp (-slabDecayRate ν g*slabDistance i j/3)*

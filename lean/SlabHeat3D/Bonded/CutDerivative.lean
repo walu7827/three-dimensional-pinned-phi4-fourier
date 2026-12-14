@@ -27,7 +27,8 @@ variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
 local notation "a" => slabDecayRate ν g
 local notation "P" => splitConst ν g
 local notation "Λ" => staticLaw ν g ε (0 : Field n M) 1
-local notation "V" => fourConnected ν g ε (0 : Field n M) 1
+variable (p : ℕ) (hp : Odd p) (hp4 : p≤4)
+local notation "V" => fourConnected ν g ε (0 : Field n M) 1 p
 
 omit [BondWeights n] in
 theorem mono_growth (s : Finset I) : TG (fun x : Ph => ∏ k ∈ s,x.1 k) := by
@@ -44,22 +45,22 @@ theorem law_integrable {f : Ph → ℝ} (hf : TG f) : Integrable f Λ :=
   static_integrable hν hg he 0 (fun _ => le_rfl) ⟨zero_le_one,le_rfl⟩ hf
 
 theorem fourConnected_eq (i j x y : I) :
-    V ![i,j,x,y]=(∫ z,z.1 i*z.1 j*z.1 x*z.1 y ∂Λ)-(∫ z,z.1 i*z.1 j ∂Λ)*(∫ z,z.1 x*z.1 y ∂Λ) := by
+    V ![i,j,x,y]=(∫ z,z.1 i^p*z.1 j*z.1 x*z.1 y ∂Λ)-(∫ z,z.1 i^p*z.1 j ∂Λ)*(∫ z,z.1 x*z.1 y ∂Λ) := by
   unfold fourConnected fourMom labelMoment posLabels
   simp [Fin.prod_univ_four,Finset.prod_insert]
 
 include hν hg he in
 /-- One cut bond: the covariance with `(q_b-q_c)^2` in terms of `V`. -/
 theorem bond_cov_eq (i j b c : I) :
-    (∫ z,(z.1 b-z.1 c)^2*(z.1 i*z.1 j) ∂Λ)-(∫ z,(z.1 b-z.1 c)^2 ∂Λ)*(∫ z,z.1 i*z.1 j ∂Λ)=
+    (∫ z,(z.1 b-z.1 c)^2*(z.1 i^p*z.1 j) ∂Λ)-(∫ z,(z.1 b-z.1 c)^2 ∂Λ)*(∫ z,z.1 i^p*z.1 j ∂Λ)=
       V ![i,j,b,b]-2*V ![i,j,b,c]+V ![i,j,c,c] := by
   simp only [fourConnected_eq]
-  have I1 : Integrable (fun z : Ph => z.1 i*z.1 j*z.1 b*z.1 b) Λ :=
-    law_integrable hν hg he ((((pos_growth i).mul (pos_growth j)).mul (pos_growth b)).mul (pos_growth b))
-  have I2 : Integrable (fun z : Ph => z.1 i*z.1 j*z.1 b*z.1 c) Λ :=
-    law_integrable hν hg he ((((pos_growth i).mul (pos_growth j)).mul (pos_growth b)).mul (pos_growth c))
-  have I3 : Integrable (fun z : Ph => z.1 i*z.1 j*z.1 c*z.1 c) Λ :=
-    law_integrable hν hg he ((((pos_growth i).mul (pos_growth j)).mul (pos_growth c)).mul (pos_growth c))
+  have I1 : Integrable (fun z : Ph => z.1 i^p*z.1 j*z.1 b*z.1 b) Λ :=
+    law_integrable hν hg he (((((pos_growth i).pow p).mul (pos_growth j)).mul (pos_growth b)).mul (pos_growth b))
+  have I2 : Integrable (fun z : Ph => z.1 i^p*z.1 j*z.1 b*z.1 c) Λ :=
+    law_integrable hν hg he (((((pos_growth i).pow p).mul (pos_growth j)).mul (pos_growth b)).mul (pos_growth c))
+  have I3 : Integrable (fun z : Ph => z.1 i^p*z.1 j*z.1 c*z.1 c) Λ :=
+    law_integrable hν hg he (((((pos_growth i).pow p).mul (pos_growth j)).mul (pos_growth c)).mul (pos_growth c))
   have J1 : Integrable (fun z : Ph => z.1 b*z.1 b) Λ :=
     law_integrable hν hg he ((pos_growth b).mul (pos_growth b))
   have J2 : Integrable (fun z : Ph => z.1 b*z.1 c) Λ :=
@@ -71,8 +72,8 @@ theorem bond_cov_eq (i j b c : I) :
     have k := integral_add (hA.sub (hB.const_mul 2)) hC
     simp only [Pi.sub_apply] at k
     rw [k,integral_sub hA (hB.const_mul 2),integral_const_mul]
-  have e1 : (fun z : Ph => (z.1 b-z.1 c)^2*(z.1 i*z.1 j))=
-      fun z => z.1 i*z.1 j*z.1 b*z.1 b-2*(z.1 i*z.1 j*z.1 b*z.1 c)+z.1 i*z.1 j*z.1 c*z.1 c := by
+  have e1 : (fun z : Ph => (z.1 b-z.1 c)^2*(z.1 i^p*z.1 j))=
+      fun z => z.1 i^p*z.1 j*z.1 b*z.1 b-2*(z.1 i^p*z.1 j*z.1 b*z.1 c)+z.1 i^p*z.1 j*z.1 c*z.1 c := by
     funext z; ring
   have e2 : (fun z : Ph => (z.1 b-z.1 c)^2)=fun z => z.1 b*z.1 b-2*(z.1 b*z.1 c)+z.1 c*z.1 c := by
     funext z; ring
@@ -93,7 +94,7 @@ def cutConst (ν g : ℝ) : ℝ :=
   2*g*(splitConst ν g*(1+splitConst ν g)*Real.exp (slabDecayRate ν g/3))*
     Real.exp (slabDecayRate ν g/3)*(2*(1+6/slabDecayRate ν g))^3
 
-include hν hg he in
+include hν hg he hp hp4 in
 theorem bond_term_bound (i j : I) (b c : I) (hbc : d b c≤1) :
     |V ![i,j,b,b]-2*V ![i,j,b,c]+V ![i,j,c,c]|≤
       4*(P*(1+P)*Real.exp (a/3))*Real.exp (a/3)*Real.exp (-a*(d i j+d i c)/3) := by
@@ -105,7 +106,7 @@ theorem bond_term_bound (i j : I) (b c : I) (hbc : d b c≤1) :
   have dib : d i c-1≤d i b := by have := tri i b c; linarith
   have shift (x y : I) (hx : d i c-1≤d i x) (hy : d i c-1≤d i y) (hxy : d x y≤1) :
       |V ![i,j,x,y]|≤Q*Real.exp (a/3)*Real.exp (-a*(d i j+d i c)/3) := by
-    have k := four_connected_bound hν hg he 0 (fun _ => le_rfl) ⟨zero_le_one,le_rfl⟩ ![i,j,x,y]
+    have k := four_connected_bound hν hg he 0 (fun _ => le_rfl) ⟨zero_le_one,le_rfl⟩ p hp hp4 ![i,j,x,y]
       (by simpa using hxy)
     simp only [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,Matrix.cons_val_three,
       Matrix.head_cons,Matrix.tail_cons] at k
@@ -165,10 +166,10 @@ omit [BondWeights n] in
 /-- Layer gap of `i` to layer `l`. -/
 def layerGap (i : I) (l : Fin (n+1)) : ℝ := (((l.val:ℤ)-i.1.val).natAbs:ℝ)
 
-include hν hg he in
+include hν hg he hp hp4 in
 /-- **The inserted cut-bond covariance is end-local and decays in `d(i,j)`.** -/
 theorem cut_cov_bound (S : Finset (Fin n)) (i j : I) :
-    |(∫ z,cutEnergy S g z.1*(z.1 i*z.1 j) ∂Λ)-(∫ z,cutEnergy S g z.1 ∂Λ)*(∫ z,z.1 i*z.1 j ∂Λ)|≤
+    |(∫ z,cutEnergy S g z.1*(z.1 i^p*z.1 j) ∂Λ)-(∫ z,cutEnergy S g z.1 ∂Λ)*(∫ z,z.1 i^p*z.1 j ∂Λ)|≤
       cutConst ν g*Real.exp (-a*d i j/3)*∑ l ∈ S,Real.exp (-a*layerGap i l.castSucc/6) := by
   have P0 := splitConst_nonneg hν hg
   have a0 := slab_decay_pos hν hg
@@ -177,39 +178,39 @@ theorem cut_cov_bound (S : Finset (Fin n)) (i j : I) :
   let X := fun (l : Fin n) (x : Face M) (z : Ph) => (z.1 (l.succ,x)-z.1 (l.castSucc,x))^2
   have XG (l : Fin n) (x : Face M) : TG (X l x) :=
     ((pos_growth _).sub (pos_growth _)).pow 2
-  have fG : TG (fun z : Ph => z.1 i*z.1 j) := (pos_growth i).mul (pos_growth j)
+  have fG : TG (fun z : Ph => z.1 i^p*z.1 j) := ((pos_growth i).pow p).mul (pos_growth j)
   have iX (l x) := law_integrable hν hg he (XG l x)
-  have iXf (l : Fin n) (x : Face M) : Integrable (fun z => X l x z*(z.1 i*z.1 j)) Λ :=
+  have iXf (l : Fin n) (x : Face M) : Integrable (fun z => X l x z*(z.1 i^p*z.1 j)) Λ :=
     law_integrable hν hg he ((XG l x).mul fG)
   have eE : (fun z : Ph => cutEnergy S g z.1)=fun z => g/2*∑ l ∈ S,∑ x : Face M,X l x z := rfl
-  have eEf : (fun z : Ph => cutEnergy S g z.1*(z.1 i*z.1 j))=
-      fun z => g/2*∑ l ∈ S,∑ x : Face M,X l x z*(z.1 i*z.1 j) := by
+  have eEf : (fun z : Ph => cutEnergy S g z.1*(z.1 i^p*z.1 j))=
+      fun z => g/2*∑ l ∈ S,∑ x : Face M,X l x z*(z.1 i^p*z.1 j) := by
     funext z; simp only [cutEnergy,X,Finset.sum_mul,mul_assoc]
   have int1 : (∫ z,cutEnergy S g z.1 ∂Λ)=g/2*∑ l ∈ S,∑ x : Face M,∫ z,X l x z ∂Λ := by
     rw [eE,integral_const_mul,integral_finset_sum _ (fun l _ => integrable_finset_sum _ fun x _ => iX l x)]
     congr 1; exact Finset.sum_congr rfl fun l _ => integral_finset_sum _ fun x _ => iX l x
-  have int2 : (∫ z,cutEnergy S g z.1*(z.1 i*z.1 j) ∂Λ)=
-      g/2*∑ l ∈ S,∑ x : Face M,∫ z,X l x z*(z.1 i*z.1 j) ∂Λ := by
+  have int2 : (∫ z,cutEnergy S g z.1*(z.1 i^p*z.1 j) ∂Λ)=
+      g/2*∑ l ∈ S,∑ x : Face M,∫ z,X l x z*(z.1 i^p*z.1 j) ∂Λ := by
     rw [eEf,integral_const_mul,integral_finset_sum _ (fun l _ => integrable_finset_sum _ fun x _ => iXf l x)]
     congr 1; exact Finset.sum_congr rfl fun l _ => integral_finset_sum _ fun x _ => iXf l x
   rw [int1,int2]
-  have split : g/2*(∑ l ∈ S,∑ x : Face M,∫ z,X l x z*(z.1 i*z.1 j) ∂Λ)-
-      g/2*(∑ l ∈ S,∑ x : Face M,∫ z,X l x z ∂Λ)*(∫ z,z.1 i*z.1 j ∂Λ)=
-      g/2*∑ l ∈ S,∑ x : Face M,((∫ z,X l x z*(z.1 i*z.1 j) ∂Λ)-(∫ z,X l x z ∂Λ)*(∫ z,z.1 i*z.1 j ∂Λ)) := by
+  have split : g/2*(∑ l ∈ S,∑ x : Face M,∫ z,X l x z*(z.1 i^p*z.1 j) ∂Λ)-
+      g/2*(∑ l ∈ S,∑ x : Face M,∫ z,X l x z ∂Λ)*(∫ z,z.1 i^p*z.1 j ∂Λ)=
+      g/2*∑ l ∈ S,∑ x : Face M,((∫ z,X l x z*(z.1 i^p*z.1 j) ∂Λ)-(∫ z,X l x z ∂Λ)*(∫ z,z.1 i^p*z.1 j ∂Λ)) := by
     simp only [Finset.sum_mul,Finset.sum_sub_distrib,mul_sub,mul_assoc]
   rw [split,abs_mul,abs_of_nonneg (by positivity : 0≤g/2)]
   have term (l : Fin n) (x : Face M) :
-      |(∫ z,X l x z*(z.1 i*z.1 j) ∂Λ)-(∫ z,X l x z ∂Λ)*(∫ z,z.1 i*z.1 j ∂Λ)|≤
+      |(∫ z,X l x z*(z.1 i^p*z.1 j) ∂Λ)-(∫ z,X l x z ∂Λ)*(∫ z,z.1 i^p*z.1 j ∂Λ)|≤
         4*Q*Real.exp (a/3)*Real.exp (-a*d i j/3)*Real.exp (-a*(d i (l.castSucc,x))/3) := by
-    have e := bond_cov_eq hν hg he i j (l.succ,x) (l.castSucc,x)
-    have b := bond_term_bound hν hg he i j (l.succ,x) (l.castSucc,x) (bond_ends_close l x)
-    change |(∫ z,(z.1 (l.succ,x)-z.1 (l.castSucc,x))^2*(z.1 i*z.1 j) ∂Λ)-
-      (∫ z,(z.1 (l.succ,x)-z.1 (l.castSucc,x))^2 ∂Λ)*(∫ z,z.1 i*z.1 j ∂Λ)|≤_
+    have e := bond_cov_eq hν hg he p i j (l.succ,x) (l.castSucc,x)
+    have b := bond_term_bound hν hg he p hp hp4 i j (l.succ,x) (l.castSucc,x) (bond_ends_close l x)
+    change |(∫ z,(z.1 (l.succ,x)-z.1 (l.castSucc,x))^2*(z.1 i^p*z.1 j) ∂Λ)-
+      (∫ z,(z.1 (l.succ,x)-z.1 (l.castSucc,x))^2 ∂Λ)*(∫ z,z.1 i^p*z.1 j ∂Λ)|≤_
     rw [e]; refine b.trans (le_of_eq ?_)
     rw [show -a*(d i j+d i (l.castSucc,x))/3=-a*d i j/3+-a*d i (l.castSucc,x)/3 by ring,Real.exp_add]
     ring
   have lay (l : Fin n) := layer_sum hν hg i l.castSucc
-  calc g/2*|∑ l ∈ S,∑ x : Face M,((∫ z,X l x z*(z.1 i*z.1 j) ∂Λ)-(∫ z,X l x z ∂Λ)*(∫ z,z.1 i*z.1 j ∂Λ))|
+  calc g/2*|∑ l ∈ S,∑ x : Face M,((∫ z,X l x z*(z.1 i^p*z.1 j) ∂Λ)-(∫ z,X l x z ∂Λ)*(∫ z,z.1 i^p*z.1 j ∂Λ))|
       ≤ g/2*∑ l ∈ S,∑ x : Face M,4*Q*Real.exp (a/3)*Real.exp (-a*d i j/3)*
           Real.exp (-a*(d i (l.castSucc,x))/3) := by
         gcongr
@@ -241,20 +242,21 @@ local notation "Ph" => Phase n M
 local notation "d" => slabDistance
 
 /-- **Cutting the bonds of `S` changes `μ[q_iq_j]` by an end-local amount.** -/
-theorem cut_comparison {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (S : Finset (Fin n)) (i j : I) :
-    |(∫ z,z.1 i*z.1 j ∂cutLaw S ν g ε 1)-(∫ z,z.1 i*z.1 j ∂cutLaw S ν g ε 0)|≤
+theorem cut_comparison {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) {p : ℕ} (hp : Odd p) (hp4 : p≤4)
+    (S : Finset (Fin n)) (i j : I) :
+    |(∫ z,z.1 i^p*z.1 j ∂cutLaw S ν g ε 1)-(∫ z,z.1 i^p*z.1 j ∂cutLaw S ν g ε 0)|≤
       cutConst ν g*Real.exp (-slabDecayRate ν g*d i j/3)*
         ∑ l ∈ S,Real.exp (-slabDecayRate ν g*layerGap i l.castSucc/6) := by
   set C := cutConst ν g*Real.exp (-slabDecayRate ν g*d i j/3)*
     ∑ l ∈ S,Real.exp (-slabDecayRate ν g*layerGap i l.castSucc/6)
-  have fG : Function.HasTemperateGrowth (fun z : Ph => z.1 i*z.1 j) :=
-    (pos_growth i).mul (pos_growth j)
+  have fG : Function.HasTemperateGrowth (fun z : Ph => z.1 i^p*z.1 j) :=
+    ((pos_growth i).pow p).mul (pos_growth j)
   have der (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) := cut_observable_deriv hν hg he S fG ht
-  have bd (t : ℝ) : ‖-((∫ z,cutEnergy S g z.1*(z.1 i*z.1 j) ∂cutLaw S ν g ε t)-
-      (∫ z : Ph,cutEnergy S g z.1 ∂cutLaw S ν g ε t)*(∫ z,z.1 i*z.1 j ∂cutLaw S ν g ε t))‖≤C := by
+  have bd (t : ℝ) : ‖-((∫ z,cutEnergy S g z.1*(z.1 i^p*z.1 j) ∂cutLaw S ν g ε t)-
+      (∫ z : Ph,cutEnergy S g z.1 ∂cutLaw S ν g ε t)*(∫ z,z.1 i^p*z.1 j ∂cutLaw S ν g ε t))‖≤C := by
     rw [norm_neg,Real.norm_eq_abs]
-    exact @cut_cov_bound n M _ (cutBonds S t) ν g ε hν hg he S i j
-  have := norm_image_sub_le_of_norm_deriv_le_segment' (f:=fun t => ∫ z,z.1 i*z.1 j ∂cutLaw S ν g ε t)
+    exact @cut_cov_bound n M _ (cutBonds S t) ν g ε hν hg he p hp hp4 S i j
+  have := norm_image_sub_le_of_norm_deriv_le_segment' (f:=fun t => ∫ z,z.1 i^p*z.1 j ∂cutLaw S ν g ε t)
     der (fun t _ => bd t) 1 ⟨zero_le_one,le_rfl⟩
   simpa [Real.norm_eq_abs] using this
 

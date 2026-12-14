@@ -75,12 +75,18 @@ theorem position_mean_zero (i : I) : (∫ x,x.1 i ∂Λ)=0 := by
 
 /-! ### Four position labels -/
 
-/-- Position labels at four sites. -/
-def posLabels (s : Fin 4 → I) : Fin 4 → Ph → ℝ := fun k x => x.1 (s k)
+/-- Position labels at four sites, the first raised to the power `p`
+(`p=1`: the covariance `Σ`; `p=3`: the matrix `N₃`). -/
+def posLabels (p : ℕ) (s : Fin 4 → I) : Fin 4 → Ph → ℝ :=
+  fun k x => x.1 (s k)^(if k=0 then p else 1)
 
 /-- Moments of the four position labels. -/
-def fourMom (ν g ε : ℝ) (c : Field n M) (h : ℝ) (s : Fin 4 → I) (b : Finset (Fin 4)) : ℝ :=
-  labelMoment (staticLaw ν g ε c h) (posLabels s) b
+def fourMom (ν g ε : ℝ) (c : Field n M) (h : ℝ) (p : ℕ) (s : Fin 4 → I) (b : Finset (Fin 4)) : ℝ :=
+  labelMoment (staticLaw ν g ε c h) (posLabels p s) b
+
+omit [NeZero M] [BondWeights n] in
+theorem site_power_test [NeZero M] (i : I) (k : ℕ) (hk : k≤4) : SiteTest i 4 (fun x => x.1 i^k) := by
+  simpa using site_monomial_test i k 0 (by omega) 1
 
 /-- The constant of one two-group splitting with at most four labels. -/
 def splitConst (ν g : ℝ) : ℝ :=
@@ -93,14 +99,15 @@ theorem splitConst_nonneg (hν : 0<ν) (hg : 0≤g) : 0≤splitConst ν g := by
 local notation "a" => slabDecayRate ν g
 local notation "d" => slabDistance
 local notation "P" => splitConst ν g
-local notation "mom" => fourMom ν g ε c h
+variable (p : ℕ) (hp : Odd p) (hp4 : p≤4)
+local notation "mom" => fourMom ν g ε c h p
 
-include hν hg he hc hh in
+include hν hg he hc hh hp4 in
 theorem four_split (s : Fin 4 → I) (u v : Finset (Fin 4)) (huv : Disjoint u v) (L : ℝ)
     (sep : ∀ i ∈ u,∀ j ∈ v,L≤d (s i) (s j)) :
     |mom s (u ∪ v)-mom s u*mom s v|≤P*Real.exp (-a*L) := by
   have b := static_two_group_estimate hν hg he c hc hh (by norm_num : (0:ℝ)≤4) s
-    (posLabels s) (fun k => site_position_test (s k)) (r:=4)
+    (posLabels p s) (fun k => site_power_test (s k) _ (by split_ifs <;> omega)) (r:=4)
     (static_gradient_covariance hν hg he c hc hh) slabDistance slab_distance_self
     (slab_decay_pos hν hg).le (slab_green_bound_pos hν hg).le
     (slab_green_weighted_row hν hg (le_refl (0:ℝ)) (v:=0) (fun _ => le_rfl))
@@ -118,21 +125,25 @@ theorem four_split (s : Fin 4 → I) (u v : Finset (Fin 4)) (huv : Disjoint u v)
         mul_le_mul_of_nonneg_left m e
     _ = _ := by push_cast; ring
 
-include hν hg he hc hh in
+include hν hg he hc hh hp in
 theorem mom_single (s : Fin 4 → I) (k : Fin 4) : mom s {k}=0 := by
   simp only [fourMom,labelMoment,Finset.prod_singleton,posLabels]
-  exact position_mean_zero hν hg he c hc hh (s k)
+  have ho : Odd (if k=0 then p else 1) := by split_ifs; exacts [hp,odd_one]
+  have e := static_neg hν hg he c hc hh (fun x => x.1 (s k)^(if k=0 then p else 1))
+  change (∫ x,(-x.1 (s k))^(if k=0 then p else 1) ∂Λ)=_ at e
+  simp only [ho.neg_pow,integral_neg] at e
+  linarith
 
-include hν hg he hc hh in
+include hν hg he hc hh hp hp4 in
 theorem mom_pair_le (s : Fin 4 → I) (k l : Fin 4) (ne : k≠l) : |mom s {k,l}|≤P*Real.exp (-a*d (s k) (s l)) := by
-  have := four_split hν hg he c hc hh s {k} {l} (by simpa using ne) (d (s k) (s l))
+  have := four_split hν hg he c hc hh p hp4 s {k} {l} (by simpa using ne) (d (s k) (s l))
     (by intro i hi j hj; simp only [Finset.mem_singleton] at hi hj; subst hi hj; exact le_rfl)
-  rwa [mom_single hν hg he c hc hh s,zero_mul,sub_zero,show ({k} ∪ {l} : Finset (Fin 4))={k,l} by rfl]
+  rwa [mom_single hν hg he c hc hh p hp s,zero_mul,sub_zero,show ({k} ∪ {l} : Finset (Fin 4))={k,l} by rfl]
     at this
 
-include hν hg he hc hh in
+include hν hg he hc hh hp hp4 in
 theorem mom_pair_bound (s : Fin 4 → I) (k l : Fin 4) (ne : k≠l) : |mom s {k,l}|≤P := by
-  refine (mom_pair_le hν hg he c hc hh s k l ne).trans ?_
+  refine (mom_pair_le hν hg he c hc hh p hp hp4 s k l ne).trans ?_
   have := splitConst_nonneg hν hg
   have := slab_decay_pos hν hg
   have := slab_distance_nonneg (s k) (s l)
@@ -140,8 +151,8 @@ theorem mom_pair_bound (s : Fin 4 → I) (k l : Fin 4) (ne : k≠l) : |mom s {k,
   nlinarith
 
 /-- The connected four-point function. -/
-def fourConnected (ν g ε : ℝ) (c : Field n M) (h : ℝ) (s : Fin 4 → I) : ℝ :=
-  fourMom ν g ε c h s univ-fourMom ν g ε c h s {0,1}*fourMom ν g ε c h s {2,3}
+def fourConnected (ν g ε : ℝ) (c : Field n M) (h : ℝ) (p : ℕ) (s : Fin 4 → I) : ℝ :=
+  fourMom ν g ε c h p s univ-fourMom ν g ε c h p s {0,1}*fourMom ν g ε c h p s {2,3}
 
 /-- Elementary: with the triangle relations of the three distances, the
 best of the three splittings pays a third of `d+δ₀`. -/
@@ -159,10 +170,10 @@ theorem split_max_ge {e δ₀ δ₁ : ℝ} (h0 : 0≤δ₀) (h1 : 0≤δ₁) (a1
 theorem slab_distance_comm (i j : I) : d i j=d j i := by
   unfold slabDistance; rw [slab_steps_symm]
 
-include hν hg he hc hh in
+include hν hg he hc hh hp hp4 in
 /-- **The connected four-point function decays in `d(s₀,s₁)+d(s₀,{s₂,s₃})`.** -/
 theorem four_connected_bound (s : Fin 4 → I) (hs : d (s 2) (s 3)≤1) :
-    |fourConnected ν g ε c h s|≤P*(1+P)*Real.exp (a/3)*
+    |fourConnected ν g ε c h p s|≤P*(1+P)*Real.exp (a/3)*
       Real.exp (-a*(d (s 0) (s 1)+min (d (s 0) (s 2)) (d (s 0) (s 3)))/3) := by
   set e := d (s 0) (s 1)
   set δ₀ := min (d (s 0) (s 2)) (d (s 0) (s 3))
@@ -172,13 +183,13 @@ theorem four_connected_bound (s : Fin 4 → I) (hs : d (s 2) (s 3)≤1) :
   have tri := slab_distance_triangle (n:=n) (M:=M)
   have cm := slab_distance_comm (n:=n) (M:=M)
   have nn := slab_distance_nonneg (n:=n) (M:=M)
-  have V := fourConnected ν g ε c h s
+  have V := fourConnected ν g ε c h p s
   have mu : (univ : Finset (Fin 4))={0,1} ∪ {2,3} := by decide
   have m0 : (univ : Finset (Fin 4))={0} ∪ {1,2,3} := by decide
   have m1 : (univ : Finset (Fin 4))={1} ∪ {0,2,3} := by decide
   -- three splittings
-  have hA : |fourConnected ν g ε c h s|≤P*Real.exp (-a*min δ₀ δ₁) := by
-    have := four_split hν hg he c hc hh s {0,1} {2,3} (by decide) (min δ₀ δ₁) (by
+  have hA : |fourConnected ν g ε c h p s|≤P*Real.exp (-a*min δ₀ δ₁) := by
+    have := four_split hν hg he c hc hh p hp4 s {0,1} {2,3} (by decide) (min δ₀ δ₁) (by
       intro i hi j hj
       simp only [Finset.mem_insert,Finset.mem_singleton] at hi hj
       rcases hi with rfl|rfl <;> rcases hj with rfl|rfl
@@ -187,15 +198,15 @@ theorem four_connected_bound (s : Fin 4 → I) (hs : d (s 2) (s 3)≤1) :
       · exact (min_le_right _ _).trans (min_le_left _ _)
       · exact (min_le_right _ _).trans (min_le_right _ _))
     rwa [← mu] at this
-  have p23 := mom_pair_bound hν hg he c hc hh s 2 3 (by decide)
-  have p01 := mom_pair_le hν hg he c hc hh s 0 1 (by decide)
+  have p23 := mom_pair_bound hν hg he c hc hh p hp hp4 s 2 3 (by decide)
+  have p01 := mom_pair_le hν hg he c hc hh p hp hp4 s 0 1 (by decide)
   have pr : |mom s {0,1}*mom s {2,3}|≤P*P*Real.exp (-a*e) := by
     rw [abs_mul]
     calc |mom s {0,1}| *|mom s {2,3}|≤P*Real.exp (-a*e)*P :=
           mul_le_mul p01 p23 (abs_nonneg _) (by positivity)
       _ = _ := by ring
-  have hB0 : |fourConnected ν g ε c h s|≤P*Real.exp (-a*min e δ₀)+P*P*Real.exp (-a*e) := by
-    have := four_split hν hg he c hc hh s {0} {1,2,3} (by decide) (min e δ₀) (by
+  have hB0 : |fourConnected ν g ε c h p s|≤P*Real.exp (-a*min e δ₀)+P*P*Real.exp (-a*e) := by
+    have := four_split hν hg he c hc hh p hp4 s {0} {1,2,3} (by decide) (min e δ₀) (by
       intro i hi j hj
       simp only [Finset.mem_insert,Finset.mem_singleton] at hi hj
       subst hi
@@ -203,11 +214,11 @@ theorem four_connected_bound (s : Fin 4 → I) (hs : d (s 2) (s 3)≤1) :
       · exact min_le_left _ _
       · exact (min_le_right _ _).trans (min_le_left _ _)
       · exact (min_le_right _ _).trans (min_le_right _ _))
-    rw [← m0,mom_single hν hg he c hc hh s,zero_mul,sub_zero] at this
+    rw [← m0,mom_single hν hg he c hc hh p hp s,zero_mul,sub_zero] at this
     unfold fourConnected
     exact (abs_sub _ _).trans (add_le_add this pr)
-  have hB1 : |fourConnected ν g ε c h s|≤P*Real.exp (-a*min e δ₁)+P*P*Real.exp (-a*e) := by
-    have := four_split hν hg he c hc hh s {1} {0,2,3} (by decide) (min e δ₁) (by
+  have hB1 : |fourConnected ν g ε c h p s|≤P*Real.exp (-a*min e δ₁)+P*P*Real.exp (-a*e) := by
+    have := four_split hν hg he c hc hh p hp4 s {1} {0,2,3} (by decide) (min e δ₁) (by
       intro i hi j hj
       simp only [Finset.mem_insert,Finset.mem_singleton] at hi hj
       subst hi
@@ -215,15 +226,15 @@ theorem four_connected_bound (s : Fin 4 → I) (hs : d (s 2) (s 3)≤1) :
       · rw [cm]; exact min_le_left _ _
       · exact (min_le_right _ _).trans (min_le_left _ _)
       · exact (min_le_right _ _).trans (min_le_right _ _))
-    rw [← m1,mom_single hν hg he c hc hh s,zero_mul,sub_zero] at this
+    rw [← m1,mom_single hν hg he c hc hh p hp s,zero_mul,sub_zero] at this
     unfold fourConnected
     exact (abs_sub _ _).trans (add_le_add this pr)
   -- the best splitting
   have ex (x y : ℝ) (hx : x≤y) : Real.exp (-a*y)≤Real.exp (-a*x) :=
     Real.exp_le_exp.mpr (by nlinarith)
-  have best : |fourConnected ν g ε c h s|≤P*(1+P)*Real.exp (-a*max (min δ₀ δ₁) (max (min e δ₀) (min e δ₁))) := by
-    have k (x : ℝ) (hx : x≤e) (hb : |fourConnected ν g ε c h s|≤P*Real.exp (-a*x)+P*P*Real.exp (-a*e)) :
-        |fourConnected ν g ε c h s|≤P*(1+P)*Real.exp (-a*x) := by
+  have best : |fourConnected ν g ε c h p s|≤P*(1+P)*Real.exp (-a*max (min δ₀ δ₁) (max (min e δ₀) (min e δ₁))) := by
+    have k (x : ℝ) (hx : x≤e) (hb : |fourConnected ν g ε c h p s|≤P*Real.exp (-a*x)+P*P*Real.exp (-a*e)) :
+        |fourConnected ν g ε c h p s|≤P*(1+P)*Real.exp (-a*x) := by
       have := ex x e hx
       nlinarith [mul_le_mul_of_nonneg_left this (mul_nonneg P0 P0)]
     rcases max_choice (min δ₀ δ₁) (max (min e δ₀) (min e δ₁)) with q|q <;> rw [q]
