@@ -15,8 +15,11 @@ quadratic polynomials of the lemma: the mixed second derivatives cancel by
 symmetry of the second derivative, not only because they are constants.
 
 The second assertion of the lemma, that for quadratic `u,v` the right side
-depends only on the covariance of `μ` (and hence equals the Gaussian form
-with stiffness `H`), is not yet formalized here.
+depends only on the covariance of `μ`, is `physical_quad_form_moments`:
+for `u=xᵀAx`, `v=xᵀBx` the pairing is the explicit function
+`quadMomentForm A B m` of the second-moment matrix `m` of `μ` alone. Any law
+with the same second moments, in particular the Gaussian law with stiffness
+`H=(E_μ qqᵀ)⁻¹` and zero mean, therefore gives the same bilinear form.
 -/
 
 namespace SlabHeat3D
@@ -153,4 +156,127 @@ theorem physical_quad_form {u v : Phase n M → ℝ}
   ring
 
 end
+
+/-! ### Second assertion: quadratic tests see only second moments -/
+
+section Moments
+noncomputable section
+variable {n M : ℕ} [NeZero M]
+
+/-- Phase coordinate labels: positions, then momenta. -/
+abbrev PhaseIdx (n M : ℕ) := Site n M ⊕ Site n M
+
+/-- The phase coordinate functionals. -/
+def phaseCoord : PhaseIdx n M → Phase n M →L[ℝ] ℝ
+  | Sum.inl s => (ContinuousLinearMap.proj (R:=ℝ) s).comp (ContinuousLinearMap.fst ℝ (Field n M) (Field n M))
+  | Sum.inr s => (ContinuousLinearMap.proj (R:=ℝ) s).comp (ContinuousLinearMap.snd ℝ (Field n M) (Field n M))
+
+/-- A homogeneous quadratic polynomial on phase space, `xᵀAx`. -/
+def phaseQuad (A : PhaseIdx n M → PhaseIdx n M → ℝ) (x : Phase n M) : ℝ :=
+  ∑ i, ∑ j, A i j*(phaseCoord i x*phaseCoord j x)
+
+/-- Coefficients of the (linear) partial derivative of `xᵀAx` along coordinate `k`. -/
+def quadGrad (A : PhaseIdx n M → PhaseIdx n M → ℝ) (k j : PhaseIdx n M) : ℝ := A k j+A j k
+
+/-- The unit phase vector of a coordinate label. -/
+def quadUnit : PhaseIdx n M → Phase n M
+  | Sum.inl s => (Pi.single s 1,0)
+  | Sum.inr s => momentumDirection s
+
+omit [NeZero M] in
+theorem phaseCoord_quadUnit (i k : PhaseIdx n M) : phaseCoord i (quadUnit k)=if i=k then 1 else 0 := by
+  rcases i with i|i <;> rcases k with k|k <;>
+    simp [phaseCoord,quadUnit,momentumDirection,Pi.single_apply,eq_comm]
+
+theorem phaseQuad_hasFDerivAt (A : PhaseIdx n M → PhaseIdx n M → ℝ) (x : Phase n M) :
+    HasFDerivAt (phaseQuad A) (∑ i, ∑ j, A i j •
+      (phaseCoord i x • phaseCoord j+phaseCoord j x • phaseCoord i)) x := by
+  unfold phaseQuad
+  apply HasFDerivAt.fun_sum; intro i _
+  apply HasFDerivAt.fun_sum; intro j _
+  have h := (((phaseCoord i).hasFDerivAt (x:=x)).mul ((phaseCoord j).hasFDerivAt (x:=x))).const_mul (A i j)
+  convert h using 2
+
+theorem phaseQuad_unit (A : PhaseIdx n M → PhaseIdx n M → ℝ) (k : PhaseIdx n M) (x : Phase n M) :
+    fderiv ℝ (phaseQuad A) x (quadUnit k)=∑ j, quadGrad A k j*phaseCoord j x := by
+  rw [(phaseQuad_hasFDerivAt A x).fderiv]
+  simp only [ContinuousLinearMap.coe_sum',Finset.sum_apply,ContinuousLinearMap.coe_smul',
+    Pi.smul_apply,ContinuousLinearMap.add_apply,smul_eq_mul,phaseCoord_quadUnit,quadGrad]
+  simp only [mul_add,mul_ite,mul_one,mul_zero,Finset.sum_add_distrib,Finset.sum_ite_eq',
+    Finset.mem_univ,if_true,add_mul]
+  rw [add_comm]; congr 1
+  simp only [Finset.sum_ite_irrel,Finset.sum_const_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+
+theorem positionD_phaseQuad (A : PhaseIdx n M → PhaseIdx n M → ℝ) (s : Site n M) (x : Phase n M) :
+    positionD s (phaseQuad A) x=∑ j, quadGrad A (Sum.inl s) j*phaseCoord j x :=
+  phaseQuad_unit A (Sum.inl s) x
+
+theorem momentumD_phaseQuad (A : PhaseIdx n M → PhaseIdx n M → ℝ) (s : Site n M) (x : Phase n M) :
+    momentumD s (phaseQuad A) x=∑ j, quadGrad A (Sum.inr s) j*phaseCoord j x :=
+  phaseQuad_unit A (Sum.inr s) x
+
+theorem phaseQuad_temperate (A : PhaseIdx n M → PhaseIdx n M → ℝ) :
+    Function.HasTemperateGrowth (phaseQuad A) := by
+  unfold phaseQuad
+  apply Function.HasTemperateGrowth.sum; intro i _
+  apply Function.HasTemperateGrowth.sum; intro j _
+  exact (Function.HasTemperateGrowth.const (A i j)).mul
+    ((phaseCoord i).hasTemperateGrowth.mul (phaseCoord j).hasTemperateGrowth)
+
+/-- The bilinear form of Lemma quad-form on quadratic tests, written as a
+function of a second-moment matrix `m i j = E[x_i x_j]` alone. -/
+def quadMomentForm (A B : PhaseIdx n M → PhaseIdx n M → ℝ) (m : PhaseIdx n M → PhaseIdx n M → ℝ) : ℝ :=
+  (∑ s : Site n M, ∑ j, ∑ l, (quadGrad A (Sum.inl s) j*quadGrad B (Sum.inr s) l-
+      quadGrad A (Sum.inr s) j*quadGrad B (Sum.inl s) l)*m j l)+
+    ((∑ a : Face M, ∑ j, ∑ l, quadGrad A (Sum.inr (left a)) j*quadGrad B (Sum.inr (left a)) l*m j l)+
+      ∑ a : Face M, ∑ j, ∑ l, quadGrad A (Sum.inr (right a)) j*quadGrad B (Sum.inr (right a)) l*m j l)
+
+variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+include hν hg hε
+local notation "G" => gibbs n M ν g ε
+
+/-- The Gibbs pairing of two linear functions is the corresponding
+combination of second moments. -/
+theorem gibbs_linear_pair (a b : PhaseIdx n M → ℝ) :
+    (∫ x,(∑ j, a j*phaseCoord j x)*(∑ l, b l*phaseCoord l x) ∂G)=
+      ∑ j, ∑ l, a j*b l*∫ x,phaseCoord j x*phaseCoord l x ∂G := by
+  have hi (j l : PhaseIdx n M) : Integrable (fun x => a j*b l*(phaseCoord j x*phaseCoord l x)) G :=
+    ((physical_temperate_integrable hν hg hε
+      ((phaseCoord j).hasTemperateGrowth.mul (phaseCoord l).hasTemperateGrowth)).1).const_mul _
+  have e (x : Phase n M) : (∑ j, a j*phaseCoord j x)*(∑ l, b l*phaseCoord l x)=
+      ∑ j, ∑ l, a j*b l*(phaseCoord j x*phaseCoord l x) := by
+    rw [Finset.sum_mul_sum]; apply Finset.sum_congr rfl; intro j _
+    apply Finset.sum_congr rfl; intro l _; ring
+  simp_rw [e]
+  rw [integral_finset_sum _ (fun j _ => integrable_finset_sum _ (fun l _ => hi j l))]
+  apply Finset.sum_congr rfl; intro j _
+  rw [integral_finset_sum _ (fun l _ => hi j l)]
+  apply Finset.sum_congr rfl; intro l _
+  rw [integral_const_mul]
+
+/-- **Lemma quad-form**, second assertion. For quadratic tests the pairing
+`⟨u,Tv⟩` of the actual generator is the explicit function `quadMomentForm`
+of the second moments of the interacting Gibbs law; it depends on `μ` only
+through its covariance. -/
+theorem physical_quad_form_moments (A B : PhaseIdx n M → PhaseIdx n M → ℝ) :
+    (∫ x,phaseQuad A x*(-generator ν g ε 0 (phaseQuad B) x) ∂G)=
+      quadMomentForm A B (fun j l => ∫ x,phaseCoord j x*phaseCoord l x ∂G) := by
+  rw [physical_quad_form hν hg hε (phaseQuad_temperate A) (phaseQuad_temperate B)]
+  simp only [positionD_phaseQuad,momentumD_phaseQuad,quadMomentForm]
+  have hi (a b : PhaseIdx n M → ℝ) : Integrable (fun x => (∑ j, a j*phaseCoord j x)*(∑ l, b l*phaseCoord l x)) G := by
+    refine (physical_temperate_integrable hν hg hε ?_).1
+    apply Function.HasTemperateGrowth.mul <;>
+    · apply Function.HasTemperateGrowth.sum; intro j _
+      exact (Function.HasTemperateGrowth.const _).mul (phaseCoord j).hasTemperateGrowth
+  congr 1
+  · apply Finset.sum_congr rfl; intro s _
+    rw [integral_sub (hi _ _) (hi _ _),gibbs_linear_pair hν hg hε,gibbs_linear_pair hν hg hε,
+      ←Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl; intro j _
+    rw [←Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl; intro l _; ring
+  · congr 1 <;> apply Finset.sum_congr rfl <;> intro a _ <;> exact gibbs_linear_pair hν hg hε _ _
+
+end
+end Moments
 end SlabHeat3D
