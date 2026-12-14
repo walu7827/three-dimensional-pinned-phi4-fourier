@@ -10854,3 +10854,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.modeBlock_mul
 #print axioms SlabHeat3D.stiffness_block_inverse
 #print axioms SlabHeat3D.Bonded.static_gradient_covariance
+#print axioms SlabHeat3D.Bonded.static_rank_decay

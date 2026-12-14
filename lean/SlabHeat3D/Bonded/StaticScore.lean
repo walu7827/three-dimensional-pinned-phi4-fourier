@@ -68,5 +68,20 @@ theorem static_momentum_score (x : Ph) (i : I) :
   rw [static_energy_direction]
   simpa using momentumD_energy ν g ε i x
 
+include hν hg he hc hh in
+theorem static_momentum_recursion (i : I) (k : ℕ) :
+    (∫ x,x.2 i^(k+2) ∂μ h)=((k:ℝ)+1)*(∫ x,x.2 i^k ∂μ h) := by
+  let L : Ph →L[ℝ] ℝ := (ContinuousLinearMap.proj i).comp (ContinuousLinearMap.snd ℝ Conf Conf)
+  have a (x : Ph) : fderiv ℝ (fun y : Ph => y.2 i^(k+1)) x (0,Pi.single i 1)=
+      ((k:ℝ)+1)*x.2 i^k := by
+    change fderiv ℝ (fun y => L y^(k+1)) x _=_
+    rw [(L.hasFDerivAt.pow _).fderiv]
+    simp [L]
+  have e := static_parts hν hg he c hc hh (0,Pi.single i 1)
+    (f:=fun x => x.2 i^(k+1)) ((phase_momentum_temperate i).pow _)
+  simp_rw [a,static_momentum_score,←pow_succ] at e
+  rwa [←integral_const_mul,eq_comm]
+
+
 end
 end SlabHeat3D.Bonded

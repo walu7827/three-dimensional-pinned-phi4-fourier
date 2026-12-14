@@ -43,5 +43,11 @@ private theorem green_positive {K : Matrix I I ℝ} {d : Field n M} (hK : K.PosD
   exact non.trans (hb i (Finset.mem_univ _))
 
 variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+include hν hg hε in
+theorem physical_green_nonnegative {v : Field n M} (hv : ∀ i,0≤v i) (i j : I) :
+    0≤(hartreeMatrix ν g ε v)⁻¹ i j :=
+  green_positive (d:=fun i => ν^2+3*ε*v i) (physical_hartree_posDef hν hg hε hv) (fun i => by have := hv i; positivity)
+    (open_hartree_minimum ν g ε hg v) i j
+
 end
 end SlabHeat3D.Bonded
