@@ -56,6 +56,8 @@ import SlabHeat3D.WeightedGenerator
 import SlabHeat3D.TrialPlaneWindow
 import SlabHeat3D.TwoSlotRecord
 import SlabHeat3D.QuadForm
+import SlabHeat3D.StableInverse
+import SlabHeat3D.GapFaceSpacing
 import SlabHeat3D.GibbsDegreeParity
 import SlabHeat3D.FiniteFourthReturn
 import SlabHeat3D.FourthPolynomialDrift

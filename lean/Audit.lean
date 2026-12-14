@@ -375,6 +375,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_quad_form
 #print axioms SlabHeat3D.gibbs_linear_pair
 #print axioms SlabHeat3D.physical_quad_form_moments
+#print axioms SlabHeat3D.uniform_lower_of_noApproximateNull
+#print axioms SlabHeat3D.inverse_bound_of_lower
+#print axioms SlabHeat3D.stable_inverse_of_noApproximateNull
+#print axioms SlabHeat3D.cos_sub_lower
+#print axioms SlabHeat3D.gap_face_m_ge_t
+#print axioms SlabHeat3D.gap_face_sqrt_spacing
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate

@@ -17,7 +17,7 @@ M2 已验证，见下方 [M2 一节](#m2论文-42-已验证)。下一步按依�
 | M0 | 引理 3.1 有限记录恒等式 | R1 (1)、(5) | 已验证 `physical_net_heat_response`、`physical_heat_correlation_derivative` |
 | M1 | 命题 3.2 任意截面储能 | 论文证明 | 已验证 `physical_uniform_plane_storage` |
 | M2 | 第 4.2 节 (twoslot)、(record)、(budget) | 论文证明；需 $\mathcal K^*=\Theta\mathcal K\Theta$、(energy) 和多项式上的半群积分 | **已验证** [physical_two_slot_identity](SlabHeat3D/TwoSlotRecord.lean)、[physical_two_slot_record](SlabHeat3D/TwoSlotRecord.lean)、[physical_two_slot_budget](SlabHeat3D/TwoSlotRecord.lean)；(main) 的极限 [physical_observation_limit](SlabHeat3D/TwoSlotRecord.lean) 只以估计 4.1 接口 `PoissonApproximation` 为前提 |
-| M3 | 估计 4.1：二次矩阵稳定性 (stable) | R38 (433)–(434)，R42 (542)–(561) | 进行中：引理 quad-form 两式已验证；le:decay、le:return-tail 及 $R_2$、$e^{tC_4}$ 已有；谱、纤维、返回正性、pr:gap 与组装未开始 |
+| M3 | 估计 4.1：二次矩阵稳定性 (stable) | R38 (433)–(434)，R42 (542)–(561) | 进行中：quad-form、有限维逆界、gap-face 第一式已验证；Gibbs 估计、le:decay、le:return-tail、穿板输入上的 dressed 引理及 pr:gap 的一部分已有；谱、纤维、返回正性、pr:gap 零空间与谱隙、$K_e$ 组装未有 |
 | M4 | 估计 4.1：增长次数的弱估计与多项式构造 | R44 (615)–(635)，R46–R47 (685)–(717)，R56 (1022)–(1037)，R99 §1 (2460)–(2462) | 未开始，最重的一块 |
 | M5 | ① 附录 A：穿板响应 (cross) | R1 (11)，R4 (26)–(27)，R6 (44)–(53)，R8–R13 (110)–(119)，R14 (128)，R17 (146)、(154)，R19 (167)，R20–R21，R22–R23 (194)–(210)，R24 (211)–(227)，R25 (228)–(233) | **已验证** [r25_233](SlabHeat3D/Crossing233.lean#L30)，含 [R24 (227)](SlabHeat3D/Return227Physical.lean#L61)、[R25 (232)](SlabHeat3D/Crossing232Limit.lean#L31)。原热响应的[展开检查](PhysicalStatementChecks.lean#L13810)涵盖论文式 (17)。 |
 | M6 | ② 正宽识别 (bridge) 与 Laplace 变换 | R25 (234)–(235)，移动 $\alpha_n\to\alpha>0$ 与两端截断 | 未开始 |
@@ -46,17 +46,22 @@ M0、M1、M2、M5 已验证。M3、M4、M6、M7 仍待完成。M5 与①使用�
 
 | 输入 | 论文位置 | Lean 状态 |
 |---|---|---|
-| le:quad-form 第一式 $\langle u,Tv\rangle=\mu[\partial_qu\cdot\partial_pv-\partial_pu\cdot\partial_qv+\partial u\cdot\partial v]$ | stability.tex | **已验证** [physical_quad_form](SlabHeat3D/QuadForm.lean)，对全部光滑温和检验函数成立，二次多项式为特例 |
-| le:quad-form 第二式：二次检验时右端只依赖协方差 | stability.tex | **已验证** [physical_quad_form_moments](SlabHeat3D/QuadForm.lean)：对 $u=x^TAx$、$v=x^TBx$，配对等于二阶矩矩阵的显式函数 `quadMomentForm A B m`，故任何二阶矩相同的律（含刚度 $H$ 的零均值 Gaussian）给出同一型 |
-| $O_2,O_4$、$R_2$（$\Pi_4\mathcal KO_2=-n\varepsilon O_4R_2$）、$e^{tC_4}$、$D_n$ 的配对恒等式 | technical.tex | 已有：`energyR2`、`fourthHarmonicFlow`、`fourthTensorPair`，见 [HARTREE_TENSOR_RETURN.md](HARTREE_TENSOR_RETURN.md)；尚未组装成矩阵 $K_e$ 本身 |
-| le:decay（$\max|H_{ij}(t)|\le C(1+t)^{-7/6}$） | propagator.tex | 已有 `slab_position_decay`、`slab_covariance_decay` |
-| le:return-tail（$O(H^{-1/6})$ 尾） | stability.tex | 已有 `slab_return_tail`：在 $[T,b]\subset[0,Bn]$ 上对四阶返回配对给出 $C\lVert X\rVert\lVert Y\rVert(1+T)^{-1/6}$，配对对称，故伴随同样成立 |
-| le:st-symbol、le:st-spec（真实刚度 $H_{\rm ex}$ 的谱描述） | stability.tex，依赖 gibbs.tex le:cumulant | 未开始。le:cumulant 的独立分组部分已有 `IndependentCumulant`，衰减界与导数式未核对 |
-| le:gap-face（$\lVert K_0^{-1}E\rVert\le CN$，$\lVert B_0K_0^{-1}E\rVert\le C\sqrt N$） | stability.tex | 未开始；在 le:st-spec 的结论下是有限维估计 |
-| le:fibre、le:inner-band | stability.tex，依赖 dressed.tex le:face-band、le:bulk-symbol | 未开始 |
-| le:return-positive（$\liminf\Re\langle u,D_n^*u\rangle\ge0$ 及等号情形） | stability.tex，依赖 le:lambda、pr:gap | 未开始 |
-| pr:gap（碰撞型的零空间为 $\mathrm{span}\{1,\Omega^{-1}\}$，补空间有正下界） | collision.tex | 未开始。所引无穷格点色散估计在常振幅下已有 `scalar_decay`；论文所需的光滑振幅版本、无奇异部分、$\mathcal A=m+$紧算子及零空间刻画均未形式化 |
-| 反证组装与有限维逆界 | technical.tex | 未开始 |
+| le:quad-form 两式 | stability.tex | **已验证** [physical_quad_form、physical_quad_form_moments](SlabHeat3D/QuadForm.lean) |
+| 有限维给出逆界（反证的最后一句） | technical.tex | **已验证** [stable_inverse_of_noApproximateNull](SlabHeat3D/StableInverse.lean)：若伴随列不存在单位近零向量子列，则充分大 $n$ 时可逆且逆范数一致有界 |
+| le:gap-face 第一式 $|\sqrt{\lambda_j}-\sqrt{\lambda_l}|\ge ctm/N^2$、$m\ge t$ | stability.tex | **已验证** [gap_face_sqrt_spacing、gap_face_m_ge_t](SlabHeat3D/GapFaceSpacing.lean)，以 le:st-spec 的结论（角度间距、$h'$ 下界、本征值紧区间）为输入 |
+| le:gap-face 块范数 $\lVert K_0^{-1}E\rVert\le CN$、$\lVert B_0K_0^{-1}E\rVert\le C\sqrt N$ | stability.tex | 未开始 |
+| le:gibbs-mom、le:gibbs-cov | gibbs.tex | 已有 `static_position_even_moment`、`static_gradient_covariance` |
+| le:cumulant | gibbs.tex | 衰减 `static_rank_decay`、导数 `hartree_cumulant_variations` 已有；逐点的 $|\kappa_1-\kappa_0|$ 推论只有求和形式 |
+| le:Delta、le:graded、le:cross-slot | gibbs.tex、propagator.tex | 算子范数 $\lVert\Delta\rVert\le C\varepsilon^2$（`star_norm194`）、Gram 展开 `orthogonal_two_leg_expansion`、`full_grade_comparison` 已有；$\Delta$ 的逐元指数衰减未有 |
+| $O_2,O_4$、$R_2$、$e^{tC_4}$、$D_n$ | technical.tex | 已有 `physicalO2`、`energyR2`、`fourthHarmonicFlow`、`physicalFourthReturn`（Hartree 根 $U$） |
+| le:decay、le:return-tail | propagator.tex、stability.tex | 已有 `slab_position_decay`、`slab_return_tail` |
+| le:face-band、le:bulk-symbol、le:offdiag-leg | dressed.tex | 已有 `r23_204`、`r23_205`、`r23_207`，但只对穿板输入 $V_l$；le:fibre 需要对任意满足 $\lVert C_2u\rVert=o(1)$ 的二次 $u$ |
+| le:lambda | dressed.tex | 已有 `loss_both208`、`r23_208`、`diagonal_loss208`、`minimum_loss208`；半群界未有 |
+| eq:form 与 pr:gap | collision.tex | 已有算子 `bareCollisionOperator`、有界 `bare_form_bound`、对称、法向反射对易 `axis_wave_collision`、无奇异部分 `regular_resonance_coarea`、对角乘子正下界；半正定、$\mathcal A=m+$紧、零空间 $\mathrm{span}\{1,\Omega^{-1}\}$、补空间谱隙未有 |
+| 无穷格点色散估计 | collision.tex | 常振幅 `scalar_decay`，带状解析振幅 `remove_periodic_amplitude`；一般光滑振幅未有 |
+| le:st-symbol、le:st-spec | stability.tex | 未开始 |
+| le:fibre、le:return-positive、le:inner-band | stability.tex | 未开始 |
+| $K_e$、$H_{\rm ex}$、$\Pi_2$、对称扇区的定义及反证组装 | technical.tex | 未开始 |
 
 **纸面需注意之处。** pr:gap 的证明引用外部估计（Cuenin–Ikromov），形式化时须自行证明光滑振幅版本；其“$f^\sharp$ 有光滑代表元”和“紧扰动给出谱隙”两步在论文中只有概述。(stable) 的反证在 $n\to\infty$ 的子列上进行，各引理中的 $o(1)$ 须按同一子列和固定 $H$、$\eta$、$\theta_*$ 的取极限次序陈述。
 
