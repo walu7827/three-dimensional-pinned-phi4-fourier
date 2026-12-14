@@ -409,6 +409,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gap_face_blocks
 #print axioms SlabHeat3D.exact_stiffness_ward
 #print axioms SlabHeat3D.gibbs_cov_pos
+#print axioms SlabHeat3D.reflMat_eigen
+#print axioms SlabHeat3D.reflMat_end
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate

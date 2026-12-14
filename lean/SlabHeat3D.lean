@@ -71,6 +71,7 @@ import SlabHeat3D.SpecAngle
 import SlabHeat3D.SpecCount
 import SlabHeat3D.SpecAmp
 import SlabHeat3D.StSymbolWard
+import SlabHeat3D.ReflectedConvolution
 import SlabHeat3D.GibbsDegreeParity
 import SlabHeat3D.FiniteFourthReturn
 import SlabHeat3D.FourthPolynomialDrift
