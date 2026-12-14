@@ -10848,3 +10848,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.r25_232
 #print axioms SlabHeat3D.window233
 #print axioms SlabHeat3D.r25_233
+#print axioms SlabHeat3D.gibbs_transl
+#print axioms SlabHeat3D.exactStiffness_transl
+#print axioms SlabHeat3D.block_action
+#print axioms SlabHeat3D.modeBlock_mul
+#print axioms SlabHeat3D.stiffness_block_inverse

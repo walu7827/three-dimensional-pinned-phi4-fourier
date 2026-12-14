@@ -350,3 +350,4 @@ import SlabHeat3D.Crossing231Symbols
 import SlabHeat3D.Crossing232Physical
 import SlabHeat3D.Crossing232Limit
 import SlabHeat3D.Crossing233
+import SlabHeat3D.TransverseInvariance
