@@ -8,7 +8,7 @@
 
 ## 当前优先项
 
-按依赖表建议，先做 [M2，论文 §4.2](../papers/three_dimensional_fourier/sections/microscopic.tex#L45-L99)。从原浴热三角公式出发，在左右两槽代入原近似 Poisson 方程，先保留四项符号得到 (twoslot)，再取范数得到 (record)。接入 M1 的截面储能界得到 (budget)。M3、M4 的试探与残差估计和 M6 的正宽识别仍须各自证明。M5 已提供 M6 调用的 (cross)。
+M2 已验证，见下方 [M2 一节](#m2论文-42-已验证)。下一步按依赖表处理 M3、M4，即估计 4.1 的试探与残差估计；它们要交付的正是 M2 的 `PoissonApproximation` 接口。M6 的正宽识别另行证明，M5 已提供它调用的 (cross)。
 
 ## 依赖表（按论文证明顺序）
 
@@ -16,7 +16,7 @@
 |---|---|---|---|
 | M0 | 引理 3.1 有限记录恒等式 | R1 (1)、(5) | 已验证 `physical_net_heat_response`、`physical_heat_correlation_derivative` |
 | M1 | 命题 3.2 任意截面储能 | 论文证明 | 已验证 `physical_uniform_plane_storage` |
-| M2 | 第 4.2 节 (twoslot)、(record)、(budget) | 论文证明；需 $\mathcal K^*=\Theta\mathcal K\Theta$、(energy) 和多项式上的半群积分 | 未开始。纯泛函分析，建议优先，较短 |
+| M2 | 第 4.2 节 (twoslot)、(record)、(budget) | 论文证明；需 $\mathcal K^*=\Theta\mathcal K\Theta$、(energy) 和多项式上的半群积分 | **已验证** [physical_two_slot_identity](SlabHeat3D/TwoSlotRecord.lean)、[physical_two_slot_record](SlabHeat3D/TwoSlotRecord.lean)、[physical_two_slot_budget](SlabHeat3D/TwoSlotRecord.lean)；(main) 的极限 [physical_observation_limit](SlabHeat3D/TwoSlotRecord.lean) 只以估计 4.1 接口 `PoissonApproximation` 为前提 |
 | M3 | 估计 4.1：二次矩阵稳定性 (stable) | R38 (433)–(434)，R42 (542)–(561) | 未开始 |
 | M4 | 估计 4.1：增长次数的弱估计与多项式构造 | R44 (615)–(635)，R46–R47 (685)–(717)，R56 (1022)–(1037)，R99 §1 (2460)–(2462) | 未开始，最重的一块 |
 | M5 | ① 附录 A：穿板响应 (cross) | R1 (11)，R4 (26)–(27)，R6 (44)–(53)，R8–R13 (110)–(119)，R14 (128)，R17 (146)、(154)，R19 (167)，R20–R21，R22–R23 (194)–(210)，R24 (211)–(227)，R25 (228)–(233) | **已验证** [r25_233](SlabHeat3D/Crossing233.lean#L30)，含 [R24 (227)](SlabHeat3D/Return227Physical.lean#L61)、[R25 (232)](SlabHeat3D/Crossing232Limit.lean#L31)。原热响应的[展开检查](PhysicalStatementChecks.lean#L13810)涵盖论文式 (17)。 |
@@ -34,12 +34,31 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 
 ## M5 与完整集合①共用的验证
 
-M0、M1、M5 已验证。M2–M4、M6、M7 仍待完成。M5 与①使用同一个定理，详细依赖见[六阶段对照](PROOF_MAP.md#本轮按六阶段核对)。
+M0、M1、M2、M5 已验证。M3、M4、M6、M7 仍待完成。M5 与①使用同一个定理，详细依赖见[六阶段对照](PROOF_MAP.md#本轮按六阶段核对)。
 
 - R24 (227) 及 R25 的固定时间窗差已在原模型证明。前者保留任意正参数，后者取 $\alpha=1$，用同一个上端和任意内点下端识别连续极限。原始温差导数、面积和观测时间见 [PhysicalStatementChecks.lean](PhysicalStatementChecks.lean)。
 - [论文附录 A 最后一节](../papers/three_dimensional_fourier/sections/crossing.tex#L336) 对应的谐板恒等式、两个归一体积迹和自由输运边界等式已完成。由 (232) 与带权差推出 (233)，预定出射热平均在每个正时间紧区间上都是同一极限。
-- 这完成命题 4.2 的第一部分。第二部分的移动正宽识别属于 M6。论文定理 2.1 和推论 2.3 仍有 M2–M4、M6、M7 待证。
+- 这完成命题 4.2 的第一部分。第二部分的移动正宽识别属于 M6。论文定理 2.1 和推论 2.3 仍有 M3、M4、M6、M7 待证。
 
 ## 进度报告
 
 每轮按 M0–M7 报告：本轮哪一行、哪条原式发生变化，其余标明未变。提交数和引理数不算进度。完成后更新论文[形式化一节](../papers/three_dimensional_fourier/sections/formal.tex)的状态表。
+
+## M2，论文 §4.2，已验证
+
+[TwoSlotRecord.lean](SlabHeat3D/TwoSlotRecord.lean) 在原有限板上按论文证明顺序给出以下结果。$\mathcal K=-nL$ 只作用在光滑、温和增长的试探 $p$ 上；$z=B-\mathcal Kp$ 即 `transitTrialResidual`；$\langle a,U_rf\rangle$ 是真实平衡轨道的两时配对 `transitPair`，$U_r=P_{nr}$；$\Theta$ 是 `thetaReverse`。
+
+| 论文 | Lean | 内容 |
+|---|---|---|
+| (twoslot) | `physical_two_slot_identity` | $V_{ns}-g=s^{-1}\langle\Theta p,(I-U_s)p\rangle+\langle\Theta z,\bar U_sp\rangle-\langle\Theta p,(I-\bar U_s)z\rangle-\langle\Theta z,\mathcal T_sz\rangle$，四项带符号精确成立 |
+| (record) 第一式 | `physical_two_slot_record` | $\lvert V_{ns}-g\rvert\le2\lVert p\rVert^2/s+3\lVert p\rVert\lVert z\rVert+s\lVert z\rVert^2/2$ |
+| (record) 第二式 | `two_slot_record_scale` | 代入 $\lVert p\rVert\le C$、$\lVert z\rVert\le C\delta$，得 $3C^2(s^{-1}+\delta+s\delta^2)$ |
+| (budget) | `physical_two_slot_budget` | 对任意 $1\le a\le s\le b$、浴热及每个截面，$\lvert J-\mathcal G\rvert+\lvert F-\mathcal G\rvert\le(K+6C^2)(a^{-1/2}+\delta+b\delta^2)+2\lvert g-\mathcal G\rvert$，$K$ 为 M1 的储能常数，与 $n,M$ 及 $\varepsilon\in[0,1]$ 无关 |
+| $\beta<1/11\Rightarrow\delta_n^2e^{(\log n)^\beta}\to0$ | `cut_window_vanishes` | 按 (cut) 的 $k$ 与 $\delta_n=e^{-bk}$ |
+| (main) 的观测极限 | `physical_observation_limit` | 沿 $n\to\infty$，在 $\mathrm{lo}_k\le s\le e^{(\log n)^\beta}$（$\mathrm{lo}_k\to\infty$）上一致收敛到 $\mathcal G$ |
+
+$\mathcal K^*=\Theta\mathcal K\Theta$ 通过两条已验证的配对恒等式使用：真实平稳轨道的端点反演 `physical_micro_pair_reversal`，给出 $\langle\Theta a,U_rf\rangle=\langle\Theta f,U_ra\rangle$；以及多项式上的积分生成元公式 `physical_micro_pair_dynkin`，即 $\int_0^rU_u\mathcal Kp\,du=(I-U_r)p$。这样第二次代入 $B=\mathcal K^*\Theta p+\Theta z$ 时，生成元只作用于试探 $p$，与论文"只把生成元作用于多项式和积分半群轨道"一致。不使用 $\mathcal K$ 的全定义域或其逆。依赖表列出的 (energy) 第二式 $\langle f,\mathcal Kf\rangle=\lVert Xf\rVert^2$ 在 §4.2 的论证中没有被调用，它是 M3/M4 估计 $\lVert Xp\rVert$ 时的输入。$\lVert U_r\rVert\le1$ 由平稳性和 Cauchy–Schwarz 给出（`transit_pair_bound`）。
+
+**唯一前提接口。** `PoissonApproximation` 只含 §4.2 实际使用的估计 4.1 内容：对充分大的 $k$，光滑温和试探 $p_k$ 满足 $\lVert p_k\rVert\le C$、$\lVert B-\mathcal Kp_k\rVert\le C\delta_{n_k}$，且 $g_k=1/2-\langle B,p_k\rangle\to\mathcal G$。式 (p) 的 $\lVert Xp\rVert$ 界和 $\Pi_2z=0$ 在 §4.2 中不用，留给 M3/M4。$\mathcal G$ 与 $G_\ell$ 的识别属于 M6、M7。接口以结构体参数出现，不是公理。
+
+与原有[单槽界](FINITE_SLAB_RECORD.md) $\lVert p\rVert/\sqrt s+\tfrac23\sqrt s\lVert z\rVert$ 相比，论文的双槽界对 $z$ 是二次的；两者都保留。

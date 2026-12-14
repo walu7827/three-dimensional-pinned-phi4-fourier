@@ -364,6 +364,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.physical_finite_slab_record_identity
 #print axioms SlabHeat3D.physical_finite_slab_trial_bound
 #print axioms SlabHeat3D.physical_finite_slab_plane_window
+#print axioms SlabHeat3D.physical_two_slot_identity
+#print axioms SlabHeat3D.physical_two_slot_record
+#print axioms SlabHeat3D.two_slot_record_scale
+#print axioms SlabHeat3D.physical_two_slot_budget
+#print axioms SlabHeat3D.cut_window_vanishes
+#print axioms SlabHeat3D.physical_observation_limit
 
 #print axioms SlabHeat3D.physical_drift_split
 #print axioms SlabHeat3D.momentum_reverse_temperate

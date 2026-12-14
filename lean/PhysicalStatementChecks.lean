@@ -13826,3 +13826,33 @@ example {m : ℕ → ℕ} [∀ n, NeZero (m n)] {ε : ℕ → ℝ}
       atTop (Icc u v) :=
   r25_233 zero_lt_one a scale hd aspect hl hu hv
 end
+
+/-! M2, paper §4.2: (record) for the original bath heat with any smooth
+temperate trial `p`, `z=B-𝒦p`, `g=1/2-⟨B,p⟩`, and the time `T=ns`. -/
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hn : 0<n)
+    {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) {s : ℝ≥0} (hs : 0<s) :
+    let T : ℝ≥0 := n*s
+    let G := gibbs n M ν g ε
+    let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
+    let z := fun x => B x-(-(n:ℝ)*generator ν g ε 0 p x)
+    let V := (∫ w,(recordQ ν g ε T (microPath ν g ε 0 w))^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))
+    let N := fun f : Phase n M → ℝ => Real.sqrt (∫ x,f x^2 ∂G)
+    |V-(1/2-∫ x,B x*p x ∂G)|≤2*N p^2/(s:ℝ)+3*N p*N z+(s:ℝ)*N z^2/2 := by
+  intro T G B z V N
+  have hz : z=transitTrialResidual ν g ε p := by
+    funext x; simp only [z,B,transitTrialResidual,transitSource,area]; ring
+  have h := physical_two_slot_record hν hg hε hn hp hs
+  simp only [area] at h
+  rw [hz]; exact h
+
+/-- M2, paper (budget), for the bath and every section in the window `1≤a≤s≤b`. -/
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hε1 : ε≤1) (hn : 0<n)
+    {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) {C δ : ℝ} (hδ : 0≤δ)
+    (hNp : gibbsNorm ν g ε p≤C) (hNz : gibbsNorm ν g ε (transitTrialResidual ν g ε p)≤C*δ)
+    (𝒢 : ℝ) {a b : ℝ} (ha : 1≤a) (s : ℝ≥0) (has : a≤(s:ℝ)) (hsb : (s:ℝ)≤b) (j : Fin n) :
+    let T : ℝ≥0 := n*s
+    let μ := preparedLaw n M ν g ε
+    let E := (transitStorageConstant ν g+6*C^2)*(1/Real.sqrt a+δ+b*δ^2)+2*|trialIntercept ν g ε p-𝒢|
+    |deriv (fun d => ∫ w,planeHeat g j T (microPath ν g ε d w) ∂μ) 0/((M:ℝ)^2*(T:ℝ))-𝒢|+
+      |(∫ w,(planeHeat g j T (microPath ν g ε 0 w))^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ))-𝒢|≤E :=
+  (physical_two_slot_budget hν hg hε hε1 hn hp hδ hNp hNz 𝒢 ha s has hsb).2 j
