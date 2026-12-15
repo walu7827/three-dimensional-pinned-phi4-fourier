@@ -40,9 +40,13 @@ theorem legVel_origin (y : RealTriple) :
     simp [legChart,torusAngles]
   rw [legVel,e,fderiv_comp_add_left,add_zero]
 
-/-- **The velocity is injective near zero.** -/
-theorem velocity_injective_near_zero (p : 0<ν) :
-    ∃ W ∈ 𝓝 (0:RealTriple),InjOn (fun y => legVel ν (torusAngles y)) W := by
+/-- Velocity coordinates near zero. -/
+def velCoord (ν : ℝ) (y : RealTriple) : RealTriple :=
+  (legVel ν (torusAngles y) (1,0,0),legVel ν (torusAngles y) (0,1,0),legVel ν (torusAngles y) (0,0,1))
+
+/-- **The velocity coordinates have an invertible strict derivative at zero.** -/
+theorem velCoord_strict (p : 0<ν) :
+    ∃ L : RealTriple ≃L[ℝ] RealTriple,HasStrictFDerivAt (velCoord ν) (L : RealTriple →L[ℝ] RealTriple) 0 := by
   set w := Dispersion.wave (ν^2)
   have q : 0<ν^2 := sq_pos_of_pos p
   have dw : ContDiff ℝ ⊤ (fderiv ℝ w) := (angular_wave_analytic q).fderiv_right le_top
@@ -95,16 +99,64 @@ theorem velocity_injective_near_zero (p : 0<ν) :
   let Le := (LinearEquiv.ofInjectiveEndo (L : RealTriple →ₗ[ℝ] RealTriple) inj).toContinuousLinearEquiv
   have hL : (Le : RealTriple →L[ℝ] RealTriple)=L := by ext <;> rfl
   have hg' : HasStrictFDerivAt g (Le : RealTriple →L[ℝ] RealTriple) 0 := hL ▸ hg
-  refine ⟨(hg'.toOpenPartialHomeomorph g).source,
-    (hg'.toOpenPartialHomeomorph g).open_source.mem_nhds hg'.mem_toOpenPartialHomeomorph_source,?_⟩
+  have eg : velCoord ν=g := by
+    funext y
+    simp only [velCoord,legVel_origin]
+    rfl
+  exact ⟨Le,eg ▸ hg'⟩
+
+/-- **The velocity is injective near zero.** -/
+theorem velocity_injective_near_zero (p : 0<ν) :
+    ∃ W ∈ 𝓝 (0:RealTriple),InjOn (fun y => legVel ν (torusAngles y)) W := by
+  obtain ⟨L,hg⟩ := velCoord_strict (ν:=ν) p
+  refine ⟨(hg.toOpenPartialHomeomorph _).source,
+    (hg.toOpenPartialHomeomorph _).open_source.mem_nhds hg.mem_toOpenPartialHomeomorph_source,?_⟩
   intro x hx y hy hxy
-  apply (hg'.toOpenPartialHomeomorph g).injOn hx hy
-  simp only [hg'.toOpenPartialHomeomorph_coe]
-  have h' : fderiv ℝ w x=fderiv ℝ w y := by
-    have := hxy
-    simp only [legVel_origin] at this
-    exact this
-  simp only [g,h']
+  apply (hg.toOpenPartialHomeomorph _).injOn hx hy
+  simp only [hg.toOpenPartialHomeomorph_coe,velCoord]
+  simp only at hxy
+  rw [hxy]
+
+/-- **A noncollinear triangle of velocities.** -/
+theorem velocity_triangle (p : 0<ν) : ∃ a b c : SlabWave,
+    LinearIndependent ℝ ![legVel ν b-legVel ν a,legVel ν c-legVel ν a] := by
+  obtain ⟨L,hg⟩ := velCoord_strict (ν:=ν) p
+  have m : Set.range (velCoord ν) ∈ 𝓝 (velCoord ν 0) := by
+    rw [←hg.map_nhds_eq_of_equiv]
+    exact Filter.mem_map.2 (Filter.univ_mem' fun x => ⟨x,rfl⟩)
+  obtain ⟨ε,ε0,hε⟩ := Metric.mem_nhds_iff.1 m
+  have mem (v : RealTriple) (hv : ‖v‖<ε) : velCoord ν 0+v ∈ Set.range (velCoord ν) :=
+    hε (by simpa [dist_eq_norm] using hv)
+  set r := ε/2 with hr
+  have r0 : 0<r := by positivity
+  have rε : r<ε := by linarith
+  have n1 : ‖((r:ℝ),(0:ℝ),(0:ℝ))‖<ε := by
+    simp only [Prod.norm_def,norm_zero,Real.norm_eq_abs,abs_of_pos r0]
+    simp only [max_lt_iff]; exact ⟨rε,ε0,ε0⟩
+  have n2 : ‖((0:ℝ),(r:ℝ),(0:ℝ))‖<ε := by
+    simp only [Prod.norm_def,norm_zero,Real.norm_eq_abs,abs_of_pos r0]
+    simp only [max_lt_iff]; exact ⟨ε0,rε,ε0⟩
+  obtain ⟨yb,hb⟩ := mem _ n1
+  obtain ⟨yc,hc⟩ := mem _ n2
+  refine ⟨torusAngles 0,torusAngles yb,torusAngles yc,?_⟩
+  rw [LinearIndependent.pair_iff]
+  intro s t hst
+  have e1 := congrArg (fun L : RealTriple →L[ℝ] ℝ => L (1,0,0)) hst
+  have e2 := congrArg (fun L : RealTriple →L[ℝ] ℝ => L (0,1,0)) hst
+  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.sub_apply,ContinuousLinearMap.zero_apply,smul_eq_mul] at e1 e2
+  have b1 := congrArg Prod.fst hb
+  have b2 := congrArg (fun v : RealTriple => v.2.1) hb
+  have c1 := congrArg Prod.fst hc
+  have c2 := congrArg (fun v : RealTriple => v.2.1) hc
+  simp only [velCoord,Prod.fst_add,Prod.snd_add] at b1 b2 c1 c2
+  have B1 : legVel ν (torusAngles yb) (1,0,0)-legVel ν (torusAngles 0) (1,0,0)=r := by linarith
+  have B2 : legVel ν (torusAngles yb) (0,1,0)-legVel ν (torusAngles 0) (0,1,0)=0 := by linarith
+  have C1 : legVel ν (torusAngles yc) (1,0,0)-legVel ν (torusAngles 0) (1,0,0)=0 := by linarith
+  have C2 : legVel ν (torusAngles yc) (0,1,0)-legVel ν (torusAngles 0) (0,1,0)=r := by linarith
+  have hs : s*r=0 := by linear_combination e1-s*B1-t*C1
+  have ht : t*r=0 := by linear_combination e2-s*B2-t*C2
+  exact ⟨(mul_eq_zero.1 hs).resolve_right r0.ne',(mul_eq_zero.1 ht).resolve_right r0.ne'⟩
 
 end
 end SlabHeat3D

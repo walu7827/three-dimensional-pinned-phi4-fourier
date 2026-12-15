@@ -10983,3 +10983,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.global_rep
 #print axioms SlabHeat3D.exchange_gradient
 #print axioms SlabHeat3D.zero_at_chart
+#print axioms SlabHeat3D.null_affine
+#print axioms SlabHeat3D.velocity_triangle

@@ -410,3 +410,4 @@ import SlabHeat3D.NullVelocity
 import SlabHeat3D.NullBase
 import SlabHeat3D.NullGlobal
 import SlabHeat3D.NullExchange
+import SlabHeat3D.NullAffine
