@@ -10899,3 +10899,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.splitL_add_mirror
 #print axioms SlabHeat3D.reflMat_mirror
 #print axioms SlabHeat3D.Bonded.modeWL_spec
+#print axioms SlabHeat3D.Bonded.hMode_expand
+#print axioms SlabHeat3D.Bonded.st_spec_mode
