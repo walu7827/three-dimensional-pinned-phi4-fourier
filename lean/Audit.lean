@@ -10892,3 +10892,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.chebE_identity
 #print axioms SlabHeat3D.symbol_divKernel
 #print axioms SlabHeat3D.divKernel_lip
+#print axioms SlabHeat3D.inv_banded
+#print axioms SlabHeat3D.divKernel_factor
+#print axioms SlabHeat3D.gInv_lip
+#print axioms SlabHeat3D.eigen_iff

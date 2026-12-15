@@ -362,3 +362,5 @@ import SlabHeat3D.Bonded.ModeZero
 import SlabHeat3D.SymbolCalculus
 import SlabHeat3D.ChebDivided
 import SlabHeat3D.DivKernel
+import SlabHeat3D.FinBanded
+import SlabHeat3D.DivFactor
