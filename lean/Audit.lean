@@ -10919,3 +10919,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.stable_interior
 #print axioms SlabHeat3D.band_invariants_lower
 #print axioms SlabHeat3D.collision_form_split
+#print axioms SlabHeat3D.integral_isCompactOperator
