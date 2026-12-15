@@ -10873,3 +10873,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.column_n3stiff
 #print axioms SlabHeat3D.Bonded.column_n3stiff_mirror
 #print axioms SlabHeat3D.Bonded.column_n3stiff_kernel
+#print axioms SlabHeat3D.reflMat_cfc
+#print axioms SlabHeat3D.path_spectrum

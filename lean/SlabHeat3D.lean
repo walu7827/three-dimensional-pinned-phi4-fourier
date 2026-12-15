@@ -353,3 +353,4 @@ import SlabHeat3D.Crossing233
 import SlabHeat3D.TransverseInvariance
 import SlabHeat3D.Bonded.CutFactor
 import SlabHeat3D.Bonded.ColumnSymmetry
+import SlabHeat3D.SymbolCalculus
