@@ -358,4 +358,5 @@ import SlabHeat3D.Bonded.EpsBanded
 import SlabHeat3D.Bonded.EpsCompare
 import SlabHeat3D.Bonded.ModeGeneric
 import SlabHeat3D.Bonded.ModeEps
+import SlabHeat3D.Bonded.ModeZero
 import SlabHeat3D.SymbolCalculus

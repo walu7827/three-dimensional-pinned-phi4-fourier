@@ -10887,3 +10887,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.dn3Fam_comparable
 #print axioms SlabHeat3D.Bonded.gen_mode_end
 #print axioms SlabHeat3D.Bonded.modeV_lip
+#print axioms SlabHeat3D.Bonded.modeV_zero
+#print axioms SlabHeat3D.Bonded.stiffness_mode_V0
