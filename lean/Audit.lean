@@ -10977,3 +10977,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.patch_identity
 #print axioms SlabHeat3D.leg_integrable
 #print axioms SlabHeat3D.local_rep_patch
+#print axioms SlabHeat3D.velocity_injective_near_zero
+#print axioms SlabHeat3D.good_base
+#print axioms SlabHeat3D.local_rep
