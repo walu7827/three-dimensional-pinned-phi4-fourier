@@ -398,3 +398,6 @@ import SlabHeat3D.CollisionGapReduce
 import SlabHeat3D.NullChart
 import SlabHeat3D.NullChartMeasure
 import SlabHeat3D.NullAxes
+import SlabHeat3D.NullSwap
+import SlabHeat3D.NullBump
+import SlabHeat3D.NullGraphSmooth

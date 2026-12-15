@@ -10966,3 +10966,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.chart_third
 #print axioms SlabHeat3D.chart_second
 #print axioms SlabHeat3D.chartPoint_third
+#print axioms SlabHeat3D.swap_resonance_law
+#print axioms SlabHeat3D.cutoff_lift
+#print axioms SlabHeat3D.cutoff_support
+#print axioms SlabHeat3D.graphTest_smooth
