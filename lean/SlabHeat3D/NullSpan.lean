@@ -104,6 +104,16 @@ theorem null_mem_span (p : 0<ν) {f : H} (hf : bareCollisionOperator ν p f=0) :
   exact Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
     (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
 
+/-- **pr:gap: the null space is exactly `span{1,Ω⁻¹}`.** -/
+theorem collision_null_eq (p : 0<ν) :
+    LinearMap.ker (bareCollisionOperator ν p : H →ₗ[ℂ] H)=collisionNull ν p := by
+  apply le_antisymm
+  · intro f hf; exact null_mem_span p hf
+  · rw [collisionNull,Submodule.span_le]
+    rintro _ (rfl|rfl)
+    · exact collision_null_one p _
+    · exact collision_null_inv p (memLp_wave (invFreq_cont p))
+
 /-- **Proposition pr:gap: the gap on `𝒩^⊥`.** -/
 theorem collision_gap (p : 0<ν) :
     ∃ δ,0<δ ∧ ∀ f ∈ (collisionNull ν p)ᗮ,δ*‖f‖^2 ≤ RCLike.re ⟪bareCollisionOperator ν p f,f⟫_ℂ :=
