@@ -119,5 +119,33 @@ theorem collision_gap (p : 0<ν) :
     ∃ δ,0<δ ∧ ∀ f ∈ (collisionNull ν p)ᗮ,δ*‖f‖^2 ≤ RCLike.re ⟪bareCollisionOperator ν p f,f⟫_ℂ :=
   collision_gap_of_null p _ fun _ hf => null_mem_span p hf
 
+instance collisionNull_finite (p : 0<ν) : FiniteDimensional ℂ (collisionNull ν p) :=
+  FiniteDimensional.span_of_finite ℂ (Set.toFinite _)
+
+/-- **pr:gap as used in le:return-positive**: the form controls the distance
+to `span{1,Ω⁻¹}`. -/
+theorem collision_gap_distance (p : 0<ν) :
+    ∃ δ,0<δ ∧ ∀ f : H,δ*‖f-(collisionNull ν p).starProjection f‖^2 ≤
+      RCLike.re ⟪bareCollisionOperator ν p f,f⟫_ℂ := by
+  obtain ⟨δ,δ0,hδ⟩ := collision_gap p
+  refine ⟨δ,δ0,fun f => ?_⟩
+  set P := (collisionNull ν p).starProjection f
+  have hP : P ∈ collisionNull ν p := Submodule.starProjection_apply_mem _ f
+  have hperp : f-P ∈ (collisionNull ν p)ᗮ := Submodule.sub_starProjection_mem_orthogonal f
+  have AP : bareCollisionOperator ν p P=0 := by
+    have := (collision_null_eq p).symm ▸ hP
+    simpa using this
+  have sa := (bare_collision_isPositive p).isSelfAdjoint
+  have e : ⟪bareCollisionOperator ν p f,f⟫_ℂ=⟪bareCollisionOperator ν p (f-P),f-P⟫_ℂ := by
+    have h1 : bareCollisionOperator ν p f=bareCollisionOperator ν p (f-P) := by
+      rw [map_sub,AP,sub_zero]
+    rw [h1,inner_sub_right]
+    have : ⟪bareCollisionOperator ν p (f-P),P⟫_ℂ=0 := by
+      have h := sa.isSymmetric (f-P) P
+      change ⟪bareCollisionOperator ν p (f-P),P⟫_ℂ=⟪f-P,bareCollisionOperator ν p P⟫_ℂ at h
+      rw [h,AP,inner_zero_right]
+    rw [this,sub_zero]
+  rw [e]; exact hδ _ hperp
+
 end
 end SlabHeat3D

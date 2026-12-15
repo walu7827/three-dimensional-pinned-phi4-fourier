@@ -10992,3 +10992,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.band_invariant_lower
 #print axioms SlabHeat3D.integral_cellIdx3
 #print axioms SlabHeat3D.dist_cellIdx3_le
+#print axioms SlabHeat3D.collision_gap_distance
