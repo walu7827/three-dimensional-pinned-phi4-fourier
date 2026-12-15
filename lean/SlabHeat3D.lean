@@ -416,3 +416,4 @@ import SlabHeat3D.FibreCount
 import SlabHeat3D.InnerBandLower
 import SlabHeat3D.GridCells
 import SlabHeat3D.BandGrid
+import SlabHeat3D.BandMass
