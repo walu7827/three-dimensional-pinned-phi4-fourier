@@ -379,3 +379,4 @@ import SlabHeat3D.StableCore
 import SlabHeat3D.StableInvariantBand
 import SlabHeat3D.CollisionSplit
 import SlabHeat3D.IntegralSubmodule
+import SlabHeat3D.WaveBasis

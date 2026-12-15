@@ -10920,3 +10920,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.band_invariants_lower
 #print axioms SlabHeat3D.collision_form_split
 #print axioms SlabHeat3D.integral_isCompactOperator
+#print axioms SlabHeat3D.waveBasis
+#print axioms SlabHeat3D.wave_parseval
+#print axioms SlabHeat3D.waveBasis_repr
