@@ -149,5 +149,59 @@ theorem band_fibre_mass (p : 0<ν) {ψ : ℝ → ℝ} (hψ : Continuous ψ) {x�
   have p2 : 0 ≤ 2*(6*K*Ψ'^2+2)*Sm := by positivity
   nlinarith
 
+/-- **The final contradiction of (stable).** Along a sequence of fine grids,
+fibre families `f_p` of normalized mass at least `c>0` cannot have
+vanishing mass at `|p|≥η` for every `η`, vanishing distance to
+`span{1,Ω⁻¹}` and vanishing interior band. -/
+theorem band_contradiction (p : 0<ν) {ψ : ℝ → ℝ} (hψ : Continuous ψ) {x₀ : ℝ} (hx : x₀ ∈ Ioo (-2) 2)
+    (hψ0 : ψ x₀ ≠ 0) (N₁ N₂ N₃ : ℕ → ℕ) [∀ k,NeZero (N₁ k)] [∀ k,NeZero (N₂ k)] [∀ k,NeZero (N₃ k)]
+    (mesh : Tendsto (fun k => 2*π/N₁ k+2*π/N₂ k+2*π/N₃ k) atTop (𝓝 0))
+    (Z : ℕ → ℝ) (hZ : ∀ k,0<Z k)
+    (f : ∀ k,ZMod (N₁ k) → CellGrid (N₁ k) (N₂ k) (N₃ k) → ℂ) (a b : ∀ k,ZMod (N₁ k) → ℂ)
+    {c : ℝ} (c0 : 0<c) (mass : ∀ᶠ k in atTop,c ≤ (∑ q,∑ j,‖f k q j‖^2)/Z k)
+    (outer : ∀ η>0,Tendsto (fun k => (∑ q ∈ Finset.univ.filter (fun q : ZMod (N₁ k) => η ≤ dist (gridAngle q) 0),
+      ∑ j,‖f k q j‖^2)/Z k) atTop (𝓝 0))
+    (inv : Tendsto (fun k => (∑ q,∑ j,‖f k q j-(a k q+b k q*(legFreq ν (cellPoint3 j))⁻¹)‖^2)/Z k)
+      atTop (𝓝 0))
+    (band : Tendsto (fun k => (∑ q,∑ j,‖(bandPair ψ (gridAngle q) (cellPoint3 j):ℂ)*f k q j‖^2)/Z k)
+      atTop (𝓝 0)) : False := by
+  classical
+  obtain ⟨C,C0,η,η0,h₀,h00,hC⟩ := band_fibre_mass p hψ hx hψ0
+  have fine : ∀ᶠ k in atTop,2*π/N₁ k+2*π/N₂ k+2*π/N₃ k<h₀ := mesh.eventually (gt_mem_nhds h00)
+  have lim : Tendsto (fun k => (∑ q ∈ Finset.univ.filter (fun q : ZMod (N₁ k) => η ≤ dist (gridAngle q) 0),
+      ∑ j,‖f k q j‖^2)/Z k+C*((∑ q,∑ j,‖(bandPair ψ (gridAngle q) (cellPoint3 j):ℂ)*f k q j‖^2)/Z k+
+        (∑ q,∑ j,‖f k q j-(a k q+b k q*(legFreq ν (cellPoint3 j))⁻¹)‖^2)/Z k)) atTop (𝓝 0) := by
+    simpa using (outer η η0).add ((band.add inv).const_mul C)
+  have ev := lim.eventually (gt_mem_nhds c0)
+  obtain ⟨k,hm,hf,he⟩ := (mass.and (fine.and ev)).exists
+  -- split the mass into inner and outer fibres
+  set S := fun q : ZMod (N₁ k) => ∑ j,‖f k q j‖^2
+  set Mb := fun q : ZMod (N₁ k) => ∑ j,‖(bandPair ψ (gridAngle q) (cellPoint3 j):ℂ)*f k q j‖^2
+  set Md := fun q : ZMod (N₁ k) => ∑ j,‖f k q j-(a k q+b k q*(legFreq ν (cellPoint3 j))⁻¹)‖^2
+  have inner : ∀ q ∈ Finset.univ.filter (fun q : ZMod (N₁ k) => ¬ η ≤ dist (gridAngle q) 0),
+      S q ≤ C*(Mb q+Md q) := by
+    intro q hq
+    have := (Finset.mem_filter.1 hq).2
+    exact hC (N₁ k) (N₂ k) (N₃ k) hf (gridAngle q) (lt_of_not_ge this) (f k q) (a k q) (b k q)
+  have split := Finset.sum_filter_add_sum_filter_not Finset.univ (fun q : ZMod (N₁ k) => η ≤ dist (gridAngle q) 0) S
+  have Mb0 : ∀ q,0 ≤ Mb q := fun q => Finset.sum_nonneg fun j _ => sq_nonneg _
+  have Md0 : ∀ q,0 ≤ Md q := fun q => Finset.sum_nonneg fun j _ => sq_nonneg _
+  have inS : ∑ q ∈ Finset.univ.filter (fun q : ZMod (N₁ k) => ¬ η ≤ dist (gridAngle q) 0),S q ≤
+      C*(∑ q,Mb q+∑ q,Md q) := by
+    calc _ ≤ ∑ q ∈ Finset.univ.filter (fun q : ZMod (N₁ k) => ¬ η ≤ dist (gridAngle q) 0),C*(Mb q+Md q) :=
+          Finset.sum_le_sum inner
+      _ ≤ ∑ q,C*(Mb q+Md q) :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+            fun q _ _ => mul_nonneg C0.le (add_nonneg (Mb0 q) (Md0 q))
+      _ = C*(∑ q,Mb q+∑ q,Md q) := by rw [←Finset.mul_sum,Finset.sum_add_distrib]
+  have tot : ∑ q,S q ≤ ∑ q ∈ Finset.univ.filter (fun q : ZMod (N₁ k) => η ≤ dist (gridAngle q) 0),S q+
+      C*(∑ q,Mb q+∑ q,Md q) := by rw [←split]; linarith
+  have Zk := hZ k
+  have : (∑ q,S q)/Z k ≤ (∑ q ∈ Finset.univ.filter (fun q : ZMod (N₁ k) => η ≤ dist (gridAngle q) 0),S q)/Z k+
+      C*((∑ q,Mb q)/Z k+(∑ q,Md q)/Z k) := by
+    rw [←add_div,mul_div_assoc',←add_div]; exact div_le_div_of_nonneg_right tot Zk.le
+  simp only [S,Mb,Md] at this hm he
+  linarith
+
 end
 end SlabHeat3D
