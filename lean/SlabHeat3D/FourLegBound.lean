@@ -88,6 +88,24 @@ theorem pair23 (b0 : ∀ n,‖waveHat (G 0) n‖ ≤ S) (b1 : ∀ n,‖waveHat (
     fourLeg_swap23 n2 (hc 0) n1 (hc 3),fourLeg_refl n2 (hc 0) (hc 3) n1,← l2n_neg (hc 2),← l2n_neg (hc 3)]
   exact fourLeg_01_le n2 n3 n0 n1 (negb b0) (negb b1)
 
+/-- **Any cross pair.** -/
+theorem pair_any {i j : Fin 4} (hij : i ≠ j)
+    (hb : ∀ l,l ≠ i → l ≠ j → ∀ n,‖waveHat (G l) n‖ ≤ S) :
+    ‖F‖ ≤ S*S*(l2n (hc i)*l2n (hc j)) := by
+  fin_cases i <;> fin_cases j <;> simp at hij
+  · exact pair01 hc (hb 2 (by decide) (by decide)) (hb 3 (by decide) (by decide))
+  · exact pair02 hc (hb 1 (by decide) (by decide)) (hb 3 (by decide) (by decide))
+  · exact pair03 hc (hb 1 (by decide) (by decide)) (hb 2 (by decide) (by decide))
+  · rw [mul_comm (l2n _)]; exact pair01 hc (hb 2 (by decide) (by decide)) (hb 3 (by decide) (by decide))
+  · exact pair12 hc (hb 0 (by decide) (by decide)) (hb 3 (by decide) (by decide))
+  · exact pair13 hc (hb 0 (by decide) (by decide)) (hb 2 (by decide) (by decide))
+  · rw [mul_comm (l2n _)]; exact pair02 hc (hb 1 (by decide) (by decide)) (hb 3 (by decide) (by decide))
+  · rw [mul_comm (l2n _)]; exact pair12 hc (hb 0 (by decide) (by decide)) (hb 3 (by decide) (by decide))
+  · exact pair23 hc (hb 0 (by decide) (by decide)) (hb 1 (by decide) (by decide))
+  · rw [mul_comm (l2n _)]; exact pair03 hc (hb 1 (by decide) (by decide)) (hb 2 (by decide) (by decide))
+  · rw [mul_comm (l2n _)]; exact pair13 hc (hb 0 (by decide) (by decide)) (hb 2 (by decide) (by decide))
+  · rw [mul_comm (l2n _)]; exact pair23 hc (hb 0 (by decide) (by decide)) (hb 1 (by decide) (by decide))
+
 end Pairs
 
 end

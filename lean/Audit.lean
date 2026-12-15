@@ -10942,3 +10942,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.pair12
 #print axioms SlabHeat3D.pair13
 #print axioms SlabHeat3D.pair23
+#print axioms SlabHeat3D.pair_any
+#print axioms SlabHeat3D.pair_time_decay
