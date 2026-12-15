@@ -10970,3 +10970,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cutoff_lift
 #print axioms SlabHeat3D.cutoff_support
 #print axioms SlabHeat3D.graphTest_smooth
+#print axioms SlabHeat3D.kernel_hasFDerivAt
+#print axioms SlabHeat3D.kernel_fubini
+#print axioms SlabHeat3D.lift_locInt

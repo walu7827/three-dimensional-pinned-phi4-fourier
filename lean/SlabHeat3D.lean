@@ -401,3 +401,5 @@ import SlabHeat3D.NullAxes
 import SlabHeat3D.NullSwap
 import SlabHeat3D.NullBump
 import SlabHeat3D.NullGraphSmooth
+import SlabHeat3D.NullKernel
+import SlabHeat3D.NullLocal
