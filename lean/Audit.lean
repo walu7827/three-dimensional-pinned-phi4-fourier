@@ -10879,3 +10879,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.modeBlock_hartree
 #print axioms SlabHeat3D.Bonded.stiffness_realBlock
 #print axioms SlabHeat3D.Bonded.realBlock_stiffness_eq
+#print axioms SlabHeat3D.Bonded.stiffness_mode_symbol
+#print axioms SlabHeat3D.Bonded.modeKernel_decay
+#print axioms SlabHeat3D.Bonded.modeKernel_even

@@ -352,5 +352,5 @@ import SlabHeat3D.Crossing232Limit
 import SlabHeat3D.Crossing233
 import SlabHeat3D.TransverseInvariance
 import SlabHeat3D.Bonded.CutFactor
-import SlabHeat3D.Bonded.ModeReal
+import SlabHeat3D.Bonded.ModeSymbol
 import SlabHeat3D.SymbolCalculus
