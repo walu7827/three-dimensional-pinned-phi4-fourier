@@ -10911,3 +10911,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.periodic_gradient
 #print axioms SlabHeat3D.grid_transform2_energy
 #print axioms SlabHeat3D.grid_transform2_momentum
+#print axioms SlabHeat3D.same_polar_le
+#print axioms SlabHeat3D.opp_polar_le
