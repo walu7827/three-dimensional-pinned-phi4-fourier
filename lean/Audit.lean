@@ -10933,3 +10933,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.conv_multiplier_compact
 #print axioms SlabHeat3D.crossOp_compact
 #print axioms SlabHeat3D.crossOp_form
+#print axioms SlabHeat3D.fourLeg_refl
+#print axioms SlabHeat3D.fourLeg_swap01
+#print axioms SlabHeat3D.fourLeg_swap23
