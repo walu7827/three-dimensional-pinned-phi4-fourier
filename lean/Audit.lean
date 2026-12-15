@@ -10989,3 +10989,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.collision_gap
 #print axioms SlabHeat3D.collision_null_eq
 #print axioms SlabHeat3D.small_sin_count
+#print axioms SlabHeat3D.band_invariant_lower
