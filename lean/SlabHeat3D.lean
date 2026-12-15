@@ -387,3 +387,4 @@ import SlabHeat3D.WaveMultiplier
 import SlabHeat3D.CrossOperator
 import SlabHeat3D.WaveMul
 import SlabHeat3D.FourLegSymmetry
+import SlabHeat3D.FourLegBound

@@ -10936,3 +10936,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.fourLeg_refl
 #print axioms SlabHeat3D.fourLeg_swap01
 #print axioms SlabHeat3D.fourLeg_swap23
+#print axioms SlabHeat3D.pair01
+#print axioms SlabHeat3D.pair02
+#print axioms SlabHeat3D.pair03
+#print axioms SlabHeat3D.pair12
+#print axioms SlabHeat3D.pair13
+#print axioms SlabHeat3D.pair23
