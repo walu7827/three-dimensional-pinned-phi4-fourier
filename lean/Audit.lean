@@ -10908,3 +10908,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gap_of_compact_perturbation
 #print axioms SlabHeat3D.bare_collision_isPositive
 #print axioms SlabHeat3D.triangle_gradient
+#print axioms SlabHeat3D.periodic_gradient
