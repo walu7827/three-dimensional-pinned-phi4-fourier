@@ -10950,3 +10950,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.pairOpU_compact
 #print axioms SlabHeat3D.pairOpU_norm
 #print axioms SlabHeat3D.pairOpU_continuous
+#print axioms SlabHeat3D.crossTimeOp_form
+#print axioms SlabHeat3D.crossIntOp_compact
+#print axioms SlabHeat3D.crossIntOp_inner

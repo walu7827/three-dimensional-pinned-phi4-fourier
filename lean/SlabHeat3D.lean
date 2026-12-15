@@ -391,3 +391,4 @@ import SlabHeat3D.FourLegBound
 import SlabHeat3D.CrossTimeForm
 import SlabHeat3D.CrossOpCont
 import SlabHeat3D.CrossPairOp
+import SlabHeat3D.CrossIntegral
