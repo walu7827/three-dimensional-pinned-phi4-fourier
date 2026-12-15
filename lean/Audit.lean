@@ -10996,3 +10996,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.band_grid_lower
 #print axioms SlabHeat3D.band_fibre_mass
 #print axioms SlabHeat3D.band_contradiction
+#print axioms SlabHeat3D.stable_chain
