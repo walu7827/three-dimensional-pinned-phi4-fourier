@@ -10980,3 +10980,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.velocity_injective_near_zero
 #print axioms SlabHeat3D.good_base
 #print axioms SlabHeat3D.local_rep
+#print axioms SlabHeat3D.global_rep
