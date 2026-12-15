@@ -10953,3 +10953,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.crossTimeOp_form
 #print axioms SlabHeat3D.crossIntOp_compact
 #print axioms SlabHeat3D.crossIntOp_inner
+#print axioms SlabHeat3D.cross_resonance_form
+#print axioms SlabHeat3D.cross_collision_operator
