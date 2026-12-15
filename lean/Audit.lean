@@ -10905,3 +10905,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.resonance_phase_zero
 #print axioms SlabHeat3D.collision_null_one
 #print axioms SlabHeat3D.collision_null_inv
+#print axioms SlabHeat3D.gap_of_compact_perturbation
