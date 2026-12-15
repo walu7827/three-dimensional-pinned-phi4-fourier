@@ -403,3 +403,4 @@ import SlabHeat3D.NullBump
 import SlabHeat3D.NullGraphSmooth
 import SlabHeat3D.NullKernel
 import SlabHeat3D.NullLocal
+import SlabHeat3D.NullRep

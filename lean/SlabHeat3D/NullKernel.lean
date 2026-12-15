@@ -1,4 +1,5 @@
-import Mathlib
+import SlabHeat3D.NullLocal
+import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-! # M3, pr:gap null space: smooth integrals of one copy of a function
 
@@ -90,38 +91,37 @@ theorem kernel_differentiable (hG : ContDiff ℝ 1 G) (hc : HasCompactSupport G)
     (hg : LocallyIntegrable g μ) : Differentiable ℝ (kernelInt μ G g) :=
   fun x => (kernel_hasFDerivAt hG hc hg x).differentiableAt
 
-variable [MeasurableSpace X] [BorelSpace X]
+variable [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
   {ν : Measure X} [IsFiniteMeasureOnCompacts ν] [SFinite μ] [SFinite ν]
 
-/-- **Fubini for the kernel against a bounded weight in the free variable.** -/
+/-- **Fubini for the kernel against a locally integrable weight in the free variable.** -/
 theorem kernel_fubini (hG : ContDiff ℝ 1 G) (hc : HasCompactSupport G)
-    (hg : LocallyIntegrable g μ) {φ : X → ℝ} (hφ : Measurable φ) (hb : ∀ x,|φ x| ≤ 1) :
+    (hg : LocallyIntegrable g μ) {φ : X → ℝ} (hφ : LocallyIntegrable φ ν) :
     Integrable (fun p : X × Q => φ p.1*(G p*g p.2)) (ν.prod μ) ∧
     ∫ p : X × Q,φ p.1*(G p*g p.2) ∂(ν.prod μ)=∫ x,φ x*kernelInt μ G g x ∂ν := by
   obtain ⟨C,C0,hC⟩ := bound_exists hG hc
   have kx : IsCompact (Prod.fst '' tsupport G) := hc.isCompact.image continuous_fst
-  have ix : Integrable ((Prod.fst '' tsupport G).indicator (fun _ => C)) ν :=
-    (integrable_indicator_iff kx.isClosed.measurableSet).2 (integrableOn_const kx.measure_lt_top.ne)
+  have ix : Integrable ((Prod.fst '' tsupport G).indicator (fun x => C*‖φ x‖)) ν :=
+    IntegrableOn.integrable_indicator ((hφ.integrableOn_isCompact kx).norm.const_mul C)
+      kx.isClosed.measurableSet
   have iq := dominate hc hg 1
   have i : Integrable (fun p : X × Q => φ p.1*(G p*g p.2)) (ν.prod μ) := by
     refine (ix.mul_prod iq).mono' ?_ (Eventually.of_forall fun p => ?_)
-    · exact (hφ.comp measurable_fst).aestronglyMeasurable.mul
+    · exact hφ.aestronglyMeasurable.comp_fst.mul
         (hG.continuous.aestronglyMeasurable.mul (hg.aestronglyMeasurable.comp_snd))
     · by_cases h : p ∈ tsupport G
       · have h1 : p.1 ∈ Prod.fst '' tsupport G := ⟨p,h,rfl⟩
         have h2 : p.2 ∈ Prod.snd '' tsupport G := ⟨p,h,rfl⟩
-        rw [indicator_of_mem h1,indicator_of_mem h2,norm_mul,norm_mul,one_mul,Real.norm_eq_abs,
-          Real.norm_eq_abs]
-        have a := hb p.1
+        rw [indicator_of_mem h1,indicator_of_mem h2,norm_mul,norm_mul,one_mul,Real.norm_eq_abs]
         have b := (hC p).1
         have c := norm_nonneg (g p.2)
-        calc |φ p.1| * (|G p| * ‖g p.2‖) ≤ 1 * (C * ‖g p.2‖) := by
-              gcongr
-          _=C*‖g p.2‖ := one_mul _
+        have a := norm_nonneg (φ p.1)
+        calc ‖φ p.1‖ * (|G p| * ‖g p.2‖) ≤ ‖φ p.1‖ * (C * ‖g p.2‖) := by gcongr
+          _=C*‖φ p.1‖*‖g p.2‖ := by ring
       · rw [image_eq_zero_of_notMem_tsupport h,zero_mul,mul_zero,norm_zero]
         exact mul_nonneg (by
           by_cases h1 : p.1 ∈ Prod.fst '' tsupport G
-          · rw [indicator_of_mem h1]; exact C0
+          · rw [indicator_of_mem h1]; positivity
           · rw [indicator_of_notMem h1]) (by positivity)
   refine ⟨i,?_⟩
   rw [integral_prod _ i]

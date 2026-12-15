@@ -10973,3 +10973,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.kernel_hasFDerivAt
 #print axioms SlabHeat3D.kernel_fubini
 #print axioms SlabHeat3D.lift_locInt
+#print axioms SlabHeat3D.chart_term

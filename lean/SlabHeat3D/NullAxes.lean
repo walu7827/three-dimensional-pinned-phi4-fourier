@@ -23,18 +23,19 @@ variable {ν : ℝ} {k : FreeWaves}
 
 /-- **A regular chart for any admissible axis choice.** -/
 theorem chart_of_axes (p : 0<ν) (E : CollisionBox ≃L[ℝ] WaveOffsets) (hE : MeasurePreserving E)
-    (r : fderiv ℝ (collisionChart ν k) 0 (E (1,0))≠0) :
-    ∃ C : RegularCollisionChart ν k,C.E=E := by
+    (r : fderiv ℝ (collisionChart ν k) 0 (E (1,0))≠0) {N : Set WaveOffsets} (hN : N ∈ 𝓝 0) :
+    ∃ C : RegularCollisionChart ν k,C.E=E ∧ C.e.source ⊆ E ⁻¹' N := by
   have v : phasePartial (graphPhase ν k E) 0≠0 := by
     unfold phasePartial graphPhase
     rw [fderiv_comp _ ((collision_chart_smooth p k).differentiable (by simp) _)
       E.differentiableAt,E.fderiv,map_zero]
     exact r
   obtain ⟨o,B,b,i,t⟩ := collision_angular_volume k
-  have h : E ⁻¹' B ∈ 𝓝 (0:CollisionBox) :=
-    E.continuous.continuousAt.preimage_mem_nhds (by simpa using b)
-  obtain ⟨e,q,z,s,d⟩ := phase_graph_chart (graphPhase_smooth p k E) v h
-  refine ⟨⟨E,hE,e,q,z,d,?_,?_⟩,rfl⟩
+  have h : E ⁻¹' (B ∩ N) ∈ 𝓝 (0:CollisionBox) :=
+    E.continuous.continuousAt.preimage_mem_nhds (by simpa using inter_mem b hN)
+  obtain ⟨e,q,z,s',d⟩ := phase_graph_chart (graphPhase_smooth p k E) v h
+  have s : e.source ⊆ E ⁻¹' B := fun x hx => (s' hx).1
+  refine ⟨⟨E,hE,e,q,z,d,?_,?_⟩,rfl,fun x hx => (s' hx).2⟩
   · exact fun _ hx _ hy a => E.injective (i (s hx) (s hy) a)
   · have u := hE.restrict_preimage (E.toHomeomorph.measurableEmbedding.measurableSet_image'
       e.open_source.measurableSet)
@@ -140,10 +141,11 @@ theorem covector_ne_zero {w : RealTriple →L[ℝ] ℝ} (h : w ≠ 0) : ∃ j : 
   simp
 
 /-- **A chart with the slot in the third leg** when `V(k₃)≠V(k₂)`. -/
-theorem chart_third (p : 0<ν) (h : legVel ν (k.1+k.2.1-k.2.2) ≠ legVel ν k.2.2) :
-    ∃ j,∃ C : RegularCollisionChart ν k,C.E=slotThird j := by
+theorem chart_third (p : 0<ν) (h : legVel ν (k.1+k.2.1-k.2.2) ≠ legVel ν k.2.2)
+    {N : Set WaveOffsets} (hN : N ∈ 𝓝 0) :
+    ∃ j,∃ C : RegularCollisionChart ν k,C.E=slotThird j ∧ C.e.source ⊆ slotThird j ⁻¹' N := by
   obtain ⟨j,hj⟩ := covector_ne_zero (sub_ne_zero.2 h)
-  refine ⟨j,chart_of_axes p _ (slotThird_measure j) ?_⟩
+  refine ⟨j,chart_of_axes p _ (slotThird_measure j) ?_ hN⟩
   rw [chart_deriv p,slotThird_apply]
   rw [ContinuousLinearMap.sub_apply] at hj
   simp only [Prod.fst_zero,Prod.snd_zero,Prod.mk_zero_zero,map_zero,add_zero,zero_add,zero_sub,map_neg,
@@ -151,10 +153,11 @@ theorem chart_third (p : 0<ν) (h : legVel ν (k.1+k.2.1-k.2.2) ≠ legVel ν k.
   convert hj using 1; ring
 
 /-- **A chart with the slot in the second leg** when `V(k₁)≠V(k₃)`. -/
-theorem chart_second (p : 0<ν) (h : legVel ν k.2.1 ≠ legVel ν (k.1+k.2.1-k.2.2)) :
-    ∃ j,∃ C : RegularCollisionChart ν k,C.E=slotSecond j := by
+theorem chart_second (p : 0<ν) (h : legVel ν k.2.1 ≠ legVel ν (k.1+k.2.1-k.2.2))
+    {N : Set WaveOffsets} (hN : N ∈ 𝓝 0) :
+    ∃ j,∃ C : RegularCollisionChart ν k,C.E=slotSecond j ∧ C.e.source ⊆ slotSecond j ⁻¹' N := by
   obtain ⟨j,hj⟩ := covector_ne_zero (sub_ne_zero.2 h)
-  refine ⟨j,chart_of_axes p _ (slotSecond_measure j) ?_⟩
+  refine ⟨j,chart_of_axes p _ (slotSecond_measure j) ?_ hN⟩
   rw [chart_deriv p,slotSecond_apply]
   rw [ContinuousLinearMap.sub_apply] at hj
   simp only [Prod.fst_zero,Prod.snd_zero,Prod.mk_zero_zero,map_zero,add_zero,zero_add,sub_zero] at hj ⊢
