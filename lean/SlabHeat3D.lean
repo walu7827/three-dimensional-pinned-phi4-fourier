@@ -377,3 +377,4 @@ import SlabHeat3D.FibrePolar
 import SlabHeat3D.FibreMismatch
 import SlabHeat3D.StableCore
 import SlabHeat3D.StableInvariantBand
+import SlabHeat3D.CollisionSplit
