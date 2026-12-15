@@ -382,3 +382,4 @@ import SlabHeat3D.IntegralSubmodule
 import SlabHeat3D.WaveBasis
 import SlabHeat3D.WaveConvolution
 import SlabHeat3D.WaveConvolutionCross
+import SlabHeat3D.CrossTimeDecay
