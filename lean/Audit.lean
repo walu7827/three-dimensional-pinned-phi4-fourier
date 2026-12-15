@@ -10914,3 +10914,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.same_polar_le
 #print axioms SlabHeat3D.opp_polar_le
 #print axioms SlabHeat3D.frequency_mismatch
+#print axioms SlabHeat3D.stable_energy
+#print axioms SlabHeat3D.stable_skew_bound
+#print axioms SlabHeat3D.stable_interior
