@@ -372,3 +372,4 @@ import SlabHeat3D.CompactGap
 import SlabHeat3D.CollisionPositive
 import SlabHeat3D.GapTriangle
 import SlabHeat3D.GapPeriodic
+import SlabHeat3D.FibreGrid
