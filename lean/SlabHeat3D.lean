@@ -360,3 +360,5 @@ import SlabHeat3D.Bonded.ModeGeneric
 import SlabHeat3D.Bonded.ModeEps
 import SlabHeat3D.Bonded.ModeZero
 import SlabHeat3D.SymbolCalculus
+import SlabHeat3D.ChebDivided
+import SlabHeat3D.DivKernel

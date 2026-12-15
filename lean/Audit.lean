@@ -10889,3 +10889,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.modeV_lip
 #print axioms SlabHeat3D.Bonded.modeV_zero
 #print axioms SlabHeat3D.Bonded.stiffness_mode_V0
+#print axioms SlabHeat3D.chebE_identity
+#print axioms SlabHeat3D.symbol_divKernel
+#print axioms SlabHeat3D.divKernel_lip
