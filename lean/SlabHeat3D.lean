@@ -385,3 +385,4 @@ import SlabHeat3D.WaveConvolutionCross
 import SlabHeat3D.CrossTimeDecay
 import SlabHeat3D.WaveMultiplier
 import SlabHeat3D.CrossOperator
+import SlabHeat3D.WaveMul

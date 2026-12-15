@@ -10931,3 +10931,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.waveMult_compact
 #print axioms SlabHeat3D.convForm_operator
 #print axioms SlabHeat3D.conv_multiplier_compact
+#print axioms SlabHeat3D.crossOp_compact
+#print axioms SlabHeat3D.crossOp_form
