@@ -364,3 +364,5 @@ import SlabHeat3D.ChebDivided
 import SlabHeat3D.DivKernel
 import SlabHeat3D.FinBanded
 import SlabHeat3D.DivFactor
+import SlabHeat3D.WSplit
+import SlabHeat3D.Bonded.StSpecMode

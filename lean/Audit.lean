@@ -10896,3 +10896,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.divKernel_factor
 #print axioms SlabHeat3D.gInv_lip
 #print axioms SlabHeat3D.eigen_iff
+#print axioms SlabHeat3D.splitL_add_mirror
+#print axioms SlabHeat3D.reflMat_mirror
+#print axioms SlabHeat3D.Bonded.modeWL_spec
