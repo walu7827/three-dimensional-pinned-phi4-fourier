@@ -10963,3 +10963,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.chart_symm_smooth
 #print axioms SlabHeat3D.chart_measure
 #print axioms SlabHeat3D.chart_integral
+#print axioms SlabHeat3D.chart_third
+#print axioms SlabHeat3D.chart_second
+#print axioms SlabHeat3D.chartPoint_third
