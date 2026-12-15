@@ -393,3 +393,4 @@ import SlabHeat3D.CrossOpCont
 import SlabHeat3D.CrossPairOp
 import SlabHeat3D.CrossIntegral
 import SlabHeat3D.CrossWidth
+import SlabHeat3D.CollisionDecomp
