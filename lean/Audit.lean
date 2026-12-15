@@ -10990,3 +10990,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.collision_null_eq
 #print axioms SlabHeat3D.small_sin_count
 #print axioms SlabHeat3D.band_invariant_lower
+#print axioms SlabHeat3D.integral_cellIdx3
+#print axioms SlabHeat3D.dist_cellIdx3_le

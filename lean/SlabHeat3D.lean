@@ -414,3 +414,4 @@ import SlabHeat3D.NullAffine
 import SlabHeat3D.NullSpan
 import SlabHeat3D.FibreCount
 import SlabHeat3D.InnerBandLower
+import SlabHeat3D.GridCells
