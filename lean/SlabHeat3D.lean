@@ -353,4 +353,9 @@ import SlabHeat3D.Crossing233
 import SlabHeat3D.TransverseInvariance
 import SlabHeat3D.Bonded.CutFactor
 import SlabHeat3D.Bonded.ModeSymbol
+import SlabHeat3D.Bonded.EndCalculus
+import SlabHeat3D.Bonded.EpsBanded
+import SlabHeat3D.Bonded.EpsCompare
+import SlabHeat3D.Bonded.ModeGeneric
+import SlabHeat3D.Bonded.ModeEps
 import SlabHeat3D.SymbolCalculus

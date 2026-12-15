@@ -10882,3 +10882,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.stiffness_mode_symbol
 #print axioms SlabHeat3D.Bonded.modeKernel_decay
 #print axioms SlabHeat3D.Bonded.modeKernel_even
+#print axioms SlabHeat3D.Bonded.eps_banded
+#print axioms SlabHeat3D.Bonded.gapNH_lip
+#print axioms SlabHeat3D.Bonded.dn3Fam_comparable
+#print axioms SlabHeat3D.Bonded.gen_mode_end
+#print axioms SlabHeat3D.Bonded.modeV_lip
