@@ -10974,3 +10974,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.kernel_fubini
 #print axioms SlabHeat3D.lift_locInt
 #print axioms SlabHeat3D.chart_term
+#print axioms SlabHeat3D.patch_identity
+#print axioms SlabHeat3D.leg_integrable

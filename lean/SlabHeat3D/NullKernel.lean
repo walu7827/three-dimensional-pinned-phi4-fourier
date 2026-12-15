@@ -129,5 +129,13 @@ theorem kernel_fubini (hG : ContDiff ℝ 1 G) (hc : HasCompactSupport G)
   funext x
   rw [kernelInt,←integral_const_mul]
 
+theorem kernel_weighted_integrable (hG : ContDiff ℝ 1 G) (hc : HasCompactSupport G)
+    (hg : LocallyIntegrable g μ) {φ : X → ℝ} (hφ : LocallyIntegrable φ ν) :
+    Integrable (fun x => φ x*kernelInt μ G g x) ν := by
+  have i := (kernel_fubini (μ:=μ) hG hc hg hφ).1.integral_prod_left
+  refine i.congr (Eventually.of_forall fun x => ?_)
+  simp only [kernelInt]
+  rw [integral_const_mul]
+
 end
 end SlabHeat3D

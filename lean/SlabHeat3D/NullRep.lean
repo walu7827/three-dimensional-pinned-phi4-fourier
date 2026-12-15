@@ -116,5 +116,23 @@ theorem chart_term (p : 0<ν) (C : RegularCollisionChart ν k) {K : Set FreeWave
   exact (kernel_fubini (chartKernel_smooth p C hχs hK hKs hs) (chartKernel_support C hK hKs hs)
     (lift_locInt_snd hF c) hΦl).2
 
+theorem chart_term_integrable (p : 0<ν) (C : RegularCollisionChart ν k) {K : Set FreeWaves}
+    (hK : IsCompact K) (hKs : K ⊆ collisionPatch C) {χ : FreeWaves → ℝ}
+    (hs : Function.support χ ⊆ K) (hχs : ContDiff ℝ 1 (fun u => χ (shiftWaves k u)))
+    {c : SlabWave} {F : SlabWave → ℝ} (hF : Integrable F waveLaw) {Φ : SlabWave → ℝ}
+    (hΦl : LocallyIntegrable (fun x => Φ (k.1+torusAngles x)) volume) :
+    Integrable (fun x => Φ (k.1+torusAngles x)*
+      kernelInt volume (chartKernel C χ) (fun q => F (c+torusAngles q.2)) x) :=
+  kernel_weighted_integrable (chartKernel_smooth p C hχs hK hKs hs)
+    (chartKernel_support C hK hKs hs) (lift_locInt_snd hF c) hΦl
+
+theorem chartKernel_differentiable (p : 0<ν) (C : RegularCollisionChart ν k) {K : Set FreeWaves}
+    (hK : IsCompact K) (hKs : K ⊆ collisionPatch C) {χ : FreeWaves → ℝ}
+    (hs : Function.support χ ⊆ K) (hχs : ContDiff ℝ 1 (fun u => χ (shiftWaves k u)))
+    {c : SlabWave} {F : SlabWave → ℝ} (hF : Integrable F waveLaw) :
+    Differentiable ℝ (kernelInt volume (chartKernel C χ) (fun q => F (c+torusAngles q.2))) :=
+  kernel_differentiable (chartKernel_smooth p C hχs hK hKs hs) (chartKernel_support C hK hKs hs)
+    (lift_locInt_snd hF c)
+
 end
 end SlabHeat3D
