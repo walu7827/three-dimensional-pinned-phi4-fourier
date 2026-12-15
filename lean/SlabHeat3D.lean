@@ -389,3 +389,4 @@ import SlabHeat3D.WaveMul
 import SlabHeat3D.FourLegSymmetry
 import SlabHeat3D.FourLegBound
 import SlabHeat3D.CrossTimeForm
+import SlabHeat3D.CrossOpCont

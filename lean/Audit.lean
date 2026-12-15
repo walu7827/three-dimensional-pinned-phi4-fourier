@@ -10944,3 +10944,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.pair23
 #print axioms SlabHeat3D.pair_any
 #print axioms SlabHeat3D.pair_time_decay
+#print axioms SlabHeat3D.crossOpC_norm
+#print axioms SlabHeat3D.crossOpC_continuous
