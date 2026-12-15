@@ -10976,3 +10976,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.chart_term
 #print axioms SlabHeat3D.patch_identity
 #print axioms SlabHeat3D.leg_integrable
+#print axioms SlabHeat3D.local_rep_patch
