@@ -10957,3 +10957,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cross_collision_operator
 #print axioms SlabHeat3D.collision_decomp
 #print axioms SlabHeat3D.collision_compact_part
+#print axioms SlabHeat3D.lossMul_coercive
+#print axioms SlabHeat3D.null_difference
+#print axioms SlabHeat3D.collision_gap_of_null
