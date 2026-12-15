@@ -381,3 +381,4 @@ import SlabHeat3D.CollisionSplit
 import SlabHeat3D.IntegralSubmodule
 import SlabHeat3D.WaveBasis
 import SlabHeat3D.WaveConvolution
+import SlabHeat3D.WaveConvolutionCross

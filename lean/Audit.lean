@@ -10925,3 +10925,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.waveBasis_repr
 #print axioms SlabHeat3D.convForm_le
 #print axioms SlabHeat3D.convForm_hasSum
+#print axioms SlabHeat3D.cross_conv_le
+#print axioms SlabHeat3D.wconv_hat
