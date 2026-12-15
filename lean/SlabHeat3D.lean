@@ -412,3 +412,4 @@ import SlabHeat3D.NullGlobal
 import SlabHeat3D.NullExchange
 import SlabHeat3D.NullAffine
 import SlabHeat3D.NullSpan
+import SlabHeat3D.FibreCount
