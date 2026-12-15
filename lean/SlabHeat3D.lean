@@ -395,3 +395,5 @@ import SlabHeat3D.CrossIntegral
 import SlabHeat3D.CrossWidth
 import SlabHeat3D.CollisionDecomp
 import SlabHeat3D.CollisionGapReduce
+import SlabHeat3D.NullChart
+import SlabHeat3D.NullChartMeasure

@@ -10960,3 +10960,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.lossMul_coercive
 #print axioms SlabHeat3D.null_difference
 #print axioms SlabHeat3D.collision_gap_of_null
+#print axioms SlabHeat3D.chart_symm_smooth
+#print axioms SlabHeat3D.chart_measure
+#print axioms SlabHeat3D.chart_integral
