@@ -409,3 +409,4 @@ import SlabHeat3D.NullPatchRep
 import SlabHeat3D.NullVelocity
 import SlabHeat3D.NullBase
 import SlabHeat3D.NullGlobal
+import SlabHeat3D.NullExchange
