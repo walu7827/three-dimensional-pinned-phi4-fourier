@@ -77,5 +77,41 @@ theorem face_rows_le {U : Matrix I I ℝ} (hU : Uᵀ=U) (Y : Matrix J J ℝ) :
     (fun x => twoLeg U Y x.1 x.2)
   simpa only [Fintype.sum_prod_type] using this
 
+/-- Position and momentum rows of a two-leg coefficient. -/
+def zRows (Y : Matrix J J ℝ) : Matrix I J ℝ := fun i b => Y (Sum.inl i) b
+def pRows (Y : Matrix J J ℝ) : Matrix I J ℝ := fun i b => Y (Sum.inr i) b
+
+theorem zRows_twoLeg {U : Matrix I I ℝ} (hU : Uᵀ=U) (Y : Matrix J J ℝ) :
+    zRows (twoLeg U Y)=-(U*pRows Y)+zRows Y*energyDriftMatrix U := by
+  have sym (a c : I) : U c a=U a c := by rw [←transpose_apply U a c,hU]
+  ext i b
+  simp only [zRows,pRows,twoLeg,add_apply,mul_apply,transpose_apply,energyDriftMatrix,
+    Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₂₁,zero_apply,zero_mul,sum_const_zero,
+    zero_add,neg_apply,neg_mul,sum_neg_distrib]
+  rw [show (∑ x,U x i*Y (Sum.inr x) b)=∑ x,U i x*Y (Sum.inr x) b from
+    sum_congr rfl fun x _ => by rw [sym]]
+
+theorem pRows_twoLeg {U : Matrix I I ℝ} (hU : Uᵀ=U) (Y : Matrix J J ℝ) :
+    pRows (twoLeg U Y)=U*zRows Y-diagonal friction*pRows Y+pRows Y*energyDriftMatrix U := by
+  have sym (a c : I) : U c a=U a c := by rw [←transpose_apply U a c,hU]
+  ext i b
+  simp only [zRows,pRows,twoLeg,add_apply,sub_apply,mul_apply,transpose_apply,energyDriftMatrix,
+    Fintype.sum_sum_type,fromBlocks_apply₁₂,fromBlocks_apply₂₂,neg_apply,diagonal_apply,
+    neg_mul,sum_neg_distrib,ite_mul,zero_mul,sum_ite_eq',sum_ite_eq,mem_univ,if_true]
+  rw [show (∑ x,U x i*Y (Sum.inl x) b)=∑ x,U i x*Y (Sum.inl x) b from
+    sum_congr rfl fun x _ => by rw [sym]]
+  ring
+
+/-- **The second-order equation** `p''=-Hp-Γp'` for the momentum rows:
+`U²Y_p=R_pC+ΓY_pC-Y_pC²-UR_z` with `R=C₂Y`. -/
+theorem momentum_second {U : Matrix I I ℝ} (hU : Uᵀ=U) (Y : Matrix J J ℝ) :
+    U*(U*pRows Y)=(pRows (twoLeg U Y)*energyDriftMatrix U+
+      diagonal friction*(pRows Y*energyDriftMatrix U))-
+      (pRows Y*energyDriftMatrix U)*energyDriftMatrix U-U*zRows (twoLeg U Y) := by
+  rw [zRows_twoLeg hU,pRows_twoLeg hU]
+  simp only [Matrix.mul_add,Matrix.add_mul,Matrix.sub_mul,Matrix.mul_neg,Matrix.mul_sub,
+    Matrix.mul_assoc]
+  abel
+
 end
 end SlabHeat3D

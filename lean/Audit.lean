@@ -10998,3 +10998,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.band_contradiction
 #print axioms SlabHeat3D.stable_chain
 #print axioms SlabHeat3D.face_rows_le
+#print axioms SlabHeat3D.momentum_second
