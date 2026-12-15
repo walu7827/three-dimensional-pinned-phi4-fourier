@@ -367,3 +367,4 @@ import SlabHeat3D.DivFactor
 import SlabHeat3D.WSplit
 import SlabHeat3D.Bonded.StSpecMode
 import SlabHeat3D.Bonded.StSpecH
+import SlabHeat3D.CollisionPSD

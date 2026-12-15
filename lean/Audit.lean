@@ -10901,3 +10901,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Bonded.modeWL_spec
 #print axioms SlabHeat3D.Bonded.hMode_expand
 #print axioms SlabHeat3D.Bonded.st_spec_mode
+#print axioms SlabHeat3D.bare_collision_form_nonneg
+#print axioms SlabHeat3D.resonance_phase_zero
+#print axioms SlabHeat3D.collision_null_one
+#print axioms SlabHeat3D.collision_null_inv
