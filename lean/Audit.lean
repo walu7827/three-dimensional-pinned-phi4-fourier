@@ -10985,3 +10985,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.zero_at_chart
 #print axioms SlabHeat3D.null_affine
 #print axioms SlabHeat3D.velocity_triangle
+#print axioms SlabHeat3D.null_mem_span
+#print axioms SlabHeat3D.collision_gap
