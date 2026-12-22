@@ -11365,3 +11365,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.return_read_sq
 #print axioms SlabHeat3D.adjoint_read_le
 #print axioms SlabHeat3D.slab_F_bound
+#print axioms SlabHeat3D.slab_read_vI
+#print axioms SlabHeat3D.slab_meet_int
