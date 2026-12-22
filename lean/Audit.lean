@@ -11279,3 +11279,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.leg_X_nonpos
 #print axioms SlabHeat3D.Tensor.mB_le
 #print axioms SlabHeat3D.Tensor.gr_V
+#print axioms SlabHeat3D.Tensor.pairD_scale
+#print axioms SlabHeat3D.Tensor.bOp_scale
+#print axioms SlabHeat3D.incidence_sq_le
+#print axioms SlabHeat3D.root_sq_le
+#print axioms SlabHeat3D.driftT_sq_le
+#print axioms SlabHeat3D.driftT_symm_part
+#print axioms SlabHeat3D.slabReading_bessel
+#print axioms SlabHeat3D.slab_gr_V
+#print axioms SlabHeat3D.slab_gr_V_op
