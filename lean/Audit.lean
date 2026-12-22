@@ -11179,3 +11179,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.eps_good
 #print axioms SlabHeat3D.EulerSum.stable_lower
 #print axioms SlabHeat3D.EulerSum.stable_estimate
+#print axioms SlabHeat3D.FiniteMin.sq_form
+#print axioms SlabHeat3D.FiniteMin.normalOp_injective
+#print axioms SlabHeat3D.FiniteMin.finite_min
+#print axioms SlabHeat3D.FiniteMin.orth_proj_norm_le
+#print axioms SlabHeat3D.FiniteMin.poisson_construct
