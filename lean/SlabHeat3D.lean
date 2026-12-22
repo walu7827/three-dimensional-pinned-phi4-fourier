@@ -511,3 +511,5 @@ import SlabHeat3D.M4WeakChain
 import SlabHeat3D.M4WeakFirst
 import SlabHeat3D.M4WeakParams
 import SlabHeat3D.M4WeakCoef
+import SlabHeat3D.M4WeakGrowth
+import SlabHeat3D.M4WeakAbsorb
