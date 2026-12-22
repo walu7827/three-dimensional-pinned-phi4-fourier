@@ -444,3 +444,4 @@ import SlabHeat3D.InnerBandE
 import SlabHeat3D.StableSkewInverse
 import SlabHeat3D.GapFaceLink
 import SlabHeat3D.GapFaceData
+import SlabHeat3D.StableModes

@@ -11103,3 +11103,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.realBlock_symm
 #print axioms SlabHeat3D.EulerSum.root_mode_eigen
 #print axioms SlabHeat3D.EulerSum.gap_face_data
+#print axioms SlabHeat3D.EulerSum.modeCoef_winSite
+#print axioms SlabHeat3D.EulerSum.winE_symm
+#print axioms SlabHeat3D.EulerSum.liouv_winE
+#print axioms SlabHeat3D.EulerSum.liouv_skew
+#print axioms SlabHeat3D.EulerSum.stable_window
+#print axioms SlabHeat3D.EulerSum.hMode_neg
+#print axioms SlabHeat3D.EulerSum.stable_window_exact

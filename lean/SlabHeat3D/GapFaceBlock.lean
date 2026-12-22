@@ -213,7 +213,8 @@ theorem off_inv_sq_sum {N : ℕ} (l : Fin N) :
 /-- **Lemma gap-face, block norms.** Inputs from Lemma st-spec and the
 first assertion: `|ω_j-ω_l| ≥ c t m/N²`, `θ_j ≤ (j+1)π/N`,
 `π-θ_j ≤ 2(N-j)π/N`, face amplitudes `Σ_cφ_{cj}² ≤ A²/N`. On the range of
-`E` (opposite parity, both angles in `[θ_*,π-θ_*]`):
+`E` (distinct normal indices, both angles in `[θ_*,π-θ_*]`; the paper's
+opposite parity from mirror oddness is used only through `t=|j-l|≥1`):
 `‖Y‖ ≤ (πN/(cθ_*))‖K_0Y‖` and `‖B_0Y‖² ≤ 4A²π²N/(cθ_*)²·‖K_0Y‖²`. -/
 theorem gap_face_blocks {N : ℕ} (hN : 0<N) {F : Type*} [Fintype F] {θ ω : Fin N → ℝ} {c A θs : ℝ}
     (hc : 0<c) (hθs : 0<θs) (hω : ∀ j,0 ≤ ω j)
@@ -222,12 +223,12 @@ theorem gap_face_blocks {N : ℕ} (hN : 0<N) {F : Type*} [Fintype F] {θ ω : Fi
     (up : ∀ j : Fin N,θ j ≤ (((j:ℕ):ℝ)+1)*π/N) (upπ : ∀ j : Fin N,π-θ j ≤ 2*((N:ℝ)-(j:ℕ))*π/N)
     (φ : F → Fin N → ℝ) (amp : ∀ j,(∑ c,φ c j^2) ≤ A^2/N)
     {Y : Fin N → Fin N → Fin 2 → Fin 2 → ℝ}
-    (hY : ∀ j l : Fin N,¬((Odd ((j:ℕ)+(l:ℕ))) ∧ θs ≤ θ j ∧ θ j ≤ π-θs ∧ θs ≤ θ l ∧ θ l ≤ π-θs) → Y j l=0) :
+    (hY : ∀ j l : Fin N,¬(j ≠ l ∧ θs ≤ θ j ∧ θ j ≤ π-θs ∧ θs ≤ θ l ∧ θ l ≤ π-θs) → Y j l=0) :
     pnorm Y ≤ (π*N/(c*θs))^2*pnorm (K0 ω Y) ∧
       bnorm (B0 φ Y) ≤ 4*A^2*π^2*N/(c*θs)^2*pnorm (K0 ω Y) := by
   classical
   set E : Fin N → Fin N → Prop := fun j l =>
-    Odd ((j:ℕ)+(l:ℕ)) ∧ θs ≤ θ j ∧ θ j ≤ π-θs ∧ θs ≤ θ l ∧ θ l ≤ π-θs
+    j ≠ l ∧ θs ≤ θ j ∧ θ j ≤ π-θs ∧ θs ≤ θ l ∧ θ l ≤ π-θs
   have Np : (0:ℝ)<N := by exact_mod_cast hN
   have pp := pi_pos
   have hωω (j l : Fin N) : 0 ≤ ω j*ω l := mul_nonneg (hω j) (hω l)
@@ -246,7 +247,7 @@ theorem gap_face_blocks {N : ℕ} (hN : 0<N) {F : Type*} [Fintype F] {θ ω : Fi
     refine le_min (by linarith) (by linarith)
   have tE (j l : Fin N) (e : E j l) : 1 ≤ |((j:ℕ):ℝ)-(l:ℕ)| := by
     have ne : (j:ℕ) ≠ (l:ℕ) := by
-      intro h; obtain ⟨⟨k,hk⟩,_⟩ := e; rw [h] at hk; omega
+      intro h; exact e.1 (Fin.ext h)
     rcases Nat.lt_or_gt_of_ne ne with h|h
     · have : ((j:ℕ):ℝ)+1 ≤ (l:ℕ) := by exact_mod_cast h
       rw [abs_sub_comm,abs_of_nonneg (by linarith)]
@@ -291,7 +292,7 @@ theorem gap_face_blocks {N : ℕ} (hN : 0<N) {F : Type*} [Fintype F] {θ ω : Fi
           split_ifs with h1 h2
           · exact le_rfl
           · exfalso; push Not at h2; subst h2
-            obtain ⟨⟨k,hk⟩,_⟩ := h1; omega
+            exact h1.1 rfl
           · positivity
           · positivity
       _ = (A^2/N)*(π*N/(c*θs))^2*∑ j : Fin N,(if j ≠ l then 1/(((j:ℕ):ℝ)-(l:ℕ))^2 else 0) := by

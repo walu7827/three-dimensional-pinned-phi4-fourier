@@ -387,7 +387,7 @@ theorem sum_reorder {α β γ δ : Type} [Fintype α] [Fintype β] [Fintype γ] 
     _ = _ := sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => Finset.sum_comm
 
 /-- **Lemma gap-face on the coefficient space.** On coefficients whose mode
-blocks live on equal transverse modes, opposite normal parity and both angles
+blocks live on equal transverse modes, distinct normal indices and both angles
 in `[θ_*,π-θ_*]`: `‖Y‖ ≤ (πN/(cθ_*))‖K_0Y‖` and
 `‖B_0Y‖² ≤ 4A²π²N/(cθ_*)²‖K_0Y‖²`, `N=n+1`. -/
 theorem gap_face_modes {φ : Face M → Fin (n+1) → Fin (n+1) → ℝ}
@@ -401,15 +401,15 @@ theorem gap_face_modes {φ : Face M → Fin (n+1) → Fin (n+1) → ℝ}
     (upπ : ∀ k (j : Fin (n+1)),π-θ k j ≤ 2*(((n+1:ℕ):ℝ)-(j:ℕ))*π/((n+1:ℕ):ℝ))
     (amp : ∀ k j,φ k j 0^2+φ k j (Fin.last n)^2 ≤ A^2/((n+1:ℕ):ℝ))
     (Y : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)
-    (hY : ∀ α β : Face M × Fin (n+1),¬(α.1=β.1 ∧ Odd ((α.2:ℕ)+(β.2:ℕ)) ∧ θs ≤ θ α.1 α.2 ∧ θ α.1 α.2 ≤ π-θs ∧
+    (hY : ∀ α β : Face M × Fin (n+1),¬(α.1=β.1 ∧ α.2 ≠ β.2 ∧ θs ≤ θ α.1 α.2 ∧ θ α.1 α.2 ≤ π-θs ∧
       θs ≤ θ β.1 β.2 ∧ θ β.1 β.2 ≤ π-θs) → blockCoef φ Y α β=0) :
     hsN Y^2 ≤ (π*((n+1:ℕ):ℝ)/(c*θs))^2*hsN (liouv R Y)^2 ∧
       faceSq Y ≤ 4*A^2*π^2*((n+1:ℕ):ℝ)/(c*θs)^2*hsN (liouv R Y)^2 := by
   classical
-  have hX (k : Face M) (j l : Fin (n+1)) (e : ¬(Odd ((j:ℕ)+(l:ℕ)) ∧ θs ≤ θ k j ∧ θ k j ≤ π-θs ∧ θs ≤ θ k l ∧
+  have hX (k : Face M) (j l : Fin (n+1)) (e : ¬(j ≠ l ∧ θs ≤ θ k j ∧ θ k j ≤ π-θs ∧ θs ≤ θ k l ∧
       θ k l ≤ π-θs)) : blockCoef φ Y (k,j) (k,l)=0 := hY (k,j) (k,l) fun q => e q.2
   have blk (k : Face M) := fun (X : Fin (n+1) → Fin (n+1) → Fin 2 → Fin 2 → ℝ) (hX' : ∀ j l : Fin (n+1),
-      ¬(Odd ((j:ℕ)+(l:ℕ)) ∧ θs ≤ θ k j ∧ θ k j ≤ π-θs ∧ θs ≤ θ k l ∧ θ k l ≤ π-θs) → X j l=0) =>
+      ¬(j ≠ l ∧ θs ≤ θ k j ∧ θ k j ≤ π-θs ∧ θs ≤ θ k l ∧ θ k l ≤ π-θs) → X j l=0) =>
     gap_face_blocks (N:=n+1) (Nat.succ_pos n) (F:=Fin 2) (θ:=θ k) (ω:=fun j => ω (k,j)) hc hθs
       (fun j => hω (k,j)) (gapc k) (up k) (upπ k) (fun c j => φ k j (faceLayer n c))
       (fun j => by simpa [Fin.sum_univ_two,faceLayer] using amp k j) hX'
