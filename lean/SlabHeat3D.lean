@@ -419,3 +419,6 @@ import SlabHeat3D.BandGrid
 import SlabHeat3D.BandMass
 import SlabHeat3D.StableChain
 import SlabHeat3D.FaceBandTwo
+import SlabHeat3D.FaceBandNull
+import SlabHeat3D.FaceBandHS
+import SlabHeat3D.FibreTransfer

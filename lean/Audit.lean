@@ -10999,3 +10999,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.stable_chain
 #print axioms SlabHeat3D.face_rows_le
 #print axioms SlabHeat3D.momentum_second
+#print axioms SlabHeat3D.EulerSum.band_null
+#print axioms SlabHeat3D.EulerSum.band_null_hs
+#print axioms SlabHeat3D.EulerSum.spin_null
