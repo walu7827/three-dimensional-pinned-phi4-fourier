@@ -11012,3 +11012,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.mult_fourier
 #print axioms SlabHeat3D.EulerSum.cross_fourier
 #print axioms SlabHeat3D.EulerSum.bare_form_fourier
+#print axioms SlabHeat3D.zero_cross_split
+#print axioms SlabHeat3D.zeroCross_integral
+#print axioms SlabHeat3D.zeroMul_integral
+#print axioms SlabHeat3D.zeroReturn_integral
+#print axioms SlabHeat3D.zeroReturn_tendsto

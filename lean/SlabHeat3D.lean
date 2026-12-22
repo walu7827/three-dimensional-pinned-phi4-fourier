@@ -427,3 +427,4 @@ import SlabHeat3D.FibreReturn
 import SlabHeat3D.FibreTruncate
 import SlabHeat3D.FibreOpposite
 import SlabHeat3D.FibreFourier
+import SlabHeat3D.ZeroFibre
