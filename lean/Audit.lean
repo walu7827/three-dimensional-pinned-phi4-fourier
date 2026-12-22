@@ -11094,3 +11094,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.band_E
 #print axioms SlabHeat3D.EulerSum.inner_band
 #print axioms SlabHeat3D.skew_inverse_window
+#print axioms SlabHeat3D.EulerSum.block_parseval
+#print axioms SlabHeat3D.EulerSum.liouv_block
+#print axioms SlabHeat3D.EulerSum.modeCoef_transl
+#print axioms SlabHeat3D.EulerSum.face_layer
+#print axioms SlabHeat3D.EulerSum.gap_face_modes
