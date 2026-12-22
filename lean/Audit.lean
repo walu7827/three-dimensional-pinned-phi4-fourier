@@ -11323,3 +11323,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.schur_sites
 #print axioms SlabHeat3D.FiniteMin.triple_row_sum
 #print axioms SlabHeat3D.FiniteMin.double_row_sq
+#print axioms SlabHeat3D.Tensor.read3_three
+#print axioms SlabHeat3D.slab_gr_read_ten
+#print axioms SlabHeat3D.slab_gr_read_ten_adj
