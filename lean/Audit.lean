@@ -11249,3 +11249,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.WeakEstimate
 #print axioms SlabHeat3D.cutError_tendsto
 #print axioms SlabHeat3D.poisson_of_weak
+#print axioms SlabHeat3D.FiniteMin.inner_le_weighted
+#print axioms SlabHeat3D.FiniteMin.read_back
+#print axioms SlabHeat3D.FiniteMin.energy_growth
+#print axioms SlabHeat3D.FiniteMin.energy_norm_growth
+#print axioms SlabHeat3D.FiniteMin.exp_energy_bound

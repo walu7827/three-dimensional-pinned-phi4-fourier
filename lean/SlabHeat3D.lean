@@ -459,3 +459,5 @@ import SlabHeat3D.StableFinal
 import SlabHeat3D.FiniteMinimization
 import SlabHeat3D.M4Space
 import SlabHeat3D.M4Concrete
+import SlabHeat3D.M4ReadBack
+import SlabHeat3D.M4Energy
