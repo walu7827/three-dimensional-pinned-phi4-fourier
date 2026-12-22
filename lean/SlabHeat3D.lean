@@ -450,3 +450,4 @@ import SlabHeat3D.StableQuadExact
 import SlabHeat3D.StableSym
 import SlabHeat3D.StableEquation
 import SlabHeat3D.StableBounds
+import SlabHeat3D.StableAssemble

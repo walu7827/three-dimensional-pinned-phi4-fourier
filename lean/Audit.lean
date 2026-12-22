@@ -11128,3 +11128,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.dVec_norm
 #print axioms SlabHeat3D.EulerSum.dVec_return
 #print axioms SlabHeat3D.EulerSum.phiMap_bound
+#print axioms SlabHeat3D.EulerSum.stable_window_sym
+#print axioms SlabHeat3D.EulerSum.bStab_norm
+#print axioms SlabHeat3D.EulerSum.exact_unit
+#print axioms SlabHeat3D.EulerSum.exact_chain_eq
+#print axioms SlabHeat3D.EulerSum.exact_pre
+#print axioms SlabHeat3D.EulerSum.exact_chain
+#print axioms SlabHeat3D.EulerSum.psiMap_bound
