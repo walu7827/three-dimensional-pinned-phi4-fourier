@@ -309,4 +309,121 @@ theorem read3_bessel {ι : Type*} [Fintype ι] (c : Fin 3 → ι → J → ℝ) 
           exact sum_congr rfl fun τ _ => by simp [dotProduct,g,Y,sq]
         simp only [this]; ring
 
+/-- Synthesis from a Bessel bound: `|∑_lz_le_l|²≤β∑_lz_l²`. -/
+theorem synth_dot {Λ : Type*} [Fintype Λ] (e : Λ → J → ℝ) {β : ℝ} (hβ : 0 ≤ β)
+    (hb : ∀ u : J → ℝ,∑ l,(u ⬝ᵥ e l)^2 ≤ β*(u ⬝ᵥ u)) (z : Λ → ℝ) :
+    (∑ l,z l • e l) ⬝ᵥ (∑ l,z l • e l) ≤ β*∑ l,z l^2 := by
+  set u := ∑ l,z l • e l
+  have h1 : u ⬝ᵥ u=∑ l,z l*(u ⬝ᵥ e l) := by
+    conv_lhs => rw [show u=∑ l,z l • e l from rfl]
+    rw [dotProduct_sum]
+    exact sum_congr rfl fun l _ => by rw [dotProduct_smul,smul_eq_mul]
+  have h2 := Finset.sum_mul_sq_le_sq_mul_sq univ z fun l => u ⬝ᵥ e l
+  rw [← h1] at h2
+  have hu : 0 ≤ u ⬝ᵥ u := by simpa [dotProduct,sq] using Finset.sum_nonneg fun x (_ : x ∈ univ) => sq_nonneg (u x)
+  have hz : 0 ≤ ∑ l,z l^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have h3 : (u ⬝ᵥ u)^2 ≤ (∑ l,z l^2)*(β*(u ⬝ᵥ u)) := h2.trans (mul_le_mul_of_nonneg_left (hb u) hz)
+  rcases hu.lt_or_eq with h | h
+  · nlinarith
+  · rw [← h]; positivity
+
+theorem fibre_colMat (d : J) (v : J → ℝ) (r : Fin j) (K : Ten J j) (ρ : {i // i ≠ r} → J) (x : J) :
+    fibre r (legOp (colMat d v) r K) ρ x=v x*fibre r K ρ d := by
+  rw [fibre_legOp]
+  simp [colMat]
+
+/-- **Inserting one column** costs its length: `‖(ve_dᵀ)_rK‖²≤|v|²‖K‖²`. -/
+theorem norm_insert_le (d : J) (v : J → ℝ) (r : Fin j) (K : Ten J j) :
+    ‖legOp (colMat d v) r K‖^2 ≤ (v ⬝ᵥ v)*‖K‖^2 := by
+  rw [norm_sq_fibre r,norm_sq_fibre r K,mul_sum]
+  refine sum_le_sum fun ρ _ => ?_
+  simp only [fibre_colMat,mul_pow,← sum_mul]
+  calc (∑ x,v x^2)*fibre r K ρ d^2 ≤ (v ⬝ᵥ v)*fibre r K ρ d^2 := by simp [dotProduct,sq]
+    _ ≤ (v ⬝ᵥ v)*∑ x,fibre r K ρ x^2 := mul_le_mul_of_nonneg_left
+        (single_le_sum (f:=fun x => fibre r K ρ x^2) (fun _ _ => sq_nonneg _) (mem_univ d))
+        (by simpa [dotProduct,sq] using sum_nonneg fun x (_ : x ∈ univ) => sq_nonneg (v x))
+
+/-- **Synthesis at one slot**: inserting a Bessel family of columns at slot `r`
+and summing over the site is bounded. -/
+theorem synth_insert {Λ : Type*} [Fintype Λ] (d : J) (e : Λ → J → ℝ) {β : ℝ} (hβ : 0 ≤ β)
+    (hb : ∀ u : J → ℝ,∑ l,(u ⬝ᵥ e l)^2 ≤ β*(u ⬝ᵥ u)) (r : Fin j) (w : Λ → Ten J j) :
+    ‖∑ l,legOp (colMat d (e l)) r (w l)‖^2 ≤ β*∑ l,‖w l‖^2 := by
+  rw [norm_sq_fibre r]
+  have hf : ∀ ρ x,fibre r (∑ l,legOp (colMat d (e l)) r (w l)) ρ x=(∑ l,fibre r (w l) ρ d • e l) x := by
+    intro ρ x
+    simp only [fibre,WithLp.ofLp_sum,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+    refine sum_congr rfl fun l _ => ?_
+    have := fibre_colMat d (e l) r (w l) ρ x
+    simp only [fibre] at this
+    rw [this]; ring
+  simp only [hf]
+  calc ∑ ρ,∑ x,(∑ l,fibre r (w l) ρ d • e l) x^2
+        = ∑ ρ,(∑ l,fibre r (w l) ρ d • e l) ⬝ᵥ (∑ l,fibre r (w l) ρ d • e l) := by simp [dotProduct,sq]
+    _ ≤ ∑ ρ,β*∑ l,fibre r (w l) ρ d^2 := sum_le_sum fun ρ _ => synth_dot e hβ hb _
+    _ = β*∑ l,∑ ρ,fibre r (w l) ρ d^2 := by rw [← mul_sum,sum_comm]
+    _ ≤ β*∑ l,‖w l‖^2 := by
+        refine mul_le_mul_of_nonneg_left (sum_le_sum fun l _ => ?_) hβ
+        rw [norm_sq_fibre r]
+        exact sum_le_sum fun ρ _ => single_le_sum (f:=fun x => fibre r (w l) ρ x^2) (fun _ _ => sq_nonneg _) (mem_univ d)
+
+/-! ### Assembling `D_IU(t)^{⊗3}E_J` as `g_i=∑_lk_{il}S_l(A_iw_l)` -/
+
+theorem read3_add {ι : Type*} (c : Fin 3 → ι → J → ℝ) (K K' : Ten J j) (p : ι × (Rest s → J)) :
+    read3 s hs c (K+K') p=read3 s hs c K p+read3 s hs c K' p := by
+  simp [read3,mul_add,sum_add_distrib]
+
+theorem read3_smulK {ι : Type*} (c : Fin 3 → ι → J → ℝ) (a : ℝ) (K : Ten J j) (p : ι × (Rest s → J)) :
+    read3 s hs c (a • K) p=a*read3 s hs c K p := by
+  simp [read3,mul_sum]; exact sum_congr rfl fun _ _ => by ring
+
+theorem read3_sum {ι Λ : Type*} [Fintype Λ] (c : Fin 3 → ι → J → ℝ) (K : Λ → Ten J j) (p : ι × (Rest s → J)) :
+    read3 s hs c (∑ l,K l) p=∑ l,read3 s hs c (K l) p := by
+  classical
+  induction (univ : Finset Λ) using Finset.induction_on with
+  | empty => simp [read3]
+  | insert a S ha ih => rw [sum_insert ha,sum_insert ha,read3_add,ih]
+
+/-- `qRead` is determined by the reading. -/
+theorem qRead_eq_of_read3 {ι : Type*} (d : J) (c c' : Fin 3 → ι → J → ℝ) (i : ι) (K K' : Ten J j)
+    (h : ∀ ρ,read3 s hs c K (i,ρ)=read3 s hs c' K' (i,ρ)) : qRead s d c i K=qRead s d c' i K' := by
+  ext a
+  obtain ⟨z,ρ⟩ := splitE s hs a
+  have ha : a=(splitE s hs).symm ((splitE s hs) a) := ((splitE s hs).symm_apply_apply a).symm
+  rw [ha]
+  obtain ⟨z',ρ'⟩ := (splitE s hs) a
+  rw [qRead_apply s hs,qRead_apply s hs,h]
+
+/-- **Assembly**: if the reading of `X` at `(i,ρ)` is `∑_lk_{il}` times the
+reading with columns `c'` of `S_lw_l`, and the `S_l` act on the remaining
+legs, then `‖D_IX‖²=∑_i‖∑_lk_{il}S_l(A_iw_l)‖²` with `A_i` the reading
+`c'` put back on the slots. -/
+theorem read3_assemble {ι Λ : Type*} [Fintype ι] [Fintype Λ] (d : J) (c c' : Fin 3 → ι → J → ℝ)
+    (X : Ten J j) (k : ι → Λ → ℝ) (S : Λ → Ten J j →L[ℝ] Ten J j) (w : Λ → Ten J j)
+    (hS : ∀ l i K,qRead s d c' i (S l K)=S l (qRead s d c' i K))
+    (h : ∀ i ρ,read3 s hs c X (i,ρ)=∑ l,k i l*read3 s hs c' (S l (w l)) (i,ρ)) :
+    ∑ q : ι × (Rest s → J),read3 s hs c X q^2=∑ i,‖∑ l,k i l • S l (qRead s d c' i (w l))‖^2 := by
+  rw [Fintype.sum_prod_type]
+  refine sum_congr rfl fun i _ => ?_
+  rw [← norm_qRead s hs d c i]
+  congr 2
+  have e : qRead s d c i X=qRead s d c' i (∑ l,k i l • S l (w l)) := by
+    refine qRead_eq_of_read3 s hs d c c' i _ _ fun ρ => ?_
+    rw [h,read3_sum]
+    exact sum_congr rfl fun l _ => (read3_smulK s hs _ _ _ _).symm
+  rw [e,map_sum]
+  exact sum_congr rfl fun l _ => by rw [map_smul,hS]
+
+/-- Insertion at a marked slot, without propagation (`F=1`). -/
+theorem read3_insert {ι : Type*} (c : Fin 3 → ι → J → ℝ) (d : J) (v : J → ℝ) (k : Fin 3) (G : Ten J j)
+    (i : ι) (ρ : Rest s → J) :
+    read3 s hs c (legOp (colMat d v) (s k) G) (i,ρ)=
+      (v ⬝ᵥ c k i)*read3 s hs (setCol c k fun _ => Pi.single d 1) G (i,ρ) := by
+  have h := read3_overlap s hs c 1 d v k G i ρ
+  rw [legOp_one,ContinuousLinearMap.one_apply,Matrix.transpose_one,Matrix.one_mulVec] at h
+  exact h
+
+/-- Reading columns that do not depend on the slot replaced. -/
+theorem setCol_setCol_ne {ι : Type*} (c : Fin 3 → ι → J → ℝ) {k k' : Fin 3} (h : k ≠ k') (a b : ι → J → ℝ) :
+    setCol (setCol c k a) k' b k=a := by simp [setCol,h]
+
 end SlabHeat3D.Tensor

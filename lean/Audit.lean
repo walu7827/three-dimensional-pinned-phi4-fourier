@@ -11333,3 +11333,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.read3_vI
 #print axioms SlabHeat3D.Tensor.read3_overlap
 #print axioms SlabHeat3D.Tensor.read3_bessel
+#print axioms SlabHeat3D.Tensor.gr_read_two_a
+#print axioms SlabHeat3D.Tensor.gr_read_two_b
+#print axioms SlabHeat3D.Tensor.gr_read_two_c
+#print axioms SlabHeat3D.Tensor.gr_read_two_d
+#print axioms SlabHeat3D.Tensor.gr_read_two_e
