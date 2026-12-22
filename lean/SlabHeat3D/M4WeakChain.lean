@@ -41,20 +41,23 @@ theorem eps_sq_le {L : ℝ} (hn : 0<n) (hε' : ε ≤ L/Real.sqrt n) (hε : 0 �
   rwa [mul_pow,Real.sq_sqrt (by positivity)] at this
 
 /-- **The iteration of le:gr-weak on the slab.** The coefficients `x_k` of
-`y` (degree `2k+2`) are symmetric with `O x_k=Π_{k+1}y`, the Gibbs estimates hold
-at every degree with constants at most `r̄`, and the coefficients and
-`Π_k𝒦y` have norm at most `X`. -/
+`y` (degree `2k+2`) are symmetric with `O x_k=Π_{k+1}y`; at degree `i` the Gibbs
+estimates hold with constant at most `r̄_i`, and the coefficient `x_k` and
+`Π_k𝒦y` have norm at most `X_k` (the inverse Gram constant); `r̄`, `X` are
+monotone, and `E_i` is taken with `r̄_{i+1}`, `X_{i+2}`. -/
 theorem slab_weak_chain {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1)))
     (x : (k : ℕ) → SlotArray J (2*k+2)) (hx : ∀ k,SlotSymmetric (x k))
     (ex : ∀ k (hk : k ≤ m),(O U (x k)).val=((GR m ⟨k+1,by omega⟩ y : PS (2*(m+1))) : H))
-    {rb : ℝ} (hDg : ∀ i : ℕ,∃ (r : ℝ) (O₁ : symmetricTensors J (2*(i+1)+1+1) →ₗ[ℂ] (Phase n M → ℂ)) (E : _)
-      (Q : _),DiagonalGradeEstimate U ν 1 ε r O₁ E Q ∧ 0 ≤ r ∧ r ≤ rb)
+    {rb : ℕ → ℝ} (hrbm : Monotone rb) (hDg : ∀ i : ℕ,∃ (r : ℝ)
+      (O₁ : symmetricTensors J (2*(i+1)+1+1) →ₗ[ℂ] (Phase n M → ℂ)) (E : _)
+      (Q : _),DiagonalGradeEstimate U ν 1 ε r O₁ E Q ∧ 0 ≤ r ∧ r ≤ rb i)
     (hεN : ∀ i,i ≤ i0+HH → 6*(ε/ν^4)*(pairs (2*(i+1)+2)).card ≤ 1)
     {C : ℝ} (hc : 0<C) (decay : ∀ u ∈ Set.Icc (0:ℝ) n,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
-    (hn : 0<n) {L X A0 : ℝ} (hX : 0 ≤ X) (hL : 0 ≤ L) (hε' : ε ≤ L/Real.sqrt n) (hA0 : 0 ≤ A0)
-    (hEA : ∀ h' < HH,weakE ν C L rb X (i0+h')*(2+L) ≤ Real.exp (A0*(11/10)^h'/2))
-    (hnorm : ∀ k ≤ m,‖(WithLp.toLp 2 (x k) : Ten J (2*k+2))‖ ≤ X)
-    (hK : ∀ k (hk : k ≤ m),‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X) :
+    (hn : 0<n) {X : ℕ → ℝ} (hXm : Monotone X) (hX : ∀ k,0 ≤ X k) {L A0 : ℝ} (hL : 0 ≤ L)
+    (hε' : ε ≤ L/Real.sqrt n) (hA0 : 0 ≤ A0)
+    (hEA : ∀ h' < HH,weakE ν C L (rb (i0+h'+1)) (X (i0+h'+2)) (i0+h')*(2+L) ≤ Real.exp (A0*(11/10)^h'/2))
+    (hnorm : ∀ k ≤ m,‖(WithLp.toLp 2 (x k) : Ten J (2*k+2))‖ ≤ X k)
+    (hK : ∀ k (hk : k ≤ m),‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X k) :
     dRead U (WithLp.toLp 2 (x (i0+1)) : Ten J (2*(i0+1)+2)) ≤
       HH*((Real.sqrt n)⁻¹*Real.exp (2*A0))+Real.exp (5*A0-5*(A0*(11/10)^HH))*
         dRead U (WithLp.toLp 2 (x (i0+HH+1)) : Ten J (2*(i0+HH+1)+2)) := by
@@ -74,10 +77,13 @@ theorem slab_weak_chain {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1))
   obtain ⟨r₂,O₂,E₂,Q₂,hD₂,hr₂,hrb₂⟩ := hDg (i0+h'+1)
   have dec : ∀ u ∈ Set.Icc (0:ℝ) hstep,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)) :=
     fun u hu => decay u ⟨hu.1,hu.2.trans hle⟩
-  have hd := slab_weak_d hν hε hs (i:=i0+h') hc hpos dec hn m (by omega) y hr hr₂ hrb hrb₂ hD hD₂
-    (hεN _ (by omega)) (hx _) (ex _ (by omega)) (hx _) (ex _ (by omega)) (hx _) (ex _ (by omega)) hX hεn hle
-    (hnorm _ (by omega)) (hnorm _ (by omega)) (hnorm _ (by omega)) (hK _ (by omega))
-  exact weak_step_absorb hnr hA (weakE_nonneg hν hc hX (hr.trans hrb) _) hL hε hε'
+  have hrb' : r ≤ rb (i0+h'+1) := hrb.trans (hrbm (Nat.le_succ _))
+  have Xm : ∀ k ≤ i0+h'+2,‖(WithLp.toLp 2 (x k) : Ten J (2*k+2))‖ ≤ X (i0+h'+2) :=
+    fun k hk => (hnorm k (by omega)).trans (hXm hk)
+  have hd := slab_weak_d hν hε hs (i:=i0+h') hc hpos dec hn m (by omega) y hr hr₂ hrb' hrb₂ hD hD₂
+    (hεN _ (by omega)) (hx _) (ex _ (by omega)) (hx _) (ex _ (by omega)) (hx _) (ex _ (by omega)) (hX _) hεn hle
+    (Xm _ (by omega)) (Xm _ (by omega)) (Xm _ (by omega)) ((hK _ (by omega)).trans (hXm (by omega)))
+  exact weak_step_absorb hnr hA (weakE_nonneg hν hc (hX _) (hr₂.trans hrb₂) _) hL hε hε'
     (dRead_nonneg _ _) (hEA h' hh') hd
 
 end

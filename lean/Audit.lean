@@ -11378,3 +11378,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_weak_E
 #print axioms SlabHeat3D.slab_weak_d
 #print axioms SlabHeat3D.slab_weak_chain
+#print axioms SlabHeat3D.slab_weak_first

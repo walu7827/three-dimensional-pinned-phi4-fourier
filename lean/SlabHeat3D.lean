@@ -508,3 +508,4 @@ import SlabHeat3D.M4WeakDegree
 import SlabHeat3D.M4WeakE
 import SlabHeat3D.M4WeakRead
 import SlabHeat3D.M4WeakChain
+import SlabHeat3D.M4WeakFirst
