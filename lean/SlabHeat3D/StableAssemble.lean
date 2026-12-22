@@ -14,7 +14,7 @@ normalized coefficient `ŷ=y/‖y‖` has `‖y‖≥1/‖Φ‖`, so `K_e^*Φŷ=
 (`exact_unit`). With `K=-K_0`, `B=B_0` (on symmetric coefficients
 `B_0^*B_0=2·faceProj`, `bStab_adjoint`) and `S=-K_0^{-1}E`, the equation
 of `stable_equation` is the equation of `stable_chain` (`exact_chain_eq`).
-`S` commutes with the transposition (`stable_window_sym`), so
+`S` commutes with the transposition (`stable_window_par`), so
 `‖B_0S‖≤√2‖bMap∘S‖`.
 -/
 
@@ -23,37 +23,6 @@ open Filter Topology Matrix Finset MeasureTheory Real
 open scoped InnerProductSpace Matrix.Norms.L2Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-
-/-! ### The window with the transposition -/
-
-/-- **`S=K_0^{-1}E` for the exact stiffness, with the transposition**: the
-data of `stable_window_exact`, the symmetries `φ(-k)=φ k`, `θ(-k)=θ k`, and
-`T S=S T` for the transposition `T` (`commute_of_inverse`). -/
-theorem stable_window_sym : ∃ ε0,0<ε0 ∧ ∃ A0 c A : ℝ,0<c ∧ ∀ (M : ℕ) [NeZero M] {ε : ℝ},0<ε → ε ≤ ε0 →
-    ∀ n : ℕ,A0 ≤ ε*((n+1:ℕ):ℝ) →
-    ∃ φ : Face M → Fin (n+1) → Fin (n+1) → ℝ,∃ θ : Face M → Fin (n+1) → ℝ,
-      (∀ k j l,∑ i,φ k j i*φ k l i=if j=l then 1 else 0) ∧ (∀ k j,θ k j ∈ Set.Icc 0 π) ∧
-      (∀ k j,Bonded.realBlock (exactStiffness n M 1 1 ε) k *ᵥ φ k j=
-        Bonded.hMode M ε k (-2*Real.cos (θ k j)) • φ k j) ∧
-      (∀ k,φ (-k)=φ k) ∧ (∀ k,θ (-k)=θ k) ∧
-      ∀ θs,0<θs → ∃ S : QSpace n M →L[ℝ] QSpace n M,
-        S.comp (kMap (energyRoot n M ε))=eMap φ θ θs ∧ S.comp (eMap φ θ θs)=S ∧
-        ContinuousLinearMap.adjoint S=-S ∧ ‖S‖ ≤ π*((n+1:ℕ):ℝ)/(c*θs) ∧
-        ‖bMap.comp S‖ ≤ 2*abs A*π*Real.sqrt ((n+1:ℕ):ℝ)/(c*θs) ∧ tMap.comp S=S.comp tMap := by
-  obtain ⟨ε0,ε00,A0,c,A,c0,hd⟩ := gap_face_data
-  refine ⟨ε0,ε00,A0,c,A,c0,fun M _ ε hε hε0 n hA => ?_⟩
-  obtain ⟨φ,θ,h,hθ,eigH,eig,gapc,up,upπ,amp,hφ,hθn⟩ := hd M hε hε0 n hA
-  refine ⟨φ,θ,h,hθ,eigH,hφ,hθn,fun θs hθs => ?_⟩
-  obtain ⟨S,hSK,hSE,hS,hn,hb⟩ := stable_window h hφ (energyRoot_symm ε) eig hθn c0 hθs
-    (fun α => Real.sqrt_nonneg _) gapc up upπ amp
-  refine ⟨S,hSK,hSE,hS,hn,hb,commute_of_inverse hSK hSE ?_ ?_ (kMap_transpose _) (eMap_transpose hφ hθn θs)
-    tMap_tMap⟩
-  · ext1 v; refine toMat_inj ?_
-    show winE φ θ θs (winE φ θ θs (toMat v))=winE φ θ θs (toMat v)
-    exact winE_idem h hφ hθn θs _
-  · ext1 v; refine toMat_inj ?_
-    show liouv (energyRoot n M ε) (winE φ θ θs (toMat v))=winE φ θ θs (liouv (energyRoot n M ε) (toMat v))
-    exact liouv_winE h hφ (energyRoot_symm ε) eig hθn θs _
 
 /-! ### `B_0` is bounded -/
 

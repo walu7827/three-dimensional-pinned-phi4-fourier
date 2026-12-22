@@ -453,3 +453,4 @@ import SlabHeat3D.StableBounds
 import SlabHeat3D.StableAssemble
 import SlabHeat3D.StableHartree
 import SlabHeat3D.StableEqual
+import SlabHeat3D.StableParity

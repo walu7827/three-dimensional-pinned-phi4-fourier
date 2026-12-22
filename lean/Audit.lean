@@ -11128,7 +11128,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.dVec_norm
 #print axioms SlabHeat3D.EulerSum.dVec_return
 #print axioms SlabHeat3D.EulerSum.phiMap_bound
-#print axioms SlabHeat3D.EulerSum.stable_window_sym
 #print axioms SlabHeat3D.EulerSum.bStab_norm
 #print axioms SlabHeat3D.EulerSum.exact_unit
 #print axioms SlabHeat3D.EulerSum.exact_chain_eq
@@ -11149,3 +11148,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.same_conj_le
 #print axioms SlabHeat3D.EulerSum.return_pair
 #print axioms SlabHeat3D.EulerSum.exact_eq
+#print axioms SlabHeat3D.EulerSum.eig_parity
+#print axioms SlabHeat3D.EulerSum.stable_window_par
+#print axioms SlabHeat3D.EulerSum.modeCoef_mirror
+#print axioms SlabHeat3D.EulerSum.windowSq_le
+#print axioms SlabHeat3D.EulerSum.eNorm_sector
+#print axioms SlabHeat3D.EulerSum.eNorm_add
+#print axioms SlabHeat3D.EulerSum.eNorm_le_hs
+#print axioms SlabHeat3D.EulerSum.chart_sub_le
+#print axioms SlabHeat3D.EulerSum.eNorm_chart
