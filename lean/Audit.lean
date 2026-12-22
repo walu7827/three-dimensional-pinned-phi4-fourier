@@ -11307,3 +11307,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.time_schur
 #print axioms SlabHeat3D.FiniteMin.dB_face
 #print axioms SlabHeat3D.FiniteMin.dir_boundary
+#print axioms SlabHeat3D.FiniteMin.dir_energy_uniform
+#print axioms SlabHeat3D.FiniteMin.dir_energy_tail
