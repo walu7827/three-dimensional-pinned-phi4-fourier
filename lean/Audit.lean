@@ -11313,3 +11313,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.leg_kernel
 #print axioms SlabHeat3D.FiniteMin.box_main
 #print axioms SlabHeat3D.FiniteMin.box_G
+#print axioms SlabHeat3D.FiniteMin.schur_two_time
+#print axioms SlabHeat3D.FiniteMin.gr_read_one
