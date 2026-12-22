@@ -433,3 +433,5 @@ import SlabHeat3D.StepRiemann
 import SlabHeat3D.ZeroRiemann
 import SlabHeat3D.ZeroGrid
 import SlabHeat3D.ZeroSample
+import SlabHeat3D.FibreComp
+import SlabHeat3D.FibreNear

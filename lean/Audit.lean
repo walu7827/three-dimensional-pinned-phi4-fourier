@@ -11030,3 +11030,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gMul_sample
 #print axioms SlabHeat3D.gKer_sample
 #print axioms SlabHeat3D.zero_fibre_compare
+#print axioms SlabHeat3D.EulerSum.bare_form_comp
+#print axioms SlabHeat3D.EulerSum.comp_explicit
+#print axioms SlabHeat3D.EulerSum.compC_zero
+#print axioms SlabHeat3D.comp_near
+#print axioms SlabHeat3D.comp_int_near
+#print axioms SlabHeat3D.zero_collision
+#print axioms SlabHeat3D.inner_fibre
