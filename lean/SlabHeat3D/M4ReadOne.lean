@@ -1,5 +1,6 @@
 import SlabHeat3D.M4Stationary
 import SlabHeat3D.M4Schur
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # M4: le:gr-read (i), abstract form
@@ -290,5 +291,59 @@ theorem gr_read_one (A : Matrix σ σ ℝ) (γ : σ → ℝ) (hA : A+Aᵀ=-2 •
   · nlinarith
   · rw [← hzero]; have : 0 ≤ R := le_trans (intervalIntegral.integral_nonneg hN fun t _ => hρ0 t) hR
     positivity
+
+/-! ### Duality, contraction and square sums from a Bessel bound -/
+
+theorem mflow_dual (A : Matrix σ σ ℝ) (t : ℝ) (v w : σ → ℝ) :
+    mflow A t v ⬝ᵥ w=v ⬝ᵥ mflow Aᵀ t w := by
+  let g := fun s => mflow A s v ⬝ᵥ mflow Aᵀ (t-s) w
+  have hd : ∀ s,HasDerivAt g 0 s := by
+    intro s
+    have st : HasDerivAt (fun r : ℝ => t-r) (-1) s := by simpa using (hasDerivAt_id' s).const_sub t
+    have hY := (mflow_deriv Aᵀ w (t-s)).scomp s st
+    have a (x : σ) : HasDerivAt (fun r => mflow A r v x) ((A *ᵥ mflow A s v) x) s :=
+      (ContinuousLinearMap.proj (R:=ℝ) (φ:=fun _ : σ => ℝ) x).hasFDerivAt.comp_hasDerivAt s (mflow_deriv A v s)
+    have b (x : σ) : HasDerivAt (fun r => mflow Aᵀ (t-r) w x) (-((Aᵀ *ᵥ mflow Aᵀ (t-s) w) x)) s := by
+      simpa [Function.comp_def] using
+        (ContinuousLinearMap.proj (R:=ℝ) (φ:=fun _ : σ => ℝ) x).hasFDerivAt.comp_hasDerivAt s hY
+    have H := HasDerivAt.fun_sum (u:=Finset.univ) (fun x _ => (a x).mul (b x))
+    convert H using 1
+    simp only [mul_neg]
+    change 0=∑ x,((A *ᵥ mflow A s v) x*mflow Aᵀ (t-s) w x+-(mflow A s v x*(Aᵀ *ᵥ mflow Aᵀ (t-s) w) x))
+    rw [Finset.sum_add_distrib,Finset.sum_neg_distrib]
+    change 0=(A *ᵥ mflow A s v) ⬝ᵥ mflow Aᵀ (t-s) w+-(mflow A s v ⬝ᵥ (Aᵀ *ᵥ mflow Aᵀ (t-s) w))
+    rw [dotProduct_mulVec,vecMul_transpose,dotProduct_comm (A *ᵥ _)]; ring
+  have e := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
+  simpa [g,mflow_zero] using e
+
+theorem mflow_contract (A : Matrix σ σ ℝ) (γ : σ → ℝ) (hA : A+Aᵀ=-2 • diagonal γ) (hγ : ∀ x,0 ≤ γ x)
+    {t : ℝ} (ht : 0 ≤ t) (c : σ → ℝ) : mflow A t c ⬝ᵥ mflow A t c ≤ c ⬝ᵥ c := by
+  have h := flow_dissipation A γ hA c c t
+  have : 0 ≤ ∫ s in (0)..t,noiseForm γ (mflow A s c) (mflow A s c) :=
+    intervalIntegral.integral_nonneg ht fun s _ => Finset.sum_nonneg fun x _ => by
+      rw [mul_assoc]; exact mul_nonneg (hγ x) (mul_self_nonneg _)
+  linarith
+
+theorem transpose_dissipative (A : Matrix σ σ ℝ) (γ : σ → ℝ) (hA : A+Aᵀ=-2 • diagonal γ) :
+    Aᵀ+Aᵀᵀ=-2 • diagonal γ := by rw [transpose_transpose,add_comm,hA]
+
+/-- **Square sums from a Bessel bound.** -/
+theorem stat_sq_bessel (A : Matrix σ σ ℝ) (γ : σ → ℝ) (hA : A+Aᵀ=-2 • diagonal γ) (hγ : ∀ x,0 ≤ γ x)
+    (c : ι → σ → ℝ) {b L : ℝ} (hb0 : 0 ≤ b) (hb : ∀ v,∑ i,(v ⬝ᵥ c i)^2 ≤ b*(v ⬝ᵥ v))
+    (hL : ∀ i,c i ⬝ᵥ c i ≤ L) (u t : ℝ) :
+    (∀ i,∑ i',stat A (c i) (c i') u t^2 ≤ b*L) ∧ ∀ i',∑ i,stat A (c i) (c i') u t^2 ≤ b*L := by
+  have hX : ∀ τ,0 ≤ τ → ∀ i,∑ i',(mflow A τ (c i) ⬝ᵥ c i')^2 ≤ b*L := fun τ hτ i =>
+    (hb _).trans (mul_le_mul_of_nonneg_left ((mflow_contract A γ hA hγ hτ _).trans (hL i)) hb0)
+  have hY : ∀ τ,0 ≤ τ → ∀ i,∑ i',(mflow A τ (c i') ⬝ᵥ c i)^2 ≤ b*L := by
+    intro τ hτ i
+    simp_rw [mflow_dual,dotProduct_comm (c _)]
+    exact (hb _).trans (mul_le_mul_of_nonneg_left
+      ((mflow_contract Aᵀ γ (transpose_dissipative A γ hA) hγ hτ _).trans (hL i)) hb0)
+  unfold stat
+  by_cases h : t ≤ u
+  · simp only [if_pos h]
+    exact ⟨fun i => hX _ (sub_nonneg.2 h) i,fun i' => hY _ (sub_nonneg.2 h) i'⟩
+  · simp only [if_neg h]
+    exact ⟨fun i => hY _ (sub_nonneg.2 (le_of_not_ge h)) i,fun i' => hX _ (sub_nonneg.2 (le_of_not_ge h)) i'⟩
 
 end SlabHeat3D.FiniteMin
