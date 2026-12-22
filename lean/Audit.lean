@@ -11317,3 +11317,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.gr_read_one
 #print axioms SlabHeat3D.FiniteMin.stat_sq_bessel
 #print axioms SlabHeat3D.slab_gr_read_one
+#print axioms SlabHeat3D.slab_gr_read_one_adj

@@ -223,6 +223,41 @@ theorem slab_gr_read_one {C N : ℝ} (hc : 0<C) (hN : 0 ≤ N)
     (fun k i => offCol U (p k) (τ k) i) f hρc hρ0 hR
     (mul_nonneg (physRowConst_nonneg ν) (physRowConst_nonneg ν)) hρ hsq
 
+/-- **le:gr-read (i) on the slab, adjoint propagation** ("the adjoint follows
+by reversing the momenta"): the same bound for `U(t)^*=e^{tC}`, whose readings
+propagate the columns by `e^{tCᵀ}`. -/
+theorem slab_gr_read_one_adj {C N : ℝ} (hc : 0<C) (hN : 0 ≤ N)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) N,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (p : Fin 3 → Bool) (τ : Fin 3 → I → Option I) (hτ : ∀ k,OptInj (τ k)) (f : (Fin 3 → J) → ℝ) :
+    ∫ t in (0)..N,∑ i,(∑ x,(∏ k,mflow (energyDriftMatrix U)ᵀ t (offCol U (p k) (τ k) i) (x k))*f x)^2 ≤
+      2*(physRowConst ν*physRowConst ν)*(13*EulerSum.mixedCost44 ν C)*∑ x,f x^2 := by
+  set K := EulerSum.mixedCost44 ν C
+  have hK : 0 ≤ K := (EulerSum.mixed_cost_pos hc).le
+  set ρ : ℝ → ℝ := fun r => K*(1+|r|)^(-((14:ℝ)/13))
+  have hρc : Continuous ρ := continuous_const.mul
+    ((continuous_const.add continuous_abs).rpow_const fun r => Or.inl (by have := abs_nonneg r; linarith : (0:ℝ) < 1+|r|).ne')
+  have hρ0 : ∀ r,0 ≤ ρ r := fun r => mul_nonneg hK (Real.rpow_nonneg (by positivity) _)
+  have hR : ∫ t in (0)..N,ρ t ≤ 13*K := by
+    rw [intervalIntegral.integral_const_mul]
+    nlinarith [markDecay_integral_le hN]
+  have hAT := transpose_dissipative _ _ (slab_drift_dissipative (n:=n) (M:=M) hν hε hs)
+  have hρ : ∀ u ∈ Set.Icc 0 N,∀ t ∈ Set.Icc 0 N,∀ i i',
+      |stat (energyDriftMatrix U)ᵀ (offCol U (p 0) (τ 0) i) (offCol U (p 0) (τ 0) i') u t| ≤ ρ |u-t| := by
+    intro u hu t ht i i'
+    rw [stat_transpose]
+    refine (offCol_stat_le hν hε hs hc decay (p 0) (τ 0) hu ht i' i).trans_eq ?_
+    simp only [ρ,K,markDecay,abs_abs]
+  have hsq : ∀ k : Fin 3,k ≠ 0 → ∀ u ∈ Set.Icc 0 N,∀ t ∈ Set.Icc 0 N,
+      (∀ i,∑ i',stat (energyDriftMatrix U)ᵀ (offCol U (p k) (τ k) i) (offCol U (p k) (τ k) i') u t^2 ≤
+        physRowConst ν*physRowConst ν) ∧
+      ∀ i',∑ i,stat (energyDriftMatrix U)ᵀ (offCol U (p k) (τ k) i) (offCol U (p k) (τ k) i') u t^2 ≤
+        physRowConst ν*physRowConst ν := fun k _ u _ t _ =>
+    stat_sq_bessel _ _ hAT slab_gamma_nonneg _ (physRowConst_nonneg ν)
+      (offCol_bessel hν hε hs (p k) (τ k) (hτ k)) (offCol_length hν hε hs (p k) (τ k)) u t
+  exact gr_read_one _ _ hAT slab_gamma_nonneg hN
+    (fun k i => offCol U (p k) (τ k) i) f hρc hρ0 hR
+    (mul_nonneg (physRowConst_nonneg ν) (physRowConst_nonneg ν)) hρ hsq
+
 end
 
 end SlabHeat3D

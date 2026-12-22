@@ -346,4 +346,12 @@ theorem stat_sq_bessel (A : Matrix σ σ ℝ) (γ : σ → ℝ) (hA : A+Aᵀ=-2 
   · simp only [if_neg h]
     exact ⟨fun i => hY _ (sub_nonneg.2 (le_of_not_ge h)) i,fun i' => hX _ (sub_nonneg.2 (le_of_not_ge h)) i'⟩
 
+/-- The stationary entry of the adjoint propagation swaps the two columns. -/
+theorem stat_transpose (A : Matrix σ σ ℝ) (c c' : σ → ℝ) (u t : ℝ) :
+    stat Aᵀ c c' u t=stat A c' c u t := by
+  unfold stat
+  have e : ∀ τ (v w : σ → ℝ),mflow Aᵀ τ v ⬝ᵥ w=mflow A τ w ⬝ᵥ v := fun τ v w => by
+    rw [dotProduct_comm,← transpose_transpose A,← mflow_dual,transpose_transpose]
+  split_ifs <;> rw [e]
+
 end SlabHeat3D.FiniteMin
