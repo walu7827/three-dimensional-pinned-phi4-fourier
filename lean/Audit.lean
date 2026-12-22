@@ -11257,3 +11257,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.level_telescope
 #print axioms SlabHeat3D.FiniteMin.level_sum
 #print axioms SlabHeat3D.FiniteMin.level_sum_bound
+#print axioms SlabHeat3D.FiniteMin.unroll
+#print axioms SlabHeat3D.FiniteMin.geom_partial
+#print axioms SlabHeat3D.FiniteMin.weak_iter
