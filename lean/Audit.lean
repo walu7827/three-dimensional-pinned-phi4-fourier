@@ -11069,3 +11069,16 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.comp_int_le
 #print axioms SlabHeat3D.EulerSum.fibre_output
 #print axioms SlabHeat3D.EulerSum.return_output
+#print axioms SlabHeat3D.EulerSum.spectral_sa
+#print axioms SlabHeat3D.EulerSum.poly_sa
+#print axioms SlabHeat3D.EulerSum.cfc_eigen
+#print axioms SlabHeat3D.EulerSum.bare_perp_char
+#print axioms SlabHeat3D.EulerSum.perp_match
+#print axioms SlabHeat3D.EulerSum.exact_open_norm
+#print axioms SlabHeat3D.EulerSum.poly_lip
+#print axioms SlabHeat3D.EulerSum.exact_hartree_fun
+#print axioms SlabHeat3D.EulerSum.band_fun_approx
+#print axioms SlabHeat3D.EulerSum.band_transfer
+#print axioms SlabHeat3D.EulerSum.opp_conj
+#print axioms SlabHeat3D.EulerSum.fib_band
+#print axioms SlabHeat3D.EulerSum.inner_band_replace
