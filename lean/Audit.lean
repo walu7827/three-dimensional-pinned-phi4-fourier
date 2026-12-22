@@ -11054,3 +11054,13 @@ import SlabHeat3D
 #print axioms SlabHeat3D.null_coef_bound
 #print axioms SlabHeat3D.inv_step_close
 #print axioms SlabHeat3D.null_grid
+#print axioms SlabHeat3D.EulerSum.ret_out_hs
+#print axioms SlabHeat3D.EulerSum.bare_form_le
+#print axioms SlabHeat3D.EulerSum.fib_off
+#print axioms SlabHeat3D.EulerSum.fib_energy
+#print axioms SlabHeat3D.EulerSum.fib_mismatch
+#print axioms SlabHeat3D.EulerSum.bare_int_fibres
+#print axioms SlabHeat3D.EulerSum.return_lower
+#print axioms SlabHeat3D.EulerSum.return_nonneg
+#print axioms SlabHeat3D.EulerSum.split_bounds
+#print axioms SlabHeat3D.EulerSum.return_mass

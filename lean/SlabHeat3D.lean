@@ -437,3 +437,4 @@ import SlabHeat3D.FibreComp
 import SlabHeat3D.FibreNear
 import SlabHeat3D.FibreOuter
 import SlabHeat3D.FibreSum
+import SlabHeat3D.FibreLink

@@ -49,7 +49,7 @@ theorem fibre_sum (hν : 0<ν) (hm : Tendsto m atTop atTop) {δ lam : ℝ}
     (hδ : ∀ F : Lp ℂ 2 waveLaw,δ*‖F-(collisionNull ν hν).starProjection F‖^2 ≤
       RCLike.re ⟪bareCollisionOperator ν hν F,F⟫_ℂ)
     (hlam : ∀ x,lam ≤ EulerSum.loss208 ν x) {ε : ℝ} (hε : 0<ε) {η₁ : ℝ} (hη₁ : 0<η₁) :
-    ∃ H ≥ (0:ℝ),∃ η ∈ Ioc 0 η₁,∃ C ≥ (0:ℝ),∀ᶠ n in atTop,∀ f : SlabGrid n (m n) → SlabGrid n (m n) → ℂ,
+    ∃ H₀ ≥ (0:ℝ),∀ H ≥ H₀,∃ η ∈ Ioc 0 η₁,∃ C ≥ (0:ℝ),∀ᶠ n in atTop,∀ f : SlabGrid n (m n) → SlabGrid n (m n) → ℂ,
       (∀ p : SlabGrid n (m n),p.2 ≠ 0 → f p=fun _ => 0) →
       4*(slabVolume n (m n))⁻¹*(
         (∑ p ∈ univ.filter (fun p : SlabGrid n (m n) => ‖EulerSum.wpt p‖<η),
@@ -63,12 +63,12 @@ theorem fibre_sum (hν : 0<ν) (hm : Tendsto m atTop atTop) {δ lam : ℝ}
       ∑ p,(∫ t in (0:ℝ)..H,EulerSum.compC ν t p (f p) (f p)).re := by
   obtain ⟨H₁,H10,hin⟩ := inner_fibre hν hm hε
   obtain ⟨H₂,H20,hout⟩ := outer_fibre hν hm hlam hε
-  set H := max H₁ H₂
-  obtain ⟨η₀,η00,hη₀⟩ := hin H (le_max_left _ _)
+  refine ⟨max H₁ H₂,H10.trans (le_max_left _ _),fun H hH => ?_⟩
+  obtain ⟨η₀,η00,hη₀⟩ := hin H ((le_max_left _ _).trans hH)
   set η := min η₀ η₁
   have η0 : 0<η := lt_min η00 hη₁
-  obtain ⟨C,hC⟩ := hout H (le_max_right _ _) η η0
-  refine ⟨H,H10.trans (le_max_left _ _),η,⟨η0,min_le_right _ _⟩,max C 0,le_max_right _ _,?_⟩
+  obtain ⟨C,hC⟩ := hout H ((le_max_right _ _).trans hH) η η0
+  refine ⟨η,⟨η0,min_le_right _ _⟩,max C 0,le_max_right _ _,?_⟩
   filter_upwards [hη₀,hC] with n hi ho f hf
   set A := 4*(slabVolume n (m n))⁻¹
   have A0 : 0 ≤ A := by have := slab_volume_pos (n:=n) (M:=m n); positivity
