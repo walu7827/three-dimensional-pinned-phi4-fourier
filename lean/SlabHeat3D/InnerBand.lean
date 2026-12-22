@@ -1,5 +1,6 @@
 import SlabHeat3D.FibreOutput
 import SlabHeat3D.StSymbolInverse
+import SlabHeat3D.Bonded.StSpecH
 import Mathlib.LinearAlgebra.Lagrange
 
 /-! # M3, Lemma le:inner-band
@@ -647,6 +648,144 @@ theorem inner_band_replace {ν b : ℝ} (hν : 0<ν) (hb : 0<b) {ψ : ℝ → �
   rw [e4]
   have h0 := hsN_nonneg (X2*oppPart Y*X2ᵀ)
   nlinarith
+
+
+/-! ### The spectral step: `ψ(H-a_⊥)` vanishes off the angle window
+
+Paper: "By the spectral description of `H` its eigenvalues are
+`a_⊥-2cosθ_j+O(ε)`, so for `θ_*` small the product of the two multipliers
+acts within the range of `E` on opposite polarizations." With `ν=1` the
+mode block of `a_⊥` is `modeA k=7-2Real.cos k₂-2Real.cos k₃`; on the eigenvector
+`ψ_j⊗χ_k` of `H` with eigenvalue `h_k(-2cosθ_j)` the multiplier acts by
+`ψ(h_k(-2cosθ_j)-modeA k)`, and this vanishes when `θ_j` lies outside
+`[θ_*,π-θ_*]`. -/
+
+section window
+variable {n M : ℕ} [NeZero M]
+
+/-- The open-slab mode vector `φ⊗χ_k`. -/
+def modeVec (φ : Fin (n+1) → ℝ) (k : Face M) : Site n M → ℂ := fun s => (φ s.1:ℂ)*modeChar k s.2
+
+theorem mode_act {A : Matrix (Site n M) (Site n M) ℝ} (hA : TranslInv A)
+    (hi : ∀ i j,A (Bonded.transInv i) (Bonded.transInv j)=A i j) (φ : Fin (n+1) → ℝ) (k : Face M) :
+    complexStiffness A *ᵥ modeVec φ k=modeVec (Bonded.realBlock A k *ᵥ φ) k := by
+  funext s
+  obtain ⟨l,x⟩ := s
+  have h := block_action hA k (fun j => (φ j:ℂ)) l x
+  simp only [mulVec,dotProduct,complexStiffness,map_apply,Complex.ofRealHom_eq_coe,modeVec] at h ⊢
+  rw [h]; congr 1
+  push_cast
+  refine sum_congr rfl fun j _ => ?_
+  simp only [Bonded.realBlock]
+  rw [Bonded.modeBlock_real hi]
+
+theorem perp_mode (φ : Fin (n+1) → ℝ) (k : Face M) :
+    complexStiffness (perpOp 1 n M) *ᵥ modeVec φ k=(modeA k:ℂ) • modeVec φ k := by
+  funext s
+  obtain ⟨l,x⟩ := s
+  rw [perp_stencil]
+  have e1 := modeChar_e1 k
+  have e2 := modeChar_e2 k
+  simp only [cycleAction,yUnit,zUnit,modeVec,Pi.smul_apply,smul_eq_mul,Prod.fst_add,Prod.snd_add,
+    add_zero,sub_eq_add_neg,Prod.fst_neg,Prod.snd_neg,neg_zero,
+    modeChar_add,modeA,transEig]
+  push_cast at e1 e2 ⊢
+  linear_combination (-((φ l:ℂ)*modeChar k x))*e1+(-((φ l:ℂ)*modeChar k x))*e2
+
+theorem cfc_symm {A : Matrix (Site n M) (Site n M) ℝ} (f : ℝ → ℝ) : (cfc f A)ᵀ=cfc f A := by
+  have h : IsSelfAdjoint (cfc f A) := by cfc_tac
+  simpa only [Matrix.star_eq_conjTranspose,conjTranspose_eq_transpose_of_trivial] using h.star_eq
+
+/-- **The multiplier on the eigenvectors of `H`.** -/
+theorem exact_mode_eigen {ε : ℝ} (he : 0 ≤ ε) (f : ℝ → ℝ) {φ : Fin (n+1) → ℝ} {k : Face M} {lam : ℝ}
+    (hφ : Bonded.realBlock (exactStiffness n M 1 1 ε) k *ᵥ φ=lam • φ) :
+    complexStiffness (cfc f (exactStiffness n M 1 1 ε-perpOp 1 n M)) *ᵥ modeVec φ k=
+      (f (lam-modeA k):ℂ) • modeVec φ k := by
+  have sa : IsSelfAdjoint (exactStiffness n M 1 1 ε-perpOp 1 n M) := by
+    rw [IsSelfAdjoint,Matrix.star_eq_conjTranspose,conjTranspose_eq_transpose_of_trivial,transpose_sub,
+      exact_symm,perp_symm one_pos]
+  refine cfc_eigen sa f ?_
+  have hA := exactStiffness_translInv (n:=n) (M:=M) (ε:=ε) one_pos zero_le_one he
+  have hi := Bonded.stiffness_inv (n:=n) (M:=M) (ε:=ε) one_pos zero_le_one he
+  have cs : complexStiffness (exactStiffness n M 1 1 ε-perpOp 1 n M)=
+      complexStiffness (exactStiffness n M 1 1 ε)-complexStiffness (perpOp 1 n M) := by
+    ext i j; simp [complexStiffness]
+  rw [cs,sub_mulVec,mode_act hA hi,perp_mode,hφ]
+  funext s
+  simp only [modeVec,Pi.sub_apply,Pi.smul_apply,smul_eq_mul]
+  push_cast; ring
+
+/-- **Off the window the multiplier vanishes**: for `ψ` supported in
+`(-1,1)`, `cosθ_*≥3/4` and `ε` small, `ψ(h_k(-2cosθ)-modeA k)=0` when
+`θ<θ_*` or `θ>π-θ_*`. -/
+theorem window_zero {f : ℝ → ℝ} (hf : ∀ x,1 ≤ |x| → f x=0) {θs : ℝ} (hθπ : θs ≤ π/2)
+    (hθs : 3/4 ≤ Real.cos θs) {ε : ℝ} (he : 0 ≤ ε) (hsm : ε*n3W 1 1 ≤ 1/2) (hf2 : ε*Bonded.fSum ≤ 1/2)
+    (k : Face M) {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ π) (hw : θ<θs ∨ π-θs<θ) :
+    f (Bonded.hMode M ε k (-2*Real.cos θ)-modeA k)=0 := by
+  apply hf
+  rw [Bonded.hMode_cos ε k h0 hπ]
+  have s := Bonded.symbol_abs_le Bonded.sK_pos (Bonded.hdecK he hsm k) θ
+  have hb : |ε*symbolOf (Bonded.modeKernel M 1 1 ε k) θ| ≤ 1/2 := by
+    rw [abs_mul,abs_of_nonneg he]
+    calc ε*|symbolOf (Bonded.modeKernel M 1 1 ε k) θ| ≤ ε*Bonded.fSum :=
+          mul_le_mul_of_nonneg_left (by unfold Bonded.fSum; exact s) he
+      _ ≤ 1/2 := hf2
+  have pp := Real.pi_pos
+  rcases hw with h | h
+  · have c := Real.cos_lt_cos_of_nonneg_of_le_pi h0 (by linarith) h
+    rw [le_abs]; right
+    linarith [(abs_le.1 hb).1,(abs_le.1 hb).2]
+  · have c := Real.cos_lt_cos_of_nonneg_of_le_pi (by linarith) hπ h
+    rw [Real.cos_pi_sub] at c
+    rw [le_abs]; left
+    linarith [(abs_le.1 hb).1,(abs_le.1 hb).2]
+
+/-- Both legs: a symmetric `C` with eigenvectors `v,w` multiplies the
+coefficient of `Z` on `v⊗w` by the two eigenvalues. -/
+theorem two_leg_coef (C Z : Matrix (Site n M) (Site n M) ℝ) (hC : Cᵀ=C) {v w : Site n M → ℂ} {a c : ℂ}
+    (hv : complexStiffness C *ᵥ v=a • v) (hw : complexStiffness C *ᵥ w=c • w) :
+    v ⬝ᵥ (complexStiffness (C*Z*Cᵀ) *ᵥ w)=a*c*(v ⬝ᵥ (complexStiffness Z *ᵥ w)) := by
+  have ct : (complexStiffness C)ᵀ=complexStiffness C := by
+    ext x y; simp only [transpose_apply,complexStiffness,map_apply]; rw [← transpose_apply C x y,hC]
+  have lv : v ᵥ* complexStiffness C=a • v := by rw [← mulVec_transpose,ct,hv]
+  rw [hC,cstiff_mul,cstiff_mul,← mulVec_mulVec,← mulVec_mulVec,hw,dotProduct_mulVec,lv,mulVec_smul,
+    smul_dotProduct,dotProduct_smul,smul_eq_mul,smul_eq_mul]
+  ring
+
+/-- **Lemma le:inner-band, the spectral step.** For `ψ` supported in
+`(-1,1)`, `θ_*` small and `ε` small, the two-leg multiplier `ψ(H-a_⊥)`
+multiplies the coefficient of `Z` on a pair of eigenvectors of `H` by
+`ψ(h_k(-2cosθ)-modeA k)ψ(h_{k'}(-2cosθ')-modeA k')`, which vanishes unless
+both normal angles lie in `[θ_*,π-θ_*]`; so the result lies in the range
+of `E`. -/
+theorem band_window {ψ : ℝ → ℝ} (hψ : ∀ x,1 ≤ |x| → ψ x=0) {θs : ℝ} (hθπ : θs ≤ π/2)
+    (hθs : 3/4 ≤ Real.cos θs) :
+    ∃ e>0,∀ {ε : ℝ},0 ≤ ε → ε ≤ e → ∀ (n M : ℕ) [NeZero M] (k k' : Face M) (φ φ' : Fin (n+1) → ℝ) (θ θ' : ℝ),
+      θ ∈ Icc 0 π → θ' ∈ Icc 0 π →
+      Bonded.realBlock (exactStiffness n M 1 1 ε) k *ᵥ φ=Bonded.hMode M ε k (-2*Real.cos θ) • φ →
+      Bonded.realBlock (exactStiffness n M 1 1 ε) k' *ᵥ φ'=Bonded.hMode M ε k' (-2*Real.cos θ') • φ' →
+      ∀ Z : Matrix (Site n M) (Site n M) ℝ,
+        modeVec φ k ⬝ᵥ (complexStiffness (cfc ψ (exactStiffness n M 1 1 ε-perpOp 1 n M)*Z*
+            (cfc ψ (exactStiffness n M 1 1 ε-perpOp 1 n M))ᵀ) *ᵥ modeVec φ' k')=
+          (ψ (Bonded.hMode M ε k (-2*Real.cos θ)-modeA k):ℂ)*ψ (Bonded.hMode M ε k' (-2*Real.cos θ')-modeA k')*
+            (modeVec φ k ⬝ᵥ (complexStiffness Z *ᵥ modeVec φ' k')) ∧
+        ((θ<θs ∨ π-θs<θ) ∨ (θ'<θs ∨ π-θs<θ') →
+          modeVec φ k ⬝ᵥ (complexStiffness (cfc ψ (exactStiffness n M 1 1 ε-perpOp 1 n M)*Z*
+            (cfc ψ (exactStiffness n M 1 1 ε-perpOp 1 n M))ᵀ) *ᵥ modeVec φ' k')=0) := by
+  have w0 : 0 ≤ |n3W 1 1|+|Bonded.fSum| := by positivity
+  refine ⟨1/(2*(|n3W 1 1|+|Bonded.fSum|+1)),by positivity,fun {ε} he he1 n M _ k k' φ φ' θ θ' hθ hθ' hφ hφ' Z => ?_⟩
+  have q : ε*(|n3W 1 1|+|Bonded.fSum|+1) ≤ 1/2 := by
+    rw [le_div_iff₀ (by positivity)] at he1; nlinarith
+  have hsm : ε*n3W 1 1 ≤ 1/2 := by nlinarith [le_abs_self (n3W 1 1),abs_nonneg Bonded.fSum]
+  have hf2 : ε*Bonded.fSum ≤ 1/2 := by nlinarith [le_abs_self Bonded.fSum,abs_nonneg (n3W 1 1)]
+  have eq := two_leg_coef _ Z (cfc_symm ψ) (exact_mode_eigen he ψ hφ) (exact_mode_eigen he ψ hφ')
+  refine ⟨eq,fun h => ?_⟩
+  rw [eq]
+  rcases h with h | h
+  · rw [window_zero hψ hθπ hθs he hsm hf2 k hθ.1 hθ.2 h]; simp
+  · rw [window_zero hψ hθπ hθs he hsm hf2 k' hθ'.1 hθ'.2 h]; simp
+
+end window
 
 end
 end SlabHeat3D.EulerSum
