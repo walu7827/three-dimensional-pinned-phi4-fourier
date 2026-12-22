@@ -11008,3 +11008,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.same_small
 #print axioms SlabHeat3D.EulerSum.pol_mismatch
 #print axioms SlabHeat3D.EulerSum.pol_conj
+#print axioms SlabHeat3D.EulerSum.hs_kernel
+#print axioms SlabHeat3D.EulerSum.mult_fourier
+#print axioms SlabHeat3D.EulerSum.cross_fourier
+#print axioms SlabHeat3D.EulerSum.bare_form_fourier
