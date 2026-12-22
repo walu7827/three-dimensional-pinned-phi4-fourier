@@ -11298,3 +11298,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.cSum_energy
 #print axioms SlabHeat3D.Tensor.cSum_dissipation
 #print axioms SlabHeat3D.slab_gr_layer_first
+#print axioms SlabHeat3D.FiniteMin.weak_step_absorb
+#print axioms SlabHeat3D.FiniteMin.weak_steps_le
+#print axioms SlabHeat3D.FiniteMin.weak_degree_in_W
