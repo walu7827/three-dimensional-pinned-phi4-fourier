@@ -11373,3 +11373,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.insert_int
 #print axioms SlabHeat3D.rise_h4
 #print axioms SlabHeat3D.slab_weak_one
+#print axioms SlabHeat3D.slab_weak_degree
