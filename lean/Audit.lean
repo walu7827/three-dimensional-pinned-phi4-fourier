@@ -11380,3 +11380,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_weak_chain
 #print axioms SlabHeat3D.slab_weak_first
 #print axioms SlabHeat3D.weak_params
+#print axioms SlabHeat3D.coef_norm_le
+#print axioms SlabHeat3D.grV_norm_le
