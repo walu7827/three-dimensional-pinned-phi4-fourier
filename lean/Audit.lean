@@ -11049,3 +11049,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cube_bound
 #print axioms SlabHeat3D.ker_bound
 #print axioms SlabHeat3D.outer_fibre
+#print axioms SlabHeat3D.fibre_sum
+#print axioms SlabHeat3D.nullCoef_injective
+#print axioms SlabHeat3D.null_coef_bound
+#print axioms SlabHeat3D.inv_step_close
+#print axioms SlabHeat3D.null_grid
