@@ -457,3 +457,5 @@ import SlabHeat3D.StableParity
 import SlabHeat3D.StableContra
 import SlabHeat3D.StableFinal
 import SlabHeat3D.FiniteMinimization
+import SlabHeat3D.M4Space
+import SlabHeat3D.M4Concrete

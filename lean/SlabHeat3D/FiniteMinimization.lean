@@ -266,4 +266,165 @@ theorem poisson_construct (Kg Ke S Pr P Λ Λi : V →L[ℝ] V) (B : V)
       _ ≤ 2*C₀*δ*(2*C₁) := mul_le_mul_of_nonneg_left Fb (by positivity)
       _ = 4*C₀*C₁*δ := by ring
 
+/-! ### Graded weights
+
+`‖x‖_±^2=∑_j e^{±cj}‖Π_jx‖^2`: for mutually orthogonal projections `p i`
+summing to the identity and weights `w i≥1`, `Λ=∑ w_i p_i` has the
+properties used by `finite_min`. -/
+
+section graded
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → V →L[ℝ] V)
+
+/-- `Λ=∑ w_i p_i`. -/
+noncomputable def gradeWeight (w : ι → ℝ) : V →L[ℝ] V := ∑ i,w i • p i
+
+/-- `P_S=∑_{i∈S} p_i`. -/
+noncomputable def gradeProj (S : Finset ι) : V →L[ℝ] V := ∑ i ∈ S,p i
+
+variable {p}
+variable (hidem : ∀ i,(p i).comp (p i)=p i) (hadj : ∀ i,adjoint (p i)=p i)
+  (horth : ∀ i j,i ≠ j → (p i).comp (p j)=0) (hsum : ∑ i,p i=1)
+include hidem horth
+
+theorem comp_grade (i j : ι) : (p i).comp (p j)=if i=j then p i else 0 := by
+  split_ifs with h
+  · subst h; exact hidem i
+  · exact horth i j h
+
+theorem grade_apply (i j : ι) (v : V) : p i (p j v)=if i=j then p i v else 0 := by
+  have := congrArg (fun T => T v) (comp_grade hidem horth i j)
+  simp only [ContinuousLinearMap.comp_apply] at this
+  rw [this]; split_ifs <;> rfl
+
+theorem gradeWeight_comp (w w' : ι → ℝ) :
+    (gradeWeight p w).comp (gradeWeight p w')=gradeWeight p (fun i => w i*w' i) := by
+  ext v
+  simp only [gradeWeight,ContinuousLinearMap.comp_apply,ContinuousLinearMap.coe_sum',Finset.sum_apply,
+    ContinuousLinearMap.coe_smul',Pi.smul_apply,map_sum,map_smul,grade_apply hidem horth,smul_ite,smul_zero,
+    Finset.sum_ite_eq,Finset.mem_univ,if_true,smul_smul]
+  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true,smul_smul]
+  exact Finset.sum_congr rfl fun i _ => by rw [mul_comm]
+
+theorem gradeWeight_proj_comm (w : ι → ℝ) (S : Finset ι) :
+    (gradeWeight p w).comp (gradeProj p S)=(gradeProj p S).comp (gradeWeight p w) := by
+  ext v
+  simp only [gradeWeight,gradeProj,ContinuousLinearMap.comp_apply,ContinuousLinearMap.coe_sum',Finset.sum_apply,
+    ContinuousLinearMap.coe_smul',Pi.smul_apply,map_sum,map_smul,grade_apply hidem horth,smul_ite,smul_zero]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl; intro i _
+  rw [Finset.sum_ite_eq,Finset.sum_ite_eq']; split_ifs <;> simp
+
+theorem gradeProj_idem (S : Finset ι) : (gradeProj p S).comp (gradeProj p S)=gradeProj p S := by
+  ext v
+  simp only [gradeProj,ContinuousLinearMap.comp_apply,ContinuousLinearMap.coe_sum',Finset.sum_apply,
+    map_sum,grade_apply hidem horth]
+  apply Finset.sum_congr rfl; intro i hi
+  rw [Finset.sum_ite_eq' S i (fun x => p x v)]; simp [hi]
+
+omit hidem horth in
+include hadj in
+theorem gradeProj_adjoint (S : Finset ι) : adjoint (gradeProj p S)=gradeProj p S := by
+  simp only [gradeProj,map_sum,hadj]
+
+omit hidem horth in
+include hadj in
+theorem gradeWeight_adjoint (w : ι → ℝ) : adjoint (gradeWeight p w)=gradeWeight p w := by
+  simp only [gradeWeight,map_sum,LinearIsometryEquiv.map_smulₛₗ,hadj,starRingEnd_apply,star_trivial]
+
+include hsum in
+theorem gradeWeight_one : gradeWeight p (fun _ => 1)=1 := by
+  simp [gradeWeight,hsum]
+
+include hsum in
+theorem gradeWeight_inv (w : ι → ℝ) (hw : ∀ i,w i ≠ 0) :
+    (gradeWeight p (fun i => (w i)⁻¹)).comp (gradeWeight p w)=1 := by
+  rw [gradeWeight_comp hidem horth]
+  have : (fun i => (w i)⁻¹*w i)=fun _ => (1:ℝ) := funext fun i => inv_mul_cancel₀ (hw i)
+  rw [this,gradeWeight_one hidem horth hsum]
+
+include hadj hsum in
+/-- `‖Λv‖^2=∑ w_i^2‖p_iv‖^2`; in particular `‖v‖^2=∑‖p_iv‖^2`. -/
+theorem gradeWeight_norm_sq (w : ι → ℝ) (v : V) : ‖gradeWeight p w v‖^2=∑ i,w i^2*‖p i v‖^2 := by
+  have pp (i j : ι) : ⟪p i v, p j v⟫=if i=j then ‖p i v‖^2 else 0 := by
+    rw [← adjoint_inner_right,hadj,← ContinuousLinearMap.comp_apply,comp_grade hidem horth]
+    split_ifs with h
+    · subst h; rw [← real_inner_self_eq_norm_sq,← adjoint_inner_right,hadj,← ContinuousLinearMap.comp_apply,hidem]
+    · simp
+  rw [← real_inner_self_eq_norm_sq]
+  simp only [gradeWeight,ContinuousLinearMap.coe_sum',Finset.sum_apply,ContinuousLinearMap.coe_smul',
+    Pi.smul_apply,sum_inner,inner_sum,inner_smul_left,inner_smul_right,pp,conj_trivial]
+  apply Finset.sum_congr rfl; intro i _
+  rw [Finset.mul_sum,Finset.sum_eq_single i]
+  · simp; ring
+  · intro j _ hj; simp [hj,Ne.symm hj]
+  · simp
+
+include hadj hsum in
+theorem norm_le_gradeWeight (w : ι → ℝ) (hw : ∀ i,1 ≤ w i) (v : V) : ‖v‖ ≤ ‖gradeWeight p w v‖ := by
+  have e1 := gradeWeight_norm_sq hidem hadj horth hsum w v
+  have e0 := gradeWeight_norm_sq hidem hadj horth hsum (fun _ => 1) v
+  rw [gradeWeight_one hidem horth hsum] at e0
+  simp only [ContinuousLinearMap.one_apply,one_pow,one_mul] at e0
+  refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp ?_
+  rw [e0,e1]
+  apply Finset.sum_le_sum; intro i _
+  have : 1 ≤ w i^2 := by nlinarith [hw i]
+  nlinarith [sq_nonneg ‖p i v‖]
+
+end graded
+
+/-! ### Grades from a chain of subspaces
+
+For `⊥=U_0≤U_1≤…≤U_m=⊤`, the differences `Q_{i+1}-Q_i` of the orthogonal
+projections are the grade projections: degree `2i` is `U_{i+1}⊓U_iᗮ`. -/
+
+section chain
+
+variable (U : ℕ → Submodule ℝ V)
+
+/-- The orthogonal projection on `U i`. -/
+noncomputable def chainQ (i : ℕ) : V →L[ℝ] V := (U i).starProjection
+
+/-- The `i`-th grade projection `Q_{i+1}-Q_i`. -/
+noncomputable def chainP (i : ℕ) : V →L[ℝ] V := chainQ U (i+1)-chainQ U i
+
+variable {U} (hU : Monotone U)
+include hU
+
+theorem chainQ_comp (a b : ℕ) : (chainQ U a).comp (chainQ U b)=chainQ U (min a b) := by
+  rcases le_total a b with h|h
+  · rw [min_eq_left h]; exact Submodule.starProjection_comp_starProjection_of_le (hU h)
+  · rw [min_eq_right h]
+    ext x
+    simp only [chainQ,ContinuousLinearMap.comp_apply]
+    exact Submodule.starProjection_eq_self_iff.mpr (hU h (Submodule.starProjection_apply_mem _ _))
+
+theorem chainP_idem (i : ℕ) : (chainP U i).comp (chainP U i)=chainP U i := by
+  simp only [chainP,ContinuousLinearMap.sub_comp,ContinuousLinearMap.comp_sub,chainQ_comp hU]
+  simp only [min_self,show min (i+1) i=i by omega,show min i (i+1)=i by omega]; abel
+
+theorem chainP_orth (i j : ℕ) (h : i ≠ j) : (chainP U i).comp (chainP U j)=0 := by
+  simp only [chainP,ContinuousLinearMap.sub_comp,ContinuousLinearMap.comp_sub,chainQ_comp hU]
+  rcases lt_or_gt_of_ne h with h|h
+  · rw [min_eq_left (show i+1 ≤ j+1 by omega),min_eq_left (show i+1 ≤ j by omega),
+      min_eq_left (show i ≤ j+1 by omega),min_eq_left (show i ≤ j by omega)]; abel
+  · rw [min_eq_right (show j+1 ≤ i+1 by omega),min_eq_right (show j ≤ i+1 by omega),
+      min_eq_right (show j+1 ≤ i by omega),min_eq_right (show j ≤ i by omega)]; abel
+
+omit hU in
+theorem chainP_adjoint (i : ℕ) : adjoint (chainP U i)=chainP U i := by
+  have e (k : ℕ) : adjoint (chainQ U k)=chainQ U k := by
+    rw [← ContinuousLinearMap.star_eq_adjoint]; exact isSelfAdjoint_starProjection (U k)
+  simp only [chainP,map_sub,e]
+
+omit hU in
+theorem chainP_sum (m : ℕ) (h0 : U 0=⊥) (hm : U m=⊤) : ∑ i : Fin m,chainP U i=1 := by
+  rw [Fin.sum_univ_eq_sum_range (fun i => chainP U i)]
+  simp only [chainP]
+  rw [Finset.sum_range_sub (fun i => chainQ U i)]
+  simp [chainQ,h0,hm,Submodule.starProjection_top']
+
+end chain
+
 end SlabHeat3D.FiniteMin
