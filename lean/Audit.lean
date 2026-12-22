@@ -11340,3 +11340,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.gr_read_two_e
 #print axioms SlabHeat3D.slab_gr_read_two_b
 #print axioms SlabHeat3D.slab_gr_read_two_d
+#print axioms SlabHeat3D.slab_gr_read_two_a
+#print axioms SlabHeat3D.slab_gr_read_two_c
+#print axioms SlabHeat3D.slab_gr_read_two_e
