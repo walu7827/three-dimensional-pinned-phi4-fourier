@@ -490,3 +490,4 @@ import SlabHeat3D.M4ReadAdjSlab
 import SlabHeat3D.M4ReadFour
 import SlabHeat3D.M4ReadFourSlab
 import SlabHeat3D.M4WeakStep
+import SlabHeat3D.M4Graded
