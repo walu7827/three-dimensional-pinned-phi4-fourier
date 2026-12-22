@@ -525,3 +525,5 @@ import SlabHeat3D.M4GrLayer
 import SlabHeat3D.M4Locality
 import SlabHeat3D.M4OffNorm
 import SlabHeat3D.M4GrLayerStar
+import SlabHeat3D.M4RootLip
+import SlabHeat3D.M4GrLayerFree
