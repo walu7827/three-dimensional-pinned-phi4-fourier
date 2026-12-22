@@ -11135,3 +11135,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.exact_pre
 #print axioms SlabHeat3D.EulerSum.exact_chain
 #print axioms SlabHeat3D.EulerSum.psiMap_bound
+#print axioms SlabHeat3D.EulerSum.twoLeg_chart
+#print axioms SlabHeat3D.EulerSum.twoLeg_hartree
+#print axioms SlabHeat3D.EulerSum.chartA_defect
+#print axioms SlabHeat3D.EulerSum.hartree_coeff_shift
+#print axioms SlabHeat3D.EulerSum.hartree_coeff_symm
+#print axioms SlabHeat3D.EulerSum.return_exact
+#print axioms SlabHeat3D.EulerSum.faceMap_le
+#print axioms SlabHeat3D.EulerSum.exact_ret
