@@ -11143,3 +11143,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.return_exact
 #print axioms SlabHeat3D.EulerSum.faceMap_le
 #print axioms SlabHeat3D.EulerSum.exact_ret
+#print axioms SlabHeat3D.EulerSum.root_sub_le
+#print axioms SlabHeat3D.EulerSum.chartA_sub_one
+#print axioms SlabHeat3D.EulerSum.proj_opp
+#print axioms SlabHeat3D.EulerSum.same_conj_le
+#print axioms SlabHeat3D.EulerSum.return_pair
+#print axioms SlabHeat3D.EulerSum.exact_eq
