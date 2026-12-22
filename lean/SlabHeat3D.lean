@@ -529,3 +529,4 @@ import SlabHeat3D.M4RootLip
 import SlabHeat3D.M4GrLayerFree
 import SlabHeat3D.M4ProdBasis
 import SlabHeat3D.M4LayerCount
+import SlabHeat3D.M4LayerTensor

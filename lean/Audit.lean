@@ -11405,3 +11405,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gr_layer_free_coarse
 #print axioms SlabHeat3D.ProdBasis.tensor_layer_count
 #print axioms SlabHeat3D.ProdBasis.compl_of_orth
+#print axioms SlabHeat3D.ProdBasis.layer_mass_bound
