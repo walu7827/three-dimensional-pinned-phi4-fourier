@@ -11387,3 +11387,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.weak_iter_geom
 #print axioms SlabHeat3D.weak_C1_exists
 #print axioms SlabHeat3D.slab_gr_weak_first
+#print axioms SlabHeat3D.dRead_revT
