@@ -11088,3 +11088,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.window_zero
 #print axioms SlabHeat3D.EulerSum.two_leg_coef
 #print axioms SlabHeat3D.EulerSum.band_window
+#print axioms SlabHeat3D.EulerSum.mode_parseval
+#print axioms SlabHeat3D.EulerSum.modeCoef_two_leg
+#print axioms SlabHeat3D.EulerSum.band_block
+#print axioms SlabHeat3D.EulerSum.band_E
+#print axioms SlabHeat3D.EulerSum.inner_band
