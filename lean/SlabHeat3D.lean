@@ -497,3 +497,4 @@ import SlabHeat3D.M4GradedEq
 import SlabHeat3D.M4GradedPair
 import SlabHeat3D.M4GradedIdentity
 import SlabHeat3D.M4GradedBound
+import SlabHeat3D.M4Descent
