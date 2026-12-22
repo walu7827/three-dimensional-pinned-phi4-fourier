@@ -422,3 +422,6 @@ import SlabHeat3D.FaceBandTwo
 import SlabHeat3D.FaceBandNull
 import SlabHeat3D.FaceBandHS
 import SlabHeat3D.FibreTransfer
+import SlabHeat3D.QuietHS
+import SlabHeat3D.FibreReturn
+import SlabHeat3D.FibreTruncate

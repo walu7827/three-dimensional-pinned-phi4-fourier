@@ -11002,3 +11002,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.band_null
 #print axioms SlabHeat3D.EulerSum.band_null_hs
 #print axioms SlabHeat3D.EulerSum.spin_null
+#print axioms SlabHeat3D.EulerSum.return_pair_form
+#print axioms SlabHeat3D.EulerSum.return_truncate
