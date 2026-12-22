@@ -469,3 +469,4 @@ import SlabHeat3D.M4GrV
 import SlabHeat3D.M4GrVSlab
 import SlabHeat3D.M4Duhamel
 import SlabHeat3D.M4Pairing
+import SlabHeat3D.M4Insertions

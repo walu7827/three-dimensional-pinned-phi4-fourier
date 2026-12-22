@@ -11292,3 +11292,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.duhamel_read
 #print axioms SlabHeat3D.FiniteMin.duhamel_read_sq
 #print axioms SlabHeat3D.FiniteMin.time_pairing
+#print axioms SlabHeat3D.FiniteMin.var_const
+#print axioms SlabHeat3D.FiniteMin.insertion_formula
+#print axioms SlabHeat3D.FiniteMin.exp_sub_one_le
+#print axioms SlabHeat3D.Tensor.cSum_energy
+#print axioms SlabHeat3D.Tensor.cSum_dissipation
+#print axioms SlabHeat3D.slab_gr_layer_first

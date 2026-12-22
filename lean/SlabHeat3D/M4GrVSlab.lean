@@ -225,5 +225,71 @@ theorem slab_gr_V_op {j : ℕ} (hεN : 6*(ε/ν^4)*(Tensor.pairs j).card ≤ 1) 
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) (by norm_num)).mp h1
   exact ⟨h,by rw [LinearIsometryEquiv.norm_map]; exact h⟩
 
+/-! ### The first bound of le:gr-layer
+
+growing.tex, proof of Lemma le:gr-layer: "The first bound is
+`-Re⟨Z,𝖢_jZ⟩`", i.e. `∑_i‖(Γ_p)_iZ‖²≤-⟨Z,𝖢_jZ⟩`. -/
+
+namespace Tensor
+variable {E : Type*} [Fintype E] [DecidableEq E] {j : ℕ}
+
+/-- **`⟨𝖢_jZ,Z⟩=-∑_l⟨(Γ)_lZ,Z⟩`** if `A+A^T=-2Γ`, `Γ` diagonal. -/
+theorem cSum_energy (A : Matrix E E ℝ) (g : E → ℝ) (hA : A+A.transpose=-(2:ℝ) • Matrix.diagonal g)
+    (K : Ten E j) : inner ℝ (cSum A K) K=-∑ l,inner ℝ (legOp (Matrix.diagonal g) l K) K := by
+  simp only [cSum,ContinuousLinearMap.sum_apply,sum_inner,← sum_neg_distrib]
+  refine sum_congr rfl fun l _ => ?_
+  have h1 : inner ℝ (legOp A.transpose l K) K=inner ℝ (legOp A l K) K := by
+    rw [inner_legOp,Matrix.transpose_transpose,real_inner_comm]
+  have h2 := congrArg (fun B => inner ℝ (legOp B l K) K) hA
+  simp only [legOp_add,legOp_smul,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,inner_add_left,
+    real_inner_smul_left,h1] at h2
+  linarith
+
+/-- **`∑_l‖(Γ)_lZ‖²≤-⟨𝖢_jZ,Z⟩`** when `0≤g≤1`. -/
+theorem cSum_dissipation (A : Matrix E E ℝ) (g : E → ℝ) (hg0 : ∀ c,0 ≤ g c) (hg1 : ∀ c,g c ≤ 1)
+    (hA : A+A.transpose=-(2:ℝ) • Matrix.diagonal g) (K : Ten E j) :
+    ∑ l,‖legOp (Matrix.diagonal g) l K‖^2 ≤ -inner ℝ (cSum A K) K := by
+  rw [cSum_energy A g hA,neg_neg]
+  refine sum_le_sum fun l _ => ?_
+  have e : ‖legOp (Matrix.diagonal g) l K‖^2=inner ℝ (legOp (Matrix.diagonal (fun c => g c^2)) l K) K := by
+    rw [← real_inner_self_eq_norm_sq,inner_legOp,Matrix.diagonal_transpose,← ContinuousLinearMap.comp_apply,
+      legOp_mul,Matrix.diagonal_mul_diagonal,real_inner_comm]
+    simp [sq]
+  rw [e,← sub_nonneg,← inner_sub_left,← ContinuousLinearMap.sub_apply]
+  have : legOp (Matrix.diagonal g) l-legOp (Matrix.diagonal (fun c => g c^2)) l=
+      legOp (Matrix.diagonal (fun c => g c-g c^2)) l := by
+    rw [sub_eq_add_neg,← neg_one_smul ℝ (legOp _ l),← legOp_smul,← legOp_add]
+    congr 1; ext a b; simp [Matrix.diagonal_apply]; split_ifs <;> ring
+  rw [this]
+  refine inner_legOp_nonneg _ l (fun v => ?_) K
+  refine sum_nonneg fun c _ => sum_nonneg fun d _ => ?_
+  simp only [Matrix.diagonal_apply]
+  split_ifs with h
+  · subst h
+    have h1 : 0 ≤ g c-g c^2 := by nlinarith [hg0 c,hg1 c]
+    have := mul_nonneg h1 (sq_nonneg (v c))
+    nlinarith
+  · simp
+
+end Tensor
+
+/-- **The first bound of le:gr-layer for the slab** (`n>0`, so each site meets
+at most one face): `∑_i‖(Γ_p)_iZ‖²≤-⟨𝖢_jZ,Z⟩`. -/
+theorem slab_gr_layer_first (hn : 0<n) {j : ℕ} (K : Tensor.Ten J j) :
+    ∑ l,‖Tensor.legOp (Matrix.diagonal (Sum.elim (fun _ : I => (0:ℝ)) friction)) l K‖^2 ≤
+      -inner ℝ (Tensor.cSum (energyDriftMatrix U)ᵀ K) K := by
+  refine Tensor.cSum_dissipation _ _ (fun c => ?_) (fun c => ?_) (driftT_symm_part hν hg hε hs) K
+  · cases c
+    · exact le_rfl
+    · exact slabFriction_nonneg _
+  · cases c with
+    | inl _ => norm_num
+    | inr i =>
+      simp only [Sum.elim_inr,friction]
+      have : ¬(i.1=0 ∧ i.1=Fin.last n) := by
+        rintro ⟨h0,h1⟩
+        have := congrArg Fin.val (h0.symm.trans h1); simp at this; omega
+      split_ifs <;> simp_all
+
 end
 end SlabHeat3D
