@@ -105,4 +105,41 @@ theorem interval_decay (e : ℕ → ℝ) {q c : ℝ} (hq0 : 0 ≤ q) (hq1 : q<1)
       _ ≤ q*(q^k*e 0+c/(1-q))+c := by nlinarith
       _ = q^(k+1)*e 0+c/(1-q) := by rw [pow_succ]; linarith [e1]
 
+/-- **The coarse bound of le:gr-sum.** Paper: "Hence `Y'≤C(1+(m+1)Y)`, which
+gives the first bound `sup_{r≤B_*}Y(r)≤e^{C(1+B_*)(m+1)}`." -/
+theorem gr_sum_coarse (Y Y' : ℝ → ℝ) {C B : ℝ} (m : ℕ) (hC : 0<C) (hB : 0 ≤ B)
+    (hY : ∀ r,HasDerivAt Y (Y' r) r) (hY0 : Y 0=0)
+    (hineq : ∀ r ∈ Icc 0 B,Y' r ≤ C*(1+(m+1)*Y r)) :
+    ∀ r ∈ Icc 0 B,Y r ≤ Real.exp (C*(1+B)*(m+1)) := by
+  intro r hr
+  have hm : (0:ℝ)<m+1 := by positivity
+  have h := gronwall_affine Y Y' (a:=C) (b:=C*(m+1)) (by positivity) hY hY0
+    (fun r hr => by have := hineq r hr; linarith) r hr
+  have e : C/(C*(m+1))=1/(m+1) := by field_simp
+  rw [e] at h
+  have h1 : Real.exp (C*(m+1)*r)-1 ≤ Real.exp (C*(1+B)*(m+1)) := by
+    have hCm : 0 ≤ C*(m+1) := by positivity
+    have : C*(m+1)*r ≤ C*(m+1)*(1+B) := mul_le_mul_of_nonneg_left (by linarith [hr.2]) hCm
+    have e2 : C*(m+1)*(1+B)=C*(1+B)*(m+1) := by ring
+    rw [e2] at this
+    linarith [Real.exp_le_exp.mpr this]
+  have h2 : 1/((m:ℝ)+1) ≤ 1 := by rw [div_le_one hm]; linarith [(Nat.cast_nonneg m : (0:ℝ) ≤ m)]
+  have h3 : 0 ≤ Real.exp (C*(m+1)*r)-1 := by
+    have : 0 ≤ C*(m+1)*r := by have := hr.1; positivity
+    linarith [Real.one_le_exp this]
+  calc Y r ≤ 1/(m+1)*(Real.exp (C*(m+1)*r)-1) := h
+    _ ≤ 1*(Real.exp (C*(m+1)*r)-1) := mul_le_mul_of_nonneg_right h2 h3
+    _ ≤ _ := by rw [one_mul]; exact h1
+
+/-- **The last insertion.** Paper: "the norm of `Z_{i,P_*}` is at most
+`2^{-P_*}√(sup Y)`", from `Y=∑_{i,l}4^l‖Z_{i,l}‖²`. -/
+theorem last_insertion_le {z Y : ℝ} (P : ℕ) (hz : 0 ≤ z) (h : 4^P*z^2 ≤ Y) :
+    z ≤ (2:ℝ)^(-(P:ℤ))*Real.sqrt Y := by
+  have h4 : (4:ℝ)^P=((2:ℝ)^P)^2 := by rw [← pow_mul,mul_comm,pow_mul]; norm_num
+  rw [h4,← mul_pow] at h
+  have hs : (2:ℝ)^P*z ≤ Real.sqrt Y := Real.le_sqrt_of_sq_le h
+  rw [zpow_neg,zpow_natCast]
+  rw [← div_eq_inv_mul,le_div_iff₀ (by positivity)]
+  linarith [mul_comm ((2:ℝ)^P) z]
+
 end SlabHeat3D.FiniteMin

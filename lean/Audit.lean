@@ -11301,3 +11301,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.weak_step_absorb
 #print axioms SlabHeat3D.FiniteMin.weak_steps_le
 #print axioms SlabHeat3D.FiniteMin.weak_degree_in_W
+#print axioms SlabHeat3D.FiniteMin.gr_sum_coarse
+#print axioms SlabHeat3D.FiniteMin.last_insertion_le
