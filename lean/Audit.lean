@@ -11347,3 +11347,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.read_diff
 #print axioms SlabHeat3D.slab_rest_norm
 #print axioms SlabHeat3D.slab_gr_read_three
+#print axioms SlabHeat3D.Tensor.exp_tOpLS
+#print axioms SlabHeat3D.Tensor.read_diff_adj
+#print axioms SlabHeat3D.slab_gr_read_three_adj
