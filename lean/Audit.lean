@@ -11099,3 +11099,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.modeCoef_transl
 #print axioms SlabHeat3D.EulerSum.face_layer
 #print axioms SlabHeat3D.EulerSum.gap_face_modes
+#print axioms SlabHeat3D.Bonded.st_spec_mode_unif
+#print axioms SlabHeat3D.EulerSum.realBlock_symm
+#print axioms SlabHeat3D.EulerSum.root_mode_eigen
+#print axioms SlabHeat3D.EulerSum.gap_face_data

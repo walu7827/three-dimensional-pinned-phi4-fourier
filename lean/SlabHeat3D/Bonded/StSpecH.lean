@@ -194,7 +194,7 @@ of `H_k` with eigenvalue `h_k(-2cosθ_j)` and
 `|ψ_j(i)|≤C(1+min(i,n-i))d_j/√N`; `h_k` is expanding with
 `|h(x)-h(y)|≥|x-y|/2`, the eigenvalues lie in `[1/2,14]`, and the `N`
 eigenvectors are linearly independent, hence exhaust the dimension. -/
-theorem st_spec_mode : ∃ ε0,0<ε0 ∧ ∃ A a Camp : ℝ,0<a ∧ ∀ {ε : ℝ},0<ε → ε ≤ ε0 → ∀ (n : ℕ) (k : Face M),
+theorem st_spec_mode_unif : ∃ ε0,0<ε0 ∧ ∃ A a Camp : ℝ,0<a ∧ ∀ (M : ℕ) [NeZero M],∀ {ε : ℝ},0<ε → ε ≤ ε0 → ∀ (n : ℕ) (k : Face M),
     A ≤ ε*((n+1:ℕ):ℝ) →
     ∃ θ : ℕ → ℝ,∃ ψ : ℕ → Fin (n+1) → ℝ,
       (∀ j<n+1,θ j ∈ Set.Ioo 0 π ∧ a*((j:ℝ)+1)/((n+1:ℕ):ℝ) ≤ θ j ∧
@@ -207,7 +207,7 @@ theorem st_spec_mode : ∃ ε0,0<ε0 ∧ ∃ A a Camp : ℝ,0<a ∧ ∀ {ε : �
       (∀ x y,1/2*|x-y| ≤ |hMode M ε k x-hMode M ε k y|) ∧
       (∀ j<n+1,1/2 ≤ hMode M ε k (-2*cos (θ j)) ∧ hMode M ε k (-2*cos (θ j)) ≤ 14) ∧
       LinearIndependent ℝ (fun j : Fin (n+1) => ψ j) := by
-  obtain ⟨Cd,Cd0,hW⟩ := modeWL_spec (M:=M)
+  obtain ⟨Cd,Cd0,hW⟩ := modeWL_spec_unif
   have hs : 0<sE/2 := by have := sE_pos; positivity
   have Z0 := geomZ_nonneg (sE/2)
   have Cv0 : 0 ≤ cE0+Cd := add_nonneg cE0_nonneg Cd0
@@ -230,7 +230,7 @@ theorem st_spec_mode : ∃ ε0,0<ε0 ∧ ∃ A a Camp : ℝ,0<a ∧ ∀ {ε : �
   have T1 : 1 ≤ T := by rw [hT]; linarith
   have th0 := theta1_pos' hc0 L10
   refine ⟨1/(4000*T),by positivity,4*phaseM c0 B L1+8/c0+4*sinConst c0 L1,theta1 c0 L1,4*ampConst c0 L1,
-    th0,fun {ε} hε hε0 n k hA => ?_⟩
+    th0,fun M _ {ε} hε hε0 n k hA => ?_⟩
   have εT : ε*T ≤ 1/4000 := by
     calc ε*T ≤ 1/(4000*T)*T := mul_le_mul_of_nonneg_right hε0 (by linarith)
       _ = 1/4000 := by field_simp
@@ -252,7 +252,7 @@ theorem st_spec_mode : ∃ ε0,0<ε0 ∧ ∃ A a Camp : ℝ,0<a ∧ ∀ {ε : �
   have hD : ε*duhamelConst (sE/2) C ≤ 1/32 := by have := small (duhamelConst (sE/2) C) (by rw [hT]; linarith); linarith
   have hd : ε*dSum ≤ 1/2 := by have := small dSum (by rw [hT]; linarith); linarith
   have hf : ε*fSum ≤ 1/2 := by have := small fSum (by rw [hT]; linarith); linarith
-  obtain ⟨hsplit,hbound,hlip,hpos0⟩ := hW ⟨hε.le,he1⟩ hsm hg n k
+  obtain ⟨hsplit,hbound,hlip,hpos0⟩ := hW M ⟨hε.le,he1⟩ hsm hg n k
   set WL := modeWL n M ε k
   have hL' : ∀ θ (i j : Fin (n+1)),|WL θ i j| ≤ C*Real.exp (-(sE/2)*((((i:ℕ)+(j:ℕ) : ℕ)):ℝ)) := fun θ i j =>
     (hbound θ i j).trans (mul_le_mul_of_nonneg_right (by linarith) (Real.exp_pos _).le)
@@ -344,6 +344,22 @@ theorem st_spec_mode : ∃ ε0,0<ε0 ∧ ∃ A a Camp : ℝ,0<a ∧ ∀ {ε : �
   · exact eig_linInd _ ψ (fun j => hMode M ε k (-2*cos (θ j)))
       (fun j l hj hl e => freq_inj th0 θ (fun j hj => (hθ j hj).1) spacing _ hexp hj hl e) eig
       (fun j hj => (hψ j hj).1)
+
+theorem st_spec_mode : ∃ ε0,0<ε0 ∧ ∃ A a Camp : ℝ,0<a ∧ ∀ {ε : ℝ},0<ε → ε ≤ ε0 → ∀ (n : ℕ) (k : Face M),
+    A ≤ ε*((n+1:ℕ):ℝ) →
+    ∃ θ : ℕ → ℝ,∃ ψ : ℕ → Fin (n+1) → ℝ,
+      (∀ j<n+1,θ j ∈ Set.Ioo 0 π ∧ a*((j:ℝ)+1)/((n+1:ℕ):ℝ) ≤ θ j ∧
+        a*(((n+1:ℕ):ℝ)-j)/((n+1:ℕ):ℝ) ≤ π-θ j ∧
+        θ j ≤ ((j:ℝ)+1)*π/((n+1:ℕ):ℝ) ∧ π-θ j ≤ 2*(((n+1:ℕ):ℝ)-j)*π/((n+1:ℕ):ℝ)) ∧
+      (∀ j<n+1,∀ l<n+1,a*|(j:ℝ)-l|/((n+1:ℕ):ℝ) ≤ |θ j-θ l|) ∧
+      (∀ j<n+1,(∑ i,ψ j i^2)=1 ∧
+        realBlock (exactStiffness n M 1 1 ε) k *ᵥ ψ j=hMode M ε k (-2*cos (θ j)) • ψ j ∧
+        ∀ i : Fin (n+1),|ψ j i| ≤ Camp*(1+(min (i:ℕ) (n+1-1-(i:ℕ)) : ℕ))*dWeight ε (θ j)/√((n+1:ℕ):ℝ)) ∧
+      (∀ x y,1/2*|x-y| ≤ |hMode M ε k x-hMode M ε k y|) ∧
+      (∀ j<n+1,1/2 ≤ hMode M ε k (-2*cos (θ j)) ∧ hMode M ε k (-2*cos (θ j)) ≤ 14) ∧
+      LinearIndependent ℝ (fun j : Fin (n+1) => ψ j) := by
+  obtain ⟨e0,e00,A,a,Camp,a0,h⟩ := st_spec_mode_unif
+  exact ⟨e0,e00,A,a,Camp,a0,h M⟩
 
 end
 end SlabHeat3D.Bonded

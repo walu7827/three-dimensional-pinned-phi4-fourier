@@ -98,13 +98,13 @@ theorem diagE0_end (n : ℕ) (i j : Fin (n+1)) :
     exact mul_nonneg cE0_nonneg (efm_nonneg _ _ _ _)
 
 /-- **`V_k` is end-bounded and `V_k-V^{(0)}=O_end(ε)`.** -/
-theorem modeV_end : ∃ Cd,0 ≤ Cd ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W 1 1 ≤ 1/2 →
+theorem modeV_end_unif : ∃ Cd,0 ≤ Cd ∧ ∀ (M : ℕ) [NeZero M],∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W 1 1 ≤ 1/2 →
     ∀ (n : ℕ) (k : Face M) (i j : Fin (n+1)),
       |modeV n M 1 1 ε k i j-Matrix.diagonal (endPotential0 n M) i j| ≤ ε*Cd*efm sE n i j ∧
       |modeV n M 1 1 ε k i j| ≤ (cE0+Cd)*efm sE n i j := by
-  obtain ⟨C,C0,h⟩ := modeV_lip (M:=M) one_pos zero_le_one
-  refine ⟨C,C0,fun {ε} he hsm n k i j => ?_⟩
-  have d := h he hsm n k i j
+  obtain ⟨C,C0,h⟩ := modeV_lip_unif one_pos zero_le_one
+  refine ⟨C,C0,fun M _ {ε} he hsm n k i j => ?_⟩
+  have d := h M he hsm n k i j
   rw [modeV_zero] at d
   have d' : |modeV n M 1 1 ε k i j-Matrix.diagonal (endPotential0 n M) i j| ≤ ε*C*efm sE n i j := d
   refine ⟨d',?_⟩
@@ -118,6 +118,13 @@ theorem modeV_end : ∃ Cd,0 ≤ Cd ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 
             (Matrix.diagonal (endPotential0 n M) i j)
           rwa [sub_add_cancel] at this
     _ ≤ _ := by linarith
+
+theorem modeV_end : ∃ Cd,0 ≤ Cd ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W 1 1 ≤ 1/2 →
+    ∀ (n : ℕ) (k : Face M) (i j : Fin (n+1)),
+      |modeV n M 1 1 ε k i j-Matrix.diagonal (endPotential0 n M) i j| ≤ ε*Cd*efm sE n i j ∧
+      |modeV n M 1 1 ε k i j| ≤ (cE0+Cd)*efm sE n i j := by
+  obtain ⟨c,c0,h⟩ := modeV_end_unif
+  exact ⟨c,c0,h M⟩
 
 /-- `W_θ=G_x(P)^{-1}V_k` in the mode `k`. -/
 def modeW (n M : ℕ) [NeZero M] (ε : ℝ) (k : Face M) (θ : ℝ) : Matrix (Fin (n+1)) (Fin (n+1)) ℝ :=
@@ -192,20 +199,20 @@ def w0Const (Cd : ℝ) : ℝ := 2*gSmall*(cE0+Cd)*geomZ (sE/2)+Cd
 symmetric with `W=W^L+W^R`, `|W^L_θ(i,j)|≤C_w e^{-σ(i+j)}`,
 `|W^L_θ-W^L_θ'|≤C_l e^{-σ(i+j)}|θ-θ'|`, `σ=a/6144`, and
 `ΣW^L_0 ≥ 3/242-εC_0Z^2`. -/
-theorem modeWL_spec : ∃ Cd,0 ≤ Cd ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W 1 1 ≤ 1/2 → ε*gSmall ≤ 1/2 →
+theorem modeWL_spec_unif : ∃ Cd,0 ≤ Cd ∧ ∀ (M : ℕ) [NeZero M],∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W 1 1 ≤ 1/2 → ε*gSmall ≤ 1/2 →
     ∀ (n : ℕ) (k : Face M),
       (∀ θ,modeWL n M ε k θ+mirrorMat (modeWL n M ε k θ)=modeW n M ε k θ) ∧
       (∀ θ i j,|modeWL n M ε k θ i j| ≤ wConst Cd*Real.exp (-(sE/2)*((((i:ℕ)+(j:ℕ) : ℕ)):ℝ))) ∧
       (∀ θ θ' i j,|modeWL n M ε k θ i j-modeWL n M ε k θ' i j| ≤
         wLipConst Cd*Real.exp (-(sE/2)*((((i:ℕ)+(j:ℕ) : ℕ)):ℝ))*|θ-θ'|) ∧
       3/242-ε*w0Const Cd*geomZ (sE/2)^2 ≤ ∑ j,∑ i,modeWL n M ε k 0 i j := by
-  obtain ⟨Cd,Cd0,hV⟩ := modeV_end (M:=M)
-  refine ⟨Cd,Cd0,fun {ε} he hsm hg n k => ?_⟩
+  obtain ⟨Cd,Cd0,hV⟩ := modeV_end_unif
+  refine ⟨Cd,Cd0,fun M _ {ε} he hsm hg n k => ?_⟩
   have hσ := sE_pos
   have Z0 := geomZ_nonneg (sE/2)
   have Cv0 : 0 ≤ cE0+Cd := add_nonneg cE0_nonneg Cd0
   set V := modeV n M 1 1 ε k
-  have hVe (i j : Fin (n+1)) : |V i j| ≤ (cE0+Cd)*efm sE n i j := (hV he hsm n k i j).2
+  have hVe (i j : Fin (n+1)) : |V i j| ≤ (cE0+Cd)*efm sE n i j := (hV M he hsm n k i j).2
   have rate8 : sE ≤ sK/8 := by have := sE_le; have := sK_pos; linarith
   -- end bound of W
   have Wend (θ : ℝ) (i j : Fin (n+1)) : |modeW n M ε k θ i j| ≤ wConst Cd*efm (sE/2) n i j := by
@@ -241,7 +248,7 @@ theorem modeWL_spec : ∃ Cd,0 ≤ Cd ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 
       have e : modeW n M ε k 0 i j-D i j=((gInv (modeKernel M 1 1 ε k) (n+1) ε 0-1)*V) i j+(V i j-D i j) := by
         unfold modeW wMat; rw [Matrix.sub_mul,Matrix.one_mul,Matrix.sub_apply]; ring
       rw [e]
-      have d := (hV he hsm n k i j).1
+      have d := (hV M he hsm n k i j).1
       have m := efm_mono (by linarith : sE/2 ≤ sE) n i j
       have ef := efm_nonneg sE n i j
       refine (abs_add_le _ _).trans ?_
@@ -292,6 +299,16 @@ theorem modeWL_spec : ∃ Cd,0 ≤ Cd ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 
       have := (abs_le.1 tot).1
       linarith
     rw [split]; linarith
+
+theorem modeWL_spec : ∃ Cd,0 ≤ Cd ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W 1 1 ≤ 1/2 → ε*gSmall ≤ 1/2 →
+    ∀ (n : ℕ) (k : Face M),
+      (∀ θ,modeWL n M ε k θ+mirrorMat (modeWL n M ε k θ)=modeW n M ε k θ) ∧
+      (∀ θ i j,|modeWL n M ε k θ i j| ≤ wConst Cd*Real.exp (-(sE/2)*((((i:ℕ)+(j:ℕ) : ℕ)):ℝ))) ∧
+      (∀ θ θ' i j,|modeWL n M ε k θ i j-modeWL n M ε k θ' i j| ≤
+        wLipConst Cd*Real.exp (-(sE/2)*((((i:ℕ)+(j:ℕ) : ℕ)):ℝ))*|θ-θ'|) ∧
+      3/242-ε*w0Const Cd*geomZ (sE/2)^2 ≤ ∑ j,∑ i,modeWL n M ε k 0 i j := by
+  obtain ⟨c,c0,h⟩ := modeWL_spec_unif
+  exact ⟨c,c0,h M⟩
 
 end
 end SlabHeat3D.Bonded

@@ -117,18 +117,18 @@ include hν hg in
 /-- **Lemma st-symbol, `V=V(0)+O_end(ε)`**: in each real mode,
 `|V_k(ε)-V_k(0)|≤εC(e^{-s(l+j)}+e^{-s(2n-l-j)})`, `s=a/3072`, uniformly in
 the slab, the period, the mode and `0≤ε≤1` small. -/
-theorem modeV_lip : ∃ C,0≤C ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+theorem modeV_lip_unif : ∃ C,0≤C ∧ ∀ (M : ℕ) [NeZero M],∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
     ∀ (n : ℕ) (k : Face M) (l j : Fin (n+1)),
       |modeV n M ν g ε k l j-modeV n M ν g 0 k l j|≤ε*C*endForm (slabDecayRate ν g/3072) n l j := by
-  obtain ⟨c,c0,hc⟩ := dn3Fam_comparable (M:=M) hν hg
+  obtain ⟨c,c0,hc⟩ := dn3Fam_comparable_unif hν hg
   have a0 := slab_decay_pos hν hg
   have B0 := dEntryConst_nonneg hν hg
   have Q0 : 0≤genQ (a/768) := by unfold genQ; positivity
   have gz : 0≤geomZ (a/768/2) := tsum_nonneg fun _ => (Real.exp_pos _).le
-  refine ⟨modeVLipConst ν g c,by unfold modeVLipConst genVConst; positivity,fun {ε} he hsm n k l j => ?_⟩
+  refine ⟨modeVLipConst ν g c,by unfold modeVLipConst genVConst; positivity,fun M _ {ε} he hsm n k l j => ?_⟩
   have he0 := he.1
   have hs0 : (0:ℝ)*n3W ν g≤1/2 := by simp
-  have t := gen_mode_end (F:=dn3Fam M ν g ε) (hc he hsm) (mul_nonneg he0 c0) (mul_nonneg he0 B0)
+  have t := gen_mode_end (F:=dn3Fam M ν g ε) (hc M he hsm) (mul_nonneg he0 c0) (mul_nonneg he0 B0)
     (by positivity : 0<a/768) (fun n i k => (dn3_entry hν hg he0 hsm n i k).trans_eq (by ring))
     (dn3_kernel hν hg he hsm) k l j
   have e : modeV n M ν g ε k-modeV n M ν g 0 k=realBlock (dn3Fam M ν g ε n) k-
@@ -143,6 +143,13 @@ theorem modeV_lip : ∃ C,0≤C ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → 
   refine t.trans (le_of_eq ?_)
   rw [show a/768/4=a/3072 by ring]
   unfold modeVLipConst genVConst; ring
+
+include hν hg in
+theorem modeV_lip : ∃ C,0≤C ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+    ∀ (n : ℕ) (k : Face M) (l j : Fin (n+1)),
+      |modeV n M ν g ε k l j-modeV n M ν g 0 k l j|≤ε*C*endForm (slabDecayRate ν g/3072) n l j := by
+  obtain ⟨c,c0,h⟩ := modeV_lip_unif hν hg
+  exact ⟨c,c0,h M⟩
 
 end
 end SlabHeat3D.Bonded

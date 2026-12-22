@@ -209,7 +209,7 @@ theorem EndB.neg {n : ℕ} {A : Matrix (Site n M) (Site n M) ℝ} {C r : ℝ} (h
 
 include hν hg in
 /-- **The excess changes by `ε` times an end-bounded matrix.** -/
-theorem excess_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+theorem excess_lip_unif : ∃ c,0≤c ∧ ∀ (M : ℕ) [NeZero M],∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
     EndB (excess hLN M ν g ε-excess hLN M ν g 0) (ε*c) (a/96) := by
   have a0 := slab_decay_pos hν hg
   have cE := epsConst_nonneg hν hg
@@ -221,7 +221,7 @@ theorem excess_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ
   have Q2 : 0≤geomQ (a/24/2) := by unfold geomQ; positivity
   refine ⟨epsConst ν g*(2*cutConst ν g)*geomQ (a/24/3)+2*stiffW ν g*(2*mixConst ν g)*geomQ (a/24/3)+
     (epsConst ν g*(slabGreenBound ν g+1)*geomQ (a/24/2)+2*stiffW ν g*epsConst ν g*geomQ (a/24/2)),
-    by positivity,fun {L N n} hLN {ε} he hsm => ?_⟩
+    by positivity,fun M _ {L N n} hLN {ε} he hsm => ?_⟩
   have he0 := he.1
   have hs0 : (0:ℝ)*n3W ν g≤1/2 := by simp
   obtain ⟨bC,-,bH⟩ := eps_banded (n:=n) (M:=M) hν hg he0 hsm
@@ -246,17 +246,23 @@ theorem excess_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ
     (le_of_eq (by ring)) (by positivity) (le_of_eq (by ring))
 
 include hν hg in
+theorem excess_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+    EndB (excess hLN M ν g ε-excess hLN M ν g 0) (ε*c) (a/96) := by
+  obtain ⟨c,c0,h⟩ := excess_lip_unif hν hg
+  exact ⟨c,c0,h M⟩
+
+include hν hg in
 /-- **The inverse gap changes by `ε` times an end-bounded matrix.** -/
-theorem gapH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+theorem gapH_lip_unif : ∃ c,0≤c ∧ ∀ (M : ℕ) [NeZero M],∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
     EndB (gapH hLN M ν g ε-gapH hLN M ν g 0) (ε*c) (a/192) := by
-  obtain ⟨c1,c10,h1⟩ := excess_lip (M:=M) hν hg
+  obtain ⟨c1,c10,h1⟩ := excess_lip_unif hν hg
   have a0 := slab_decay_pos hν hg
   have cE := epsConst_nonneg hν hg
   have S0 := stiffW_nonneg hν hg
   have X0 := excessConst_nonneg hν hg
   have Q : 0≤geomQ (a/96/2) := by unfold geomQ; positivity
   refine ⟨c1*(2*stiffW ν g)*geomQ (a/96/2)+excessConst ν g*epsConst ν g*geomQ (a/96/2),
-    by positivity,fun {L N n} hLN {ε} he hsm => ?_⟩
+    by positivity,fun M _ {L N n} hLN {ε} he hsm => ?_⟩
   have he0 := he.1
   have hs0 : (0:ℝ)*n3W ν g≤1/2 := by simp
   obtain ⟨-,-,bH⟩ := eps_banded (n:=N) (M:=M) hν hg he0 hsm
@@ -265,17 +271,23 @@ theorem gapH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},
       -(excess hLN M ν g ε*exactStiffness N M ν g ε-excess hLN M ν g 0*exactStiffness N M ν g 0) := by
     rw [gapH_eq hν hg he0 hLN,gapH_eq hν hg le_rfl hLN]; abel
   rw [e,prod_diff]
-  have t1 := (h1 hLN he hsm).mul_banded ((banded_stiff (n:=N) (M:=M) hν hg ε he0 hsm).mono le_rfl (by linarith)) r0
+  have t1 := (h1 M hLN he hsm).mul_banded ((banded_stiff (n:=N) (M:=M) hν hg ε he0 hsm).mono le_rfl (by linarith)) r0
     (mul_nonneg he0 c10) (by positivity)
   have t2 := ((excess_end hν hg hLN le_rfl hs0).mono le_rfl r0.le (by linarith)).mul_banded
     (bH.mono le_rfl (by linarith)) r0 X0 (mul_nonneg he0 cE)
   exact (t1.add t2).neg.mono (le_of_eq (by ring)) (by positivity) (le_of_eq (by ring))
 
 include hν hg in
+theorem gapH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+    EndB (gapH hLN M ν g ε-gapH hLN M ν g 0) (ε*c) (a/192) := by
+  obtain ⟨c,c0,h⟩ := gapH_lip_unif hν hg
+  exact ⟨c,c0,h M⟩
+
+include hν hg in
 /-- **The `N₃H` gap changes by `ε` times an end-bounded matrix.** -/
-theorem gapNH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+theorem gapNH_lip_unif : ∃ c,0≤c ∧ ∀ (M : ℕ) [NeZero M],∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
     EndB (gapNH hLN M ν g ε-gapNH hLN M ν g 0) (ε*c) (a/768) := by
-  obtain ⟨c2,c20,h2⟩ := gapH_lip (M:=M) hν hg
+  obtain ⟨c2,c20,h2⟩ := gapH_lip_unif hν hg
   have a0 := slab_decay_pos hν hg
   have cE := epsConst_nonneg hν hg
   have S0 := stiffW_nonneg hν hg
@@ -292,7 +304,7 @@ theorem gapNH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ}
   refine ⟨2*mixConst ν g*(2*stiffW ν g)*geomQ (ρ/2)+2*cutConst ν g*epsConst ν g*geomQ (ρ/2)+
     (epsConst ν g*inverseConst ν g*geomQ (ρ/3)+3/ν^2*(slabGreenBound ν g+1)*c2*geomQ (ρ/3))+
     (epsConst ν g*(2*stiffW ν g)*geomQ (ρ/2)+3/ν^2*(slabGreenBound ν g+1)*epsConst ν g*geomQ (ρ/2)),
-    by positivity,fun {L N n} hLN {ε} he hsm => ?_⟩
+    by positivity,fun M _ {L N n} hLN {ε} he hsm => ?_⟩
   have he0 := he.1
   have hs0 : (0:ℝ)*n3W ν g≤1/2 := by simp
   obtain ⟨-,-,bHN⟩ := eps_banded (n:=N) (M:=M) hν hg he0 hsm
@@ -313,7 +325,7 @@ theorem gapNH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ}
   have t3 := ((bN.restrict hLN).mono le_rfl (by linarith)).mul_end
     ((gapH_end hν hg hLN he0 hsm).mono le_rfl r0.le (by linarith)) r0 eC I0
   have t4 := (((banded_n3 (n:=n) (M:=M) hν hg 0 le_rfl).restrict hLN).mono le_rfl (by linarith)).mul_end
-    (h2 hLN he hsm) r0 N0 (mul_nonneg he0 c20)
+    (h2 M hLN he hsm) r0 N0 (mul_nonneg he0 c20)
   have t5 := crossing_end hLN (bN.mono le_rfl (by linarith))
     ((banded_stiff (n:=n) (M:=M) hν hg ε he0 hsm).mono le_rfl (by linarith)) r0 eC (by positivity)
   have t6 := crossing_end hLN ((banded_n3 (n:=n) (M:=M) hν hg 0 le_rfl).mono le_rfl (by linarith))
@@ -322,17 +334,23 @@ theorem gapNH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ}
   have u2 := (t3.add t4).mono le_rfl (by positivity) (by linarith : ρ/4≤ρ/3)
   exact ((u1.add u2).sub (t5.add t6)).mono (le_of_eq (by ring)) (by positivity) (le_of_eq (by ring))
 
+include hν hg in
+theorem gapNH_lip : ∃ c,0≤c ∧ ∀ {L N n : ℕ} (hLN : L+N≤n) {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+    EndB (gapNH hLN M ν g ε-gapNH hLN M ν g 0) (ε*c) (a/768) := by
+  obtain ⟨c,c0,h⟩ := gapNH_lip_unif hν hg
+  exact ⟨c,c0,h M⟩
+
 /-- The family of `ε`-changes `n ↦ (N₃H)_n(ε)-(N₃H)_n(0)`. -/
 def dn3Fam (M : ℕ) [NeZero M] (ν g ε : ℝ) : SiteFamily M :=
   fun n => n3Stiff n M ν g ε-n3Stiff n M ν g 0
 
 include hν hg in
 /-- **The `ε`-change of `N₃H` is end-comparable with an `ε` factor.** -/
-theorem dn3Fam_comparable : ∃ c,0≤c ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+theorem dn3Fam_comparable_unif : ∃ c,0≤c ∧ ∀ (M : ℕ) [NeZero M],∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
     EndComparable (dn3Fam M ν g ε) (ε*c) (a/768) (a/768) := by
-  obtain ⟨c,c0,h⟩ := gapNH_lip (M:=M) hν hg
-  refine ⟨c,c0,fun {ε} he hsm {L N n} hLN i k => ?_⟩
-  have t := h hLN he hsm i k
+  obtain ⟨c,c0,h⟩ := gapNH_lip_unif hν hg
+  refine ⟨c,c0,fun M _ {ε} he hsm {L N n} hLN i k => ?_⟩
+  have t := h M hLN he hsm i k
   have e : (gapNH hLN M ν g ε-gapNH hLN M ν g 0) i k=
       dn3Fam M ν g ε N i k-dn3Fam M ν g ε n (slabSite hLN i) (slabSite hLN k) := by
     simp only [gapNH,dn3Fam,restrict,Matrix.sub_apply,Matrix.of_apply]; ring
@@ -342,6 +360,12 @@ theorem dn3Fam_comparable : ∃ c,0≤c ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ
       Real.exp (-(a/768)*slabDistance i k)*Real.exp (-(a/768)*(depth i : ℝ)) := by
     rw [← Real.exp_add]; ring_nf
   rw [x]; ring
+
+include hν hg in
+theorem dn3Fam_comparable : ∃ c,0≤c ∧ ∀ {ε : ℝ},ε ∈ Set.Icc (0:ℝ) 1 → ε*n3W ν g≤1/2 →
+    EndComparable (dn3Fam M ν g ε) (ε*c) (a/768) (a/768) := by
+  obtain ⟨c,c0,h⟩ := dn3Fam_comparable_unif hν hg
+  exact ⟨c,c0,h M⟩
 
 end
 end SlabHeat3D.Bonded
