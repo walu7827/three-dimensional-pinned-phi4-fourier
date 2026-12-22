@@ -48,8 +48,14 @@ estimate \eqref{eq:budget} & Verified on the original finite slab:
 \eqref{eq:main} is derived in \texttt{physical\_observation\_limit}
 from these and the conclusions of Estimate~\ref{est:p}, which enter as
 an explicit hypothesis.\\[3pt]
-Positive widths in Proposition~\ref{pr:cross}, Estimate~\ref{est:p}
-and Section~\ref{sec:kin} & The Lean proofs remain incomplete.\\
+The stability bound \eqref{eq:stable} in Estimate~\ref{est:p}
+& Verified for every $\ell>0$ on the symmetry sector of the original
+model: \texttt{stable\_estimate}. Along every sequence with
+$n\to\infty$, $c\le M/n\le C$ and $n\eps^2\to\ell$, eventually
+$K_e$ is invertible and $\|K_e^{-1}\|+\|K_e^{-1}B\|\le C_\ell$.\\[3pt]
+Positive widths in Proposition~\ref{pr:cross}, the remaining parts of
+Estimate~\ref{est:p} and Section~\ref{sec:kin} & The Lean proofs remain
+incomplete.\\
 \bottomrule
 \end{tabular}
 \end{center}
