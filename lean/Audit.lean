@@ -11004,3 +11004,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.spin_null
 #print axioms SlabHeat3D.EulerSum.return_pair_form
 #print axioms SlabHeat3D.EulerSum.return_truncate
+#print axioms SlabHeat3D.EulerSum.pol_energy
+#print axioms SlabHeat3D.EulerSum.same_small
+#print axioms SlabHeat3D.EulerSum.pol_mismatch
+#print axioms SlabHeat3D.EulerSum.pol_conj
