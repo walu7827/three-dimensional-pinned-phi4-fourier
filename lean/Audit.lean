@@ -11367,3 +11367,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_F_bound
 #print axioms SlabHeat3D.slab_read_vI
 #print axioms SlabHeat3D.slab_meet_int
+#print axioms SlabHeat3D.Tensor.read3_perm_sq
+#print axioms SlabHeat3D.rise_split
+#print axioms SlabHeat3D.slab_meet_insert
+#print axioms SlabHeat3D.insert_int
+#print axioms SlabHeat3D.rise_h4
