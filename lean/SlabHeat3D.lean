@@ -503,3 +503,4 @@ import SlabHeat3D.M4SlotPerm
 import SlabHeat3D.M4RiseSplit
 import SlabHeat3D.M4RiseMeet
 import SlabHeat3D.M4RiseH4
+import SlabHeat3D.M4WeakOne
