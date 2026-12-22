@@ -11343,3 +11343,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_gr_read_two_a
 #print axioms SlabHeat3D.slab_gr_read_two_c
 #print axioms SlabHeat3D.slab_gr_read_two_e
+#print axioms SlabHeat3D.Tensor.read_pair
+#print axioms SlabHeat3D.Tensor.read_diff
+#print axioms SlabHeat3D.slab_rest_norm
+#print axioms SlabHeat3D.slab_gr_read_three
