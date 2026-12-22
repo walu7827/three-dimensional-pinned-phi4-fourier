@@ -513,3 +513,5 @@ import SlabHeat3D.M4WeakParams
 import SlabHeat3D.M4WeakCoef
 import SlabHeat3D.M4WeakGrowth
 import SlabHeat3D.M4WeakAbsorb
+import SlabHeat3D.M4WeakSum
+import SlabHeat3D.M4WeakBound

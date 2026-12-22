@@ -11384,3 +11384,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.grV_norm_le
 #print axioms SlabHeat3D.weakE_growth
 #print axioms SlabHeat3D.weak_absorb
+#print axioms SlabHeat3D.FiniteMin.weak_iter_geom
+#print axioms SlabHeat3D.weak_C1_exists
+#print axioms SlabHeat3D.slab_gr_weak_first

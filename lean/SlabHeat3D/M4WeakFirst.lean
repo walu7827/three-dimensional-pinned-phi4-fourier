@@ -9,7 +9,7 @@ of the last solution, and the product in front of it is at most `n^{-1}`".
 * `dRead_le_norm` — every reading has norm at most `P²` times the tensor
   (one Bessel family and two bounded columns, `read3_bessel`);
 * `slab_weak_first` — with `e^{5A_0-5A_H}≤n^{-1}`:
-  `d_{i_0}≤n^{-1/2}(He^{2A_0}+P²X_{i_0+H+1})`.
+  `d_{i_0}≤n^{-1/2}(15e^{2A_0}+P²X_{i_0+H+1})`.
 -/
 
 namespace SlabHeat3D
@@ -52,23 +52,23 @@ theorem dRead_le_norm {j : ℕ} (K : Ten J j) : dRead U K ≤ physRowConst ν^2*
 
 /-- **The first bound of le:gr-weak on the slab**, before choosing `A_0`:
 if the product in front of the last reading is at most `n^{-1}`, then
-`d_{i_0}≤n^{-1/2}(He^{2A_0}+P²X_{i_0+H+1})`. -/
+`d_{i_0}≤n^{-1/2}(15e^{2A_0}+P²X_{i_0+H+1})`. -/
 theorem slab_weak_first {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1)))
     (x : (k : ℕ) → SlotArray J (2*k+2)) (hx : ∀ k,SlotSymmetric (x k))
     (ex : ∀ k (hk : k ≤ m),(O U (x k)).val=((GR m ⟨k+1,by omega⟩ y : PS (2*(m+1))) : H))
-    {rb : ℕ → ℝ} (hrbm : Monotone rb) (hDg : ∀ i : ℕ,∃ (r : ℝ)
+    {rb : ℕ → ℝ} (hrbm : Monotone rb) (hDg : ∀ i : ℕ,i ≤ i0+HH → ∃ (r : ℝ)
       (O₁ : symmetricTensors J (2*(i+1)+1+1) →ₗ[ℂ] (Phase n M → ℂ)) (E : _)
       (Q : _),DiagonalGradeEstimate U ν 1 ε r O₁ E Q ∧ 0 ≤ r ∧ r ≤ rb i)
     (hεN : ∀ i,i ≤ i0+HH → 6*(ε/ν^4)*(pairs (2*(i+1)+2)).card ≤ 1)
     {C : ℝ} (hc : 0<C) (decay : ∀ u ∈ Set.Icc (0:ℝ) n,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
     (hn : 0<n) {X : ℕ → ℝ} (hXm : Monotone X) (hX : ∀ k,0 ≤ X k) {L A0 : ℝ} (hL : 0 ≤ L)
-    (hε' : ε ≤ L/Real.sqrt n) (hA0 : 0 ≤ A0)
+    (hε' : ε ≤ L/Real.sqrt n) (hA0 : 1 ≤ 4*A0)
     (hEA : ∀ h' < HH,weakE ν C L (rb (i0+h'+1)) (X (i0+h'+2)) (i0+h')*(2+L) ≤ Real.exp (A0*(11/10)^h'/2))
     (hnorm : ∀ k ≤ m,‖(WithLp.toLp 2 (x k) : Ten J (2*k+2))‖ ≤ X k)
     (hK : ∀ k (hk : k ≤ m),‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X k)
     (hfin : Real.exp (5*A0-5*(A0*(11/10)^HH)) ≤ (n:ℝ)⁻¹) :
     dRead U (WithLp.toLp 2 (x (i0+1)) : Ten J (2*(i0+1)+2)) ≤
-      (Real.sqrt n)⁻¹*(HH*Real.exp (2*A0)+physRowConst ν^2*X (i0+HH+1)) := by
+      (Real.sqrt n)⁻¹*(15*Real.exp (2*A0)+physRowConst ν^2*X (i0+HH+1)) := by
   have h := slab_weak_chain hν hε hs hm y x hx ex hrbm hDg hεN hc decay hn hXm hX hL hε' hA0 hEA hnorm hK
   have hnr : (1:ℝ) ≤ n := by exact_mod_cast hn
   have hP0 : 0 ≤ physRowConst ν := physRowConst_nonneg ν
@@ -86,7 +86,7 @@ theorem slab_weak_first {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1))
       (Real.sqrt n)⁻¹*(physRowConst ν^2*X (i0+HH+1)) :=
     mul_le_mul (hfin.trans hinv) hlast hd0 (inv_nonneg.mpr sn.le)
   calc _ ≤ _ := h
-    _ ≤ HH*((Real.sqrt n)⁻¹*Real.exp (2*A0))+(Real.sqrt n)⁻¹*(physRowConst ν^2*X (i0+HH+1)) := by linarith
+    _ ≤ 15*((Real.sqrt n)⁻¹*Real.exp (2*A0))+(Real.sqrt n)⁻¹*(physRowConst ν^2*X (i0+HH+1)) := by linarith
     _ = _ := by ring
 
 end

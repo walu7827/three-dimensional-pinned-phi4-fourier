@@ -1,5 +1,5 @@
 import SlabHeat3D.M4WeakRead
-import SlabHeat3D.M4WeakIter
+import SlabHeat3D.M4WeakSum
 
 /-!
 # M4: the iteration of le:gr-weak on the slab
@@ -11,8 +11,8 @@ absorbs `log E_i` and the fixed constants, and
 
 `slab_weak_chain`: with `h=ne^{-2A_{h'}}` at the `h'`-th degree and
 `E_{i}(2+L)≤e^{A_{h'}/2}`, `slab_weak_d` and `weak_step_absorb` give the
-displayed inequality at every degree, and `weak_iter` sums it:
-`d_{i_0}≤H n^{-1/2}e^{2A_0}+e^{5A_0-5A_H}d_{i_0+H}`.
+displayed inequality at every degree, and `weak_iter_geom` sums it:
+`d_{i_0}≤15n^{-1/2}e^{2A_0}+e^{5A_0-5A_H}d_{i_0+H}`.
 -/
 
 namespace SlabHeat3D
@@ -48,22 +48,23 @@ monotone, and `E_i` is taken with `r̄_{i+1}`, `X_{i+2}`. -/
 theorem slab_weak_chain {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1)))
     (x : (k : ℕ) → SlotArray J (2*k+2)) (hx : ∀ k,SlotSymmetric (x k))
     (ex : ∀ k (hk : k ≤ m),(O U (x k)).val=((GR m ⟨k+1,by omega⟩ y : PS (2*(m+1))) : H))
-    {rb : ℕ → ℝ} (hrbm : Monotone rb) (hDg : ∀ i : ℕ,∃ (r : ℝ)
+    {rb : ℕ → ℝ} (hrbm : Monotone rb) (hDg : ∀ i : ℕ,i ≤ i0+HH → ∃ (r : ℝ)
       (O₁ : symmetricTensors J (2*(i+1)+1+1) →ₗ[ℂ] (Phase n M → ℂ)) (E : _)
       (Q : _),DiagonalGradeEstimate U ν 1 ε r O₁ E Q ∧ 0 ≤ r ∧ r ≤ rb i)
     (hεN : ∀ i,i ≤ i0+HH → 6*(ε/ν^4)*(pairs (2*(i+1)+2)).card ≤ 1)
     {C : ℝ} (hc : 0<C) (decay : ∀ u ∈ Set.Icc (0:ℝ) n,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
     (hn : 0<n) {X : ℕ → ℝ} (hXm : Monotone X) (hX : ∀ k,0 ≤ X k) {L A0 : ℝ} (hL : 0 ≤ L)
-    (hε' : ε ≤ L/Real.sqrt n) (hA0 : 0 ≤ A0)
+    (hε' : ε ≤ L/Real.sqrt n) (hA0 : 1 ≤ 4*A0)
     (hEA : ∀ h' < HH,weakE ν C L (rb (i0+h'+1)) (X (i0+h'+2)) (i0+h')*(2+L) ≤ Real.exp (A0*(11/10)^h'/2))
     (hnorm : ∀ k ≤ m,‖(WithLp.toLp 2 (x k) : Ten J (2*k+2))‖ ≤ X k)
     (hK : ∀ k (hk : k ≤ m),‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X k) :
     dRead U (WithLp.toLp 2 (x (i0+1)) : Ten J (2*(i0+1)+2)) ≤
-      HH*((Real.sqrt n)⁻¹*Real.exp (2*A0))+Real.exp (5*A0-5*(A0*(11/10)^HH))*
+      15*((Real.sqrt n)⁻¹*Real.exp (2*A0))+Real.exp (5*A0-5*(A0*(11/10)^HH))*
         dRead U (WithLp.toLp 2 (x (i0+HH+1)) : Ten J (2*(i0+HH+1)+2)) := by
   have hnr : (0:ℝ)<n := by exact_mod_cast hn
   have hεn := eps_sq_le hn hε' hε
-  refine weak_iter (fun h' => dRead U (WithLp.toLp 2 (x (i0+h'+1)) : Ten J (2*(i0+h'+1)+2))) hA0
+  have hA0' : 0 ≤ A0 := by linarith
+  refine weak_iter_geom (fun h' => dRead U (WithLp.toLp 2 (x (i0+h'+1)) : Ten J (2*(i0+h'+1)+2))) hA0
     (inv_nonneg.mpr (Real.sqrt_nonneg _)) HH fun h' hh' => ?_
   set A := A0*(11/10:ℝ)^h' with hAdef
   have hA : 0 ≤ A := by positivity
@@ -73,8 +74,8 @@ theorem slab_weak_chain {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1))
     have : Real.exp (-(2*A)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
     calc hstep ≤ n*1 := mul_le_mul_of_nonneg_left this hnr.le
       _ = n := mul_one _
-  obtain ⟨r,O₁,E₁,Q₁,hD,hr,hrb⟩ := hDg (i0+h')
-  obtain ⟨r₂,O₂,E₂,Q₂,hD₂,hr₂,hrb₂⟩ := hDg (i0+h'+1)
+  obtain ⟨r,O₁,E₁,Q₁,hD,hr,hrb⟩ := hDg (i0+h') (by omega)
+  obtain ⟨r₂,O₂,E₂,Q₂,hD₂,hr₂,hrb₂⟩ := hDg (i0+h'+1) (by omega)
   have dec : ∀ u ∈ Set.Icc (0:ℝ) hstep,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)) :=
     fun u hu => decay u ⟨hu.1,hu.2.trans hle⟩
   have hrb' : r ≤ rb (i0+h'+1) := hrb.trans (hrbm (Nat.le_succ _))
