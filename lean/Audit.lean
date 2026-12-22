@@ -11355,3 +11355,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.weak_step
 #print axioms SlabHeat3D.grade_coords
 #print axioms SlabHeat3D.diagonalDriftApprox_ten
+#print axioms SlabHeat3D.slot_complex_grade
+#print axioms SlabHeat3D.pair_three
+#print axioms SlabHeat3D.graded_identity
