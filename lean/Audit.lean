@@ -11288,3 +11288,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slabReading_bessel
 #print axioms SlabHeat3D.slab_gr_V
 #print axioms SlabHeat3D.slab_gr_V_op
+#print axioms SlabHeat3D.FiniteMin.exp_duhamel
+#print axioms SlabHeat3D.FiniteMin.duhamel_read
+#print axioms SlabHeat3D.FiniteMin.duhamel_read_sq

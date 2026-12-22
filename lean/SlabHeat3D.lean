@@ -467,3 +467,4 @@ import SlabHeat3D.M4Gronwall
 import SlabHeat3D.M4Tensor
 import SlabHeat3D.M4GrV
 import SlabHeat3D.M4GrVSlab
+import SlabHeat3D.M4Duhamel
