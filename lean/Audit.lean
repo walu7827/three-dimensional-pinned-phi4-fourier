@@ -11331,3 +11331,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.exp_legOp
 #print axioms SlabHeat3D.Tensor.vI_factor
 #print axioms SlabHeat3D.Tensor.read3_vI
+#print axioms SlabHeat3D.Tensor.read3_overlap
+#print axioms SlabHeat3D.Tensor.read3_bessel

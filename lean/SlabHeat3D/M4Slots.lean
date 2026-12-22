@@ -209,4 +209,104 @@ theorem read3_comm {ι : Type*} [Fintype ι] (d : J) (c : Fin 3 → ι → J →
   rw [hc,← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (T.le_opNorm _) 2
 
+/-! ### Inserted columns (the operator `E_J`)
+
+growing.tex: "Let `E_J` insert equal-site physical columns into the slots `J`
+and sum over the site." A column `v` is inserted at slot `r` of a tensor whose
+slot-`r` label is the reference label `d` by the one-leg operator of
+`colMat d v=ve_dᵀ`. -/
+
+/-- The column matrix `ve_dᵀ`. -/
+def colMat (d : J) (v : J → ℝ) : Matrix J J ℝ := Matrix.of fun x y => if y=d then v x else 0
+
+theorem colMat_transpose_mulVec (d : J) (v w : J → ℝ) :
+    (colMat d v).transpose.mulVec w=(v ⬝ᵥ w) • (Pi.single d 1 : J → ℝ) := by
+  funext y
+  simp only [Matrix.mulVec,dotProduct,Matrix.transpose_apply,colMat,Matrix.of_apply,Pi.smul_apply,
+    smul_eq_mul,Pi.single_apply]
+  split_ifs <;> simp [mul_comm]
+
+/-- **An overlapping slot**: propagating an inserted column and reading it gives
+the scalar entry `v·(Fᵀc_k)` times the reading at the reference label. -/
+theorem read3_overlap {ι : Type*} (c : Fin 3 → ι → J → ℝ) (F : Matrix J J ℝ) (d : J) (v : J → ℝ)
+    (k : Fin 3) (G : Ten J j) (i : ι) (ρ : Rest s → J) :
+    read3 s hs c (legOp F (s k) (legOp (colMat d v) (s k) G)) (i,ρ)=
+      (v ⬝ᵥ F.transpose.mulVec (c k i))*read3 s hs (setCol c k fun _ => Pi.single d 1) G (i,ρ) := by
+  rw [← ContinuousLinearMap.comp_apply,legOp_mul,read3_legOp,Matrix.transpose_mul]
+  simp_rw [← Matrix.mulVec_mulVec,colMat_transpose_mulVec]
+  simp only [read3]
+  rw [mul_sum]
+  refine sum_congr rfl fun y _ => ?_
+  rw [Fintype.prod_eq_mul_prod_subtype_ne _ k,Fintype.prod_eq_mul_prod_subtype_ne _ k]
+  have e : ∀ (g : ι → J → ℝ) (k' : {k' // k' ≠ k}),setCol c k g k'.1=c k'.1 := fun g k' => by
+    simp [setCol,k'.2]
+  simp only [e]
+  simp only [setCol,if_pos rfl,if_true,Pi.smul_apply,smul_eq_mul]
+  ring
+
+/-- **Operators on a remaining leg pass through `qRead`.** -/
+theorem qRead_legOp_rest {ι : Type*} (d : J) (c : Fin 3 → ι → J → ℝ) (i : ι) (M : Matrix J J ℝ) {r : Fin j}
+    (hr : r ∉ Set.range s) (G : Ten J j) :
+    qRead s d c i (legOp M r G)=legOp M r (qRead s d c i G) := by
+  have h : ∀ k,s k ≠ r := fun k e => hr ⟨k,e⟩
+  have c0 := congrArg (fun T => T G) (legOp_comm (rowMat d (c 2 i)) M (h 2))
+  have c1 := congrArg (fun T => T (legOp (rowMat d (c 2 i)) (s 2) G)) (legOp_comm (rowMat d (c 1 i)) M (h 1))
+  have c2 := congrArg (fun T => T (legOp (rowMat d (c 1 i)) (s 1) (legOp (rowMat d (c 2 i)) (s 2) G)))
+    (legOp_comm (rowMat d (c 0 i)) M (h 0))
+  simp only [ContinuousLinearMap.comp_apply] at c0 c1 c2
+  simp only [qRead,ContinuousLinearMap.comp_apply]
+  rw [c0,c1,c2]
+
+/-- **Analysis bound for the reading**: one Bessel column family (slot
+`k₀`), the others of length at most `L`. -/
+theorem read3_bessel {ι : Type*} [Fintype ι] (c : Fin 3 → ι → J → ℝ) (k0 : Fin 3) {β L : ℝ} (hL0 : 0 ≤ L)
+    (hb : ∀ v : J → ℝ,∑ i,(v ⬝ᵥ c k0 i)^2 ≤ β*(v ⬝ᵥ v))
+    (hl : ∀ k,k ≠ k0 → ∀ i,c k i ⬝ᵥ c k i ≤ L) (G : Ten J j) :
+    ∑ q : ι × (Rest s → J),read3 s hs c G q^2 ≤ β*L^2*‖G‖^2 := by
+  set Y := fun (x : J) (τ : {k // k ≠ k0} → J) => (Equiv.piSplitAt k0 (fun _ => J)).symm (x,τ)
+  set g : (Rest s → J) → ({k // k ≠ k0} → J) → J → ℝ := fun ρ τ x => G.ofLp ((splitE s hs).symm (Y x τ,ρ))
+  set P : ι → ({k // k ≠ k0} → J) → ℝ := fun i τ => ∏ k' : {k // k ≠ k0},c k'.1 i (τ k')
+  have hY : ∀ x τ k' (h : k' ≠ k0),Y x τ k'=τ ⟨k',h⟩ := fun x τ k' h => by simp [Y,Equiv.piSplitAt,h]
+  have hr : ∀ i ρ,read3 s hs c G (i,ρ)=∑ τ,P i τ*(g ρ τ ⬝ᵥ c k0 i) := by
+    intro i ρ
+    simp only [read3]
+    rw [sum_split k0]
+    refine sum_congr rfl fun τ _ => ?_
+    simp only [dotProduct,mul_sum]
+    refine sum_congr rfl fun x _ => ?_
+    rw [Fintype.prod_eq_mul_prod_subtype_ne _ k0,split_symm_apply]
+    have e : ∏ k' : {k // k ≠ k0},c k'.1 i ((Equiv.piSplitAt k0 (fun _ => J)).symm (x,τ) k'.1)=P i τ :=
+      Finset.prod_congr rfl fun k' _ => by rw [show (Equiv.piSplitAt k0 (fun _ => J)).symm (x,τ)=Y x τ from rfl,hY x τ k' k'.2]
+    rw [e]; simp only [g]; ring
+  have hP : ∀ i,∑ τ,P i τ^2 ≤ L^2 := by
+    intro i
+    have e : ∑ τ,P i τ^2=∏ k' : {k // k ≠ k0},∑ x,c k'.1 i x^2 := by
+      rw [Fintype.prod_sum]; exact sum_congr rfl fun τ _ => by simp only [P,← Finset.prod_pow]
+    rw [e]
+    have hcard : Fintype.card {k : Fin 3 // k ≠ k0}=2 := by fin_cases k0 <;> rfl
+    calc ∏ k' : {k // k ≠ k0},∑ x,c k'.1 i x^2 ≤ ∏ _k' : {k // k ≠ k0},L :=
+          Finset.prod_le_prod (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+            fun k' _ => by simpa [dotProduct,sq] using hl k'.1 k'.2 i
+      _ = L^2 := by rw [Finset.prod_const,Finset.card_univ,hcard]
+  have hpt : ∀ i ρ,read3 s hs c G (i,ρ)^2 ≤ L^2*∑ τ,(g ρ τ ⬝ᵥ c k0 i)^2 := by
+    intro i ρ
+    rw [hr]
+    exact (Finset.sum_mul_sq_le_sq_mul_sq _ _ _).trans
+      (mul_le_mul_of_nonneg_right (hP i) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
+  rw [Fintype.sum_prod_type]
+  calc ∑ i,∑ ρ,read3 s hs c G (i,ρ)^2 ≤ ∑ i,∑ ρ,L^2*∑ τ,(g ρ τ ⬝ᵥ c k0 i)^2 :=
+        sum_le_sum fun i _ => sum_le_sum fun ρ _ => hpt i ρ
+    _ = L^2*∑ ρ,∑ τ,∑ i,(g ρ τ ⬝ᵥ c k0 i)^2 := by
+        simp only [← mul_sum]; congr 1; rw [sum_comm]; exact sum_congr rfl fun ρ _ => sum_comm
+    _ ≤ L^2*∑ ρ,∑ τ,β*(g ρ τ ⬝ᵥ g ρ τ) :=
+        mul_le_mul_of_nonneg_left (sum_le_sum fun ρ _ => sum_le_sum fun τ _ => hb _) (sq_nonneg _)
+    _ = β*L^2*‖G‖^2 := by
+        rw [norm_sq_splitE s hs]
+        simp only [← mul_sum]
+        have : ∀ ρ,∑ τ,g ρ τ ⬝ᵥ g ρ τ=∑ y : Fin 3 → J,G.ofLp ((splitE s hs).symm (y,ρ))^2 := by
+          intro ρ
+          rw [sum_split k0 (fun y => G.ofLp ((splitE s hs).symm (y,ρ))^2)]
+          exact sum_congr rfl fun τ _ => by simp [dotProduct,g,Y,sq]
+        simp only [this]; ring
+
 end SlabHeat3D.Tensor
