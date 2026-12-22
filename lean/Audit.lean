@@ -11254,3 +11254,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.energy_growth
 #print axioms SlabHeat3D.FiniteMin.energy_norm_growth
 #print axioms SlabHeat3D.FiniteMin.exp_energy_bound
+#print axioms SlabHeat3D.FiniteMin.level_telescope
+#print axioms SlabHeat3D.FiniteMin.level_sum
+#print axioms SlabHeat3D.FiniteMin.level_sum_bound
