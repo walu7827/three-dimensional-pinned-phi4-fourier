@@ -479,3 +479,5 @@ import SlabHeat3D.M4ReadOneSlab
 import SlabHeat3D.M4ReadTwo
 import SlabHeat3D.M4Slots
 import SlabHeat3D.M4ReadOneTen
+import SlabHeat3D.M4GrVSub
+import SlabHeat3D.M4VI

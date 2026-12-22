@@ -121,4 +121,92 @@ theorem norm_sq_splitE (K : Ten J j) :
   rw [EuclideanSpace.norm_sq_eq,sum_splitE s hs]
   simp [sq_abs]
 
+/-! ### Operators on the remaining legs
+
+growing.tex: `V^{(I)}=U_I^{⊗3}⊗V_{j-3}`; the factor on the unread legs passes
+through the reading with its operator norm. We characterize "acting on the
+remaining legs" by commuting with every one-leg operator on a marked slot. -/
+
+/-- Scaling the columns scales the reading. -/
+theorem read3_smul {ι : Type*} (c : Fin 3 → ι → J → ℝ) (lam : Fin 3 → ℝ) (K : Ten J j) (i : ι)
+    (ρ : Rest s → J) :
+    read3 s hs (fun k (_ : Unit) => lam k • c k i) K ((),ρ)=(∏ k,lam k)*read3 s hs c K (i,ρ) := by
+  simp only [read3,Pi.smul_apply,smul_eq_mul,Finset.prod_mul_distrib,mul_sum]
+  exact sum_congr rfl fun y _ => by ring
+
+/-- Unit columns read the entries. -/
+theorem read3_unit (z : Fin 3 → J) (K : Ten J j) (ρ : Rest s → J) :
+    read3 s hs (fun k (_ : Unit) => (Pi.single (z k) 1 : J → ℝ)) K ((),ρ)=K.ofLp ((splitE s hs).symm (z,ρ)) := by
+  simp only [read3]
+  have e : ∀ y : Fin 3 → J,(∏ k,(Pi.single (z k) 1 : J → ℝ) (y k))=if y=z then 1 else 0 := by
+    intro y
+    by_cases h : y=z
+    · subst h; simp
+    · obtain ⟨k,hk⟩ : ∃ k,y k ≠ z k := by
+        by_contra hc; push_neg at hc; exact h (funext hc)
+      rw [if_neg h]
+      exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [Pi.single_apply,hk])
+  simp_rw [e,ite_mul,one_mul,zero_mul]
+  simp
+
+/-- The row matrix `e_dvᵀ`. -/
+def rowMat (d : J) (v : J → ℝ) : Matrix J J ℝ := Matrix.of fun x y => if x=d then v y else 0
+
+theorem rowMat_transpose_single (d : J) (v : J → ℝ) (z : J) :
+    (rowMat d v).transpose.mulVec (Pi.single z 1)=(if z=d then (1:ℝ) else 0) • v := by
+  funext y
+  simp only [Matrix.mulVec,dotProduct,Matrix.transpose_apply,rowMat,Matrix.of_apply,Pi.single_apply,
+    mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true,Pi.smul_apply,smul_eq_mul]
+  split_ifs <;> simp
+
+/-- The reading of the output site `i`, put back on the slots at the label `d`. -/
+noncomputable def qRead {ι : Type*} (d : J) (c : Fin 3 → ι → J → ℝ) (i : ι) : Ten J j →L[ℝ] Ten J j :=
+  (legOp (rowMat d (c 0 i)) (s 0)).comp ((legOp (rowMat d (c 1 i)) (s 1)).comp (legOp (rowMat d (c 2 i)) (s 2)))
+
+theorem qRead_apply {ι : Type*} (d : J) (c : Fin 3 → ι → J → ℝ) (i : ι) (K : Ten J j) (z : Fin 3 → J)
+    (ρ : Rest s → J) :
+    (qRead s d c i K).ofLp ((splitE s hs).symm (z,ρ))=
+      (∏ k,if z k=d then (1:ℝ) else 0)*read3 s hs c K (i,ρ) := by
+  rw [← read3_unit s hs z,qRead]
+  simp only [ContinuousLinearMap.comp_apply]
+  rw [read3_three s hs _ (fun k => rowMat d (c k i))]
+  simp only [rowMat_transpose_single]
+  exact read3_smul s hs c _ K i ρ
+
+theorem norm_qRead {ι : Type*} (d : J) (c : Fin 3 → ι → J → ℝ) (i : ι) (K : Ten J j) :
+    ‖qRead s d c i K‖^2=∑ ρ : Rest s → J,read3 s hs c K (i,ρ)^2 := by
+  rw [norm_sq_splitE s hs]
+  refine sum_congr rfl fun ρ _ => ?_
+  simp only [qRead_apply s hs,mul_pow]
+  rw [← sum_mul]
+  have e : ∀ z : Fin 3 → J,(∏ k,if z k=d then (1:ℝ) else 0)^2=if z=fun _ => d then 1 else 0 := by
+    intro z
+    by_cases h : z=fun _ => d
+    · subst h; simp
+    · obtain ⟨k,hk⟩ : ∃ k,z k ≠ d := by
+        by_contra hc; push_neg at hc; exact h (funext hc)
+      rw [if_neg h,Finset.prod_eq_zero (Finset.mem_univ k) (by simp [hk])]; simp
+  simp_rw [e]
+  simp
+
+/-- **Operators on the remaining legs pass through the reading**: if `T`
+commutes with every one-leg operator on a marked slot, then
+`‖D_ITG‖≤‖T‖‖D_IG‖`. -/
+theorem read3_comm {ι : Type*} [Fintype ι] (d : J) (c : Fin 3 → ι → J → ℝ) (T : Ten J j →L[ℝ] Ten J j)
+    (hT : ∀ (M : Matrix J J ℝ) (k : Fin 3),T.comp (legOp M (s k))=(legOp M (s k)).comp T) (G : Ten J j) :
+    ∑ q : ι × (Rest s → J),read3 s hs c (T G) q^2 ≤ ‖T‖^2*∑ q : ι × (Rest s → J),read3 s hs c G q^2 := by
+  rw [Fintype.sum_prod_type,Fintype.sum_prod_type,mul_sum]
+  refine sum_le_sum fun i _ => ?_
+  rw [← norm_qRead s hs d c i,← norm_qRead s hs d c i]
+  have hc : qRead s d c i (T G)=T (qRead s d c i G) := by
+    simp only [qRead,ContinuousLinearMap.comp_apply]
+    have h0 := congrArg (fun F => F (legOp (rowMat d (c 1 i)) (s 1) (legOp (rowMat d (c 2 i)) (s 2) G)))
+      (hT (rowMat d (c 0 i)) 0)
+    have h1 := congrArg (fun F => F (legOp (rowMat d (c 2 i)) (s 2) G)) (hT (rowMat d (c 1 i)) 1)
+    have h2 := congrArg (fun F => F G) (hT (rowMat d (c 2 i)) 2)
+    simp only [ContinuousLinearMap.comp_apply] at h0 h1 h2
+    rw [← h2,← h1,← h0]
+  rw [hc,← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _) (T.le_opNorm _) 2
+
 end SlabHeat3D.Tensor

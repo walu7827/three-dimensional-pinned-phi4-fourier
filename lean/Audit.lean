@@ -11326,3 +11326,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.read3_three
 #print axioms SlabHeat3D.slab_gr_read_ten
 #print axioms SlabHeat3D.slab_gr_read_ten_adj
+#print axioms SlabHeat3D.Tensor.gr_V_LS
+#print axioms SlabHeat3D.Tensor.read3_comm
+#print axioms SlabHeat3D.Tensor.exp_legOp
+#print axioms SlabHeat3D.Tensor.vI_factor
+#print axioms SlabHeat3D.Tensor.read3_vI
