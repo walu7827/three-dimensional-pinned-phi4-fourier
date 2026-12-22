@@ -435,3 +435,4 @@ import SlabHeat3D.ZeroGrid
 import SlabHeat3D.ZeroSample
 import SlabHeat3D.FibreComp
 import SlabHeat3D.FibreNear
+import SlabHeat3D.FibreOuter

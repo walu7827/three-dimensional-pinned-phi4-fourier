@@ -11037,3 +11037,15 @@ import SlabHeat3D
 #print axioms SlabHeat3D.comp_int_near
 #print axioms SlabHeat3D.zero_collision
 #print axioms SlabHeat3D.inner_fibre
+#print axioms SlabHeat3D.mismatch_count
+#print axioms SlabHeat3D.outer_sin
+#print axioms SlabHeat3D.l1_split
+#print axioms SlabHeat3D.ker_l1
+#print axioms SlabHeat3D.mul_re_lower
+#print axioms SlabHeat3D.lam_tail
+#print axioms SlabHeat3D.grid_lam
+#print axioms SlabHeat3D.pMul_int_lower
+#print axioms SlabHeat3D.int_comp
+#print axioms SlabHeat3D.cube_bound
+#print axioms SlabHeat3D.ker_bound
+#print axioms SlabHeat3D.outer_fibre
