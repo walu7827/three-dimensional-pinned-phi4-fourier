@@ -431,3 +431,5 @@ import SlabHeat3D.ZeroFibre
 import SlabHeat3D.KernelOp
 import SlabHeat3D.StepRiemann
 import SlabHeat3D.ZeroRiemann
+import SlabHeat3D.ZeroGrid
+import SlabHeat3D.ZeroSample

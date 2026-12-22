@@ -11023,3 +11023,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.kernel_riemann
 #print axioms SlabHeat3D.zeroReturn_interval
 #print axioms SlabHeat3D.zeroInt_riemann
+#print axioms SlabHeat3D.EulerSum.bare_form_fibres
+#print axioms SlabHeat3D.EulerSum.fibreForm_zero
+#print axioms SlabHeat3D.zeroK_eq
+#print axioms SlabHeat3D.sqSym_sample
+#print axioms SlabHeat3D.gMul_sample
+#print axioms SlabHeat3D.gKer_sample
+#print axioms SlabHeat3D.zero_fibre_compare
