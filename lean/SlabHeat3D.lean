@@ -523,3 +523,4 @@ import SlabHeat3D.M4ThetaSlot
 import SlabHeat3D.M4GrWeak
 import SlabHeat3D.M4GrLayer
 import SlabHeat3D.M4Locality
+import SlabHeat3D.M4OffNorm

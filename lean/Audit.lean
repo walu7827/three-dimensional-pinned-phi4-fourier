@@ -11397,3 +11397,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.exists_coefs
 #print axioms SlabHeat3D.gr_layer_first
 #print axioms SlabHeat3D.flow_locality
+#print axioms SlabHeat3D.gr_cost_flow
+#print axioms SlabHeat3D.offNorm_row
+#print axioms SlabHeat3D.offNorm_col

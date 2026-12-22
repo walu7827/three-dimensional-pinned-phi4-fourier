@@ -157,6 +157,7 @@ theorem coord_exponential_sum (a : J) {t : ℝ} (ht : 0<t) :
   simp only [coordDist,coordSite,Sum.elim_inl,Sum.elim_inr,id] at h ⊢
   linarith
 
+omit [NeZero M] in
 /-- **Exponential locality of the one-leg propagation**, uniformly in the
 slab dimensions and the coupling: `|(U(τ))_{bc}|≤e^{κτ}e^{-μ·dist(b,c)}`. -/
 theorem flow_locality {ν : ℝ} (hν : 0<ν) :
