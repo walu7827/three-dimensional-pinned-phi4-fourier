@@ -11352,3 +11352,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_gr_read_three_adj
 #print axioms SlabHeat3D.Tensor.gr_read_four
 #print axioms SlabHeat3D.slab_gr_read_four
+#print axioms SlabHeat3D.FiniteMin.weak_step
