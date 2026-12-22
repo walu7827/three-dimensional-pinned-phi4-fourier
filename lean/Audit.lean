@@ -11374,3 +11374,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.rise_h4
 #print axioms SlabHeat3D.slab_weak_one
 #print axioms SlabHeat3D.slab_weak_degree
+#print axioms SlabHeat3D.slab_raise_le
+#print axioms SlabHeat3D.slab_weak_E
