@@ -11260,3 +11260,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.unroll
 #print axioms SlabHeat3D.FiniteMin.geom_partial
 #print axioms SlabHeat3D.FiniteMin.weak_iter
+#print axioms SlabHeat3D.FiniteMin.avg_identity
+#print axioms SlabHeat3D.FiniteMin.gronwall_affine
+#print axioms SlabHeat3D.FiniteMin.interval_decay
