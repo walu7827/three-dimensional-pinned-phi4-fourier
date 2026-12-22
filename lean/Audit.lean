@@ -11291,3 +11291,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.exp_duhamel
 #print axioms SlabHeat3D.FiniteMin.duhamel_read
 #print axioms SlabHeat3D.FiniteMin.duhamel_read_sq
+#print axioms SlabHeat3D.FiniteMin.time_pairing
