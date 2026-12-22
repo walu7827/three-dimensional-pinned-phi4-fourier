@@ -11358,3 +11358,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slot_complex_grade
 #print axioms SlabHeat3D.pair_three
 #print axioms SlabHeat3D.graded_identity
+#print axioms SlabHeat3D.graded_re_bound
+#print axioms SlabHeat3D.graded_M_bound
+#print axioms SlabHeat3D.slab_mOp_inv
+#print axioms SlabHeat3D.slab_pOp_le
