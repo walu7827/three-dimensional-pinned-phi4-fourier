@@ -11391,3 +11391,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.second_slab
 #print axioms SlabHeat3D.slab_gr_weak_second
 #print axioms SlabHeat3D.second_C2_exists
+#print axioms SlabHeat3D.kgV_adjoint_theta
+#print axioms SlabHeat3D.theta_slotObservable
+#print axioms SlabHeat3D.slab_gr_weak
+#print axioms SlabHeat3D.exists_coefs

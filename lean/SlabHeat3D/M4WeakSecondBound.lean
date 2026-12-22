@@ -86,7 +86,8 @@ theorem slab_gr_weak_second {L Cg C2 : ℝ} (hL : 0 ≤ L)
     (hm : (⌈10*(k:ℝ)+1000*Real.log (2+Real.log n)⌉₊:ℝ) ≤ m+1)
     (small : ε*Real.exp (Cg*(((2*(m+1):ℕ):ℝ)+1)^4) ≤ 1/10)
     (hεN : 6*(ε/ν^4)*(((2*(m+1))^2:ℕ):ℝ) ≤ 1)
-    (y : PS (2*(m+1))) (hy : ‖y‖ ≤ 1) (hKy : ‖KG (m+1) y‖ ≤ 1)
+    (y : PS (2*(m+1))) (hy : ‖y‖ ≤ 1)
+    (hKW : ∀ l : Fin (m+2),2 ≤ (l:ℕ) → (l:ℕ) ≤ m → ‖((GR m l (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ 1)
     (x : (k : ℕ) → SlotArray J (2*k+2)) (hx : ∀ k,SlotSymmetric (x k))
     (ex : ∀ k (hk : k ≤ m),(O U (x k)).val=((GR m ⟨k+1,by omega⟩ y : PS (2*(m+1))) : H))
     (Y : Ten J (2*(i+1)+2)) :
@@ -139,7 +140,7 @@ theorem slab_gr_weak_second {L Cg C2 : ℝ} (hL : 0 ≤ L)
     have h0 : 0 ≤ 6*(ε/ν^4) := by positivity
     exact (mul_le_mul_of_nonneg_left this h0).trans hεN
   have hKy' : ‖((GR m ⟨i+2,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ 1 :=
-    (grV_norm_le hν zero_le_one hε m ⟨i+2,by omega⟩ (KG (m+1) y)).trans hKy
+    hKW ⟨i+2,by omega⟩ (by simp only; omega) (by simp only; omega)
   have h := second_slab hν hε hs hn him y (r:=gibbsRb Cg i) (L:=L) (X:=Real.sqrt 2)
     (Real.exp_pos _).le (Real.exp_pos _).le hL (Real.sqrt_nonneg _) hD hD₂ hεN'
     (hrS _ (by omega)) (hrS _ (by omega)) hε' (hx i) (ex i (by omega)) (hx (i+1)) (ex (i+1) (by omega))

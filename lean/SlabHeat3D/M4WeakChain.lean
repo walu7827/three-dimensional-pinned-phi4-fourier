@@ -57,7 +57,7 @@ theorem slab_weak_chain {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1))
     (hε' : ε ≤ L/Real.sqrt n) (hA0 : 1 ≤ 4*A0)
     (hEA : ∀ h' < HH,weakE ν C L (rb (i0+h'+1)) (X (i0+h'+2)) (i0+h')*(2+L) ≤ Real.exp (A0*(11/10)^h'/2))
     (hnorm : ∀ k ≤ m,‖(WithLp.toLp 2 (x k) : Ten J (2*k+2))‖ ≤ X k)
-    (hK : ∀ k (hk : k ≤ m),‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X k) :
+    (hK : ∀ k (hk : k+1 ≤ m),1 ≤ k → ‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X k) :
     dRead U (WithLp.toLp 2 (x (i0+1)) : Ten J (2*(i0+1)+2)) ≤
       15*((Real.sqrt n)⁻¹*Real.exp (2*A0))+Real.exp (5*A0-5*(A0*(11/10)^HH))*
         dRead U (WithLp.toLp 2 (x (i0+HH+1)) : Ten J (2*(i0+HH+1)+2)) := by
@@ -83,7 +83,7 @@ theorem slab_weak_chain {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1))
     fun k hk => (hnorm k (by omega)).trans (hXm hk)
   have hd := slab_weak_d hν hε hs (i:=i0+h') hc hpos dec hn m (by omega) y hr hr₂ hrb' hrb₂ hD hD₂
     (hεN _ (by omega)) (hx _) (ex _ (by omega)) (hx _) (ex _ (by omega)) (hx _) (ex _ (by omega)) (hX _) hεn hle
-    (Xm _ (by omega)) (Xm _ (by omega)) (Xm _ (by omega)) ((hK _ (by omega)).trans (hXm (by omega)))
+    (Xm _ (by omega)) (Xm _ (by omega)) (Xm _ (by omega)) ((hK _ (by omega) (by omega)).trans (hXm (by omega)))
   exact weak_step_absorb hnr hA (weakE_nonneg hν hc (hX _) (hr₂.trans hrb₂) _) hL hε hε'
     (dRead_nonneg _ _) (hEA h' hh') hd
 

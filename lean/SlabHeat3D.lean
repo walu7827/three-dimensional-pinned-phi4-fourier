@@ -518,3 +518,6 @@ import SlabHeat3D.M4WeakBound
 import SlabHeat3D.M4WeakReverse
 import SlabHeat3D.M4WeakSecond
 import SlabHeat3D.M4WeakSecondBound
+import SlabHeat3D.M4Theta
+import SlabHeat3D.M4ThetaSlot
+import SlabHeat3D.M4GrWeak

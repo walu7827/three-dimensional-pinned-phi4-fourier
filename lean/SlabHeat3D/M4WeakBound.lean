@@ -94,7 +94,8 @@ theorem slab_gr_weak_first {C L Cg C1 : ℝ} (hc : 0<C) (hL : 0 ≤ L)
     (hlog : 20*(C1*((k:ℝ)+1)^5) ≤ Real.log n)
     (small : ε*Real.exp (Cg*(((2*(m+1):ℕ):ℝ)+1)^4) ≤ 1/10)
     (hεN : 6*(ε/ν^4)*(((2*(m+1))^2:ℕ):ℝ) ≤ 1)
-    (y : PS (2*(m+1))) (hy : ‖y‖ ≤ 1) (hKy : ‖KG (m+1) y‖ ≤ 1)
+    (y : PS (2*(m+1))) (hy : ‖y‖ ≤ 1)
+    (hKW : ∀ l : Fin (m+2),2 ≤ (l:ℕ) → (l:ℕ) ≤ m → ‖((GR m l (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ 1)
     (x : (k : ℕ) → SlotArray J (2*k+2)) (hx : ∀ k,SlotSymmetric (x k))
     (ex : ∀ k (hk : k ≤ m),(O U (x k)).val=((GR m ⟨k+1,by omega⟩ y : PS (2*(m+1))) : H)) :
     dRead U (WithLp.toLp 2 (x (i0+1)) : Ten J (2*(i0+1)+2)) ≤
@@ -155,10 +156,10 @@ theorem slab_gr_weak_first {C L Cg C1 : ℝ} (hc : 0<C) (hL : 0 ≤ L)
     calc _ ≤ _ := hc
       _ ≤ Real.sqrt 2*1 := mul_le_mul_of_nonneg_left this (Real.sqrt_nonneg _)
       _ = _ := mul_one _
-  have hK : ∀ k' (hk : k' ≤ m),‖((GR m ⟨k'+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ Real.sqrt 2 := by
-    intro k' hk
+  have hK : ∀ k' (hk : k'+1 ≤ m),1 ≤ k' → ‖((GR m ⟨k'+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ Real.sqrt 2 := by
+    intro k' hk h1k
     have h1 : (1:ℝ) ≤ Real.sqrt 2 := by rw [Real.one_le_sqrt]; norm_num
-    exact ((grV_norm_le hν zero_le_one hε m ⟨k'+1,by omega⟩ (KG (m+1) y)).trans hKy).trans h1
+    exact (hKW ⟨k'+1,by omega⟩ (by simp only; omega) (by simp only; omega)).trans h1
   have hεN' : ∀ i,i ≤ i0+HH → 6*(ε/ν^4)*(pairs (2*(i+1)+2)).card ≤ 1 := by
     intro i hi
     have hc : (pairs (2*(i+1)+2)).card ≤ (2*(m+1))^2 :=

@@ -65,7 +65,7 @@ theorem slab_weak_first {i0 HH m : ℕ} (hm : i0+HH+2 ≤ m+1) (y : PS (2*(m+1))
     (hε' : ε ≤ L/Real.sqrt n) (hA0 : 1 ≤ 4*A0)
     (hEA : ∀ h' < HH,weakE ν C L (rb (i0+h'+1)) (X (i0+h'+2)) (i0+h')*(2+L) ≤ Real.exp (A0*(11/10)^h'/2))
     (hnorm : ∀ k ≤ m,‖(WithLp.toLp 2 (x k) : Ten J (2*k+2))‖ ≤ X k)
-    (hK : ∀ k (hk : k ≤ m),‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X k)
+    (hK : ∀ k (hk : k+1 ≤ m),1 ≤ k → ‖((GR m ⟨k+1,by omega⟩ (KG (m+1) y) : PS (2*(m+1))) : H)‖ ≤ X k)
     (hfin : Real.exp (5*A0-5*(A0*(11/10)^HH)) ≤ (n:ℝ)⁻¹) :
     dRead U (WithLp.toLp 2 (x (i0+1)) : Ten J (2*(i0+1)+2)) ≤
       (Real.sqrt n)⁻¹*(15*Real.exp (2*A0)+physRowConst ν^2*X (i0+HH+1)) := by
