@@ -464,3 +464,5 @@ import SlabHeat3D.M4Energy
 import SlabHeat3D.M4LevelSum
 import SlabHeat3D.M4WeakIter
 import SlabHeat3D.M4Gronwall
+import SlabHeat3D.M4Tensor
+import SlabHeat3D.M4GrV
