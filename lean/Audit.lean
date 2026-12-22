@@ -11064,3 +11064,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.return_nonneg
 #print axioms SlabHeat3D.EulerSum.split_bounds
 #print axioms SlabHeat3D.EulerSum.return_mass
+#print axioms SlabHeat3D.EulerSum.null_inner_le
+#print axioms SlabHeat3D.EulerSum.bare_int_pair
+#print axioms SlabHeat3D.EulerSum.comp_int_le
+#print axioms SlabHeat3D.EulerSum.fibre_output
+#print axioms SlabHeat3D.EulerSum.return_output
