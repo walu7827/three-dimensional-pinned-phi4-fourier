@@ -11093,3 +11093,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.band_block
 #print axioms SlabHeat3D.EulerSum.band_E
 #print axioms SlabHeat3D.EulerSum.inner_band
+#print axioms SlabHeat3D.skew_inverse_window

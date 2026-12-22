@@ -441,3 +441,4 @@ import SlabHeat3D.FibreLink
 import SlabHeat3D.FibreOutput
 import SlabHeat3D.InnerBand
 import SlabHeat3D.InnerBandE
+import SlabHeat3D.StableSkewInverse
