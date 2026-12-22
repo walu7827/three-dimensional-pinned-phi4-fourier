@@ -473,3 +473,4 @@ import SlabHeat3D.M4Insertions
 import SlabHeat3D.M4Schur
 import SlabHeat3D.M4DirBoundary
 import SlabHeat3D.M4DirEnergy
+import SlabHeat3D.M4Stationary

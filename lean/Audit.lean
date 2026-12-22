@@ -11309,3 +11309,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.dir_boundary
 #print axioms SlabHeat3D.FiniteMin.dir_energy_uniform
 #print axioms SlabHeat3D.FiniteMin.dir_energy_tail
+#print axioms SlabHeat3D.FiniteMin.flow_stationary
+#print axioms SlabHeat3D.FiniteMin.leg_kernel
+#print axioms SlabHeat3D.FiniteMin.box_main
+#print axioms SlabHeat3D.FiniteMin.box_G
