@@ -487,3 +487,5 @@ import SlabHeat3D.M4ReadThree
 import SlabHeat3D.M4ReadThreeSlab
 import SlabHeat3D.M4ReadAdj
 import SlabHeat3D.M4ReadAdjSlab
+import SlabHeat3D.M4ReadFour
+import SlabHeat3D.M4ReadFourSlab
