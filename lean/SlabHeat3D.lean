@@ -517,3 +517,4 @@ import SlabHeat3D.M4WeakSum
 import SlabHeat3D.M4WeakBound
 import SlabHeat3D.M4WeakReverse
 import SlabHeat3D.M4WeakSecond
+import SlabHeat3D.M4WeakSecondBound

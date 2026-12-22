@@ -11389,3 +11389,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_gr_weak_first
 #print axioms SlabHeat3D.dRead_revT
 #print axioms SlabHeat3D.second_slab
+#print axioms SlabHeat3D.slab_gr_weak_second
+#print axioms SlabHeat3D.second_C2_exists
