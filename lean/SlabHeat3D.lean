@@ -428,3 +428,6 @@ import SlabHeat3D.FibreTruncate
 import SlabHeat3D.FibreOpposite
 import SlabHeat3D.FibreFourier
 import SlabHeat3D.ZeroFibre
+import SlabHeat3D.KernelOp
+import SlabHeat3D.StepRiemann
+import SlabHeat3D.ZeroRiemann

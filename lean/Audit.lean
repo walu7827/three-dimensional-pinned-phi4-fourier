@@ -11017,3 +11017,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.zeroMul_integral
 #print axioms SlabHeat3D.zeroReturn_integral
 #print axioms SlabHeat3D.zeroReturn_tendsto
+#print axioms SlabHeat3D.cross_kOp
+#print axioms SlabHeat3D.zeroCross_kOp
+#print axioms SlabHeat3D.mul_riemann
+#print axioms SlabHeat3D.kernel_riemann
+#print axioms SlabHeat3D.zeroReturn_interval
+#print axioms SlabHeat3D.zeroInt_riemann
