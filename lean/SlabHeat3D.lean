@@ -506,3 +506,4 @@ import SlabHeat3D.M4RiseH4
 import SlabHeat3D.M4WeakOne
 import SlabHeat3D.M4WeakDegree
 import SlabHeat3D.M4WeakE
+import SlabHeat3D.M4WeakRead
