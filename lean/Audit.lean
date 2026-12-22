@@ -11157,3 +11157,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.eNorm_le_hs
 #print axioms SlabHeat3D.EulerSum.chart_sub_le
 #print axioms SlabHeat3D.EulerSum.eNorm_chart
+#print axioms SlabHeat3D.EulerSum.best_pair
+#print axioms SlabHeat3D.EulerSum.sum_slab_le
+#print axioms SlabHeat3D.EulerSum.sum_slab_eq
+#print axioms SlabHeat3D.EulerSum.fib_mass
+#print axioms SlabHeat3D.EulerSum.fib_outer
+#print axioms SlabHeat3D.EulerSum.fib_band_q
+#print axioms SlabHeat3D.EulerSum.eNorm_nonneg
+#print axioms SlabHeat3D.EulerSum.stable_contra
