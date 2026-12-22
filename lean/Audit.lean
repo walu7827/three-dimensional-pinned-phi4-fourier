@@ -11395,3 +11395,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.theta_slotObservable
 #print axioms SlabHeat3D.slab_gr_weak
 #print axioms SlabHeat3D.exists_coefs
+#print axioms SlabHeat3D.gr_layer_first
