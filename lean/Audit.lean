@@ -11303,3 +11303,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.weak_degree_in_W
 #print axioms SlabHeat3D.FiniteMin.gr_sum_coarse
 #print axioms SlabHeat3D.FiniteMin.last_insertion_le
+#print axioms SlabHeat3D.FiniteMin.interval_swap
+#print axioms SlabHeat3D.FiniteMin.time_schur
