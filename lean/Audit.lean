@@ -11305,3 +11305,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.last_insertion_le
 #print axioms SlabHeat3D.FiniteMin.interval_swap
 #print axioms SlabHeat3D.FiniteMin.time_schur
+#print axioms SlabHeat3D.FiniteMin.dB_face
+#print axioms SlabHeat3D.FiniteMin.dir_boundary

@@ -89,7 +89,8 @@ $|\langle x,D_F\rangle|\le C_\ell\lVert F\rVert(\delta_n\lVert x\rVert_-+\lVert\
 | le:gr-fourier、(gr-P)、le:gr-cost | growing.tex | 未做（`periodic_approx211` 为无代价界的定性类比） |
 | le:gr-layer、le:gr-shift、le:gr-loc | growing.tex | 未做 |
 | le:gr-coarse、le:gr-identities、le:gr-sum | growing.tex | le:gr-sum 末段的层求和已验证（抽象形式）[level_sum、level_sum_bound](SlabHeat3D/M4LevelSum.lean)：由各层不等式 $\tfrac12N_i'+s_iN_i+(1-\delta_1)A_i\le(1+\delta_1)A_{i-1}+C\mathbf1_{i=0}\chi^2+\eta$ 以权 $[(1-\delta_1)/(1+\delta_1)]^i\ge\tfrac12$ 求和、相邻层 $A_i$ 相消、对时间积分，得 $\sum_iN_i(r)+2\sum_is_i\int_0^rN_i\le4(C\int_0^r\chi^2+(m+1)\eta r)$。各层不等式本身、le:gr-coarse、le:gr-identities 未做（固定层类比：Balance224*、Decay226*、Transfer223*） |
-| le:dir-face、le:dir-boundary、le:dir-transport、le:dir-access、le:dir-return、le:dir-strict、pr:dir-energy | directional.tex | 未做 |
+| le:dir-boundary 第二式 | directional.tex | 已验证（抽象形式）：导数恒等式 [dB_face](SlabHeat3D/M4DirBoundary.lean)：$\Gamma$ 为正交投影时 $\langle y,D_BH_{l+1}y\rangle=\lVert P_{l+1}\rVert^2+\langle P_l,P_{l+2}\rangle$；吸收 [dir_boundary](SlabHeat3D/M4DirBoundary.lean)：对每个 $q$、$\delta>0$ 有 $C_b\ge0$、$H_b$ 使 $\sum_{l\le q}\lVert P_l\rVert^2\le C_b\lVert P_0\rVert^2+\delta\lVert P_{q+1}\rVert^2+\langle y,D_BH_by\rangle$，按论文“由低到高逐阶代入”的归纳。第一式（面带由 $P_l$ 控制）及具体 $B_1$ 未做 |
+| le:dir-face、le:dir-transport、le:dir-access、le:dir-return、le:dir-strict、pr:dir-energy | directional.tex | 未做 |
 | 下层输入：le:decay、le:return-tail、le:graded、le:budget、co:mixed、le:twoleg、le:second-order、le:newest、pr:retained、le:four-leg | propagator.tex、gibbs.tex、graded.tex、packets.tex | 已有（`slab_position_decay`、`slab_return_tail`、`orthogonal_degree_norm`、`full_grade_comparison`、`degree_gram_budget`、`new_leg_entry_bound`、`minimum_windows`、R22 各式、`four_leg_formula`）；多数为旧 R 编号下固定层的版本，用于增长次数时须核对常数对次数的依赖 |
 | 部分输入：le:cross-slot、le:threeleg (i)、le:lambda 的半群界 (209)、le:fixed-level（对 M4 的塔）、le:return-positive 的一般 $u$ 形式 | gibbs.tex、propagator.tex、dressed.tex、stability.tex | 部分 |
 
