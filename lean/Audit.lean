@@ -11525,3 +11525,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.recZ_succ_succ_le
 #print axioms SlabHeat3D.FiniteMin.recZ_first_le
 #print axioms SlabHeat3D.rec_slab_succ_le
+#print axioms SlabHeat3D.coarseB_nonneg
+#print axioms SlabHeat3D.rec_slab_coarse
