@@ -11697,3 +11697,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gProf_transport
 #print axioms SlabHeat3D.strict_margin_second
 #print axioms SlabHeat3D.dir_strict_weight
+#print axioms SlabHeat3D.retJ_taylor
+#print axioms SlabHeat3D.retJl_const_sub
+#print axioms SlabHeat3D.dir_strict_kernel

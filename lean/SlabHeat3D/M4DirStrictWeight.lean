@@ -1,5 +1,6 @@
 import SlabHeat3D.M4DirStrict
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 
 /-!
 # M4: le:dir-strict, the weight before its approximation by a symbol
@@ -19,13 +20,16 @@ noncomputable section
 
 set_option maxHeartbeats 1000000 in
 /-- **le:dir-strict** (for the weight `a=1+τ(f-g)`). -/
-theorem dir_strict_weight {K : Type*} (v lam : K → ℝ) {lp bm bp vs Ψ : ℝ} (hbm : 0<bm) (hbmp : bm ≤ bp)
-    (hvs : 0<vs) (hlam : ∀ k,0 ≤ lam k ∧ lam k ≤ lp) (ψ : ℝ → ℝ) (hψ0 : ∀ u,0 ≤ ψ u)
+theorem dir_strict_weight {K : Type*} [MeasurableSpace K] (v lam : K → ℝ) (hv : Measurable v)
+    {lp bm bp vs Ψ : ℝ} (hbm : 0<bm) (hbmp : bm ≤ bp)
+    (hvs : 0<vs) (hlam : ∀ k,0 ≤ lam k ∧ lam k ≤ lp) (ψ : ℝ → ℝ) (hψm : Measurable ψ) (hψ0 : ∀ u,0 ≤ ψ u)
     (hψs : ∀ u ≤ vs,ψ u=0) (hψb : ∀ u,ψ u ≤ Ψ)
-    (J : (K → ℝ) → K → ℝ) (Jl : (K → ℝ) →ₗ[ℝ] (K → ℝ))
-    (hJ1 : J (fun _ => 1)=lam) (hJc : ∀ c : ℝ,Jl (fun _ => c)=fun k => 3*lam k*c)
-    (hJpos : ∀ h : K → ℝ,(∀ k,0 ≤ h k) → ∀ k,0 ≤ Jl h k)
-    (hTay : ∀ B : ℝ,∃ CT : ℝ,∀ τ : ℝ,0 ≤ τ → τ ≤ 1 → ∀ b : K → ℝ,(∀ k,|b k| ≤ B) →
+    (J : (K → ℝ) → K → ℝ) (Jl : (K → ℝ) → K → ℝ)
+    (hJ1 : J (fun _ => 1)=lam)
+    (hJc : ∀ (c : ℝ) (h : K → ℝ),Measurable h → (∃ B,∀ k,|h k| ≤ B) →
+      ∀ k,Jl (fun k' => c-h k') k=3*lam k*c-Jl h k)
+    (hJpos : ∀ h : K → ℝ,Measurable h → (∃ B,∀ k,|h k| ≤ B) → (∀ k,0 ≤ h k) → ∀ k,0 ≤ Jl h k)
+    (hTay : ∀ B : ℝ,∃ CT : ℝ,∀ τ : ℝ,0 ≤ τ → τ ≤ 1 → ∀ b : K → ℝ,Measurable b → (∀ k,|b k| ≤ B) →
       ∀ k,|J (fun k => 1+τ*b k) k-lam k-τ*Jl b k| ≤ CT*τ^2)
     (hacc : ∀ D : ℝ,∃ c0>0,∀ x,0 ≤ x → x ≤ 1 → ∀ k,
       c0 ≤ Jl (fun k => exp (D*x)*ψ (v k)+exp (D*(1-x))*ψ (-v k)) k) :
@@ -62,6 +66,15 @@ theorem dir_strict_weight {K : Type*} (v lam : K → ℝ) {lp bm bp vs Ψ : ℝ}
   have hF10 := strictF_T1_pos hP hm0 hT1
   set g : ℝ → ℝ → K → ℝ := fun t x k => gProf D (v k) (ψ (v k)) (ψ (-v k)) H t x
   have hΨ : 0 ≤ Ψ := (hψ0 0).trans (hψb 0)
+  have gmeas : ∀ t x,Measurable (g t x) := by
+    intro t x
+    have hfl : Measurable fun k => flight (v k) x := by
+      unfold flight
+      exact Measurable.ite (measurableSet_lt measurable_const hv) (measurable_const.div hv)
+        (measurable_const.div hv)
+    simp only [g,gProf]
+    exact (((measurable_const.mul (hψm.comp hv)).add (measurable_const.mul (hψm.comp hv.neg)))).mul
+      (Real.smoothTransition.continuous.measurable.comp (measurable_const.sub hfl))
   -- `g` vanishes where `|v|≤v_*`
   have gzero : ∀ k,|v k| ≤ vs → ∀ t x,g t x k=0 := by
     intro k hk t x
@@ -172,12 +185,12 @@ theorem dir_strict_weight {K : Type*} (v lam : K → ℝ) {lp bm bp vs Ψ : ℝ}
     have h2 := gnn t x k'
     have h3 := gle t x hx0 hx1 k'
     rw [abs_le]; constructor <;> linarith
-  have hT := tay τ hτ.le hτ1 (fun k' => f t-g t x k') hb k
-  have hJl : Jl (fun k' => f t-g t x k') k=3*lam k*f t-Jl (g t x) k := by
-    have e : (fun k' => f t-g t x k')=(fun _ => f t)-g t x := rfl
-    rw [e,map_sub,hJc]; rfl
+  have hgb : ∃ B',∀ k',|g t x k'| ≤ B' := ⟨2*exp D*Ψ,fun k' => by
+    rw [abs_of_nonneg (gnn t x k')]; exact gle t x hx0 hx1 k'⟩
+  have hT := tay τ hτ.le hτ1 (fun k' => f t-g t x k') (measurable_const.sub (gmeas t x)) hb k
+  have hJl : Jl (fun k' => f t-g t x k') k=3*lam k*f t-Jl (g t x) k := hJc (f t) (g t x) (gmeas t x) hgb k
   rw [hJl] at hT
-  have hJg : 0 ≤ Jl (g t x) k := hJpos _ (gnn t x) k
+  have hJg : 0 ≤ Jl (g t x) k := hJpos _ (gmeas t x) hgb (gnn t x) k
   -- the first variation
   have hl := hlam k
   have hlp : lam k ≤ |lp| := hl.2.trans (le_abs_self _)

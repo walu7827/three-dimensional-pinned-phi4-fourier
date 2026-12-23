@@ -639,3 +639,4 @@ import SlabHeat3D.M4FaceFiber
 import SlabHeat3D.M4FaceThird
 import SlabHeat3D.M4DirStrict
 import SlabHeat3D.M4DirStrictWeight
+import SlabHeat3D.M4DirKernel
