@@ -95,5 +95,14 @@ theorem per_offdiag {ν : ℝ} (hν : 0<ν) (F : Matrix J J ℝ) :
   rw [perGen_rot hν]
   exact offdiag_comm rotS_sq (rotS_Wm ν) (Wim_Wm hν) (Wm_Wim hν)
 
+/-- `Ω^{-1}` is a periodic translation kernel. -/
+theorem invRoot_perK {ν : ℝ} (hν : 0<ν) :
+    (bareRoot ν n M)⁻¹=perK (fun d => (bareRoot ν n M)⁻¹ d 0) :=
+  perK_of_char _ (fun k => (bareFrequency ν (gridPoint 0 k):ℂ)⁻¹) fun k => funext fun x => inv_char hν k x
+
+/-- `Ω` is a periodic translation kernel. -/
+theorem root_perK {ν : ℝ} (hν : 0<ν) : bareRoot ν n M=perK (fun d => bareRoot ν n M d 0) :=
+  perK_of_char _ (fun k => (bareFrequency ν (gridPoint 0 k):ℂ)) fun k => root_char' hν k
+
 end
 end SlabHeat3D

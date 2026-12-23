@@ -267,5 +267,38 @@ theorem mid_eq_per {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR 
     · rw [abs_of_neg (by omega)]; omega
     · rw [abs_of_neg (by omega)]; omega
 
+/-- **A matrix diagonal in the characters is a periodic translation kernel.** -/
+theorem perK_of_char (A : Matrix I I ℝ) (ev : SlabGrid n M → ℂ)
+    (hA : ∀ k,cAct A (slabChar k)=ev k • slabChar k) : A=perK (fun d => A d 0) := by
+  have hV : (slabVolume n M:ℂ)≠0 := by exact_mod_cast (slab_volume_pos (n:=n) (M:=M)).ne'
+  have rep : ∀ x y : I,(A x y:ℂ)*(slabVolume n M:ℂ)=∑ k,ev k*slabChar k (x-y) := by
+    intro x y
+    have e1 : (A x y:ℂ)*(slabVolume n M:ℂ)=∑ z,(A x z:ℂ)*∑ k,slabChar k (z-y) := by
+      have : ∀ z,(A x z:ℂ)*∑ k,slabChar k (z-y)=if z=y then (A x y:ℂ)*(slabVolume n M:ℂ) else 0 := by
+        intro z
+        rw [slab_char_sum]
+        by_cases h : z=y
+        · subst h; simp
+        · rw [if_neg (sub_ne_zero.mpr h),if_neg h,mul_zero]
+      rw [sum_congr rfl fun z _ => this z,sum_ite_eq']; simp
+    rw [e1]
+    simp only [mul_sum]
+    rw [sum_comm]
+    refine sum_congr rfl fun k _ => ?_
+    have h := congrFun (hA k) x
+    simp only [cAct,Pi.smul_apply,smul_eq_mul] at h
+    have : ∀ z,(A x z:ℂ)*slabChar k (z-y)=(A x z:ℂ)*slabChar k z*slabChar k (-y) := by
+      intro z; rw [mul_assoc,← slab_char_add,sub_eq_add_neg]
+    rw [sum_congr rfl fun z _ => this z,← sum_mul,h,mul_assoc,← slab_char_add,sub_eq_add_neg]
+  ext x y
+  simp only [perK]
+  have h1 := rep x y
+  have h2 := rep (x-y) 0
+  rw [sub_zero] at h2
+  have : (A x y:ℂ)=(A (x-y) 0:ℂ) := by
+    have := h1.trans h2.symm
+    exact mul_right_cancel₀ hV this
+  exact_mod_cast this
+
 end
 end SlabHeat3D
