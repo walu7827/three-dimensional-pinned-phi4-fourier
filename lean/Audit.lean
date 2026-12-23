@@ -11406,3 +11406,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ProdBasis.tensor_layer_count
 #print axioms SlabHeat3D.ProdBasis.compl_of_orth
 #print axioms SlabHeat3D.ProdBasis.layer_mass_bound
+#print axioms SlabHeat3D.EulerSum.root_mode
+#print axioms SlabHeat3D.EulerSum.siteMode_orth
