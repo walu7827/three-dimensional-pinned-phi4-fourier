@@ -430,9 +430,9 @@ theorem accG_smooth (D : ℝ) (ψ : ℝ → ℝ) (v : ℝ) : ContDiff ℝ ∞ fu
 
 /-! ### Symbols and the symbolized weight -/
 
-/-- Continuous, and smooth on both sides of the corner `t=T_1`. -/
+/-- Continuous, and smooth on each of the closed pieces `t≤T_1`, `t≥T_1`. -/
 def PieceSmooth (T1 : ℝ) (c : ℝ × ℝ → ℝ) : Prop :=
-  Continuous c ∧ ContDiffOn ℝ ∞ c {q | q.1<T1} ∧ ContDiffOn ℝ ∞ c {q | T1<q.1}
+  Continuous c ∧ ContDiffOn ℝ ∞ c {q | q.1 ≤ T1} ∧ ContDiffOn ℝ ∞ c {q | T1 ≤ q.1}
 
 /-- **A symbol** (eq:dir-symbol), on unsigned waves: `b(t,x,k)=Ω(k)^2E+Ω(k)O`, a finite sum of products
 of functions of `(t,x)` (piecewise smooth with the corner `T_1`) with real trigonometric polynomials in

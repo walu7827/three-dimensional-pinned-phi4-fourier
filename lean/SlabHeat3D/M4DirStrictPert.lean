@@ -43,7 +43,7 @@ theorem dir_strict_perturb {K : Type*} [MeasurableSpace K] (v lam : K → ℝ) (
     (hacc : ∀ D : ℝ,∃ c0>0,∀ x,0 ≤ x → x ≤ 1 → ∀ k,
       c0 ≤ Jl (fun k => exp (D*x)*ψ (v k)+exp (D*(1-x))*ψ (-v k)) k) :
     ∃ T0>0,∃ T1 ∈ Ioo 0 T0,∃ D : ℝ,∃ f f' : ℝ → ℝ,Continuous f ∧
-      ContDiffOn ℝ ∞ f (Iio T1) ∧ ContDiffOn ℝ ∞ f (Ioi T1) ∧ (∀ t,t ≠ T1 → HasDerivAt f (f' t) t) ∧
+      ContDiffOn ℝ ∞ f (Iic T1) ∧ ContDiffOn ℝ ∞ f (Ici T1) ∧ (∀ t,t ≠ T1 → HasDerivAt f (f' t) t) ∧
       (∃ F',∀ t,|f' t| ≤ F') ∧
       ∃ ε0>0,∃ τ0>0,∃ κ>0,∀ (e : ℝ → ℝ → K → ℝ) (w : K → ℝ),(∀ t x,Measurable (e t x)) → Measurable w →
         (∀ x k,Continuous fun t => e t x k) → (∀ k,|w k| ≤ ε0) →
@@ -143,14 +143,16 @@ theorem dir_strict_perturb {K : Type*} [MeasurableSpace K] (v lam : K → ℝ) (
         linarith
   -- the profile `f`
   have fcont : Continuous f := strictF_continuous hP hm0 hT1
-  have fs1 : ContDiffOn ℝ ∞ f (Iio T1) := by
+  have fs1 : ContDiffOn ℝ ∞ f (Iic T1) := by
     have : ContDiff ℝ ∞ fun t => δ*(1+1/P)*exp (P*t)-δ/P := by fun_prop
     refine this.contDiffOn.congr fun t ht => ?_
-    simp only [f,strictF,if_pos (le_of_lt (mem_Iio.mp ht))]
-  have fs2 : ContDiffOn ℝ ∞ f (Ioi T1) := by
+    simp only [f,strictF,if_pos (mem_Iic.mp ht)]
+  have fs2 : ContDiffOn ℝ ∞ f (Ici T1) := by
     have : ContDiff ℝ ∞ fun t => F1-m0/2*(t-T1) := by fun_prop
     refine this.contDiffOn.congr fun t ht => ?_
-    simp only [f,strictF,if_neg (not_le.mpr (mem_Ioi.mp ht)),F1]
+    rcases eq_or_lt_of_le (mem_Ici.mp ht) with h | h
+    · subst h; simp only [f,strictF,le_refl,if_true,F1,sub_self,mul_zero,sub_zero]
+    · simp only [f,strictF,if_neg (not_le.mpr h),F1]
   have fder : ∀ t,t ≠ T1 → HasDerivAt f (f' t) t := fun t ht => by
     rcases lt_or_gt_of_ne ht with h | h
     · exact strictF_hasDeriv_lt hP hm0 hT1 h
@@ -390,7 +392,7 @@ theorem dir_strict_kernel_perturb (v : K → ℝ) (hv : Measurable v) {lp bm bp 
     (hacc : ∀ D : ℝ,∃ c0>0,∀ x,0 ≤ x → x ≤ 1 → ∀ k,
       c0 ≤ retJl μ (fun k => exp (D*x)*ψ (v k)+exp (D*(1-x))*ψ (-v k)) k) :
     ∃ T0>0,∃ T1 ∈ Ioo 0 T0,∃ D : ℝ,∃ f f' : ℝ → ℝ,Continuous f ∧
-      ContDiffOn ℝ ∞ f (Iio T1) ∧ ContDiffOn ℝ ∞ f (Ioi T1) ∧ (∀ t,t ≠ T1 → HasDerivAt f (f' t) t) ∧
+      ContDiffOn ℝ ∞ f (Iic T1) ∧ ContDiffOn ℝ ∞ f (Ici T1) ∧ (∀ t,t ≠ T1 → HasDerivAt f (f' t) t) ∧
       (∃ F',∀ t,|f' t| ≤ F') ∧
       ∃ ε0>0,∃ τ0>0,∃ κ>0,∀ (e : ℝ → ℝ → K → ℝ) (w : K → ℝ),(∀ t x,Measurable (e t x)) → Measurable w →
         (∀ x k,Continuous fun t => e t x k) → (∀ k,|w k| ≤ ε0) →
