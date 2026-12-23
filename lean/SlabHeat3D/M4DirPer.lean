@@ -117,5 +117,105 @@ theorem perHat_central (f : I → ℝ) (e : I) (k : SlabGrid n M) :
     simp only [perHat,Complex.ofReal_sub,sub_mul,sum_sub_distrib]
   rw [this,h1,h2]; ring
 
+/-- **The polarization `2×2` block of a translation-invariant block matrix.** If the four blocks
+have eigenvalues `α,b,c,d` on `χ_k`, then
+`⟨e_{k,s'},[[A,B],[C,D]]e_{k,s}⟩=ρ̄'(αρ+bπ)+π̄'(cρ+dπ)`, `ρ,π` the components of `e_s`. -/
+theorem blk_entry (A B C D : Matrix I I ℝ) (k : SlabGrid n M) {α b c d : ℂ}
+    (hA : cAct A (slabChar k)=α • slabChar k) (hB : cAct B (slabChar k)=b • slabChar k)
+    (hC : cAct C (slabChar k)=c • slabChar k) (hD : cAct D (slabChar k)=d • slabChar k) (s s' : Bool) :
+    ∑ x,conj (pe (k,s') x)*cAct (fromBlocks A B C D) (pe (k,s)) x=
+      conj (energyPolar s' false)*(α*energyPolar s false+b*energyPolar s true)+
+        conj (energyPolar s' true)*(c*energyPolar s false+d*energyPolar s true) := by
+  have pe_eq : ∀ s : Bool,pe (k,s)=Sum.elim ((vc n M*energyPolar s false) • slabChar k)
+      ((vc n M*energyPolar s true) • slabChar k) := fun s => by
+    funext x; rcases x with x|x <;> simp [pe] <;> ring
+  rw [pe_eq s,cAct_fromBlocks]
+  simp only [cAct_smulv,hA,hB,hC,hD,smul_smul]
+  have orth := slab_char_orth (n:=n) (M:=M) k k
+  rw [if_pos rfl] at orth
+  have hv := vc_sq (n:=n) (M:=M)
+  have hV : (slabVolume n M:ℂ)≠0 := by exact_mod_cast (slab_volume_pos (n:=n) (M:=M)).ne'
+  rw [Fintype.sum_sum_type]
+  simp only [pe,Sum.elim_inl,Sum.elim_inr,Pi.add_apply,Pi.smul_apply,smul_eq_mul,map_mul]
+  have e1 : ∀ (u w : ℂ),∑ x : I,conj (vc n M)*conj (slabChar k x)*u*(w*slabChar k x)=
+      conj (vc n M)*u*w*∑ x : I,conj (slabChar k x)*slabChar k x := by
+    intro u w; rw [mul_sum]; exact sum_congr rfl fun x _ => by ring
+  have e2 : ∀ (u w w' : ℂ),∑ x : I,conj (vc n M)*conj (slabChar k x)*u*(w*slabChar k x+w'*slabChar k x)=
+      conj (vc n M)*u*(w+w')*∑ x : I,conj (slabChar k x)*slabChar k x := by
+    intro u w w'; rw [mul_sum]; exact sum_congr rfl fun x _ => by ring
+  rw [e2,e2,orth]
+  have : conj (vc n M)*((vc n M):ℂ)*(slabVolume n M:ℂ)=1 := by
+    rw [hv]; push_cast; exact inv_mul_cancel₀ hV
+  linear_combination (conj (energyPolar s' false)*(α*energyPolar s false+b*energyPolar s true)+
+    conj (energyPolar s' true)*(c*energyPolar s false+d*energyPolar s true))*this
+
+theorem perK_transpose (f : I → ℝ) : (perK f)ᵀ=perK (fun d => f (-d)) := by
+  ext x y; simp [perK,transpose_apply,neg_sub]
+
+theorem perHat_neg (f : I → ℝ) (k : SlabGrid n M) : perHat (fun d => f (-d)) k=conj (perHat f k) := by
+  simp only [perHat,map_sum,map_mul,Complex.conj_ofReal,slab_char_conj,neg_neg]
+  exact Equiv.sum_comp (Equiv.neg I) (fun d => (f d:ℂ)*slabChar k d)
+
+theorem cAct_zero' (w : I → ℂ) : cAct (0 : Matrix I I ℝ) w=(0:ℂ) • w := by
+  funext x; simp [cAct]
+
+theorem polar_vals (s : Bool) : energyPolar s false=1/(Real.sqrt 2:ℂ) ∧
+    energyPolar s true=-Complex.I*waveSign s/(Real.sqrt 2:ℂ) := by
+  cases s <;> simp [energyPolar,waveSign] <;> ring
+
+theorem sqrt2_sq : (Real.sqrt 2:ℂ)^2=2 := by
+  rw [← Complex.ofReal_pow,Real.sq_sqrt (by norm_num)]; norm_num
+
+/-- **The polarization-diagonal value of the first-order term** `⟨m_1,Dp⟩` (Lean coordinates:
+`[[0,UD/2],[DᵀU/2,0]]`) on the periodic lattice: `(isΩ/4)(\overline{D̂}-D̂)=(sΩ/2)Im D̂`. -/
+theorem drift_diag {ν : ℝ} (hν : 0<ν) (fD : I → ℝ) (k : SlabGrid n M) (s : Bool) :
+    ∑ x,conj (pe (k,s) x)*cAct (fromBlocks 0 ((1/2:ℝ) • (bareRoot ν n M*perK fD))
+      ((1/2:ℝ) • ((perK fD)ᵀ*bareRoot ν n M)) 0) (pe (k,s)) x=
+      Complex.I*waveSign s*(bareFrequency ν (gridPoint 0 k):ℂ)/4*(conj (perHat fD k)-perHat fD k) := by
+  have hU := root_char' (n:=n) (M:=M) hν k
+  have hD := perK_char fD k
+  have hDt := perK_char (fun d => fD (-d)) k
+  rw [perHat_neg] at hDt
+  rw [← perK_transpose] at hDt
+  have hB : cAct ((1/2:ℝ) • (bareRoot ν n M*perK fD)) (slabChar k)=
+      (((1/2:ℝ):ℂ)*((bareFrequency ν (gridPoint 0 k):ℂ)*perHat fD k)) • slabChar k := by
+    rw [cAct_smul,cAct_mul,hD,cAct_smulv,hU,smul_smul,smul_smul]; ring_nf
+  have hC : cAct ((1/2:ℝ) • ((perK fD)ᵀ*bareRoot ν n M)) (slabChar k)=
+      (((1/2:ℝ):ℂ)*(conj (perHat fD k)*(bareFrequency ν (gridPoint 0 k):ℂ))) • slabChar k := by
+    rw [cAct_smul,cAct_mul,hU,cAct_smulv,hDt,smul_smul,smul_smul]; ring_nf
+  rw [blk_entry _ _ _ _ k (cAct_zero' _) hB hC (cAct_zero' _) s s]
+  obtain ⟨p1,p2⟩ := polar_vals s
+  rw [p1,p2]
+  have r2 := sqrt2_sq
+  have h2 : (Real.sqrt 2:ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<2)).ne'
+  simp only [map_div₀,map_one,map_mul,map_neg,Complex.conj_I,Complex.conj_ofReal]
+  push_cast
+  field_simp
+  linear_combination (-2*((bareFrequency ν (gridPoint 0 k):ℂ)*Complex.I*waveSign s*
+    (conj (perHat fD k)-perHat fD k)))*r2
+
+/-- **The polarization-diagonal value of the odd first-order term** `-⟨p,Dp⟩` (block
+`-(D+Dᵀ)/2` on momenta): `-(D̂+\overline{D̂})/4`. -/
+theorem driftO_diag (fD : I → ℝ) (k : SlabGrid n M) (s : Bool) :
+    ∑ x,conj (pe (k,s) x)*cAct (fromBlocks 0 0 0 (-((1/2:ℝ) • (perK fD+(perK fD)ᵀ)))) (pe (k,s)) x=
+      -(perHat fD k+conj (perHat fD k))/4 := by
+  have hD := perK_char fD k
+  have hDt := perK_char (fun d => fD (-d)) k
+  rw [perHat_neg,← perK_transpose] at hDt
+  have hB : cAct (-((1/2:ℝ) • (perK fD+(perK fD)ᵀ))) (slabChar k)=
+      (-(((1/2:ℝ):ℂ)*(perHat fD k+conj (perHat fD k)))) • slabChar k := by
+    rw [cAct_neg,cAct_smul,cAct_add,hD,hDt,← add_smul,smul_smul,neg_smul]
+  rw [blk_entry _ _ _ _ k (cAct_zero' _) (cAct_zero' _) (cAct_zero' _) hB s s]
+  obtain ⟨p1,p2⟩ := polar_vals s
+  rw [p1,p2]
+  have r2 := sqrt2_sq
+  have w2 := waveSign_sq s
+  have h2 : (Real.sqrt 2:ℂ)≠0 := by exact_mod_cast (Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<2)).ne'
+  simp only [map_div₀,map_one,map_mul,map_neg,Complex.conj_I,Complex.conj_ofReal]
+  push_cast
+  field_simp
+  linear_combination (4*(perHat fD k+conj (perHat fD k))*(waveSign s:ℂ)^2)*Complex.I_sq+
+    (-4*(perHat fD k+conj (perHat fD k)))*w2+(2*(perHat fD k+conj (perHat fD k)))*r2
+
 end
 end SlabHeat3D

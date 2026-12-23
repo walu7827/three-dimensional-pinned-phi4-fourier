@@ -11742,3 +11742,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.mid_comm_range
 #print axioms SlabHeat3D.perReal_eig
 #print axioms SlabHeat3D.perHat_central
+#print axioms SlabHeat3D.blk_entry
+#print axioms SlabHeat3D.drift_diag
+#print axioms SlabHeat3D.driftO_diag
