@@ -11694,3 +11694,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.fibre_eqs
 #print axioms SlabHeat3D.fiber_comb
 #print axioms SlabHeat3D.dir_face_third
+#print axioms SlabHeat3D.gProf_transport
+#print axioms SlabHeat3D.strict_margin_second
+#print axioms SlabHeat3D.dir_strict_weight
