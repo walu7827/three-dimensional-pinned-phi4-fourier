@@ -645,3 +645,5 @@ import SlabHeat3D.M4RetSign
 import SlabHeat3D.M4RetFibre
 import SlabHeat3D.M4RetAccess
 import SlabHeat3D.M4DirSlabStrict
+import SlabHeat3D.M4DirStrictPert
+import SlabHeat3D.M4Symbol

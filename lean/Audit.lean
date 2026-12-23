@@ -11719,3 +11719,13 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.retKernel_mass
 #print axioms SlabHeat3D.EulerSum.retKernel_lambda
 #print axioms SlabHeat3D.EulerSum.dir_strict_slab_loss
+#print axioms SlabHeat3D.dir_strict_perturb
+#print axioms SlabHeat3D.dir_strict_kernel_perturb
+#print axioms SlabHeat3D.EulerSum.trigAlg_sep
+#print axioms SlabHeat3D.EulerSum.trigAlg_neg
+#print axioms SlabHeat3D.EulerSum.omC_pow_mem
+#print axioms SlabHeat3D.EulerSum.pou_approx
+#print axioms SlabHeat3D.EulerSum.symb_err
+#print axioms SlabHeat3D.EulerSum.accGx_cont3
+#print axioms SlabHeat3D.EulerSum.accG_smooth
+#print axioms SlabHeat3D.EulerSum.dir_strict_symbol
