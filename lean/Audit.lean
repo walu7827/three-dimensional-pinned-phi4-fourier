@@ -11581,3 +11581,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.qReadM_legOp_rest
 #print axioms SlabHeat3D.Tensor.readML_le_of_comm
 #print axioms SlabHeat3D.Tensor.qReadM_exp_rest
+#print axioms SlabHeat3D.Tensor.readM_assemble
+#print axioms SlabHeat3D.FiniteMin.stack_col
+#print axioms SlabHeat3D.Tensor.two_meet_one
+#print axioms SlabHeat3D.Tensor.two_meet_two
+#print axioms SlabHeat3D.Tensor.exp_insJ
+#print axioms SlabHeat3D.Tensor.readM_perm_sq
+#print axioms SlabHeat3D.newCol_entry
+#print axioms SlabHeat3D.newCol_bessel
+#print axioms SlabHeat3D.two_new_slab

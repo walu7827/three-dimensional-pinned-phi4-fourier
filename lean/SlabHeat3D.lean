@@ -580,3 +580,6 @@ import SlabHeat3D.M4NewestZero
 import SlabHeat3D.M4NewestGen
 import SlabHeat3D.M4RiseWork
 import SlabHeat3D.M4ReadM
+import SlabHeat3D.M4TwoMeet
+import SlabHeat3D.M4TwoProp
+import SlabHeat3D.M4TwoNewSlab
