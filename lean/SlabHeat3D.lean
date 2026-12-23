@@ -618,3 +618,4 @@ import SlabHeat3D.M4DescAll
 import SlabHeat3D.M4PerGenNorm
 import SlabHeat3D.M4LocCoarse
 import SlabHeat3D.M4RecF
+import SlabHeat3D.M4SumCoarse
