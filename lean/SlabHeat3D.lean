@@ -575,3 +575,4 @@ import SlabHeat3D.M4NearInv
 import SlabHeat3D.M4RecDeriv
 import SlabHeat3D.M4NewestRet
 import SlabHeat3D.M4NewestTime
+import SlabHeat3D.M4RecScale

@@ -11564,3 +11564,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.desc_rise_ret
 #print axioms SlabHeat3D.newest_time_change
 #print axioms SlabHeat3D.time_assemble
+#print axioms SlabHeat3D.FiniteMin.recZ_scale
+#print axioms SlabHeat3D.FiniteMin.sumZ_scale
