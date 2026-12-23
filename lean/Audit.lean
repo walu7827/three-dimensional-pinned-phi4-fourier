@@ -11527,3 +11527,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.rec_slab_succ_le
 #print axioms SlabHeat3D.coarseB_nonneg
 #print axioms SlabHeat3D.rec_slab_coarse
+#print axioms SlabHeat3D.Tensor.legOp_genFlow
+#print axioms SlabHeat3D.Tensor.genFlow_one
+#print axioms SlabHeat3D.Tensor.exp_legs
+#print axioms SlabHeat3D.Tensor.exp_cSum
+#print axioms SlabHeat3D.ret_flow_ins
+#print axioms SlabHeat3D.all_flow_ins
+#print axioms SlabHeat3D.ret_all_flow_ins

@@ -564,3 +564,5 @@ import SlabHeat3D.M4GrLocAbs
 import SlabHeat3D.M4RiseSq
 import SlabHeat3D.M4RiseAdj
 import SlabHeat3D.M4RecNorm
+import SlabHeat3D.M4TenFlow
+import SlabHeat3D.M4NewLegs
