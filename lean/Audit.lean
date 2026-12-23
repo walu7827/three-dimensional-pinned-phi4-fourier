@@ -11562,3 +11562,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.newKer_eq
 #print axioms SlabHeat3D.newRet_eq
 #print axioms SlabHeat3D.desc_rise_ret
+#print axioms SlabHeat3D.newest_time_change
+#print axioms SlabHeat3D.time_assemble
