@@ -134,5 +134,64 @@ theorem dir_strict_kernel (v : K → ℝ) (hv : Measurable v) {lp bm bp vs Ψ : 
   have : 0 ≤ 3*|B|^2+|B|^3 := by positivity
   gcongr
 
+/-- **le:dir-access, the reduction in `x`.** For `x∈[0,1]`, `e^{Dx},e^{D(1-x)}≥\min(1,e^D)`, so
+`J_{g^0}\ge\min(1,e^D)J_{ψ(v)+ψ(-v)}`. Hence a positive lower bound of `J_{ψ(v)+ψ(-v)}`, uniform
+in `k`, gives the input `hacc` of [dir_strict_kernel] for every `D`. -/
+theorem access_of_lower (v : K → ℝ) (hv : Measurable v) (ψ : ℝ → ℝ) (hψm : Measurable ψ)
+    (hψ0 : ∀ u,0 ≤ ψ u) {Ψ : ℝ} (hψb : ∀ u,ψ u ≤ Ψ) {c : ℝ} (hc : 0<c)
+    (hlow : ∀ k,c ≤ retJl μ (fun k => ψ (v k)+ψ (-v k)) k) :
+    ∀ D : ℝ,∃ c0>0,∀ x,0 ≤ x → x ≤ 1 → ∀ k,
+      c0 ≤ retJl μ (fun k => exp (D*x)*ψ (v k)+exp (D*(1-x))*ψ (-v k)) k := by
+  intro D
+  set m := min 1 (exp D)
+  have hm : 0<m := lt_min one_pos (exp_pos D)
+  refine ⟨m*c,mul_pos hm hc,fun x hx0 hx1 k => ?_⟩
+  have hlow1 : ∀ y,0 ≤ y → y ≤ 1 → m ≤ exp (D*y) := by
+    intro y hy0 hy1
+    rcases le_total 0 D with hD | hD
+    · exact (min_le_left _ _).trans (one_le_exp (mul_nonneg hD hy0))
+    · exact (min_le_right _ _).trans (exp_le_exp.mpr (by nlinarith))
+  have e1 := hlow1 x hx0 hx1
+  have e2 := hlow1 (1-x) (by linarith) (by linarith)
+  -- `J_{g^0}-mJ_{ψ}=J_{g^0-mψ}≥0`
+  set h1 : K → ℝ := fun k => ψ (v k)+ψ (-v k)
+  set h2 : K → ℝ := fun k => exp (D*x)*ψ (v k)+exp (D*(1-x))*ψ (-v k)
+  have mh1 : Measurable h1 := (hψm.comp hv).add (hψm.comp hv.neg)
+  have mh2 : Measurable h2 := (measurable_const.mul (hψm.comp hv)).add (measurable_const.mul (hψm.comp hv.neg))
+  have b1 : ∀ k,|h1 k| ≤ 2*Ψ := fun k => by
+    rw [abs_of_nonneg (add_nonneg (hψ0 _) (hψ0 _))]; linarith [hψb (v k),hψb (-v k)]
+  have b2 : ∀ k,|h2 k| ≤ (exp (|D|)+exp (|D|))*Ψ := fun k => by
+    have p1 : exp (D*x) ≤ exp (|D|) := exp_le_exp.mpr (by
+      nlinarith [abs_nonneg D,le_abs_self D,neg_abs_le D])
+    have p2 : exp (D*(1-x)) ≤ exp (|D|) := exp_le_exp.mpr (by
+      nlinarith [abs_nonneg D,le_abs_self D,neg_abs_le D])
+    rw [abs_of_nonneg (by have := hψ0 (v k); have := hψ0 (-v k); positivity)]
+    nlinarith [hψb (v k),hψb (-v k),hψ0 (v k),hψ0 (-v k),exp_pos (D*x),exp_pos (D*(1-x))]
+  have lin : ∀ (h : K → ℝ),Measurable h → (∀ k,|h k| ≤ (exp (|D|)+exp (|D|))*Ψ+2*Ψ) →
+      Integrable (fun p : K × K × K => h p.1+h p.2.1+h p.2.2) (μ k) := fun h mh hb =>
+    ((integrable_leg μ mh hb k Prod.fst measurable_fst).add
+      (integrable_leg μ mh hb k (fun p => p.2.1) (measurable_fst.comp measurable_snd))).add
+      (integrable_leg μ mh hb k (fun p => p.2.2) (measurable_snd.comp measurable_snd))
+  have hΨ : 0 ≤ Ψ := (hψ0 0).trans (hψb 0)
+  have i1 := lin h1 mh1 fun k => (b1 k).trans (by have := exp_pos (|D|); nlinarith)
+  have i2 := lin h2 mh2 fun k => (b2 k).trans (by linarith)
+  have key : m*retJl μ h1 k ≤ retJl μ h2 k := by
+    simp only [retJl]
+    rw [← integral_const_mul]
+    refine integral_mono (i1.const_mul m) i2 fun p => ?_
+    have q : ∀ y,m*(ψ (v y)+ψ (-v y)) ≤ exp (D*x)*ψ (v y)+exp (D*(1-x))*ψ (-v y) := fun y => by
+      nlinarith [hψ0 (v y),hψ0 (-v y)]
+    simp only [h1,h2]
+    nlinarith [q p.1,q p.2.1,q p.2.2]
+  calc m*c ≤ m*retJl μ h1 k := mul_le_mul_of_nonneg_left (hlow k) hm.le
+    _ ≤ _ := key
+
+/-- **The compactness step of le:dir-access**: a continuous function on a compact space that is
+positive at every point has a positive lower bound. -/
+theorem access_compact {X : Type*} [TopologicalSpace X] [CompactSpace X] [Nonempty X] {F : X → ℝ}
+    (hF : Continuous F) (hpos : ∀ k,0<F k) : ∃ c>0,∀ k,c ≤ F k := by
+  obtain ⟨x,_,hx⟩ := isCompact_univ.exists_isMinOn univ_nonempty hF.continuousOn
+  exact ⟨F x,hpos x,fun k => hx (mem_univ k)⟩
+
 end
 end SlabHeat3D

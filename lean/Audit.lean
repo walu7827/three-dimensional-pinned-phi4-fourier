@@ -11700,3 +11700,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.retJ_taylor
 #print axioms SlabHeat3D.retJl_const_sub
 #print axioms SlabHeat3D.dir_strict_kernel
+#print axioms SlabHeat3D.access_of_lower
+#print axioms SlabHeat3D.access_compact
