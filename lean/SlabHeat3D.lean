@@ -559,3 +559,4 @@ import SlabHeat3D.M4Recursion
 import SlabHeat3D.M4RecSlab
 import SlabHeat3D.M4GrPComm
 import SlabHeat3D.M4GrSumY
+import SlabHeat3D.M4GrSumLevel

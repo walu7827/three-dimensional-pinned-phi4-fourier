@@ -11501,3 +11501,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gr_coarse_formula
 #print axioms SlabHeat3D.FiniteMin.gr_sum_Y
 #print axioms SlabHeat3D.FiniteMin.gr_sum_first
+#print axioms SlabHeat3D.FiniteMin.gr_sum_level
+#print axioms SlabHeat3D.FiniteMin.gr_sum_levels
