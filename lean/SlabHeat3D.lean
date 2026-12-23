@@ -540,3 +540,4 @@ import SlabHeat3D.M4FejerHolder
 import SlabHeat3D.M4HLip
 import SlabHeat3D.M4DSymbol
 import SlabHeat3D.M4GrFourier
+import SlabHeat3D.M4GrFourierMain
