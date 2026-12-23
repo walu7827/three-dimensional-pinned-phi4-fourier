@@ -619,3 +619,4 @@ import SlabHeat3D.M4PerGenNorm
 import SlabHeat3D.M4LocCoarse
 import SlabHeat3D.M4RecF
 import SlabHeat3D.M4SumCoarse
+import SlabHeat3D.QuantPeak

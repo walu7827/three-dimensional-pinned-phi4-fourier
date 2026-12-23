@@ -11658,3 +11658,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.rec_slab_F
 #print axioms SlabHeat3D.scSum_F
 #print axioms SlabHeat3D.gr_sum_slab_coarse
+#print axioms SlabHeat3D.slab_position_decay_q
