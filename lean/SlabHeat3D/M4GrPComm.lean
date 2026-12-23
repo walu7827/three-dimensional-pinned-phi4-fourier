@@ -2,6 +2,7 @@ import SlabHeat3D.M4GrShiftProp
 import SlabHeat3D.HartreeLayers
 import SlabHeat3D.M4GrP
 import SlabHeat3D.M4Insertions
+import SlabHeat3D.M4GrVSlab
 
 /-!
 # M4: `𝒫_j` commutes with `𝖢_j` (growing.tex, after (gr-P))
@@ -149,6 +150,18 @@ theorem gr_coarse_formula (H : ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ
     simp only [levGen,ContinuousLinearMap.mul_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,
       ContinuousLinearMap.one_apply,map_sub,map_smul,hW]
   exact FiniteMin.insertion_formula _ _ hAP b0 Y hY0 hY hinit l t
+
+/-- **Dissipation of the level generator**: `⟨v,(n𝖢_j-s)v⟩≤-s‖v‖²` (`n>0`, `nn≥0`). -/
+theorem levGen_dis (hn : 0<n) (j : ℕ) {nn : ℝ} (hnn : 0 ≤ nn) (s : ℝ) (v : Ten J j) :
+    inner ℝ v (levGen hν hε hs j nn s v) ≤ -s*‖v‖^2 := by
+  have h := slab_gr_layer_first hν zero_le_one hε hs hn v
+  have h0 : 0 ≤ ∑ l,‖Tensor.legOp (Matrix.diagonal (Sum.elim (fun _ : I => (0:ℝ)) friction)) l v‖^2 :=
+    sum_nonneg fun l _ => sq_nonneg _
+  have hc : inner ℝ v (cSum (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ v) ≤ 0 := by
+    rw [real_inner_comm]; linarith
+  simp only [levGen,ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.one_apply,
+    inner_sub_right,inner_smul_right,real_inner_self_eq_norm_sq]
+  nlinarith [mul_nonpos_of_nonneg_of_nonpos hnn hc]
 
 end
 
