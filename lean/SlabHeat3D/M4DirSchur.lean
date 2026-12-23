@@ -102,5 +102,20 @@ theorem moment_bound (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
   have : 0 ≤ Q*(2/t+(n+1)*Real.exp (-(t/2)*D)) := by positivity
   exact mul_le_mul_of_nonneg_left hsum this
 
+/-- **Weighted Schur bound**: for a nonnegative kernel, `∑A_{ab}|x_a||z_b|` is at most half the
+row-weighted square of `x` plus half the column-weighted square of `z`. -/
+theorem wschur {X Y : Type*} [Fintype X] [Fintype Y] (A : X → Y → ℝ) (hA : ∀ a b,0 ≤ A a b) (x : X → ℝ) (z : Y → ℝ) :
+    ∑ a,∑ b,A a b*(abs (x a))*(abs (z b)) ≤ (1/2)*∑ a,(∑ b,A a b)*x a^2+(1/2)*∑ b,(∑ a,A a b)*z b^2 := by
+  have pt : ∀ a b,A a b*(abs (x a))*(abs (z b)) ≤ (1/2)*(A a b*x a^2)+(1/2)*(A a b*z b^2) := by
+    intro a b
+    have h := two_mul_le_add_sq (abs (x a)) (abs (z b))
+    rw [sq_abs,sq_abs] at h
+    nlinarith [hA a b]
+  calc ∑ a,∑ b,A a b*(abs (x a))*(abs (z b)) ≤ ∑ a,∑ b,((1/2)*(A a b*x a^2)+(1/2)*(A a b*z b^2)) :=
+        sum_le_sum fun a _ => sum_le_sum fun b _ => pt a b
+    _=(1/2)*∑ a,(∑ b,A a b)*x a^2+(1/2)*∑ b,(∑ a,A a b)*z b^2 := by
+        simp only [sum_add_distrib,← mul_sum,sum_mul]
+        rw [sum_comm (f:=fun a b => A a b*z b^2)]
+
 end
 end SlabHeat3D
