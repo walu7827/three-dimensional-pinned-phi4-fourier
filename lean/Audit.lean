@@ -11604,3 +11604,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.row_shift
 #print axioms SlabHeat3D.termMat_col
 #print axioms SlabHeat3D.grP_read
+#print axioms SlabHeat3D.exp_read_shift
+#print axioms SlabHeat3D.ins_int_read
+#print axioms SlabHeat3D.twoRd_ins
+#print axioms SlabHeat3D.twoRd_rise
+#print axioms SlabHeat3D.rec_twoRd
