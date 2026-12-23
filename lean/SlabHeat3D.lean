@@ -534,3 +534,5 @@ import SlabHeat3D.M4CosBasis
 import SlabHeat3D.M4FreeModes
 import SlabHeat3D.M4AngleCount
 import SlabHeat3D.M4GrLayerThird
+import SlabHeat3D.M4PeriodicLocality
+import SlabHeat3D.M4PeriodicCost

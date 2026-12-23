@@ -11410,3 +11410,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.siteMode_orth
 #print axioms SlabHeat3D.CosBasis.angle_count
 #print axioms SlabHeat3D.EulerSum.gr_layer_third
+#print axioms SlabHeat3D.EulerSum.bare_root_decay
+#print axioms SlabHeat3D.gr_cost_periodic
