@@ -5,7 +5,7 @@ import SlabHeat3D.M4LamLower
 /-!
 # M4: le:gr-sum on the slab with le:gr-loc supplied under the coarse input
 
-`gr_sum_coarse` is `gr_sum_slab` with its hypotheses `hloc` and `hins` (the third and fourth lines
+`gr_sum_slab_coarse` is `gr_sum_slab` with its hypotheses `hloc` and `hins` (the third and fourth lines
 of le:gr-loc) discharged by `loc_coarse` and `ins_coarse2` at the summed rescaled tensors `Ẑ_i`,
 given the coarse input `‖Ẑ_i‖+√n‖𝖢Ẑ_i‖≤F_i` (e.g. `scSum_F`). The two relative errors are merged
 into `δ_T=D_*(1+T)^{-1/6}` (`⟨Z,ΛZ⟩≥0`); the remainders are
@@ -20,7 +20,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 /-- **le:gr-sum on the slab, with le:gr-loc under the coarse input.** -/
-theorem gr_sum_coarse {ν : ℝ} (hν : 0<ν) :
+theorem gr_sum_slab_coarse {ν : ℝ} (hν : 0<ν) :
     ∃ K c Q κ τ₀ Q' Ds : ℝ,0 ≤ Ds ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
     ∀ (dd : SlabCoord (Site n M)) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type} [Fintype ι] (a τ : ι → ℝ)
     (z : ι → ℤ × ℤ) {τmax : ℝ},0 ≤ H → 0 ≤ τmax → (∀ ν',0 ≤ H+τ ν') → (∀ ν',τ ν' ≤ τmax) →

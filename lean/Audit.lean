@@ -11657,4 +11657,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ins_coarse2
 #print axioms SlabHeat3D.rec_slab_F
 #print axioms SlabHeat3D.scSum_F
-#print axioms SlabHeat3D.gr_sum_coarse
+#print axioms SlabHeat3D.gr_sum_slab_coarse
