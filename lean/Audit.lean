@@ -11427,3 +11427,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.legOp_family
 #print axioms SlabHeat3D.EulerSum.leg_compare
 #print axioms SlabHeat3D.grP_per_compare
+#print axioms SlabHeat3D.grPper_DT
+#print axioms SlabHeat3D.gr_shift_second
