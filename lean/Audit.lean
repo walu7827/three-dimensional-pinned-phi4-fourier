@@ -11489,3 +11489,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.inv_root_decay
 #print axioms SlabHeat3D.cut_loc
 #print axioms SlabHeat3D.Hm_loc
+#print axioms SlabHeat3D.faceP_leg
+#print axioms SlabHeat3D.drift_P

@@ -344,6 +344,203 @@ theorem Hm_loc {ν : ℝ} (hν : 0<ν) :
   rw [abs_of_pos (by norm_num : (0:ℝ)<1/4)]
   simp only [K,sB,e2]; ring
 
+/-! ### A face operator after `H'` -/
+
+/-- `far_entry` with any torus-local matrix in place of the propagation. -/
+theorem far_entryP {σ L μ Qp : ℝ} (hσ : 0<σ) (hL : 0 ≤ L) (hμ : 0<μ) (hQp : 0 ≤ Qp) {P : Matrix J J ℝ}
+    (hP : TLoc coordSite coordSite P Qp μ)
+    {X : Matrix I I ℝ} (hX : ∀ x y,|X x y| ≤ L*Real.exp (-σ*faceDist x y)) (R : ℕ) (b c : J) :
+    |((faceGamma (n:=n) (M:=M)-rootPert X)*P*farP R : Matrix J J ℝ) b c| ≤
+      ((L+2)*(2*(4*(1+1/(min (σ/4) (μ/2)))*(2*(1+1/(min (σ/4) (μ/2))))^2))*Qp*
+        Real.exp (-(min (σ/4) (μ/2))*R))*Real.exp (-(min (σ/4) (μ/2))*faceDist (jSite b) (jSite c)) := by
+  set τ := min (σ/4) (μ/2)
+  have hτ : 0<τ := lt_min (by positivity) (by positivity)
+  have h1 : 4*τ ≤ σ := by have := min_le_left (σ/4) (μ/2); linarith
+  have h2 : 2*τ ≤ μ := by have := min_le_right (σ/4) (μ/2); linarith
+  set Nt := 4*(1+1/τ)*(2*(1+1/τ))^2
+  have hNt : 0 ≤ Nt := by positivity
+  rw [farP,mul_diagonal]
+  by_cases hf : R<faceDepth (jSite c)
+  swap
+  · rw [if_neg hf,mul_zero,abs_zero]; positivity
+  rw [if_pos hf,mul_one,mul_apply]
+  set fb := faceDepth (jSite b); set fc := faceDepth (jSite c)
+  have pt : ∀ w,|(faceGamma (n:=n) (M:=M)-rootPert X) b w*P w c| ≤
+      (L+2)*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*
+        Real.exp (-τ*faceDist (jSite b) (jSite w)) := by
+    intro w
+    rw [abs_mul]
+    have d := delta_entry hσ.le hX b w
+    have p : |P w c| ≤ Qp*Real.exp (-(μ*torusDist w c)) := by
+      simpa [torusDist,neg_mul,coordSite] using hP w c
+    have e1 : Real.exp (-σ*faceDist (jSite b) (jSite w))*Real.exp (-(μ*torusDist w c)) ≤
+        Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*Real.exp (-τ*faceDist (jSite b) (jSite w)) := by
+      rw [← Real.exp_add,← Real.exp_add,← Real.exp_add,Real.exp_le_exp]
+      have hT : torusDist w c=((zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs:ℕ)+trd (jSite w) (jSite c) :=
+        torusSteps_eq _ _
+      rw [hT]
+      have lip := vm_depth_lip (jSite w).1 (jSite c).1
+      have tri := trd_tri (jSite b) (jSite w) (jSite c)
+      unfold faceDist
+      push_cast
+      have := far_exponent (σ:=σ) (μ:=μ) (τ:=τ) (R:=R) hτ.le h1 h2 (fb:=fb) (fw:=faceDepth (jSite w)) (fc:=fc)
+        (tbw:=trd (jSite b) (jSite w)) (twc:=trd (jSite w) (jSite c)) (tbc:=trd (jSite b) (jSite c))
+        (N:=((zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs:ℕ)) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+        (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by exact_mod_cast tri) (by exact_mod_cast hf) (Nat.cast_nonneg _)
+        (by
+          have l2 : faceDepth (jSite c) ≤ faceDepth (jSite w)+(zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs := lip
+          have l3 : (faceDepth (jSite c):ℝ) ≤ faceDepth (jSite w)+((zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs:ℕ) := by
+            exact_mod_cast l2
+          linarith)
+      linarith
+    calc abs ((faceGamma (n:=n) (M:=M)-rootPert X) b w)*abs (P w c)
+        ≤ ((L+2)*Real.exp (-σ*faceDist (jSite b) (jSite w)))*(Qp*Real.exp (-(μ*torusDist w c))) :=
+          mul_le_mul d p (abs_nonneg _) (by positivity)
+      _ = (L+2)*Qp*(Real.exp (-σ*faceDist (jSite b) (jSite w))*Real.exp (-(μ*torusDist w c))) := by ring
+      _ ≤ _ := by
+          have := mul_le_mul_of_nonneg_left e1 (show 0 ≤ (L+2)*Qp by positivity)
+          linarith
+  have sw : ∑ w : J,Real.exp (-τ*faceDist (jSite b) (jSite w)) ≤ 2*Nt := by
+    rw [Fintype.sum_sum_type]
+    simp only [jSite,Sum.elim_inl,Sum.elim_inr,id]
+    have := face_sum (n:=n) (M:=M) hτ (Sum.elim id id b)
+    linarith
+  calc |∑ w,(faceGamma (n:=n) (M:=M)-rootPert X) b w*P w c|
+      ≤ ∑ w,(L+2)*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*
+          Real.exp (-τ*faceDist (jSite b) (jSite w)) := (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun w _ => pt w)
+    _ = (L+2)*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*
+          ∑ w : J,Real.exp (-τ*faceDist (jSite b) (jSite w)) := by rw [mul_sum]
+    _ ≤ (L+2)*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*(2*Nt) :=
+        mul_le_mul_of_nonneg_left sw (by positivity)
+    _ = _ := by ring
+
+theorem leg_of_en (A : Matrix J J ℝ) {c : ℝ} (hc : 0 ≤ c) (h : ∀ v,en (A *ᵥ v) ≤ c*en v) {j : ℕ} (i : Fin j)
+    (Z : Ten J j) : ‖legOp A i Z‖ ≤ c*‖Z‖ := by
+  refine norm_legOp_le A i hc (fun v => ?_) Z
+  have h2 := pow_le_pow_left₀ (norm_nonneg _) (h v) 2
+  rw [mul_pow,en_sq,en_sq] at h2
+  simpa [dotProduct,mulVec,sq] using h2
+
+/-- **A face operator after a torus-local `P`, on one leg**: far columns by the locality of `P`
+(`far_entryP`), near columns by the layer masses (growing.tex le:gr-loc, "at the cost above",
+i.e. as the cut bonds in le:gr-shift). -/
+theorem faceP_leg {ν : ℝ} (hν : 0<ν) {μ : ℝ} (hμ : 0<μ) :
+    ∃ τ cE cF : ℝ,0<τ ∧ 0 ≤ cE ∧ 0 ≤ cF ∧ ∀ (n M : ℕ) [NeZero M] {P : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+      {Qp G m : ℝ},0 ≤ Qp → 0 ≤ G → TLoc coordSite coordSite P Qp μ →
+      ∀ (R : ℕ) {j : ℕ} (i : Fin j) (Z : Ten (SlabCoord (Site n M)) j),
+      (∀ Y : Ten (SlabCoord (Site n M)) j,‖legOp P i Y‖ ≤ G*‖Y‖) →
+      (∀ l,‖legOp (layerP (n:=n) (M:=M) l) i Z‖ ≤ m) →
+      ‖legOp ((faceGamma (n:=n) (M:=M)-rootPert (freeRoot n M hν-bareRoot ν n M))*P) i Z‖ ≤
+        cE*Qp*Real.exp (-τ*R)*‖Z‖+(2*R+2)*(cF*(G*m)) := by
+  obtain ⟨σ,hσ,L,hL,hX⟩ := face_root_exp hν
+  set τ := min (σ/4) (μ/2)
+  have hτ : 0<τ := lt_min (by positivity) (by positivity)
+  set Nt := 4*(1+1/τ)*(2*(1+1/τ))^2
+  have hNt : 0 ≤ Nt := by positivity
+  set Ns := 4*(1+1/σ)*(2*(1+1/σ))^2
+  have hNs : 0 ≤ Ns := by positivity
+  refine ⟨τ,2*((L+2)*(2*Nt))*Nt,2*(L+2)*Ns,hτ,by positivity,by positivity,?_⟩
+  intro n M _ P Qp G m hQ hG hP R j i Z hHn hm
+  have hm0 : 0 ≤ m := (norm_nonneg _).trans (hm 0)
+  set F := faceGamma (n:=n) (M:=M)-rootPert (freeRoot n M hν-bareRoot ν n M)
+  have e : F*P=F*P*farP R+∑ l ∈ nearSet R,F*P*layerP l := by
+    rw [← mul_sum,← mul_add,far_near_sum,mul_one]
+  rw [e,legOp_add,ContinuousLinearMap.add_apply,legOp_sum,ContinuousLinearMap.sum_apply]
+  refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+  · have hent := far_entryP hσ hL.le hμ hQ hP (hX n M) R
+    refine (leg_of_en _ (by positivity) (fun v => face_schur hτ (by positivity) _ hent v) i Z).trans (le_of_eq ?_)
+    ring
+  · have hFn : ∀ W : Ten (SlabCoord (Site n M)) j,‖legOp F i W‖ ≤ 2*(L+2)*Ns*‖W‖ := fun W =>
+      leg_of_en F (by positivity) (fun v => face_schur hσ (by positivity) F (delta_entry hσ.le (hX n M)) v) i W
+    refine (norm_sum_le _ _).trans ?_
+    have hl : ∀ l,‖legOp (F*P*layerP l) i Z‖ ≤ 2*(L+2)*Ns*(G*m) := by
+      intro l
+      rw [← legOp_mul,← legOp_mul,ContinuousLinearMap.comp_apply,ContinuousLinearMap.comp_apply]
+      refine (hFn _).trans (mul_le_mul_of_nonneg_left ((hHn _).trans ?_) (by positivity))
+      exact mul_le_mul_of_nonneg_left (hm l) hG
+    refine (sum_le_sum fun l _ => hl l).trans ?_
+    rw [sum_const,nsmul_eq_mul]
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    exact_mod_cast nearSet_card R
+
+theorem one_tloc {μ : ℝ} (hμ : 0 ≤ μ) : TLoc coordSite coordSite (1 : Matrix J J ℝ) 1 μ := by
+  intro b c
+  rw [one_apply]
+  split_ifs with h
+  · subst h; simp [torusSteps_self]
+  · simp only [abs_zero]; positivity
+
+/-! ### The drift difference after `H'` -/
+
+/-- `𝖣_j H_i=H_i𝖣_j-H_iD_i+D_iH_i`: the legs other than `i` commute with `H_i`. -/
+theorem cSum_conj (D H : Matrix J J ℝ) {j : ℕ} (i : Fin j) (Z : Ten J j) :
+    cSum D (legOp H i Z)=legOp H i (cSum D Z)-legOp H i (legOp D i Z)+legOp D i (legOp H i Z) := by
+  simp only [cSum,ContinuousLinearMap.sum_apply]
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i),← Finset.add_sum_erase _ _ (Finset.mem_univ i),map_add]
+  have h : ∀ l ∈ univ.erase i,legOp D l (legOp H i Z)=legOp H i (legOp D l Z) := by
+    intro l hl
+    have := congrArg (fun F => F Z) (legOp_comm H D (Ne.symm (Finset.ne_of_mem_erase hl)))
+    simp only [ContinuousLinearMap.comp_apply] at this
+    exact this.symm
+  rw [sum_congr rfl h,map_sum]
+  abel
+
+/-- One leg of `J-C^T=(Γ-D(U_0-√K_per))-D(U-U_0)` on `P_iZ`. -/
+theorem D_leg {ν : ℝ} (hν : 0<ν) {μ : ℝ} (hμ : 0<μ) :
+    ∃ τ cE cF : ℝ,0<τ ∧ 0 ≤ cE ∧ 0 ≤ cF ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4)
+      {P : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} {Qp G m : ℝ},0 ≤ Qp → 0 ≤ G →
+      TLoc coordSite coordSite P Qp μ → ∀ (R : ℕ) {j : ℕ} (i : Fin j) (Z : Ten (SlabCoord (Site n M)) j),
+      (∀ Y : Ten (SlabCoord (Site n M)) j,‖legOp P i Y‖ ≤ G*‖Y‖) →
+      (∀ l,‖legOp (layerP (n:=n) (M:=M) l) i Z‖ ≤ m) →
+      ‖legOp (perGen ν n M-(energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ) i (legOp P i Z)‖ ≤
+        cE*Qp*Real.exp (-τ*R)*‖Z‖+(2*R+2)*(cF*(G*m))+rootShiftC ν ε*(G*‖Z‖) := by
+  obtain ⟨τ,cE,cF,hτ,hcE,hcF,h⟩ := faceP_leg hν hμ
+  refine ⟨τ,cE,cF,hτ,hcE,hcF,?_⟩
+  intro n M _ ε hε hs P Qp G m hQ hG hP R j i Z hPn hm
+  set U := hartreeEnergyRoot n M hν zero_le_one hε hs
+  have hu := hroot_symm (n:=n) (M:=M) hν zero_le_one hε hs
+  have hp := bare_root_symm (n:=n) (M:=M) hν
+  have eD : perGen ν n M-(energyDriftMatrix U)ᵀ=
+      (faceGamma (n:=n) (M:=M)-rootPert (freeRoot n M hν-bareRoot ν n M))-rootPert (U-freeRoot n M hν) := by
+    rw [driftT_split hu hp,perGen,show U-bareRoot ν n M=(U-freeRoot n M hν)+(freeRoot n M hν-bareRoot ν n M) by abel,
+      rootPert_add]
+    abel
+  rw [eD,legOp_sub',ContinuousLinearMap.sub_apply,← ContinuousLinearMap.comp_apply,legOp_mul]
+  have hc : 0 ≤ rootShiftC ν ε := by unfold rootShiftC; positivity
+  refine (norm_sub_le _ _).trans (add_le_add (h n M hQ hG hP R i Z hPn hm) ?_)
+  refine (rootPert_leg hc (root_shift_op hν hε hs) i _).trans ?_
+  exact mul_le_mul_of_nonneg_left (hPn Z) hc
+
+theorem cSum_sub (A B : Matrix J J ℝ) {j : ℕ} (Y : Ten J j) : cSum A Y-cSum B Y=cSum (A-B) Y := by
+  simp only [cSum,ContinuousLinearMap.sum_apply,← sum_sub_distrib,legOp_sub',ContinuousLinearMap.sub_apply]
+
+/-- **`(𝖩_j-𝖢_j)P_iZ`** in terms of `(𝖩_j-𝖢_j)Z`, the locality of `P` and the layer masses of `Z`. -/
+theorem drift_P {ν : ℝ} (hν : 0<ν) {μ : ℝ} (hμ : 0<μ) :
+    ∃ τ cE cF : ℝ,0<τ ∧ 0 ≤ cE ∧ 0 ≤ cF ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4)
+      {P : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} {Qp G m : ℝ},0 ≤ Qp → 0 ≤ G →
+      TLoc coordSite coordSite P Qp μ → ∀ (R : ℕ) {j : ℕ} (i : Fin j) (Z : Ten (SlabCoord (Site n M)) j),
+      (∀ Y : Ten (SlabCoord (Site n M)) j,‖legOp P i Y‖ ≤ G*‖Y‖) →
+      (∀ l,‖legOp (layerP (n:=n) (M:=M) l) i Z‖ ≤ m) →
+      ‖cSum (perGen ν n M) (legOp P i Z)-cSum (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ
+          (legOp P i Z)‖ ≤
+        G*‖cSum (perGen ν n M) Z-cSum (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ Z‖+
+        G*(cE*Real.exp (-τ*R)*‖Z‖+(2*R+2)*(cF*m)+rootShiftC ν ε*‖Z‖)+
+        (cE*Qp*Real.exp (-τ*R)*‖Z‖+(2*R+2)*(cF*(G*m))+rootShiftC ν ε*(G*‖Z‖)) := by
+  obtain ⟨τ,cE,cF,hτ,hcE,hcF,h⟩ := D_leg hν hμ
+  refine ⟨τ,cE,cF,hτ,hcE,hcF,?_⟩
+  intro n M _ ε hε hs P Qp G m hQ hG hP R j i Z hPn hm
+  set D := perGen ν n M-(energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ
+  rw [cSum_sub,cSum_sub,cSum_conj D P i Z]
+  have h1 : ‖legOp P i (cSum D Z)‖ ≤ G*‖cSum D Z‖ := hPn _
+  have h2 : ‖legOp P i (legOp D i Z)‖ ≤ G*(cE*Real.exp (-τ*R)*‖Z‖+(2*R+2)*(cF*m)+rootShiftC ν ε*‖Z‖) := by
+    refine (hPn _).trans (mul_le_mul_of_nonneg_left ?_ hG)
+    have := h n M hε hs (P:=1) zero_le_one zero_le_one (one_tloc hμ.le) R i Z
+      (fun Y => by rw [legOp_one]; simp) hm
+    rw [legOp_one] at this
+    simpa using this
+  have h3 := h n M hε hs hQ hG hP R i Z hPn hm
+  refine (norm_add_le _ _).trans (add_le_add ((norm_sub_le _ _).trans (add_le_add h1 h2)) h3)
+
 end
 
 end SlabHeat3D
