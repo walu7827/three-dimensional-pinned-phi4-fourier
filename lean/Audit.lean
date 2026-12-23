@@ -11730,3 +11730,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.accG_smooth
 #print axioms SlabHeat3D.EulerSum.dir_strict_symbol
 #print axioms SlabHeat3D.EulerSum.trigAlg_pwsum
+#print axioms SlabHeat3D.realQ_deriv

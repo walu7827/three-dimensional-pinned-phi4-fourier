@@ -648,3 +648,4 @@ import SlabHeat3D.M4DirSlabStrict
 import SlabHeat3D.M4DirStrictPert
 import SlabHeat3D.M4Symbol
 import SlabHeat3D.M4SymbolFourier
+import SlabHeat3D.M4DirTransport
