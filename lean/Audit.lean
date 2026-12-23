@@ -11408,3 +11408,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ProdBasis.layer_mass_bound
 #print axioms SlabHeat3D.EulerSum.root_mode
 #print axioms SlabHeat3D.EulerSum.siteMode_orth
+#print axioms SlabHeat3D.CosBasis.angle_count
+#print axioms SlabHeat3D.EulerSum.gr_layer_third

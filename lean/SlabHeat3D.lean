@@ -532,3 +532,5 @@ import SlabHeat3D.M4LayerCount
 import SlabHeat3D.M4LayerTensor
 import SlabHeat3D.M4CosBasis
 import SlabHeat3D.M4FreeModes
+import SlabHeat3D.M4AngleCount
+import SlabHeat3D.M4GrLayerThird
