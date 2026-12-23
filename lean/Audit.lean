@@ -11570,3 +11570,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cSum_ret_le
 #print axioms SlabHeat3D.tOp_norm_le
 #print axioms SlabHeat3D.newest_zero
+#print axioms SlabHeat3D.FiniteMin.sumZ_duh
+#print axioms SlabHeat3D.desc_duh
+#print axioms SlabHeat3D.newest_gen
