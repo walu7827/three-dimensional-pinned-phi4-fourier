@@ -600,3 +600,5 @@ import SlabHeat3D.M4OffMap
 import SlabHeat3D.M4OneOldDesc
 import SlabHeat3D.M4OldSigma
 import SlabHeat3D.M4OldPart
+import SlabHeat3D.M4Alloc
+import SlabHeat3D.M4InsDesc

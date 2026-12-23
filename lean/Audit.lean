@@ -11627,3 +11627,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.old_split
 #print axioms SlabHeat3D.old_part_int
 #print axioms SlabHeat3D.old_part_slab
+#print axioms SlabHeat3D.FiniteMin.kerJ_int
+#print axioms SlabHeat3D.FiniteMin.recZ_alloc
+#print axioms SlabHeat3D.pairB_pow
+#print axioms SlabHeat3D.ret_pow_sigma
+#print axioms SlabHeat3D.ins_desc_slab
