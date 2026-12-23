@@ -11486,3 +11486,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Hm_pos
 #print axioms SlabHeat3D.Hm_leg_norm
 #print axioms SlabHeat3D.comm_pair
+#print axioms SlabHeat3D.inv_root_decay
+#print axioms SlabHeat3D.cut_loc
+#print axioms SlabHeat3D.Hm_loc
