@@ -11734,3 +11734,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.mid_comm_interior
 #print axioms SlabHeat3D.central_diff
 #print axioms SlabHeat3D.midK_transpose_neg
+#print axioms SlabHeat3D.hartree_range

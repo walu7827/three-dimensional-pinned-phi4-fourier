@@ -149,5 +149,33 @@ theorem central_diff {c c1 c2 : ℝ → ℝ} {μ h B : ℝ} (hh : 0 ≤ h)
   calc _ ≤ 2*B*h*h := this
     _=2*B*h^2 := by ring
 
+/-- `K_H` has normal range one. -/
+theorem hartree_range (ν g ε : ℝ) (v : Field n M) (l u : Site n M) (h : l.1.val+2 ≤ u.1.val ∨ u.1.val+2 ≤ l.1.val) :
+    hartreeMatrix ν g ε v l u=0 := by
+  have e : hartreeMatrix ν g ε v l u=(hartreeMatrix ν g ε v *ᵥ Pi.single u 1) l := by
+    simp [mulVec,dotProduct,Pi.single_apply]
+  rw [e]
+  obtain ⟨a,x⟩ := l
+  rw [hartree_apply]
+  have z : ∀ b : Fin (n+1),∀ y : Face M,(b.val+1 ≥ a.val ∧ b.val ≤ a.val+1) → (Pi.single u (1:ℝ) : Field n M) (b,y)=0 := by
+    intro b y hb
+    rw [Pi.single_apply,if_neg]
+    intro hbu; rw [← hbu] at h; simp only at h; omega
+  have z0 : ∀ y,(Pi.single u (1:ℝ) : Field n M) (a,y)=0 := fun y => z a y ⟨by omega,by omega⟩
+  rw [z0,z0,z0,z0,z0]
+  have hs : ∀ j : Fin n,((if j.succ=a then (1:ℝ) else 0)-(if j.castSucc=a then 1 else 0))*
+      ((Pi.single u (1:ℝ) : Field n M) (j.succ,x)-(Pi.single u (1:ℝ) : Field n M) (j.castSucc,x))=0 := by
+    intro j
+    by_cases h1 : j.succ=a
+    · rw [z j.succ x ⟨by omega,by rw [h1]; omega⟩,z j.castSucc x ⟨by
+        have := congrArg Fin.val h1; simp at this; simp; omega,by
+        have := congrArg Fin.val h1; simp at this; simp; omega⟩]; ring
+    · by_cases h2 : j.castSucc=a
+      · rw [z j.succ x ⟨by have := congrArg Fin.val h2; simp at this; simp; omega,by
+          have := congrArg Fin.val h2; simp at this; simp; omega⟩,z j.castSucc x ⟨by rw [h2]; omega,by
+          rw [h2]; omega⟩]; ring
+      · simp [h1,h2]
+  simp [hs]
+
 end
 end SlabHeat3D
