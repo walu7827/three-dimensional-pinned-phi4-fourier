@@ -287,6 +287,36 @@ theorem Hm_pos {ν : ℝ} (hν : 0<ν) (T : ℝ) :
   linear_combination (-(offG ν T β*conj (pe (flipS β) y)))*key+
     ((lam ν β:ℂ)^2*((Ω β)⁻¹)^2*offG ν T β*conj (pe (flipS β) y))*Complex.I_sq
 
+/-! ### `H'` is bounded on tensors -/
+
+theorem Hm_actL {ν : ℝ} (hν : 0<ν) (T : ℝ) :
+    ActL pe (Hm (n:=n) (M:=M) ν T) fun β β' => if β'=flipS β then offG ν T β else 0 := by
+  intro β y
+  rw [Hm_act hν]
+  simp only [ite_mul,zero_mul,sum_ite_eq',Finset.mem_univ,if_true]
+
+theorem Hm_coef {ν : ℝ} (hν : 0<ν) (T : ℝ) {j : ℕ} (i : Fin j) (Z : Ten J j) (α : Fin j → SlabGrid n M × Bool) :
+    tcoef pe (legOp (Hm (n:=n) (M:=M) ν T) i Z) α=offG ν T (α i)*tcoef pe Z (legFlip i α) := by
+  rw [tcoef_act (Hm_actL hν T) i Z α]
+  simp only [ite_mul,zero_mul,sum_ite_eq',Finset.mem_univ,if_true,legFlip]
+
+theorem Hm_leg_norm {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M)
+    {j : ℕ} (i : Fin j) (Z : Ten J j) :
+    ‖legOp (Hm (n:=n) (M:=M) ν T) i Z‖ ≤ (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*ν)*‖Z‖ := by
+  set G := (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*ν)
+  have hG : 0 ≤ G := (norm_nonneg _).trans (offG_norm hν hT hn hM ((0:SlabGrid n M),true))
+  have h2 : ‖legOp (Hm (n:=n) (M:=M) ν T) i Z‖^2 ≤ (G*‖Z‖)^2 := by
+    have e : ∑ α,‖tcoef pe Z α‖^2=∑ α,‖tcoef pe Z (legFlipE (n:=n) (M:=M) i α)‖^2 :=
+      ((legFlipE i).sum_comp (fun α => ‖tcoef pe Z α‖^2)).symm
+    rw [mul_pow,tparseval pe_orth pe_compl Z,e,tparseval pe_orth pe_compl,mul_sum]
+    simp only [Hm_coef hν]
+    refine sum_le_sum fun α _ => ?_
+    rw [norm_mul,mul_pow]
+    have := offG_norm hν hT hn hM (α i)
+    gcongr
+    exact le_of_eq rfl
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (mul_nonneg hG (norm_nonneg Z)) two_ne_zero).1 h2
+
 end
 
 end SlabHeat3D
