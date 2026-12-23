@@ -11590,3 +11590,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.newCol_entry
 #print axioms SlabHeat3D.newCol_bessel
 #print axioms SlabHeat3D.two_new_slab
+#print axioms SlabHeat3D.Tensor.qReadM_insJ_dis
+#print axioms SlabHeat3D.Tensor.readML_exp_out
+#print axioms SlabHeat3D.qReadM_riseTen
+#print axioms SlabHeat3D.riseTen_read_sq
+#print axioms SlabHeat3D.old_slot
+#print axioms SlabHeat3D.new_time_synth
+#print axioms SlabHeat3D.two_old_slab

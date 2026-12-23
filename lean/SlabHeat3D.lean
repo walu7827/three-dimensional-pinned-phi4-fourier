@@ -583,3 +583,5 @@ import SlabHeat3D.M4ReadM
 import SlabHeat3D.M4TwoMeet
 import SlabHeat3D.M4TwoProp
 import SlabHeat3D.M4TwoNewSlab
+import SlabHeat3D.M4TwoOld
+import SlabHeat3D.M4TwoOldSlab
