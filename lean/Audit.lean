@@ -11426,3 +11426,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.duhamel_mflow
 #print axioms SlabHeat3D.EulerSum.legOp_family
 #print axioms SlabHeat3D.EulerSum.leg_compare
+#print axioms SlabHeat3D.grP_per_compare

@@ -547,3 +547,4 @@ import SlabHeat3D.M4GrShiftLayer
 import SlabHeat3D.M4FlowCompare
 import SlabHeat3D.M4LegFamily
 import SlabHeat3D.M4GrShiftProp
+import SlabHeat3D.M4GrShiftTele
