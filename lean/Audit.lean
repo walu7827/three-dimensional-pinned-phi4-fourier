@@ -11504,3 +11504,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.gr_sum_level
 #print axioms SlabHeat3D.FiniteMin.gr_sum_levels
 #print axioms SlabHeat3D.levGen_dis
+#print axioms SlabHeat3D.gr_loc_fourth_abs
