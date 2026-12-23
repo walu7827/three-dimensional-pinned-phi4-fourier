@@ -11702,3 +11702,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.dir_strict_kernel
 #print axioms SlabHeat3D.access_of_lower
 #print axioms SlabHeat3D.access_compact
+#print axioms SlabHeat3D.EulerSum.tri_test
+#print axioms SlabHeat3D.EulerSum.tri_error
+#print axioms SlabHeat3D.EulerSum.hW_decay
+#print axioms SlabHeat3D.EulerSum.hW_cont
+#print axioms SlabHeat3D.EulerSum.width_limitA
+#print axioms SlabHeat3D.EulerSum.LW_cont
+#print axioms SlabHeat3D.EulerSum.LW_test
