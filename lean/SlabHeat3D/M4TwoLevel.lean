@@ -64,8 +64,8 @@ theorem level_read (hn : 0<n) {d : ℕ} (s2 : Fin 2 → Fin (d+3)) (hs2 : Inject
     (x : ℝ → Ten J (d+1)) (hx : Continuous x) (hsym : ∀ t,SlotSymmetric (x t).ofLp)
     (wt : ℝ → ℝ) (hwt : Continuous wt) (hw1 : ∀ t ∈ Set.Icc 0 N,|wt t| ≤ 1) {X Q : ℝ}
     (hX : ∀ t ∈ Set.Icc 0 N,‖x t‖ ≤ X)
-    (hQ : ∀ (s' : Fin 2 → Fin (d+1)) (hs' : Injective s'),
-      ∫ t in (0)..N,‖readML s' hs' (rdCol hν hε hs (fun k => t+h k) p τm) (x t)‖^2 ≤ Q) :
+    (hQ : ∀ (s' : Fin 2 → Fin d) (hs' : Injective s'),
+      ∫ t in (0)..N,‖readML (prevSlots s') (prevSlots_inj s' hs') (rdCol hν hε hs (fun k => t+h k) p τm) (x t)‖^2 ≤ Q) :
     ‖readML s2 hs2 (rdCol hν hε hs h p τm)
         (∫ t in (0)..N,wt t • NormedSpace.exp (t • cSum (j:=d+3) (D)ᵀ) (riseL U⁻¹ d (x t)))‖ ≤
       ((d:ℝ)+1)*(Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C*X*(∫ t in (0)..N,markDecay (t+h0))+
@@ -131,7 +131,7 @@ theorem level_read (hn : 0<n) {d : ℕ} (s2 : Fin 2 → Fin (d+3)) (hs2 : Inject
       rw [norm_readML_congr es hs2 (oldSlots_inj σ s2' hs2')]
       have h2 := two_old_slab hν hε hs hn σ s2' hs2' dd hc hN
         (fun u hu => decay u ⟨hu.1,hu.2.trans (le_add_of_nonneg_right hH0)⟩) h p τm x hx wt hwt hw1
-      have h4 := h2.trans (mul_le_mul_of_nonneg_left (hQ (prevSlots s2') (prevSlots_inj s2' hs2')) hK)
+      have h4 := h2.trans (mul_le_mul_of_nonneg_left (hQ s2' hs2') hK)
       have h5 := Real.le_sqrt_of_sq_le h4
       have : 0 ≤ Bm*X*(∫ t in (0)..N,markDecay (t+h0)) := mul_nonneg (mul_nonneg hBm hX0) hint0
       linarith

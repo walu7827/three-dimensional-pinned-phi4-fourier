@@ -60,8 +60,8 @@ theorem rec_read_zero (hn : 0<n) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [F
     (decay : ∀ u ∈ Set.Icc (0:ℝ) (n*r+Hh),positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
     (p : Fin 2 → Bool) (τm : Fin 2 → I → Option I) (hτm : ∀ k,OptInj (τm k)) {X Q : ℝ}
     (hX : ∀ u ∈ Set.Icc 0 r,‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i 0 u‖ ≤ X)
-    (hQ : ∀ (s' : Fin 2 → Fin (2*i+3+1)) (hs' : Injective s'),
-      ∫ t in (0)..(n*r),‖readML s' hs' (rdCol hν hε hs (fun k => t+h k) p τm)
+    (hQ : ∀ (s' : Fin 2 → Fin (2*i+3)) (hs' : Injective s'),
+      ∫ t in (0)..(n*r),‖readML (prevSlots s') (prevSlots_inj s' hs') (rdCol hν hε hs (fun k => t+h k) p τm)
         (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i 0 (r-t/n))‖^2 ≤ Q) :
     ‖readML s2 hs2 (rdCol hν hε hs h p τm) (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 (i+1) 0 r)‖ ≤
       ε*((((2*i+3:ℕ):ℝ)+1)*(Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C*X*

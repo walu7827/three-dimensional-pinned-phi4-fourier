@@ -11609,3 +11609,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.twoRd_ins
 #print axioms SlabHeat3D.twoRd_rise
 #print axioms SlabHeat3D.rec_twoRd
+#print axioms SlabHeat3D.twoRd_rise_one
+#print axioms SlabHeat3D.rec_twoRd_face

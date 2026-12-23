@@ -160,6 +160,44 @@ theorem rec_twoRd (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type
           · push_cast; ring
           · push_cast; ring
 
+/-- **le:twoleg along the recursion with the face source** `S_0=nε𝖱_2G` (technical.tex, the
+recursion: source `nεχ𝖱_2O_2^{-1}F`): the first level is the first rise of `χG`. -/
+theorem rec_twoRd_face (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ)
+    (z : ι → ℤ × ℤ) {χ : ℝ → ℝ} (hχ : Continuous χ) (G : Ten J 2) (hG : SlotSymmetric G.ofLp)
+    {C B τmax Tst Cχ : ℝ} (hc : 0<C) (hB : 0 ≤ B) (hH : 0 ≤ H) (hτmax : 0 ≤ τmax)
+    (hτ : ∀ ν',0 ≤ H+τ ν') (hτ' : ∀ ν',τ ν' ≤ τmax) (hsc : ∀ i,0 ≤ sc i)
+    (decay : ∀ u ∈ Icc (0:ℝ) Tst,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (hχb : ∀ u ∈ Icc 0 B,|χ u| ≤ Cχ)
+    (X : ℕ → ℕ → ℝ) (hX : ∀ i l,∀ u ∈ Icc 0 B,
+      ‖recSlab U U⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) i l u‖ ≤ X i l) :
+    ∀ i l,∀ r ∈ Icc 0 B,TwoRd hν hε hs (recSlab U U⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) i l r)
+      (Tst-((i:ℝ)+l+1)*(n*B+H+τmax))
+      (twoA (ε*(2*(Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C*(Cχ*‖G‖)*13))) ε b0 B (∑ ν',|a ν'|) (n*B)
+        (2*(physRowConst ν*physRowConst ν)*(13*EulerSum.mixedCost44 ν C))
+        (Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C) X i l) := by
+  set L := ((n:ℝ)*ε) • riseL U⁻¹ 1
+  have hnr : (0:ℝ)<n := by exact_mod_cast hn
+  have hCχ : 0 ≤ Cχ := (abs_nonneg _).trans (hχb 0 ⟨le_rfl,hB⟩)
+  have hKc := EulerSum.mixed_cost_pos (ν:=ν) hc
+  have hS : ∀ p,permL p (L G)=L G := fun p => by
+    simp only [L,ContinuousLinearMap.smul_apply,map_smul,permL_rise]
+  refine rec_twoRd hν hε hs hn dd b0 H sc a τ z hχ (L G) hS hc hB hH hτmax hτ hτ' hsc decay X hX
+    (by positivity) fun r hr => ?_
+  have e : recSlab U U⁻¹ ε b0 H sc a τ z χ (L G) 0 0 r=
+      duh ((n:ℝ) • cSum (j:=4) (D)ᵀ-sc 0 • 1) (fun u => L (χ u • G)) r := by
+    show duh _ (fun u => (if (0:ℕ)=0 then (fun r => χ r • L G) else 0) u) r=_
+    simp only [if_true,map_smul]
+  rw [e]
+  have hnB : (n:ℝ)*r ≤ n*B := mul_le_mul_of_nonneg_left hr.2 hnr.le
+  exact twoRd_rise_one hν hε hs hn dd (sc 0) hc hr.1 (hsc 0)
+    (fun u hu => decay u ⟨hu.1,hu.2.trans (by linarith)⟩) (fun u => χ u • G) (hχ.smul continuous_const)
+    (fun u q t => by
+      show χ u * G.ofLp (slotPerm q t)=χ u * G.ofLp t
+      rw [hG q t])
+    (fun u hu => by
+      rw [norm_smul,Real.norm_eq_abs]
+      exact mul_le_mul_of_nonneg_right (hχb u ⟨hu.1,hu.2.trans hr.2⟩) (norm_nonneg _))
+
 end
 
 end SlabHeat3D

@@ -182,9 +182,9 @@ theorem twoRd_rise (hn : 0<n) {d : ℕ} (dd : J) {C T A X r : ℝ} (s0 : ℝ) (h
       exact mul_nonneg hs0 (div_nonneg ht.1 hnr.le)) (X:=X) (Q:=n*r*(A*brk n h0)^2)
     (fun t ht => hX _ (hmem t ht)) (fun s' hs' => by
       have hmono := intervalIntegral.integral_mono_on (μ:=MeasureTheory.volume) (by positivity : (0:ℝ) ≤ n*r)
-        ((readML_rd_cont hν hε hs s' hs' h p τm _ hx').intervalIntegrable _ _)
+        ((readML_rd_cont hν hε hs (prevSlots s') (prevSlots_inj s' hs') h p τm _ hx').intervalIntegrable _ _)
         ((continuous_const (y:=(A*brk n h0)^2)).intervalIntegrable (μ:=MeasureTheory.volume) 0 (n*r)) (fun t ht => by
-          have := hR _ (hmem t ht) s' hs' h0 (fun k => t+h k) hh0 (fun k => by linarith [ht.1,hh k])
+          have := hR _ (hmem t ht) (prevSlots s') (prevSlots_inj s' hs') h0 (fun k => t+h k) hh0 (fun k => by linarith [ht.1,hh k])
             (fun k => by linarith [ht.2,hT' k]) p τm hτm
           exact pow_le_pow_left₀ (norm_nonneg _) this 2)
       simpa [intervalIntegral.integral_const] using hmono)
@@ -216,6 +216,54 @@ theorem twoRd_add {j : ℕ} {W W' : Ten J j} {T A A' : ℝ} (h : TwoRd hν hε h
     TwoRd hν hε hs (W+W') T (A+A') := fun s2 hs2 h0 hh hh0 hlo hhi p τm hτm => by
   rw [map_add,add_mul]
   exact (norm_add_le _ _).trans (add_le_add (h s2 hs2 h0 hh hh0 hlo hhi p τm hτm) (h' s2 hs2 h0 hh hh0 hlo hhi p τm hτm))
+
+/-- **The first rise, from a two-leg tensor**: one old leg only, so every two-leg reading meets
+a new leg and is paid by the integrable maximal entry (propagator.tex, proof of le:twoleg:
+"This includes the case `l=1`"). -/
+theorem twoRd_rise_one (hn : 0<n) (dd : J) {C T X r : ℝ} (s0 : ℝ) (hc : 0<C) (hr : 0 ≤ r) (hs0 : 0 ≤ s0)
+    (decay : ∀ u ∈ Icc (0:ℝ) (n*r+T),positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (x : ℝ → Ten J 2) (hx : Continuous x) (hsym : ∀ u,SlotSymmetric (x u).ofLp)
+    (hX : ∀ u ∈ Icc 0 r,‖x u‖ ≤ X) :
+    TwoRd hν hε hs (duh ((n:ℝ) • cSum (j:=4) (D)ᵀ-s0 • 1) (fun u => (((n:ℝ)*ε) • riseL U⁻¹ 1) (x u)) r) T
+      (ε*(2*(Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C*X*13))) := by
+  intro s2 hs2 h0 h hh0 hh hT' p τm hτm
+  have hnr : (0:ℝ)<n := by exact_mod_cast hn
+  have e : duh ((n:ℝ) • cSum (j:=4) (D)ᵀ-s0 • 1) (fun u => (((n:ℝ)*ε) • riseL U⁻¹ 1) (x u)) r=
+      ε • ∫ t in (0)..(n*r),Real.exp (-(s0*(t/n))) •
+        NormedSpace.exp (t • cSum (j:=4) (D)ᵀ) (riseL U⁻¹ 1 (x (r-t/n))) := by
+    have e0 : duh ((n:ℝ) • cSum (j:=4) (D)ᵀ-s0 • 1) (fun u => (((n:ℝ)*ε) • riseL U⁻¹ 1) (x u)) r=
+        ((n:ℝ)*ε) • duh ((n:ℝ) • cSum (j:=4) (D)ᵀ-s0 • 1) (fun u => riseL U⁻¹ 1 (x u)) r := by
+      rw [← duh_smul]; rfl
+    refine e0.trans ?_
+    rw [duh_harm (cSum (j:=4) (D)ᵀ) s0 hnr (f:=fun u => riseL U⁻¹ 1 (x u))
+      ((riseL U⁻¹ 1).continuous.comp hx) r,smul_smul]
+    congr 1
+    field_simp
+  rw [e,map_smul,norm_smul,Real.norm_eq_abs,abs_of_nonneg hε,mul_assoc ε]
+  refine mul_le_mul_of_nonneg_left ?_ hε
+  have hx' : Continuous fun t : ℝ => x (r-t/n) := hx.comp (continuous_const.sub (continuous_id.div_const _))
+  have hb := brk_nonneg n hh0
+  have hmem : ∀ t ∈ Icc (0:ℝ) (n*r),r-t/n ∈ Icc 0 r := fun t ht =>
+    ⟨by rw [sub_nonneg,div_le_iff₀ hnr]; linarith [ht.2],by linarith [div_nonneg ht.1 hnr.le]⟩
+  have L := level_read hν hε hs hn (d:=1) s2 hs2 dd hc (by positivity : (0:ℝ) ≤ n*r) hh0 h hh hT' decay p τm hτm
+    (fun t => x (r-t/n)) hx' (fun t => hsym _) (fun t => Real.exp (-(s0*(t/n))))
+    ((continuous_const.mul (continuous_id.div_const _)).neg.rexp) (fun t ht => by
+      rw [abs_of_pos (Real.exp_pos _),Real.exp_le_one_iff,neg_nonpos]
+      exact mul_nonneg hs0 (div_nonneg ht.1 hnr.le)) (X:=X) (Q:=0)
+    (fun t ht => hX _ (hmem t ht)) (fun s' hs' => absurd (hs' (Subsingleton.elim (s' 0) (s' 1))) (by decide))
+  refine L.trans ?_
+  have hX0 : 0 ≤ X := (norm_nonneg _).trans (hX 0 ⟨le_rfl,hr⟩)
+  have hint : (∫ t in (0)..(n*r),markDecay (t+h0)) ≤ 13*brk n h0 := by
+    have := EulerSum.delay193_integral (R:=n*r) (by positivity) hh0
+    rw [intervalIntegral.integral_of_le (by positivity),← MeasureTheory.integral_Icc_eq_integral_Ioc]
+    exact this.trans (by linarith [delay_le_brk n hh0])
+  have hc1 : 0 ≤ Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C*X := by
+    have := EulerSum.mixed_cost_pos (ν:=ν) hc
+    positivity
+  rw [mul_zero,Real.sqrt_zero,add_zero]
+  calc (((1:ℕ):ℝ)+1)*(Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C*X*(∫ t in (0)..(n*r),markDecay (t+h0)))
+      ≤ (((1:ℕ):ℝ)+1)*(Real.sqrt (physRowConst ν^3)*EulerSum.mixedCost44 ν C*X*(13*brk n h0)) := by gcongr
+    _ = _ := by push_cast; ring
 
 end
 
