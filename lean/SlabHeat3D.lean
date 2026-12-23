@@ -598,3 +598,5 @@ import SlabHeat3D.M4OneOld
 import SlabHeat3D.M4PosLocal
 import SlabHeat3D.M4OffMap
 import SlabHeat3D.M4OneOldDesc
+import SlabHeat3D.M4OldSigma
+import SlabHeat3D.M4OldPart

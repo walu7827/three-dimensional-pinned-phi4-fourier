@@ -11621,3 +11621,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.offset_cut
 #print axioms SlabHeat3D.newOld_two
 #print axioms SlabHeat3D.newOld_desc
+#print axioms SlabHeat3D.has_old_slot
+#print axioms SlabHeat3D.rc_old_sigma
+#print axioms SlabHeat3D.norm_symL_le
+#print axioms SlabHeat3D.old_split
+#print axioms SlabHeat3D.old_part_int
+#print axioms SlabHeat3D.old_part_slab
