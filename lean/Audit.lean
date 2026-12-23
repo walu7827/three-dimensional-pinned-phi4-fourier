@@ -11559,3 +11559,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.recZ_hasDeriv
 #print axioms SlabHeat3D.rec_slab_deriv
 #print axioms SlabHeat3D.rec_slab_C_le
+#print axioms SlabHeat3D.newKer_eq
+#print axioms SlabHeat3D.newRet_eq
+#print axioms SlabHeat3D.desc_rise_ret

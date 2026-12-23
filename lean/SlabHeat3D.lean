@@ -573,3 +573,4 @@ import SlabHeat3D.M4SymRec
 import SlabHeat3D.M4NewestT
 import SlabHeat3D.M4NearInv
 import SlabHeat3D.M4RecDeriv
+import SlabHeat3D.M4NewestRet
