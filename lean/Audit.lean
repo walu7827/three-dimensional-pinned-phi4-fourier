@@ -11668,3 +11668,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.penalty_summable
 #print axioms SlabHeat3D.FiniteMin.penalty_levels
 #print axioms SlabHeat3D.FiniteMin.dir_energy_compare
+#print axioms SlabHeat3D.even_inversion
+#print axioms SlabHeat3D.freq_isometry
