@@ -11573,3 +11573,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.sumZ_duh
 #print axioms SlabHeat3D.desc_duh
 #print axioms SlabHeat3D.newest_gen
+#print axioms SlabHeat3D.rise_work_fact
+#print axioms SlabHeat3D.cSum_integral

@@ -578,3 +578,4 @@ import SlabHeat3D.M4NewestTime
 import SlabHeat3D.M4RecScale
 import SlabHeat3D.M4NewestZero
 import SlabHeat3D.M4NewestGen
+import SlabHeat3D.M4RiseWork
