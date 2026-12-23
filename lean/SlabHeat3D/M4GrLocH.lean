@@ -414,6 +414,74 @@ theorem far_entryP {σ L μ Qp : ℝ} (hσ : 0<σ) (hL : 0 ≤ L) (hμ : 0<μ) (
         mul_le_mul_of_nonneg_left sw (by positivity)
     _ = _ := by ring
 
+/-- `far_entryP` for any face-local `F`. -/
+theorem far_entryF {σ L μ Qp : ℝ} (hσ : 0<σ) (hL : 0 ≤ L) (hμ : 0<μ) (hQp : 0 ≤ Qp) {P : Matrix J J ℝ}
+    (hP : TLoc coordSite coordSite P Qp μ)
+    {F : Matrix J J ℝ} (hF : ∀ b w,|F b w| ≤ L*Real.exp (-σ*faceDist (jSite b) (jSite w))) (R : ℕ) (b c : J) :
+    |(F*P*farP R : Matrix J J ℝ) b c| ≤
+      (L*(2*(4*(1+1/(min (σ/4) (μ/2)))*(2*(1+1/(min (σ/4) (μ/2))))^2))*Qp*
+        Real.exp (-(min (σ/4) (μ/2))*R))*Real.exp (-(min (σ/4) (μ/2))*faceDist (jSite b) (jSite c)) := by
+  set τ := min (σ/4) (μ/2)
+  have hτ : 0<τ := lt_min (by positivity) (by positivity)
+  have h1 : 4*τ ≤ σ := by have := min_le_left (σ/4) (μ/2); linarith
+  have h2 : 2*τ ≤ μ := by have := min_le_right (σ/4) (μ/2); linarith
+  set Nt := 4*(1+1/τ)*(2*(1+1/τ))^2
+  have hNt : 0 ≤ Nt := by positivity
+  rw [farP,mul_diagonal]
+  by_cases hf : R<faceDepth (jSite c)
+  swap
+  · rw [if_neg hf,mul_zero,abs_zero]; positivity
+  rw [if_pos hf,mul_one,mul_apply]
+  set fb := faceDepth (jSite b); set fc := faceDepth (jSite c)
+  have pt : ∀ w,|F b w*P w c| ≤
+      L*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*
+        Real.exp (-τ*faceDist (jSite b) (jSite w)) := by
+    intro w
+    rw [abs_mul]
+    have d := hF b w
+    have p : |P w c| ≤ Qp*Real.exp (-(μ*torusDist w c)) := by
+      simpa [torusDist,neg_mul,coordSite] using hP w c
+    have e1 : Real.exp (-σ*faceDist (jSite b) (jSite w))*Real.exp (-(μ*torusDist w c)) ≤
+        Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*Real.exp (-τ*faceDist (jSite b) (jSite w)) := by
+      rw [← Real.exp_add,← Real.exp_add,← Real.exp_add,Real.exp_le_exp]
+      have hT : torusDist w c=((zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs:ℕ)+trd (jSite w) (jSite c) :=
+        torusSteps_eq _ _
+      rw [hT]
+      have lip := vm_depth_lip (jSite w).1 (jSite c).1
+      have tri := trd_tri (jSite b) (jSite w) (jSite c)
+      unfold faceDist
+      push_cast
+      have := far_exponent (σ:=σ) (μ:=μ) (τ:=τ) (R:=R) hτ.le h1 h2 (fb:=fb) (fw:=faceDepth (jSite w)) (fc:=fc)
+        (tbw:=trd (jSite b) (jSite w)) (twc:=trd (jSite w) (jSite c)) (tbc:=trd (jSite b) (jSite c))
+        (N:=((zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs:ℕ)) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+        (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by exact_mod_cast tri) (by exact_mod_cast hf) (Nat.cast_nonneg _)
+        (by
+          have l2 : faceDepth (jSite c) ≤ faceDepth (jSite w)+(zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs := lip
+          have l3 : (faceDepth (jSite c):ℝ) ≤ faceDepth (jSite w)+((zN ((jSite c).1-(jSite w).1)).valMinAbs.natAbs:ℕ) := by
+            exact_mod_cast l2
+          linarith)
+      linarith
+    calc abs (F b w)*abs (P w c)
+        ≤ (L*Real.exp (-σ*faceDist (jSite b) (jSite w)))*(Qp*Real.exp (-(μ*torusDist w c))) :=
+          mul_le_mul d p (abs_nonneg _) (by positivity)
+      _ = L*Qp*(Real.exp (-σ*faceDist (jSite b) (jSite w))*Real.exp (-(μ*torusDist w c))) := by ring
+      _ ≤ _ := by
+          have := mul_le_mul_of_nonneg_left e1 (show 0 ≤ L*Qp by positivity)
+          linarith
+  have sw : ∑ w : J,Real.exp (-τ*faceDist (jSite b) (jSite w)) ≤ 2*Nt := by
+    rw [Fintype.sum_sum_type]
+    simp only [jSite,Sum.elim_inl,Sum.elim_inr,id]
+    have := face_sum (n:=n) (M:=M) hτ (Sum.elim id id b)
+    linarith
+  calc |∑ w,F b w*P w c|
+      ≤ ∑ w,L*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*
+          Real.exp (-τ*faceDist (jSite b) (jSite w)) := (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun w _ => pt w)
+    _ = L*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*
+          ∑ w : J,Real.exp (-τ*faceDist (jSite b) (jSite w)) := by rw [mul_sum]
+    _ ≤ L*Qp*Real.exp (-τ*R)*Real.exp (-τ*faceDist (jSite b) (jSite c))*(2*Nt) :=
+        mul_le_mul_of_nonneg_left sw (by positivity)
+    _ = _ := by ring
+
 theorem leg_of_en (A : Matrix J J ℝ) {c : ℝ} (hc : 0 ≤ c) (h : ∀ v,en (A *ᵥ v) ≤ c*en v) {j : ℕ} (i : Fin j)
     (Z : Ten J j) : ‖legOp A i Z‖ ≤ c*‖Z‖ := by
   refine norm_legOp_le A i hc (fun v => ?_) Z
