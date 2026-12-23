@@ -541,3 +541,4 @@ import SlabHeat3D.M4HLip
 import SlabHeat3D.M4DSymbol
 import SlabHeat3D.M4GrFourier
 import SlabHeat3D.M4GrFourierMain
+import SlabHeat3D.M4GrP

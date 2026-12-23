@@ -11420,3 +11420,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.Gs_rep
 #print axioms SlabHeat3D.EulerSum.Gs_holder
 #print axioms SlabHeat3D.EulerSum.gr_fourier
+#print axioms SlabHeat3D.gr_P_cost
