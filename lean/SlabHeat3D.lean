@@ -611,3 +611,5 @@ import SlabHeat3D.M4SrcWork
 import SlabHeat3D.M4GrSumSlab
 import SlabHeat3D.M4Params
 import SlabHeat3D.M4GrSumY2
+import SlabHeat3D.M4Asymp
+import SlabHeat3D.M4LayerCoarse

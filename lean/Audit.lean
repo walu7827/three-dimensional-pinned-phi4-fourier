@@ -11647,3 +11647,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.coarse_le
 #print axioms SlabHeat3D.cutDegree_tendsto
 #print axioms SlabHeat3D.FiniteMin.gr_sum_first2
+#print axioms SlabHeat3D.Negl.mul_coarse
+#print axioms SlabHeat3D.coarse_Tstar
+#print axioms SlabHeat3D.ins_coarse
