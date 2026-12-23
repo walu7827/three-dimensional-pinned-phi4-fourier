@@ -629,3 +629,4 @@ import SlabHeat3D.M4DirPenalty
 import SlabHeat3D.M4DirCompare
 import SlabHeat3D.M4EvenInversion
 import SlabHeat3D.M4Isometry
+import SlabHeat3D.M4ModeForward

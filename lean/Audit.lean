@@ -11670,3 +11670,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.dir_energy_compare
 #print axioms SlabHeat3D.even_inversion
 #print axioms SlabHeat3D.freq_isometry
+#print axioms SlabHeat3D.q_step
+#print axioms SlabHeat3D.mode_forward
+#print axioms SlabHeat3D.roots_exist
+#print axioms SlabHeat3D.seg_ineq
+#print axioms SlabHeat3D.seg_dist
