@@ -11431,3 +11431,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gr_shift_second
 #print axioms SlabHeat3D.dT_uniform
 #print axioms SlabHeat3D.DT_norm
+#print axioms SlabHeat3D.Lam_bounds
+#print axioms SlabHeat3D.dT_tail
+#print axioms SlabHeat3D.DT_Lam
+#print axioms SlabHeat3D.gr_loc_fourth
+#print axioms SlabHeat3D.inner_mult
+#print axioms SlabHeat3D.tinner
