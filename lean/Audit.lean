@@ -11640,3 +11640,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.lam_lower
 #print axioms SlabHeat3D.rise_sharp
 #print axioms SlabHeat3D.loc3_form
+#print axioms SlabHeat3D.ins_form
+#print axioms SlabHeat3D.new_desc_slab
+#print axioms SlabHeat3D.src_work

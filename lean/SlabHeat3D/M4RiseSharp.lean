@@ -127,4 +127,32 @@ theorem loc3_form {ν : ℝ} (hν : 0<ν) :
   rw [e]
   linarith
 
+/-- **le:gr-loc, fourth line, in the form used for the insertion work**:
+`b_0⟨Z,Y⟩≤-(1-D(1+T)^{-1/6}/c)b_0⟨Z,Λ_{[j]}Z⟩+b_0‖Z‖‖Y-(D_T)_{[j]}Z‖` (in use `Y=𝒫_jZ`). -/
+theorem ins_form {ν : ℝ} (hν : 0<ν) :
+    ∃ D cl : ℝ,0 ≤ D ∧ 0<cl ∧ ∀ (n M : ℕ) [NeZero M] {T : ℝ},0 ≤ T → ∀ {b0 : ℝ},0 ≤ b0 →
+      ∀ {j : ℕ} (Z Y : Ten (SlabCoord (Site n M)) j),
+      b0*inner ℝ Z Y ≤ -(1-D*(1+T)^(-(1:ℝ)/6)/cl)*(b0*inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z))+
+        b0*(‖Z‖*‖Y-cSum (DT (n:=n) (M:=M) ν T) Z‖) := by
+  obtain ⟨D,hD,h4⟩ := gr_loc_fourth hν
+  obtain ⟨cl,hcl,hl⟩ := lam_lower hν
+  refine ⟨D,cl,hD,hcl,fun n M _ T hT b0 hb j Z Y => ?_⟩
+  have h := h4 n M hT Z Y
+  have hlo := hl n M Z
+  have hT6 : 0 ≤ D*(1+T)^(-(1:ℝ)/6) := mul_nonneg hD (Real.rpow_nonneg (by linarith) _)
+  have hrel : (j:ℝ)*(D*(1+T)^(-(1:ℝ)/6))*‖Z‖^2 ≤
+      D*(1+T)^(-(1:ℝ)/6)/cl*inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z) := by
+    rw [div_mul_eq_mul_div,le_div_iff₀ hcl]
+    have := mul_le_mul_of_nonneg_left hlo hT6
+    nlinarith
+  have := le_abs_self (inner ℝ Z Y+inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z))
+  have h5 : inner ℝ Z Y ≤ -(1-D*(1+T)^(-(1:ℝ)/6)/cl)*inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z)+
+      ‖Z‖*‖Y-cSum (DT (n:=n) (M:=M) ν T) Z‖ := by
+    have e : -(1-D*(1+T)^(-(1:ℝ)/6)/cl)*inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z)=
+        -inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z)+D*(1+T)^(-(1:ℝ)/6)/cl*inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z) := by
+      ring
+    rw [e]; linarith
+  have := mul_le_mul_of_nonneg_left h5 hb
+  linarith
+
 end SlabHeat3D
