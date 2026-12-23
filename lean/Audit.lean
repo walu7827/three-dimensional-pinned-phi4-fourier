@@ -11748,3 +11748,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.offdiag_comm
 #print axioms SlabHeat3D.per_offdiag
 #print axioms SlabHeat3D.mid_freeze
+#print axioms SlabHeat3D.perK_comm
+#print axioms SlabHeat3D.mid_eq_per

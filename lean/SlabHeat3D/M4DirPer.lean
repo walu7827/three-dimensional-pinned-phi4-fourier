@@ -217,5 +217,55 @@ theorem driftO_diag (fD : I → ℝ) (k : SlabGrid n M) (s : Bool) :
   linear_combination (4*(perHat fD k+conj (perHat fD k))*(waveSign s:ℂ)^2)*Complex.I_sq+
     (-4*(perHat fD k+conj (perHat fD k)))*w2+(2*(perHat fD k+conj (perHat fD k)))*r2
 
+theorem perK_comm (f g : I → ℝ) : perK f*perK g=perK g*perK f := by
+  ext x y
+  simp only [Matrix.mul_apply,perK]
+  rw [← (Equiv.subLeft (x+y)).sum_comp (fun u => g (x-u)*f (u-y))]
+  refine sum_congr rfl fun u _ => ?_
+  simp only [Equiv.subLeft_apply]
+  rw [mul_comm]; congr 2 <;> abel
+
+/-- The centred representative of a normal difference. -/
+def crep (d : Fin (n+1)) : ℤ := if 2*d.val ≤ n then d.val else (d.val:ℤ)-(n+1)
+
+/-- The periodic wrap of a profile. -/
+def wrapP (f : ℤ → Face M → ℝ) : I → ℝ := fun d => f (crep d.1) d.2
+
+theorem fin_sub_val (a b : Fin (n+1)) :
+    (((a-b : Fin (n+1)).val:ℕ):ℤ)=if b.val ≤ a.val then (a.val:ℤ)-b.val else (a.val:ℤ)-b.val+(n+1) := by
+  rw [Fin.sub_def]
+  simp only
+  split_ifs with h
+  · rw [show n+1-b.val+a.val=(a.val-b.val)+(n+1) by omega,Nat.add_mod_right,Nat.mod_eq_of_lt (by omega)]
+    push_cast [h]; ring
+  · rw [Nat.mod_eq_of_lt (by omega)]; push_cast [show b.val ≤ n+1 by omega]; ring
+
+theorem crep_sub {a b : Fin (n+1)} {R : ℕ} (hR : 2*R<n+1) (h : (a:ℤ)-b ≤ R ∧ (b:ℤ)-a ≤ R) :
+    crep (a-b)=(a:ℤ)-b := by
+  have hv := fin_sub_val a b
+  unfold crep
+  split_ifs at hv ⊢ with h1 h2 h2 <;> omega
+
+/-- **Away from the wrap the constant-coefficient midpoint kernel is the periodic one.** -/
+theorem mid_eq_per {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 2*R<n+1) (l l' : Site n M)
+    (h : ((l.1:ℕ):ℤ)-(l'.1:ℕ)<n+1-R ∧ ((l'.1:ℕ):ℤ)-(l.1:ℕ)<n+1-R) :
+    midK n (fun _ => 1) f l l'=perK (wrapP f) l l' := by
+  simp only [midK,perK,wrapP,one_mul,Prod.fst_sub,Prod.snd_sub]
+  by_cases hc : ((l.1:ℕ):ℤ)-(l'.1:ℕ) ≤ R ∧ ((l'.1:ℕ):ℤ)-(l.1:ℕ) ≤ R
+  · rw [crep_sub hR hc]
+  · have h1 : (R:ℤ)<(|((l.1:ℕ):ℤ)-((l'.1:ℕ):ℤ)|) := by
+      rcases not_and_or.mp hc with h|h
+      · exact lt_abs.mpr (Or.inl (by omega))
+      · exact lt_abs.mpr (Or.inr (by omega))
+    rw [hf _ _ h1]
+    symm; apply hf
+    have hv := fin_sub_val l.1 l'.1
+    unfold crep
+    split_ifs at hv ⊢ with h2 h3 h3
+    · rw [abs_of_nonneg (by omega)]; omega
+    · rw [abs_of_nonneg (by omega)]; omega
+    · rw [abs_of_neg (by omega)]; omega
+    · rw [abs_of_neg (by omega)]; omega
+
 end
 end SlabHeat3D
