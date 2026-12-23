@@ -11421,3 +11421,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.Gs_holder
 #print axioms SlabHeat3D.EulerSum.gr_fourier
 #print axioms SlabHeat3D.gr_P_cost
+#print axioms SlabHeat3D.EulerSum.face_root_decay
+#print axioms SlabHeat3D.EulerSum.gr_shift_first
