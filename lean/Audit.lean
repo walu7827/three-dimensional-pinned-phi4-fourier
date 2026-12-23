@@ -11412,3 +11412,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.gr_layer_third
 #print axioms SlabHeat3D.EulerSum.bare_root_decay
 #print axioms SlabHeat3D.gr_cost_periodic
+#print axioms SlabHeat3D.FejerHolder.fejer_holder
+#print axioms SlabHeat3D.FejerHolder.fejer_poly
+#print axioms SlabHeat3D.EulerSum.h_conv

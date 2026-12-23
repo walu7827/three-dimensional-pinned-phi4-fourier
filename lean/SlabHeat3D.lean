@@ -536,3 +536,5 @@ import SlabHeat3D.M4AngleCount
 import SlabHeat3D.M4GrLayerThird
 import SlabHeat3D.M4PeriodicLocality
 import SlabHeat3D.M4PeriodicCost
+import SlabHeat3D.M4FejerHolder
+import SlabHeat3D.M4HLip
