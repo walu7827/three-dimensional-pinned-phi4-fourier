@@ -11485,3 +11485,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cut_decomp
 #print axioms SlabHeat3D.Hm_pos
 #print axioms SlabHeat3D.Hm_leg_norm
+#print axioms SlabHeat3D.comm_pair

@@ -317,6 +317,44 @@ theorem Hm_leg_norm {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (
     exact le_of_eq rfl
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (mul_nonneg hG (norm_nonneg Z)) two_ne_zero).1 h2
 
+/-! ### The commutator in a pairing -/
+
+/-- `[J,H]` on leg `i` equals `[𝖩_j,H_i]`: the other legs commute with `H_i`. -/
+theorem comm_leg (A H : Matrix J J ℝ) {j : ℕ} (i : Fin j) (Z : Ten J j) :
+    legOp (A*H-H*A) i Z=cSum A (legOp H i Z)-legOp H i (cSum A Z) := by
+  simp only [cSum,ContinuousLinearMap.sum_apply,map_sum,← sum_sub_distrib]
+  rw [Finset.sum_eq_single i]
+  · rw [legOp_sub',ContinuousLinearMap.sub_apply,← legOp_mul,← legOp_mul]; rfl
+  · intro l _ hl
+    have := congrArg (fun F => F Z) (legOp_comm A H hl)
+    simp only [ContinuousLinearMap.comp_apply] at this
+    rw [this,sub_self]
+  · simp
+
+/-- **The commutator pairs through `𝖢_j`** (growing.tex le:gr-loc: "Replace the commutator by
+`[𝖢_j,(H_i')]` ... the pairing then vanishes ... by Lemma gr-weak, (gr-coarse-in)"): for a
+bounded functional `φ` with `|φ(𝖢_jY)|≤δ‖Y‖`. -/
+theorem comm_pair {j : ℕ} (φ : Ten J j →L[ℝ] ℝ) {cφ δ G : ℝ} (hφ : ∀ W : Ten J j,|φ W| ≤ cφ*‖W‖)
+    (Cm A H : Matrix J J ℝ) (hw : ∀ Y : Ten J j,|φ (cSum Cm Y)| ≤ δ*‖Y‖)
+    (hH : ∀ (i : Fin j) (Y : Ten J j),‖legOp H i Y‖ ≤ G*‖Y‖)
+    (hδ : 0 ≤ δ) (hc : 0 ≤ cφ) (Z : Ten J j) :
+    |φ (∑ i,legOp (A*H-H*A) i Z)| ≤
+      j*(δ*(G*‖Z‖))+cφ*∑ i,‖cSum A (legOp H i Z)-cSum Cm (legOp H i Z)‖+j*(cφ*(G*‖cSum A Z‖)) := by
+  rw [map_sum]
+  have b : ∀ i,|φ (legOp (A*H-H*A) i Z)| ≤
+      δ*(G*‖Z‖)+cφ*‖cSum A (legOp H i Z)-cSum Cm (legOp H i Z)‖+cφ*(G*‖cSum A Z‖) := by
+    intro i
+    rw [comm_leg,show cSum A (legOp H i Z)-legOp H i (cSum A Z)=
+      cSum Cm (legOp H i Z)+(cSum A (legOp H i Z)-cSum Cm (legOp H i Z))-legOp H i (cSum A Z) by abel]
+    rw [map_sub,map_add]
+    refine (abs_sub _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add ?_ (hφ _))) ?_)
+    · exact (hw _).trans (mul_le_mul_of_nonneg_left (hH i Z) hδ)
+    · exact (hφ _).trans (mul_le_mul_of_nonneg_left (hH i _) hc)
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun i _ => b i).trans ?_)
+  rw [sum_add_distrib,sum_add_distrib,← mul_sum (s:=Finset.univ) (a:=cφ)]
+  simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  apply le_of_eq; ring
+
 end
 
 end SlabHeat3D
