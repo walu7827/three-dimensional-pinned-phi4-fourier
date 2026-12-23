@@ -11747,3 +11747,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.driftO_diag
 #print axioms SlabHeat3D.offdiag_comm
 #print axioms SlabHeat3D.per_offdiag
+#print axioms SlabHeat3D.mid_freeze

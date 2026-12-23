@@ -249,5 +249,45 @@ theorem mid_comm_range (ν g ε : ℝ) (v : Field n M) {R : ℕ} {f : ℤ → Fa
     · rw [midK_range hf c l u (by omega),zero_mul]
   simp [z1,z2]
 
+/-- **Freezing the midpoint coefficient in a commutator.** For an `L`-Lipschitz coefficient `c`
+and any matrix `W`, the commutator `[W,E_c]` differs entrywise from `c(μ_{ll'})[W,E_1]` by at most
+`L/(2n)·∑_u(|W_{lu}||u-l||f(u-l')|+|f(l-u)||u-l'||W_{ul'}|)`. -/
+theorem mid_freeze (W : Matrix (Site n M) (Site n M) ℝ) {c : ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L)
+    (hc : ∀ x y,|c x-c y| ≤ L*|x-y|) (f : ℤ → Face M → ℝ) (l l' : Site n M) :
+    |(W*midK n c f-midK n c f*W) l l'-
+        c ((((l.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n))*(W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W) l l'| ≤
+      L/(2*n)*∑ u,((abs (W l u))*(abs (((u.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))*(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))+
+        (abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)))*(abs (((u.1:ℕ):ℝ)-((l'.1:ℕ):ℝ)))*(abs (W u l'))) := by
+  set μ0 := (((l.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n)
+  have e : (W*midK n c f-midK n c f*W) l l'-c μ0*(W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W) l l'=
+      ∑ u,(W l u*((c ((((u.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n))-c μ0)*f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2))-
+        (c ((((l.1:ℕ):ℝ)+((u.1:ℕ):ℝ))/(2*n))-c μ0)*f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)*W u l') := by
+    simp only [sub_apply,Matrix.mul_apply,midK,mul_sum,← sum_sub_distrib]
+    exact sum_congr rfl fun u _ => by ring
+  rw [e,mul_sum]
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun u _ => ?_)
+  have h1 := hc ((((u.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n)) μ0
+  have h2 := hc ((((l.1:ℕ):ℝ)+((u.1:ℕ):ℝ))/(2*n)) μ0
+  have d1 : |(((u.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n)-μ0|=(abs (((u.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))/(2*n) := by
+    simp only [μ0]; rw [← sub_div,abs_div]; congr 1; · ring_nf
+    · rw [abs_of_nonneg (by positivity)]
+  have d2 : |(((l.1:ℕ):ℝ)+((u.1:ℕ):ℝ))/(2*n)-μ0|=(abs (((u.1:ℕ):ℝ)-((l'.1:ℕ):ℝ)))/(2*n) := by
+    simp only [μ0]; rw [← sub_div,abs_div]; congr 1; · ring_nf
+    · rw [abs_of_nonneg (by positivity)]
+  rw [d1] at h1; rw [d2] at h2
+  refine (abs_sub _ _).trans ?_
+  rw [abs_mul,abs_mul,abs_mul,abs_mul]
+  have a1 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 (abs_nonneg (W l u)))
+    (abs_nonneg (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))
+  have a2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h2 (abs_nonneg (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2))))
+    (abs_nonneg (W u l'))
+  have e1 : (abs (W l u))*(L*((abs (((u.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))/(2*n)))*(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))=
+      L/(2*n)*((abs (W l u))*(abs (((u.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))*(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))) := by ring
+  have e2 : L*((abs (((u.1:ℕ):ℝ)-((l'.1:ℕ):ℝ)))/(2*n))*(abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)))*(abs (W u l'))=
+      L/(2*n)*((abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)))*(abs (((u.1:ℕ):ℝ)-((l'.1:ℕ):ℝ)))*(abs (W u l'))) := by ring
+  rw [e1] at a1; rw [e2] at a2
+  rw [mul_add]
+  linarith
+
 end
 end SlabHeat3D
