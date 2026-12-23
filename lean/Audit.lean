@@ -11575,3 +11575,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.newest_gen
 #print axioms SlabHeat3D.rise_work_fact
 #print axioms SlabHeat3D.cSum_integral
+#print axioms SlabHeat3D.Tensor.readM_legOp
+#print axioms SlabHeat3D.Tensor.readM_bessel
+#print axioms SlabHeat3D.Tensor.sum_norm_qReadM
+#print axioms SlabHeat3D.Tensor.qReadM_legOp_rest
+#print axioms SlabHeat3D.Tensor.readML_le_of_comm
+#print axioms SlabHeat3D.Tensor.qReadM_exp_rest
