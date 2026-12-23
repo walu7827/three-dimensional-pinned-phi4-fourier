@@ -587,3 +587,5 @@ import SlabHeat3D.M4TwoOld
 import SlabHeat3D.M4TwoOldSlab
 import SlabHeat3D.M4TwoLevel
 import SlabHeat3D.M4TwoRec
+import SlabHeat3D.M4TwoIns
+import SlabHeat3D.M4TwoInsSlab

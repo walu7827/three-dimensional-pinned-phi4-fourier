@@ -11600,3 +11600,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.level_read
 #print axioms SlabHeat3D.duh_harm
 #print axioms SlabHeat3D.rec_read_zero
+#print axioms SlabHeat3D.Tensor.readML_genFlow
+#print axioms SlabHeat3D.row_shift
+#print axioms SlabHeat3D.termMat_col
+#print axioms SlabHeat3D.grP_read
