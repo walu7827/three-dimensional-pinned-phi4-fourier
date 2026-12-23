@@ -11480,3 +11480,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cut_DT
 #print axioms SlabHeat3D.DT0_inner
 #print axioms SlabHeat3D.gr_loc_third
+#print axioms SlabHeat3D.tail_leg
+#print axioms SlabHeat3D.tail_inner

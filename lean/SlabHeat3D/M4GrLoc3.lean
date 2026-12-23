@@ -122,6 +122,81 @@ theorem gr_loc_third {ν : ℝ} (hν : 0<ν) :
         refine (abs_sub _ _).trans (add_le_add ((abs_sub _ _).trans (add_le_add (abs_add_le _ _) le_rfl)) le_rfl)
     _ ≤ _ := by linarith
 
+/-! ### The tail beyond the cut (le:decay) -/
+
+theorem pow_tail {L : ℝ} (p : 0 ≤ L) :
+    IntegrableOn (fun t : ℝ => (1+t)^(-((7:ℝ)/6))) (Ioi L) ∧
+    (∫ t in Ioi L,(1+t)^(-((7:ℝ)/6)))=6*(1+L)^(-(1:ℝ)/6) := by
+  have r : -((7:ℝ)/6) < -1 := by norm_num
+  have q : 0<1+L := by linarith
+  have e : (fun t : ℝ => 1+t) ⁻¹' Ioi (1+L)=Ioi L := by ext; simp
+  have m := measurePreserving_add_left volume (1:ℝ)
+  have a := (Homeomorph.addLeft (1:ℝ)).measurableEmbedding
+  have i := (m.integrableOn_comp_preimage a).mpr (integrableOn_Ioi_rpow_of_lt r q)
+  have u := m.setIntegral_preimage_emb a (fun t => t^(-((7:ℝ)/6))) (Ioi (1+L))
+  rw [e] at i u
+  refine ⟨i,u.trans ?_⟩
+  rw [integral_Ioi_rpow_of_lt r q,show -((7:ℝ)/6)+1= -1/6 by norm_num]
+  ring_nf
+
+/-- **The tail of the open-slab return in one-leg operator norm** (growing.tex le:gr-loc:
+"the tails are at most `CT^{-1/6}` in one-leg operator norm by the integrable maximal entry"),
+from the decay `‖K(t)‖≤C(1+t)^{-7/6}` of le:decay. -/
+theorem tail_leg {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4) {T T' C : ℝ} (hT : 0 ≤ T) (hC : 0 ≤ C)
+    (d : ∀ t ∈ Icc (0:ℝ) T',‖kernel197 (hartreeEnergyRoot n M hν zero_le_one hε hs) t true‖ ≤
+      C*(1+t)^(-((7:ℝ)/6)))
+    {j : ℕ} (i : Fin j) (Z : Ten (SlabCoord (Site n M)) j) :
+    ‖legOp (∫ t in Ioc T T',returnMatrix203 (hartreeEnergyRoot n M hν zero_le_one hε hs) t) i Z‖ ≤
+      6*C*(1+T)^(-(1:ℝ)/6)*‖Z‖ := by
+  obtain ⟨i0,_⟩ := pow_tail (le_refl (0:ℝ))
+  obtain ⟨_,eT⟩ := pow_tail hT
+  have hi : IntegrableOn (fun t : ℝ => C*(1+t)^(-((7:ℝ)/6))) (Ioi 0) := i0.const_mul C
+  have hq : ∀ t,0<t → 0 ≤ C*(1+t)^(-((7:ℝ)/6)) := fun t ht => mul_nonneg hC (by positivity)
+  have tl := open_tail205 hν hε hs hT hi hq d
+  rw [integral_const_mul,eT] at tl
+  refine (legOp_opn _ i Z).trans ?_
+  calc _ ≤ C*(6*(1+T)^(-(1:ℝ)/6))*‖Z‖ := mul_le_mul_of_nonneg_right tl (norm_nonneg _)
+    _ = _ := by ring
+
+theorem cut_split (A : Matrix (Site n M) (Site n M) ℝ) {T T' : ℝ} (hT : 0 ≤ T) (hT' : T ≤ T') :
+    (∫ t in Icc (0:ℝ) T',returnMatrix203 A t)=
+      (∫ t in Icc (0:ℝ) T,returnMatrix203 A t)+∫ t in Ioc T T',returnMatrix203 A t := by
+  have v := intervalIntegral.integral_add_adjacent_intervals (μ:=volume)
+    ((return_cont203 A).intervalIntegrable 0 T) ((return_cont203 A).intervalIntegrable T T')
+  rw [intervalIntegral.integral_of_le hT,intervalIntegral.integral_of_le hT',
+    intervalIntegral.integral_of_le (hT.trans hT')] at v
+  rw [integral_Icc_eq_integral_Ioc,integral_Icc_eq_integral_Ioc,← v]
+
+/-- **Cutting `T_{ret}` at `T`** costs `36jC(1+T)^{-1/6}‖Z‖^2` in the pairing. -/
+theorem tail_inner {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4) {T T' C : ℝ} (hT : 0 ≤ T) (hT' : T ≤ T')
+    (hC : 0 ≤ C)
+    (d : ∀ t ∈ Icc (0:ℝ) T',‖kernel197 (hartreeEnergyRoot n M hν zero_le_one hε hs) t true‖ ≤
+      C*(1+t)^(-((7:ℝ)/6)))
+    {j : ℕ} (Z : Ten (SlabCoord (Site n M)) j) :
+    |inner ℝ Z (cSum ((6:ℝ) • ∫ t in Icc (0:ℝ) T',returnMatrix203 (hartreeEnergyRoot n M hν zero_le_one hε hs) t) Z)-
+      inner ℝ Z (cSum ((6:ℝ) • ∫ t in Icc (0:ℝ) T,returnMatrix203 (hartreeEnergyRoot n M hν zero_le_one hε hs) t) Z)| ≤
+      j*(36*C*(1+T)^(-(1:ℝ)/6))*‖Z‖^2 := by
+  set U := hartreeEnergyRoot n M hν zero_le_one hε hs
+  rw [cut_split U hT hT',smul_add,inner_cSum,inner_cSum,← sum_sub_distrib]
+  have e : ∀ i : Fin j,inner ℝ Z (legOp ((6:ℝ) • (∫ t in Icc (0:ℝ) T,returnMatrix203 U t)+
+      (6:ℝ) • ∫ t in Ioc T T',returnMatrix203 U t) i Z)-
+      inner ℝ Z (legOp ((6:ℝ) • ∫ t in Icc (0:ℝ) T,returnMatrix203 U t) i Z)=
+      inner ℝ Z (legOp ((6:ℝ) • ∫ t in Ioc T T',returnMatrix203 U t) i Z) := by
+    intro i; rw [legOp_add,ContinuousLinearMap.add_apply,inner_add_right]; ring
+  simp only [e]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  have b : ∀ i : Fin j,|inner ℝ Z (legOp ((6:ℝ) • ∫ t in Ioc T T',returnMatrix203 U t) i Z)| ≤
+      36*C*(1+T)^(-(1:ℝ)/6)*‖Z‖^2 := by
+    intro i
+    refine (abs_real_inner_le_norm _ _).trans ?_
+    rw [legOp_smul,ContinuousLinearMap.smul_apply,norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 6)]
+    have := tail_leg hν hε hs hT hC d i Z
+    calc ‖Z‖*(6*‖legOp (∫ t in Ioc T T',returnMatrix203 U t) i Z‖) ≤ ‖Z‖*(6*(6*C*(1+T)^(-(1:ℝ)/6)*‖Z‖)) := by
+          gcongr
+      _ = _ := by ring
+  refine (sum_le_sum fun i _ => b i).trans ?_
+  rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]; ring_nf; rfl
+
 end
 
 end SlabHeat3D
