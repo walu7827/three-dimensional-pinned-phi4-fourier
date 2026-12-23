@@ -11650,3 +11650,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Negl.mul_coarse
 #print axioms SlabHeat3D.coarse_Tstar
 #print axioms SlabHeat3D.ins_coarse
+#print axioms SlabHeat3D.slab_coarse_Y
+#print axioms SlabHeat3D.desc_rec_all
