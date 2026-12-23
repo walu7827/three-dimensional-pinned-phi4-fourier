@@ -11547,3 +11547,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.duh_comm
 #print axioms SlabHeat3D.levelZ_fix
 #print axioms SlabHeat3D.rec_slab_symm
+#print axioms SlabHeat3D.sum_perm_zero
+#print axioms SlabHeat3D.sym_head
+#print axioms SlabHeat3D.head_genFlow
+#print axioms SlabHeat3D.desc_rise_T

@@ -570,3 +570,4 @@ import SlabHeat3D.M4NewestPerm
 import SlabHeat3D.M4DescentRise
 import SlabHeat3D.M4DescentRec
 import SlabHeat3D.M4SymRec
+import SlabHeat3D.M4NewestT
