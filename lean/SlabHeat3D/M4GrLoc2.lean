@@ -151,6 +151,142 @@ theorem cut_decomp {ν : ℝ} (hν : 0<ν) (T : ℝ) :
   push_cast
   ring
 
+/-! ### `H'` in position space: `H'=\tfrac14(BS-SB)W`, `S=JW`, `W=Ω^{-1}` -/
+
+theorem inv_char {ν : ℝ} (hν : 0<ν) (k : SlabGrid n M) (x : I) :
+    ∑ y,((bareRoot ν n M)⁻¹ x y:ℂ)*slabChar k y=(bareFrequency ν (gridPoint 0 k):ℂ)⁻¹*slabChar k x := by
+  have hP := bare_root_positive (n:=n) (M:=M) hν
+  have hu : IsUnit (bareRoot ν n M).det := isUnit_iff_ne_zero.2 hP.det_pos.ne'
+  have hW0 : (bareFrequency ν (gridPoint 0 k):ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.2 (hν.trans_le (omega_ge hν _)).ne'
+  have rc : ∀ z,∑ y,(bareRoot ν n M z y:ℂ)*slabChar k y=(bareFrequency ν (gridPoint 0 k):ℂ)*slabChar k z :=
+    root_char hν k
+  have e : ∑ y,((bareRoot ν n M)⁻¹ x y:ℂ)*∑ z,(bareRoot ν n M y z:ℂ)*slabChar k z=slabChar k x := by
+    have : ∀ z,∑ y,((bareRoot ν n M)⁻¹ x y:ℂ)*(bareRoot ν n M y z:ℂ)=if x=z then 1 else 0 := by
+      intro z
+      have h := congrFun (congrFun (Matrix.nonsing_inv_mul (bareRoot ν n M) hu) x) z
+      rw [Matrix.mul_apply] at h
+      have h' := congrArg (fun r : ℝ => (r:ℂ)) h
+      simp only [Complex.ofReal_sum,Complex.ofReal_mul,Matrix.one_apply] at h'
+      rw [h']; split_ifs <;> simp
+    simp only [mul_sum]
+    rw [sum_comm]
+    simp only [← mul_assoc,← sum_mul,this,ite_mul,one_mul,zero_mul,sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [rc,← mul_assoc,mul_comm _ (bareFrequency ν (gridPoint 0 k):ℂ)] at e
+  simp only [mul_assoc,← mul_sum] at e
+  rw [← e]
+  field_simp
+
+theorem inv_symm {ν : ℝ} (hν : 0<ν) : ((bareRoot ν n M)⁻¹)ᵀ=(bareRoot ν n M)⁻¹ := by
+  rw [Matrix.transpose_nonsing_inv,bareRoot_symm hν]
+
+/-- `W=Ω^{-1}` on both components. -/
+def Wm (ν : ℝ) : Matrix J J ℝ := Matrix.fromBlocks (bareRoot ν n M)⁻¹ 0 0 (bareRoot ν n M)⁻¹
+
+theorem W_left {ν : ℝ} (hν : 0<ν) (β : SlabGrid n M × Bool) (y : J) :
+    ∑ x,conj (pe β x)*(Wm (n:=n) (M:=M) ν x y:ℂ)=(bareFrequency ν (gridPoint 0 β.1):ℂ)⁻¹*conj (pe β y) := by
+  have hv : conj (vc n M)=vc n M := by simp [vc]
+  have hw : bareFrequency ν (gridPoint 0 (-β.1))=bareFrequency ν (gridPoint 0 β.1) := by
+    rw [bare_grid_reverse,reverse_frequency]
+  have sy : ∀ a b,(bareRoot ν n M)⁻¹ a b=(bareRoot ν n M)⁻¹ b a := fun a b => by
+    have := congrFun (congrFun (inv_symm (n:=n) (M:=M) hν) b) a; simpa using this
+  have ic : ∀ b : I,∑ a,((bareRoot ν n M)⁻¹ a b:ℂ)*conj (slabChar β.1 a)=
+      (bareFrequency ν (gridPoint 0 β.1):ℂ)⁻¹*conj (slabChar β.1 b) := by
+    intro b
+    simp only [slab_char_conj,← bare_char_reverse,sy _ b]
+    rw [inv_char hν (-β.1) b,hw]
+  rw [Fintype.sum_sum_type]
+  rcases y with y|y
+  · simp only [Wm,fromBlocks_apply₁₁,fromBlocks_apply₂₁,zero_apply,Complex.ofReal_zero,mul_zero,
+      sum_const_zero,add_zero,pe,Sum.elim_inl,map_mul]
+    have : ∑ a,conj (vc n M)*conj (slabChar β.1 a)*conj (energyPolar β.2 false)*((bareRoot ν n M)⁻¹ a y:ℂ)=
+        conj (vc n M)*conj (energyPolar β.2 false)*∑ a,((bareRoot ν n M)⁻¹ a y:ℂ)*conj (slabChar β.1 a) := by
+      rw [mul_sum]; exact sum_congr rfl fun a _ => by ring
+    rw [this,ic]; ring
+  · simp only [Wm,fromBlocks_apply₁₂,fromBlocks_apply₂₂,zero_apply,Complex.ofReal_zero,mul_zero,
+      sum_const_zero,zero_add,pe,Sum.elim_inr,map_mul]
+    have : ∑ a,conj (vc n M)*conj (slabChar β.1 a)*conj (energyPolar β.2 true)*((bareRoot ν n M)⁻¹ a y:ℂ)=
+        conj (vc n M)*conj (energyPolar β.2 true)*∑ a,((bareRoot ν n M)⁻¹ a y:ℂ)*conj (slabChar β.1 a) := by
+      rw [mul_sum]; exact sum_congr rfl fun a _ => by ring
+    rw [this,ic]; ring
+
+theorem lmul (e : SlabGrid n M × Bool → J → ℂ) (A B : Matrix J J ℝ) (β : SlabGrid n M × Bool) (y : J) :
+    ∑ x,conj (e β x)*(((A*B : Matrix J J ℝ) x y:ℝ):ℂ)=∑ z,(∑ x,conj (e β x)*(A x z:ℂ))*(B z y:ℂ) := by
+  simp only [Matrix.mul_apply,Complex.ofReal_sum,Complex.ofReal_mul,mul_sum,sum_mul]
+  rw [sum_comm]; exact sum_congr rfl fun z _ => sum_congr rfl fun x _ => by ring
+
+theorem lam_flipS (ν : ℝ) (β : SlabGrid n M × Bool) : lam ν (flipS β)=-lam ν β := by
+  rcases β with ⟨k,s⟩; cases s <;> simp [lam,flipS,waveSign]
+
+theorem lam_sq (ν : ℝ) (β : SlabGrid n M × Bool) : lam ν β^2=bareFrequency ν (gridPoint 0 β.1)^2 := by
+  rcases β with ⟨k,s⟩; cases s <;> simp [lam,waveSign]
+
+/-- **`H'` in position space**: `H'=\tfrac14(BS-SB)W` with `S=JW`, `W=Ω^{-1}`; a product of the
+cut, the generator and the inverse root, hence local. -/
+theorem Hm_pos {ν : ℝ} (hν : 0<ν) (T : ℝ) :
+    Hm (n:=n) (M:=M) ν T=(1/4:ℝ) • ((periodicCut205 ν T*(perGen ν n M*Wm ν)-
+      (perGen ν n M*Wm ν)*periodicCut205 ν T)*Wm ν) := by
+  have hJ := leftEig_of_skew (perGen_tr (n:=n) (M:=M) hν) (perGen_eig (n:=n) (M:=M) hν)
+  set B := periodicCut205 (n:=n) (M:=M) ν T
+  set S : Matrix J J ℝ := perGen ν n M*Wm ν
+  set Ω : SlabGrid n M × Bool → ℂ := fun β => (bareFrequency ν (gridPoint 0 β.1):ℂ)
+  have hΩ : ∀ β,Ω β ≠ 0 := fun β => Complex.ofReal_ne_zero.2 (hν.trans_le (omega_ge hν _)).ne'
+  have hS : ∀ β z,∑ x,conj (pe β x)*(S x z:ℂ)=Complex.I*lam ν β*(Ω β)⁻¹*conj (pe β z) := by
+    intro β z
+    rw [lmul,Finset.sum_congr rfl (fun w _ => by rw [hJ β w])]
+    simp only [mul_assoc,← mul_sum,W_left hν]
+    rfl
+  have hB : ∀ β z,∑ x,conj (pe β x)*(B x z:ℂ)=cutSym ν T β.1 β.2 β.2*conj (pe β z)+
+      cutSym ν T β.1 β.2 (!β.2)*conj (pe (flipS β) z) := fun β z => cut_act2 hν T β z
+  have hBS : ∀ β y,∑ x,conj (pe β x)*(((B*S : Matrix J J ℝ) x y:ℝ):ℂ)=
+      cutSym ν T β.1 β.2 β.2*(Complex.I*lam ν β*(Ω β)⁻¹*conj (pe β y))+
+      cutSym ν T β.1 β.2 (!β.2)*(Complex.I*lam ν (flipS β)*(Ω (flipS β))⁻¹*conj (pe (flipS β) y)) := by
+    intro β y
+    rw [lmul]
+    simp only [hB,add_mul,sum_add_distrib,mul_assoc,← mul_sum,hS]
+  have hSB : ∀ β y,∑ x,conj (pe β x)*(((S*B : Matrix J J ℝ) x y:ℝ):ℂ)=
+      Complex.I*lam ν β*(Ω β)⁻¹*(cutSym ν T β.1 β.2 β.2*conj (pe β y)+
+      cutSym ν T β.1 β.2 (!β.2)*conj (pe (flipS β) y)) := by
+    intro β y
+    rw [lmul]
+    simp only [hS,mul_assoc,← mul_sum,hB]
+  refine mat_ext fun β y => ?_
+  rw [Hm_act hν]
+  have e1a : ∑ x,conj (pe β x)*((((1/4:ℝ) • ((B*S-S*B)*Wm ν) : Matrix J J ℝ) x y:ℝ):ℂ)=
+      (1/4:ℂ)*∑ x,conj (pe β x)*((((B*S-S*B)*Wm ν : Matrix J J ℝ) x y:ℝ):ℂ) := by
+    rw [mul_sum]
+    refine sum_congr rfl fun x _ => ?_
+    simp only [Matrix.smul_apply,smul_eq_mul]; push_cast; ring
+  have e1 : ∑ x,conj (pe β x)*((((1/4:ℝ) • ((B*S-S*B)*Wm ν) : Matrix J J ℝ) x y:ℝ):ℂ)=
+      (1/4:ℂ)*∑ z,(∑ x,conj (pe β x)*(((B*S : Matrix J J ℝ) x z:ℝ):ℂ)-
+        ∑ x,conj (pe β x)*(((S*B : Matrix J J ℝ) x z:ℝ):ℂ))*(Wm (n:=n) (M:=M) ν z y:ℂ) := by
+    rw [e1a,lmul]
+    congr 1
+    refine sum_congr rfl fun z _ => ?_
+    congr 1
+    rw [← sum_sub_distrib]
+    refine sum_congr rfl fun x _ => ?_
+    simp only [Matrix.sub_apply]; push_cast; ring
+  have e2 : ∀ z,(cutSym ν T β.1 β.2 β.2*(Complex.I*lam ν β*(Ω β)⁻¹*conj (pe β z))+
+      cutSym ν T β.1 β.2 (!β.2)*(Complex.I*lam ν (flipS β)*(Ω (flipS β))⁻¹*conj (pe (flipS β) z))-
+      Complex.I*lam ν β*(Ω β)⁻¹*(cutSym ν T β.1 β.2 β.2*conj (pe β z)+
+      cutSym ν T β.1 β.2 (!β.2)*conj (pe (flipS β) z)))=
+      (cutSym ν T β.1 β.2 (!β.2)*(Complex.I*lam ν (flipS β)*(Ω (flipS β))⁻¹-Complex.I*lam ν β*(Ω β)⁻¹))*
+        conj (pe (flipS β) z) := fun z => by ring
+  rw [e1,Finset.sum_congr rfl (fun z _ => by rw [hBS,hSB,e2 z])]
+  simp only [mul_assoc,← mul_sum,W_left hν]
+  have hfΩ : Ω (flipS β)=Ω β := rfl
+  rw [hfΩ,offG_spec hν T β,lam_flipS]
+  have hl := lam_sq ν β
+  have hl' : (lam ν β:ℂ)^2=(Ω β)^2 := by simp only [Ω]; exact_mod_cast hl
+  have hf : (bareFrequency ν (gridPoint 0 (flipS β).1):ℂ)=Ω β := rfl
+  push_cast
+  rw [hf]
+  have key : (lam ν β:ℂ)^2*((Ω β)⁻¹)^2=1 := by
+    rw [hl',← mul_pow,mul_inv_cancel₀ (hΩ β),one_pow]
+  linear_combination (-(offG ν T β*conj (pe (flipS β) y)))*key+
+    ((lam ν β:ℂ)^2*((Ω β)⁻¹)^2*offG ν T β*conj (pe (flipS β) y))*Complex.I_sq
+
 end
 
 end SlabHeat3D
