@@ -11644,3 +11644,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.new_desc_slab
 #print axioms SlabHeat3D.src_work
 #print axioms SlabHeat3D.gr_sum_slab
+#print axioms SlabHeat3D.coarse_le
+#print axioms SlabHeat3D.cutDegree_tendsto
+#print axioms SlabHeat3D.FiniteMin.gr_sum_first2
