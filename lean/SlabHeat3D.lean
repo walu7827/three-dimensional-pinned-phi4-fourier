@@ -634,3 +634,6 @@ import SlabHeat3D.M4ModeNonres
 import SlabHeat3D.M4ModeRes
 import SlabHeat3D.M4LegMode
 import SlabHeat3D.M4LegResolvent
+import SlabHeat3D.M4ResCommute
+import SlabHeat3D.M4FaceFiber
+import SlabHeat3D.M4FaceThird

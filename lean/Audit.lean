@@ -11688,3 +11688,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ws_local
 #print axioms SlabHeat3D.cmv_hartree_layer
 #print axioms SlabHeat3D.leg_resolvent
+#print axioms SlabHeat3D.res_comm
+#print axioms SlabHeat3D.fiber_low
+#print axioms SlabHeat3D.fiber_high
+#print axioms SlabHeat3D.fibre_eqs
+#print axioms SlabHeat3D.fiber_comb
+#print axioms SlabHeat3D.dir_face_third
