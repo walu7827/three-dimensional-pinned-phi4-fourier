@@ -129,5 +129,74 @@ theorem dir_strict_slab {bm bp vs Ψ : ℝ} (hbm : 0<bm) (hbmp : bm ≤ bp) (hvs
   exact dir_strict_kernel (retKernel p) (nvel ν) (nvel_cont p).measurable hbm hbmp hvs hlp ψ cψ.measurable
     hψ0 hψs hψb (access_of_lower (retKernel p) (nvel ν) (nvel_cont p).measurable ψ cψ.measurable hψ0 hψb hc hlow)
 
+open private coeff_sym205 from SlabHeat3D.Haar205Even
+
+include p in
+theorem hW_one (t : ℝ) (k : SlabWave) : hW ν (fun _ => (1:ℂ)) (fun _ => (1:ℂ)) t k=h205 ν t k := by
+  have e : wlink ν (fun _ => (1:ℂ)) t=link205 ν t := funext fun x => by simp [wlink]
+  rw [hW,e,triSum,h205,haarCube205]
+  rw [← (Equiv.neg RelativeStep).tsum_eq]
+  refine tsum_congr fun h => ?_
+  simp only [Equiv.neg_apply,neg_neg,(coeff_sym205 p t h).1]
+  ring
+
+include p in
+theorem LW_one (k : SlabWave) : LW ν (fun _ => (1:ℂ)) (fun _ => (1:ℂ)) k=(loss208 ν k:ℂ) := by
+  rw [loss208,loss_time208 p k true,LW]
+  congr 1
+  refine integral_congr_ae (ae_of_all _ fun t => ?_)
+  simp only [oscW,oscillation208,hW_one p]
+
+/-- **`λ(k)=μ_k(K^3)` is the `λ` of le:lambda** (`loss208`): both are continuous representatives of
+the constant weight on the three resonant patterns. -/
+theorem retKernel_lambda (k0 : SlabWave) : (retKernel p k0).real univ=loss208 ν k0 := by
+  rw [retKernel_mass]
+  set G1 : C(Inner2,ℝ) := ⟨fun _ => 1,continuous_const⟩
+  have r1 := Lrep_spec p true false hb1 G1; have r2 := Lrep_spec p false true hb2 G1
+  have r3 := Lrep_spec p false false hb3 G1
+  have cl := loss_cont208 p
+  have z := zero_of_tests (L:=fun k => Lrep p true false hb1 G1 k+Lrep p false true hb2 G1 k+
+      Lrep p false false hb3 G1 k-loss208 ν k) (((r1.1.add r2.1).add r3.1).sub cl) fun f cf => by
+    have i : ∀ {L : SlabWave → ℝ},Continuous L → Integrable (fun k => f k*L k) waveLaw := fun hL =>
+      (cf.mul hL).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    have e : (fun k => f k*(Lrep p true false hb1 G1 k+Lrep p false true hb2 G1 k+
+        Lrep p false false hb3 G1 k-loss208 ν k))=fun k => f k*Lrep p true false hb1 G1 k+
+        f k*Lrep p false true hb2 G1 k+f k*Lrep p false false hb3 G1 k-f k*loss208 ν k :=
+      funext fun k => by ring
+    have I12 : Integrable (fun k => f k*Lrep p true false hb1 G1 k+f k*Lrep p false true hb2 G1 k) waveLaw :=
+      (i r1.1).add (i r2.1)
+    have I123 : Integrable (fun k => f k*Lrep p true false hb1 G1 k+f k*Lrep p false true hb2 G1 k+
+        f k*Lrep p false false hb3 G1 k) waveLaw := I12.add (i r3.1)
+    rw [e,integral_sub I123 (i cl),integral_add I12 (i r3.1),integral_add (i r1.1) (i r2.1),
+      r1.2 f cf,r2.2 f cf,r3.2 f cf]
+    have cf' := Complex.continuous_ofReal.comp cf
+    have t := LW_test p (g1:=fun _ => (1:ℂ)) (g2:=fun _ => (1:ℂ)) (G1:=1) (G2:=1) continuous_const
+      continuous_const zero_le_one zero_le_one (fun _ => by simp) (fun _ => by simp) cf'
+    simp only [LW_one p,Function.comp_def,mul_one] at t
+    have il : Integrable (fun k => (f k:ℂ)*(loss208 ν k:ℂ)) waveLaw :=
+      (cf'.mul (Complex.continuous_ofReal.comp cl)).integrable_of_hasCompactSupport
+        (HasCompactSupport.of_compactSpace _)
+    have el : (∫ k,f k*loss208 ν k ∂waveLaw)=(∫ k,(f k:ℂ)*(loss208 ν k:ℂ) ∂waveLaw).re := by
+      calc (∫ k,f k*loss208 ν k ∂waveLaw)=∫ k,((f k:ℂ)*(loss208 ν k:ℂ)).re ∂waveLaw :=
+            integral_congr_ae (ae_of_all _ fun k => by simp)
+        _=_ := integral_re il
+    rw [el,t]
+    simp only [RF,G1,ContinuousMap.coe_mk,Complex.ofReal_one,mul_one,patT]
+    rw [mul_add,mul_add,Complex.add_re,Complex.add_re,sub_self]
+  have := congrFun z k0
+  simp only [Pi.zero_apply] at this
+  linarith
+
+/-- **le:dir-strict on the slab, with the `λ` of le:lambda.** -/
+theorem dir_strict_slab_loss {bm bp vs Ψ : ℝ} (hbm : 0<bm) (hbmp : bm ≤ bp) (hvs : 0<vs)
+    {ψ : ℝ → ℝ} (cψ : Continuous ψ) (hψ0 : ∀ u,0 ≤ ψ u) (hψs : ∀ u ≤ vs,ψ u=0) (hψb : ∀ u,ψ u ≤ Ψ)
+    {b0 : SlabWave} (hb0 : 0<ψ (nvel ν b0)) :
+    ∃ T0>0,∃ ξ0>0,∃ T1 ∈ Set.Ioo 0 T0,∃ a : ℝ → ℝ → SlabWave → ℝ,(∀ x k,Continuous fun t => a t x k) ∧
+      (∀ x,0 ≤ x → x ≤ 1 → ∀ k,1+ξ0 ≤ a 0 x k) ∧ (∀ x,0 ≤ x → x ≤ 1 → ∀ k,a T0 x k ≤ 1-ξ0) ∧
+      ∀ t ∈ Set.Ioo 0 T0,t ≠ T1 → ∀ x,0 ≤ x → x ≤ 1 → ∀ k,∃ dt dx,HasDerivAt (fun s => a s x k) dt t ∧
+        HasDerivAt (fun y => a t y k) dx x ∧ ∀ b ∈ Icc bm bp,
+          -dt+nvel ν k*dx+2*b*(retJ (retKernel p) (a t x) k-loss208 ν k*a t x k) ≤ -ξ0 := by
+  simpa only [retKernel_lambda p] using dir_strict_slab p hbm hbmp hvs cψ hψ0 hψs hψb hb0
+
 end
 end SlabHeat3D.EulerSum
