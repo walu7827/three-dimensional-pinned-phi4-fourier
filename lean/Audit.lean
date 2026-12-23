@@ -11597,3 +11597,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.old_slot
 #print axioms SlabHeat3D.new_time_synth
 #print axioms SlabHeat3D.two_old_slab
+#print axioms SlabHeat3D.level_read
+#print axioms SlabHeat3D.duh_harm
+#print axioms SlabHeat3D.rec_read_zero
