@@ -283,6 +283,210 @@ theorem diag_rate {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn
         gcongr
     _ = _ := by ring
 
+/-! ### One leg: the periodic cut against `D_T`
+
+The off-diagonal polarization part is a commutator: on the pair of `k` it equals
+`(iλ_{k,s}-iλ_{k,\bar s})g_{k,s}`, `λ_{k,s}-λ_{k,\bar s}=2sΩ(k)`, hence it pairs through
+`𝖩_jZ` (growing.tex le:gr-loc: "write ... `[J,H_i']` on leg `i`, with divisor `±2iΩ`"). -/
+
+/-- Flip the polarization of leg `i`. -/
+def flipS (β : SlabGrid n M × Bool) : SlabGrid n M × Bool := (β.1,!β.2)
+
+def legFlip {j : ℕ} (i : Fin j) (α : Fin j → SlabGrid n M × Bool) : Fin j → SlabGrid n M × Bool :=
+  Function.update α i (flipS (α i))
+
+theorem legFlip_inv {j : ℕ} (i : Fin j) : Function.Involutive (legFlip (n:=n) (M:=M) i) := by
+  intro α
+  simp only [legFlip,Function.update_idem,Function.update_self,flipS,Bool.not_not]
+  exact Function.update_eq_self i α
+
+def legFlipE {j : ℕ} (i : Fin j) : (Fin j → SlabGrid n M × Bool) ≃ (Fin j → SlabGrid n M × Bool) :=
+  (legFlip_inv i).toPerm _
+
+theorem cs_perm {X : Type*} [Fintype X] (σ : X ≃ X) (a b g : X → ℂ) {G : ℝ} (hG : 0 ≤ G) (hg : ∀ x,‖g x‖ ≤ G) :
+    ‖∑ x,conj (a x)*g x*b (σ x)‖ ≤ G*(Real.sqrt (∑ x,‖a x‖^2)*Real.sqrt (∑ x,‖b x‖^2)) := by
+  refine (norm_sum_le _ _).trans ?_
+  have e : ∑ x,‖b (σ x)‖^2=∑ x,‖b x‖^2 := σ.sum_comp (fun x => ‖b x‖^2)
+  calc ∑ x,‖conj (a x)*g x*b (σ x)‖ ≤ ∑ x,G*(‖a x‖*‖b (σ x)‖) := by
+        refine sum_le_sum fun x _ => ?_
+        rw [norm_mul,norm_mul,Complex.norm_conj]
+        have := hg x
+        have h1 : 0 ≤ ‖a x‖ := norm_nonneg _
+        have h2 : 0 ≤ ‖b (σ x)‖ := norm_nonneg _
+        nlinarith [mul_nonneg h1 h2]
+    _ = G*∑ x,‖a x‖*‖b (σ x)‖ := by rw [mul_sum]
+    _ ≤ G*(Real.sqrt (∑ x,‖a x‖^2)*Real.sqrt (∑ x,‖b (σ x)‖^2)) := by
+        gcongr
+        exact Real.sum_mul_le_sqrt_mul_sqrt _ _ _
+    _ = _ := by rw [e]
+
+theorem sqrt_coef {j : ℕ} (Z : Ten J j) : Real.sqrt (∑ α,‖tcoef pe Z α‖^2)=‖Z‖ := by
+  rw [← tparseval pe_orth pe_compl Z,Real.sqrt_sq (norm_nonneg _)]
+
+theorem tLam_flip {ν : ℝ} {j : ℕ} (i : Fin j) (α : Fin j → SlabGrid n M × Bool) :
+    tLam ν (legFlip i α)=tLam ν α-lam ν (α i)+lam ν (flipS (α i)) := by
+  unfold tLam legFlip
+  have e : ∀ l,lam ν (Function.update α i (flipS (α i)) l)=
+      Function.update (fun l => lam ν (α l)) i (lam ν (flipS (α i))) l := by
+    intro l; by_cases h : l=i
+    · subst h; simp
+    · simp [h]
+  simp only [e]
+  rw [Finset.sum_update_of_mem (Finset.mem_univ i),← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+  have : (Finset.univ \ {i} : Finset (Fin j))=Finset.univ.erase i := by
+    ext x; simp
+  rw [this]; ring
+
+theorem lam_flip {ν : ℝ} (β : SlabGrid n M × Bool) :
+    lam ν β-lam ν (flipS β)=2*waveSign β.2*bareFrequency ν (gridPoint 0 β.1) := by
+  rcases β with ⟨k,s⟩
+  cases s <;> simp [lam,flipS,waveSign] <;> ring
+
+/-- The coefficient of the periodic cut on leg `i`. -/
+theorem cut_coef {ν : ℝ} (hν : 0<ν) (T : ℝ) {j : ℕ} (i : Fin j) (Z : Ten J j) (α : Fin j → SlabGrid n M × Bool) :
+    tcoef pe (legOp (periodicCut205 ν T) i Z) α=cutSym ν T (α i).1 (α i).2 (α i).2*tcoef pe Z α+
+      cutSym ν T (α i).1 (α i).2 (!(α i).2)*tcoef pe Z (legFlip i α) := by
+  rw [tcoef_act (cut_act hν T) i Z α,Fintype.sum_prod_type,
+    Finset.sum_eq_single (α i).1 (fun b _ hb => by simp [hb]) (by simp)]
+  simp only [if_true,Fintype.sum_bool,legFlip,flipS]
+  rcases h : α i with ⟨k,s⟩
+  have hα : Function.update α i (k,s)=α := by rw [← h]; exact Function.update_eq_self i α
+  cases s
+  · simp only [hα,Bool.not_false]; ring
+  · simp only [hα,Bool.not_true]
+
+theorem cube_norm_le {ν : ℝ} (hν : 0<ν) {t T : ℝ} (ht : |t| ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M)
+    (k : SlabGrid n M) : ‖gridCube205 ν t k‖ ≤ (1/ν^2)^3+cubeErr ν T N := by
+  have a := cube_rate hν t hn hM k
+  have b := h_bound hν t (gridPoint 0 k).2
+  have c := cubeErr_mono hν ht N
+  have := norm_le_norm_add_norm_sub' (gridCube205 ν t k) (h205 ν t (gridPoint 0 k).2)
+  unfold cubeErr at c ⊢
+  linarith
+
+theorem cutSym_norm {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M)
+    (k : SlabGrid n M) (s s' : Bool) :
+    ‖cutSym ν T k s s'‖ ≤ (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N) := by
+  set Bc := (1/ν^2)^3+cubeErr ν T N
+  have hW : ν ≤ bareFrequency ν (gridPoint 0 k) := omega_ge hν _
+  have hW0 : 0<bareFrequency ν (gridPoint 0 k) := hν.trans_le hW
+  rw [cutSym_eq hν,polar_ft,polar_tt]
+  have c0 : ‖gridCube205 ν 0 k‖ ≤ Bc := cube_norm_le hν (by simpa using hT) hn hM k
+  have hB : 0 ≤ Bc := (norm_nonneg _).trans c0
+  have pt : ∀ t ∈ Icc (0:ℝ) T,‖gridCube205 ν t k*Complex.exp (lineRate (bareFrequency ν (gridPoint 0 k)) s'*t)‖ ≤ Bc := by
+    intro t ht
+    have : lineRate (bareFrequency ν (gridPoint 0 k)) s'*t=
+        Complex.I*((-(waveSign s'*bareFrequency ν (gridPoint 0 k)*t) : ℝ):ℂ) := by unfold lineRate; push_cast; ring
+    rw [norm_mul,this,Complex.norm_exp_I_mul_ofReal,mul_one]
+    exact cube_norm_le hν (by rw [abs_of_nonneg ht.1]; exact ht.2) hn hM k
+  have ib := norm_setIntegral_le_of_norm_le_const (μ:=volume) (s:=Icc (0:ℝ) T) measure_Icc_lt_top pt
+  rw [Real.volume_real_Icc_of_le hT,sub_zero] at ib
+  have n1 : ‖(6:ℂ)*(-Complex.I*(waveSign s':ℂ)/2)‖=3 := by cases s' <;> simp [waveSign] <;> norm_num
+  have n2 : ‖(6:ℂ)*((waveSign s:ℂ)*waveSign s'/2)‖=3 := by cases s <;> cases s' <;> simp [waveSign] <;> norm_num
+  have n3 : ‖((bareFrequency ν (gridPoint 0 k):ℂ))⁻¹*gridCube205 ν 0 k‖ ≤ Bc/ν := by
+    rw [norm_mul,norm_inv,Complex.norm_real,Real.norm_of_nonneg hW0.le]
+    rw [div_eq_inv_mul]
+    exact mul_le_mul (inv_anti₀ hν hW) c0 (norm_nonneg _) (inv_nonneg.2 hν.le)
+  refine (norm_sub_le _ _).trans ?_
+  rw [norm_mul (6*(-Complex.I*(waveSign s':ℂ)/2)),norm_mul (6*((waveSign s:ℂ)*waveSign s'/2)),n1,n2]
+  have : 3*(Bc/ν)+3*(Bc*T)=(3/ν+3*T)*Bc := by field_simp
+  nlinarith
+
+/-- The off-diagonal multiplier `g=c_{s\bar s}/(i(λ_s-λ_{\bar s}))`. -/
+def offG (ν T : ℝ) (β : SlabGrid n M × Bool) : ℂ :=
+  cutSym ν T β.1 β.2 (!β.2)/(Complex.I*(lam ν β-lam ν (flipS β):ℝ))
+
+theorem offG_spec {ν : ℝ} (hν : 0<ν) (T : ℝ) (β : SlabGrid n M × Bool) :
+    cutSym ν T β.1 β.2 (!β.2)=Complex.I*((lam ν β-lam ν (flipS β):ℝ):ℂ)*offG ν T β := by
+  have hW0 : 0<bareFrequency ν (gridPoint 0 β.1) := hν.trans_le (omega_ge hν _)
+  have hne : Complex.I*((lam ν β-lam ν (flipS β):ℝ):ℂ) ≠ 0 := by
+    rw [lam_flip]
+    refine mul_ne_zero Complex.I_ne_zero ?_
+    rw [Complex.ofReal_ne_zero]
+    have : waveSign β.2 ≠ 0 := by cases β.2 <;> simp [waveSign]
+    exact mul_ne_zero (mul_ne_zero two_ne_zero this) hW0.ne'
+  rw [offG,mul_div_cancel₀ _ hne]
+
+theorem offG_norm {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M)
+    (β : SlabGrid n M × Bool) :
+    ‖offG ν T β‖ ≤ (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*ν) := by
+  have hW : ν ≤ bareFrequency ν (gridPoint 0 β.1) := omega_ge hν _
+  have hW0 : 0<bareFrequency ν (gridPoint 0 β.1) := hν.trans_le hW
+  have hd : ‖Complex.I*((lam ν β-lam ν (flipS β):ℝ):ℂ)‖=2*bareFrequency ν (gridPoint 0 β.1) := by
+    rw [lam_flip,norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
+    rcases β with ⟨k,s⟩
+    cases s <;> simp [waveSign,abs_of_pos hW0]
+  rw [offG,norm_div,hd]
+  have c := cutSym_norm hν hT hn hM β.1 β.2 (!β.2)
+  have hC : 0 ≤ (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N) := (norm_nonneg _).trans c
+  calc _ ≤ (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*bareFrequency ν (gridPoint 0 β.1)) := by gcongr
+    _ ≤ _ := by gcongr
+
+/-- **One leg: the periodic cut against `D_T`.** The polarization diagonal costs the sampling
+rate; the off-diagonal commutator pairs through `𝖩_jZ`. -/
+theorem cut_DT_leg {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M)
+    {j : ℕ} (i : Fin j) (Z : Ten J j) :
+    |inner ℝ Z (legOp (periodicCut205 ν T) i Z)-inner ℝ Z (legOp (DT (n:=n) (M:=M) ν T) i Z)| ≤
+      (3/ν+3*T)*cubeErr ν T N*‖Z‖^2+
+        2*((3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*ν))*(‖cSum (perGen ν n M) Z‖*‖Z‖) := by
+  set E := (3/ν+3*T)*cubeErr ν T N
+  set G := (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*ν)
+  set c := tcoef pe Z
+  set u := tcoef pe (cSum (perGen ν n M) Z)
+  have hu : ∀ α,u α=(Complex.I*tLam ν α)*c α := tcoef_J hν Z
+  have hσ : ∀ α,legFlipE (n:=n) (M:=M) i α=legFlip i α := fun _ => rfl
+  rw [tinner,tinner,← Complex.sub_re]
+  refine (Complex.abs_re_le_norm _).trans ?_
+  have e : ∀ α,conj (c α)*tcoef pe (legOp (periodicCut205 ν T) i Z) α-
+      conj (c α)*tcoef pe (legOp (DT (n:=n) (M:=M) ν T) i Z) α=
+      conj (c α)*(cutSym ν T (α i).1 (α i).2 (α i).2-dsym ν T (α i))*c α+
+      (-(conj (u α)*offG ν T (α i)*c (legFlipE i α))-conj (c α)*offG ν T (α i)*u (legFlipE i α)) := by
+    intro α
+    rw [cut_coef hν,tcoef_left (DT_left hν T),offG_spec hν T (α i),hσ,hu,hu,tLam_flip]
+    simp only [map_mul,Complex.conj_I,Complex.conj_ofReal]
+    push_cast
+    ring
+  rw [← sum_sub_distrib,Finset.sum_congr rfl (fun α _ => e α)]
+  simp only [sum_add_distrib,sum_sub_distrib,sum_neg_distrib]
+  have d1 : ‖∑ α,conj (c α)*(cutSym ν T (α i).1 (α i).2 (α i).2-dsym ν T (α i))*c α‖ ≤ E*‖Z‖^2 := by
+    refine (norm_sum_le _ _).trans ?_
+    rw [tparseval pe_orth pe_compl Z,mul_sum]
+    refine sum_le_sum fun α _ => ?_
+    rw [norm_mul,norm_mul,Complex.norm_conj]
+    have := diag_rate hν hT hn hM (α i).1 (α i).2
+    have h0 : 0 ≤ ‖c α‖ := norm_nonneg _
+    calc ‖c α‖*‖cutSym ν T (α i).1 (α i).2 (α i).2-dsym ν T (α i)‖*‖c α‖
+        =‖cutSym ν T (α i).1 (α i).2 (α i).2-dsym ν T ((α i).1,(α i).2)‖*‖c α‖^2 := by ring
+      _ ≤ E*‖c α‖^2 := by gcongr
+  have hG : 0 ≤ G := (norm_nonneg _).trans (offG_norm hν hT hn hM ((0:SlabGrid n M),true))
+  have o1 := cs_perm (legFlipE i) u c (fun α => offG ν T (α i)) hG (fun α => offG_norm hν hT hn hM (α i))
+  have o2 := cs_perm (legFlipE i) c u (fun α => offG ν T (α i)) hG (fun α => offG_norm hν hT hn hM (α i))
+  rw [sqrt_coef,sqrt_coef] at o1 o2
+  calc _ ≤ ‖∑ α,conj (c α)*(cutSym ν T (α i).1 (α i).2 (α i).2-dsym ν T (α i))*c α‖+
+        (‖∑ α,conj (u α)*offG ν T (α i)*c (legFlipE i α)‖+
+          ‖∑ α,conj (c α)*offG ν T (α i)*u (legFlipE i α)‖) := by
+        refine (norm_add_le _ _).trans (add_le_add le_rfl ?_)
+        refine (norm_sub_le _ _).trans ?_
+        rw [norm_neg]
+    _ ≤ E*‖Z‖^2+(G*(‖cSum (perGen ν n M) Z‖*‖Z‖)+G*(‖Z‖*‖cSum (perGen ν n M) Z‖)) := by
+        gcongr
+    _ = _ := by ring
+
+/-- **All legs.** -/
+theorem cut_DT {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M)
+    {j : ℕ} (Z : Ten J j) :
+    |inner ℝ Z (cSum (periodicCut205 ν T) Z)-inner ℝ Z (cSum (DT (n:=n) (M:=M) ν T) Z)| ≤
+      j*((3/ν+3*T)*cubeErr ν T N*‖Z‖^2+
+        2*((3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*ν))*(‖cSum (perGen ν n M) Z‖*‖Z‖)) := by
+  have e : inner ℝ Z (cSum (periodicCut205 ν T) Z)-inner ℝ Z (cSum (DT (n:=n) (M:=M) ν T) Z)=
+      ∑ i,(inner ℝ Z (legOp (periodicCut205 ν T) i Z)-inner ℝ Z (legOp (DT (n:=n) (M:=M) ν T) i Z)) := by
+    simp only [cSum,ContinuousLinearMap.sum_apply,inner_sum,← sum_sub_distrib]
+  rw [e]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  refine (sum_le_sum fun i _ => cut_DT_leg hν hT hn hM i Z).trans ?_
+  simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  rfl
+
 end
 
 end SlabHeat3D
