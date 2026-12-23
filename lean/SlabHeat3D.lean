@@ -632,3 +632,4 @@ import SlabHeat3D.M4Isometry
 import SlabHeat3D.M4ModeForward
 import SlabHeat3D.M4ModeNonres
 import SlabHeat3D.M4ModeRes
+import SlabHeat3D.M4LegMode

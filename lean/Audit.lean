@@ -11680,3 +11680,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.mode_fwd
 #print axioms SlabHeat3D.mode_res
 #print axioms SlabHeat3D.mode_weighted
+#print axioms SlabHeat3D.fproj_transOp
+#print axioms SlabHeat3D.fproj_parseval
+#print axioms SlabHeat3D.trans_eigenbasis
+#print axioms SlabHeat3D.leg_modes
+#print axioms SlabHeat3D.leg_p
