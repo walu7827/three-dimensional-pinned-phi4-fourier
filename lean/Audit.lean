@@ -11497,3 +11497,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.rec_slab_first
 #print axioms SlabHeat3D.rec_slab_next
 #print axioms SlabHeat3D.rec_slab_zero
+#print axioms SlabHeat3D.grP_comm
+#print axioms SlabHeat3D.gr_coarse_formula
