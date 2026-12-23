@@ -567,3 +567,4 @@ import SlabHeat3D.M4RecNorm
 import SlabHeat3D.M4TenFlow
 import SlabHeat3D.M4NewLegs
 import SlabHeat3D.M4NewestPerm
+import SlabHeat3D.M4DescentRise
