@@ -11738,3 +11738,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.symMat_left
 #print axioms SlabHeat3D.realMat_deriv
 #print axioms SlabHeat3D.realMat_form
+#print axioms SlabHeat3D.mid_comm_first
+#print axioms SlabHeat3D.mid_comm_range

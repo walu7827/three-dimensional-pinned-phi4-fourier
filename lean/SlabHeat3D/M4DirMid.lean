@@ -177,5 +177,77 @@ theorem hartree_range (ν g ε : ℝ) (v : Field n M) (l u : Site n M) (h : l.1.
       · simp [h1,h2]
   simp [hs]
 
+/-- **First order of the interior commutator.** At two interior layers, `n[K_H,E]` minus the
+potential tail is `g c'(μ)(f(δ-1)-f(δ+1))`, `μ=(a+a')/(2n)`, up to `gB/(2n)·|f(δ-1)-f(δ+1)|`
+when `|c''|≤B` on `[0,1]`. -/
+theorem mid_comm_first (ν g ε : ℝ) (hg : 0 ≤ g) (v : Field n M) {c c1 c2 : ℝ → ℝ} {B : ℝ}
+    (hc : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt c (c1 x) x) (hc1 : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt c1 (c2 x) x)
+    (hB : ∀ x ∈ Set.Icc (0:ℝ) 1,|c2 x| ≤ B) (f : ℤ → Face M → ℝ)
+    (l l' : Site n M) (h0 : 0<l.1.val) (h1 : l.1.val<n) (h0' : 0<l'.1.val) (h1' : l'.1.val<n) :
+    |(n:ℝ)*((hartreeMatrix ν g ε v*midK n c f-midK n c f*hartreeMatrix ν g ε v) l l'-
+        3*ε*(v l-v l')*midK n c f l l')-
+      g*c1 ((((l.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n))*
+        (f ((l.1:ℕ)-(l'.1:ℕ)-1:ℤ) (l.2-l'.2)-f ((l.1:ℕ)-(l'.1:ℕ)+1:ℤ) (l.2-l'.2))| ≤
+      g*B/(2*n)*|f ((l.1:ℕ)-(l'.1:ℕ)-1:ℤ) (l.2-l'.2)-f ((l.1:ℕ)-(l'.1:ℕ)+1:ℤ) (l.2-l'.2)| := by
+  rw [mid_comm_interior ν g ε v c f l l' h0 h1 h0' h1']
+  have hn : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
+  set a : ℝ := ((l.1:ℕ):ℝ); set a' : ℝ := ((l'.1:ℕ):ℝ)
+  set F := f ((l.1:ℕ)-(l'.1:ℕ)-1:ℤ) (l.2-l'.2)-f ((l.1:ℕ)-(l'.1:ℕ)+1:ℤ) (l.2-l'.2)
+  set μ : ℝ := (a+a')/(2*n); set h : ℝ := 1/(2*n)
+  have ha : 1 ≤ a ∧ a+1 ≤ n := ⟨by simp only [a]; exact_mod_cast Nat.succ_le_of_lt h0,by simp only [a]; exact_mod_cast Nat.succ_le_of_lt h1⟩
+  have ha' : 1 ≤ a' ∧ a'+1 ≤ n := ⟨by simp only [a']; exact_mod_cast Nat.succ_le_of_lt h0',by simp only [a']; exact_mod_cast Nat.succ_le_of_lt h1'⟩
+  have sub : Set.Icc (μ-h) (μ+h) ⊆ Set.Icc 0 1 := by
+    intro x hx
+    have e1 : μ-h=(a+a'-1)/(2*n) := by simp only [μ,h]; ring
+    have e2 : μ+h=(a+a'+1)/(2*n) := by simp only [μ,h]; ring
+    rw [e1,e2] at hx
+    constructor
+    · exact le_trans (div_nonneg (by linarith) (by positivity)) hx.1
+    · refine hx.2.trans ?_
+      rw [div_le_one (by positivity)]; linarith
+  have cd := central_diff (show 0 ≤ h by positivity) (fun x hx => hc x (sub hx)) (fun x hx => hc1 x (sub hx))
+    (fun x hx => hB x (sub hx))
+  have e1 : (a+a'+1)/(2*n)=μ+h := by simp only [μ,h]; ring
+  have e2 : (a+a'-1)/(2*n)=μ-h := by simp only [μ,h]; ring
+  rw [e1,e2]
+  have e3 : (n:ℝ)*(3*ε*(v l-v l')*midK n c f l l'+g*((c (μ+h)-c (μ-h))*F)-3*ε*(v l-v l')*midK n c f l l')-
+      g*c1 μ*F=g*n*F*(c (μ+h)-c (μ-h)-2*h*c1 μ) := by
+    simp only [h]; field_simp; ring
+  rw [e3,abs_mul,abs_mul,abs_mul,abs_of_nonneg hg,abs_of_pos hn]
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB 0 ⟨le_rfl,zero_le_one⟩)
+  calc g*n*(|F|)*(|c (μ+h)-c (μ-h)-2*h*c1 μ|) ≤ g*n*(|F|)*(2*B*h^2) :=
+        mul_le_mul_of_nonneg_left cd (by positivity)
+    _=g*B/(2*n)*(|F|) := by simp only [h]; field_simp
+
+/-- A profile of normal range `R`. -/
+def NRange (R : ℕ) (f : ℤ → Face M → ℝ) : Prop := ∀ d y,(R:ℤ)<(|d|) → f d y=0
+
+theorem midK_range {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (c : ℝ → ℝ) (l l' : Site n M)
+    (h : R+1 ≤ l.1.val-l'.1.val ∨ R+1 ≤ l'.1.val-l.1.val) : midK n c f l l'=0 := by
+  simp only [midK]
+  have hd : (R:ℤ)<(|((l.1:ℕ):ℤ)-((l'.1:ℕ):ℤ)|) := by
+    rcases h with h|h
+    · exact lt_abs.mpr (Or.inl (by omega))
+    · exact lt_abs.mpr (Or.inr (by omega))
+  rw [hf _ _ hd,mul_zero]
+
+/-- **Normal range of the commutator**: `[K_H,E]` vanishes between layers at distance at least
+`R+2`, so all its entries outside the interior pairs lie within `R+1` layers of a face. -/
+theorem mid_comm_range (ν g ε : ℝ) (v : Field n M) {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f)
+    (c : ℝ → ℝ) (l l' : Site n M) (h : R+2 ≤ l.1.val-l'.1.val ∨ R+2 ≤ l'.1.val-l.1.val) :
+    (hartreeMatrix ν g ε v*midK n c f-midK n c f*hartreeMatrix ν g ε v) l l'=0 := by
+  rw [sub_apply,Matrix.mul_apply,Matrix.mul_apply]
+  have z1 : ∀ u : Site n M,hartreeMatrix ν g ε v l u*midK n c f u l'=0 := by
+    intro u
+    by_cases hu : l.1.val+2 ≤ u.1.val ∨ u.1.val+2 ≤ l.1.val
+    · rw [hartree_range ν g ε v l u hu,zero_mul]
+    · rw [midK_range hf c u l' (by omega),mul_zero]
+  have z2 : ∀ u : Site n M,midK n c f l u*hartreeMatrix ν g ε v u l'=0 := by
+    intro u
+    by_cases hu : u.1.val+2 ≤ l'.1.val ∨ l'.1.val+2 ≤ u.1.val
+    · rw [hartree_range ν g ε v u l' hu,mul_zero]
+    · rw [midK_range hf c l u (by omega),zero_mul]
+  simp [z1,z2]
+
 end
 end SlabHeat3D
