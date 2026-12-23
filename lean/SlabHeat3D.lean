@@ -591,3 +591,6 @@ import SlabHeat3D.M4TwoIns
 import SlabHeat3D.M4TwoInsSlab
 import SlabHeat3D.M4TwoStep
 import SlabHeat3D.M4TwoInd
+import SlabHeat3D.M4Read32
+import SlabHeat3D.M4BrkInt
+import SlabHeat3D.M4OldDesc

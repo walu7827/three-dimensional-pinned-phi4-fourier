@@ -11611,3 +11611,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.rec_twoRd
 #print axioms SlabHeat3D.twoRd_rise_one
 #print axioms SlabHeat3D.rec_twoRd_face
+#print axioms SlabHeat3D.Tensor.read3_le_two
+#print axioms SlabHeat3D.brk_sq_int
+#print axioms SlabHeat3D.rc_old_two
