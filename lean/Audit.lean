@@ -11493,3 +11493,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.drift_P
 #print axioms SlabHeat3D.Kq_leg
 #print axioms SlabHeat3D.gr_loc_second
+#print axioms SlabHeat3D.FiniteMin.duh_deriv
+#print axioms SlabHeat3D.rec_slab_first
+#print axioms SlabHeat3D.rec_slab_next
+#print axioms SlabHeat3D.rec_slab_zero
