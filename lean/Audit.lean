@@ -11675,3 +11675,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.roots_exist
 #print axioms SlabHeat3D.seg_ineq
 #print axioms SlabHeat3D.seg_dist
+#print axioms SlabHeat3D.jacobi_lower
+#print axioms SlabHeat3D.mode_nonres
+#print axioms SlabHeat3D.mode_fwd
+#print axioms SlabHeat3D.mode_res
+#print axioms SlabHeat3D.mode_weighted
