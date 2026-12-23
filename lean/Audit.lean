@@ -11555,3 +11555,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.exp_sub_le
 #print axioms SlabHeat3D.slab_near_inv
 #print axioms SlabHeat3D.tOp_near
+#print axioms SlabHeat3D.FiniteMin.duh_unique
+#print axioms SlabHeat3D.FiniteMin.recZ_hasDeriv
+#print axioms SlabHeat3D.rec_slab_deriv
+#print axioms SlabHeat3D.rec_slab_C_le
