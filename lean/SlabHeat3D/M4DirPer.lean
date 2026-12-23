@@ -300,5 +300,32 @@ theorem perK_of_char (A : Matrix I I ℝ) (ev : SlabGrid n M → ℂ)
     exact mul_right_cancel₀ hV this
   exact_mod_cast this
 
+/-- **The commutator of a periodic kernel with a constant midpoint kernel vanishes between layers
+at depth at least `R`.** -/
+theorem per_mid_comm_deep {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 2*R<n+1) (w : I → ℝ)
+    (l l' : Site n M) (hl : R ≤ l.1.val ∧ l.1.val+R ≤ n) (hl' : R ≤ l'.1.val ∧ l'.1.val+R ≤ n) :
+    (perK w*midK n (fun _ => 1) f-midK n (fun _ => 1) f*perK w) l l'=0 := by
+  have e1 : (perK w*midK n (fun _ => 1) f) l l'=(perK w*perK (wrapP f) : Matrix I I ℝ) l l' := by
+    simp only [Matrix.mul_apply]
+    refine sum_congr rfl fun u _ => ?_
+    rw [mid_eq_per hf hR u l' (by omega)]
+  have e2 : (midK n (fun _ => 1) f*perK w) l l'=(perK (wrapP f)*perK w : Matrix I I ℝ) l l' := by
+    simp only [Matrix.mul_apply]
+    refine sum_congr rfl fun u _ => ?_
+    rw [mid_eq_per hf hR l u (by omega)]
+  rw [sub_apply,e1,e2,perK_comm,sub_self]
+
+/-- **Commutator of a periodic kernel with a midpoint kernel between deep layers**: at most
+`L/(2n)·∑_u(...)` for an `L`-Lipschitz coefficient. -/
+theorem per_mid_comm_bound {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 2*R<n+1) (w : I → ℝ)
+    {c : ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L) (hc : ∀ x y,|c x-c y| ≤ L*|x-y|)
+    (l l' : Site n M) (hl : R ≤ l.1.val ∧ l.1.val+R ≤ n) (hl' : R ≤ l'.1.val ∧ l'.1.val+R ≤ n) :
+    |(perK w*midK n c f-midK n c f*perK w) l l'| ≤
+      L/(2*n)*∑ u,((abs (perK w l u))*(abs (((u.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))*(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))+
+        (abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)))*(abs (((u.1:ℕ):ℝ)-((l'.1:ℕ):ℝ)))*(abs (perK w u l'))) := by
+  have h := mid_freeze (perK w) hL hc f l l'
+  rw [per_mid_comm_deep hf hR w l l' hl hl',mul_zero,sub_zero] at h
+  exact h
+
 end
 end SlabHeat3D

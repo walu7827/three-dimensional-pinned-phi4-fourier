@@ -11752,3 +11752,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.mid_eq_per
 #print axioms SlabHeat3D.perK_of_char
 #print axioms SlabHeat3D.invRoot_perK
+#print axioms SlabHeat3D.per_mid_comm_bound
