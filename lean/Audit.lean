@@ -11467,3 +11467,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.ret_leg
 #print axioms SlabHeat3D.EulerSum.ret_open_eq
 #print axioms SlabHeat3D.EulerSum.ret_per_eq
+#print axioms SlabHeat3D.EulerSum.ret_int
