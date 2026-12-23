@@ -100,6 +100,134 @@ theorem h_conv (p : 0<ν) (t : ℝ) : h205 ν t=conv3 ν t := by
   rw [← integral_const_mul]
   exact integral_congr_ae (Eventually.of_forall fun q => by ring)
 
+/-- The chord sum `∑_i|e^{ik_i}-e^{ik'_i}|`. -/
+def chordSum (k k' : SlabWave) : ℝ :=
+  ‖fourier 1 k.1-fourier 1 k'.1‖+(‖fourier 1 k.2.1-fourier 1 k'.2.1‖+‖fourier 1 k.2.2-fourier 1 k'.2.2‖)
+
+theorem chordSum_nonneg (k k' : SlabWave) : 0 ≤ chordSum k k' := by unfold chordSum; positivity
+
+theorem omega_sq (p : 0<ν) (k : SlabWave) :
+    bareFrequency ν (0,k)^2=ν^2+6-2*((fourier 1 k.1).re+((fourier 1 k.2.1).re+(fourier 1 k.2.2).re)) := by
+  rw [bare_frequency_square p]; simp only [limitingNormalMass]; ring
+
+theorem omega_ge (p : 0<ν) (k : SlabWave) : ν ≤ bareFrequency ν (0,k) := by
+  have h (x : WaveCircle) : (fourier 1 x).re ≤ 1 := (Complex.re_le_norm _).trans_eq (Circle.norm_coe _)
+  have e := omega_sq p k
+  have : ν^2 ≤ bareFrequency ν (0,k)^2 := by
+    rw [e]; nlinarith [h k.1,h k.2.1,h k.2.2]
+  have h0 : 0 ≤ bareFrequency ν (0,k) := Real.sqrt_nonneg _
+  nlinarith
+
+theorem omega_sq_lip (p : 0<ν) (k k' : SlabWave) :
+    |bareFrequency ν (0,k)^2-bareFrequency ν (0,k')^2| ≤ 2*chordSum k k' := by
+  rw [omega_sq p,omega_sq p]
+  have r (a b : WaveCircle) : |(fourier 1 a).re-(fourier 1 b).re| ≤ ‖fourier 1 a-fourier 1 b‖ := by
+    rw [← Complex.sub_re]; exact Complex.abs_re_le_norm _
+  have h1 := r k.1 k'.1; have h2 := r k.2.1 k'.2.1; have h3 := r k.2.2 k'.2.2
+  unfold chordSum
+  rw [abs_le] at h1 h2 h3 ⊢
+  constructor <;> nlinarith
+
+/-- `|\cos(ta)/a^2-\cos(tb)/b^2|≤(|t|/(2ν^3)+1/ν^4)|a^2-b^2|` for `a,b≥ν>0`. -/
+theorem cos_quot_lip (p : 0<ν) (t : ℝ) {a b : ℝ} (ha : ν ≤ a) (hb : ν ≤ b) :
+    |Real.cos (t*a)/a^2-Real.cos (t*b)/b^2| ≤ (abs t/(2*ν^3)+1/ν^4)*abs (a^2-b^2) := by
+  have a0 : 0<a := p.trans_le ha
+  have b0 : 0<b := p.trans_le hb
+  have hab : abs (a-b) ≤ abs (a^2-b^2)/(2*ν) := by
+    rw [le_div_iff₀ (by positivity),show a^2-b^2=(a-b)*(a+b) by ring,abs_mul,abs_of_pos (by linarith : 0<a+b)]
+    exact mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)
+  have e : Real.cos (t*a)/a^2-Real.cos (t*b)/b^2=(Real.cos (t*a)-Real.cos (t*b))/a^2+
+      Real.cos (t*b)*(b^2-a^2)/(a^2*b^2) := by field_simp; ring
+  rw [e]
+  have h1 : |(Real.cos (t*a)-Real.cos (t*b))/a^2| ≤ abs t/(2*ν^3)*abs (a^2-b^2) := by
+    rw [abs_div,abs_of_pos (by positivity : 0<a^2)]
+    have c := Real.abs_cos_sub_cos_le (t*a) (t*b)
+    rw [← mul_sub,abs_mul] at c
+    have : abs (Real.cos (t*a)-Real.cos (t*b)) ≤ abs t*(abs (a^2-b^2)/(2*ν)) :=
+      c.trans (mul_le_mul_of_nonneg_left hab (abs_nonneg _))
+    rw [div_le_iff₀ (by positivity)]
+    have hν2 : ν^2 ≤ a^2 := by nlinarith
+    calc abs (Real.cos (t*a)-Real.cos (t*b)) ≤ abs t*(abs (a^2-b^2)/(2*ν)) := this
+      _ = abs t/(2*ν^3)*abs (a^2-b^2)*ν^2 := by field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_left hν2 (by positivity)
+  have h2 : |Real.cos (t*b)*(b^2-a^2)/(a^2*b^2)| ≤ 1/ν^4*abs (a^2-b^2) := by
+    rw [abs_div,abs_mul,abs_of_pos (by positivity : 0<a^2*b^2),abs_sub_comm (b^2)]
+    have hc := Real.abs_cos_le_one (t*b)
+    have hν4 : ν^4 ≤ a^2*b^2 := by
+      have : ν^2 ≤ a^2 := by nlinarith
+      have : ν^2 ≤ b^2 := by nlinarith
+      nlinarith
+    rw [div_le_iff₀ (by positivity)]
+    calc abs (Real.cos (t*b))*abs (a^2-b^2) ≤ 1*abs (a^2-b^2) := mul_le_mul_of_nonneg_right hc (abs_nonneg _)
+      _ = 1/ν^4*abs (a^2-b^2)*ν^4 := by field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_left hν4 (by positivity)
+  calc _ ≤ |(Real.cos (t*a)-Real.cos (t*b))/a^2|+|Real.cos (t*b)*(b^2-a^2)/(a^2*b^2)| := abs_add_le _ _
+    _ ≤ _ := by rw [add_mul]; exact add_le_add h1 h2
+
+/-- The Lipschitz constant `c_t=2(|t|/(2ν^3)+1/ν^4)` of `L_t` in the chord sum. -/
+def legLip (ν t : ℝ) : ℝ := 2*(abs t/(2*ν^3)+1/ν^4)
+
+/-- **`L_t` is Lipschitz in the chord sum with constant `C(1+|t|)`.** -/
+theorem legL_lip (p : 0<ν) (t : ℝ) (k k' : SlabWave) :
+    ‖legL ν t k-legL ν t k'‖ ≤ legLip ν t*chordSum k k' := by
+  unfold legL
+  rw [link_cos205 p,link_cos205 p]
+  have := cos_quot_lip p t (omega_ge p k) (omega_ge p k')
+  have e : (Real.cos (t*bareFrequency ν (0,k)):ℂ)/(bareFrequency ν (0,k):ℂ)^2-
+      (Real.cos (t*bareFrequency ν (0,k')):ℂ)/(bareFrequency ν (0,k'):ℂ)^2=
+      ((Real.cos (t*bareFrequency ν (0,k))/bareFrequency ν (0,k)^2-
+        Real.cos (t*bareFrequency ν (0,k'))/bareFrequency ν (0,k')^2 : ℝ):ℂ) := by push_cast; ring
+  rw [e,Complex.norm_real,Real.norm_eq_abs]
+  refine this.trans ?_
+  unfold legLip
+  have := omega_sq_lip p k k'
+  have hc : 0 ≤ abs t/(2*ν^3)+1/ν^4 := by positivity
+  nlinarith
+
+theorem chord_shift (x y a : WaveCircle) :
+    ‖fourier 1 (-(x+a))-fourier 1 (-(y+a))‖=‖fourier 1 x-fourier 1 y‖ := by
+  have ng (m : ℤ) (x : WaveCircle) : fourier m (-x)=conj (fourier m x) := by
+    rw [fourier_apply,smul_neg]
+    exact fourier_neg'
+  have ad (x a : WaveCircle) : fourier 1 (x+a)=fourier 1 x*fourier 1 a := by
+    simp_rw [fourier_apply,zsmul_add,AddCircle.toCircle_add,Circle.coe_mul]
+  rw [ng,ng,ad,ad,← map_sub,Complex.norm_conj,← sub_mul,norm_mul,
+    show ‖(fourier 1 a : ℂ)‖=1 from Circle.norm_coe _,mul_one]
+
+theorem chordSum_shift (k k' a : SlabWave) : chordSum (-(k+a)) (-(k'+a))=chordSum k k' := by
+  unfold chordSum
+  simp only [Prod.fst_neg,Prod.snd_neg,Prod.fst_add,Prod.snd_add,chord_shift]
+
+/-- **`h_t` is Lipschitz in the chord sum**, with constant `ν^{-4}c_t=C(1+|t|)`. -/
+theorem h_lip (p : 0<ν) (t : ℝ) (k k' : SlabWave) :
+    ‖h205 ν t k-h205 ν t k'‖ ≤ (1/ν^2)^2*legLip ν t*chordSum k k' := by
+  rw [h_conv p]
+  have hL := legL_cont p t
+  have hb : ∀ q,‖legL ν t q‖ ≤ 1/ν^2 := fun q => link_bound205 p t q
+  have i : ∀ k : SlabWave,Integrable (fun q : SlabWave × SlabWave =>
+      legL ν t q.1*legL ν t q.2*legL ν t (-(k+(q.1+q.2)))) (waveLaw.prod waveLaw) := by
+    intro k
+    exact (show Continuous (fun q : SlabWave × SlabWave =>
+      legL ν t q.1*legL ν t q.2*legL ν t (-(k+(q.1+q.2)))) by fun_prop).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  unfold conv3
+  rw [← integral_sub (i k) (i k')]
+  have hpt : ∀ q : SlabWave × SlabWave,‖legL ν t q.1*legL ν t q.2*legL ν t (-(k+(q.1+q.2)))-
+      legL ν t q.1*legL ν t q.2*legL ν t (-(k'+(q.1+q.2)))‖ ≤ (1/ν^2)^2*legLip ν t*chordSum k k' := by
+    intro q
+    rw [← mul_sub,norm_mul,norm_mul]
+    have l := legL_lip p t (-(k+(q.1+q.2))) (-(k'+(q.1+q.2)))
+    rw [chordSum_shift] at l
+    have h1 := hb q.1; have h2 := hb q.2
+    have n1 := norm_nonneg (legL ν t q.1); have n2 := norm_nonneg (legL ν t q.2)
+    have n3 := norm_nonneg (legL ν t (-(k+(q.1+q.2)))-legL ν t (-(k'+(q.1+q.2))))
+    calc ‖legL ν t q.1‖*‖legL ν t q.2‖*‖legL ν t (-(k+(q.1+q.2)))-legL ν t (-(k'+(q.1+q.2)))‖
+        ≤ (1/ν^2)*(1/ν^2)*(legLip ν t*chordSum k k') :=
+          mul_le_mul (mul_le_mul h1 h2 n2 (by positivity)) l n3 (by positivity)
+      _ = _ := by ring
+  have := norm_integral_le_of_norm_le_const (μ:=waveLaw.prod waveLaw) (Eventually.of_forall hpt)
+  simpa [measureReal_def] using this
+
 end
 
 end SlabHeat3D.EulerSum
