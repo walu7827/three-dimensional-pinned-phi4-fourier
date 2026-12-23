@@ -177,6 +177,146 @@ theorem dT_lip (p : 0<ν) {T : ℝ} (hT : 0 ≤ T) (s : Bool) (k k' : SlabWave) 
   rw [this]
   nlinarith
 
+/-- Reflection of the first (normal) wave number. -/
+def refl1 (k : SlabWave) : SlabWave := (-k.1,k.2.1,k.2.2)
+
+theorem fourier_neg_re1 (x : WaveCircle) : (fourier 1 (-x)).re=(fourier 1 x).re := by
+  have : fourier 1 (-x)=conj (fourier 1 x) := by
+    rw [fourier_apply,smul_neg]; exact fourier_neg'
+  rw [this,Complex.conj_re]
+
+theorem om_refl1 (k : SlabWave) : om ν (refl1 k)=om ν k := by
+  simp only [om,bareFrequency,refl1,fourier_neg_re1]
+
+theorem legL_refl1 (p : 0<ν) (t : ℝ) (k : SlabWave) : legL ν t (refl1 k)=legL ν t k := by
+  unfold legL
+  rw [link_cos205 p,link_cos205 p]
+  have := om_refl1 (ν:=ν) k
+  simp only [om] at this
+  rw [this]
+
+theorem refl1_preserving : MeasurePreserving refl1 waveLaw waveLaw := by
+  unfold waveLaw waveHaar
+  have h := (Measure.measurePreserving_neg (AddCircle.haarAddCircle : Measure WaveCircle)).prod
+    (MeasurePreserving.id ((AddCircle.haarAddCircle : Measure WaveCircle).prod
+      (AddCircle.haarAddCircle : Measure WaveCircle)))
+  exact h
+
+/-- **`h_t` is even in the normal wave number.** -/
+theorem h_refl1 (p : 0<ν) (t : ℝ) (k : SlabWave) : h205 ν t (refl1 k)=h205 ν t k := by
+  rw [h_conv p]
+  unfold conv3
+  have hR := refl1_preserving.prod refl1_preserving
+  have e : ∀ q : SlabWave × SlabWave,-(refl1 k+(q.1+q.2))=refl1 (-(k+(refl1 q.1+refl1 q.2))) := by
+    intro q
+    refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only [refl1,Prod.fst_add,Prod.snd_add,Prod.fst_neg,Prod.snd_neg] <;> abel
+  have hm : Measurable (fun q : SlabWave × SlabWave => (refl1 q.1,refl1 q.2)) := by
+    unfold refl1; fun_prop
+  let E := MeasurableEquiv.ofInvolutive (fun q : SlabWave × SlabWave => (refl1 q.1,refl1 q.2))
+    (fun q => by simp [refl1]) hm
+  have hE : MeasurePreserving E (waveLaw.prod waveLaw) (waveLaw.prod waveLaw) := hR
+  rw [← hE.integral_comp']
+  refine integral_congr_ae (Eventually.of_forall fun q => ?_)
+  have hq : E q=(refl1 q.1,refl1 q.2) := rfl
+  show legL ν t (E q).1 * legL ν t (E q).2 * legL ν t (-(refl1 k + ((E q).1 + (E q).2)))=_
+  rw [hq]
+  dsimp only
+  rw [e (refl1 q.1,refl1 q.2),legL_refl1 p,legL_refl1 p,legL_refl1 p]
+  simp only [refl1,neg_neg]
+
+/-- **`d_s^T` is even in the normal wave number.** -/
+theorem dT_refl1 (p : 0<ν) (T : ℝ) (k : SlabWave) (s : Bool) : dT ν T (refl1 k) s=dT ν T k s := by
+  unfold dT
+  simp only [om_refl1,h_refl1 p]
+
+/-- **Reflection invariance of `h_t`** for any additive measure-preserving involution of
+the wave torus that preserves `Ω`. -/
+theorem h_inv (p : 0<ν) (t : ℝ) (R : SlabWave →+ SlabWave) (hR2 : ∀ k,R (R k)=k)
+    (hm : Measurable R) (hP : MeasurePreserving R waveLaw waveLaw) (hΩ : ∀ k,om ν (R k)=om ν k)
+    (k : SlabWave) : h205 ν t (R k)=h205 ν t k := by
+  have hL : ∀ k,legL ν t (R k)=legL ν t k := fun k => by
+    unfold legL; rw [link_cos205 p,link_cos205 p]
+    have := hΩ k; simp only [om] at this; rw [this]
+  rw [h_conv p]
+  unfold conv3
+  have hRR := hP.prod hP
+  have e : ∀ q : SlabWave × SlabWave,-(R k+(q.1+q.2))=R (-(k+(R q.1+R q.2))) := by
+    intro q; rw [map_neg,map_add,map_add,hR2,hR2]
+  have hm2 : Measurable (fun q : SlabWave × SlabWave => (R q.1,R q.2)) := by
+    exact (hm.comp measurable_fst).prodMk (hm.comp measurable_snd)
+  let E := MeasurableEquiv.ofInvolutive (fun q : SlabWave × SlabWave => (R q.1,R q.2))
+    (fun q => by simp [hR2]) hm2
+  have hE : MeasurePreserving E (waveLaw.prod waveLaw) (waveLaw.prod waveLaw) := hRR
+  rw [← hE.integral_comp']
+  refine integral_congr_ae (Eventually.of_forall fun q => ?_)
+  have hq : E q=(R q.1,R q.2) := rfl
+  show legL ν t (E q).1*legL ν t (E q).2*legL ν t (-(R k+((E q).1+(E q).2)))=_
+  rw [hq]
+  dsimp only
+  rw [e (R q.1,R q.2),hL,hL,hL]
+  simp only [hR2]
+
+/-- Reflection of the second wave number. -/
+def refl2 : SlabWave →+ SlabWave where
+  toFun k := (k.1,-k.2.1,k.2.2)
+  map_zero' := by simp
+  map_add' a b := by simp only [Prod.fst_add,Prod.snd_add,neg_add]; rfl
+
+/-- Reflection of the third wave number. -/
+def refl3 : SlabWave →+ SlabWave where
+  toFun k := (k.1,k.2.1,-k.2.2)
+  map_zero' := by simp
+  map_add' a b := by simp only [Prod.fst_add,Prod.snd_add,neg_add]; rfl
+
+theorem haar_neg_preserving : MeasurePreserving (fun x : WaveCircle => -x) waveHaar waveHaar := by
+  unfold waveHaar
+  exact Measure.measurePreserving_neg (AddCircle.haarAddCircle : Measure WaveCircle)
+
+theorem om_refl2 (k : SlabWave) : om ν (refl2 k)=om ν k := by
+  simp only [om,bareFrequency,refl2,AddMonoidHom.coe_mk,ZeroHom.coe_mk,limitingNormalMass,fourier_neg_re1]
+
+theorem om_refl3 (k : SlabWave) : om ν (refl3 k)=om ν k := by
+  simp only [om,bareFrequency,refl3,AddMonoidHom.coe_mk,ZeroHom.coe_mk,limitingNormalMass,fourier_neg_re1]
+
+theorem h_refl2 (p : 0<ν) (t : ℝ) (k : SlabWave) : h205 ν t (refl2 k)=h205 ν t k := by
+  have hm : Measurable refl2 := by
+    unfold refl2; simp only [AddMonoidHom.coe_mk,ZeroHom.coe_mk]; fun_prop
+  refine h_inv p t refl2 (fun k => by simp [refl2]) hm ?_ om_refl2 k
+  unfold waveLaw
+  exact (MeasurePreserving.id waveHaar).prod (haar_neg_preserving.prod (MeasurePreserving.id waveHaar))
+
+theorem h_refl3 (p : 0<ν) (t : ℝ) (k : SlabWave) : h205 ν t (refl3 k)=h205 ν t k := by
+  have hm : Measurable refl3 := by
+    unfold refl3; simp only [AddMonoidHom.coe_mk,ZeroHom.coe_mk]; fun_prop
+  refine h_inv p t refl3 (fun k => by simp [refl3]) hm ?_ om_refl3 k
+  unfold waveLaw
+  exact (MeasurePreserving.id waveHaar).prod ((MeasurePreserving.id waveHaar).prod haar_neg_preserving)
+
+theorem dT_refl2 (p : 0<ν) (T : ℝ) (k : SlabWave) (s : Bool) : dT ν T (refl2 k) s=dT ν T k s := by
+  unfold dT; simp only [om_refl2,h_refl2 p]
+
+theorem dT_refl3 (p : 0<ν) (T : ℝ) (k : SlabWave) (s : Bool) : dT ν T (refl3 k) s=dT ν T k s := by
+  unfold dT; simp only [om_refl3,h_refl3 p]
+
+theorem iint_conj (f : ℝ → ℂ) (a b : ℝ) : ∫ t in a..b,conj (f t)=conj (∫ t in a..b,f t) := by
+  simp only [intervalIntegral,integral_conj,map_sub]
+
+/-- **`d_{-s}^T=\overline{d_s^T}`.** -/
+theorem dT_conj (p : 0<ν) (T : ℝ) (k : SlabWave) (s : Bool) : dT ν T k (!s)=conj (dT ν T k s) := by
+  unfold dT
+  have hw : waveSign (!s)=-waveSign s := by cases s <;> simp [waveSign]
+  have hr : ∀ t : ℝ,conj (h205 ν t k)=h205 ν t k := fun t => h_real205 p t k
+  have hc : ∀ t : ℝ,conj (h205 ν t k*Complex.exp (lineRate (om ν k) s*t))=
+      h205 ν t k*Complex.exp (lineRate (om ν k) (!s)*t) := by
+    intro t
+    rw [map_mul,hr,← Complex.exp_conj]
+    congr 2
+    unfold lineRate; rw [hw]; simp [Complex.conj_ofReal]
+  rw [map_sub,map_mul,← iint_conj]
+  simp only [hc,map_sub,map_mul,map_div₀,map_neg,map_ofNat,hr,Complex.conj_I,Complex.conj_ofReal,hw]
+  push_cast
+  ring
+
 end
 
 end SlabHeat3D.EulerSum

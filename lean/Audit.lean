@@ -11416,3 +11416,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FejerHolder.fejer_poly
 #print axioms SlabHeat3D.EulerSum.h_conv
 #print axioms SlabHeat3D.EulerSum.dT_lip
+#print axioms SlabHeat3D.EulerSum.dT_conj
+#print axioms SlabHeat3D.EulerSum.Gs_rep
+#print axioms SlabHeat3D.EulerSum.Gs_holder
