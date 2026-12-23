@@ -11542,3 +11542,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.descent_rise
 #print axioms SlabHeat3D.exp_level_split
 #print axioms SlabHeat3D.rec_slab_descent_zero
+#print axioms SlabHeat3D.Tensor.permL_cSum
+#print axioms SlabHeat3D.permL_grP
+#print axioms SlabHeat3D.duh_comm
+#print axioms SlabHeat3D.levelZ_fix
+#print axioms SlabHeat3D.rec_slab_symm
