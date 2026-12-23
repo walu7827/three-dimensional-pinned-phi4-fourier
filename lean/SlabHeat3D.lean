@@ -544,3 +544,6 @@ import SlabHeat3D.M4GrFourierMain
 import SlabHeat3D.M4GrP
 import SlabHeat3D.M4GrShiftFace
 import SlabHeat3D.M4GrShiftLayer
+import SlabHeat3D.M4FlowCompare
+import SlabHeat3D.M4LegFamily
+import SlabHeat3D.M4GrShiftProp
