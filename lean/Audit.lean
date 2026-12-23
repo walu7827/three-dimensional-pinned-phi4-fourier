@@ -11551,3 +11551,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.sym_head
 #print axioms SlabHeat3D.head_genFlow
 #print axioms SlabHeat3D.desc_rise_T
+#print axioms SlabHeat3D.near_inv
+#print axioms SlabHeat3D.exp_sub_le
+#print axioms SlabHeat3D.slab_near_inv
+#print axioms SlabHeat3D.tOp_near
