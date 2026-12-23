@@ -11709,3 +11709,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.width_limitA
 #print axioms SlabHeat3D.EulerSum.LW_cont
 #print axioms SlabHeat3D.EulerSum.LW_test
+#print axioms SlabHeat3D.EulerSum.rep_all
+#print axioms SlabHeat3D.EulerSum.fibre_integral
+#print axioms SlabHeat3D.EulerSum.rep_pos
+#print axioms SlabHeat3D.EulerSum.access_pos
+#print axioms SlabHeat3D.EulerSum.retKernel_access
+#print axioms SlabHeat3D.EulerSum.dir_strict_slab
