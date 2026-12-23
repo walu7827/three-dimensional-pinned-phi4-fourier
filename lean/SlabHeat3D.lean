@@ -622,3 +622,6 @@ import SlabHeat3D.M4SumCoarse
 import SlabHeat3D.QuantPeak
 import SlabHeat3D.QuantKernel
 import SlabHeat3D.M4DirBand
+import SlabHeat3D.M4DirFace
+import SlabHeat3D.M4DirRise
+import SlabHeat3D.M4DirRiseSlab

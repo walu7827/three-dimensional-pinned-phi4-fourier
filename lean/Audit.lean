@@ -11661,3 +11661,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_position_decay_q
 #print axioms SlabHeat3D.EulerSum.kernel_decay_q
 #print axioms SlabHeat3D.dir_band_slab
+#print axioms SlabHeat3D.faceW_le
+#print axioms SlabHeat3D.slotW_raise
+#print axioms SlabHeat3D.rise_face_slab
+#print axioms SlabHeat3D.dir_face_first
