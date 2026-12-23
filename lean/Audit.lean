@@ -11652,3 +11652,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ins_coarse
 #print axioms SlabHeat3D.slab_coarse_Y
 #print axioms SlabHeat3D.desc_rec_all
+#print axioms SlabHeat3D.perGen_norm
+#print axioms SlabHeat3D.loc_coarse
+#print axioms SlabHeat3D.ins_coarse2
