@@ -11685,3 +11685,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.trans_eigenbasis
 #print axioms SlabHeat3D.leg_modes
 #print axioms SlabHeat3D.leg_p
+#print axioms SlabHeat3D.ws_local
+#print axioms SlabHeat3D.cmv_hartree_layer
+#print axioms SlabHeat3D.leg_resolvent
