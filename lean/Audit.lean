@@ -11540,3 +11540,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.descent_split
 #print axioms SlabHeat3D.adj_rise_apply
 #print axioms SlabHeat3D.descent_rise
+#print axioms SlabHeat3D.exp_level_split
+#print axioms SlabHeat3D.rec_slab_descent_zero
