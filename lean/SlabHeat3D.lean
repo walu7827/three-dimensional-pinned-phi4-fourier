@@ -602,3 +602,4 @@ import SlabHeat3D.M4OldSigma
 import SlabHeat3D.M4OldPart
 import SlabHeat3D.M4Alloc
 import SlabHeat3D.M4InsDesc
+import SlabHeat3D.M4RiseId

@@ -11632,3 +11632,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.pairB_pow
 #print axioms SlabHeat3D.ret_pow_sigma
 #print axioms SlabHeat3D.ins_desc_slab
+#print axioms SlabHeat3D.ins_alloc_slab
+#print axioms SlabHeat3D.zero_alloc_slab
+#print axioms SlabHeat3D.desc_rec
