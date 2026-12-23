@@ -11635,3 +11635,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ins_alloc_slab
 #print axioms SlabHeat3D.zero_alloc_slab
 #print axioms SlabHeat3D.desc_rec
+#print axioms SlabHeat3D.FiniteMin.gr_sum_levels_fn
+#print axioms SlabHeat3D.rise_scaled_le
+#print axioms SlabHeat3D.lam_lower

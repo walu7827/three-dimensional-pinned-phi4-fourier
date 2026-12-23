@@ -603,3 +603,6 @@ import SlabHeat3D.M4OldPart
 import SlabHeat3D.M4Alloc
 import SlabHeat3D.M4InsDesc
 import SlabHeat3D.M4RiseId
+import SlabHeat3D.M4LevelSumFn
+import SlabHeat3D.M4RiseScaled
+import SlabHeat3D.M4LamLower
