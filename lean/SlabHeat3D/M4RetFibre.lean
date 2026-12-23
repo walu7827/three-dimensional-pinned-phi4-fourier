@@ -1,4 +1,4 @@
-import SlabHeat3D.M4RetTime
+import SlabHeat3D.M4RetSign
 
 /-!
 # M4: the weighted return, representations on the fibre
@@ -6,9 +6,11 @@ import SlabHeat3D.M4RetTime
 dressed.tex, le:lambda ("the continuous representative"), and directional.tex after eq:dir-J
 ("since the measure is nonnegative with mass `λ(k)`"). For a real continuous weight `G` on the two
 free inner waves, a *representation* is a continuous function `L` of the outer wave whose integral
-against every continuous test is the regular resonance measure with weight `G/∏Ω²` on the three
-resonant patterns. Representations are unique, linear and positive; product weights `g_1⊗g_2` are
-represented by `Re L_W` ([LW_test](SlabHeat3D/M4RetTime.lean)).
+against every continuous test is the regular resonance measure with weight `G/∏Ω²` on **one**
+resonant pattern `T_P` of eq:dir-J (the pattern met by the signs `(σ_1,σ_2)` of the two weighted
+legs; `(+,+)` meets none). Representations are unique, linear and positive; product weights
+`g_1⊗g_2` are represented by `Re L^P` ([LS_test](SlabHeat3D/M4RetSign.lean)). Stone–Weierstrass and
+Riesz–Markov then give, for each pattern and each outer wave `k`, the fibre measure `ν^P_k`.
 -/
 
 namespace SlabHeat3D.EulerSum
@@ -27,16 +29,16 @@ local notation "ω" => fun k : SlabWave => bareFrequency ν (0,k)
 /-- The free inner waves. -/
 abbrev Inner2 := SlabWave × SlabWave
 
-/-- The resonant side: `∑_{three patterns}∫f(k_0)G/∏Ω²dρ`. -/
-def RF (f : SlabWave → ℂ) (G : Inner2 → ℂ) : ℂ :=
-  (∫ k,wW ν (fun k => f k.1*G (k.2.1,k.2.2)) (invertThird k) ∂ρ)+
-  (∫ k,wW ν (fun k => f k.1*G (k.2.1,k.2.2)) (swapIn (invertThird k)) ∂ρ)+
-  ∫ k,wW ν (fun k => f k.1*G (k.2.1,k.2.2)) (lastIn (swapIn (invertThird k))) ∂ρ
+/-- The resonant side of one pattern: `∫f(k_0)G/∏Ω²∘T_P\,dρ`. -/
+def RF (b1 b2 : Bool) (f : SlabWave → ℂ) (G : Inner2 → ℂ) : ℂ :=
+  ∫ k,wW ν (fun k => f k.1*G (k.2.1,k.2.2)) (patT b1 b2 k) ∂ρ
 
-/-- `L` represents `G`. -/
-def IsRep (G : Inner2 → ℝ) (L : SlabWave → ℝ) : Prop :=
+/-- `L` represents `G` on the pattern `(b1,b2)`. -/
+def IsRep (b1 b2 : Bool) (G : Inner2 → ℝ) (L : SlabWave → ℝ) : Prop :=
   Continuous L ∧ ∀ f : SlabWave → ℝ,Continuous f →
-    ∫ k,f k*L k ∂waveLaw=((3*(π:ℂ)/8)*RF p (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re
+    ∫ k,f k*L k ∂waveLaw=((3*(π:ℂ)/8)*RF p b1 b2 (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re
+
+variable {b1 b2 : Bool}
 
 instance waveLawOpenPos' : (waveLaw : Measure SlabWave).IsOpenPosMeasure := by
   unfold waveLaw waveHaar; infer_instance
@@ -44,10 +46,6 @@ instance waveLawOpenPos' : (waveLaw : Measure SlabWave).IsOpenPosMeasure := by
 theorem integrableρ {h : FreeWaves → ℂ} (hc : Continuous h) : Integrable h ρ :=
   hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-theorem T_cont1 : Continuous invertThird := by unfold invertThird; fun_prop
-theorem T_cont2 : Continuous fun k => swapIn (invertThird k) := by unfold swapIn invertThird; fun_prop
-theorem T_cont3 : Continuous fun k => lastIn (swapIn (invertThird k)) := by
-  unfold lastIn swapIn invertThird; fun_prop
 
 theorem wW_add (F F' : FreeWaves → ℂ) (k : FreeWaves) : wW ν (fun k => F k+F' k) k=wW ν F k+wW ν F' k := by
   simp only [wW,add_div]
@@ -62,32 +60,22 @@ theorem wWc {f : SlabWave → ℂ} {G : Inner2 → ℂ} (cf : Continuous f) (cG 
 
 include p in
 theorem RF_add {f : SlabWave → ℂ} {G G' : Inner2 → ℂ} (cf : Continuous f) (cG : Continuous G)
-    (cG' : Continuous G') : RF p f (fun x => G x+G' x)=RF p f G+RF p f G' := by
+    (cG' : Continuous G') : RF p b1 b2 f (fun x => G x+G' x)=RF p b1 b2 f G+RF p b1 b2 f G' := by
   have a := wWc p cf cG; have b := wWc p cf cG'
   have e : (fun k : FreeWaves => f k.1*(G (k.2.1,k.2.2)+G' (k.2.1,k.2.2)))=
       fun k => f k.1*G (k.2.1,k.2.2)+f k.1*G' (k.2.1,k.2.2) := funext fun k => by ring
-  have i1 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G (k.2.1,k.2.2)) (invertThird k)) ρ :=
-    integrableρ p (a.comp T_cont1)
-  have j1 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G' (k.2.1,k.2.2)) (invertThird k)) ρ :=
-    integrableρ p (b.comp T_cont1)
-  have i2 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G (k.2.1,k.2.2)) (swapIn (invertThird k))) ρ :=
-    integrableρ p (a.comp T_cont2)
-  have j2 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G' (k.2.1,k.2.2)) (swapIn (invertThird k))) ρ :=
-    integrableρ p (b.comp T_cont2)
-  have i3 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G (k.2.1,k.2.2))
-    (lastIn (swapIn (invertThird k)))) ρ := integrableρ p (a.comp T_cont3)
-  have j3 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G' (k.2.1,k.2.2))
-    (lastIn (swapIn (invertThird k)))) ρ := integrableρ p (b.comp T_cont3)
+  have i1 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G (k.2.1,k.2.2)) (patT b1 b2 k)) ρ :=
+    integrableρ p (a.comp (patT_cont b1 b2))
+  have j1 : Integrable (fun k => wW ν (fun k : FreeWaves => f k.1*G' (k.2.1,k.2.2)) (patT b1 b2 k)) ρ :=
+    integrableρ p (b.comp (patT_cont b1 b2))
   simp only [RF,e,wW_add]
-  rw [integral_add i1 j1,integral_add i2 j2,integral_add i3 j3]
-  ring
+  rw [integral_add i1 j1]
 
 theorem RF_smul (f : SlabWave → ℂ) (G : Inner2 → ℂ) (c : ℂ) :
-    RF p f (fun x => c*G x)=c*RF p f G := by
+    RF p b1 b2 f (fun x => c*G x)=c*RF p b1 b2 f G := by
   have e : (fun k : FreeWaves => f k.1*(c*G (k.2.1,k.2.2)))=fun k => c*(f k.1*G (k.2.1,k.2.2)) :=
     funext fun k => by ring
   simp only [RF,e,wW_smul,integral_const_mul]
-  ring
 
 /-- The weight is real and nonnegative for nonnegative `f`,`G`. -/
 theorem wW_real (F : FreeWaves → ℝ) (k : FreeWaves) :
@@ -95,7 +83,7 @@ theorem wW_real (F : FreeWaves → ℝ) (k : FreeWaves) :
   simp only [wW]; push_cast; ring
 
 theorem RF_re_nonneg {f : SlabWave → ℝ} {G : Inner2 → ℝ} (hf : ∀ k,0 ≤ f k) (hG : ∀ x,0 ≤ G x) :
-    0 ≤ ((3*(π:ℂ)/8)*RF p (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re := by
+    0 ≤ ((3*(π:ℂ)/8)*RF p b1 b2 (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re := by
   have e : (fun k : FreeWaves => (f k.1:ℂ)*(G (k.2.1,k.2.2):ℂ))=fun k => ((f k.1*G (k.2.1,k.2.2) : ℝ):ℂ) :=
     funext fun k => by push_cast; ring
   have hpos : ∀ k : FreeWaves,0 ≤ f k.1*G (k.2.1,k.2.2)/(ω k.2.1^2*ω k.2.2^2*ω (lastWave k)^2) :=
@@ -105,15 +93,11 @@ theorem RF_re_nonneg {f : SlabWave → ℝ} {G : Inner2 → ℝ} (hf : ∀ k,0 �
     simp only [e,wW_real]
     rw [integral_complex_ofReal,Complex.ofReal_re]
     exact integral_nonneg fun k => hpos (T k)
-  have : ((3*(π:ℂ)/8)*RF p (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re=
-      3*π/8*((RF p (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re) := by
+  have : ((3*(π:ℂ)/8)*RF p b1 b2 (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re=
+      3*π/8*((RF p b1 b2 (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re) := by
     rw [show (3*(π:ℂ)/8)=((3*π/8:ℝ):ℂ) by push_cast; ring,Complex.re_ofReal_mul]
   rw [this]
-  refine mul_nonneg (by positivity) ?_
-  simp only [RF,Complex.add_re]
-  have := h1 invertThird; have := h1 (fun k => swapIn (invertThird k))
-  have := h1 (fun k => lastIn (swapIn (invertThird k)))
-  linarith
+  exact mul_nonneg (by positivity) (h1 (patT b1 b2))
 
 variable {G G' : Inner2 → ℝ} {L L' : SlabWave → ℝ}
 
@@ -128,7 +112,7 @@ theorem zero_of_tests {L : SlabWave → ℝ} (hL : Continuous L) (h : ∀ f : Sl
   rw [h L hL] at hpos
   exact lt_irrefl _ hpos
 
-theorem rep_unique (h : IsRep p G L) (h' : IsRep p G L') : L=L' := by
+theorem rep_unique (h : IsRep p b1 b2 G L) (h' : IsRep p b1 b2 G L') : L=L' := by
   have := zero_of_tests (h.1.sub h'.1) fun f cf => by
     have i : Integrable (fun k => f k*L k) waveLaw :=
       (cf.mul h.1).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
@@ -139,8 +123,8 @@ theorem rep_unique (h : IsRep p G L) (h' : IsRep p G L') : L=L' := by
   exact sub_eq_zero.mp this
 
 include p in
-theorem rep_add (cG : Continuous G) (cG' : Continuous G') (h : IsRep p G L) (h' : IsRep p G' L') :
-    IsRep p (fun x => G x+G' x) (fun k => L k+L' k) := by
+theorem rep_add (cG : Continuous G) (cG' : Continuous G') (h : IsRep p b1 b2 G L) (h' : IsRep p b1 b2 G' L') :
+    IsRep p b1 b2 (fun x => G x+G' x) (fun k => L k+L' k) := by
   refine ⟨h.1.add h'.1,fun f cf => ?_⟩
   have i : Integrable (fun k => f k*L k) waveLaw :=
     (cf.mul h.1).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
@@ -149,11 +133,11 @@ theorem rep_add (cG : Continuous G) (cG' : Continuous G') (h : IsRep p G L) (h' 
   simp only [mul_add]
   rw [integral_add i i',h.2 f cf,h'.2 f cf]
   have e : (fun x => ((G x+G' x:ℝ):ℂ))=fun x => (G x:ℂ)+(G' x:ℂ) := funext fun x => by push_cast; rfl
-  have ra := RF_add p (f:=fun k => (f k:ℂ)) (G:=fun x => (G x:ℂ)) (G':=fun x => (G' x:ℂ))
+  have ra := RF_add p (b1:=b1) (b2:=b2) (f:=fun k => (f k:ℂ)) (G:=fun x => (G x:ℂ)) (G':=fun x => (G' x:ℂ))
     (Complex.continuous_ofReal.comp cf) (Complex.continuous_ofReal.comp cG) (Complex.continuous_ofReal.comp cG')
   rw [e,ra,mul_add,Complex.add_re]
 
-theorem rep_smul (c : ℝ) (h : IsRep p G L) : IsRep p (fun x => c*G x) (fun k => c*L k) := by
+theorem rep_smul (c : ℝ) (h : IsRep p b1 b2 G L) : IsRep p b1 b2 (fun x => c*G x) (fun k => c*L k) := by
   refine ⟨continuous_const.mul h.1,fun f cf => ?_⟩
   have e : (fun k => f k*(c*L k))=fun k => c*(f k*L k) := funext fun k => by ring
   rw [e,integral_const_mul,h.2 f cf]
@@ -161,7 +145,7 @@ theorem rep_smul (c : ℝ) (h : IsRep p G L) : IsRep p (fun x => c*G x) (fun k =
   rw [e2,RF_smul,mul_left_comm,Complex.re_ofReal_mul]
 
 /-- **Positivity of representations.** -/
-theorem rep_nonneg (h : IsRep p G L) (hG : ∀ x,0 ≤ G x) (k0 : SlabWave) : 0 ≤ L k0 := by
+theorem rep_nonneg (h : IsRep p b1 b2 G L) (hG : ∀ x,0 ≤ G x) (k0 : SlabWave) : 0 ≤ L k0 := by
   by_contra hk
   push Not at hk
   -- a bump at `k0` supported where `L<0`
@@ -170,7 +154,7 @@ theorem rep_nonneg (h : IsRep p G L) (hG : ∀ x,0 ≤ G x) (k0 : SlabWave) : 0 
   have cf : Continuous f := continuous_const.max (continuous_const.sub (continuous_id.dist continuous_const))
   have hf0 : ∀ k,0 ≤ f k := fun k => le_max_left _ _
   have hint := h.2 f cf
-  have hnn := RF_re_nonneg p hf0 hG
+  have hnn := RF_re_nonneg p (b1:=b1) (b2:=b2) hf0 hG
   have hneg : 0<∫ k,-(f k*L k) ∂waveLaw := by
     refine Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (cf.mul h.1).neg
       (HasCompactSupport.of_compactSpace _) (fun k => ?_) (x:=k0) ?_
@@ -186,34 +170,37 @@ theorem rep_nonneg (h : IsRep p G L) (hG : ∀ x,0 ≤ G x) (k0 : SlabWave) : 0 
   rw [integral_neg,hint] at hneg
   linarith
 
-/-- **Product weights are represented by `Re L_W`.** -/
-theorem rep_prod {g1 g2 : SlabWave → ℝ} (c1 : Continuous g1) (c2 : Continuous g2) :
-    IsRep p (fun x => g1 x.1*g2 x.2) (fun k => (LW ν (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re) := by
-  obtain ⟨G1,b1⟩ := isCompact_univ.exists_bound_of_continuousOn (Complex.continuous_ofReal.comp c1).continuousOn
-  obtain ⟨G2,b2⟩ := isCompact_univ.exists_bound_of_continuousOn (Complex.continuous_ofReal.comp c2).continuousOn
-  have p1 : 0 ≤ G1 := (norm_nonneg _).trans (b1 0 trivial)
-  have p2 : 0 ≤ G2 := (norm_nonneg _).trans (b2 0 trivial)
+/-- **Product weights are represented by `Re L^P`.** -/
+theorem rep_prod (b1 b2 : Bool) (hb : ¬(b1=true ∧ b2=true)) {g1 g2 : SlabWave → ℝ}
+    (c1 : Continuous g1) (c2 : Continuous g2) :
+    IsRep p b1 b2 (fun x => g1 x.1*g2 x.2)
+      (fun k => (LS ν b1 b2 (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re) := by
+  obtain ⟨G1,bb1⟩ := isCompact_univ.exists_bound_of_continuousOn c1.continuousOn
+  obtain ⟨G2,bb2⟩ := isCompact_univ.exists_bound_of_continuousOn c2.continuousOn
+  have p1 : 0 ≤ G1 := (norm_nonneg _).trans (bb1 0 trivial)
+  have p2 : 0 ≤ G2 := (norm_nonneg _).trans (bb2 0 trivial)
+  have a1 : ∀ k,|g1 k| ≤ G1 := fun k => by have := bb1 k trivial; rwa [Real.norm_eq_abs] at this
+  have a2 : ∀ k,|g2 k| ≤ G2 := fun k => by have := bb2 k trivial; rwa [Real.norm_eq_abs] at this
   have cc1 := Complex.continuous_ofReal.comp c1; have cc2 := Complex.continuous_ofReal.comp c2
-  have bb1 : ∀ k,‖(g1 k:ℂ)‖ ≤ G1 := fun k => b1 k trivial
-  have bb2 : ∀ k,‖(g2 k:ℂ)‖ ≤ G2 := fun k => b2 k trivial
-  refine ⟨Complex.continuous_re.comp (LW_cont p cc1 cc2 p1 p2 bb1 bb2),fun f cf => ?_⟩
-  have t := LW_test p cc1 cc2 p1 p2 bb1 bb2 (Complex.continuous_ofReal.comp cf)
-  have i : Integrable (fun k => (f k:ℂ)*LW ν (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k) waveLaw :=
-    ((Complex.continuous_ofReal.comp cf).mul (LW_cont p cc1 cc2 p1 p2 bb1 bb2)).integrable_of_hasCompactSupport
+  refine ⟨Complex.continuous_re.comp (LS_cont p cc1 cc2 p1 p2 (cbd a1) (cbd a2)),fun f cf => ?_⟩
+  have t := LS_test p cf c1 c2 p1 p2 a1 a2 b1 b2
+  have i : Integrable (fun k => (f k:ℂ)*LS ν b1 b2 (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k) waveLaw :=
+    ((Complex.continuous_ofReal.comp cf).mul (LS_cont p cc1 cc2 p1 p2 (cbd a1) (cbd a2))).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
-  have e1 : (fun k => f k*(LW ν (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re)=
-      fun k => ((f k:ℂ)*LW ν (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re := funext fun k => by
+  have e1 : (fun k => f k*(LS ν b1 b2 (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re)=
+      fun k => ((f k:ℂ)*LS ν b1 b2 (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re := funext fun k => by
     rw [Complex.re_ofReal_mul]
-  simp only [Function.comp_def] at t
-  rw [e1,show (∫ k,((f k:ℂ)*LW ν (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re ∂waveLaw)=
-    (∫ k,(f k:ℂ)*LW ν (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k ∂waveLaw).re from integral_re i,t]
-  congr 2
-  have e2 : (fun k : FreeWaves => (f k.1:ℂ)*(g1 k.2.1:ℂ)*(g2 k.2.2:ℂ))=
-      fun k => (f k.1:ℂ)*((fun x : Inner2 => ((g1 x.1*g2 x.2:ℝ):ℂ)) (k.2.1,k.2.2)) :=
-    funext fun k => by push_cast; ring
-  simp only [RF,e2]
+  have on : patOn b1 b2=1 := by simp [patOn,hb]
+  rw [e1,show (∫ k,((f k:ℂ)*LS ν b1 b2 (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k).re ∂waveLaw)=
+    (∫ k,(f k:ℂ)*LS ν b1 b2 (fun k => (g1 k:ℂ)) (fun k => (g2 k:ℂ)) k ∂waveLaw).re from integral_re i,t,on,one_mul]
+  congr 3
+  funext k
+  rw [wR_eq]
+  congr 1
+  funext k
+  push_cast; ring
 
-theorem rep_congr (h : IsRep p G L) (eG : ∀ x,G x=G' x) (eL : ∀ k,L k=L' k) : IsRep p G' L' := by
+theorem rep_congr (h : IsRep p b1 b2 G L) (eG : ∀ x,G x=G' x) (eL : ∀ k,L k=L' k) : IsRep p b1 b2 G' L' := by
   have e1 : G=G' := funext eG; have e2 : L=L' := funext eL
   subst e1 e2; exact h
 
@@ -223,25 +210,23 @@ theorem wW_one (F : FreeWaves → ℂ) (k : FreeWaves) : wW ν F k=F k*wW ν (fu
 include p in
 theorem RF_bound {f : SlabWave → ℂ} {H : Inner2 → ℂ} {Fb Hb W : ℝ} (hf : ∀ k,‖f k‖ ≤ Fb)
     (hH : ∀ x,‖H x‖ ≤ Hb) (hW : ∀ k,‖wW ν (fun _ => (1:ℂ)) k‖ ≤ W) (pF : 0 ≤ Fb) (pH : 0 ≤ Hb) :
-    ‖RF p f H‖ ≤ 3*(Fb*Hb*W*(ρ).real univ) := by
+    ‖RF p b1 b2 f H‖ ≤ 3*(Fb*Hb*W*(ρ).real univ) := by
   have one : ∀ T : FreeWaves → FreeWaves,
       ‖∫ k,wW ν (fun k => f k.1*H (k.2.1,k.2.2)) (T k) ∂ρ‖ ≤ Fb*Hb*W*(ρ).real univ := by
     intro T
     refine norm_integral_le_of_norm_le_const (ae_of_all _ fun k => ?_)
     rw [wW_one,norm_mul,norm_mul]
     exact mul_le_mul (mul_le_mul (hf _) (hH _) (norm_nonneg _) pF) (hW _) (norm_nonneg _) (by positivity)
+  have := one (patT b1 b2)
+  have : 0 ≤ Fb*Hb*W*(ρ).real univ := (norm_nonneg _).trans this
   simp only [RF]
-  have := one invertThird; have := one (fun k => swapIn (invertThird k))
-  have := one (fun k => lastIn (swapIn (invertThird k)))
-  refine (norm_add_le _ _).trans ?_
-  refine (add_le_add_left (norm_add_le _ _) _).trans ?_
   linarith
 
 include p in
 theorem RF_lim {f : SlabWave → ℂ} (cf : Continuous f) {Gs : ℕ → Inner2 → ℂ} {G : Inner2 → ℂ}
     (cGs : ∀ n,Continuous (Gs n)) (cG : Continuous G)
     (hu : ∀ ε>0,∃ N,∀ n ≥ N,∀ x,‖Gs n x-G x‖ ≤ ε) :
-    Tendsto (fun n => RF p f (Gs n)) atTop (𝓝 (RF p f G)) := by
+    Tendsto (fun n => RF p b1 b2 f (Gs n)) atTop (𝓝 (RF p b1 b2 f G)) := by
   obtain ⟨W,hW⟩ := isCompact_univ.exists_bound_of_continuousOn (wW_cont (ν:=ν) p
     (F:=fun _ => (1:ℂ)) continuous_const).continuousOn
   obtain ⟨Fb,hFb⟩ := isCompact_univ.exists_bound_of_continuousOn cf.continuousOn
@@ -253,18 +238,18 @@ theorem RF_lim {f : SlabWave → ℂ} (cf : Continuous f) {Gs : ℕ → Inner2 �
   intro ε hε
   obtain ⟨N,hN⟩ := hu (ε/(2*c)) (by positivity)
   refine ⟨N,fun n hn => ?_⟩
-  have e : RF p f (Gs n)=RF p f G+RF p f (fun x => Gs n x-G x) := by
+  have e : RF p b1 b2 f (Gs n)=RF p b1 b2 f G+RF p b1 b2 f (fun x => Gs n x-G x) := by
     rw [← RF_add p cf cG ((cGs n).sub cG)]; congr 1; funext x; ring
   rw [dist_eq_norm,e,add_sub_cancel_left]
-  have hb := RF_bound p (fun k => hFb k trivial) (hN n hn) (fun k => hW k trivial) pF (by positivity)
+  have hb := RF_bound p (b1:=b1) (b2:=b2) (fun k => hFb k trivial) (hN n hn) (fun k => hW k trivial) pF (by positivity)
   calc _ ≤ 3*(Fb*(ε/(2*c))*W*(ρ).real univ) := hb
     _=ε/(2*c)*(c-1) := by simp only [c]; ring
     _<ε := by
         rw [div_mul_eq_mul_div,div_lt_iff₀ (by positivity)]; nlinarith
 
 /-- `|L_H|\le M L_1` for `|H|\le M`. -/
-theorem rep_bound {H : Inner2 → ℝ} {Lh L1 : SlabWave → ℝ} (cH : Continuous H) (h : IsRep p H Lh)
-    (h1 : IsRep p (fun x => (1:ℝ)*1) L1) {M : ℝ} (hM : ∀ x,|H x| ≤ M) (k : SlabWave) :
+theorem rep_bound {H : Inner2 → ℝ} {Lh L1 : SlabWave → ℝ} (cH : Continuous H) (h : IsRep p b1 b2 H Lh)
+    (h1 : IsRep p b1 b2 (fun x => (1:ℝ)*1) L1) {M : ℝ} (hM : ∀ x,|H x| ≤ M) (k : SlabWave) :
     |Lh k| ≤ M*L1 k := by
   have a := rep_add p (continuous_const.mul continuous_const) ((continuous_const).mul cH)
     (rep_smul p M h1) (rep_smul p (-1) h)
@@ -276,11 +261,11 @@ theorem rep_bound {H : Inner2 → ℝ} {Lh L1 : SlabWave → ℝ} (cH : Continuo
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 
 /-- **Closure**: uniform limits of represented weights are represented. -/
-theorem rep_closed {G : Inner2 → ℝ} (cG : Continuous G) {Gs : ℕ → Inner2 → ℝ} (cGs : ∀ n,Continuous (Gs n))
-    {Ls : ℕ → SlabWave → ℝ} (hrep : ∀ n,IsRep p (Gs n) (Ls n))
-    (hu : ∀ ε>0,∃ N,∀ n ≥ N,∀ x,|Gs n x-G x| ≤ ε) : ∃ L,IsRep p G L := by
-  have h1 := rep_prod p (g1:=fun _ => (1:ℝ)) (g2:=fun _ => (1:ℝ)) continuous_const continuous_const
-  set L1 := fun k => (LW ν (fun k => ((fun _ => (1:ℝ)) k:ℂ)) (fun k => ((fun _ => (1:ℝ)) k:ℂ)) k).re
+theorem rep_closed (hb : ¬(b1=true ∧ b2=true)) {G : Inner2 → ℝ} (cG : Continuous G) {Gs : ℕ → Inner2 → ℝ} (cGs : ∀ n,Continuous (Gs n))
+    {Ls : ℕ → SlabWave → ℝ} (hrep : ∀ n,IsRep p b1 b2 (Gs n) (Ls n))
+    (hu : ∀ ε>0,∃ N,∀ n ≥ N,∀ x,|Gs n x-G x| ≤ ε) : ∃ L,IsRep p b1 b2 G L := by
+  have h1 := rep_prod p b1 b2 hb (g1:=fun _ => (1:ℝ)) (g2:=fun _ => (1:ℝ)) continuous_const continuous_const
+  set L1 := fun k => (LS ν b1 b2 (fun k => ((fun _ => (1:ℝ)) k:ℂ)) (fun k => ((fun _ => (1:ℝ)) k:ℂ)) k).re
   obtain ⟨B,hB⟩ := isCompact_univ.exists_bound_of_continuousOn h1.1.continuousOn
   have pB : 0 ≤ B := (norm_nonneg _).trans (hB 0 trivial)
   have L1b : ∀ k,L1 k ≤ B := fun k => (le_abs_self _).trans (hB k trivial)
@@ -335,8 +320,8 @@ theorem rep_closed {G : Inner2 → ℝ} (cG : Continuous G) {Gs : ℕ → Inner2
     rw [show Fb*(ε/(2*(Fb+1)))=ε/2*(Fb/(Fb+1)) by field_simp]
     have : Fb/(Fb+1)<1 := (div_lt_one (by positivity)).mpr (by linarith)
     nlinarith
-  have t2 : Tendsto (fun n => ((3*(π:ℂ)/8)*RF p (fun k => (f k:ℂ)) (fun x => (Gs n x:ℂ))).re) atTop
-      (𝓝 (((3*(π:ℂ)/8)*RF p (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re)) := by
+  have t2 : Tendsto (fun n => ((3*(π:ℂ)/8)*RF p b1 b2 (fun k => (f k:ℂ)) (fun x => (Gs n x:ℂ))).re) atTop
+      (𝓝 (((3*(π:ℂ)/8)*RF p b1 b2 (fun k => (f k:ℂ)) (fun x => (G x:ℂ))).re)) := by
     refine Complex.continuous_re.continuousAt.tendsto.comp ((RF_lim p (Complex.continuous_ofReal.comp cf)
       (fun n => Complex.continuous_ofReal.comp (cGs n)) (Complex.continuous_ofReal.comp cG)
       (fun ε hε => ?_)).const_mul _)
@@ -386,13 +371,13 @@ theorem prodAlg_sep : prodAlg.SeparatesPoints := by
     refine ⟨G,⟨G,Submodule.subset_span ⟨g,1,fun z => by simp [G]⟩,rfl⟩,?_⟩
     simp [G,g,dist_comm]; exact h1
 
-theorem rep_span {G : C(Inner2,ℝ)} (hG : G ∈ Submodule.span ℝ prodW) : ∃ L,IsRep p G L := by
+theorem rep_span (hb : ¬(b1=true ∧ b2=true)) {G : C(Inner2,ℝ)} (hG : G ∈ Submodule.span ℝ prodW) : ∃ L,IsRep p b1 b2 G L := by
   induction hG using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨g1,g2,e⟩ := hx
-    exact ⟨_,rep_congr p (rep_prod p g1.continuous g2.continuous) (fun z => (e z).symm) (fun _ => rfl)⟩
+    exact ⟨_,rep_congr p (rep_prod p b1 b2 hb g1.continuous g2.continuous) (fun z => (e z).symm) (fun _ => rfl)⟩
   | zero =>
-    obtain ⟨L,h⟩ : ∃ L,IsRep p (fun x => (1:ℝ)*1) L := ⟨_,rep_prod p (g1:=fun _ => (1:ℝ))
+    obtain ⟨L,h⟩ : ∃ L,IsRep p b1 b2 (fun x => (1:ℝ)*1) L := ⟨_,rep_prod p b1 b2 hb (g1:=fun _ => (1:ℝ))
       (g2:=fun _ => (1:ℝ)) continuous_const continuous_const⟩
     exact ⟨_,rep_congr p (rep_smul p 0 h) (fun _ => by simp) (fun _ => rfl)⟩
   | add x y _ _ hx hy =>
@@ -403,14 +388,15 @@ theorem rep_span {G : C(Inner2,ℝ)} (hG : G ∈ Submodule.span ℝ prodW) : ∃
     exact ⟨_,rep_congr p (rep_smul p r h) (fun _ => rfl) (fun _ => rfl)⟩
 
 /-- **Every continuous weight is represented** (Stone–Weierstrass and closure). -/
-theorem rep_all (G : C(Inner2,ℝ)) : ∃ L,IsRep p G L := by
+theorem rep_all (b1 b2 : Bool) (hb : ¬(b1=true ∧ b2=true)) (G : C(Inner2,ℝ)) :
+    ∃ L,IsRep p b1 b2 G L := by
   have hs : ∀ n : ℕ,∃ g : prodAlg,∀ x,‖(g : C(Inner2,ℝ)) x-G x‖<1/((n:ℝ)+1) := fun n =>
     ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints prodAlg prodAlg_sep G
       G.continuous _ (by positivity)
   choose g hg using hs
-  have hr : ∀ n,∃ L,IsRep p ((g n : C(Inner2,ℝ)) : Inner2 → ℝ) L := fun n => rep_span p (g n).2
+  have hr : ∀ n,∃ L,IsRep p b1 b2 ((g n : C(Inner2,ℝ)) : Inner2 → ℝ) L := fun n => rep_span p hb (g n).2
   choose Ls hLs using hr
-  refine rep_closed p G.continuous (fun n => (g n : C(Inner2,ℝ)).continuous) hLs fun ε hε => ?_
+  refine rep_closed p hb G.continuous (fun n => (g n : C(Inner2,ℝ)).continuous) hLs fun ε hε => ?_
   obtain ⟨N,hN⟩ := exists_nat_one_div_lt hε
   refine ⟨N,fun n hn x => ?_⟩
   have := hg n x
@@ -420,29 +406,32 @@ theorem rep_all (G : C(Inner2,ℝ)) : ∃ L,IsRep p G L := by
   linarith
 
 /-- The representation of a continuous weight. -/
-def Lrep (G : C(Inner2,ℝ)) : SlabWave → ℝ := Classical.choose (rep_all p G)
+def Lrep (b1 b2 : Bool) (hb : ¬(b1=true ∧ b2=true)) (G : C(Inner2,ℝ)) : SlabWave → ℝ :=
+  Classical.choose (rep_all p b1 b2 hb G)
 
-theorem Lrep_spec (G : C(Inner2,ℝ)) : IsRep p G (Lrep p G) := Classical.choose_spec (rep_all p G)
+theorem Lrep_spec (b1 b2 : Bool) (hb : ¬(b1=true ∧ b2=true)) (G : C(Inner2,ℝ)) :
+    IsRep p b1 b2 G (Lrep p b1 b2 hb G) := Classical.choose_spec (rep_all p b1 b2 hb G)
 
 /-- The positive functional `G ↦ L_G(k)` on the fibre. -/
-def fibreFunctional (k : SlabWave) : C_c(Inner2,ℝ) →ₚ[ℝ] ℝ :=
+def fibreFunctional (b1 b2 : Bool) (hb : ¬(b1=true ∧ b2=true)) (k : SlabWave) : C_c(Inner2,ℝ) →ₚ[ℝ] ℝ :=
   PositiveLinearMap.mk₀
-    { toFun := fun f => Lrep p f.toContinuousMap k
+    { toFun := fun f => Lrep p b1 b2 hb f.toContinuousMap k
       map_add' := fun f g => by
-        have := rep_unique p (Lrep_spec p (f+g).toContinuousMap)
-          (rep_add p f.continuous g.continuous (Lrep_spec p f.toContinuousMap) (Lrep_spec p g.toContinuousMap))
+        have := rep_unique p (Lrep_spec p b1 b2 hb (f+g).toContinuousMap)
+          (rep_add p f.continuous g.continuous (Lrep_spec p b1 b2 hb f.toContinuousMap) (Lrep_spec p b1 b2 hb g.toContinuousMap))
         exact congrFun this k
       map_smul' := fun c f => by
-        have := rep_unique p (Lrep_spec p (c•f).toContinuousMap) (rep_smul p c (Lrep_spec p f.toContinuousMap))
+        have := rep_unique p (Lrep_spec p b1 b2 hb (c•f).toContinuousMap) (rep_smul p c (Lrep_spec p b1 b2 hb f.toContinuousMap))
         exact congrFun this k }
-    fun f hf => rep_nonneg p (Lrep_spec p f.toContinuousMap) (fun x => hf x) k
+    fun f hf => rep_nonneg p (Lrep_spec p b1 b2 hb f.toContinuousMap) (fun x => hf x) k
 
 /-- **The fibre measure** `μ_k`: `∫G\,dμ_k=L_G(k)` for every continuous weight. -/
-def fibreMeasure (k : SlabWave) : Measure Inner2 := RealRMK.rieszMeasure (fibreFunctional p k)
+def fibreMeasure (b1 b2 : Bool) (hb : ¬(b1=true ∧ b2=true)) (k : SlabWave) : Measure Inner2 :=
+  RealRMK.rieszMeasure (fibreFunctional p b1 b2 hb k)
 
-theorem fibre_integral (k : SlabWave) (G : C(Inner2,ℝ)) :
-    ∫ x,G x ∂(fibreMeasure p k)=Lrep p G k := by
-  have := RealRMK.integral_rieszMeasure (fibreFunctional p k) (CompactlySupportedContinuousMap.continuousMapEquiv G)
+theorem fibre_integral (b1 b2 : Bool) (hb : ¬(b1=true ∧ b2=true)) (k : SlabWave) (G : C(Inner2,ℝ)) :
+    ∫ x,G x ∂(fibreMeasure p b1 b2 hb k)=Lrep p b1 b2 hb G k := by
+  have := RealRMK.integral_rieszMeasure (fibreFunctional p b1 b2 hb k) (CompactlySupportedContinuousMap.continuousMapEquiv G)
   exact this
 
 end

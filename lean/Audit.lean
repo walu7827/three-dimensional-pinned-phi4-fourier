@@ -11715,3 +11715,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.access_pos
 #print axioms SlabHeat3D.EulerSum.retKernel_access
 #print axioms SlabHeat3D.EulerSum.dir_strict_slab
+#print axioms SlabHeat3D.EulerSum.LS_test
+#print axioms SlabHeat3D.EulerSum.retKernel_mass

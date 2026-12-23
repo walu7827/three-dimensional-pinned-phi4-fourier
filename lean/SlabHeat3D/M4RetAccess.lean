@@ -8,8 +8,10 @@ directional.tex, proof of le:dir-access: "Choose `p` … with `∇Ω(p)≠∇Ω(
 nonzero. Near this point the resonant set is a regular sheet on which at least one new leg has
 weight bounded below … A local smooth positive cutoff projected to the input wave number has a
 continuous density that is positive at the point; continuity of the representative and compactness
-conclude." This is the chart argument of `local_loss208` with the weight inserted: at the exchange
-point `(k,b,k)` the representation of a nonnegative weight `G` with `G(b,-k)>0` is positive.
+conclude." This is the chart argument of `local_loss208` with the weight inserted, on the pattern
+`T_P=` `invertThird` (legs `(p,k,p)` in the reading `σ_ik_i`, signs `(-s,s,s)` as in the paper): at the
+exchange point `(k,b,k)` the representation of a nonnegative weight `G` with `G(b,-k)>0` is
+positive.
 -/
 
 namespace SlabHeat3D.EulerSum
@@ -36,19 +38,11 @@ theorem wW_align (F : FreeWaves → ℂ) (k : FreeWaves) :
   push_cast
   field_simp
 
-/-- `∫gL\ge\frac13∫g(k_0)G(k_1,-k_2)\,\mathrm{density}\,dρ` for `g,G≥0`. -/
-theorem rep_ge (h : IsRep p G L) (cG : Continuous G) (hG : ∀ x,0 ≤ G x) {g : SlabWave → ℝ}
+/-- `∫g(k_0)G(k_1,-k_2)\,\mathrm{density}\,dρ\le3∫gL` for `g,G≥0` on the first pattern. -/
+theorem rep_ge (h : IsRep p true false G L) (cG : Continuous G) (hG : ∀ x,0 ≤ G x) {g : SlabWave → ℝ}
     (cg : Continuous g) (hg : ∀ x,0 ≤ g x) :
     (∫ k,g k.1*G (k.2.1,-k.2.2)*density208 ν k ∂ρ) ≤ 3*∫ k,g k*L k ∂waveLaw := by
   rw [h.2 g cg]
-  have hpos : ∀ T : FreeWaves → FreeWaves,0 ≤ (∫ k,wW ν (fun k => (g k.1:ℂ)*(G (k.2.1,k.2.2):ℂ)) (T k) ∂ρ).re := by
-    intro T
-    have e : (fun k : FreeWaves => (g k.1:ℂ)*(G (k.2.1,k.2.2):ℂ))=fun k => ((g k.1*G (k.2.1,k.2.2) : ℝ):ℂ) :=
-      funext fun k => by push_cast; ring
-    simp only [e,wW_real]
-    rw [integral_complex_ofReal,Complex.ofReal_re]
-    exact integral_nonneg fun k => by
-      have := hg (T k).1; have := hG ((T k).2.1,(T k).2.2); positivity
   have e1 : (∫ k,wW ν (fun k => (g k.1:ℂ)*(G (k.2.1,k.2.2):ℂ)) (invertThird k) ∂ρ).re=
       8/(9*π)*∫ k,g k.1*G (k.2.1,-k.2.2)*density208 ν k ∂ρ := by
     simp only [wW_align]
@@ -57,20 +51,21 @@ theorem rep_ge (h : IsRep p G L) (cG : Continuous G) (hG : ∀ x,0 ≤ G x) {g :
       simp only [invertThird]; push_cast; ring
     simp only [e2]
     rw [integral_complex_ofReal,Complex.ofReal_re,integral_const_mul]
-  have : ((3*(π:ℂ)/8)*RF p (fun k => (g k:ℂ)) (fun x => (G x:ℂ))).re=
-      3*π/8*((RF p (fun k => (g k:ℂ)) (fun x => (G x:ℂ))).re) := by
+  have : ((3*(π:ℂ)/8)*RF p true false (fun k => (g k:ℂ)) (fun x => (G x:ℂ))).re=
+      3*π/8*((RF p true false (fun k => (g k:ℂ)) (fun x => (G x:ℂ))).re) := by
     rw [show (3*(π:ℂ)/8)=((3*π/8:ℝ):ℂ) by push_cast; ring,Complex.re_ofReal_mul]
   rw [this]
-  simp only [RF,Complex.add_re,e1]
-  have := hpos (fun k => swapIn (invertThird k)); have := hpos (fun k => lastIn (swapIn (invertThird k)))
+  have r : RF p true false (fun k => (g k:ℂ)) (fun x => (G x:ℂ))=
+      ∫ k,wW ν (fun k => (g k.1:ℂ)*(G (k.2.1,k.2.2):ℂ)) (invertThird k) ∂ρ := rfl
+  rw [r,e1]
   have hπ := Real.pi_pos
   set I := ∫ k,g k.1*G (k.2.1,-k.2.2)*density208 ν k ∂ρ
   have key : 3*(3*π/8*(8/(9*π)*I))=I := by field_simp; ring
-  nlinarith
+  linarith
 
 /-- **Pointwise positivity at a regular resonant point** (the chart argument of `local_loss208`
 with the weight `G` inserted). -/
-theorem rep_pos (h : IsRep p G L) (cG : Continuous G) (hG : ∀ x,0 ≤ G x) {k : FreeWaves}
+theorem rep_pos (h : IsRep p true false G L) (cG : Continuous G) (hG : ∀ x,0 ≤ G x) {k : FreeWaves}
     (q : collisionPhase ν k=0) (r : fderiv ℝ (collisionChart ν k) 0 (0,0,(1,0,0))≠0)
     (hk : 0<G (k.2.1,-k.2.2)) : 0<L k.1 := by
   have L0 : ∀ x,0 ≤ L x := rep_nonneg p h hG
@@ -187,7 +182,7 @@ include p in
 representation of `ψ̃(k_1)+ψ̃(k_2)` is positive at every outer wave. -/
 theorem access_pos {ψ : ℝ → ℝ} (cψ : Continuous ψ) (hψ0 : ∀ u,0 ≤ ψ u) {b0 : SlabWave}
     (hb0 : 0<ψ (nvel ν b0)) {L : SlabWave → ℝ}
-    (h : IsRep p (fun x => accW ν ψ x.1+accW ν ψ x.2) L) (a : SlabWave) : 0<L a := by
+    (h : IsRep p true false (fun x => accW ν ψ x.1+accW ν ψ x.2) L) (a : SlabWave) : 0<L a := by
   have cA : Continuous (accW ν ψ) := (cψ.comp (nvel_cont p)).add (cψ.comp (nvel_cont p).neg)
   have A0 : ∀ y,0 ≤ accW ν ψ y := fun y => add_nonneg (hψ0 _) (hψ0 _)
   have cG : Continuous fun x : Inner2 => accW ν ψ x.1+accW ν ψ x.2 :=

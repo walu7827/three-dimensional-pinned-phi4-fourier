@@ -641,6 +641,7 @@ import SlabHeat3D.M4DirStrict
 import SlabHeat3D.M4DirStrictWeight
 import SlabHeat3D.M4DirKernel
 import SlabHeat3D.M4RetTime
+import SlabHeat3D.M4RetSign
 import SlabHeat3D.M4RetFibre
 import SlabHeat3D.M4RetAccess
 import SlabHeat3D.M4DirSlabStrict
