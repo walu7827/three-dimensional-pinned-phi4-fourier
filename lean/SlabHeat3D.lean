@@ -594,3 +594,7 @@ import SlabHeat3D.M4TwoInd
 import SlabHeat3D.M4Read32
 import SlabHeat3D.M4BrkInt
 import SlabHeat3D.M4OldDesc
+import SlabHeat3D.M4OneOld
+import SlabHeat3D.M4PosLocal
+import SlabHeat3D.M4OffMap
+import SlabHeat3D.M4OneOldDesc

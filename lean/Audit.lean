@@ -11614,3 +11614,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.Tensor.read3_le_two
 #print axioms SlabHeat3D.brk_sq_int
 #print axioms SlabHeat3D.rc_old_two
+#print axioms SlabHeat3D.norm_qReadM_newOld
+#print axioms SlabHeat3D.FiniteMin.offset_minkowski
+#print axioms SlabHeat3D.newOld_read
+#print axioms SlabHeat3D.posflow_local
+#print axioms SlabHeat3D.offset_cut
+#print axioms SlabHeat3D.newOld_two
+#print axioms SlabHeat3D.newOld_desc
