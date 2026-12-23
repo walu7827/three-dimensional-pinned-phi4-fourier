@@ -608,3 +608,4 @@ import SlabHeat3D.M4RiseScaled
 import SlabHeat3D.M4LamLower
 import SlabHeat3D.M4RiseSharp
 import SlabHeat3D.M4SrcWork
+import SlabHeat3D.M4GrSumSlab

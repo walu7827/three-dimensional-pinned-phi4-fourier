@@ -11643,3 +11643,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ins_form
 #print axioms SlabHeat3D.new_desc_slab
 #print axioms SlabHeat3D.src_work
+#print axioms SlabHeat3D.gr_sum_slab
