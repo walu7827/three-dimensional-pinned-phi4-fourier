@@ -11740,3 +11740,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.realMat_form
 #print axioms SlabHeat3D.mid_comm_first
 #print axioms SlabHeat3D.mid_comm_range
+#print axioms SlabHeat3D.perReal_eig
