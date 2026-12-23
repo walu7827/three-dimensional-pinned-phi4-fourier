@@ -11429,3 +11429,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.grP_per_compare
 #print axioms SlabHeat3D.grPper_DT
 #print axioms SlabHeat3D.gr_shift_second
+#print axioms SlabHeat3D.dT_uniform
+#print axioms SlabHeat3D.DT_norm

@@ -490,18 +490,19 @@ theorem sum_sq_bound {α : Type*} [Fintype α] (u v w : α → ℝ) {A b : ℝ} 
   nlinarith [Real.sqrt_nonneg (∑ x,u x^2),Real.sqrt_nonneg (∑ x,v x^2)]
 
 /-- **le:gr-shift, periodic part**: for a family with the conclusions of le:gr-fourier,
-`‖𝒫_j^{per}Z-(D_T)_{[j]}Z‖≤j(B_T+T^{-2})H‖𝖩_jZ‖+jT^{-2}‖Z‖`. -/
+`‖𝒫_j^{per}Z-(D_T)_{[j]}Z‖≤j(B+T^{-2})H‖𝖩_jZ‖+jT^{-2}‖Z‖` for any bound `B` of `d^T`. -/
 theorem grPper_DT {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
     (happ : ∀ (s : Bool) (k : SlabWave),‖dT ν T k s-∑ i,(a i:ℂ)*Complex.exp (Complex.I*(τ i*(waveSign s*om ν k)))*
       (fourier (z i).1 k.2.1*fourier (z i).2 k.2.2)‖ ≤ T^(-2:ℝ))
     (hρ1 : ∃ ρ : ι ≃ ι,∀ i,a (ρ i)=a i ∧ τ (ρ i)=τ i ∧ z (ρ i)=(-(z i).1,(z i).2))
     (hρ2 : ∃ ρ : ι ≃ ι,∀ i,a (ρ i)=a i ∧ τ (ρ i)=τ i ∧ z (ρ i)=((z i).1,-(z i).2))
+    {Bd : ℝ} (hBd : ∀ k s,‖dT ν T k s‖ ≤ Bd)
     {H : ℝ} (hH : 0 ≤ H) {j : ℕ} (Z : Ten J j) :
     ‖grPper (n:=n) (M:=M) ν H a τ z j Z-cSum (DT (n:=n) (M:=M) ν T) Z‖ ≤
-      j*(dB ν T+T^(-2:ℝ))*H*‖cSum (perGen ν n M) Z‖+j*T^(-2:ℝ)*‖Z‖ := by
+      j*(Bd+T^(-2:ℝ))*H*‖cSum (perGen ν n M) Z‖+j*T^(-2:ℝ)*‖Z‖ := by
   set ε := T^(-2:ℝ)
   have hε : 0 ≤ ε := by positivity
-  have hB := dB_nonneg hν hT
+  have hB : 0 ≤ Bd := (norm_nonneg _).trans (hBd (0,0,0) true)
   set c := fun α : Fin j → SlabGrid n M × Bool => tcoef pe Z α
   set G := fun α : Fin j → SlabGrid n M × Bool => ∑ i,gsym ν a τ z (α i)
   set D := fun α : Fin j → SlabGrid n M × Bool => ∑ i,dsym (n:=n) (M:=M) ν T (α i)
@@ -510,11 +511,11 @@ theorem grPper_DT {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {ι : Type*} 
     intro α
     rw [tcoef_sub,tcoef_grPper hν,tcoef_DT hν]; ring
   have gd := fun β => gsym_approx (n:=n) (M:=M) T a τ z happ hρ1 hρ2 β
-  have hG : ∀ α,‖G α‖ ≤ j*(dB ν T+ε) := by
+  have hG : ∀ α,‖G α‖ ≤ j*(Bd+ε) := by
     intro α
     refine (norm_sum_le _ _).trans ?_
-    have : ∀ i,‖gsym ν a τ z (α i)‖ ≤ dB ν T+ε := fun i => by
-      have h1 := dT_bound hν hT (gwv (α i).1) (α i).2
+    have : ∀ i,‖gsym ν a τ z (α i)‖ ≤ Bd+ε := fun i => by
+      have h1 := hBd (gwv (α i).1) (α i).2
       have h2 := norm_sub_norm_le (gsym ν a τ z (α i)) (dsym (n:=n) (M:=M) ν T (α i))
       have h3 := gd (α i)
       unfold dsym at h2 h3; linarith
@@ -526,7 +527,7 @@ theorem grPper_DT {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {ι : Type*} 
     refine (norm_sum_le _ _).trans ((sum_le_sum fun i _ => gd (α i)).trans (le_of_eq ?_))
     rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
   have hm : ∀ α,‖Complex.exp (Complex.I*tLam ν α*H)*G α-D α‖ ≤
-      j*(dB ν T+ε)*H*abs (tLam ν α)+j*ε := by
+      j*(Bd+ε)*H*abs (tLam ν α)+j*ε := by
     intro α
     have e : Complex.exp (Complex.I*tLam ν α*H)*G α-D α=
         (Complex.exp (Complex.I*((tLam ν α*H:ℝ):ℂ))-1)*G α+(G α-D α) := by push_cast; ring_nf
@@ -545,7 +546,7 @@ theorem grPper_DT {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {ι : Type*} 
   simp only [Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs] at pJ
   have key := sum_sq_bound (fun α => abs (tLam (n:=n) (M:=M) ν α)*‖c α‖) (fun α => ‖c α‖)
     (fun α => ‖Complex.exp (Complex.I*tLam ν α*H)*G α-D α‖*‖c α‖)
-    (A:=j*(dB ν T+ε)*H) (b:=j*ε) (by positivity) (by positivity) (fun α => by positivity)
+    (A:=j*(Bd+ε)*H) (b:=j*ε) (by positivity) (by positivity) (fun α => by positivity)
     (fun α => norm_nonneg _) (fun α => by positivity) (fun α => by
       have := mul_le_mul_of_nonneg_right (hm α) (norm_nonneg (c α))
       nlinarith [norm_nonneg (c α)])
@@ -555,7 +556,7 @@ theorem grPper_DT {ν : ℝ} (hν : 0<ν) {T : ℝ} (hT : 0 ≤ T) {ι : Type*} 
     exact Real.sqrt_sq (norm_nonneg _)
   have s2 : Real.sqrt (∑ α,‖c α‖^2)=‖Z‖ := by rw [← pZ]; exact Real.sqrt_sq (norm_nonneg _)
   rw [s1,s2] at key
-  have : ‖X‖^2 ≤ (j*(dB ν T+ε)*H*‖cSum (perGen ν n M) Z‖+j*ε*‖Z‖)^2 := by
+  have : ‖X‖^2 ≤ (j*(Bd+ε)*H*‖cSum (perGen ν n M) Z‖+j*ε*‖Z‖)^2 := by
     rw [pX]; refine le_trans (le_of_eq (sum_congr rfl fun α _ => by ring)) key
   exact le_of_pow_le_pow_left₀ two_ne_zero (by positivity) this
 
@@ -570,20 +571,86 @@ theorem gr_shift_second {ν : ℝ} (hν : 0<ν) :
         (fourier (z i).1 k.2.1*fourier (z i).2 k.2.2)‖ ≤ T^(-2:ℝ)) →
       (∃ ρ : ι ≃ ι,∀ i,a (ρ i)=a i ∧ τ (ρ i)=τ i ∧ z (ρ i)=(-(z i).1,(z i).2)) →
       (∃ ρ : ι ≃ ι,∀ i,a (ρ i)=a i ∧ τ (ρ i)=τ i ∧ z (ρ i)=((z i).1,-(z i).2)) →
-      ∀ {H : ℝ},0 ≤ H → (∀ i,|τ i| ≤ H) →
+      ∀ {Bd : ℝ},(∀ k s,‖dT ν T k s‖ ≤ Bd) → ∀ {H : ℝ},0 ≤ H → (∀ i,|τ i| ≤ H) →
       ∀ (R j : ℕ) (Z : Ten (SlabCoord (Site n M)) j) {m : ℝ},(∀ k l,‖legOp (layerP (M:=M) l) k Z‖ ≤ m) →
       ‖grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z j Z-cSum (DT (n:=n) (M:=M) ν T) Z‖ ≤
         j*(∑ i,|a i|)*(j*((rootShiftC ν ε+Q*Real.exp (2*H*κ)*Real.exp (-τ₀*R))*(2*H)*‖Z‖+2*(2*R+2)*m))+
-          (j*(dB ν T+T^(-2:ℝ))*H*‖cSum (perGen ν n M) Z‖+j*T^(-2:ℝ)*‖Z‖) := by
+          (j*(Bd+T^(-2:ℝ))*H*‖cSum (perGen ν n M) Z‖+j*T^(-2:ℝ)*‖Z‖) := by
   obtain ⟨κ,τ₀,Q,hκ,hτ₀,hQ,hc⟩ := grP_per_compare hν
   refine ⟨κ,τ₀,Q,hκ,hτ₀,hQ,?_⟩
-  intro n M _ ε hε hs T hT ι _ a τ z happ hρ1 hρ2 H hH hτ R j Z m hm
+  intro n M _ ε hε hs T hT ι _ a τ z happ hρ1 hρ2 Bd hBd H hH hτ R j Z m hm
   have h1 := hc n M hε hs a τ z hH hτ R j Z hm
-  have h2 := grPper_DT (n:=n) (M:=M) hν hT a τ z happ hρ1 hρ2 hH Z
+  have h2 := grPper_DT (n:=n) (M:=M) hν hT a τ z happ hρ1 hρ2 hBd hH Z
   have := norm_sub_le_norm_sub_add_norm_sub
     (grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z j Z) (grPper (n:=n) (M:=M) ν H a τ z j Z)
     (cSum (DT (n:=n) (M:=M) ν T) Z)
   linarith
+
+/-! ### `d^T` is bounded uniformly in `T`, and so is `D_T` -/
+
+/-- **`d_s^T` is bounded uniformly in `T`** (growing.tex: "It is bounded uniformly in `T`"):
+`|h_t|≤C(1+t)^{-7/6}` is integrable. -/
+theorem dT_uniform {ν : ℝ} (hν : 0<ν) : ∃ Bd : ℝ,0 ≤ Bd ∧ ∀ T : ℝ,0 ≤ T → ∀ k s,‖dT ν T k s‖ ≤ Bd := by
+  obtain ⟨D,hD,hd⟩ := h_decay205 hν
+  refine ⟨3*(1/ν^2)^3/ν+3*(6*D),by positivity,fun T hT k s => ?_⟩
+  unfold dT
+  have a := omega_ge hν k
+  have a0 : 0<om ν k := hν.trans_le a
+  have hs : ‖(waveSign s:ℂ)‖=1 := by cases s <;> simp [waveSign]
+  refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
+  · rw [norm_div,norm_mul,norm_mul,norm_mul,hs,Complex.norm_I,norm_neg,Complex.norm_real,Real.norm_eq_abs,
+      abs_of_pos a0]
+    have hb := h_bound hν 0 k
+    have : ‖(3:ℂ)‖=3 := by simp
+    rw [this,div_le_div_iff₀ a0 hν]
+    have : ‖h205 ν 0 k‖*ν ≤ (1/ν^2)^3*om ν k := by
+      calc ‖h205 ν 0 k‖*ν ≤ (1/ν^2)^3*ν := mul_le_mul_of_nonneg_right hb hν.le
+        _ ≤ _ := mul_le_mul_of_nonneg_left a (by positivity)
+    nlinarith
+  · rw [norm_mul]
+    have : ‖(3:ℂ)‖=3 := by simp
+    rw [this]
+    refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+    have hpt : ∀ᵐ t,t ∈ Set.Ioc 0 T → ‖h205 ν t k*Complex.exp (lineRate (om ν k) s*t)‖ ≤ D*(1+t)^(-(7:ℝ)/6) := by
+      refine Filter.Eventually.of_forall fun t ht => ?_
+      have hu : ‖Complex.exp (lineRate (om ν k) s*t)‖=1 := by
+        have : lineRate (om ν k) s*t=Complex.I*((-(waveSign s*om ν k*t) : ℝ):ℂ) := by unfold lineRate; push_cast; ring
+        rw [this,Complex.norm_exp_I_mul_ofReal]
+      rw [norm_mul,hu,mul_one]; exact hd t ht.1.le k
+    have ci : IntervalIntegrable (fun t : ℝ => D*(1+t)^(-(7:ℝ)/6)) MeasureTheory.volume 0 T := by
+      refine ContinuousOn.intervalIntegrable ?_
+      refine continuousOn_const.mul (ContinuousOn.rpow_const (continuousOn_const.add continuousOn_id) fun x hx => ?_)
+      left
+      rw [Set.uIcc_of_le hT] at hx
+      have := hx.1; show (1:ℝ)+x≠0; linarith
+    refine (intervalIntegral.norm_integral_le_of_norm_le hT hpt ci).trans ?_
+    rw [intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_comp_add_left (fun x : ℝ => x^(-(7:ℝ)/6)) 1,add_zero,
+      integral_rpow (Or.inr ⟨by norm_num,by rw [Set.uIcc_of_le (by linarith)]; simp⟩)]
+    have q0 : 0 ≤ (1+T)^(-(7:ℝ)/6+1) := Real.rpow_nonneg (by linarith) _
+    rw [Real.one_rpow]
+    have : ((1+T)^(-(7:ℝ)/6+1)-1)/(-(7:ℝ)/6+1)=6*(1-(1+T)^(-(7:ℝ)/6+1)) := by
+      rw [show -(7:ℝ)/6+1=-(1/6) by norm_num]; field_simp; ring
+    rw [this]
+    nlinarith
+
+/-- **`D_T` is bounded**: `‖(D_T)_{[j]}Z‖≤jB‖Z‖`. -/
+theorem DT_norm {ν : ℝ} (hν : 0<ν) {T Bd : ℝ} (hBd : ∀ k s,‖dT ν T k s‖ ≤ Bd) {j : ℕ} (Z : Ten J j) :
+    ‖cSum (DT (n:=n) (M:=M) ν T) Z‖ ≤ j*Bd*‖Z‖ := by
+  have hB : 0 ≤ Bd := (norm_nonneg _).trans (hBd (0,0,0) true)
+  have p1 := tparseval pe_orth pe_compl (cSum (DT (n:=n) (M:=M) ν T) Z)
+  have p2 := tparseval pe_orth pe_compl Z
+  simp only [tcoef_DT hν,norm_mul] at p1
+  have hD : ∀ α : Fin j → SlabGrid n M × Bool,‖∑ i,dsym (n:=n) (M:=M) ν T (α i)‖ ≤ j*Bd := by
+    intro α
+    refine (norm_sum_le _ _).trans ((sum_le_sum fun i _ => hBd (gwv (α i).1) (α i).2).trans (le_of_eq ?_))
+    rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have : ‖cSum (DT (n:=n) (M:=M) ν T) Z‖^2 ≤ (j*Bd*‖Z‖)^2 := by
+    rw [p1,mul_pow,p2,mul_sum]
+    refine sum_le_sum fun α _ => ?_
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (hD α) 2) (sq_nonneg _)
+  exact le_of_pow_le_pow_left₀ two_ne_zero (by positivity) this
 
 end
 
