@@ -11492,3 +11492,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.faceP_leg
 #print axioms SlabHeat3D.drift_P
 #print axioms SlabHeat3D.Kq_leg
+#print axioms SlabHeat3D.gr_loc_second

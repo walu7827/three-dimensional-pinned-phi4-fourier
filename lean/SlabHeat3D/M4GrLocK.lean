@@ -175,6 +175,128 @@ theorem Kq_leg {ν : ℝ} (hν : 0<ν) :
   have q2 : 0 ≤ 2*(Lf*(2*Nt)*Qp)*Nt*‖W‖ := by positivity
   nlinarith [mul_le_mul_of_nonneg_left e1 q1,mul_le_mul_of_nonneg_left e2 q2]
 
+/-! ### Diagonal multipliers in norm -/
+
+theorem multM_sub (σ τ : SlabGrid n M × Bool → ℂ) : multM (n:=n) (M:=M) (σ-τ)=multM σ-multM τ := by
+  ext x y; simp only [multM,sub_apply,Pi.sub_apply,sub_mul,sum_sub_distrib,Complex.sub_re]
+
+theorem mult_cSum_norm {σ : SlabGrid n M × Bool → ℂ} (hσ : ∀ β,σ (flipB β)=conj (σ β)) {s : ℝ} (hs0 : 0 ≤ s)
+    (hs : ∀ β,‖σ β‖ ≤ s) {j : ℕ} (Z : Ten J j) : ‖cSum (multM σ) Z‖ ≤ j*s*‖Z‖ := by
+  have h2 : ‖cSum (multM σ) Z‖^2 ≤ (j*s*‖Z‖)^2 := by
+    rw [mul_pow,tparseval pe_orth pe_compl Z,tparseval pe_orth pe_compl,mul_sum]
+    refine sum_le_sum fun α _ => ?_
+    rw [tcoef_mult hσ,norm_mul,mul_pow]
+    gcongr
+    refine (norm_sum_le _ _).trans ?_
+    refine (sum_le_sum fun i _ => hs (α i)).trans (le_of_eq ?_)
+    simp
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h2
+
+/-! ### The open-slab cut -/
+
+/-- `B_loc=6K_q-T_ret`, both cut at `T` (growing.tex le:gr-loc). -/
+def Bloc (U : Matrix I I ℝ) (T : ℝ) : Matrix J J ℝ :=
+  (6:ℝ) • kernel197 U 0 false-(6:ℝ) • ∫ t in Icc (0:ℝ) T,returnMatrix203 U t
+
+theorem cut_Bloc {ν : ℝ} (hν : 0<ν) (U : Matrix I I ℝ) (T : ℝ) :
+    periodicCut205 (n:=n) (M:=M) ν T-Bloc U T=
+      (6:ℝ) • (∫ t in Icc (0:ℝ) T,(returnMatrix203 U t-periodicReturn205 (n:=n) (M:=M) ν t))-
+        (6:ℝ) • (kernel197 U 0 false-periodicKernel205 (n:=n) (M:=M) ν 0 false) := by
+  rw [integral_sub (return_cont203 U).integrableOn_Icc (periodic_cont205 hν).integrableOn_Icc]
+  unfold periodicCut205 Bloc
+  simp only [smul_sub]
+  abel
+
+theorem cSum_add3 (X Y W : Matrix J J ℝ) {j : ℕ} (Z : Ten J j) :
+    cSum (X-Y+W) Z=cSum X Z-cSum Y Z+cSum W Z := by
+  simp only [cSum,ContinuousLinearMap.sum_apply,legOp_add,legOp_sub',ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.sub_apply,sum_add_distrib,sum_sub_distrib]
+
+theorem cSum_leg_le (X : Matrix J J ℝ) {j : ℕ} (Z : Ten J j) : ‖cSum X Z‖ ≤ ∑ i,‖legOp X i Z‖ := by
+  simp only [cSum,ContinuousLinearMap.sum_apply]; exact norm_sum_le _ _
+
+/-- **le:gr-loc, second line (the cut part)**: in a weak pairing `φ` (`φ=⟨x,O_j·⟩`), with the
+gr-weak input `|φ(𝖢_jY)|≤δ‖Y‖`, the open-slab cut `B_loc` and `D_T` differ by the polarization
+diagonal error, the commutator part paid through `𝖢_j` (`comm_pair`, `drift_P`), and the
+open/torus comparison (`Kq_leg`, `ret_int`). Together with `gr_shift_second`
+(`𝒫_j` against `D_T`) this is the second line. -/
+theorem gr_loc_second {ν : ℝ} (hν : 0<ν) :
+    ∃ A1 A2 Qk ck K c' Q' CH κ τ cE cF : ℝ,0 ≤ A1 ∧ 0 ≤ A2 ∧ 0 ≤ Qk ∧ 0<ck ∧ 0 ≤ K ∧ 0<c' ∧ 0 ≤ Q' ∧
+      0 ≤ CH ∧ 0 ≤ κ ∧ 0<τ ∧ 0 ≤ cE ∧ 0 ≤ cF ∧
+      ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4) {T : ℝ},0 ≤ T → ∀ {N : ℕ},2*N<n+1 → 2*N<M →
+      ∀ (R : ℕ) {j : ℕ} (Z : Ten (SlabCoord (Site n M)) j) {m : ℝ},(∀ i l,‖legOp (layerP (M:=M) l) i Z‖ ≤ m) →
+      ∀ (φ : Ten (SlabCoord (Site n M)) j →L[ℝ] ℝ) {cφ δ : ℝ},(∀ W,|φ W| ≤ cφ*‖W‖) →
+      (∀ Y,|φ (cSum (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ Y)| ≤ δ*‖Y‖) →
+      0 ≤ δ → 0 ≤ cφ →
+      let U := hartreeEnergyRoot n M hν zero_le_one hε hs
+      let G := (3/ν+3*T)*((1/ν^2)^3+cubeErr ν T N)/(2*ν)
+      let a := 1/ν
+      |φ (cSum (DT (n:=n) (M:=M) ν T) Z-cSum (Bloc U T) Z)| ≤
+        cφ*(j*((3/ν+3*T)*cubeErr ν T N)*‖Z‖)+
+        (j*(δ*(G*‖Z‖))+cφ*(j*(G*‖cSum (perGen ν n M) Z-cSum (energyDriftMatrix U)ᵀ Z‖+
+            G*(cE*Real.exp (-τ*R)*‖Z‖+(2*R+2)*(cF*m)+rootShiftC ν ε*‖Z‖)+
+            (cE*(CH*(1+T)*Real.exp (4*T*κ))*Real.exp (-τ*R)*‖Z‖+(2*R+2)*(cF*(G*m))+rootShiftC ν ε*(G*‖Z‖))))+
+          j*(cφ*(G*‖cSum (perGen ν n M) Z‖)))+
+        cφ*(j*(6*(T*(((6*a^7+4*a^6)*rootShiftC ν ε*(1+T)+Q'*Real.exp (T*K)*(1+T)*Real.exp (-c'*R))*‖Z‖+
+            2*a^6*((2*R+2)*m)))+6*((A1*rootShiftC ν ε+Qk*Real.exp (-ck*R))*‖Z‖+A2*((2*R+2)*m)))) := by
+  obtain ⟨A1,A2,Qk,ck,hA1,hA2,hQk,hck,hKq⟩ := Kq_leg hν
+  obtain ⟨K,c',Q',hK,hc',hQ',hri⟩ := ret_int hν
+  obtain ⟨CH,κ,μH,hCH,hκ,hμH,hHl⟩ := Hm_loc hν
+  obtain ⟨τ,cE,cF,hτ,hcE,hcF,hdr⟩ := drift_P hν hμH
+  refine ⟨A1,A2,Qk,ck,K,c',Q',CH,κ,τ,cE,cF,hA1,hA2,hQk,hck,hK,hc',hQ',hCH,hκ,hτ,hcE,hcF,?_⟩
+  intro n M _ ε hε hs T hT N hn hM R j Z m hm φ cφ δ hφ hw hδ hc U G a
+  set A := perGen ν n M
+  set H := Hm (n:=n) (M:=M) ν T
+  set Cm := (energyDriftMatrix U)ᵀ
+  have hG : 0 ≤ G := by simp only [G,cubeErr]; positivity
+  have hrC : 0 ≤ rootShiftC ν ε := by unfold rootShiftC; positivity
+  have hnear : ∀ i,∑ l ∈ nearSet (n:=n) R,‖legOp (layerP (M:=M) l) i Z‖ ≤ (2*R+2)*m := by
+    intro i
+    have hm0 : 0 ≤ m := (norm_nonneg _).trans (hm i 0)
+    refine (sum_le_sum fun l _ => hm i l).trans ?_
+    rw [sum_const,nsmul_eq_mul]
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast nearSet_card R) hm0
+  -- the decomposition
+  have eD : DT (n:=n) (M:=M) ν T-Bloc U T=multM (dsym ν T-dc ν T)-(A*H-H*A)+(periodicCut205 ν T-Bloc U T) := by
+    rw [multM_sub,← DT_eq]
+    have := cut_decomp (n:=n) (M:=M) hν T
+    rw [sub_eq_iff_eq_add] at *
+    rw [this]; abel
+  rw [cSum_sub,eD,cSum_add3,map_add,map_sub]
+  refine (abs_add_le _ _).trans (add_le_add ((abs_sub _ _).trans (add_le_add ?_ ?_)) ?_)
+  · -- the polarization diagonal
+    refine (hφ _).trans (mul_le_mul_of_nonneg_left (mult_cSum_norm ?_ (by simp only [cubeErr]; positivity) ?_ Z) hc)
+    · intro β; rw [Pi.sub_apply,Pi.sub_apply,dsym_flip hν,dc_flip hν,map_sub]
+    · intro β
+      rw [Pi.sub_apply,norm_sub_rev]
+      exact diag_rate hν hT hn hM β.1 β.2
+  · -- the commutator
+    have hH : ∀ (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j),‖legOp H i Y‖ ≤ G*‖Y‖ :=
+      fun i Y => Hm_leg_norm hν hT hn hM i Y
+    have e : cSum (A*H-H*A) Z=∑ i,legOp (A*H-H*A) i Z := by simp [cSum]
+    rw [e]
+    refine (comm_pair φ hφ Cm A H hw hH hδ hc Z).trans ?_
+    refine add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ hc)) le_rfl
+    refine (sum_le_sum fun i _ => hdr n M hε hs (by positivity) hG (hHl n M hT) R i Z (hH i) (hm i)).trans ?_
+    rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  · -- open against torus
+    refine (hφ _).trans (mul_le_mul_of_nonneg_left ((cSum_leg_le _ Z).trans ?_) hc)
+    have b : ∀ i,‖legOp (periodicCut205 (n:=n) (M:=M) ν T-Bloc U T) i Z‖ ≤
+        6*(T*(((6*a^7+4*a^6)*rootShiftC ν ε*(1+T)+Q'*Real.exp (T*K)*(1+T)*Real.exp (-c'*R))*‖Z‖+
+          2*a^6*((2*R+2)*m)))+6*((A1*rootShiftC ν ε+Qk*Real.exp (-ck*R))*‖Z‖+A2*((2*R+2)*m)) := by
+      intro i
+      rw [cut_Bloc hν,legOp_sub',legOp_smul,legOp_smul,ContinuousLinearMap.sub_apply,
+        ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply]
+      refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
+      · rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<6)]
+        refine mul_le_mul_of_nonneg_left ((hri n M hε hs hT R i Z).trans ?_) (by norm_num)
+        refine mul_le_mul_of_nonneg_left (add_le_add le_rfl (mul_le_mul_of_nonneg_left (hnear i) (by positivity))) hT
+      · rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<6)]
+        refine mul_le_mul_of_nonneg_left ((hKq n M hε hs R i Z).trans ?_) (by norm_num)
+        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (hnear i) hA2)
+    refine (sum_le_sum fun i _ => b i).trans ?_
+    rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+
 end
 
 end SlabHeat3D
