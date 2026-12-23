@@ -97,5 +97,25 @@ theorem perReal_eig {ν : ℝ} (hν : 0<ν) (fE fO : I → ℝ) (β : SlabGrid n
       (Ω*perHat fO β.1*vc n M*χ x*energyPolar β.2 true)*Complex.I_sq
   · linear_combination (-(Ω*perHat fO β.1*vc n M*χ x))*r
 
+/-- **The symbol of a shifted profile**: `f(·-e)` has symbol `f̂·χ_k(-e)`. -/
+theorem perHat_shift (f : I → ℝ) (e : I) (k : SlabGrid n M) :
+    perHat (fun d => f (d-e)) k=perHat f k*slabChar k (-e) := by
+  simp only [perHat,sum_mul]
+  rw [← (Equiv.subRight e).sum_comp (fun d => (f d:ℂ)*slabChar k (-d)*slabChar k (-e))]
+  refine sum_congr rfl fun d _ => ?_
+  rw [mul_assoc,← slab_char_add]
+  simp only [Equiv.subRight_apply]
+  congr 2; abel
+
+/-- **The central-difference profile** `f(·-e)-f(·+e)` has symbol `f̂(χ_k(-e)-χ_k(e))`. -/
+theorem perHat_central (f : I → ℝ) (e : I) (k : SlabGrid n M) :
+    perHat (fun d => f (d-e)-f (d+e)) k=perHat f k*(slabChar k (-e)-slabChar k e) := by
+  have h1 := perHat_shift f e k
+  have h2 := perHat_shift f (-e) k
+  simp only [sub_neg_eq_add,neg_neg] at h2
+  have : perHat (fun d => f (d-e)-f (d+e)) k=perHat (fun d => f (d-e)) k-perHat (fun d => f (d+e)) k := by
+    simp only [perHat,Complex.ofReal_sub,sub_mul,sum_sub_distrib]
+  rw [this,h1,h2]; ring
+
 end
 end SlabHeat3D

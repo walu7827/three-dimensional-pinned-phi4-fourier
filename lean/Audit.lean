@@ -11741,3 +11741,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.mid_comm_first
 #print axioms SlabHeat3D.mid_comm_range
 #print axioms SlabHeat3D.perReal_eig
+#print axioms SlabHeat3D.perHat_central
