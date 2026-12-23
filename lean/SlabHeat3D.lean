@@ -563,3 +563,4 @@ import SlabHeat3D.M4GrSumLevel
 import SlabHeat3D.M4GrLocAbs
 import SlabHeat3D.M4RiseSq
 import SlabHeat3D.M4RiseAdj
+import SlabHeat3D.M4RecNorm

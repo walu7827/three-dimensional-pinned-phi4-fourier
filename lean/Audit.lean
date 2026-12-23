@@ -11520,3 +11520,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_rise_read
 #print axioms SlabHeat3D.slab_duh_rise
 #print axioms SlabHeat3D.rec_slab_rise_zero
+#print axioms SlabHeat3D.FiniteMin.exp_contr
+#print axioms SlabHeat3D.FiniteMin.duh_norm_le
+#print axioms SlabHeat3D.FiniteMin.recZ_succ_succ_le
+#print axioms SlabHeat3D.FiniteMin.recZ_first_le
+#print axioms SlabHeat3D.rec_slab_succ_le
