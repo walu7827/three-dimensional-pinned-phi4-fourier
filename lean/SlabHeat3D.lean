@@ -625,3 +625,4 @@ import SlabHeat3D.M4DirBand
 import SlabHeat3D.M4DirFace
 import SlabHeat3D.M4DirRise
 import SlabHeat3D.M4DirRiseSlab
+import SlabHeat3D.M4DirPenalty

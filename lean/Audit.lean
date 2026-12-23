@@ -11665,3 +11665,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slotW_raise
 #print axioms SlabHeat3D.rise_face_slab
 #print axioms SlabHeat3D.dir_face_first
+#print axioms SlabHeat3D.FiniteMin.penalty_summable
+#print axioms SlabHeat3D.FiniteMin.penalty_levels
