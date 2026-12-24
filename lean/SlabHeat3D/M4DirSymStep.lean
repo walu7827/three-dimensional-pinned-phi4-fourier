@@ -70,7 +70,7 @@ def symRD (ν T1 : ℝ) (S : Finset ι) (c d : ι → ℝ × ℝ → ℝ) (fE fO
   ∑ i ∈ S,(rdX ν (cX (c i) t) (cX (d i) t) (fE i) (fO i)-
     rdZ ν (fun x => cT T1 (c i) (t,x)) (fun x => cT T1 (d i) (t,x)) (fE i) (fO i))
 
-theorem drift_split (Bg A H : Matrix J J ℝ) (hn : (n:ℝ) ≠ 0) :
+theorem drift_corr_split (Bg A H : Matrix J J ℝ) (hn : (n:ℝ) ≠ 0) :
     (n:ℝ) • (Bgᵀ*(A+(1/(n:ℝ)) • H)+(A+(1/(n:ℝ)) • H)*Bg)=(n:ℝ) • (Bgᵀ*A+A*Bg)+(Bgᵀ*H+H*Bg) := by
   rw [Matrix.mul_add,Matrix.add_mul,Matrix.mul_smul,Matrix.smul_mul]
   have : (n:ℝ) • ((1/(n:ℝ)) • (Bgᵀ*H))=Bgᵀ*H := by rw [smul_smul,mul_one_div_cancel hn,one_smul]
@@ -137,7 +137,7 @@ theorem sym_step {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00 : 0 
           (1/(n:ℝ)) • hcorr ν (cX (cT T1 (c i)) t) (cX (cT T1 (d i)) t) (fE i) (fO i))) := by
     simp only [symA,symAt,Finset.mul_sum,Finset.sum_mul,← sum_add_distrib,smul_sum,← sum_sub_distrib]
     refine sum_congr rfl fun i _ => ?_
-    rw [drift_split _ _ _ hn]
+    rw [drift_corr_split _ _ _ hn]
   rw [hsplit,bil_fsum]
   have hR' : ∀ i ∈ S,bil ((n:ℝ) • (((energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ)ᵀ*
         realMat (hartreeEnergyRoot n M hν zero_le_one hε hs) (midK n (fun x => c i (t,x)) (fE i))
