@@ -43,7 +43,7 @@ theorem ret2_ten {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι]
         6*∑ h,(‖Y h‖*Ef h (Y h)+∑ r : Fin 3 → ι,(1/2)*(T*rate3 ν Gw Lg T Nr)*
             (‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) h (Y h)‖*‖Y h‖)+
           (ζ*‖Y h‖^2+C*inner ℝ (legOp (faceBand R) h (Y h)) (Y h))+D*(1+T)^(-(1:ℝ)/6)*‖Y h‖^2) := by
-  obtain ⟨D,hD0,hD⟩ := ret2_sym p φ g hL hG hφ hφb w hLg hLh hg
+  obtain ⟨D,hD0,hD⟩ := ret2_sym p g hL hG w hLg hLh hg
   refine ⟨D,hD0,fun {T} hT {ζ} hζ => ?_⟩
   obtain ⟨R,N,C,hC0,hR⟩ := hD hT hζ
   refine ⟨R,N,C,hC0,fun n hn M _ Nr h1 h2 Sw hS Dt Ur i Z Ef hE => ?_⟩
@@ -51,7 +51,7 @@ theorem ret2_ten {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι]
   refine ⟨Y,hY,hY2,?_⟩
   rw [he,← mul_sub,← sum_sub_distrib,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<6)]
   refine mul_le_mul_of_nonneg_left ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun h _ => ?_)) (by norm_num)
-  have b := hR n hn M ‹_› h1 h2 _ h (Y h) (hE h (Y h))
+  have b := hR φ hφ hφb n hn M ‹_› h1 h2 _ h (Y h) (hE h (Y h))
   rw [← sub_sub]
   exact b
 

@@ -87,13 +87,13 @@ theorem fibre_lift (X X' : Matrix J J ℝ) {ζ C : ℝ} {R : ℕ}
   simpa only [bil] using this
 
 /-- **The frozen readout as a quantized real symbol**, one leg. -/
-theorem ret2_read {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι] (φ : ι → ℝ → ℝ)
+theorem ret2_read {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι]
     (g : ι → Bool → SlabWave → ℝ) {L G Gw : ℝ} (hL : 0 ≤ L) (hG : 0 ≤ G)
-    (hφ : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|)
-    (hφb : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G)
     (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) Gw) (hg : ∀ r s k,g r (!s) (-k)=g r s k) (T : ℝ)
     {ζ : ℝ} (hζ : 0<ζ) :
-    ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧ ∀ n ≥ N,∀ M (_ : NeZero M) {j : ℕ} (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j),
+    ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧ ∀ (φ : ι → ℝ → ℝ),
+      (∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|) →
+      (∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G) → ∀ n ≥ N,∀ M (_ : NeZero M) {j : ℕ} (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j),
       |∑ r : Fin 3 → ι,inner ℝ (legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y)
           (legOp (polMat (sampleC (n:=n) (M:=M) fun s k => (1/6)*retSym ν (fun l => g (r l)) T s (-k))) i Y)-
         ∑ r : Fin 3 → ι,inner ℝ (legOp (quantSymC (n:=n) (M:=M) (fun _ : Unit => fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)
@@ -116,7 +116,7 @@ theorem ret2_read {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι
     zero_le_one (ρ r) (hρc r) (hρf r) hζ'
   choose R N C hC hF using hF
   refine ⟨univ.sup R,univ.sup N,∑ r,C r,sum_nonneg fun r _ => hC r,?_⟩
-  intro n hn M _ j i Y
+  intro φ hφ hφb n hn M _ j i Y
   rw [← sum_sub_distrib,show ζ=m*ζ'+ζ'*1 by
     have hm1 : m+1 ≠ 0 := by positivity
     simp only [ζ']; field_simp]
@@ -179,17 +179,17 @@ theorem retSym_re_tail {ν : ℝ} (p : 0<ν) {g : Fin 3 → Bool → SlabWave �
 set_option maxHeartbeats 1000000 in
 /-- **The `T`-tail of the readout**: the truncated real symbol against `\frac16\mathrm{Re}\,\mathcal J`,
 summed over the triples, at the rate `(1+T)^{-1/6}` of `retSym_tail`. -/
-theorem ret2_tail {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] (φ : ι → ℝ → ℝ)
-    (g : ι → Bool → SlabWave → ℝ) {G Gw : ℝ} (hG : 0 ≤ G) (hφb : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G)
+theorem ret2_tail {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι]
+    (g : ι → Bool → SlabWave → ℝ) {G Gw : ℝ} (hG : 0 ≤ G)
     (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) Gw) (hg : ∀ r s k,g r (!s) (-k)=g r s k) :
-    ∃ D : ℝ,0 ≤ D ∧ ∀ T : ℝ,0 ≤ T → ∀ n M (_ : NeZero M) {j : ℕ} (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j),
+    ∃ D : ℝ,0 ≤ D ∧ ∀ (φ : ι → ℝ → ℝ),(∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G) → ∀ T : ℝ,0 ≤ T → ∀ n M (_ : NeZero M) {j : ℕ} (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j),
       |∑ r : Fin 3 → ι,inner ℝ (legOp (quantSymC (n:=n) (M:=M) (fun _ : Unit => fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)
           (fun _ s k => 1*((1/6)*retSym ν (fun l => g (r l)) T s (-k)).re)) i Y) Y-
         ∑ r : Fin 3 → ι,inner ℝ (legOp (quantSymC (n:=n) (M:=M) (fun _ : Unit => fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)
           (fun _ s k => jLim ν (fun l => g (r l)) s k)) i Y) Y| ≤ D*(1+T)^(-(1:ℝ)/6)*‖Y‖^2 := by
   have hD := fun r : Fin 3 → ι => retSym_re_tail p (w r) (fun l s k => hg (r l) s k)
   choose D hD0 hD using hD
-  refine ⟨∑ r,(D r/2)*(1+(G^3)^2),sum_nonneg fun r _ => by have := hD0 r; positivity,fun T hT n M _ j i Y => ?_⟩
+  refine ⟨∑ r,(D r/2)*(1+(G^3)^2),sum_nonneg fun r _ => by have := hD0 r; positivity,fun φ hφb T hT n M _ j i Y => ?_⟩
   have hT6 : 0 ≤ (1+T)^(-(1:ℝ)/6) := Real.rpow_nonneg (by linarith) _
   rw [← sum_sub_distrib,sum_mul,sum_mul]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun r _ => ?_)

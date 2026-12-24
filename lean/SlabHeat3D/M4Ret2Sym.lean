@@ -22,13 +22,13 @@ local notation "J" => SlabCoord I
 
 set_option maxHeartbeats 2000000 in
 /-- **le:dir-return, second line, one leg.** -/
-theorem ret2_sym {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι] (φ : ι → ℝ → ℝ)
+theorem ret2_sym {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι]
     (g : ι → Bool → SlabWave → ℝ) {L G Gw Lg : ℝ} (hL : 0 ≤ L) (hG : 0 ≤ G)
-    (hφ : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|)
-    (hφb : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G)
     (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) Gw) (hLg : 0 ≤ Lg)
     (hLh : ∀ r b x y,|g r b x-g r b y| ≤ Lg*(ch3 x y)^(1/4:ℝ)) (hg : ∀ r s k,g r (!s) (-k)=g r s k) :
     ∃ D : ℝ,0 ≤ D ∧ ∀ {T : ℝ},0 ≤ T → ∀ {ζ : ℝ},0<ζ → ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧
+      ∀ (φ : ι → ℝ → ℝ),(∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|) →
+      (∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G) →
       ∀ n ≥ N,∀ M (_ : NeZero M) {Nr : ℕ},2*Nr<n+1 → 2*Nr<M → ∀ (K : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)
         {j : ℕ} (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j) {E1 : ℝ},
       ‖legOp (K-∑ r : Fin 3 → ι,posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)*
@@ -41,13 +41,13 @@ theorem ret2_sym {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι]
         ‖Y‖*E1+∑ r : Fin 3 → ι,(1/2)*(T*rate3 ν Gw Lg T Nr)*
           (‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y‖*‖Y‖)+
         (ζ*‖Y‖^2+C*inner ℝ (legOp (faceBand R) i Y) Y)+D*(1+T)^(-(1:ℝ)/6)*‖Y‖^2 := by
-  obtain ⟨D,hD0,hD⟩ := ret2_tail p φ g hG hφb w hg
+  obtain ⟨D,hD0,hD⟩ := ret2_tail p g hG w hg
   refine ⟨D,hD0,fun {T} hT {ζ} hζ => ?_⟩
-  obtain ⟨R,N,C,hC0,hR⟩ := ret2_read p φ g hL hG hφ hφb w hg T hζ
-  refine ⟨R,N,C,hC0,fun n hn M _ Nr h1 h2 K j i Y E1 hK => ?_⟩
+  obtain ⟨R,N,C,hC0,hR⟩ := ret2_read p g hL hG w hg T hζ
+  refine ⟨R,N,C,hC0,fun φ hφ hφb n hn M _ Nr h1 h2 K j i Y E1 hK => ?_⟩
   have a := ret2_pairC p φ g w hLg hLh hg hT h1 h2 K i Y hK
-  have b := hR n hn M ‹_› i Y
-  have c := hD T hT n M ‹_› i Y
+  have b := hR φ hφ hφb n hn M ‹_› i Y
+  have c := hD φ hφb T hT n M ‹_› i Y
   set X1 := inner ℝ Y (legOp K i Y)
   set X2 := ∑ r : Fin 3 → ι,inner ℝ (legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y)
     (legOp (polMat (sampleC (n:=n) (M:=M) fun s k => (1/6)*retSym ν (fun l => g (r l)) T s (-k))) i Y)

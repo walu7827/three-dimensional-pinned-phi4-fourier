@@ -38,13 +38,13 @@ theorem iint_form {n M : ℕ} [NeZero M] {F : ℝ → Matrix (SlabCoord (Site n 
   linarith
 
 /-- **`ret2_sym` with a form part**: the norm readout for `K_0`, the change `K-K_0` as a form. -/
-theorem ret2_symF {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι] (φ : ι → ℝ → ℝ)
+theorem ret2_symF {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι]
     (g : ι → Bool → SlabWave → ℝ) {L G Gw Lg : ℝ} (hL : 0 ≤ L) (hG : 0 ≤ G)
-    (hφ : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|)
-    (hφb : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G)
     (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) Gw) (hLg : 0 ≤ Lg)
     (hLh : ∀ r b x y,|g r b x-g r b y| ≤ Lg*(ch3 x y)^(1/4:ℝ)) (hg : ∀ r s k,g r (!s) (-k)=g r s k) :
     ∃ D : ℝ,0 ≤ D ∧ ∀ {T : ℝ},0 ≤ T → ∀ {ζ : ℝ},0<ζ → ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧
+      ∀ (φ : ι → ℝ → ℝ),(∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|) →
+      (∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G) →
       ∀ n ≥ N,∀ M (_ : NeZero M) {Nr : ℕ},2*Nr<n+1 → 2*Nr<M →
       ∀ (K K0 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)
         {j : ℕ} (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j) {E1 F1 : ℝ},
@@ -59,11 +59,11 @@ theorem ret2_symF {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι
         ‖Y‖*E1+F1+∑ r : Fin 3 → ι,(1/2)*(T*rate3 ν Gw Lg T Nr)*
           (‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y‖*‖Y‖)+
         (ζ*‖Y‖^2+C*inner ℝ (legOp (faceBand R) i Y) Y)+D*(1+T)^(-(1:ℝ)/6)*‖Y‖^2 := by
-  obtain ⟨D,hD0,hD⟩ := ret2_sym p φ g hL hG hφ hφb w hLg hLh hg
+  obtain ⟨D,hD0,hD⟩ := ret2_sym p g hL hG w hLg hLh hg
   refine ⟨D,hD0,fun {T} hT {ζ} hζ => ?_⟩
   obtain ⟨R,N,C,hC0,hR⟩ := hD hT hζ
-  refine ⟨R,N,C,hC0,fun n hn M _ Nr h1 h2 K K0 j i Y E1 F1 hK hF => ?_⟩
-  have b := hR n hn M ‹_› h1 h2 K0 i Y hK
+  refine ⟨R,N,C,hC0,fun φ hφ hφb n hn M _ Nr h1 h2 K K0 j i Y E1 F1 hK hF => ?_⟩
+  have b := hR φ hφ hφb n hn M ‹_› h1 h2 K0 i Y hK
   have e : inner ℝ Y (legOp K i Y)=inner ℝ Y (legOp K0 i Y)+inner ℝ Y (legOp (K-K0) i Y) := by
     rw [legOp_sub,ContinuousLinearMap.sub_apply,inner_sub_right]; ring
   rw [e]
@@ -147,13 +147,13 @@ theorem ker_hb_leg {ν : ℝ} (hν : 0<ν) :
 
 set_option maxHeartbeats 4000000 in
 /-- **le:dir-return, second line, on the tensor, with a face part of the weight** `S_w-S_0`. -/
-theorem ret2_tenF {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι] (φ : ι → ℝ → ℝ)
+theorem ret2_tenF {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι]
     (g : ι → Bool → SlabWave → ℝ) {L G Gw Lg : ℝ} (hL : 0 ≤ L) (hG : 0 ≤ G)
-    (hφ : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|)
-    (hφb : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G)
     (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) Gw) (hLg : 0 ≤ Lg)
     (hLh : ∀ r b x y,|g r b x-g r b y| ≤ Lg*(ch3 x y)^(1/4:ℝ)) (hg : ∀ r s k,g r (!s) (-k)=g r s k) :
     ∃ D : ℝ,0 ≤ D ∧ ∀ {T : ℝ},0 ≤ T → ∀ {ζ : ℝ},0<ζ → ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧
+      ∀ (φ : ι → ℝ → ℝ),(∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|) →
+      (∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G) →
       ∀ n ≥ N,∀ M (_ : NeZero M) {Nr : ℕ},2*Nr<n+1 → 2*Nr<M →
       ∀ {Sw : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ},Sw.PosSemidef →
       ∀ (S0 Dt : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (Ur : Matrix (Site n M) (Site n M) ℝ) (i : ℕ)
@@ -175,15 +175,15 @@ theorem ret2_tenF {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι
         6*∑ h,(‖Y h‖*Ef h (Y h)+Ff h (Y h)+∑ r : Fin 3 → ι,(1/2)*(T*rate3 ν Gw Lg T Nr)*
             (‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) h (Y h)‖*‖Y h‖)+
           (ζ*‖Y h‖^2+C*inner ℝ (legOp (faceBand R) h (Y h)) (Y h))+D*(1+T)^(-(1:ℝ)/6)*‖Y h‖^2) := by
-  obtain ⟨D,hD0,hD⟩ := ret2_symF p φ g hL hG hφ hφb w hLg hLh hg
+  obtain ⟨D,hD0,hD⟩ := ret2_symF p g hL hG w hLg hLh hg
   refine ⟨D,hD0,fun {T} hT {ζ} hζ => ?_⟩
   obtain ⟨R,N,C,hC0,hR⟩ := hD hT hζ
-  refine ⟨R,N,C,hC0,fun n hn M _ Nr h1 h2 Sw hS S0 Dt Ur i Z Ef Ff hE hF => ?_⟩
+  refine ⟨R,N,C,hC0,fun φ hφ hφb n hn M _ Nr h1 h2 Sw hS S0 Dt Ur i Z Ef Ff hE hF => ?_⟩
   obtain ⟨Y,hY,hY2,he⟩ := retG_factor hS Dt Ur i T Z
   refine ⟨Y,hY,hY2,?_⟩
   rw [he,← mul_sub,← sum_sub_distrib,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<6)]
   refine mul_le_mul_of_nonneg_left ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun h _ => ?_)) (by norm_num)
-  have b := hR n hn M ‹_› h1 h2 _ _ h (Y h) (hE h (Y h)) (hF h (Y h))
+  have b := hR φ hφ hφb n hn M ‹_› h1 h2 _ _ h (Y h) (hE h (Y h)) (hF h (Y h))
   rw [← sub_sub]
   exact b
 
@@ -192,14 +192,14 @@ set_option maxHeartbeats 4000000 in
 `S_w=S_0+∑_{l<N_b}c_l\mathrm{faceHM}_l`, `S_0` close in norm to `∑φ_rP_r` (`ret2_leg`), the face part a form
 (`ker_hb_leg`, `form_lift`). -/
 theorem ret2_fullF {ν : ℝ} (p : 0<ν) {σ Qs cs : ℝ} (hσ : 0 ≤ σ) (hQs : 0 ≤ Qs) (hcs : 0<cs)
-    {ι : Type} [Fintype ι] [DecidableEq ι] (φ : ι → ℝ → ℝ)
+    {ι : Type} [Fintype ι] [DecidableEq ι]
     (g : ι → Bool → SlabWave → ℝ) {L G Gw Lg : ℝ} (hL : 0 ≤ L) (hG : 0 ≤ G)
-    (hφ : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|)
-    (hφb : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G)
     (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) Gw) (hLg : 0 ≤ Lg)
     (hLh : ∀ r b x y,|g r b x-g r b y| ≤ Lg*(ch3 x y)^(1/4:ℝ)) (hg : ∀ r s k,g r (!s) (-k)=g r s k) :
     ∃ D K c Q t0 La mr Cx κ β0 : ℝ,0 ≤ D ∧ 0 ≤ K ∧ 0<c ∧ 0 ≤ Q ∧ 0<t0 ∧ 0 ≤ La ∧ 0 < mr ∧ 0 ≤ Cx ∧ 0 ≤ κ ∧ 0 ≤ β0 ∧
     ∀ {T : ℝ},0 ≤ T → ∀ {ζ : ℝ},0<ζ → ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧
+      ∀ (φ : ι → ℝ → ℝ),(∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|φ r x-φ r y| ≤ L*|x-y|) →
+      (∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G) →
       ∀ n ≥ N,∀ M (_ : NeZero M) {Nr : ℕ},2*Nr<n+1 → 2*Nr<M → 0<n →
       ∀ (P : ι → Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)
         {Sw : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ},Sw.PosSemidef →
@@ -235,12 +235,12 @@ theorem ret2_fullF {ν : ℝ} (p : 0<ν) {σ Qs cs : ℝ} (hσ : 0 ≤ σ) (hQs 
           ∑ r : Fin 3 → ι,(1/2)*(T*rate3 ν Gw Lg T Nr)*
             (‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) h (Y h)‖*‖Y h‖)+
           (ζ*‖Y h‖^2+C*inner ℝ (legOp (faceBand R) h (Y h)) (Y h))+D*(1+T)^(-(1:ℝ)/6)*‖Y h‖^2) := by
-  obtain ⟨D,hD0,hD⟩ := ret2_tenF p φ g hL hG hφ hφb w hLg hLh hg
+  obtain ⟨D,hD0,hD⟩ := ret2_tenF p g hL hG w hLg hLh hg
   obtain ⟨K,c,Q,t0,La,hK,hc,hQ,ht0,hLa,hlg⟩ := ret2_leg p hσ hQs hcs
   obtain ⟨mr,Cx,κ,β0,hm,hCx,hκ,hβ0,hkl⟩ := ker_hb_leg p
   refine ⟨D,K,c,Q,t0,La,mr,Cx,κ,β0,hD0,hK,hc,hQ,ht0,hLa,hm,hCx,hκ,hβ0,fun {T} hT {ζ} hζ => ?_⟩
   obtain ⟨R,N,C,hC0,hR⟩ := hD hT hζ
-  refine ⟨R,N,C,hC0,fun n hn M _ Nr h1 h2 hn0 P Sw hS S0 G2 σ₁ hG2 hσ₁ hPJ hPM hP hP' hPf hPc hSn hS0 hS₁ ε hε hs
+  refine ⟨R,N,C,hC0,fun φ hφ hφb n hn M _ Nr h1 h2 hn0 P Sw hS S0 G2 σ₁ hG2 hσ₁ hPJ hPM hP hP' hPf hPc hSn hS0 hS₁ ε hε hs
     Nb cb Kc η hη hcb hSe R2 R3 i Z => ?_⟩
   intro U cW Cf
   have hE := fun (h : Fin (2*i+4)) (Y : Ten (SlabCoord (Site n M)) (2*i+4)) =>
@@ -251,7 +251,7 @@ theorem ret2_fullF {ν : ℝ} (p : 0<ν) {σ Qs cs : ℝ} (hσ : 0 ≤ σ) (hQs 
       T*(3*((1/ν)^2*σ₁)^2/2*(η*cW+Cf*Real.exp (-(2*mr)*R3)/η))*‖Y‖^2+
         T*(3*((1/ν)^2*σ₁)^2/2*(Cf/η))*inner ℝ (legOp (faceBand R3) h Y) Y := fun h Y =>
     form_lift _ (fun v => (hkl n M hε hs Nb cb hη hσ₁ hcb hSe hSn hS0 hT R3 v).trans_eq (by ring)) h Y
-  exact hR n hn M ‹_› h1 h2 hS S0 (energyDriftMatrix U)ᵀ U i Z _ _ (fun h Y => by
+  exact hR φ hφ hφb n hn M ‹_› h1 h2 hS S0 (energyDriftMatrix U)ᵀ U i Z _ _ (fun h Y => by
     have := hE h Y
     simp only [oneLeg_flowMat] at this
     exact this) (fun h Y => by
