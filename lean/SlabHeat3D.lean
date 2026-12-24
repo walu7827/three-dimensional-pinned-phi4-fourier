@@ -684,3 +684,6 @@ import SlabHeat3D.M4P1Pou
 import SlabHeat3D.M4P1Aux
 import SlabHeat3D.M4P1
 import SlabHeat3D.M4P1Cont
+import SlabHeat3D.M4DirRetAlg
+import SlabHeat3D.M4RetComm
+import SlabHeat3D.M4RetTrig

@@ -12083,3 +12083,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.polMat_const_bil
 #print axioms SlabHeat3D.p1_leg
 #print axioms SlabHeat3D.p1_ten
+#print axioms SlabHeat3D.inner_S_cSum
+#print axioms SlabHeat3D.wLeg_abs_le
+#print axioms SlabHeat3D.wLeg_one_le
+#print axioms SlabHeat3D.polMat_mul
+#print axioms SlabHeat3D.pair_count2
+#print axioms SlabHeat3D.comm_trig
+#print axioms SlabHeat3D.weight_conjX
+#print axioms SlabHeat3D.trig_weight
+#print axioms SlabHeat3D.faceWt_near
+#print axioms SlabHeat3D.trig_approx
+#print axioms SlabHeat3D.dT_cont
