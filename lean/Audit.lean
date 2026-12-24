@@ -11992,3 +11992,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.opn_bil_J
 #print axioms SlabHeat3D.faceWt_anti
 #print axioms SlabHeat3D.term_step
+#print axioms SlabHeat3D.twoPiece
+#print axioms SlabHeat3D.twoPiece_slice
+#print axioms SlabHeat3D.cT
+#print axioms SlabHeat3D.cT_slice
+#print axioms SlabHeat3D.cT_deriv
