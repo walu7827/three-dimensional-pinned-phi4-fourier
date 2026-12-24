@@ -12503,3 +12503,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.band_le_depth
 #print axioms SlabHeat3D.faceWt_eq_depth
 #print axioms SlabHeat3D.face_pay
+#print axioms SlabHeat3D.real_part_collision
+#print axioms SlabHeat3D.real_collision_pull
