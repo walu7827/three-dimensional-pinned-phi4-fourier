@@ -12113,3 +12113,13 @@ import SlabHeat3D
 #print axioms SlabHeat3D.wLeg_abs_form
 #print axioms SlabHeat3D.ret_first_ten
 #print axioms SlabHeat3D.ret_major
+#print axioms SlabHeat3D.DT_vec
+#print axioms SlabHeat3D.ret_split
+#print axioms SlabHeat3D.torus_le_face
+#print axioms SlabHeat3D.free_root_torus
+#print axioms SlabHeat3D.sq_mulVec_opn
+#print axioms SlabHeat3D.root_move
+#print axioms SlabHeat3D.drift_step
+#print axioms SlabHeat3D.drift_pow
+#print axioms SlabHeat3D.faceMom_wsum
+#print axioms SlabHeat3D.faceMom_local
