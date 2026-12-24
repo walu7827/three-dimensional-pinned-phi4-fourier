@@ -11759,4 +11759,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.shallow_row
 #print axioms SlabHeat3D.shallow_col
 #print axioms SlabHeat3D.per_mid_comm_form
-#print axioms SlabHeat3D.depth_lip
+#print axioms SlabHeat3D.depth_lip_torus
+#print axioms SlabHeat3D.blk_comm_form
+#print axioms SlabHeat3D.weight_move
+#print axioms SlabHeat3D.weight_conj

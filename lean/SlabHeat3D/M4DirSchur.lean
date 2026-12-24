@@ -308,7 +308,7 @@ theorem freeze_form (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
         refine sum_congr rfl fun l _ => by ring
 
 /-- The depth is `1`-Lipschitz in the torus normal distance. -/
-theorem depth_lip (a b : Fin (n+1)) :
+theorem depth_lip_torus (a b : Fin (n+1)) :
     min a.val (n-a.val) ≤ min b.val (n-b.val)+(zN (b-a)).valMinAbs.natAbs := by
   rw [ZMod.valMinAbs_natAbs_eq_min,zN_val']
   have hv := fin_sub_val b a
@@ -320,7 +320,7 @@ theorem depth_lip (a b : Fin (n+1)) :
 
 theorem depthR_lip (l u : I) : depthR l ≤ depthR u+torusSteps l u := by
   unfold depthR
-  have h := depth_lip l.1 u.1
+  have h := depth_lip_torus l.1 u.1
   have hse := torusSteps_eq l u
   have htr : (0:ℝ) ≤ trd l u := Nat.cast_nonneg _
   have : ((min l.1.val (n-l.1.val):ℕ):ℝ) ≤ ((min u.1.val (n-u.1.val)+(zN (u.1-l.1)).valMinAbs.natAbs:ℕ):ℝ) := by
@@ -610,6 +610,127 @@ theorem per_mid_comm_form (w : I → ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
   have := mul_le_mul_of_nonneg_left (add_le_add h1 h2) hc0'
   refine this.trans (le_of_eq ?_)
   ring
+
+/-- The hypotheses on one midpoint kernel entry: `L`-Lipschitz coefficient bounded by `c_0`, profile
+of normal range `R` with row and column sums at most `F_1`. -/
+def GoodMid (L c0 : ℝ) (R : ℕ) (F1 : ℝ) (c : ℝ → ℝ) (f : ℤ → Face M → ℝ) : Prop :=
+  (∀ x y,|c x-c y| ≤ L*|x-y|) ∧ (∀ x,|c x| ≤ c0) ∧ NRange R f ∧
+    (∀ v : I,∑ u : I,(abs (f ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2))) ≤ F1) ∧
+    (∀ v : I,∑ u : I,(abs (f ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2))) ≤ F1)
+
+/-- The bound of `per_mid_comm_form`. -/
+def commBd (t L c0 F1 Q : ℝ) (R : ℕ) (x z : I → ℝ) : ℝ :=
+  L/(2*n)*(F1*(Q*(2*(1+1/(t/2)))^3))*(∑ l,rhoR t R l*x l^2+∑ l,rhoR t R l*z l^2)+
+    c0*(F1*(Q*(2*(1+1/(t/2)))^3))*(2*(∑ l,rhoF t R l*x l^2+∑ l,rhoF t R l*z l^2))
+
+theorem commBd_add (t L c0 F1 Q : ℝ) (R : ℕ) (x1 x2 z1 z2 : I → ℝ) :
+    commBd t L c0 F1 Q R x1 z1+commBd t L c0 F1 Q R x1 z2+commBd t L c0 F1 Q R x2 z1+commBd t L c0 F1 Q R x2 z2=
+      2*(L/(2*n)*(F1*(Q*(2*(1+1/(t/2)))^3))*((∑ l,rhoR t R l*x1 l^2+∑ l,rhoR t R l*x2 l^2)+
+          (∑ l,rhoR t R l*z1 l^2+∑ l,rhoR t R l*z2 l^2))+
+        c0*(F1*(Q*(2*(1+1/(t/2)))^3))*(2*((∑ l,rhoF t R l*x1 l^2+∑ l,rhoF t R l*x2 l^2)+
+          (∑ l,rhoF t R l*z1 l^2+∑ l,rhoF t R l*z2 l^2)))) := by
+  unfold commBd; ring
+
+/-- **Block version**: the commutator of `diag(W,W)` with a `2×2` block matrix of midpoint
+kernels, in quadratic form on the energy coordinates `y=(m,p)`. This is the remainder
+`X=W^{-1}(FW-WF)` of `per_offdiag` before the factor `W^{-1}`. -/
+theorem blk_comm_form (w : I → ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|perK w i j| ≤ Q*Real.exp (-t*torusSteps i j)) {L c0 F1 : ℝ} (hL : 0 ≤ L) {R : ℕ}
+    (hR : 2*R<n+1) {c11 c12 c21 c22 : ℝ → ℝ} {f11 f12 f21 f22 : ℤ → Face M → ℝ}
+    (g11 : GoodMid (n:=n) L c0 R F1 c11 f11) (g12 : GoodMid (n:=n) L c0 R F1 c12 f12)
+    (g21 : GoodMid (n:=n) L c0 R F1 c21 f21) (g22 : GoodMid (n:=n) L c0 R F1 c22 f22) (x z : I ⊕ I → ℝ) :
+    |∑ a,∑ b,x a*(fromBlocks (perK w) 0 0 (perK w)*fromBlocks (midK n c11 f11) (midK n c12 f12)
+        (midK n c21 f21) (midK n c22 f22)-fromBlocks (midK n c11 f11) (midK n c12 f12)
+        (midK n c21 f21) (midK n c22 f22)*fromBlocks (perK w) 0 0 (perK w)) a b*z b| ≤
+      commBd t L c0 F1 Q R (x ∘ Sum.inl) (z ∘ Sum.inl)+commBd t L c0 F1 Q R (x ∘ Sum.inl) (z ∘ Sum.inr)+
+        commBd t L c0 F1 Q R (x ∘ Sum.inr) (z ∘ Sum.inl)+commBd t L c0 F1 Q R (x ∘ Sum.inr) (z ∘ Sum.inr) := by
+  have B : ∀ {c : ℝ → ℝ} {f : ℤ → Face M → ℝ},GoodMid (n:=n) L c0 R F1 c f → ∀ x z : I → ℝ,
+      |∑ l,∑ l',x l*(perK w*midK n c f-midK n c f*perK w) l l'*z l'| ≤ commBd t L c0 F1 Q R x z :=
+    fun {c f} g x z => per_mid_comm_form w hQ ht hW hL g.1 g.2.1 hR g.2.2.1 g.2.2.2.1 g.2.2.2.2 x z
+  rw [fromBlocks_multiply,fromBlocks_multiply]
+  simp only [sub_apply,Matrix.zero_mul,Matrix.mul_zero,add_zero,zero_add,Fintype.sum_sum_type,fromBlocks_apply₁₁,
+    fromBlocks_apply₁₂,fromBlocks_apply₂₁,fromBlocks_apply₂₂]
+  set S11 := ∑ l,∑ l',x (Sum.inl l)*(perK w*midK n c11 f11-midK n c11 f11*perK w) l l'*z (Sum.inl l')
+  set S12 := ∑ l,∑ l',x (Sum.inl l)*(perK w*midK n c12 f12-midK n c12 f12*perK w) l l'*z (Sum.inr l')
+  set S21 := ∑ l,∑ l',x (Sum.inr l)*(perK w*midK n c21 f21-midK n c21 f21*perK w) l l'*z (Sum.inl l')
+  set S22 := ∑ l,∑ l',x (Sum.inr l)*(perK w*midK n c22 f22-midK n c22 f22*perK w) l l'*z (Sum.inr l')
+  have hsum : ∀ X : ℝ,X=S11+S12+(S21+S22) → |X| ≤ |S11|+|S12|+(|S21|+|S22|) := by
+    intro X hX; rw [hX]; exact (abs_add_le _ _).trans (add_le_add ((abs_add_le _ _)) (abs_add_le _ _))
+  refine (hsum _ ?_).trans ?_
+  · simp only [S11,S12,S21,S22,sub_apply,sum_add_distrib]
+  have h11 := B g11 (x ∘ Sum.inl) (z ∘ Sum.inl)
+  have h12 := B g12 (x ∘ Sum.inl) (z ∘ Sum.inr)
+  have h21 := B g21 (x ∘ Sum.inr) (z ∘ Sum.inl)
+  have h22 := B g22 (x ∘ Sum.inr) (z ∘ Sum.inr)
+  simp only [Function.comp] at h11 h12 h21 h22
+  linarith
+
+/-- A face weight `α+βe^{-(t/2)d}` moves through an exponentially local kernel of rate `s ≥ t`. -/
+theorem weight_move (U : Matrix I I ℝ) {Q s t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t) (hts : t ≤ s)
+    (hU : ∀ i j,|U i j| ≤ Q*Real.exp (-s*torusSteps i j)) {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (u : I) :
+    ∑ l,(α+β*Real.exp (-(t/2)*depthR l))*(abs (U l u)) ≤
+      Q*(2*(1+1/(s-t/2)))^3*(α+β*Real.exp (-(t/2)*depthR u)) := by
+  have hs2 : 0<s-t/2 := by linarith
+  have pt : ∀ l : I,(α+β*Real.exp (-(t/2)*depthR l))*(abs (U l u)) ≤
+      Q*(α+β*Real.exp (-(t/2)*depthR u))*Real.exp (-(s-t/2)*torusSteps u l) := by
+    intro l
+    have hst : (torusSteps l u:ℝ)=torusSteps u l := by rw [torusSteps_symm]
+    have h0 : (0:ℝ) ≤ torusSteps u l := Nat.cast_nonneg _
+    have hU' : (abs (U l u)) ≤ Q*Real.exp (-s*torusSteps u l) := by rw [← hst]; exact hU l u
+    have hd := depthR_lip u l
+    have e1 : Real.exp (-s*torusSteps u l) ≤ Real.exp (-(s-t/2)*torusSteps u l) :=
+      Real.exp_le_exp.mpr (by nlinarith)
+    have e2 : Real.exp (-(t/2)*depthR l)*Real.exp (-s*torusSteps u l) ≤
+        Real.exp (-(t/2)*depthR u)*Real.exp (-(s-t/2)*torusSteps u l) := by
+      rw [← Real.exp_add,← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
+    have ha : 0 ≤ α+β*Real.exp (-(t/2)*depthR l) := by positivity
+    calc (α+β*Real.exp (-(t/2)*depthR l))*(abs (U l u)) ≤ (α+β*Real.exp (-(t/2)*depthR l))*(Q*Real.exp (-s*torusSteps u l)) :=
+          mul_le_mul_of_nonneg_left hU' ha
+      _=Q*(α*Real.exp (-s*torusSteps u l)+β*(Real.exp (-(t/2)*depthR l)*Real.exp (-s*torusSteps u l))) := by ring
+      _ ≤ Q*(α*Real.exp (-(s-t/2)*torusSteps u l)+β*(Real.exp (-(t/2)*depthR u)*Real.exp (-(s-t/2)*torusSteps u l))) := by
+          gcongr
+      _=_ := by ring
+  refine (sum_le_sum fun l _ => pt l).trans ?_
+  rw [← mul_sum]
+  have h0 : 0 ≤ Q*(α+β*Real.exp (-(t/2)*depthR u)) := by positivity
+  calc Q*(α+β*Real.exp (-(t/2)*depthR u))*∑ l,Real.exp (-(s-t/2)*torusSteps u l) ≤
+        Q*(α+β*Real.exp (-(t/2)*depthR u))*(2*(1+1/(s-t/2)))^3 := mul_le_mul_of_nonneg_left (torus_exp_sum u hs2) h0
+    _=_ := by ring
+
+/-- **Weighted norms through a kernel** (Cauchy–Schwarz): if the row sums are at most `A` and the
+weight moves through the columns with factor `K`, then
+`∑ρ(Uy)^2 ≤ A·K·∑ρy^2`. -/
+theorem weight_conj (U : Matrix I I ℝ) (ρ : I → ℝ) (hρ : ∀ l,0 ≤ ρ l) {A K : ℝ}
+    (hA : ∀ l,∑ u,(abs (U l u)) ≤ A) (hK : ∀ u,∑ l,ρ l*(abs (U l u)) ≤ K*ρ u) (y : I → ℝ) :
+    ∑ l,ρ l*(∑ u,U l u*y u)^2 ≤ A*K*∑ u,ρ u*y u^2 := by
+  have hA0 : 0 ≤ A := (sum_nonneg fun u _ => abs_nonneg _).trans (hA (Classical.arbitrary I))
+  have cs : ∀ l,(∑ u,U l u*y u)^2 ≤ A*∑ u,(abs (U l u))*y u^2 := by
+    intro l
+    have h1 : |∑ u,U l u*y u| ≤ ∑ u,(abs (U l u))*(abs (y u)) :=
+      (abs_sum_le_sum_abs _ _).trans (le_of_eq (sum_congr rfl fun u _ => abs_mul _ _))
+    have h2 : (∑ u,(abs (U l u))*(abs (y u)))^2 ≤ (∑ u,(abs (U l u)))*∑ u,(abs (U l u))*y u^2 := by
+      have key := Finset.sum_mul_sq_le_sq_mul_sq univ (fun u => Real.sqrt (abs (U l u)))
+        (fun u => Real.sqrt (abs (U l u))*(abs (y u)))
+      have ea : ∀ u,Real.sqrt (abs (U l u))*(Real.sqrt (abs (U l u))*(abs (y u)))=(abs (U l u))*(abs (y u)) := by
+        intro u; rw [← mul_assoc,Real.mul_self_sqrt (abs_nonneg _)]
+      have eb : ∀ u,Real.sqrt (abs (U l u))^2=(abs (U l u)) := fun u => Real.sq_sqrt (abs_nonneg _)
+      have ec : ∀ u,(Real.sqrt (abs (U l u))*(abs (y u)))^2=(abs (U l u))*y u^2 := by
+        intro u; rw [mul_pow,Real.sq_sqrt (abs_nonneg _),sq_abs]
+      simp only [ea,eb,ec] at key
+      exact key
+    have h3 : (∑ u,U l u*y u)^2 ≤ (∑ u,(abs (U l u))*(abs (y u)))^2 := by
+      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h1 2
+    have h4 : 0 ≤ ∑ u,(abs (U l u))*y u^2 := sum_nonneg fun u _ => by positivity
+    nlinarith [mul_le_mul_of_nonneg_right (hA l) h4]
+  calc ∑ l,ρ l*(∑ u,U l u*y u)^2 ≤ ∑ l,ρ l*(A*∑ u,(abs (U l u))*y u^2) :=
+        sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (cs l) (hρ l)
+    _=A*∑ u,(∑ l,ρ l*(abs (U l u)))*y u^2 := by
+        simp only [mul_sum,sum_mul]; rw [sum_comm]
+        exact sum_congr rfl fun u _ => sum_congr rfl fun l _ => by ring
+    _ ≤ A*∑ u,K*ρ u*y u^2 := by
+        refine mul_le_mul_of_nonneg_left (sum_le_sum fun u _ => ?_) hA0
+        exact mul_le_mul_of_nonneg_right (hK u) (sq_nonneg _)
+    _=A*K*∑ u,ρ u*y u^2 := by rw [mul_sum,mul_sum]; exact sum_congr rfl fun u _ => by ring
 
 end
 end SlabHeat3D
