@@ -12441,3 +12441,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.one_norm_le'
 #print axioms SlabHeat3D.phiW_ok
 #print axioms SlabHeat3D.PW_norm_le
+#print axioms SlabHeat3D.PW_far_cut
