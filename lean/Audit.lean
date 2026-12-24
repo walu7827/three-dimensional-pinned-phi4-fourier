@@ -12288,3 +12288,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.face_steps
 #print axioms SlabHeat3D.rowB_decay
 #print axioms SlabHeat3D.face_X
+#print axioms SlabHeat3D.mul_diag_apply'
+#print axioms SlabHeat3D.ker_faceK
+#print axioms SlabHeat3D.hb_stack
+#print axioms SlabHeat3D.sqrt_amgm
+#print axioms SlabHeat3D.stW_apply
+#print axioms SlabHeat3D.stX_apply
+#print axioms SlabHeat3D.stPQ_le
+#print axioms SlabHeat3D.ker_hb
