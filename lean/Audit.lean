@@ -11793,3 +11793,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.comm_part
 #print axioms SlabHeat3D.read_leg
 #print axioms SlabHeat3D.face_form
+#print axioms SlabHeat3D.opn_bil
+#print axioms SlabHeat3D.root_swap_eq
+#print axioms SlabHeat3D.root_swap_bound

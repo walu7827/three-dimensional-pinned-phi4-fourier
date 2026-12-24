@@ -676,5 +676,122 @@ theorem face_form (X : Matrix I I ℝ) {L s : ℝ} (hs : 0<s) (hL : 0 ≤ L)
           rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
         rw [e1,e2]; ring
 
+section
+open scoped Matrix.Norms.L2Operator
+
+/-- **Operator-norm bound of a form**: `|⟨a,Xb⟩|≤‖X‖\frac12(\|a\|^2+\|b\|^2)`. -/
+theorem opn_bil (X : Matrix I I ℝ) (a b : I → ℝ) :
+    |bil X a b| ≤ ‖X‖*((1/2)*∑ x,a x^2+(1/2)*∑ x,b x^2) := by
+  have e : bil X a b=a ⬝ᵥ (X *ᵥ b) := by
+    simp only [bil,dotProduct,mulVec,mul_sum]; exact sum_congr rfl fun x _ => sum_congr rfl fun y _ => by ring
+  have cs := abs_real_inner_le_norm (WithLp.toLp 2 a : EuclideanSpace ℝ I) (WithLp.toLp 2 (X *ᵥ b))
+  have hi : inner ℝ (WithLp.toLp 2 a : EuclideanSpace ℝ I) (WithLp.toLp 2 (X *ᵥ b))=a ⬝ᵥ (X *ᵥ b) := by
+    simp only [PiLp.inner_apply,dotProduct]
+    exact sum_congr rfl fun x _ => by rw [real_inner_eq_re_inner]; simp [mul_comm]
+  rw [hi] at cs
+  have hx : FiniteMin.en (X *ᵥ b) ≤ ‖X‖*FiniteMin.en b := by
+    have := X.l2_opNorm_mulVec (WithLp.toLp 2 b)
+    simpa [FiniteMin.en] using this
+  have ha := FiniteMin.en_sq a
+  have hb := FiniteMin.en_sq b
+  have na : 0 ≤ FiniteMin.en a := norm_nonneg _
+  have nb : 0 ≤ FiniteMin.en b := norm_nonneg _
+  have nX : 0 ≤ ‖X‖ := norm_nonneg _
+  rw [e]
+  have s1 : a ⬝ᵥ a=∑ x,a x^2 := by simp [dotProduct,sq]
+  have s2 : b ⬝ᵥ b=∑ x,b x^2 := by simp [dotProduct,sq]
+  calc |a ⬝ᵥ (X *ᵥ b)| ≤ FiniteMin.en a*FiniteMin.en (X *ᵥ b) := cs
+    _ ≤ FiniteMin.en a*(‖X‖*FiniteMin.en b) := mul_le_mul_of_nonneg_left hx na
+    _ ≤ ‖X‖*((1/2)*FiniteMin.en a^2+(1/2)*FiniteMin.en b^2) := by
+        nlinarith [sq_nonneg (FiniteMin.en a-FiniteMin.en b),mul_nonneg nX (sq_nonneg (FiniteMin.en a-FiniteMin.en b))]
+    _=_ := by rw [ha,hb,s1,s2]
+
+end
+
+theorem phys_form (P Q : Matrix I I ℝ) (v : J → ℝ) :
+    bil (fromBlocks 0 ((1/2:ℝ) • P) ((1/2:ℝ) • Pᵀ) (-((1/2:ℝ) • (Q+Qᵀ)))) v v=
+      bil P (v ∘ Sum.inl) (v ∘ Sum.inr)-bil Q (v ∘ Sum.inr) (v ∘ Sum.inr) := by
+  have z : bil (0 : Matrix I I ℝ) (v ∘ Sum.inl) (v ∘ Sum.inl)=0 := by simp [bil]
+  rw [bil_fromBlocks,bil_smul,bil_smul,bil_transpose,show -((1/2:ℝ) • (Q+Qᵀ))=(-(1/2:ℝ)) • (Q+Qᵀ) by
+    rw [neg_smul],bil_smul,bil_add,bil_transpose,z]
+  ring
+
+/-- **Changing the root in the energy coordinates**: only the cross term moves,
+`⟨(U-U')y_m,Py_p⟩`. -/
+theorem root_swap_eq (U U' P Q : Matrix I I ℝ) (hU : Uᵀ=U) (hU' : U'ᵀ=U') (y : J → ℝ) :
+    bil (fromBlocks 0 ((1/2:ℝ) • P) ((1/2:ℝ) • Pᵀ) (-((1/2:ℝ) • (Q+Qᵀ)))) (dmv U y) (dmv U y)-
+      bil (fromBlocks 0 ((1/2:ℝ) • P) ((1/2:ℝ) • Pᵀ) (-((1/2:ℝ) • (Q+Qᵀ)))) (dmv U' y) (dmv U' y)=
+      bil (U-U') (y ∘ Sum.inl) (fun x => ∑ u,P x u*y (Sum.inr u)) := by
+  rw [phys_form,phys_form]
+  have e1 : ∀ V : Matrix I I ℝ,(dmv V y ∘ Sum.inl)=fun l => ∑ u,V l u*y (Sum.inl u) := fun V => by
+    funext l; simp [Function.comp,dmv_inl]
+  have e2 : ∀ V : Matrix I I ℝ,(dmv V y ∘ Sum.inr)=y ∘ Sum.inr := fun V => by
+    funext l; simp [Function.comp,dmv_inr]
+  rw [e1,e1,e2,e2]
+  simp only [bil,sub_apply,Function.comp]
+  have : ∀ (V : Matrix I I ℝ),Vᵀ=V → ∑ a,∑ b,(∑ u,V a u*y (Sum.inl u))*P a b*y (Sum.inr b)=
+      ∑ a,∑ b,y (Sum.inl a)*V a b*(∑ u,P b u*y (Sum.inr u)) := by
+    intro V hV
+    simp only [sum_mul,mul_sum]
+    calc _=∑ a,∑ u,∑ b,V a u*y (Sum.inl u)*P a b*y (Sum.inr b) := sum_congr rfl fun a _ => sum_comm
+      _=∑ u,∑ a,∑ b,V a u*y (Sum.inl u)*P a b*y (Sum.inr b) := sum_comm
+      _=_ := sum_congr rfl fun u _ => sum_congr rfl fun a _ => sum_congr rfl fun b _ => by
+          rw [← transpose_apply V a u,hV]; ring
+  rw [this U hU,this U' hU']
+  simp only [← sum_sub_distrib]
+  exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => by ring
+
+section
+open scoped Matrix.Norms.L2Operator
+
+/-- **The cost of changing the root** (realization: "the slab changed as in Lemma le:gr-loc, at
+the cost of the face band and of `O(ε)`"): with `‖U-U_1‖≤e` and `U_1-U'` face-localized, the cross
+term is at most `\frac{eAK_1}2\|y\|^2+\frac{LC_sAK_ρ}2\|y\|^2_{e^{-sd}}`. -/
+theorem root_swap_bound (U U1 U' P : Matrix I I ℝ) {e L s : ℝ} (hs : 0<s) (hL : 0 ≤ L) (he : ‖U-U1‖ ≤ e)
+    (hX : ∀ x y,|(U1-U') x y| ≤ L*Real.exp (-s*faceDist x y)) {A K1 Kρ : ℝ}
+    (hA : ∀ l,∑ u,(abs (P l u)) ≤ A) (hK1 : ∀ u,∑ l,(fun _ => (1:ℝ)) l*(abs (P l u)) ≤ K1*(fun _ => (1:ℝ)) u)
+    (hKρ : ∀ u,∑ l,Real.exp (-s*faceDepth l)*(abs (P l u)) ≤ Kρ*Real.exp (-s*faceDepth u))
+    (h1 : 1 ≤ A*K1) (h2 : 1 ≤ A*Kρ) (y : J → ℝ) :
+    |bil (U-U') (y ∘ Sum.inl) (fun x => ∑ u,P x u*y (Sum.inr u))| ≤
+      e*(A*K1)/2*wsum (fun _ => 1) y+L*faceC s*(A*Kρ)/2*wsum (fun x => Real.exp (-s*faceDepth x)) y := by
+  set w : I → ℝ := fun x => ∑ u,P x u*y (Sum.inr u)
+  have split : bil (U-U') (y ∘ Sum.inl) w=bil (U-U1) (y ∘ Sum.inl) w+bil (U1-U') (y ∘ Sum.inl) w := by
+    rw [← bil_add]; congr 1; abel
+  rw [split]
+  have b1 := opn_bil (U-U1) (y ∘ Sum.inl) w
+  have b2 := face_form (U1-U') hs hL hX (y ∘ Sum.inl) w
+  have c1 := weight_conj P (fun _ => (1:ℝ)) (fun _ => zero_le_one) hA hK1 (y ∘ Sum.inr)
+  have c2 := weight_conj P (fun x => Real.exp (-s*faceDepth x)) (fun _ => (Real.exp_pos _).le) hA hKρ (y ∘ Sum.inr)
+  simp only [one_mul,Function.comp] at c1 c2 b1 b2
+  have e0 : 0 ≤ e := (norm_nonneg _).trans he
+  have hC : 0 ≤ L*faceC s := by unfold faceC; positivity
+  have s1 : 0 ≤ ∑ l,y (Sum.inl l)^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have s2 : 0 ≤ ∑ l,Real.exp (-s*faceDepth l)*y (Sum.inl l)^2 := sum_nonneg fun l _ => mul_nonneg (Real.exp_pos _).le (sq_nonneg _)
+  have s3 : 0 ≤ ∑ l,y (Sum.inr l)^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have s4 : 0 ≤ ∑ l,Real.exp (-s*faceDepth l)*y (Sum.inr l)^2 := sum_nonneg fun l _ => mul_nonneg (Real.exp_pos _).le (sq_nonneg _)
+  have w1 : wsum (fun _ => 1) y=∑ l,y (Sum.inl l)^2+∑ l,y (Sum.inr l)^2 := by simp [wsum]
+  have w2 : wsum (fun x => Real.exp (-s*faceDepth x)) y=∑ l,Real.exp (-s*faceDepth l)*y (Sum.inl l)^2+
+      ∑ l,Real.exp (-s*faceDepth l)*y (Sum.inr l)^2 := by simp [wsum]
+  rw [w1,w2]
+  have t1 : ‖U-U1‖*((1/2)*∑ x,y (Sum.inl x)^2+(1/2)*∑ x,w x^2) ≤ e*(A*K1)/2*(∑ l,y (Sum.inl l)^2+∑ l,y (Sum.inr l)^2) := by
+    have : (1/2)*∑ x,y (Sum.inl x)^2+(1/2)*∑ x,w x^2 ≤ (A*K1)/2*(∑ l,y (Sum.inl l)^2+∑ l,y (Sum.inr l)^2) := by
+      simp only [w]; nlinarith
+    calc _ ≤ e*((1/2)*∑ x,y (Sum.inl x)^2+(1/2)*∑ x,w x^2) :=
+          mul_le_mul_of_nonneg_right he (by have : 0 ≤ ∑ x,w x^2 := sum_nonneg fun _ _ => sq_nonneg _; positivity)
+      _ ≤ e*((A*K1)/2*(∑ l,y (Sum.inl l)^2+∑ l,y (Sum.inr l)^2)) := mul_le_mul_of_nonneg_left this e0
+      _=_ := by ring
+  have t2 : L*faceC s*((1/2)*∑ x,Real.exp (-s*faceDepth x)*y (Sum.inl x)^2+(1/2)*∑ x,Real.exp (-s*faceDepth x)*w x^2) ≤
+      L*faceC s*(A*Kρ)/2*(∑ l,Real.exp (-s*faceDepth l)*y (Sum.inl l)^2+∑ l,Real.exp (-s*faceDepth l)*y (Sum.inr l)^2) := by
+    have : (1/2)*∑ x,Real.exp (-s*faceDepth x)*y (Sum.inl x)^2+(1/2)*∑ x,Real.exp (-s*faceDepth x)*w x^2 ≤
+        (A*Kρ)/2*(∑ l,Real.exp (-s*faceDepth l)*y (Sum.inl l)^2+∑ l,Real.exp (-s*faceDepth l)*y (Sum.inr l)^2) := by
+      simp only [w]; nlinarith
+    calc _ ≤ L*faceC s*((A*Kρ)/2*(∑ l,Real.exp (-s*faceDepth l)*y (Sum.inl l)^2+
+          ∑ l,Real.exp (-s*faceDepth l)*y (Sum.inr l)^2)) := mul_le_mul_of_nonneg_left this hC
+      _=_ := by ring
+  refine (abs_add_le _ _).trans ?_
+  linarith
+
+end
+
 end
 end SlabHeat3D
