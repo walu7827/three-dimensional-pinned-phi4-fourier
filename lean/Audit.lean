@@ -12436,3 +12436,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.S0_frozen
 #print axioms SlabHeat3D.first_variation
 #print axioms SlabHeat3D.primal_minimum
+#print axioms SlabHeat3D.posMul_norm_le
+#print axioms SlabHeat3D.posJ_norm_le
+#print axioms SlabHeat3D.one_norm_le'
+#print axioms SlabHeat3D.phiW_ok
+#print axioms SlabHeat3D.PW_norm_le
