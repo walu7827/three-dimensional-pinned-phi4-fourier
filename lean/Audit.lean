@@ -12448,3 +12448,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gW_true
 #print axioms SlabHeat3D.primal_width_value
 #print axioms SlabHeat3D.primal_value_analytic
+#print axioms SlabHeat3D.kinetic_width_analytic
+#print axioms SlabHeat3D.analytic_continuation_pos
+#print axioms SlabHeat3D.crossing_bath_bounds
