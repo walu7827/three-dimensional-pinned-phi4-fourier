@@ -12246,3 +12246,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.jLim_retJ3
 #print axioms SlabHeat3D.retG_iint_inner
 #print axioms SlabHeat3D.retG_factor
+#print axioms SlabHeat3D.ret2_ten

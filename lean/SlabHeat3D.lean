@@ -730,3 +730,4 @@ import SlabHeat3D.M4RetJKer
 import SlabHeat3D.M4Ret2Off
 import SlabHeat3D.M4Ret2Sym
 import SlabHeat3D.M4Ret2TenI
+import SlabHeat3D.M4Ret2TenS
