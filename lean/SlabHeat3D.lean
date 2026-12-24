@@ -772,3 +772,4 @@ import SlabHeat3D.M6Primal
 import SlabHeat3D.M6Closure
 import SlabHeat3D.M6KineticAnalytic
 import SlabHeat3D.M6Causal
+import SlabHeat3D.M6Laplace

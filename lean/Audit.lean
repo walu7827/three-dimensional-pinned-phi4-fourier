@@ -12472,3 +12472,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.driven_causal
 #print axioms SlabHeat3D.driven_global_growth
 #print axioms SlabHeat3D.driven_global_bulk
+#print axioms SlabHeat3D.driven_laplace_eq
