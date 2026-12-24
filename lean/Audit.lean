@@ -12483,3 +12483,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gB_reg_gen
 #print axioms SlabHeat3D.lip3
 #print axioms SlabHeat3D.main_P1
+#print axioms SlabHeat3D.ray_fiber_pos
+#print axioms SlabHeat3D.ray_fiber_neg
