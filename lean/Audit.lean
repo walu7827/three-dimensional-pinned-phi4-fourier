@@ -12374,3 +12374,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.evenK_kloc
 #print axioms SlabHeat3D.oddK_kloc
 #print axioms SlabHeat3D.trig_kernels_loc
+#print axioms SlabHeat3D.midK_zeroK
+#print axioms SlabHeat3D.perHat_zero'
+#print axioms SlabHeat3D.polE_eq
+#print axioms SlabHeat3D.polO_eq
+#print axioms SlabHeat3D.frozen_pieces
