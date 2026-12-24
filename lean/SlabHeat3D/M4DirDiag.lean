@@ -254,5 +254,174 @@ theorem first_polMat {ν : ℝ} (hν : 0<ν) (fE fO : I → ℝ) (hE : ∀ d,fE 
   refine h.trans (congrArg polMat (funext fun β => ?_))
   exact diag_first hν fE fO hE hO cE cO β.1 β.2
 
+/-- The position multiplier `c(l/n)` on one component. -/
+def posMul (c : ℝ → ℝ) : Matrix I I ℝ := diagonal (fun l => c (((l.1:ℕ):ℝ)/n))
+
+theorem symprod_apply (c : ℝ → ℝ) (P : Matrix I I ℝ) (l l' : I) :
+    ((1/2:ℝ) • (posMul (n:=n) (M:=M) c*P+P*posMul c) : Matrix I I ℝ) l l'=
+      (1/2)*(c (((l.1:ℕ):ℝ)/n)+c (((l'.1:ℕ):ℝ)/n))*P l l' := by
+  simp [posMul,Matrix.diagonal_mul,Matrix.mul_diagonal]; ring
+
+/-- **A midpoint kernel is the symmetric product of its position factor with the periodic kernel**,
+up to `O(L R/n)` in the interior and a face term from the corner blocks (directional.tex, the
+realization and `[a]_i`: "the symmetric product of the position factors and the periodically
+sampled wave-number factors"). -/
+theorem sym_mid_form {c : ℝ → ℝ} {L c0 : ℝ} (hL : 0 ≤ L) (hc : ∀ x y,|c x-c y| ≤ L*|x-y|) (hc0 : ∀ x,|c x| ≤ c0)
+    {R : ℕ} (hR : 2*R<n+1) {f : ℤ → Face M → ℝ} (hf : NRange R f) {F1 : ℝ}
+    (hF : ∀ v : I,∑ u : I,(abs (f ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2))) ≤ F1)
+    (hF' : ∀ v : I,∑ u : I,(abs (f ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2))) ≤ F1)
+    (hW : ∀ v : I,∑ u : I,(abs (wrapP f (v-u))) ≤ F1) (hW' : ∀ v : I,∑ u : I,(abs (wrapP f (u-v))) ≤ F1)
+    {t : ℝ} (ht : 0<t) (x z : I → ℝ) :
+    |∑ l,∑ l',x l*(midK n c f-(1/2:ℝ) • (posMul c*perK (wrapP f)+perK (wrapP f)*posMul c) : Matrix I I ℝ) l l'*z l'| ≤
+      L*R/(2*n)*F1*((1/2)*∑ l,x l^2+(1/2)*∑ l,z l^2)+
+        c0*F1*((1/2)*∑ l,rhoF t R l*x l^2+(1/2)*∑ l,rhoF t R l*z l^2) := by
+  have hc00 : 0 ≤ c0 := (abs_nonneg _).trans (hc0 0)
+  have hF0 : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (hF (Classical.arbitrary I))
+  have hn0 : (0:ℝ) ≤ n := Nat.cast_nonneg _
+  set k1 := L*R/(2*n)
+  have hk1 : 0 ≤ k1 := by positivity
+  set sh : I → ℝ := fun l => if depthR l ≤ R then 1 else 0
+  set A : I → I → ℝ := fun l l' => k1*(abs (f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2)))+
+    c0*(sh l*sh l')*(abs (wrapP f (l-l')))
+  have hsh0 : ∀ l,0 ≤ sh l := fun l => by simp only [sh]; split_ifs <;> norm_num
+  have hsh1 : ∀ l,sh l ≤ 1 := fun l => by simp only [sh]; split_ifs <;> norm_num
+  have hA0 : ∀ l l',0 ≤ A l l' := fun l l' => by
+    have := mul_nonneg (hsh0 l) (hsh0 l'); positivity
+  -- pointwise bound on the entries
+  have pt : ∀ l l',|(midK n c f-(1/2:ℝ) • (posMul c*perK (wrapP f)+perK (wrapP f)*posMul c) : Matrix I I ℝ) l l'| ≤ A l l' := by
+    intro l l'
+    rw [sub_apply,symprod_apply]
+    have hl := l.1.isLt; have hl' := l'.1.isLt
+    by_cases hnc : ((l.1:ℕ):ℤ)-(l'.1:ℕ)<n+1-R ∧ ((l'.1:ℕ):ℤ)-(l.1:ℕ)<n+1-R
+    · -- not a corner pair: compare coefficients
+      have hper := mid_eq_per hf hR l l' hnc
+      simp only [midK,one_mul] at hper
+      rw [show perK (wrapP f) l l'=f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2) from by rw [← hper]]
+      simp only [midK]
+      set a : ℝ := ((l.1:ℕ):ℝ); set a' : ℝ := ((l'.1:ℕ):ℝ)
+      set fv := f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2)
+      by_cases hr : (|((l.1:ℕ):ℤ)-((l'.1:ℕ):ℤ)|) ≤ R
+      · have e : c ((a+a')/(2*n))*fv-(1/2)*(c (a/n)+c (a'/n))*fv=
+            ((1/2)*((c ((a+a')/(2*n))-c (a/n))+(c ((a+a')/(2*n))-c (a'/n))))*fv := by ring
+        rw [e,abs_mul]
+        have h1 := hc ((a+a')/(2*n)) (a/n)
+        have h2 := hc ((a+a')/(2*n)) (a'/n)
+        have hd : |a-a'| ≤ R := by
+          have : ((|((l.1:ℕ):ℤ)-((l'.1:ℕ):ℤ)|:ℤ):ℝ) ≤ (R:ℝ) := by exact_mod_cast hr
+          push_cast at this; exact this
+        have q1 : |(a+a')/(2*n)-a/n| ≤ R/(2*n) := by
+          rcases eq_or_lt_of_le hn0 with h0|h0
+          · rw [← h0]; simp
+          · rw [show (a+a')/(2*n)-a/n=(a'-a)/(2*n) by field_simp; ring,abs_div,abs_of_pos (by positivity : (0:ℝ)<2*n)]
+            rw [abs_sub_comm]; gcongr
+        have q2 : |(a+a')/(2*n)-a'/n| ≤ R/(2*n) := by
+          rcases eq_or_lt_of_le hn0 with h0|h0
+          · rw [← h0]; simp
+          · rw [show (a+a')/(2*n)-a'/n=(a-a')/(2*n) by field_simp; ring,abs_div,abs_of_pos (by positivity : (0:ℝ)<2*n)]
+            gcongr
+        have b : |(1/2)*((c ((a+a')/(2*n))-c (a/n))+(c ((a+a')/(2*n))-c (a'/n)))| ≤ k1 := by
+          rw [abs_mul,abs_of_pos (by norm_num : (0:ℝ)<1/2)]
+          have := abs_add_le (c ((a+a')/(2*n))-c (a/n)) (c ((a+a')/(2*n))-c (a'/n))
+          have m1 := mul_le_mul_of_nonneg_left q1 hL
+          have m2 := mul_le_mul_of_nonneg_left q2 hL
+          have : k1=L*(R/(2*n)) := by simp only [k1]; ring
+          nlinarith
+        have := mul_le_mul_of_nonneg_right b (abs_nonneg fv)
+        have : 0 ≤ c0*(sh l*sh l')*(abs (wrapP f (l-l'))) := by have := mul_nonneg (hsh0 l) (hsh0 l'); positivity
+        simp only [A]; linarith
+      · have : fv=0 := hf _ _ (not_le.mp hr)
+        rw [this]; simp only [mul_zero,sub_zero,abs_zero]; exact hA0 l l'
+    · -- a corner pair: both layers are near a face
+      have hz : f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2)=0 := by
+        refine hf _ _ ?_
+        rcases not_and_or.mp hnc with h|h
+        · exact lt_abs.mpr (Or.inl (by omega))
+        · exact lt_abs.mpr (Or.inr (by omega))
+      have hs : sh l=1 ∧ sh l'=1 := by
+        simp only [sh]
+        have dl : depthR l ≤ R ∧ depthR l' ≤ R := by
+          unfold depthR
+          rcases not_and_or.mp hnc with h|h
+          · constructor
+            · have : min l.1.val (n-l.1.val) ≤ R := by omega
+              exact_mod_cast this
+            · have : min l'.1.val (n-l'.1.val) ≤ R := by omega
+              exact_mod_cast this
+          · constructor
+            · have : min l.1.val (n-l.1.val) ≤ R := by omega
+              exact_mod_cast this
+            · have : min l'.1.val (n-l'.1.val) ≤ R := by omega
+              exact_mod_cast this
+        rw [if_pos dl.1,if_pos dl.2]; simp
+      simp only [midK,hz,mul_zero,zero_sub,abs_neg,perK]
+      simp only [A,hs.1,hs.2,hz,abs_zero,mul_zero,zero_add,mul_one]
+      rw [abs_mul]
+      have : |(1/2)*(c (((l.1:ℕ):ℝ)/n)+c (((l'.1:ℕ):ℝ)/n))| ≤ c0 := by
+        rw [abs_mul,abs_of_pos (by norm_num : (0:ℝ)<1/2)]
+        have := abs_add_le (c (((l.1:ℕ):ℝ)/n)) (c (((l'.1:ℕ):ℝ)/n))
+        linarith [hc0 (((l.1:ℕ):ℝ)/n),hc0 (((l'.1:ℕ):ℝ)/n)]
+      exact mul_le_mul_of_nonneg_right this (abs_nonneg _)
+  -- row and column bounds
+  have row : ∀ l,∑ l',A l l' ≤ k1*F1+c0*F1*rhoF t R l := by
+    intro l
+    have h1 := mul_le_mul_of_nonneg_left (hF l) hk1
+    have h2 : ∑ l',sh l*sh l'*(abs (wrapP f (l-l'))) ≤ F1*rhoF t R l := by
+      have : ∀ l',sh l*sh l'*(abs (wrapP f (l-l'))) ≤ sh l*(abs (wrapP f (l-l'))) := by
+        intro l'
+        have := mul_le_mul_of_nonneg_left (hsh1 l') (hsh0 l)
+        exact mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg _)
+      refine (sum_le_sum fun l' _ => this l').trans ?_
+      rw [← mul_sum]
+      have hrf : sh l ≤ rhoF t R l := by
+        simp only [sh]; split_ifs with h
+        · exact one_le_rhoF ht h
+        · unfold rhoF; positivity
+      have := mul_le_mul hrf (hW l) (sum_nonneg fun u _ => abs_nonneg _) (by unfold rhoF; positivity)
+      linarith
+    have e : ∑ l',A l l'=k1*∑ l' : I,(abs (f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2)))+
+        c0*∑ l' : I,sh l*sh l'*(abs (wrapP f (l-l'))) := by
+      simp only [A,sum_add_distrib,mul_sum]; congr 1 <;> exact sum_congr rfl fun _ _ => by ring
+    rw [e]
+    have h3 := mul_le_mul_of_nonneg_left h2 hc00
+    nlinarith
+  have col : ∀ l',∑ l,A l l' ≤ k1*F1+c0*F1*rhoF t R l' := by
+    intro l'
+    have h1 := mul_le_mul_of_nonneg_left (hF' l') hk1
+    have h2 : ∑ l,sh l*sh l'*(abs (wrapP f (l-l'))) ≤ F1*rhoF t R l' := by
+      have : ∀ l,sh l*sh l'*(abs (wrapP f (l-l'))) ≤ sh l'*(abs (wrapP f (l-l'))) := by
+        intro l
+        have := mul_le_mul_of_nonneg_right (hsh1 l) (hsh0 l')
+        exact mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg _)
+      refine (sum_le_sum fun l _ => this l).trans ?_
+      rw [← mul_sum]
+      have hrf : sh l' ≤ rhoF t R l' := by
+        simp only [sh]; split_ifs with h
+        · exact one_le_rhoF ht h
+        · unfold rhoF; positivity
+      have := mul_le_mul hrf (hW' l') (sum_nonneg fun u _ => abs_nonneg _) (by unfold rhoF; positivity)
+      linarith
+    have e : ∑ l,A l l'=k1*∑ l : I,(abs (f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2)))+
+        c0*∑ l : I,sh l*sh l'*(abs (wrapP f (l-l'))) := by
+      simp only [A,sum_add_distrib,mul_sum]; congr 1 <;> exact sum_congr rfl fun _ _ => by ring
+    rw [e]
+    have h3 := mul_le_mul_of_nonneg_left h2 hc00
+    nlinarith
+  calc _ ≤ ∑ l,∑ l',A l l'*(abs (x l))*(abs (z l')) := by
+        refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => (abs_sum_le_sum_abs _ _).trans
+          (sum_le_sum fun l' _ => ?_))
+        rw [abs_mul,abs_mul]
+        have := pt l l'
+        have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left this (abs_nonneg (x l))) (abs_nonneg (z l'))
+        linarith
+    _ ≤ (1/2)*∑ l,(k1*F1+c0*F1*rhoF t R l)*x l^2+(1/2)*∑ l,(k1*F1+c0*F1*rhoF t R l)*z l^2 :=
+        wschur_le A hA0 _ _ row col x z
+    _=_ := by
+        simp only [add_mul,sum_add_distrib,← mul_sum]
+        have e1 : ∑ l,c0*F1*rhoF t R l*x l^2=c0*F1*∑ l,rhoF t R l*x l^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        have e2 : ∑ l,c0*F1*rhoF t R l*z l^2=c0*F1*∑ l,rhoF t R l*z l^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        rw [e1,e2]; ring
+
 end
 end SlabHeat3D
