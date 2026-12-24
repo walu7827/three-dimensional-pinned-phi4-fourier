@@ -12341,3 +12341,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.realMat_far
 #print axioms SlabHeat3D.realMat_cut
 #print axioms SlabHeat3D.roots_floc
+
+#print axioms SlabHeat3D.laplace_primitive
+#print axioms SlabHeat3D.laplace_lag_double
+#print axioms SlabHeat3D.resolvent_pair_dynkin
+#print axioms SlabHeat3D.resolvent_pair_cauchy
+#print axioms SlabHeat3D.physical_width_bridge
+#print axioms SlabHeat3D.width_bridge_limit
+#print axioms SlabHeat3D.laplace_record
+#print axioms SlabHeat3D.width_admittance_record
+#print axioms SlabHeat3D.width_kinetic_limit
+#print axioms SlabHeat3D.intercept_kinetic_identification

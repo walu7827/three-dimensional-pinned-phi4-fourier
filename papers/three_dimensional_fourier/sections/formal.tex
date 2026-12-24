@@ -53,9 +53,17 @@ The stability bound \eqref{eq:stable} in Estimate~\ref{est:p}
 model: \texttt{stable\_estimate}. Along every sequence with
 $n\to\infty$, $c\le M/n\le C$ and $n\eps^2\to\ell$, eventually
 $K_e$ is invertible and $\|K_e^{-1}\|+\|K_e^{-1}B\|\le C_\ell$.\\[3pt]
-Positive widths in Proposition~\ref{pr:cross}, the remaining parts of
-Estimate~\ref{est:p} and Section~\ref{sec:kin} & The Lean proofs remain
-incomplete.\\
+Positive widths in Proposition~\ref{pr:cross} and the identification
+\eqref{eq:bridge} & Verified: \texttt{physical\_width\_bridge},
+\texttt{width\_admittance\_record}, \texttt{width\_kinetic\_limit},
+\texttt{intercept\_kinetic\_identification}. For every sequence
+$\alpha_n\to\alpha>0$, $G_n(\alpha_n\eps^2)$ converges to
+$\int_0^\infty ye^{-y}\bar J(y/\alpha)\,dy$, with $\bar J$ the limit in
+\eqref{eq:cross}; with Estimate~\ref{est:p} this limit tends to $\G$ as
+$\alpha\downarrow0$. Its equality with the variational value
+\eqref{eq:primal} is not yet verified.\\[3pt]
+The remaining parts of Estimate~\ref{est:p} and Section~\ref{sec:kin}
+& The Lean proofs remain incomplete.\\
 \bottomrule
 \end{tabular}
 \end{center}
