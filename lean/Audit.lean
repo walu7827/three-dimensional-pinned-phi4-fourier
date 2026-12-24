@@ -11803,3 +11803,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.bil_en
 #print axioms SlabHeat3D.pert_en
 #print axioms SlabHeat3D.transport_decomp
+#print axioms SlabHeat3D.psd_factor
+#print axioms SlabHeat3D.prodOp_comp
+#print axioms SlabHeat3D.inner_prodOp
+#print axioms SlabHeat3D.legOp_eq_prodOp
+#print axioms SlabHeat3D.prodOp_comm_leg
+#print axioms SlabHeat3D.leg_lift
