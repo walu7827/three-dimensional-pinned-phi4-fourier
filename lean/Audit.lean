@@ -12434,3 +12434,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.posJ_smul'
 #print axioms SlabHeat3D.frozen_sum
 #print axioms SlabHeat3D.S0_frozen
+#print axioms SlabHeat3D.first_variation
+#print axioms SlabHeat3D.primal_minimum
