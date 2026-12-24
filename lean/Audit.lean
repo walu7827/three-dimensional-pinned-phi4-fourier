@@ -12402,3 +12402,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.legDecay_even
 #print axioms SlabHeat3D.EulerSum.legDecay_odd
 #print axioms SlabHeat3D.EulerSum.legDecay_one
+#print axioms SlabHeat3D.real_collision_symm
+#print axioms SlabHeat3D.real_collision_nonneg
+#print axioms SlabHeat3D.resolvent_inner_coercive
+#print axioms SlabHeat3D.resolvent_norm_le
