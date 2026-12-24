@@ -289,5 +289,164 @@ theorem firstDif_row (ν g ε : ℝ) (v : Field n M) (c c1 : ℝ → ℝ) (f : �
           · exact hMc l'
       _=_ := by ring
 
+/-- Row and column sums of a midpoint kernel: `≤c_0F_1`. -/
+theorem midK_sums {L c0 F1 : ℝ} {R : ℕ} {c : ℝ → ℝ} {f : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f) :
+    (∀ l,∑ u,(abs (midK n c f l u)) ≤ c0*F1) ∧ (∀ u,∑ l,(abs (midK n c f l u)) ≤ c0*F1) := by
+  have hc0 := gm_c0 g
+  have pt : ∀ l u : I,(abs (midK n c f l u)) ≤ c0*(abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2))) := by
+    intro l u; simp only [midK]; rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right (g.2.1 _) (abs_nonneg _)
+  constructor
+  · intro l
+    calc _ ≤ ∑ u,c0*(abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2))) := sum_le_sum fun u _ => pt l u
+      _ ≤ c0*F1 := by rw [← mul_sum]; exact mul_le_mul_of_nonneg_left (g.2.2.2.1 l) hc0
+  · intro u
+    calc _ ≤ ∑ l,c0*(abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2))) := sum_le_sum fun l _ => pt l u
+      _ ≤ c0*F1 := by rw [← mul_sum]; exact mul_le_mul_of_nonneg_left (g.2.2.2.2 u) hc0
+
+/-- The diagonal weight matrix of `wsum ρ`. -/
+def wdiag (ρ : I → ℝ) : Matrix J J ℝ := diagonal (Sum.elim ρ ρ)
+
+theorem wsum_bil (ρ : I → ℝ) (y : J → ℝ) : wsum ρ y=bil (wdiag ρ) y y := by
+  simp only [wsum,bil,wdiag,diagonal_apply,Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr,mul_ite,mul_zero,
+    ite_mul,zero_mul,Sum.inl.injEq,Sum.inr.injEq,reduceCtorEq,if_false,sum_const_zero,add_zero,zero_add,
+    sum_ite_eq,mem_univ,if_true]
+  congr 1 <;> exact sum_congr rfl fun _ _ => by ring
+
+/-- The energy-coordinate map `y\mapsto(Um,p)`. -/
+def dmM (U : Matrix I I ℝ) : Matrix J J ℝ := fromBlocks U 0 0 1
+
+theorem dmv_eq (U : Matrix I I ℝ) (y : J → ℝ) : dmv U y=dmM U *ᵥ y := rfl
+
+theorem bil_conj {X : Type*} [Fintype X] (P D : Matrix X X ℝ) (y : X → ℝ) :
+    bil (Pᵀ*D*P) y y=bil D (P *ᵥ y) (P *ᵥ y) := by
+  rw [bil_dot,bil_dot,← mulVec_mulVec,← mulVec_mulVec,dotProduct_mulVec,vecMul_transpose]
+
+/-- A weight on the energy coordinates as a matrix. -/
+def dW (U : Matrix I I ℝ) (ρ : I → ℝ) : Matrix J J ℝ := (dmM U)ᵀ*wdiag ρ*dmM U
+
+theorem wsum_dW (U : Matrix I I ℝ) (ρ : I → ℝ) (y : J → ℝ) : wsum ρ (dmv U y)=bil (dW U ρ) y y := by
+  rw [dW,bil_conj,wsum_bil,dmv_eq]
+
+/-- The derivative of a symmetric form along `B`: `2⟨By,Ay⟩=⟨y,(B^TA+AB)y⟩`. -/
+theorem drv_bil {X : Type*} [Fintype X] (B A : Matrix X X ℝ) (hA : Aᵀ=A) (y : X → ℝ) :
+    2*((B *ᵥ y) ⬝ᵥ (A *ᵥ y))=bil (Bᵀ*A+A*B) y y := by
+  rw [bil_add,bil_dot,bil_dot,← mulVec_mulVec,← mulVec_mulVec,dotProduct_mulVec y Bᵀ,vecMul_transpose,
+    dotProduct_mulVec y A,← hA,vecMul_transpose,hA,dotProduct_comm (A *ᵥ y)]
+  ring
+
+theorem transport_leg_mat {ν ε : ℝ} (hν : 0<ν) (v : Field n M) {U U1 : Matrix I I ℝ} (hU : Uᵀ=U)
+    (hK : U*U=hartreeMatrix ν 1 ε v)
+    -- the symbol: kernels of normal range `R`, even/odd profiles, smooth position factors
+    {R : ℕ} (hR : 2*(R+1)<n+1) {fE fO : ℤ → Face M → ℝ} (hfE : NRange R fE) (hfO : NRange R fO)
+    (hsE : ∀ p x,fE (-p) (-x)=fE p x) (hsO : ∀ p x,fO (-p) (-x)=-fO p x)
+    {B : ℝ} {cE cE1 cE2 cO cO1 cO2 : ℝ → ℝ}
+    (hcE : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cE (cE1 x) x) (hcE1 : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cE1 (cE2 x) x)
+    (hBE : ∀ x ∈ Set.Icc (0:ℝ) 1,|cE2 x| ≤ B)
+    (hcO : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cO (cO1 x) x) (hcO1 : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cO1 (cO2 x) x)
+    (hBO : ∀ x ∈ Set.Icc (0:ℝ) 1,|cO2 x| ≤ B)
+    -- the midpoint kernels of the first-order term
+    {L c0 F1 : ℝ}
+    (gE : GoodMid (n:=n) L c0 (R+1) F1 (fun y => 1*cE1 y) (ndiff fE))
+    (gO : GoodMid (n:=n) L c0 (R+1) F1 (fun y => 1*cO1 y) (ndiff fO))
+    (wE : GoodWrap (n:=n) F1 (ndiff fE)) (wO : GoodWrap (n:=n) F1 (ndiff fO))
+    -- the first-order remainder
+    {Cr : ℝ}
+    (hrE : ∀ l,∑ l',(abs (firstDif ν 1 ε v cE cE1 fE l l')) ≤ Cr) (hcE' : ∀ l',∑ l,(abs (firstDif ν 1 ε v cE cE1 fE l l')) ≤ Cr)
+    (hrO : ∀ l,∑ l',(abs (firstDif ν 1 ε v cO cO1 fO l l')) ≤ Cr) (hcO' : ∀ l',∑ l,(abs (firstDif ν 1 ε v cO cO1 fO l l')) ≤ Cr)
+    -- the bare periodic root
+    {t s Q Qi : ℝ} (ht : 0<t) (hts : t ≤ s) (hQ : 0 ≤ Q) (hQi : 0 ≤ Qi)
+    (hUt : ∀ i j,|bareRoot ν n M i j| ≤ Q*Real.exp (-t*torusSteps i j))
+    (hUs : ∀ i j : I,|bareRoot ν n M i j| ≤ Q*Real.exp (-s*torusSteps i j))
+    (hi : ∀ i j : I,|(bareRoot ν n M)⁻¹ i j| ≤ Qi*Real.exp (-t*torusSteps i j))
+    {AU K1 KF : ℝ} (hAU : ∀ l,∑ u,(abs (bareRoot ν n M l u)) ≤ AU)
+    (hK1 : ∀ u,∑ l,(fun _ => (1:ℝ)) l*(abs (bareRoot ν n M l u)) ≤ K1*(fun _ => (1:ℝ)) u)
+    (hKF : ∀ u,∑ l,rhoF t (R+1) l*(abs (bareRoot ν n M l u)) ≤ KF*rhoF t (R+1) u)
+    (h11 : 1 ≤ AU*K1) (h1F : 1 ≤ AU*KF)
+    {AP KP : ℝ} (hAP : ∀ l,∑ u,(abs (perK (n:=n) (M:=M) (wrapP (ndiff fE)) l u)) ≤ AP)
+    (hKP : ∀ u,∑ l,rho0 t l*(abs (perK (n:=n) (M:=M) (wrapP (ndiff fE)) l u)) ≤ KP*rho0 t u) (h1P : 1 ≤ AP*KP)
+    -- the change of root
+    {e Lf sf : ℝ} (hsf : 0<sf) (hLf : 0 ≤ Lf) (he : ‖U-U1‖ ≤ e)
+    (hX : ∀ x y,|(U1-bareRoot ν n M) x y| ≤ Lf*Real.exp (-sf*faceDist x y))
+    {AM K1M KρM : ℝ} (hAM : ∀ l,∑ u,(abs (midK n (fun y => 1*cE1 y) (ndiff fE) l u)) ≤ AM)
+    (hK1M : ∀ u,∑ l,(fun _ => (1:ℝ)) l*(abs (midK n (fun y => 1*cE1 y) (ndiff fE) l u)) ≤ K1M*(fun _ => (1:ℝ)) u)
+    (hKρM : ∀ u,∑ l,Real.exp (-sf*faceDepth l)*(abs (midK n (fun y => 1*cE1 y) (ndiff fE) l u)) ≤
+      KρM*Real.exp (-sf*faceDepth u))
+    (h1M : 1 ≤ AM*K1M) (h2M : 1 ≤ AM*KρM)
+    -- the tail of the potential
+    (cb : ℝ) (w : I → ℝ) (hw : ∀ l,0 ≤ w l) {Cv q F : ℝ} (hCv : 0 ≤ Cv) (hq0 : 0 ≤ q)
+    (hv : ∀ l,|3*ε*(v l-cb)| ≤ Cv*w l)
+    (hqE : ∀ l l',midK n cE fE l l' ≠ 0 → w l ≤ q*w l' ∧ w l' ≤ q*w l)
+    (hFrE : ∀ l,∑ l',(abs (midK n cE fE l l')) ≤ F) (hFcE : ∀ l',∑ l,(abs (midK n cE fE l l')) ≤ F)
+    (hqO : ∀ l l',midK n cO fO l l' ≠ 0 → w l ≤ q*w l' ∧ w l' ≤ q*w l)
+    (hFrO : ∀ l,∑ l',(abs (midK n cO fO l l')) ≤ F) (hFcO : ∀ l',∑ l,(abs (midK n cO fO l l')) ≤ F)
+    -- the friction
+    {Af : ℝ}
+    (hrP : ∀ l,∑ l',(abs (((1/2:ℝ) • (U*U*midK n cE fE+midK n cE fE*(U*U))) l l')) ≤ Af)
+    (hcP : ∀ l',∑ l,(abs (((1/2:ℝ) • (U*U*midK n cE fE+midK n cE fE*(U*U))) l l')) ≤ Af)
+    (hrOf : ∀ l,∑ l',(abs (midK n cO fO l l')) ≤ Af) (hcOf : ∀ l',∑ l,(abs (midK n cO fO l l')) ≤ Af)
+    -- the precision of the generator change
+    {δ : ℝ} (hδ : 0<δ) :
+    let E := midK n cE fE
+    let O := midK n cO fO
+    let mE := midK n (fun y => 1*cE1 y) (ndiff fE)
+    let mO := midK n (fun y => 1*cO1 y) (ndiff fO)
+    let A := Dm (n:=n) (M:=M) ν*physM mE mO*Dm ν
+    let H : Matrix J J ℝ := (1/4:ℝ) • ((A*rotS-rotS*A)*Wm ν)
+    let Bg := (energyDriftMatrix U)ᵀ
+    let σE : SlabGrid n M × Bool → ℂ := fun β => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*((bareFrequency ν (gridPoint 0 β.1):ℂ)^2*perHat (wrapP fE) β.1)
+    let σO : SlabGrid n M × Bool → ℂ := fun β => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*(-(Complex.I*waveSign β.2*(bareFrequency ν (gridPoint 0 β.1):ℂ)*
+        perHat (wrapP fO) β.1))
+    let RD := (1/2:ℝ) • (posJ (fun y => 1*cE1 y)*polMat σE+polMat σE*posJ (fun y => 1*cE1 y))+
+      (1/2:ℝ) • (posJ (fun y => 1*cO1 y)*polMat σO+polMat σO*posJ (fun y => 1*cO1 y))
+    let aq := Qi*(2*(1+1/(t/2)))^3
+    let uq := Q*(2*(1+1/(s/2)))^3*(Q*(2*(1+1/(s-t/2)))^3)
+    let X : Matrix J J ℝ := (n:ℝ) • (Bgᵀ*realMat U E O+realMat U E O*Bg)+(Bgᵀ*H+H*Bg)
+    let Y : Matrix J J ℝ := RD+(3*((1+q)/2*((n:ℝ)*Cv*F))) • dW U w+((n:ℝ)*(6*Af)) • dW U (bandW (R+1))+
+      ((3/2)*(1*B/(2*n)*F1)) • dW U (fun _ => 1)+((3/2)*Cr) • dW U (bandW (R+1))+
+      (e*(AM*K1M)/2) • wdiag (fun _ => 1)+(Lf*faceC sf*(AM*KρM)/2) • wdiag (fun x => Real.exp (-sf*faceDepth x))+
+      ((3/2)*(L*((R+1:ℕ):ℝ)/(2*n)*F1*(AU*K1))) • wdiag (fun _ => 1)+((3/2)*(c0*F1*(AU*KF))) • wdiag (rhoF t (R+1))+
+      ((1/4)*(L/n*(Q*(2*(1+1/(t/2)))^3))*(AP*KP)) • wdiag (rho0 t)+
+      (L/(2*n)*((2*F1)*aq)*((uq+1)*(uq+1))) • wdiag (rhoR t (R+1))+
+      (c0*((2*F1)*aq)*(2*((uq+1)*(uq+1)))) • wdiag (rhoF t (R+1))+
+      (‖H‖*δ+‖H‖*(δ⁻¹*(4*e^2))) • wdiag (fun _ => 1)+
+      (‖H‖*(δ⁻¹*(4*(Lf*faceC sf)^2+8))) • wdiag (fun x => Real.exp (-sf*faceDepth x))
+    ∀ y : J → ℝ,bil X y y ≤ bil Y y y := by
+  intro E O mE mO A H Bg σE σO RD aq uq X Y y
+  have hp := bare_root_symm (n:=n) (M:=M) hν
+  have hE : Eᵀ=E := midK_transpose hsE
+  have hO : Oᵀ=-O := by
+    simp only [O]; rw [midK_transpose_gen,← midK_neg]
+    congr 1; funext d x; simp only [reflP]; exact hsO d x
+  have h := transport_leg hν v hU hK hR hfE hfO hsE hsO hcE hcE1 hBE hcO hcO1 hBO gE gO wE wO hrE hcE' hrO hcO' ht hts hQ hQi hUt hUs hi hAU hK1 hKF h11 h1F hAP hKP h1P hsf hLf he hX hAM hK1M hKρM h1M h2M cb w hw hCv hq0 hv hqE hFrE hFcE hqO hFrO hFcO hrP hcP hrOf hcOf hδ y
+  simp only at h
+  have hX : bil X y y=(n:ℝ)*(2*((Bg *ᵥ y) ⬝ᵥ (realMat U E O *ᵥ y)))+bil (Bgᵀ*H+H*Bg) y y := by
+    simp only [X]; rw [bil_add,bil_smul,drv_bil _ _ (realMat_transpose hU hE hO)]
+  have hoff : offBd t s Qi Q L c0 (2*F1) (R+1) y=
+      (L/(2*n)*((2*F1)*aq)*((uq+1)*(uq+1)))*wsum (rhoR t (R+1)) y+
+      (c0*((2*F1)*aq)*(2*((uq+1)*(uq+1))))*wsum (rhoF t (R+1)) y := by
+    dsimp only [aq,uq]; unfold offBd
+    generalize wsum (rhoR t (R+1)) y=WR
+    generalize wsum (rhoF t (R+1)) y=WF
+    generalize Qi*(2*(1+1/(t/2)))^3=a0
+    generalize Q*(2*(1+1/(s/2)))^3*(Q*(2*(1+1/(s-t/2)))^3)=u0
+    ring
+  have hY : bil Y y y=bil RD y y+3*((1+q)/2*((n:ℝ)*Cv*F))*wsum w (dmv U y)+
+      (n:ℝ)*(6*Af)*wsum (bandW (R+1)) (dmv U y)+
+      ((3/2)*(1*B/(2*n)*F1)*wsum (fun _ => 1) (dmv U y)+(3/2)*Cr*wsum (bandW (R+1)) (dmv U y))+
+      (e*(AM*K1M)/2*wsum (fun _ => 1) y+Lf*faceC sf*(AM*KρM)/2*wsum (fun x => Real.exp (-sf*faceDepth x)) y)+
+      ((3/2)*(L*((R+1:ℕ):ℝ)/(2*n)*F1*(AU*K1)*wsum (fun _ => 1) y+c0*F1*(AU*KF)*wsum (rhoF t (R+1)) y)+
+        (1/4)*(L/n*(Q*(2*(1+1/(t/2)))^3))*(AP*KP)*wsum (rho0 t) y)+
+      offBd t s Qi Q L c0 (2*F1) (R+1) y+
+      ‖H‖*(δ*wsum (fun _ => 1) y+δ⁻¹*(4*e^2*wsum (fun _ => 1) y+
+        (4*(Lf*faceC sf)^2+8)*wsum (fun x => Real.exp (-sf*faceDepth x)) y)) := by
+    rw [hoff]
+    simp only [Y,bil_add,bil_smul,← wsum_bil,← wsum_dW]
+    ring
+  rw [hX,hY]
+  exact h
+
 end
 end SlabHeat3D

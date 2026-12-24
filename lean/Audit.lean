@@ -11843,3 +11843,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.row_mul
 #print axioms SlabHeat3D.col_mul
 #print axioms SlabHeat3D.firstDif_row
+#print axioms SlabHeat3D.midK_sums
+#print axioms SlabHeat3D.wsum_bil
+#print axioms SlabHeat3D.dmv_eq
+#print axioms SlabHeat3D.bil_conj
+#print axioms SlabHeat3D.wsum_dW
+#print axioms SlabHeat3D.drv_bil
+#print axioms SlabHeat3D.transport_leg_mat
