@@ -12490,3 +12490,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.dir_levels
 #print axioms SlabHeat3D.ray_fiber_pos
 #print axioms SlabHeat3D.ray_fiber_neg
+#print axioms SlabHeat3D.ray_fiber_primitive
+#print axioms SlabHeat3D.ray_fiber_ae
