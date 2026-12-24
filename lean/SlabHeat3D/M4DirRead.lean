@@ -813,5 +813,148 @@ theorem deriv_bil {U E O : Matrix I I ℝ} (hU : Uᵀ=U) (hE : Eᵀ=E) (hO : O�
     funext l; simp [Function.comp,dmv_inr]
   rw [e1,e2]; ring
 
+/-- The face-band indicator of depth `D` (the paper's `E_D`). -/
+def bandW (D : ℕ) (l : I) : ℝ := if depthR l ≤ (D:ℝ) then 1 else 0
+
+theorem bandW_nonneg (D : ℕ) (l : I) : 0 ≤ bandW D l := by unfold bandW; split_ifs <;> norm_num
+
+/-- **A matrix confined to the face band has a band-norm form**:
+`|⟨x,Xz⟩|≤C_r(\frac12\|E_Dx\|^2+\frac12\|E_Dz\|^2)`. -/
+theorem band_form (X : Matrix I I ℝ) (D : ℕ) (hsupp : ∀ l l',X l l' ≠ 0 → depthR l ≤ (D:ℝ) ∧ depthR l' ≤ (D:ℝ))
+    {Cr : ℝ} (hrow : ∀ l,∑ l',(abs (X l l')) ≤ Cr) (hcol : ∀ l',∑ l,(abs (X l l')) ≤ Cr) (x z : I → ℝ) :
+    |bil X x z| ≤ Cr*((1/2)*∑ l,bandW D l*x l^2+(1/2)*∑ l,bandW D l*z l^2) := by
+  have row : ∀ l,∑ l',(abs (X l l')) ≤ Cr*bandW D l := by
+    intro l
+    unfold bandW; split_ifs with h
+    · rw [mul_one]; exact hrow l
+    · rw [mul_zero]
+      refine le_of_eq (sum_eq_zero fun l' _ => ?_)
+      by_contra hc
+      exact h (hsupp l l' (fun h0 => hc (by rw [h0,abs_zero]))).1
+  have col : ∀ l',∑ l,(abs (X l l')) ≤ Cr*bandW D l' := by
+    intro l'
+    unfold bandW; split_ifs with h
+    · rw [mul_one]; exact hcol l'
+    · rw [mul_zero]
+      refine le_of_eq (sum_eq_zero fun l _ => ?_)
+      by_contra hc
+      exact h (hsupp l l' (fun h0 => hc (by rw [h0,abs_zero]))).2
+  have w := wschur_le (fun l l' => (abs (X l l'))) (fun _ _ => abs_nonneg _) _ _ row col x z
+  calc |bil X x z| ≤ ∑ l,∑ l',(abs (X l l'))*(abs (x l))*(abs (z l')) := by
+        unfold bil
+        refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => (abs_sum_le_sum_abs _ _).trans
+          (sum_le_sum fun l' _ => le_of_eq ?_))
+        rw [abs_mul,abs_mul]; ring
+    _ ≤ _ := w
+    _=_ := by
+        have e1 : ∑ l,Cr*bandW D l*x l^2=Cr*∑ l,bandW D l*x l^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        have e2 : ∑ l,Cr*bandW D l*z l^2=Cr*∑ l,bandW D l*z l^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        rw [e1,e2]; ring
+
+/-- The potential tail `n·3ε(v_l-v_{l'})E(l,l')`. -/
+def tailM (ε : ℝ) (v : Field n M) (E : Matrix I I ℝ) : Matrix I I ℝ := fun l l' => (n:ℝ)*(3*ε*(v l-v l')*E l l')
+
+/-- The first-order remainder `n([K,E]-tail)-E_{gc'}(ndiff f)`. -/
+def firstDif (ν g ε : ℝ) (v : Field n M) (c c1 : ℝ → ℝ) (f : ℤ → Face M → ℝ) : Matrix I I ℝ := fun l l' =>
+  (n:ℝ)*((hartreeMatrix ν g ε v*midK n c f-midK n c f*hartreeMatrix ν g ε v) l l'-
+    3*ε*(v l-v l')*midK n c f l l')-midK n (fun y => g*c1 y) (ndiff f) l l'
+
+theorem first_split (ν g ε : ℝ) (v : Field n M) (c c1 : ℝ → ℝ) (f : ℤ → Face M → ℝ) :
+    (n:ℝ) • (hartreeMatrix ν g ε v*midK n c f-midK n c f*hartreeMatrix ν g ε v)=
+      midK n (fun y => g*c1 y) (ndiff f)+tailM ε v (midK n c f)+
+        (Matrix.of fun l l' => if bothInt l l' then firstDif ν g ε v c c1 f l l' else 0)+
+        (Matrix.of fun l l' => if bothInt l l' then 0 else firstDif ν g ε v c c1 f l l') := by
+  ext l l'
+  simp only [smul_apply,add_apply,tailM,firstDif,smul_eq_mul,Matrix.of_apply]
+  split_ifs <;> ring
+
+/-- **The first-order expansion of the energy-coordinate form** (le:dir-transport, "expand the
+midpoint coefficients to first order in `1/n`"; "terms confined to a fixed face band"): with the
+row and column sums of the remainder at most `C_r`, the form of `(n[K,E],n[K,O])` is that of the
+midpoint kernels `E_{gc'}(ndiff f)` plus the potential tails, up to `\frac32\frac{gB}{2n}F_1\|v\|^2`
+in the interior and `\frac32C_r\|E_{R+1}v\|^2` in the face band. -/
+theorem expand_form (ν g ε : ℝ) (hg : 0 ≤ g) (v : Field n M) {R : ℕ} {B F1 Cr : ℝ}
+    {cE cE1 cE2 cO cO1 cO2 : ℝ → ℝ} {fE fO : ℤ → Face M → ℝ} (hfE : NRange R fE) (hfO : NRange R fO)
+    (hcE : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cE (cE1 x) x) (hcE1 : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cE1 (cE2 x) x)
+    (hBE : ∀ x ∈ Set.Icc (0:ℝ) 1,|cE2 x| ≤ B)
+    (hcO : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cO (cO1 x) x) (hcO1 : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt cO1 (cO2 x) x)
+    (hBO : ∀ x ∈ Set.Icc (0:ℝ) 1,|cO2 x| ≤ B)
+    (hFE : ∀ l : I,∑ l' : I,(abs (ndiff fE ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2))) ≤ F1)
+    (hFE' : ∀ l' : I,∑ l : I,(abs (ndiff fE ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2))) ≤ F1)
+    (hFO : ∀ l : I,∑ l' : I,(abs (ndiff fO ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2))) ≤ F1)
+    (hFO' : ∀ l' : I,∑ l : I,(abs (ndiff fO ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2))) ≤ F1)
+    (hrE : ∀ l,∑ l',(abs (firstDif ν g ε v cE cE1 fE l l')) ≤ Cr) (hcE' : ∀ l',∑ l,(abs (firstDif ν g ε v cE cE1 fE l l')) ≤ Cr)
+    (hrO : ∀ l,∑ l',(abs (firstDif ν g ε v cO cO1 fO l l')) ≤ Cr) (hcO' : ∀ l',∑ l,(abs (firstDif ν g ε v cO cO1 fO l l')) ≤ Cr)
+    (w : J → ℝ) :
+    let K := hartreeMatrix ν g ε v
+    let PE := (n:ℝ) • (K*midK n cE fE-midK n cE fE*K)
+    let PO := (n:ℝ) • (K*midK n cO fO-midK n cO fO*K)
+    let mE := midK n (fun y => g*cE1 y) (ndiff fE)
+    let mO := midK n (fun y => g*cO1 y) (ndiff fO)
+    let TE := tailM ε v (midK n cE fE)
+    let TO := tailM ε v (midK n cO fO)
+    |bil (fromBlocks 0 ((1/2:ℝ) • PE) ((1/2:ℝ) • PEᵀ) (-((1/2:ℝ) • (PO+POᵀ)))) w w-
+        bil (fromBlocks 0 ((1/2:ℝ) • mE) ((1/2:ℝ) • mEᵀ) (-((1/2:ℝ) • (mO+mOᵀ)))) w w-
+        bil (fromBlocks 0 ((1/2:ℝ) • TE) ((1/2:ℝ) • TEᵀ) (-((1/2:ℝ) • (TO+TOᵀ)))) w w| ≤
+      (3/2)*(g*B/(2*n)*F1)*wsum (fun _ => 1) w+(3/2)*Cr*wsum (bandW (R+1)) w := by
+  intro K PE PO mE mO TE TO
+  rw [phys_form,phys_form,phys_form]
+  set IE : Matrix I I ℝ := Matrix.of fun l l' => if bothInt l l' then firstDif ν g ε v cE cE1 fE l l' else 0
+  set FE : Matrix I I ℝ := Matrix.of fun l l' => if bothInt l l' then 0 else firstDif ν g ε v cE cE1 fE l l'
+  set IO : Matrix I I ℝ := Matrix.of fun l l' => if bothInt l l' then firstDif ν g ε v cO cO1 fO l l' else 0
+  set FO : Matrix I I ℝ := Matrix.of fun l l' => if bothInt l l' then 0 else firstDif ν g ε v cO cO1 fO l l'
+  have sE : PE=mE+TE+IE+FE := first_split ν g ε v cE cE1 fE
+  have sO : PO=mO+TO+IO+FO := first_split ν g ε v cO cO1 fO
+  rw [sE,sO]
+  simp only [bil_add]
+  set x := w ∘ Sum.inl
+  set z := w ∘ Sum.inr
+  have e : bil mE x z+bil TE x z+bil IE x z+bil FE x z-(bil mO z z+bil TO z z+bil IO z z+bil FO z z)-
+      (bil mE x z-bil mO z z)-(bil TE x z-bil TO z z)=(bil IE x z-bil IO z z)+(bil FE x z-bil FO z z) := by ring
+  rw [e]
+  have i1 : |bil IE x z| ≤ g*B/(2*n)*F1*((1/2)*∑ l,x l^2+(1/2)*∑ l,z l^2) := by
+    simpa only [bil,IE,firstDif,Matrix.of_apply] using first_form ν g ε hg v hcE hcE1 hBE fE hFE hFE' x z
+  have i2 : |bil IO z z| ≤ g*B/(2*n)*F1*((1/2)*∑ l,z l^2+(1/2)*∑ l,z l^2) := by
+    simpa only [bil,IO,firstDif,Matrix.of_apply] using first_form ν g ε hg v hcO hcO1 hBO fO hFO hFO' z z
+  have suppE : ∀ l l',FE l l' ≠ 0 → depthR l ≤ ((R+1:ℕ):ℝ) ∧ depthR l' ≤ ((R+1:ℕ):ℝ) := by
+    intro l l' h
+    simp only [FE,Matrix.of_apply] at h
+    split_ifs at h with hb
+    · exact absurd rfl h
+    · exact first_face ν g ε v hfE cE cE1 l l' hb h
+  have suppO : ∀ l l',FO l l' ≠ 0 → depthR l ≤ ((R+1:ℕ):ℝ) ∧ depthR l' ≤ ((R+1:ℕ):ℝ) := by
+    intro l l' h
+    simp only [FO,Matrix.of_apply] at h
+    split_ifs at h with hb
+    · exact absurd rfl h
+    · exact first_face ν g ε v hfO cO cO1 l l' hb h
+  have rowF : ∀ (X : Matrix I I ℝ),(∀ l l',(abs (X l l')) ≤ (abs (firstDif ν g ε v cE cE1 fE l l'))) → ∀ l,∑ l',(abs (X l l')) ≤ Cr :=
+    fun X hX l => (sum_le_sum fun l' _ => hX l l').trans (hrE l)
+  have b1 := band_form FE (R+1) suppE
+    (fun l => (sum_le_sum fun l' _ => (by simp only [FE,Matrix.of_apply]; split_ifs <;> simp : (abs (FE l l')) ≤ (abs (firstDif ν g ε v cE cE1 fE l l')))).trans (hrE l))
+    (fun l' => (sum_le_sum fun l _ => (by simp only [FE,Matrix.of_apply]; split_ifs <;> simp : (abs (FE l l')) ≤ (abs (firstDif ν g ε v cE cE1 fE l l')))).trans (hcE' l'))
+    x z
+  have b2 := band_form FO (R+1) suppO
+    (fun l => (sum_le_sum fun l' _ => (by simp only [FO,Matrix.of_apply]; split_ifs <;> simp : (abs (FO l l')) ≤ (abs (firstDif ν g ε v cO cO1 fO l l')))).trans (hrO l))
+    (fun l' => (sum_le_sum fun l _ => (by simp only [FO,Matrix.of_apply]; split_ifs <;> simp : (abs (FO l l')) ≤ (abs (firstDif ν g ε v cO cO1 fO l l')))).trans (hcO' l'))
+    z z
+  have hk : 0 ≤ g*B/(2*n)*F1 := by
+    have : 0 ≤ B := (abs_nonneg _).trans (hBE 0 ⟨le_rfl,zero_le_one⟩)
+    have : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (hFE (Classical.arbitrary I)); positivity
+  have hC : 0 ≤ Cr := (sum_nonneg fun u _ => abs_nonneg _).trans (hrE (Classical.arbitrary I))
+  have w1 : wsum (fun _ => 1) w=∑ l,x l^2+∑ l,z l^2 := by simp [wsum,x,z]
+  have w2 : wsum (bandW (R+1)) w=∑ l,bandW (R+1) l*x l^2+∑ l,bandW (R+1) l*z l^2 := by simp [wsum,x,z]
+  rw [w1,w2]
+  have s1 : 0 ≤ ∑ l,x l^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have s2 : 0 ≤ ∑ l,bandW (R+1) l*x l^2 := sum_nonneg fun l _ => mul_nonneg (bandW_nonneg _ _) (sq_nonneg _)
+  have s3 : 0 ≤ ∑ l,z l^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have s4 : 0 ≤ ∑ l,bandW (R+1) l*z l^2 := sum_nonneg fun l _ => mul_nonneg (bandW_nonneg _ _) (sq_nonneg _)
+  refine (abs_add_le _ _).trans ?_
+  have a1 := abs_sub (bil IE x z) (bil IO z z)
+  have a2 := abs_sub (bil FE x z) (bil FO z z)
+  nlinarith [mul_nonneg hk s1,mul_nonneg hk s3,mul_nonneg hC s2,mul_nonneg hC s4]
+
 end
 end SlabHeat3D
