@@ -11815,3 +11815,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.tail_form
 #print axioms SlabHeat3D.tail_phys
 #print axioms SlabHeat3D.midK_weight
+#print axioms SlabHeat3D.nfar_midK
+#print axioms SlabHeat3D.nfar_hartree
+#print axioms SlabHeat3D.nfar_mul
+#print axioms SlabHeat3D.nfar_add
+#print axioms SlabHeat3D.nfar_smul
+#print axioms SlabHeat3D.nfar_mono
+#print axioms SlabHeat3D.friction_bil
+#print axioms SlabHeat3D.friction_terms

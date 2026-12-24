@@ -1191,5 +1191,89 @@ theorem midK_weight {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (c 
   · rw [← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
   · rw [← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
 
+/-- Normal range `R`: entries vanish beyond `R` layers. -/
+def NFar (R : ℕ) (X : Matrix I I ℝ) : Prop :=
+  ∀ l l' : I,(R+1 ≤ l.1.val-l'.1.val ∨ R+1 ≤ l'.1.val-l.1.val) → X l l'=0
+
+theorem nfar_midK {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (c : ℝ → ℝ) : NFar R (midK n c f) :=
+  fun l l' h => midK_range hf c l l' h
+
+theorem nfar_hartree (ν g ε : ℝ) (v : Field n M) : NFar 1 (hartreeMatrix ν g ε v) := by
+  intro l l' h
+  apply hartree_range
+  omega
+
+theorem nfar_mul {R1 R2 : ℕ} {A B : Matrix I I ℝ} (hA : NFar R1 A) (hB : NFar R2 B) : NFar (R1+R2) (A*B) := by
+  intro l l' h
+  rw [mul_apply]
+  refine sum_eq_zero fun u _ => ?_
+  by_cases hu : R1+1 ≤ l.1.val-u.1.val ∨ R1+1 ≤ u.1.val-l.1.val
+  · rw [hA l u hu,zero_mul]
+  · rw [hB u l' (by omega),mul_zero]
+
+theorem nfar_add {R : ℕ} {A B : Matrix I I ℝ} (hA : NFar R A) (hB : NFar R B) : NFar R (A+B) := by
+  intro l l' h; rw [add_apply,hA l l' h,hB l l' h,add_zero]
+
+theorem nfar_smul {R : ℕ} {A : Matrix I I ℝ} (hA : NFar R A) (c : ℝ) : NFar R (c • A) := by
+  intro l l' h; rw [smul_apply,hA l l' h,smul_zero]
+
+theorem nfar_mono {R R' : ℕ} (hR : R ≤ R') {A : Matrix I I ℝ} (hA : NFar R A) : NFar R' A :=
+  fun l l' h => hA l l' (by omega)
+
+/-- **A finite-range matrix against the friction is a face-band form** (le:dir-transport, "terms
+confined to a fixed face band, coming from … the friction"):
+`|⟨a,X\Gamma b⟩|≤2A(\frac12\|E_Ra\|^2+\frac12\|E_Rb\|^2)`. -/
+theorem friction_bil {R : ℕ} {X : Matrix I I ℝ} (hX : NFar R X) {A : ℝ}
+    (hr : ∀ l,∑ l',(abs (X l l')) ≤ A) (hc : ∀ l',∑ l,(abs (X l l')) ≤ A) (a b : I → ℝ) :
+    |bil X a (diagonal friction *ᵥ b)| ≤ 2*A*((1/2)*∑ l,bandW R l*a l^2+(1/2)*∑ l,bandW R l*b l^2) := by
+  have e : bil X a (diagonal friction *ᵥ b)=bil (X*diagonal (friction (n:=n) (M:=M))) a b := by
+    rw [bil_dot,bil_dot,← mulVec_mulVec]
+  rw [e]
+  have hY : ∀ l l',(X*diagonal (friction (n:=n) (M:=M))) l l'=X l l'*friction l' := fun l l' => by rw [mul_diagonal]
+  refine band_form _ R (fun l l' h => ?_) (fun l => ?_) (fun l' => ?_) a b
+  · rw [hY] at h
+    have h1 : X l l' ≠ 0 := left_ne_zero_of_mul h
+    have h2 : friction l' ≠ 0 := right_ne_zero_of_mul h
+    have hf : l'.1=0 ∨ l'.1=Fin.last n := by
+      by_contra hc; push Not at hc; apply h2; simp [friction,hc.1,hc.2]
+    have hn : ¬ (R+1 ≤ l.1.val-l'.1.val ∨ R+1 ≤ l'.1.val-l.1.val) := fun hc => h1 (hX l l' hc)
+    have hl := l.1.isLt
+    simp only [depthR]
+    rcases hf with hf | hf
+    · have : l'.1.val=0 := by rw [hf]; rfl
+      constructor <;> norm_cast <;> omega
+    · have : l'.1.val=n := by rw [hf]; rfl
+      constructor <;> norm_cast <;> omega
+  · calc ∑ l',(abs ((X*diagonal (friction (n:=n) (M:=M))) l l')) ≤ ∑ l',2*(abs (X l l')) := sum_le_sum fun l' _ => by
+          rw [hY,abs_mul]; have := friction_abs_le l'; have := abs_nonneg (X l l'); nlinarith
+      _ ≤ 2*A := by rw [← mul_sum]; linarith [hr l]
+  · calc ∑ l,(abs ((X*diagonal (friction (n:=n) (M:=M))) l l')) ≤ ∑ l,2*(abs (X l l')) := sum_le_sum fun l _ => by
+          rw [hY,abs_mul]; have := friction_abs_le l'; have := abs_nonneg (X l l'); nlinarith
+      _ ≤ 2*A := by rw [← mul_sum]; linarith [hc l']
+
+/-- **The friction terms of the transport derivative are face-band forms.** -/
+theorem friction_terms {R : ℕ} {U P O : Matrix I I ℝ} (hP : NFar R P) (hO : NFar R O) {A : ℝ}
+    (hrP : ∀ l,∑ l',(abs (P l l')) ≤ A) (hcP : ∀ l',∑ l,(abs (P l l')) ≤ A)
+    (hrO : ∀ l,∑ l',(abs (O l l')) ≤ A) (hcO : ∀ l',∑ l,(abs (O l l')) ≤ A) (y : J → ℝ) :
+    |(n:ℝ)*(2*((fun i => y (Sum.inr i)) ⬝ᵥ (P *ᵥ (diagonal friction *ᵥ fun i => y (Sum.inr i))))+
+        2*((U *ᵥ fun i => y (Sum.inl i)) ⬝ᵥ (O *ᵥ (diagonal friction *ᵥ fun i => y (Sum.inr i)))))| ≤
+      (n:ℝ)*(6*A)*wsum (bandW R) (dmv U y) := by
+  have h1 := friction_bil hP hrP hcP (fun i => y (Sum.inr i)) (fun i => y (Sum.inr i))
+  have h2 := friction_bil hO hrO hcO (U *ᵥ fun i => y (Sum.inl i)) (fun i => y (Sum.inr i))
+  rw [bil_dot] at h1 h2
+  have hw : wsum (bandW R) (dmv U y)=∑ l,bandW R l*(U *ᵥ fun i => y (Sum.inl i)) l^2+
+      ∑ l,bandW R l*y (Sum.inr l)^2 := by
+    simp only [wsum,dmv_inl,dmv_inr]; rfl
+  rw [hw]
+  have hA : 0 ≤ A := (sum_nonneg fun _ _ => abs_nonneg _).trans (hrP (Classical.arbitrary I))
+  have s1 : 0 ≤ ∑ l,bandW R l*(U *ᵥ fun i => y (Sum.inl i)) l^2 :=
+    sum_nonneg fun l _ => mul_nonneg (bandW_nonneg _ _) (sq_nonneg _)
+  have s2 : 0 ≤ ∑ l,bandW R l*y (Sum.inr l)^2 := sum_nonneg fun l _ => mul_nonneg (bandW_nonneg _ _) (sq_nonneg _)
+  rw [abs_mul,Nat.abs_cast,mul_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_mul,abs_mul,abs_two]
+  nlinarith [mul_nonneg hA s1,mul_nonneg hA s2]
+
 end
 end SlabHeat3D
