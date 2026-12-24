@@ -208,5 +208,46 @@ theorem cut3_pair_comm (p : 0<ν) {g : Fin 3 → Bool → SlabWave → ℝ} {G L
         mul_le_mul_of_nonneg_left (legOp_polMat_le hd h0 i Z) (norm_nonneg _)
     _ = _ := by ring
 
+omit hc in
+/-- **The pairing of one leg, exact off-diagonal part**: the integrated weighted return against the
+frozen readout `∑_{\vec r}⟨φ_{\vec r}Y,[\frac16ρ^T_{\vec r}(-k)]Y⟩` plus the frozen commutator
+`⟨Y,(∑_{\vec r}φ_{\vec r}[J,H_{\vec r}])_iY⟩`. -/
+theorem ret2_pairC (hν : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι] (φ : ι → ℝ → ℝ)
+    (g : ι → Bool → SlabWave → ℝ) {G Lg : ℝ} (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) G) (hLg : 0 ≤ Lg)
+    (hL : ∀ r b x y,|g r b x-g r b y| ≤ Lg*(ch3 x y)^(1/4:ℝ)) (hg : ∀ r s k,g r (!s) (-k)=g r s k)
+    {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M) (K : Matrix J J ℝ) {j : ℕ} (i : Fin j)
+    (Y : Ten J j) {E1 : ℝ}
+    (hK : ‖legOp (K-∑ r : Fin 3 → ι,posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)*
+      cut3 ν (fun l b => rcw (g (r l) b)) T) i Y‖ ≤ E1) :
+    |inner ℝ Y (legOp K i Y)-∑ r : Fin 3 → ι,inner ℝ (legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y)
+        (legOp (polMat (sampleC (n:=n) (M:=M) fun s k => (1/6)*retSym ν (fun l => g (r l)) T s (-k))) i Y)-
+        inner ℝ Y (legOp (∑ r : Fin 3 → ι,posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)*
+          (perGen ν n M*HmC ν (c3 ν (fun l b => rcw (g (r l) b)) T)-
+            HmC ν (c3 ν (fun l b => rcw (g (r l) b)) T)*perGen ν n M)) i Y)| ≤
+      ‖Y‖*E1+∑ r : Fin 3 → ι,(1/2)*(T*rate3 ν G Lg T N)*
+        (‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y‖*‖Y‖) := by
+  set Φ : (Fin 3 → ι) → Matrix J J ℝ := fun r => posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)
+  set Cm : (Fin 3 → ι) → Matrix J J ℝ := fun r => perGen ν n M*HmC ν (c3 ν (fun l b => rcw (g (r l) b)) T)-
+    HmC ν (c3 ν (fun l b => rcw (g (r l) b)) T)*perGen ν n M
+  have move : ∀ (r : Fin 3 → ι) (X : Matrix J J ℝ),inner ℝ Y (legOp (Φ r*X) i Y)=
+      inner ℝ (legOp (Φ r) i Y) (legOp X i Y) := by
+    intro r X
+    rw [← legOp_mul,ContinuousLinearMap.comp_apply,inner_legOp (Φ r)]
+    simp only [Φ,posJ_tr]
+  have hsplit : inner ℝ Y (legOp K i Y)=inner ℝ Y (legOp (K-∑ r,Φ r*cut3 ν (fun l b => rcw (g (r l) b)) T) i Y)+
+      ∑ r,inner ℝ (legOp (Φ r) i Y) (legOp (cut3 ν (fun l b => rcw (g (r l) b)) T) i Y) := by
+    rw [legOp_sub,ContinuousLinearMap.sub_apply,inner_sub_right,legOp_sum,ContinuousLinearMap.sum_apply,
+      inner_sum,Finset.sum_congr rfl fun r _ => move r _]
+    ring
+  have hC : inner ℝ Y (legOp (∑ r,Φ r*Cm r) i Y)=∑ r,inner ℝ (legOp (Φ r) i Y) (legOp (Cm r) i Y) := by
+    rw [legOp_sum,ContinuousLinearMap.sum_apply,inner_sum,Finset.sum_congr rfl fun r _ => move r _]
+  rw [hC,hsplit]
+  have e : ∀ (a : ℝ) (b c d : (Fin 3 → ι) → ℝ),a+∑ r,b r-∑ r,c r-∑ r,d r=a+∑ r,(b r-c r-d r) := by
+    intro a b c d; rw [sum_sub_distrib,sum_sub_distrib]; ring
+  rw [e]
+  refine (abs_add_le _ _).trans (add_le_add ?_ ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun r _ => ?_)))
+  · exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left hK (norm_nonneg _))
+  · exact cut3_pair_comm hν (w r) hLg (fun l b x y => hL (r l) b x y) (fun l s k => hg (r l) s k) hT hn hM i _ _
+
 end
 end SlabHeat3D
