@@ -12237,3 +12237,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.JS_fib
 #print axioms SlabHeat3D.EulerSum.JS_retJ3
 #print axioms SlabHeat3D.EulerSum.retJ3_tri
+#print axioms SlabHeat3D.act_decomp
+#print axioms SlabHeat3D.actL_flip
+#print axioms SlabHeat3D.cut3_dec
+#print axioms SlabHeat3D.cut3_pair_comm
