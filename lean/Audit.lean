@@ -11802,3 +11802,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.expand_form
 #print axioms SlabHeat3D.bil_en
 #print axioms SlabHeat3D.pert_en
+#print axioms SlabHeat3D.transport_decomp

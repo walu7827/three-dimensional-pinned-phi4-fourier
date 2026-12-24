@@ -994,5 +994,58 @@ theorem pert_en {X : Type*} [Fintype X] [DecidableEq X] (H P : Matrix X X ℝ) (
 
 end
 
+/-- The polarization off-diagonal half. -/
+def ohalf (X : Matrix J J ℝ) : Matrix J J ℝ := (1/2:ℝ) • (X+rotS*X*rotS)
+
+theorem dhalf_ohalf (X : Matrix J J ℝ) : dhalf (n:=n) (M:=M) X+ohalf X=X := by
+  simp only [dhalf,ohalf]; module
+
+/-- The physical first-order block matrix. -/
+def physM (P Q : Matrix I I ℝ) : Matrix J J ℝ :=
+  fromBlocks 0 ((1/2:ℝ) • P) ((1/2:ℝ) • Pᵀ) (-((1/2:ℝ) • (Q+Qᵀ)))
+
+/-- **The one-leg decomposition of the transport derivative** (le:dir-transport). For the
+realization `A_a` at the open root `U`, a homological correction `H`, and any readout matrix `RD`,
+`n·2⟨B_1y,A_ay⟩+⟨y,D_BHy⟩` is the readout plus the potential tail minus the friction, plus five
+remainders: the first-order expansion (`expand_form`), the change of root (`root_swap_bound`), the
+diagonal readout (`read_leg`), the off-diagonal removal (`transport_offdiag`) and the change of
+generator in `D_BH` (`pert_en`). -/
+theorem transport_decomp {ν : ℝ} {U E O : Matrix I I ℝ} (hU : Uᵀ=U) (hE : Eᵀ=E) (hO : Oᵀ=-O)
+    (hp : (bareRoot ν n M)ᵀ=bareRoot ν n M) (mE mO TE TO : Matrix I I ℝ) (H RD : Matrix J J ℝ) (y : J → ℝ) :
+    let B := (energyDriftMatrix U)ᵀ
+    let PE := (n:ℝ) • (U*U*E-E*(U*U))
+    let PO := (n:ℝ) • (U*U*O-O*(U*U))
+    let A := Dm ν*physM mE mO*Dm (n:=n) (M:=M) ν
+    let P := rootPert (U-bareRoot ν n M)-faceGamma
+    (n:ℝ)*(2*((B *ᵥ y) ⬝ᵥ (realMat U E O *ᵥ y)))+bil (Bᵀ*H+H*B) y y=
+      bil RD y y+bil (physM TE TO) (dmv U y) (dmv U y)-
+        (n:ℝ)*(2*((fun i => y (Sum.inr i)) ⬝ᵥ (((1/2:ℝ) • (U*U*E+E*(U*U))) *ᵥ
+          (diagonal friction *ᵥ fun i => y (Sum.inr i))))+
+          2*((U *ᵥ fun i => y (Sum.inl i)) ⬝ᵥ (O *ᵥ (diagonal friction *ᵥ fun i => y (Sum.inr i)))))+
+        (bil (physM PE PO) (dmv U y) (dmv U y)-bil (physM mE mO) (dmv U y) (dmv U y)-
+          bil (physM TE TO) (dmv U y) (dmv U y))+
+        bil (U-bareRoot ν n M) (y ∘ Sum.inl) (fun x => ∑ u,mE x u*y (Sum.inr u))+
+        (bil (dhalf A) y y-bil RD y y)+
+        bil ((perGen ν n M)ᵀ*H+H*perGen ν n M+ohalf A) y y+
+        bil (Pᵀ*H+H*P) y y := by
+  intro B PE PO A P
+  have d1 := deriv_bil (n:=n) (M:=M) hU hE hO y
+  have d2 := root_swap_eq U (bareRoot ν n M) mE mO hU hp y
+  have hD : (Dm (n:=n) (M:=M) ν)ᵀ=Dm ν := by
+    simp only [Dm,fromBlocks_transpose,hp,transpose_zero,transpose_one]
+  have d3 : bil A y y=bil (physM mE mO) (dmv (bareRoot ν n M) y) (dmv (bareRoot ν n M) y) := by
+    simp only [A]; rw [bil_dm _ _ hD]; rfl
+  have d4 : bil A y y=bil (dhalf A) y y+bil (ohalf A) y y := by rw [← bil_add,dhalf_ohalf]
+  have hB : B=perGen ν n M+P := by
+    simp only [B,P,perGen]; rw [driftT_split hU hp]; abel
+  have d5 : bil (Bᵀ*H+H*B) y y=bil ((perGen ν n M)ᵀ*H+H*perGen ν n M) y y+bil (Pᵀ*H+H*P) y y := by
+    rw [← bil_add,hB,transpose_add]; congr 1; noncomm_ring
+  have d6 : bil ((perGen ν n M)ᵀ*H+H*perGen ν n M+ohalf A) y y=
+      bil ((perGen ν n M)ᵀ*H+H*perGen ν n M) y y+bil (ohalf A) y y := bil_add _ _ _ _
+  simp only [physM] at d2 d3 ⊢
+  rw [d1,d5,d6]
+  simp only [B] at d1
+  linarith [d2,d3,d4]
+
 end
 end SlabHeat3D
