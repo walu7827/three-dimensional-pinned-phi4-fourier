@@ -131,5 +131,55 @@ theorem first_face (ν g ε : ℝ) (v : Field n M) {R : ℕ} {f : ℤ → Face M
   unfold depthR
   constructor <;> (norm_cast; omega)
 
+/-- **Moving a local kernel past a position factor, followed by another local kernel**:
+`|⟨x,[W,Φ_c]Pz⟩|≤\frac Ln Q_c\,\frac12(\|x\|^2_{ρ_0}+AK\|z\|^2_{ρ_0})` when the rows of `P` have
+absolute sums `≤A` and its `ρ_0`-weighted columns `≤Kρ_0`. -/
+theorem posComm_mul_form (W P : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) {c : ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L)
+    (hc : ∀ x y,|c x-c y| ≤ L*|x-y|) {A K : ℝ} (hA : ∀ l,∑ u,(abs (P l u)) ≤ A)
+    (hK : ∀ u,∑ l,rho0 t l*(abs (P l u)) ≤ K*rho0 t u) (x z : I → ℝ) :
+    |∑ l,∑ l',x l*((W*posMul c-posMul c*W)*P : Matrix I I ℝ) l l'*z l'| ≤
+      L/n*(Q*(2*(1+1/(t/2)))^3)*((1/2)*∑ l,rho0 t l*x l^2+(1/2)*(A*K*∑ l,rho0 t l*z l^2)) := by
+  set C := (W*posMul c-posMul c*W : Matrix I I ℝ)
+  set w : I → ℝ := fun u => ∑ l',P u l'*z l'
+  have e : ∑ l,∑ l',x l*(C*P) l l'*z l'=∑ l,∑ u,x l*C l u*w u := by
+    refine sum_congr rfl fun l _ => ?_
+    simp only [w,Matrix.mul_apply,mul_sum,sum_mul]
+    rw [sum_comm]; exact sum_congr rfl fun u _ => sum_congr rfl fun l' _ => by ring
+  rw [e]
+  refine (posComm_form W hQ ht hW hL hc x w).trans ?_
+  have hw := weight_conj P (rho0 t) (fun l => rho0_nonneg ht l) hA hK z
+  have h0 : 0 ≤ L/n*(Q*(2*(1+1/(t/2)))^3) := by positivity
+  refine mul_le_mul_of_nonneg_left ?_ h0
+  simp only [w]; linarith
+
+theorem posMul_tr (c : ℝ → ℝ) : (posMul (n:=n) (M:=M) c)ᵀ=posMul c := by
+  simp [posMul]
+
+/-- **Energy coordinates of a symmetric product**: with `m=Um_e`, the even first-order term
+`⟨m,\frac12(ΦP+PΦ)p⟩` becomes the symmetric product of `posJ Φ` with the energy matrix
+`F=\begin{pmatrix}0&UP/2\\P^TU/2&0\end{pmatrix}`, plus the commutator term `[U,Φ]P/4`. -/
+theorem energy_sym (U P : Matrix I I ℝ) (c : ℝ → ℝ) :
+    let Φ := posMul (n:=n) (M:=M) c
+    let Ps := (1/2:ℝ) • (Φ*P+P*Φ)
+    let F : Matrix J J ℝ := fromBlocks 0 ((1/2:ℝ) • (U*P)) ((1/2:ℝ) • (Pᵀ*U)) 0
+    fromBlocks U 0 0 1*fromBlocks 0 ((1/2:ℝ) • Ps) ((1/2:ℝ) • Psᵀ) 0*fromBlocks U 0 0 1=
+      (1/2:ℝ) • (posJ c*F+F*posJ c)+
+        fromBlocks 0 ((1/4:ℝ) • ((U*Φ-Φ*U)*P)) ((1/4:ℝ) • (Pᵀ*(Φ*U-U*Φ))) 0 := by
+  intro Φ Ps F
+  have hΦ : Φᵀ=Φ := posMul_tr c
+  have hPs : Psᵀ=(1/2:ℝ) • (Pᵀ*Φ+Φ*Pᵀ) := by
+    simp only [Ps,transpose_smul,transpose_add,transpose_mul,hΦ]
+  rw [hPs]
+  simp only [F,posJ,fromBlocks_multiply,fromBlocks_smul,fromBlocks_add]
+  simp only [Matrix.mul_zero,Matrix.zero_mul,add_zero,zero_add,Matrix.mul_one,Matrix.one_mul,smul_zero]
+  congr 1
+  · simp only [Ps,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_add,Matrix.add_mul,Matrix.mul_sub,Matrix.sub_mul,
+      smul_add,smul_sub,smul_smul,Matrix.mul_assoc]
+    module
+  · simp only [Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_add,Matrix.add_mul,Matrix.mul_sub,Matrix.sub_mul,
+      smul_add,smul_sub,smul_smul,Matrix.mul_assoc]
+    module
+
 end
 end SlabHeat3D
