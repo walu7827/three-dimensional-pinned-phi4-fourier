@@ -12446,3 +12446,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.sgnW_read
 #print axioms SlabHeat3D.jLim_tri
 #print axioms SlabHeat3D.gW_true
+#print axioms SlabHeat3D.primal_width_value
+#print axioms SlabHeat3D.primal_value_analytic
