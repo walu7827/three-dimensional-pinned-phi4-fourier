@@ -264,5 +264,90 @@ theorem phys_dev {L c0 F1 t : ℝ} {R : ℕ} (hL : 0 ≤ L) (hR : 2*R<n+1) (ht :
   refine (abs_sub _ _).trans ?_
   nlinarith [mul_nonneg ha s1,mul_nonneg hb s2]
 
+/-- The energy-coordinate change `y ↦ (Uy_m,y_p)`. -/
+def dmv (U : Matrix I I ℝ) (y : J → ℝ) : J → ℝ := fun b => ∑ c,(fromBlocks U 0 0 1 : Matrix J J ℝ) b c*y c
+
+theorem bil_dm (U X : Matrix J J ℝ) (hU : Uᵀ=U) (y : J → ℝ) :
+    bil (U*X*U) y y=bil X (fun b => ∑ c,U b c*y c) (fun b => ∑ c,U b c*y c) := by
+  unfold bil
+  rw [pair_right,pair_left]
+  have : ∀ a,∑ c,U c a*y c=∑ c,U a c*y c := fun a => sum_congr rfl fun c _ => by
+    rw [← transpose_apply U a c,hU]
+  simp only [this]
+
+theorem dmv_inl (U : Matrix I I ℝ) (y : J → ℝ) (l : I) : dmv U y (Sum.inl l)=∑ u,U l u*y (Sum.inl u) := by
+  simp [dmv,Fintype.sum_sum_type]
+
+theorem dmv_inr (U : Matrix I I ℝ) (y : J → ℝ) (l : I) : dmv U y (Sum.inr l)=y (Sum.inr l) := by
+  simp [dmv,Fintype.sum_sum_type,Matrix.one_apply]
+
+/-- **The weighted norms change by a bounded factor** under `y ↦ (Uy_m,y_p)`. -/
+theorem wsum_dmv (U : Matrix I I ℝ) (ρ : I → ℝ) (hρ : ∀ l,0 ≤ ρ l) {A K : ℝ}
+    (hA : ∀ l,∑ u,(abs (U l u)) ≤ A) (hK : ∀ u,∑ l,ρ l*(abs (U l u)) ≤ K*ρ u) (h1 : 1 ≤ A*K) (y : J → ℝ) :
+    wsum ρ (dmv U y) ≤ A*K*wsum ρ y := by
+  unfold wsum
+  simp only [dmv_inl,dmv_inr]
+  have := weight_conj U ρ hρ hA hK (y ∘ Sum.inl)
+  have h2 : ∑ l,ρ l*y (Sum.inr l)^2 ≤ A*K*∑ l,ρ l*y (Sum.inr l)^2 := by
+    have : 0 ≤ ∑ l,ρ l*y (Sum.inr l)^2 := sum_nonneg fun l _ => mul_nonneg (hρ l) (sq_nonneg _)
+    nlinarith
+  simp only [Function.comp] at this
+  linarith
+
+/-- **The periodized normal difference is the central difference of the periodized profile**,
+away from the wrap (`2(R+1)<n+1`). -/
+theorem wrap_ndiff {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 2*(R+1)<n+1) (d : I) :
+    wrapP (ndiff f) d=wrapP f (d-normalUnit n M)-wrapP f (d+normalUnit n M) := by
+  have key : ∀ (p q : ℤ) (y : Face M),(p=q ∨ ((R:ℤ)<(abs p) ∧ (R:ℤ)<(abs q))) → f p y=f q y := by
+    intro p q y h
+    rcases h with h|⟨h1,h2⟩
+    · rw [h]
+    · rw [hf _ _ h1,hf _ _ h2]
+  have h1 : ((1 : Fin (n+1)).val)=1 := by
+    rw [Fin.val_one',Nat.mod_eq_of_lt (by omega)]
+  have hm := fin_sub_val d.1 1
+  have hp : ((d.1+1 : Fin (n+1)).val)=(d.1.val+1)%(n+1) := by rw [Fin.val_add,h1]
+  have hd := d.1.isLt
+  simp only [wrapP,ndiff,normalUnit,Prod.fst_sub,Prod.snd_sub,Prod.fst_add,Prod.snd_add,sub_zero,add_zero]
+  congr 1
+  · refine key _ _ _ ?_
+    rw [h1] at hm
+    unfold crep
+    split_ifs at hm ⊢ <;> first
+      | (left; omega)
+      | (right; constructor <;> rw [lt_abs] <;> omega)
+  · refine key _ _ _ ?_
+    unfold crep
+    rw [hp]
+    rcases Nat.lt_or_ge (d.1.val+1) (n+1) with h|h
+    · rw [Nat.mod_eq_of_lt h]
+      split_ifs <;> first
+        | (left; push_cast; omega)
+        | (right; constructor <;> rw [lt_abs] <;> push_cast <;> omega)
+    · have : d.1.val=n := by omega
+      rw [this,Nat.mod_self]
+      split_ifs <;> first
+        | (left; push_cast; omega)
+        | (right; constructor <;> rw [lt_abs] <;> push_cast <;> omega)
+
+/-- **Parity passes to the periodized profile** away from the wrap. -/
+theorem wrap_neg {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 2*(R+1)<n+1) {σ : ℝ}
+    (hs : ∀ p x,f (-p) (-x)=σ*f p x) (d : I) : wrapP f (-d)=σ*wrapP f d := by
+  have hd := d.1.isLt
+  have hv : ((-d.1 : Fin (n+1)).val)=(n+1-d.1.val)%(n+1) := Fin.coe_neg _
+  simp only [wrapP,Prod.fst_neg,Prod.snd_neg]
+  have c : crep (-d.1)=-crep d.1 ∨ ((R:ℤ)<(abs (crep (-d.1))) ∧ (R:ℤ)<(abs (crep d.1))) := by
+    unfold crep
+    rw [hv]
+    rcases Nat.eq_zero_or_pos d.1.val with h|h
+    · rw [h,Nat.sub_zero,Nat.mod_self]; left; simp
+    · rw [Nat.mod_eq_of_lt (by omega)]
+      split_ifs <;> first
+        | (left; push_cast [show d.1.val ≤ n+1 by omega]; omega)
+        | (right; constructor <;> rw [lt_abs] <;> push_cast [show d.1.val ≤ n+1 by omega] <;> omega)
+  rcases c with c|⟨c1,c2⟩
+  · rw [c,hs]
+  · rw [hf _ _ c1,hf _ _ c2,mul_zero]
+
 end
 end SlabHeat3D

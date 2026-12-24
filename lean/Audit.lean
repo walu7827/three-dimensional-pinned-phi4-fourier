@@ -11783,3 +11783,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.energy_sym
 #print axioms SlabHeat3D.diag_dev
 #print axioms SlabHeat3D.phys_dev
+#print axioms SlabHeat3D.wsum_dmv
+#print axioms SlabHeat3D.wrap_ndiff
+#print axioms SlabHeat3D.wrap_neg
