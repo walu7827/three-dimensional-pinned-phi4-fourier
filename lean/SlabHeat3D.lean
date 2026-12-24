@@ -662,3 +662,4 @@ import SlabHeat3D.M4DirLeg
 import SlabHeat3D.M4DirWaveKernel
 import SlabHeat3D.M4DirAbsorb
 import SlabHeat3D.M4DirZero
+import SlabHeat3D.M4DirCoef
