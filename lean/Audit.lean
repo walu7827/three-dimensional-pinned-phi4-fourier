@@ -12247,3 +12247,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.retG_iint_inner
 #print axioms SlabHeat3D.retG_factor
 #print axioms SlabHeat3D.ret2_ten
+#print axioms SlabHeat3D.corr_drift
+#print axioms SlabHeat3D.drift_splitJ
