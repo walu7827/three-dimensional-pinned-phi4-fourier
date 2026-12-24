@@ -764,6 +764,7 @@ import SlabHeat3D.M4Ret2Refl
 import SlabHeat3D.M4DirMainSym
 import SlabHeat3D.M4P1Unif
 import SlabHeat3D.M4DirMainP1
+import SlabHeat3D.M4DirLevels
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
