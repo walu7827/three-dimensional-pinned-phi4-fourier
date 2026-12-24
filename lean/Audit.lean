@@ -12167,3 +12167,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.desc_rise_gen
 #print axioms SlabHeat3D.prodOp_exp
 #print axioms SlabHeat3D.tOp_weight
+#print axioms SlabHeat3D.prodOp_norm_le
+#print axioms SlabHeat3D.prodOp_update_norm
+#print axioms SlabHeat3D.tOp_near_S
