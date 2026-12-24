@@ -778,3 +778,4 @@ import SlabHeat3D.M6KineticAnalytic
 import SlabHeat3D.M6Causal
 import SlabHeat3D.M6Laplace
 import SlabHeat3D.M6RayFiber
+import SlabHeat3D.M6RayLaplace

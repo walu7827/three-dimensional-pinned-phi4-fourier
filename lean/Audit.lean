@@ -12494,3 +12494,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.legOp_norm_mat
 #print axioms SlabHeat3D.prodOp_sub_norm
 #print axioms SlabHeat3D.wLeg_sub_norm
+#print axioms SlabHeat3D.ray_fiber_primitive
+#print axioms SlabHeat3D.ray_fiber_ae
+#print axioms SlabHeat3D.ray_laplace_real
+#print axioms SlabHeat3D.ray_int_memLp
