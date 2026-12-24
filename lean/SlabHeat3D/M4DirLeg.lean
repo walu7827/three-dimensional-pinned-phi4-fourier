@@ -323,10 +323,10 @@ theorem bil_conj {X : Type*} [Fintype X] (P D : Matrix X X ℝ) (y : X → ℝ) 
   rw [bil_dot,bil_dot,← mulVec_mulVec,← mulVec_mulVec,dotProduct_mulVec,vecMul_transpose]
 
 /-- A weight on the energy coordinates as a matrix. -/
-def dW (U : Matrix I I ℝ) (ρ : I → ℝ) : Matrix J J ℝ := (dmM U)ᵀ*wdiag ρ*dmM U
+def dWE (U : Matrix I I ℝ) (ρ : I → ℝ) : Matrix J J ℝ := (dmM U)ᵀ*wdiag ρ*dmM U
 
-theorem wsum_dW (U : Matrix I I ℝ) (ρ : I → ℝ) (y : J → ℝ) : wsum ρ (dmv U y)=bil (dW U ρ) y y := by
-  rw [dW,bil_conj,wsum_bil,dmv_eq]
+theorem wsum_dW (U : Matrix I I ℝ) (ρ : I → ℝ) (y : J → ℝ) : wsum ρ (dmv U y)=bil (dWE U ρ) y y := by
+  rw [dWE,bil_conj,wsum_bil,dmv_eq]
 
 /-- The derivative of a symmetric form along `B`: `2⟨By,Ay⟩=⟨y,(B^TA+AB)y⟩`. -/
 theorem drv_bil {X : Type*} [Fintype X] (B A : Matrix X X ℝ) (hA : Aᵀ=A) (y : X → ℝ) :
@@ -404,8 +404,8 @@ theorem transport_leg_mat {ν ε : ℝ} (hν : 0<ν) (v : Field n M) {U U1 : Mat
     let aq := Qi*(2*(1+1/(t/2)))^3
     let uq := Q*(2*(1+1/(s/2)))^3*(Q*(2*(1+1/(s-t/2)))^3)
     let X : Matrix J J ℝ := (n:ℝ) • (Bgᵀ*realMat U E O+realMat U E O*Bg)+(Bgᵀ*H+H*Bg)
-    let Y : Matrix J J ℝ := RD+(3*((1+q)/2*((n:ℝ)*Cv*F))) • dW U w+((n:ℝ)*(6*Af)) • dW U (bandW (R+1))+
-      ((3/2)*(1*B/(2*n)*F1)) • dW U (fun _ => 1)+((3/2)*Cr) • dW U (bandW (R+1))+
+    let Y : Matrix J J ℝ := RD+(3*((1+q)/2*((n:ℝ)*Cv*F))) • dWE U w+((n:ℝ)*(6*Af)) • dWE U (bandW (R+1))+
+      ((3/2)*(1*B/(2*n)*F1)) • dWE U (fun _ => 1)+((3/2)*Cr) • dWE U (bandW (R+1))+
       (e*(AM*K1M)/2) • wdiag (fun _ => 1)+(Lf*faceC sf*(AM*KρM)/2) • wdiag (fun x => Real.exp (-sf*faceDepth x))+
       ((3/2)*(L*((R+1:ℕ):ℝ)/(2*n)*F1*(AU*K1))) • wdiag (fun _ => 1)+((3/2)*(c0*F1*(AU*KF))) • wdiag (rhoF t (R+1))+
       ((1/4)*(L/n*(Q*(2*(1+1/(t/2)))^3))*(AP*KP)) • wdiag (rho0 t)+
