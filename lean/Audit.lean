@@ -12051,3 +12051,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.bil_symm_part
 #print axioms SlabHeat3D.drift_symm_part
 #print axioms SlabHeat3D.dir_transport
+#print axioms SlabHeat3D.sq_three
+#print axioms SlabHeat3D.tail_dmv

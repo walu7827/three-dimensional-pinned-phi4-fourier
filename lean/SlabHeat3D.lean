@@ -674,3 +674,4 @@ import SlabHeat3D.M4DirBoundU
 import SlabHeat3D.M4DirSymDt
 import SlabHeat3D.M4DirTensorT
 import SlabHeat3D.M4DirTransT
+import SlabHeat3D.M4DirTail
