@@ -12179,3 +12179,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.old_part_slab_S
 #print axioms SlabHeat3D.old_part_slab_loc
 #print axioms SlabHeat3D.ins_desc_slab_S
+#print axioms SlabHeat3D.desc_rec_S

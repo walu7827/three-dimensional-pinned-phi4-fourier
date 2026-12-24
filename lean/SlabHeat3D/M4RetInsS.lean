@@ -253,6 +253,252 @@ theorem ins_desc_slab_S (hn : 0<n) {d : ℕ} (dd : J) {ι : Type*} [Fintype ι]
     _ = _ := by rw [hBdef]; ring
 
 
+
+/-- The cost of the weight `S` on a return column: `(max 1 c_S)^{d+3}(2C_S(2(1+1/μ_S))^3)^3`. -/
+def wS (cS Cs μs : ℝ) (d : ℕ) : ℝ := (max 1 cS)^(d+3)*(2*Cs*(2*(1+1/μs))^3)^3
+
+/-- **A weighted term with `m+1≥1` insertions after the last rise** (`ins_alloc_slab` with the
+weight `S` on every output leg). -/
+theorem ins_alloc_slab_S (hn : 0<n) {d : ℕ} (dd : J) {ι : Type*} [Fintype ι]
+    {H τmax : ℝ} (hH : 0 ≤ H) (hτmax : 0 ≤ τmax) (a τ : ι → ℝ) (hτ : ∀ ν',0 ≤ H+τ ν') (hτ' : ∀ ν',τ ν' ≤ τmax)
+    (z : ι → ℤ × ℤ) (m : ℕ) {b0 s C r B T A X Tst : ℝ} (hb0 : b0=n*ε^2) (hs0 : 0 ≤ s) (hc : 0<C)
+    (hr : 0 ≤ r) (hrB : r ≤ B) (hTst : n*r+(0+((m+1:ℕ):ℝ)*(H+τmax)) ≤ Tst)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) Tst,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (W : ℝ → Ten J (d+1)) (hW : Continuous W) (hsym : ∀ u,SlotSymmetric (W u).ofLp)
+    (hX : ∀ u ∈ Set.Icc 0 r,‖W u‖ ≤ X) (hA : 0 ≤ A) (hT : n*r+(0+((m+1:ℕ):ℝ)*(H+τmax)) ≤ T)
+    (hTw : ∀ u ∈ Set.Icc 0 r,TwoRd hν hε hs (W u) T A)
+    {Sw : Matrix J J ℝ} {cS Cs μs : ℝ} (hSw : ‖Sw‖ ≤ cS) (hCs : 0 ≤ Cs) (hμs : 0<μs)
+    (hSloc : ∀ i q l,|physCoef U (Swᵀ *ᵥ energyPositionRow (U)⁻¹ i) q l| ≤ Cs*Real.exp (-(μs*slabDistance i l))) :
+    ‖((n:ℝ)*ε) • descL U⁻¹ d (prodOp (fun _ => Sw) (alloc ((n:ℝ) • cSum (j:=d+3) (D)ᵀ-s • 1) (grP U H a τ z (d+3)) b0 (m+1)
+        (fun u => ((n:ℝ)*ε) • riseL U⁻¹ d (W u)) r))‖ ≤
+      abs b0*Real.exp (b0*B)*(wS cS Cs μs d*insB ν n d (m+1) (∑ ν',|a ν'|) C (b0/n) X (n*r) A B) := by
+  set LS := (descL U⁻¹ d).comp (prodOp (fun _ => Sw))
+  rw [show ∀ v,descL U⁻¹ d (prodOp (fun _ => Sw) v)=LS v from fun v => rfl]
+  have hn' : (0:ℝ)<n := by exact_mod_cast hn
+  have hb : 0 ≤ b0 := by rw [hb0]; positivity
+  set P := grP U H a τ z (d+3)
+  set Cw := Real.exp (b0*B)
+  have hCw : 0<Cw := Real.exp_pos _
+  set c : ℝ → ℝ := fun t => (b0*(t/n))^(m+1)/((m+1).factorial:ℝ)
+  set e : ℝ → ℝ := fun t => Real.exp (-(s*(t/n)))
+  set x : ℝ → Ten J (d+1) := fun t => W (r-t/n)
+  have hx : Continuous x := hW.comp (continuous_const.sub (continuous_id.div_const _))
+  set wt : ℝ → ℝ := fun t => Cw⁻¹*(c t*e t)
+  have hwt : Continuous wt := continuous_const.mul
+    ((((continuous_const.mul (continuous_id.div_const _)).pow _).div_const _).mul
+      (Real.continuous_exp.comp ((continuous_const.mul (continuous_id.div_const _)).neg)))
+  set ex := fun t : ℝ => NormedSpace.exp (t • cSum (j:=d+3) (D)ᵀ)
+  have hV : Continuous fun t => LS (ex t ((P^(m+1)) (riseL U⁻¹ d (x t)))) :=
+    LS.continuous.comp ((exp_cont _).clm_apply ((P^(m+1)).continuous.comp ((riseL U⁻¹ d).continuous.comp hx)))
+  have key : ((n:ℝ)*ε) • LS (alloc ((n:ℝ) • cSum (j:=d+3) (D)ᵀ-s • 1) P b0 (m+1)
+      (fun u => ((n:ℝ)*ε) • riseL U⁻¹ d (W u)) r)=
+      (b0*Cw) • ∫ t in (0)..(n*r),wt t • LS (ex t ((P^(m+1)) (riseL U⁻¹ d (x t)))) := by
+    rw [alloc_harm _ _ s b0 hn' (m+1)]
+    have hi : IntervalIntegrable (fun t => (c t*e t) • LS (ex t ((P^(m+1)) (riseL U⁻¹ d (x t)))))
+        MeasureTheory.volume 0 (n*r) := ((hwt.const_smul Cw |>.congr fun t => by simp [wt,smul_eq_mul]; field_simp).smul hV).intervalIntegrable _ _
+    have e1 : (fun t => ((b0*(t/n))^(m+1)/((m+1).factorial:ℝ)) • (Real.exp (-(s*(t/n))) •
+        NormedSpace.exp (t • cSum (j:=d+3) (D)ᵀ) ((P^(m+1)) (((n:ℝ)*ε) • riseL U⁻¹ d (W (r-t/n))))))=
+        fun t => ((n:ℝ)*ε) • ((c t*e t) • ex t ((P^(m+1)) (riseL U⁻¹ d (x t)))) := funext fun t => by
+      simp only [map_smul,smul_smul,c,e,x,ex]; congr 1; ring
+    rw [e1,intervalIntegral.integral_smul,map_smul,map_smul,smul_smul,smul_smul]
+    have e2 : (fun t => wt t • LS (ex t ((P^(m+1)) (riseL U⁻¹ d (x t)))))=
+        fun t => Cw⁻¹ • ((c t*e t) • LS (ex t ((P^(m+1)) (riseL U⁻¹ d (x t))))) :=
+      funext fun t => by simp only [wt,smul_smul]
+    rw [e2,intervalIntegral.integral_smul,smul_smul,← LS.intervalIntegral_comp_comm]
+    · simp only [map_smul]
+      congr 1
+      rw [hb0]; field_simp
+    · exact (((((continuous_const.mul (continuous_id.div_const _)).pow _).div_const _).mul
+        (Real.continuous_exp.comp ((continuous_const.mul (continuous_id.div_const _)).neg))).smul
+        ((exp_cont _).clm_apply ((P^(m+1)).continuous.comp ((riseL U⁻¹ d).continuous.comp hx)))).intervalIntegrable _ _
+  rw [key,norm_smul,Real.norm_eq_abs,abs_mul,abs_of_pos hCw]
+  have mem : ∀ t ∈ Set.Icc 0 (n*r),r-t/n ∈ Set.Icc 0 r := fun t ht => by
+    constructor
+    · have : t/n ≤ r := by rw [div_le_iff₀ hn']; linarith [ht.2]
+      linarith
+    · have : 0 ≤ t/n := div_nonneg ht.1 hn'.le
+      linarith
+  have hwb : ∀ t ∈ Set.Icc 0 (n*r),0 ≤ wt t ∧ wt t ≤ 1 ∧ wt t ≤ b0/n*t := fun t ht => by
+    have hy0 : 0 ≤ b0*(t/n) := mul_nonneg hb (div_nonneg ht.1 hn'.le)
+    have hyB : b0*(t/n) ≤ b0*B := by
+      refine mul_le_mul_of_nonneg_left ?_ hb
+      rw [div_le_iff₀ hn']; nlinarith [ht.2]
+    have hc0 : 0 ≤ c t := by positivity
+    have he0 : 0<e t := Real.exp_pos _
+    have he1 : e t ≤ 1 := Real.exp_le_one_iff.2 (by
+      have : 0 ≤ s*(t/n) := mul_nonneg hs0 (div_nonneg ht.1 hn'.le)
+      linarith)
+    have hexp : Real.exp (b0*(t/n)) ≤ Cw := Real.exp_le_exp.2 hyB
+    have hc1 : c t ≤ Cw := (Real.pow_div_factorial_le_exp _ hy0 _).trans hexp
+    have hc2 : c t ≤ b0*(t/n)*Cw := (pow_fact_le hy0 (by omega)).trans (mul_le_mul_of_nonneg_left hexp hy0)
+    have hce : c t*e t ≤ c t := by nlinarith
+    refine ⟨by positivity,?_,?_⟩
+    · show Cw⁻¹*(c t*e t) ≤ 1
+      rw [inv_mul_le_iff₀ hCw]; linarith
+    · show Cw⁻¹*(c t*e t) ≤ b0/n*t
+      rw [inv_mul_le_iff₀ hCw]
+      calc c t*e t ≤ b0*(t/n)*Cw := hce.trans hc2
+        _ = Cw*(b0/n*t) := by ring
+  have hI := ins_desc_slab_S hν hε hs hn dd hH hτmax a τ hτ hτ' z (m+1) hc (by positivity)
+    (div_nonneg hb hn'.le) (mul_le_mul_of_nonneg_left hrB hn'.le)
+    (fun u hu => decay u ⟨hu.1,hu.2.trans hTst⟩) x hx (fun t => hsym _) wt hwt
+    (fun t ht => by rw [abs_of_nonneg (hwb t ht).1]; exact (hwb t ht).2.1)
+    (fun t ht => by rw [abs_of_nonneg (hwb t ht).1]; exact (hwb t ht).2.2)
+    (fun t ht => hX _ (mem t ht)) hA hT (fun t ht => hTw _ (mem t ht)) hSw hCs hμs hSloc
+  calc abs b0*Cw*‖∫ t in (0)..(n*r),wt t • LS (ex t ((P^(m+1)) (riseL U⁻¹ d (x t))))‖
+      ≤ abs b0*Cw*(wS cS Cs μs d*insB ν n d (m+1) (∑ ν',|a ν'|) C (b0/n) X (n*r) A B) := by
+        gcongr
+        exact le_of_le_of_eq hI (by unfold wS insB; ring)
+    _ = _ := rfl
+
+
+/-- The weighted return generator `6∑_hS_{≠h}(K_S(t)Φ(t)^T)_h` of the three new legs. -/
+noncomputable def retG (Sw Dt : Matrix J J ℝ) (Ur : Matrix I I ℝ) (i : ℕ) (t : ℝ) : Ten J (2*i+4) →L[ℝ] Ten J (2*i+4) :=
+  (6:ℝ) • ∑ h : Fin (2*i+4),prodOp (update (fun _ => Sw) h
+    ((Matrix.of fun x y => newKer Ur⁻¹ (Sw*flowMat Dt t) x y : Matrix J J ℝ)*(flowMat Dt t)ᵀ))
+
+/-- The error of `newest_gen_S`. -/
+noncomputable def newErrS (n i : ℕ) (b0 s r T Zs Zd Cd C0 : ℝ) (g0 : ℝ → ℝ) (cS : ℝ) : ℝ :=
+  abs (b0)*(T*(6*((2*i+4:ℕ)*(cS^(2*i+4-1)*(C0*(Real.sqrt (2*Zs*(T*Cd))+T*Cd)))))+
+    3*((∫ t in T..n*r,6*((2*i+4:ℕ)*(cS^(2*i+4-1)*g0 t)))*Zs)+
+    (∫ t in (0)..T,6*((2*i+4:ℕ)*(cS^(2*i+4-1)*g0 t)))*(s*T/n*Zs+T/n*Zd))
+
+/-- **The weighted rise without insertions after it** (`zero_alloc_slab` with the weight `S`):
+up to `newErrS` and the weighted old part, `nε𝖣^↓𝒮Y(r)=-b_0(∫_0^TG_S)W(r)`. -/
+theorem zero_alloc_slab_S (hn : 0<n) (i : ℕ) (dd : J) {ι : Type*} [Fintype ι] (H : ℝ) (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
+    {b0 s C r B T Zs Zd Cd C0 Ut R Cl κ μ X A T2 : ℝ}
+    (hb0 : b0=n*ε^2) (hs0 : 0 ≤ s) (hc : 0<C) (hrB : r ≤ B) (hT : 0 ≤ T) (hTN : T ≤ n*r)
+    (hU : 0 ≤ Ut) (hUN : Ut ≤ n*r) (hR : 0<R)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) (n*r),positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (hCl : 0 ≤ Cl) (hμ : 0<μ) (hκ : 0 ≤ κ)
+    (hloc : ∀ t,0 ≤ t → ∀ (q : Bool) (l i : I),|energyPositionRow (U)⁻¹ l ⬝ᵥ mflow (D) t (siteReadingRow (U)⁻¹ q i)| ≤
+      Cl*Real.exp (t*κ)*Real.exp (-(μ*slabDistance l i)))
+    {Sw : Matrix J J ℝ} {cS Cs μs : ℝ} (hcS : 0 ≤ cS) (hSw : ‖Sw‖ ≤ cS) (hCs : 0 ≤ Cs) (hμs : 0<μs)
+    (hSloc : ∀ i q l,|physCoef U (Swᵀ *ᵥ energyPositionRow (U)⁻¹ i) q l| ≤ Cs*Real.exp (-(μs*slabDistance i l)))
+    (g0 : ℝ → ℝ) (hg0c : Continuous g0)
+    (hg0 : ∀ t ∈ Set.Icc 0 (n*r),‖(Matrix.of fun x y => newKer U⁻¹ (Sw*flowMat (D)ᵀ t) x y : Matrix J J ℝ)‖ ≤ g0 t)
+    (hC0 : ∀ t ∈ Set.Icc 0 T,g0 t ≤ C0)
+    (W : ℝ → Ten J (2*i+4)) (hW : Continuous W) (hsym : ∀ u,SlotSymmetric (W u).ofLp)
+    (hZs : ∀ u ∈ Set.Icc 0 r,‖W u‖ ≤ Zs) (hZd : ∀ u ∈ Set.Icc 0 r,‖W u-W r‖ ≤ (r-u)*Zd) (hZd0 : 0 ≤ Zd)
+    (hCd : ∀ u ∈ Set.Icc 0 r,‖cSum (D)ᵀ (W u)‖ ≤ Cd)
+    (hX : ∀ u ∈ Set.Icc 0 r,‖W u‖ ≤ X) (hA : 0 ≤ A) (hT2 : n*r ≤ T2)
+    (hTw : ∀ u ∈ Set.Icc 0 r,TwoRd hν hε hs (W u) T2 A) :
+    ‖((n:ℝ)*ε) • descL U⁻¹ (2*i+3) (prodOp (fun _ => Sw) (alloc ((n:ℝ) • cSum (j:=2*i+3+3) (D)ᵀ-s • 1)
+        (grP U H a τ z (2*i+3+3)) b0 0 (fun u => ((n:ℝ)*ε) • riseL U⁻¹ (2*i+3) (W u)) r))+
+        b0 • (∫ t in (0)..T,retG Sw (D)ᵀ U i t) (W r)‖ ≤
+      newErrS n i b0 s r T Zs Zd Cd C0 g0 cS+abs b0*(wS cS Cs μs (2*i+3)*oldB ν n (2*i+3) C R Ut Cl κ μ X A B) := by
+  have hn' : (0:ℝ)<n := by exact_mod_cast hn
+  have hr : 0 ≤ r := by
+    by_contra h; push Not at h; nlinarith
+  have hf : Continuous fun u => ((n:ℝ)*ε) • riseL U⁻¹ (2*i+3) (W u) :=
+    continuous_const.smul ((riseL U⁻¹ (2*i+3)).continuous.comp hW)
+  rw [alloc_zero _ hf]
+  have h := newest_gen_S hn (energy_root_symm hν hε hs) ε b0 s i Sw hcS hSw W hW hsym hb0 hs0 hT hTN g0 hg0c hg0 hC0
+    hZs hZd hZd0 hCd
+  dsimp only at h
+  have mem : ∀ t ∈ Set.Icc 0 (n*r),r-t/n ∈ Set.Icc 0 r := fun t ht => by
+    constructor
+    · have : t/n ≤ r := by rw [div_le_iff₀ hn']; linarith [ht.2]
+      linarith
+    · have : 0 ≤ t/n := div_nonneg ht.1 hn'.le
+      linarith
+  have hx : Continuous fun t => W (r-t/n) := hW.comp (continuous_const.sub (continuous_id.div_const _))
+  have hwt : Continuous fun t : ℝ => Real.exp (-(s*t/n)) :=
+    Real.continuous_exp.comp ((continuous_const.mul continuous_id).div_const _).neg
+  have ho := old_part_slab_loc hν hε hs hn (d:=2*i+3) dd hc hU hUN hR (mul_le_mul_of_nonneg_left hrB hn'.le) decay
+    hCl hμ hκ hloc (fun t => W (r-t/n)) hx (fun t => hsym _) (fun t => Real.exp (-(s*t/n))) hwt
+    (fun t ht => by
+      rw [abs_of_pos (Real.exp_pos _),Real.exp_le_one_iff]
+      have : 0 ≤ s*t/n := div_nonneg (mul_nonneg hs0 ht.1) hn'.le
+      linarith)
+    (fun t ht => hX _ (mem t ht)) hA hT2 (fun t ht => hTw _ (mem t ht)) hSw hCs hμs hSloc
+  set Iv := ∫ t in (0)..n*r,Real.exp (-(s*t/n)) • (descL U⁻¹ (2*i+3) (prodOp (fun _ => Sw)
+      (NormedSpace.exp (t • cSum (j:=2*i+3+3) (D)ᵀ) (riseL U⁻¹ (2*i+3) (W (r-t/n)))))-
+      -((6:ℝ) • WithLp.toLp 2 (tOp (Matrix.of fun x y => newKer U⁻¹ (Sw*flowMat (D)ᵀ t) x y) (Sw*flowMat (D)ᵀ t)
+        (W (r-t/n)).ofLp)))
+  have hIv : ‖Iv‖ ≤ wS cS Cs μs (2*i+3)*oldB ν n (2*i+3) C R Ut Cl κ μ X A B := by
+    refine le_of_le_of_eq (le_of_eq_of_le ?_ ho) (by unfold wS oldB; ring)
+    congr 1
+    refine intervalIntegral.integral_congr fun t _ => ?_
+    simp only [sub_neg_eq_add]
+    rfl
+  set Lhs := ((n:ℝ)*ε) • descL U⁻¹ (2*i+3) (prodOp (fun _ => Sw) (duh ((n:ℝ) • cSum (j:=2*i+3+3) (D)ᵀ-s • 1)
+    (fun u => ((n:ℝ)*ε) • riseL U⁻¹ (2*i+3) (W u)) r))
+  set Gt := (∫ t in (0)..T,retG Sw (D)ᵀ U i t) (W r)
+  have e : Lhs+b0 • Gt=(Lhs-b0 • Iv+b0 • Gt)+b0 • Iv := by abel
+  rw [e]
+  refine (norm_add_le _ _).trans (add_le_add (le_of_eq_of_le rfl h) ?_)
+  rw [norm_smul,Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_left hIv (abs_nonneg _)
+
+/-- **le:dir-return, second line, on the recursion** (`desc_rec` with the weight `S` on every
+output leg): every additive error of `desc_rec` costs at most the extra factor `wS`. -/
+theorem desc_rec_S (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ)
+    (z : ι → ℤ × ℤ) {χ : ℝ → ℝ} (hχ : Continuous χ) (S0 : Ten J 4) (hS : ∀ p,permL p S0=S0) (i l : ℕ)
+    {τmax C r B T Zs Zd Cd C0 Ut R Cl κ μ T2 Tst : ℝ} (hH : 0 ≤ H) (hτmax : 0 ≤ τmax)
+    (hτ : ∀ ν',0 ≤ H+τ ν') (hτ' : ∀ ν',τ ν' ≤ τmax)
+    (hb0 : b0=n*ε^2) (hsc : 0 ≤ sc (i+1)) (hc : 0<C) (hr : 0 ≤ r) (hrB : r ≤ B) (hT : 0 ≤ T) (hTN : T ≤ n*r)
+    (hU : 0 ≤ Ut) (hUN : Ut ≤ n*r) (hR : 0<R)
+    (hTst : n*r+(l:ℝ)*(H+τmax) ≤ Tst)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) Tst,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (hCl : 0 ≤ Cl) (hμ : 0<μ) (hκ : 0 ≤ κ)
+    (hloc : ∀ t,0 ≤ t → ∀ (q : Bool) (l i : I),|energyPositionRow (U)⁻¹ l ⬝ᵥ mflow (D) t (siteReadingRow (U)⁻¹ q i)| ≤
+      Cl*Real.exp (t*κ)*Real.exp (-(μ*slabDistance l i)))
+    {Sw : Matrix J J ℝ} {cS Cs μs : ℝ} (hcS : 0 ≤ cS) (hSw : ‖Sw‖ ≤ cS) (hCs : 0 ≤ Cs) (hμs : 0<μs)
+    (hSloc : ∀ i q l,|physCoef U (Swᵀ *ᵥ energyPositionRow (U)⁻¹ i) q l| ≤ Cs*Real.exp (-(μs*slabDistance i l)))
+    (g0 : ℝ → ℝ) (hg0c : Continuous g0)
+    (hg0 : ∀ t ∈ Set.Icc 0 (n*r),‖(Matrix.of fun x y => newKer U⁻¹ (Sw*flowMat (D)ᵀ t) x y : Matrix J J ℝ)‖ ≤ g0 t)
+    (hC0 : ∀ t ∈ Set.Icc 0 T,g0 t ≤ C0)
+    (hZs : ∀ u ∈ Set.Icc 0 r,‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l u‖ ≤ Zs)
+    (hZd : ∀ u ∈ Set.Icc 0 r,‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l u-recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l r‖ ≤
+      (r-u)*Zd) (hZd0 : 0 ≤ Zd)
+    (hCd : ∀ u ∈ Set.Icc 0 r,‖cSum (D)ᵀ (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l u)‖ ≤ Cd)
+    (X Aa : ℕ → ℝ) (hX : ∀ l' ≤ l,∀ u ∈ Set.Icc 0 r,‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l' u‖ ≤ X l')
+    (hA : ∀ l',0 ≤ Aa l') (hT2 : n*r+(l:ℝ)*(H+τmax) ≤ T2)
+    (hTw : ∀ l' ≤ l,∀ u ∈ Set.Icc 0 r,TwoRd hν hε hs (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l' u) T2 (Aa l')) :
+    ‖((n:ℝ)*ε) • descL U⁻¹ (2*i+3) (prodOp (fun _ => Sw) (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 (i+1) l r))+
+        b0 • (∫ t in (0)..T,retG Sw (D)ᵀ U i t) (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l r)‖ ≤
+      newErrS n i b0 (sc (i+1)) r T Zs Zd Cd C0 g0 cS+
+      abs b0*(wS cS Cs μs (2*i+3)*oldB ν n (2*i+3) C R Ut Cl κ μ (X l) (Aa l) B)+
+      ∑ m ∈ range l,abs b0*Real.exp (b0*B)*
+        (wS cS Cs μs (2*i+3)*insB ν n (2*i+3) (m+1) (∑ ν',|a ν'|) C (b0/n) (X (l-(m+1))) (n*r) (Aa (l-(m+1))) B) := by
+  have hn' : (0:ℝ)<n := by exact_mod_cast hn
+  set Z := recSlab U U⁻¹ ε b0 H sc a τ z χ S0
+  have hZc : ∀ i l,Continuous (Z i l) := fun i l => rec_slab_cont _ _ _ _ _ _ _ _ _ _ hχ i l
+  have hsym : ∀ i l u,SlotSymmetric (Z i l u).ofLp := fun i l u q y =>
+    congrArg (fun W => W.ofLp y) (rec_slab_symm U U⁻¹ ε b0 H sc a τ z hχ S0 hS i l u q)
+  have hcomm : Commute ((n:ℝ) • cSum (j:=2*(i+1)+4) (D)ᵀ-sc (i+1) • 1) (grP U H a τ z (2*(i+1)+4)) := by
+    have h1 := (grP_comm (n:=n) (M:=M) hν hε hs H a τ z (2*(i+1)+4)).symm
+    refine ContinuousLinearMap.ext fun v => ?_
+    have := congrArg (fun T => T v) h1.eq
+    simp only [ContinuousLinearMap.mul_apply] at this ⊢
+    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.one_apply,
+      map_sub,map_smul,this]
+  have hal : Z (i+1) l r=∑ m ∈ range (l+1),alloc ((n:ℝ) • cSum (j:=2*i+3+3) (D)ᵀ-sc (i+1) • 1)
+      (grP U H a τ z (2*i+3+3)) b0 m (fun u => ((n:ℝ)*ε) • riseL U⁻¹ (2*i+3) (Z i (l-m) u)) r := by
+    simp only [Z]
+    unfold recSlab
+    exact recZ_alloc _ _ _ b0 ((hχ.smul (continuous_const (y:=S0)))) i hcomm l r
+  rw [hal,map_sum,map_sum,Finset.smul_sum,sum_range_succ']
+  have h0 := zero_alloc_slab_S hν hε hs hn i dd H a τ z hb0 hsc hc hrB hT hTN hU hUN hR
+    (fun u hu => decay u ⟨hu.1,hu.2.trans (by have : (0:ℝ) ≤ (l:ℝ)*(H+τmax) := by positivity
+                                              linarith)⟩)
+    hCl hμ hκ hloc hcS hSw hCs hμs hSloc g0 hg0c hg0 hC0 (Z i l) (hZc i l) (hsym i l) hZs hZd hZd0 hCd (hX l le_rfl) (hA l)
+    (by have : (0:ℝ) ≤ (l:ℝ)*(H+τmax) := by positivity
+        linarith) (hTw l le_rfl)
+  simp only [Nat.sub_zero]
+  refine (norm_add_le _ _ |>.trans' (le_of_eq (congrArg norm (add_assoc _ _ _)))).trans ?_
+  rw [add_comm (newErrS _ _ _ _ _ _ _ _ _ _ _ _+_)]
+  refine add_le_add ((norm_sum_le _ _).trans (sum_le_sum fun m hm => ?_)) h0
+  have hml : m+1 ≤ l := Nat.succ_le_of_lt (mem_range.mp hm)
+  have hml' : ((m+1:ℕ):ℝ)*(H+τmax) ≤ (l:ℝ)*(H+τmax) :=
+    mul_le_mul_of_nonneg_right (by exact_mod_cast hml) (by linarith [hτ'])
+  have hHt : 0 ≤ H+τmax := by positivity
+  exact ins_alloc_slab_S hν hε hs hn dd hH hτmax a τ hτ hτ' z m hb0 hsc hc hr hrB (by linarith) decay
+    (Z i (l-(m+1))) (hZc i _) (hsym i _) (hX _ (Nat.sub_le _ _)) (hA _) (by linarith)
+    (hTw _ (Nat.sub_le _ _)) hSw hCs hμs hSloc
+
+
 end
 
 end SlabHeat3D
