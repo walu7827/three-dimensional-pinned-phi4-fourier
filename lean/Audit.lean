@@ -12059,3 +12059,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.weight_compare
 #print axioms SlabHeat3D.wsum_one_dmv
 #print axioms SlabHeat3D.dir_transport_y
+#print axioms SlabHeat3D.tensor_absorb
+#print axioms SlabHeat3D.depthFace_sq
+#print axioms SlabHeat3D.faceGamma_psd
+#print axioms SlabHeat3D.dir_transport_ten
