@@ -12163,3 +12163,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ret_swap
 #print axioms SlabHeat3D.ptsum_mono
 #print axioms SlabHeat3D.trig_kernels
+#print axioms SlabHeat3D.descent_rise_gen
+#print axioms SlabHeat3D.desc_rise_gen
+#print axioms SlabHeat3D.prodOp_exp
