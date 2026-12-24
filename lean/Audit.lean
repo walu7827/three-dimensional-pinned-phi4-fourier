@@ -12388,3 +12388,17 @@ import SlabHeat3D
 #print axioms SlabHeat3D.primitive_parts
 #print axioms SlabHeat3D.primitive_trace_left
 #print axioms SlabHeat3D.primitive_trace_right
+#print axioms SlabHeat3D.EulerSum.frep_mul
+#print axioms SlabHeat3D.EulerSum.frep_pw
+#print axioms SlabHeat3D.EulerSum.series_decay
+#print axioms SlabHeat3D.EulerSum.legDecay_series
+#print axioms SlabHeat3D.EulerSum.legDecay_frep
+#print axioms SlabHeat3D.EulerSum.choose_summable
+#print axioms SlabHeat3D.EulerSum.sqrt_hasSum
+#print axioms SlabHeat3D.EulerSum.om_eq
+#print axioms SlabHeat3D.EulerSum.frep_w
+#print axioms SlabHeat3D.EulerSum.legDecay_omT
+#print axioms SlabHeat3D.EulerSum.frep_omsq
+#print axioms SlabHeat3D.EulerSum.legDecay_even
+#print axioms SlabHeat3D.EulerSum.legDecay_odd
+#print axioms SlabHeat3D.EulerSum.legDecay_one
