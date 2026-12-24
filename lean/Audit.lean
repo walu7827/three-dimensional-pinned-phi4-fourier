@@ -12006,3 +12006,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.symRD
 #print axioms SlabHeat3D.drift_corr_split
 #print axioms SlabHeat3D.sym_step
+#print axioms SlabHeat3D.FiniteMin.bdC
+#print axioms SlabHeat3D.FiniteMin.bdC_nonneg
+#print axioms SlabHeat3D.FiniteMin.dir_boundary_u
+#print axioms SlabHeat3D.slab_boundary_u
+#print axioms SlabHeat3D.leg_transport
