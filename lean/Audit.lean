@@ -11997,3 +11997,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cT
 #print axioms SlabHeat3D.cT_slice
 #print axioms SlabHeat3D.cT_deriv
+#print axioms SlabHeat3D.bil_fsum
+#print axioms SlabHeat3D.hcorr
+#print axioms SlabHeat3D.rdX
+#print axioms SlabHeat3D.rdZ
+#print axioms SlabHeat3D.symA
+#print axioms SlabHeat3D.symAt
+#print axioms SlabHeat3D.symRD
+#print axioms SlabHeat3D.drift_split
+#print axioms SlabHeat3D.sym_step
