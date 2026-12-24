@@ -12191,3 +12191,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.legTri_rate
 #print axioms SlabHeat3D.cut3_act
 #print axioms SlabHeat3D.cut3_diag
+#print axioms SlabHeat3D.pair_leg
+#print axioms SlabHeat3D.cut3_leg

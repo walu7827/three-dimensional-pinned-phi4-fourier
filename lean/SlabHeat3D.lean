@@ -713,3 +713,4 @@ import SlabHeat3D.M4RetSample3
 import SlabHeat3D.M4RetTriRate
 import SlabHeat3D.M4RetLeg3
 import SlabHeat3D.M4RetCut3
+import SlabHeat3D.M4RetPair3
