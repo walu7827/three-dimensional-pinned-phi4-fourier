@@ -12476,3 +12476,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.p1_leg_U
 #print axioms SlabHeat3D.p1_ten_U
 #print axioms SlabHeat3D.driven_laplace_eq
+#print axioms SlabHeat3D.quantSymC_smulG
+#print axioms SlabHeat3D.quantSymC_split
+#print axioms SlabHeat3D.jLim_cont
+#print axioms SlabHeat3D.aB_cont
+#print axioms SlabHeat3D.gB_reg_gen
+#print axioms SlabHeat3D.lip3
+#print axioms SlabHeat3D.main_P1
