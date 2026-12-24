@@ -732,5 +732,96 @@ theorem weight_conj (U : Matrix I I ℝ) (ρ : I → ℝ) (hρ : ∀ l,0 ≤ ρ 
         exact mul_le_mul_of_nonneg_right (hK u) (sq_nonneg _)
     _=A*K*∑ u,ρ u*y u^2 := by rw [mul_sum,mul_sum]; exact sum_congr rfl fun u _ => by ring
 
+/-- The weighted square sum on both components of `y=(m,p)`. -/
+def wsum (ρ : I → ℝ) (y : I ⊕ I → ℝ) : ℝ := ∑ l,ρ l*y (Sum.inl l)^2+∑ l,ρ l*y (Sum.inr l)^2
+
+/-- A left factor moves onto the left vector. -/
+theorem pair_left {X : Type*} [Fintype X] (P C : Matrix X X ℝ) (y z : X → ℝ) :
+    ∑ a,∑ b,y a*(P*C) a b*z b=∑ a,∑ b,(∑ c,P c a*y c)*C a b*z b := by
+  simp only [Matrix.mul_apply,sum_mul,mul_sum]
+  calc ∑ a,∑ b,∑ c,y a*(P a c*C c b)*z b=∑ b,∑ a,∑ c,y a*(P a c*C c b)*z b := sum_comm
+    _=∑ b,∑ c,∑ a,y a*(P a c*C c b)*z b := sum_congr rfl fun b _ => sum_comm
+    _=∑ c,∑ b,∑ a,y a*(P a c*C c b)*z b := sum_comm
+    _=_ := sum_congr rfl fun c _ => sum_congr rfl fun b _ => sum_congr rfl fun a _ => by ring
+
+/-- **The off-diagonal remainder** `X=W^{-1}(FW-WF)` of `per_offdiag`, in quadratic form
+(directional.tex, le:dir-transport, (P2)): for midpoint-kernel blocks `F`, with the decay of
+`Ω^{-1}` (rate `t`) and of `U` (rate `s ≥ t`), it is `O(1/n)` with the weight `ρ_R` plus the
+exponential face weight `ρ_F`. -/
+theorem offX_form {ν : ℝ} (hν : 0<ν) {Qi Qu t s : ℝ} (hQi : 0 ≤ Qi) (hQu : 0 ≤ Qu) (ht : 0<t) (hts : t ≤ s)
+    (hi : ∀ i j : I,|(bareRoot ν n M)⁻¹ i j| ≤ Qi*Real.exp (-t*torusSteps i j))
+    (hu : ∀ i j : I,|bareRoot ν n M i j| ≤ Qu*Real.exp (-s*torusSteps i j))
+    {L c0 F1 : ℝ} (hL : 0 ≤ L) (hc0 : 0 ≤ c0) {R : ℕ} (hR : 2*R<n+1)
+    {c11 c12 c21 c22 : ℝ → ℝ} {f11 f12 f21 f22 : ℤ → Face M → ℝ}
+    (g11 : GoodMid (n:=n) L c0 R F1 c11 f11) (g12 : GoodMid (n:=n) L c0 R F1 c12 f12)
+    (g21 : GoodMid (n:=n) L c0 R F1 c21 f21) (g22 : GoodMid (n:=n) L c0 R F1 c22 f22) (y z : I ⊕ I → ℝ) :
+    |∑ a,∑ b,y a*(Wim (n:=n) (M:=M) ν*(fromBlocks (midK n c11 f11) (midK n c12 f12) (midK n c21 f21) (midK n c22 f22)*Wm (n:=n) (M:=M) ν-
+        Wm (n:=n) (M:=M) ν*fromBlocks (midK n c11 f11) (midK n c12 f12) (midK n c21 f21) (midK n c22 f22))) a b*z b| ≤
+      2*(L/(2*n)*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*wsum (rhoR t R) y+wsum (rhoR t R) z)+
+        c0*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          (2*((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*wsum (rhoF t R) y+wsum (rhoF t R) z))) := by
+  set U := bareRoot ν n M
+  set w : I → ℝ := fun d => (bareRoot ν n M)⁻¹ d 0
+  set F := fromBlocks (midK n c11 f11) (midK n c12 f12) (midK n c21 f21) (midK n c22 f22)
+  have hWm : Wm (n:=n) (M:=M) ν=fromBlocks (perK w) 0 0 (perK w) := by
+    rw [Wm,← invRoot_perK hν]
+  have hw : ∀ i j,|perK w i j| ≤ Qi*Real.exp (-t*torusSteps i j) := by
+    intro i j; rw [← invRoot_perK hν]; exact hi i j
+  set x : I ⊕ I → ℝ := fun a => ∑ c,Wim (n:=n) (M:=M) ν c a*y c
+  rw [pair_left]
+  have eneg : ∑ a,∑ b,x a*(F*Wm (n:=n) (M:=M) ν-Wm (n:=n) (M:=M) ν*F) a b*z b=
+      -∑ a,∑ b,x a*(fromBlocks (perK w) 0 0 (perK w)*F-F*fromBlocks (perK w) 0 0 (perK w)) a b*z b := by
+    rw [hWm,← sum_neg_distrib]; refine sum_congr rfl fun a _ => ?_
+    rw [← sum_neg_distrib]; refine sum_congr rfl fun b _ => ?_
+    simp only [sub_apply]; ring
+  change |∑ a,∑ b,x a*(F*Wm (n:=n) (M:=M) ν-Wm (n:=n) (M:=M) ν*F) a b*z b| ≤ _
+  rw [eneg,abs_neg]
+  refine (blk_comm_form w hQi ht hw hL hR g11 g12 g21 g22 x z).trans ?_
+  rw [commBd_add]
+  -- the blocks of `x` are `U` applied to the blocks of `y`
+  have hUt := bare_root_symm (n:=n) (M:=M) hν
+  have xl : ∀ l : I,(x ∘ Sum.inl) l=∑ u,U l u*y (Sum.inl u) := by
+    intro l; simp only [Function.comp,x,Wim,Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₂₁,
+      Matrix.zero_apply,zero_mul,sum_const_zero,add_zero]
+    refine sum_congr rfl fun u _ => ?_
+    rw [← hUt]; rfl
+  have xr : ∀ l : I,(x ∘ Sum.inr) l=∑ u,U l u*y (Sum.inr u) := by
+    intro l; simp only [Function.comp,x,Wim,Fintype.sum_sum_type,fromBlocks_apply₁₂,fromBlocks_apply₂₂,
+      Matrix.zero_apply,zero_mul,sum_const_zero,zero_add]
+    refine sum_congr rfl fun u _ => ?_
+    rw [← hUt]; rfl
+  have hs : 0<s := lt_of_lt_of_le ht hts
+  have hA : ∀ l,∑ u,(abs (U l u)) ≤ Qu*(2*(1+1/(s/2)))^3 := row_exp_sum U hQu hs hu
+  set AK := Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3)
+  have convR : ∀ v : I → ℝ,∑ l,rhoR t R l*(∑ u,U l u*v u)^2 ≤ AK*∑ l,rhoR t R l*v l^2 := by
+    intro v
+    refine weight_conj U _ (fun l => (rho0_nonneg ht l).trans (rho0_le_rhoR ht R l)) hA (fun u => ?_) v
+    have := weight_move U hQu ht hts hu (α:=2/t) (β:=(n+1)*Real.exp (t/2*R)) (by positivity) (by positivity) u
+    unfold rhoR; simpa only [mul_assoc] using this
+  have convF : ∀ v : I → ℝ,∑ l,rhoF t R l*(∑ u,U l u*v u)^2 ≤ AK*∑ l,rhoF t R l*v l^2 := by
+    intro v
+    refine weight_conj U _ (fun l => by unfold rhoF; positivity) hA (fun u => ?_) v
+    have := weight_move U hQu ht hts hu (α:=0) (β:=Real.exp (t*R)) (le_refl _) (by positivity) u
+    unfold rhoF; simpa only [zero_add] using this
+  have e1 : ∑ l,rhoR t R l*(x ∘ Sum.inl) l^2+∑ l,rhoR t R l*(x ∘ Sum.inr) l^2 ≤ AK*wsum (rhoR t R) y := by
+    simp only [xl,xr,wsum,mul_add]
+    exact add_le_add (convR _) (convR _)
+  have e2 : ∑ l,rhoF t R l*(x ∘ Sum.inl) l^2+∑ l,rhoF t R l*(x ∘ Sum.inr) l^2 ≤ AK*wsum (rhoF t R) y := by
+    simp only [xl,xr,wsum,mul_add]
+    exact add_le_add (convF _) (convF _)
+  have ez1 : ∑ l,rhoR t R l*(z ∘ Sum.inl) l^2+∑ l,rhoR t R l*(z ∘ Sum.inr) l^2=wsum (rhoR t R) z := rfl
+  have ez2 : ∑ l,rhoF t R l*(z ∘ Sum.inl) l^2+∑ l,rhoF t R l*(z ∘ Sum.inr) l^2=wsum (rhoF t R) z := rfl
+  rw [ez1,ez2]
+  have k1 : 0 ≤ L/(2*n)*(F1*(Qi*(2*(1+1/(t/2)))^3)) := by
+    have : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (g11.2.2.2.1 (Classical.arbitrary I))
+    positivity
+  have k2 : 0 ≤ c0*(F1*(Qi*(2*(1+1/(t/2)))^3)) := by
+    have : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (g11.2.2.2.1 (Classical.arbitrary I))
+    positivity
+  have := mul_le_mul_of_nonneg_left e1 k1
+  have := mul_le_mul_of_nonneg_left e2 k2
+  nlinarith
+
 end
 end SlabHeat3D
