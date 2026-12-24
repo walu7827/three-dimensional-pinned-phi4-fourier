@@ -12102,3 +12102,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.comm_term
 #print axioms SlabHeat3D.ret_q
 #print axioms SlabHeat3D.fric_leg
+#print axioms SlabHeat3D.pol_le
+#print axioms SlabHeat3D.polMat_vec
+#print axioms SlabHeat3D.real_err
