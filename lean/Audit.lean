@@ -11989,3 +11989,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.wsum_eW
 #print axioms SlabHeat3D.wsum_depth_face
 #print axioms SlabHeat3D.readout_term
+#print axioms SlabHeat3D.opn_bil_J
+#print axioms SlabHeat3D.faceWt_anti
+#print axioms SlabHeat3D.term_step
