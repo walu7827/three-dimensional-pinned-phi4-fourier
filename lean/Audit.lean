@@ -12158,3 +12158,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.wdiag_psd
 #print axioms SlabHeat3D.weight_half
 #print axioms SlabHeat3D.ret_weight_ten
+#print axioms SlabHeat3D.prodOp_smul_one
+#print axioms SlabHeat3D.S_pair_le
+#print axioms SlabHeat3D.ret_swap
