@@ -12143,3 +12143,13 @@ import SlabHeat3D
 #print axioms SlabHeat3D.fric_leg
 #print axioms SlabHeat3D.ret_one
 #print axioms SlabHeat3D.ret_split
+#print axioms SlabHeat3D.clampF_lip01
+#print axioms SlabHeat3D.aB_flip
+#print axioms SlabHeat3D.aB_bound
+#print axioms SlabHeat3D.wsum_jSite
+#print axioms SlabHeat3D.faceWt_sum_mono
+#print axioms SlabHeat3D.faceMom_sum
+#print axioms SlabHeat3D.weight_mat
+#print axioms SlabHeat3D.quant_weight
+#print axioms SlabHeat3D.gB_reg
+#print axioms SlabHeat3D.ret_weight_leg
