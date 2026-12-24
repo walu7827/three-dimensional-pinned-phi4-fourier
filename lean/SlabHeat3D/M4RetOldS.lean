@@ -216,6 +216,61 @@ theorem old_part_int_S (A : Matrix IS IS ℝ) (Sw Mm : Matrix JS JS ℝ) (d : �
 
 end Site
 
+section Offsets
+open FiniteMin
+variable {n M : ℕ} [NeZero M]
+local notation "I" => Site n M
+local notation "J" => SlabCoord I
+
+/-- The coefficient of `w` on the physical column `(q,l)` (`phys_expand`). -/
+def physCoef (B : Matrix I I ℝ) (w : J → ℝ) (q : Bool) (l : I) : ℝ :=
+  if q then w (Sum.inr l) else (B *ᵥ fun u => w (Sum.inl u)) l
+
+/-- The coefficient of `w` on the column at offset `δ` from `i`. -/
+def offCoef (B : Matrix I I ℝ) (w : J → ℝ) (i : I) (m : Bool × Off n M) : ℝ :=
+  (offMap m.2 i).elim 0 (physCoef B w m.1)
+
+/-- **The expansion in physical columns summed with the offsets**:
+`w=∑_{(q,δ)}β_{q,δ}(i)\,\mathrm{offCol}(q,δ)(i)`. -/
+theorem off_expand (B : Matrix I I ℝ) (hB : Bᵀ=B) (hinv : B*B⁻¹=1) (w : J → ℝ) (i : I) :
+    w=∑ m : Bool × Off n M,offCoef B w i m • offCol B m.1 (offMap m.2) i := by
+  have hsp : ∀ f : Bool × Off n M → J → ℝ,∑ m,f m=∑ δ,f (true,δ)+∑ δ,f (false,δ) := fun f => by
+    rw [Fintype.sum_prod_type (f:=f),Fintype.sum_bool]
+  rw [hsp]
+  conv_lhs => rw [phys_expand B hB hinv w]
+  funext x
+  simp only [Pi.add_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  have key : ∀ (q : Bool) (c : I → ℝ),(∀ l,physCoef B w q l=c l) →
+      ∑ l,c l*EulerSum.lagRow44 B q l x=∑ δ : Off n M,offCoef B w i (q,δ)*offCol B q (offMap δ) i x := by
+    intro q c hc
+    rw [sum_cover (fun (δ : Off n M) (i' : I) => offMap δ i') (fun i' l => offMap_cover i' l) i]
+    · refine sum_congr rfl fun δ _ => ?_
+      simp only [offCoef,offCol]
+      cases h : offMap δ i with
+      | none => simp
+      | some l => simp [Option.elim,hc,EulerSum.lagRow44]
+  rw [key false _ (fun l => by simp [physCoef]),key true _ (fun l => by simp [physCoef]),add_comm]
+
+theorem offCoef_le (B : Matrix I I ℝ) (w : J → ℝ) (i : I) {Cs μ : ℝ} (hCs : 0 ≤ Cs)
+    (hloc : ∀ q l,|physCoef B w q l| ≤ Cs*Real.exp (-(μ*slabDistance i l))) (m : Bool × Off n M) :
+    |offCoef B w i m| ≤ Cs*Real.exp (-μ*(offLen m.2:ℝ)) := by
+  unfold offCoef
+  cases h : offMap m.2 i with
+  | none => simp; positivity
+  | some l =>
+      simp only [Option.elim]
+      have := hloc m.1 l
+      rwa [offMap_dist h,← neg_mul] at this
+
+theorem offCoef_sum {Cs μ : ℝ} (hCs : 0 ≤ Cs) (hμ : 0<μ) :
+    ∑ m : Bool × Off n M,Cs*Real.exp (-μ*(offLen m.2:ℝ)) ≤ 2*Cs*(2*(1+1/μ))^3 := by
+  rw [Fintype.sum_prod_type (f:=fun m : Bool × Off n M => Cs*Real.exp (-μ*(offLen m.2:ℝ))),Fintype.sum_bool,
+    ← mul_sum]
+  have := offLen_sum (n:=n) (M:=M) hμ
+  nlinarith
+
+end Offsets
+
 section Slab
 open Matrix FiniteMin
 variable {n M : ℕ} [NeZero M]
@@ -285,6 +340,50 @@ theorem old_part_slab_S (hn : 0<n) {d : ℕ} (dd : J)
           (rc_old_sigma_gen hν hε hs hn σ hσ' dd hc hU hUN hR hNB decay hCl hμ hκ hloc x hx wt hwt hw1 hX hA hNT hTw
             (fun k => pm (μ k)) (fun k => τm (μ k)) (fun k => hτm (μ k)))
           (prod_nonneg fun k _ => hb _)
+
+
+/-- **The weighted old part with a local weight**: if the rows `S^Ta_i` have physical coefficients
+`|·|≤C_Se^{-μ_S|i-l|}`, the weighted old part costs `(max 1 c_S)^{d+3}(2C_S(2(1+1/μ_S))^3)^3` times
+the unweighted bound. -/
+theorem old_part_slab_loc (hn : 0<n) {d : ℕ} (dd : J)
+    {C N Ut R B : ℝ} (hc : 0<C) (hU : 0 ≤ Ut) (hUN : Ut ≤ N) (hR : 0<R) (hNB : N ≤ n*B)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) N,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    {Cl κ μ : ℝ} (hCl : 0 ≤ Cl) (hμ : 0<μ) (hκ : 0 ≤ κ)
+    (hloc : ∀ t,0 ≤ t → ∀ (q : Bool) (l i : I),|energyPositionRow (U)⁻¹ l ⬝ᵥ mflow (D) t (siteReadingRow (U)⁻¹ q i)| ≤
+      Cl*Real.exp (t*κ)*Real.exp (-(μ*slabDistance l i)))
+    (x : ℝ → Ten J (d+1)) (hx : Continuous x) (hsym : ∀ t,SlotSymmetric (x t).ofLp)
+    (wt : ℝ → ℝ) (hwt : Continuous wt)
+    (hw1 : ∀ t ∈ Set.Icc 0 N,|wt t| ≤ 1) {X : ℝ} (hX : ∀ t ∈ Set.Icc 0 N,‖x t‖ ≤ X)
+    {T A : ℝ} (hA : 0 ≤ A) (hNT : N ≤ T) (hTw : ∀ t ∈ Set.Icc 0 N,TwoRd hν hε hs (x t) T A)
+    {Sw : Matrix J J ℝ} {cS Cs μs : ℝ} (hS : ‖Sw‖ ≤ cS) (hCs : 0 ≤ Cs) (hμs : 0<μs)
+    (hSloc : ∀ i q l,|physCoef U (Swᵀ *ᵥ energyPositionRow (U)⁻¹ i) q l| ≤ Cs*Real.exp (-(μs*slabDistance i l))) :
+    ‖∫ t in (0)..N,wt t • (descL (U)⁻¹ d (prodOp (fun _ => Sw) (NormedSpace.exp (t • cSum (j:=d+3) (D)ᵀ)
+        (riseL (U)⁻¹ d (x t))))+
+        (6:ℝ) • WithLp.toLp 2 (tOp (newKer (U)⁻¹ (Sw*flowMat (D)ᵀ t)) (Sw*flowMat (D)ᵀ t) (x t).ofLp))‖ ≤
+      ((((d+3).factorial:ℝ)/((d+1).factorial:ℝ))*((d:ℝ)+1)^2)*((max 1 cS)^(d+3)*((2*Cs*(2*(1+1/μs))^3)^3*
+      (√(physRowConst ν*(2*(physRowConst ν*physRowConst ν)*(13*EulerSum.mixedCost44 ν C)*
+          (A^2*(5*(1+B)*(n:ℝ)^((9:ℝ)/10)))))+
+        √(physRowConst ν)*(physRowConst ν*(A*brk n 0)*(EulerSum.mixedCost44 ν C*13*(Real.exp 1*(2*(1+R))^3)+
+          Ut*(Cl*Real.exp (Ut*κ)*Real.exp (-(μ*R/2))*(2*(1+2/μ))^3))+
+        √(physRowConst ν^3)*EulerSum.mixedCost44 ν C*X*(13*EulerSum.delay193 Ut))))) := by
+  have hUs : (U)ᵀ=U := energy_root_symm hν hε hs
+  have hinv : U*(U)⁻¹=1 :=
+    mul_nonsing_inv _ ((U).isUnit_iff_isUnit_det.mp (physical_energy_root_posDef hν zero_le_one hε hs).isUnit)
+  have hN : 0 ≤ N := hU.trans hUN
+  have hX0 : 0 ≤ X := (norm_nonneg _).trans (hX 0 ⟨le_rfl,hN⟩)
+  have := EulerSum.delay193_pos hU
+  have hK := (EulerSum.mixed_cost_pos (ν:=ν) hc).le
+  have hP := physRowConst_nonneg ν
+  have hb0 := brk_nonneg n (le_refl (0:ℝ))
+  have h := old_part_slab_S hν hε hs hn dd hc hU hUN hR hNB decay hCl hμ hκ hloc x hx hsym wt hwt hw1 hX hA hNT hTw hS
+    (Λ:=Bool × Off n M) (fun m => m.1) (fun m => offMap m.2) (fun m => offMap_inj m.2)
+    (fun m i => offCoef U (Swᵀ *ᵥ energyPositionRow (U)⁻¹ i) i m) (fun m => Cs*Real.exp (-μs*(offLen m.2:ℝ)))
+    (fun m => by positivity) (fun m i => offCoef_le U _ i hCs (hSloc i) m)
+    (fun i => off_expand U hUs hinv _ i)
+  refine h.trans ?_
+  have hbs := offCoef_sum (n:=n) (M:=M) hCs hμs
+  have hb0' : 0 ≤ ∑ m : Bool × Off n M,Cs*Real.exp (-μs*(offLen m.2:ℝ)) := sum_nonneg fun m _ => by positivity
+  gcongr
 
 end Slab
 

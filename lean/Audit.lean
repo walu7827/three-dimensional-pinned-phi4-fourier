@@ -12177,3 +12177,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.newKer_S_bound
 #print axioms SlabHeat3D.rc_old_sigma_gen
 #print axioms SlabHeat3D.old_part_slab_S
+#print axioms SlabHeat3D.old_part_slab_loc
