@@ -11838,3 +11838,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.offdiag_leg
 #print axioms SlabHeat3D.midK_neg
 #print axioms SlabHeat3D.transport_leg
+#print axioms SlabHeat3D.ind_sum_le
+#print axioms SlabHeat3D.hartree_row
+#print axioms SlabHeat3D.row_mul
+#print axioms SlabHeat3D.col_mul
+#print axioms SlabHeat3D.firstDif_row

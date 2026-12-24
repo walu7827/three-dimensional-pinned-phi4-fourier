@@ -148,5 +148,146 @@ theorem transport_leg {ν ε : ℝ} (hν : 0<ν) (v : Field n M) {U U1 : Matrix 
   simp only [E,O,mE,mO,A,H,physM] at a1 a2 a3 a4 a5 a6 a7 ⊢
   linarith
 
+theorem ind_sum_le {X : Type*} [Fintype X] (c : X → Fin (n+1)) (hc : Function.Injective c) (a : Fin (n+1)) :
+    ∑ j : X,(if c j=a then (1:ℝ) else 0) ≤ 1 := by
+  rw [sum_boole]
+  have : (univ.filter fun j => c j=a).card ≤ 1 := by
+    rw [Finset.card_le_one]
+    intro x hx y hy
+    simp only [mem_filter] at hx hy
+    exact hc (hx.2.trans hy.2.symm)
+  exact_mod_cast this
+
+/-- **The row sums of the Hartree matrix**: `\sum_u|K_H(l,u)|≤|ν^2+3εv_l|+12g`. -/
+theorem hartree_row (ν g ε : ℝ) (hg : 0 ≤ g) (v : Field n M) (l : I) :
+    ∑ u,(abs (hartreeMatrix ν g ε v l u)) ≤ (abs (ν^2+3*ε*v l))+12*g := by
+  set K := hartreeMatrix ν g ε v
+  set p : Field n M := fun u => if 0 ≤ K l u then 1 else -1
+  have hp : ∀ u,|p u| ≤ 1 := fun u => by simp only [p]; split_ifs <;> simp
+  have e : ∑ u,(abs (K l u))=(K *ᵥ p) l := by
+    simp only [mulVec,dotProduct,p]
+    refine sum_congr rfl fun u _ => ?_
+    split_ifs with h
+    · rw [abs_of_nonneg h,mul_one]
+    · rw [abs_of_neg (lt_of_not_ge h)]; ring
+  rw [e]
+  obtain ⟨a,x⟩ := l
+  rw [hartree_apply]
+  have d : ∀ u w,|p u-p w| ≤ 2 := fun u w => (abs_sub _ _).trans (by linarith [hp u,hp w])
+  have hN : |∑ j : Fin n,((if j.succ=a then (1:ℝ) else 0)-(if j.castSucc=a then 1 else 0))*(p (j.succ,x)-p (j.castSucc,x))| ≤ 4 := by
+    calc _ ≤ ∑ j : Fin n,((if j.succ=a then (1:ℝ) else 0)+(if j.castSucc=a then 1 else 0))*2 := by
+          refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun j _ => ?_)
+          rw [abs_mul]
+          have h1 : |(if j.succ=a then (1:ℝ) else 0)-(if j.castSucc=a then 1 else 0)| ≤
+              (if j.succ=a then (1:ℝ) else 0)+(if j.castSucc=a then 1 else 0) := by
+            split_ifs <;> norm_num
+          have h2 := d (j.succ,x) (j.castSucc,x)
+          have h3 : 0 ≤ (if j.succ=a then (1:ℝ) else 0)+(if j.castSucc=a then 1 else 0) := by
+            split_ifs <;> norm_num
+          nlinarith [abs_nonneg ((if j.succ=a then (1:ℝ) else 0)-(if j.castSucc=a then 1 else 0)),
+            abs_nonneg (p (j.succ,x)-p (j.castSucc,x))]
+      _=2*(∑ j : Fin n,(if j.succ=a then (1:ℝ) else 0)+∑ j : Fin n,(if j.castSucc=a then (1:ℝ) else 0)) := by
+          rw [← sum_add_distrib,mul_sum]; exact sum_congr rfl fun _ _ => by ring
+      _ ≤ 2*(1+1) := by
+          gcongr
+          · exact ind_sum_le (fun j : Fin n => j.succ) (Fin.succ_injective _) a
+          · exact ind_sum_le (fun j : Fin n => j.castSucc) (Fin.castSucc_injective n) a
+      _=4 := by norm_num
+  have hY : |(p (a,x)-p (a,(x.1-1,x.2)))-(p (a,(x.1+1,x.2))-p (a,x))| ≤ 4 :=
+    (abs_sub _ _).trans (by linarith [d (a,x) (a,(x.1-1,x.2)),d (a,(x.1+1,x.2)) (a,x)])
+  have hZ : |(p (a,x)-p (a,(x.1,x.2-1)))-(p (a,(x.1,x.2+1))-p (a,x))| ≤ 4 :=
+    (abs_sub _ _).trans (by linarith [d (a,x) (a,(x.1,x.2-1)),d (a,(x.1,x.2+1)) (a,x)])
+  have h0 : |(ν^2+3*ε*v (a,x))*p (a,x)| ≤ |ν^2+3*ε*v (a,x)| := by
+    rw [abs_mul]; have := hp (a,x); have := abs_nonneg (ν^2+3*ε*v (a,x)); nlinarith
+  have hs := abs_add_le (∑ j : Fin n,((if j.succ=a then (1:ℝ) else 0)-(if j.castSucc=a then 1 else 0))*(p (j.succ,x)-p (j.castSucc,x)))
+    ((p (a,x)-p (a,(x.1-1,x.2)))-(p (a,(x.1+1,x.2))-p (a,x)))
+  have hs2 := abs_add_le (∑ j : Fin n,((if j.succ=a then (1:ℝ) else 0)-(if j.castSucc=a then 1 else 0))*(p (j.succ,x)-p (j.castSucc,x))+
+    ((p (a,x)-p (a,(x.1-1,x.2)))-(p (a,(x.1+1,x.2))-p (a,x))))
+    ((p (a,x)-p (a,(x.1,x.2-1)))-(p (a,(x.1,x.2+1))-p (a,x)))
+  refine (le_abs_self _).trans ((abs_add_le _ _).trans ?_)
+  rw [abs_mul g,abs_of_nonneg hg]
+  have := abs_nonneg (∑ j : Fin n,((if j.succ=a then (1:ℝ) else 0)-(if j.castSucc=a then 1 else 0))*(p (j.succ,x)-p (j.castSucc,x))+
+    ((p (a,x)-p (a,(x.1-1,x.2)))-(p (a,(x.1+1,x.2))-p (a,x)))+
+    ((p (a,x)-p (a,(x.1,x.2-1)))-(p (a,(x.1,x.2+1))-p (a,x))))
+  nlinarith
+
+theorem row_mul (X Y : Matrix I I ℝ) {a b : ℝ} (hX : ∀ l,∑ u,(abs (X l u)) ≤ a) (hY : ∀ u,∑ w,(abs (Y u w)) ≤ b)
+    (l : I) : ∑ w,(abs ((X*Y) l w)) ≤ a*b := by
+  have hb : 0 ≤ b := (sum_nonneg fun _ _ => abs_nonneg _).trans (hY l)
+  calc ∑ w,(abs ((X*Y) l w)) ≤ ∑ w,∑ u,(abs (X l u))*(abs (Y u w)) := sum_le_sum fun w _ => by
+        rw [mul_apply]; exact (abs_sum_le_sum_abs _ _).trans (le_of_eq (sum_congr rfl fun u _ => abs_mul _ _))
+    _=∑ u,(abs (X l u))*∑ w,(abs (Y u w)) := by rw [sum_comm]; simp only [mul_sum]
+    _ ≤ ∑ u,(abs (X l u))*b := sum_le_sum fun u _ => mul_le_mul_of_nonneg_left (hY u) (abs_nonneg _)
+    _ ≤ a*b := by rw [← sum_mul]; exact mul_le_mul_of_nonneg_right (hX l) hb
+
+theorem col_mul (X Y : Matrix I I ℝ) {a b : ℝ} (hX : ∀ u,∑ l,(abs (X l u)) ≤ a) (hY : ∀ w,∑ u,(abs (Y u w)) ≤ b)
+    (w : I) : ∑ l,(abs ((X*Y) l w)) ≤ a*b := by
+  have ha : 0 ≤ a := (sum_nonneg fun _ _ => abs_nonneg _).trans (hX w)
+  calc ∑ l,(abs ((X*Y) l w)) ≤ ∑ l,∑ u,(abs (X l u))*(abs (Y u w)) := sum_le_sum fun l _ => by
+        rw [mul_apply]; exact (abs_sum_le_sum_abs _ _).trans (le_of_eq (sum_congr rfl fun u _ => abs_mul _ _))
+    _=∑ u,(∑ l,(abs (X l u)))*(abs (Y u w)) := by rw [sum_comm]; simp only [sum_mul]
+    _ ≤ ∑ u,a*(abs (Y u w)) := sum_le_sum fun u _ => mul_le_mul_of_nonneg_right (hX u) (abs_nonneg _)
+    _ ≤ a*b := by rw [← mul_sum]; exact mul_le_mul_of_nonneg_left (hY w) ha
+
+/-- **The row and column sums of the first-order remainder** are `O(n)`. -/
+theorem firstDif_row (ν g ε : ℝ) (v : Field n M) (c c1 : ℝ → ℝ) (f : ℤ → Face M → ℝ) {AK F F' V : ℝ}
+    (hKr : ∀ l,∑ u,(abs (hartreeMatrix ν g ε v l u)) ≤ AK) (hKc : ∀ u,∑ l,(abs (hartreeMatrix ν g ε v l u)) ≤ AK)
+    (hEr : ∀ l,∑ u,(abs (midK n c f l u)) ≤ F) (hEc : ∀ u,∑ l,(abs (midK n c f l u)) ≤ F)
+    (hv : ∀ l,|v l| ≤ V)
+    (hMr : ∀ l,∑ u,(abs (midK n (fun y => g*c1 y) (ndiff f) l u)) ≤ F')
+    (hMc : ∀ u,∑ l,(abs (midK n (fun y => g*c1 y) (ndiff f) l u)) ≤ F') :
+    (∀ l,∑ l',(abs (firstDif ν g ε v c c1 f l l')) ≤ (n:ℝ)*(2*(AK*F)+6*(abs ε)*V*F)+F') ∧
+      (∀ l',∑ l,(abs (firstDif ν g ε v c c1 f l l')) ≤ (n:ℝ)*(2*(AK*F)+6*(abs ε)*V*F)+F') := by
+  have pt : ∀ l l',(abs (firstDif ν g ε v c c1 f l l')) ≤
+      (n:ℝ)*((abs ((hartreeMatrix ν g ε v*midK n c f) l l'))+(abs ((midK n c f*hartreeMatrix ν g ε v) l l'))+
+        6*(abs ε)*V*(abs (midK n c f l l')))+(abs (midK n (fun y => g*c1 y) (ndiff f) l l')) := by
+    intro l l'
+    simp only [firstDif,sub_apply]
+    have h1 : |3*ε*(v l-v l')*midK n c f l l'| ≤ 6*(abs ε)*V*(abs (midK n c f l l')) := by
+      rw [abs_mul,abs_mul,abs_mul]
+      have := (abs_sub _ _).trans (add_le_add (hv l) (hv l'))
+      have := abs_nonneg (midK n c f l l'); have := abs_nonneg ε
+      have h3 : |(3:ℝ)|=3 := by norm_num
+      rw [h3]
+      have h4 : 3*(abs ε)*(abs (v l-v l')) ≤ 3*(abs ε)*(V+V) := by gcongr
+      nlinarith
+    have hn : (0:ℝ) ≤ n := Nat.cast_nonneg _
+    calc _ ≤ (abs ((n:ℝ)*((hartreeMatrix ν g ε v*midK n c f) l l'-(midK n c f*hartreeMatrix ν g ε v) l l'-
+          3*ε*(v l-v l')*midK n c f l l')))+(abs (midK n (fun y => g*c1 y) (ndiff f) l l')) := abs_sub _ _
+      _ ≤ _ := by
+          rw [abs_mul,Nat.abs_cast]
+          gcongr
+          refine (abs_sub _ _).trans (add_le_add ((abs_sub _ _)) h1)
+  have hn : (0:ℝ) ≤ n := Nat.cast_nonneg _
+  constructor
+  · intro l
+    calc _ ≤ ∑ l',((n:ℝ)*((abs ((hartreeMatrix ν g ε v*midK n c f) l l'))+(abs ((midK n c f*hartreeMatrix ν g ε v) l l'))+
+          6*(abs ε)*V*(abs (midK n c f l l')))+(abs (midK n (fun y => g*c1 y) (ndiff f) l l'))) := sum_le_sum fun l' _ => pt l l'
+      _=(n:ℝ)*(∑ l',(abs ((hartreeMatrix ν g ε v*midK n c f) l l'))+∑ l',(abs ((midK n c f*hartreeMatrix ν g ε v) l l'))+
+          6*(abs ε)*V*∑ l',(abs (midK n c f l l')))+∑ l',(abs (midK n (fun y => g*c1 y) (ndiff f) l l')) := by
+          rw [sum_add_distrib,← mul_sum,sum_add_distrib,sum_add_distrib,← mul_sum]
+      _ ≤ (n:ℝ)*(AK*F+F*AK+6*(abs ε)*V*F)+F' := by
+          have hV : 0 ≤ V := (abs_nonneg _).trans (hv l)
+          gcongr
+          · exact row_mul _ _ hKr hEr l
+          · exact row_mul _ _ hEr hKr l
+          · exact hEr l
+          · exact hMr l
+      _=_ := by ring
+  · intro l'
+    calc _ ≤ ∑ l,((n:ℝ)*((abs ((hartreeMatrix ν g ε v*midK n c f) l l'))+(abs ((midK n c f*hartreeMatrix ν g ε v) l l'))+
+          6*(abs ε)*V*(abs (midK n c f l l')))+(abs (midK n (fun y => g*c1 y) (ndiff f) l l'))) := sum_le_sum fun l _ => pt l l'
+      _=(n:ℝ)*(∑ l,(abs ((hartreeMatrix ν g ε v*midK n c f) l l'))+∑ l,(abs ((midK n c f*hartreeMatrix ν g ε v) l l'))+
+          6*(abs ε)*V*∑ l,(abs (midK n c f l l')))+∑ l,(abs (midK n (fun y => g*c1 y) (ndiff f) l l')) := by
+          rw [sum_add_distrib,← mul_sum,sum_add_distrib,sum_add_distrib,← mul_sum]
+      _ ≤ (n:ℝ)*(AK*F+F*AK+6*(abs ε)*V*F)+F' := by
+          have hV : 0 ≤ V := (abs_nonneg _).trans (hv l')
+          gcongr
+          · exact col_mul _ _ hKc hEc l'
+          · exact col_mul _ _ hEc hKc l'
+          · exact hEc l'
+          · exact hMc l'
+      _=_ := by ring
+
 end
 end SlabHeat3D
