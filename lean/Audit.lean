@@ -12105,3 +12105,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.pol_le
 #print axioms SlabHeat3D.polMat_vec
 #print axioms SlabHeat3D.real_err
+#print axioms SlabHeat3D.dT_flip
+#print axioms SlabHeat3D.quantSymC_sub
+#print axioms SlabHeat3D.quantSymC_bil_le
+#print axioms SlabHeat3D.quantSymC_tr
+#print axioms SlabHeat3D.ret_one
+#print axioms SlabHeat3D.wLeg_abs_form
+#print axioms SlabHeat3D.ret_first_ten
+#print axioms SlabHeat3D.ret_major
