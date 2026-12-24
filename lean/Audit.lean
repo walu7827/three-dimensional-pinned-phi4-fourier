@@ -12254,3 +12254,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.offC_norm
 #print axioms SlabHeat3D.near_of_steps
 #print axioms SlabHeat3D.comm_exp
+#print axioms SlabHeat3D.perGen_entry
+#print axioms SlabHeat3D.bil_mulH
+#print axioms SlabHeat3D.comm_JH
+#print axioms SlabHeat3D.form_lift
