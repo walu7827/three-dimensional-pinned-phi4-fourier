@@ -610,5 +610,71 @@ theorem read_leg {ν : ℝ} (hν : 0<ν) {R : ℕ} (hR : 2*(R+1)<n+1) {fE fO : �
   refine (abs_add_le _ _).trans ?_
   exact add_le_add d1 d2
 
+/-- The face constant of `face_schur`. -/
+def faceC (s : ℝ) : ℝ := 4*(1+1/s)*(2*(1+1/s))^2
+
+theorem face_row {s : ℝ} (hs : 0<s) (x : I) :
+    ∑ y : I,Real.exp (-s*faceDist x y) ≤ Real.exp (-s*faceDepth x)*faceC s := by
+  simp only [faceDist_exp,mul_assoc,← mul_sum]
+  refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
+  rw [Fintype.sum_prod_type]
+  simp only [faceDepth]
+  calc ∑ h : Fin (n+1),∑ w : Face M,Real.exp (-s*(min h.val (n-h.val):ℕ))*
+        (Real.exp (-s*((w.1-x.2.1).valMinAbs.natAbs:ℕ))*Real.exp (-s*((w.2-x.2.2).valMinAbs.natAbs:ℕ)))
+      =∑ h : Fin (n+1),Real.exp (-s*(min h.val (n-h.val):ℕ))*∑ w : Face M,
+        Real.exp (-s*((w.1-x.2.1).valMinAbs.natAbs:ℕ))*Real.exp (-s*((w.2-x.2.2).valMinAbs.natAbs:ℕ)) := by
+        simp only [mul_sum]
+    _ ≤ ∑ h : Fin (n+1),Real.exp (-s*(min h.val (n-h.val):ℕ))*(2*(1+1/s))^2 :=
+        sum_le_sum fun h _ => mul_le_mul_of_nonneg_left (trans_sum hs x) (Real.exp_pos _).le
+    _ ≤ _ := by rw [← sum_mul,faceC]; exact mul_le_mul_of_nonneg_right (depth_sum hs) (by positivity)
+
+theorem face_col {s : ℝ} (hs : 0<s) (y : I) :
+    ∑ x : I,Real.exp (-s*faceDist x y) ≤ Real.exp (-s*faceDepth y)*faceC s := by
+  have e : ∀ x : I,Real.exp (-s*faceDist x y)=Real.exp (-s*faceDepth y)*(Real.exp (-s*faceDepth x)*
+      (Real.exp (-s*((y.2.1-x.2.1).valMinAbs.natAbs:ℕ))*Real.exp (-s*((y.2.2-x.2.2).valMinAbs.natAbs:ℕ)))) := by
+    intro x; rw [faceDist_exp]; ring
+  simp only [e,← mul_sum]
+  refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
+  rw [Fintype.sum_prod_type]
+  simp only [faceDepth]
+  calc ∑ h : Fin (n+1),∑ w : Face M,Real.exp (-s*(min h.val (n-h.val):ℕ))*
+        (Real.exp (-s*((y.2.1-w.1).valMinAbs.natAbs:ℕ))*Real.exp (-s*((y.2.2-w.2).valMinAbs.natAbs:ℕ)))
+      =∑ h : Fin (n+1),Real.exp (-s*(min h.val (n-h.val):ℕ))*∑ w : Face M,
+        Real.exp (-s*((y.2.1-w.1).valMinAbs.natAbs:ℕ))*Real.exp (-s*((y.2.2-w.2).valMinAbs.natAbs:ℕ)) := by
+        simp only [mul_sum]
+    _ ≤ ∑ h : Fin (n+1),Real.exp (-s*(min h.val (n-h.val):ℕ))*(2*(1+1/s))^2 :=
+        sum_le_sum fun h _ => mul_le_mul_of_nonneg_left (trans_sum' hs y) (Real.exp_pos _).le
+    _ ≤ _ := by rw [← sum_mul,faceC]; exact mul_le_mul_of_nonneg_right (depth_sum hs) (by positivity)
+
+/-- **A face-localized matrix has a face-weighted form on both sides** (realization, "the slab
+changed as in Lemma le:gr-loc, at the cost of the face band"): if `|X(x,y)|≤Le^{-s\,d_F(x,y)}` then
+`|⟨a,Xb⟩|≤\frac{LC_s}2(\|a\|^2_{e^{-sd}}+\|b\|^2_{e^{-sd}})`. -/
+theorem face_schur (X : Matrix I I ℝ) {L s : ℝ} (hs : 0<s) (hL : 0 ≤ L)
+    (hX : ∀ x y,|X x y| ≤ L*Real.exp (-s*faceDist x y)) (a b : I → ℝ) :
+    |bil X a b| ≤ L*faceC s*((1/2)*∑ x,Real.exp (-s*faceDepth x)*a x^2+(1/2)*∑ y,Real.exp (-s*faceDepth y)*b y^2) := by
+  have row : ∀ x,∑ y,(abs (X x y)) ≤ L*faceC s*Real.exp (-s*faceDepth x) := fun x => by
+    calc _ ≤ ∑ y,L*Real.exp (-s*faceDist x y) := sum_le_sum fun y _ => hX x y
+      _=L*∑ y,Real.exp (-s*faceDist x y) := by rw [mul_sum]
+      _ ≤ L*(Real.exp (-s*faceDepth x)*faceC s) := mul_le_mul_of_nonneg_left (face_row hs x) hL
+      _=_ := by ring
+  have col : ∀ y,∑ x,(abs (X x y)) ≤ L*faceC s*Real.exp (-s*faceDepth y) := fun y => by
+    calc _ ≤ ∑ x,L*Real.exp (-s*faceDist x y) := sum_le_sum fun x _ => hX x y
+      _=L*∑ x,Real.exp (-s*faceDist x y) := by rw [mul_sum]
+      _ ≤ L*(Real.exp (-s*faceDepth y)*faceC s) := mul_le_mul_of_nonneg_left (face_col hs y) hL
+      _=_ := by ring
+  have w := wschur_le (fun x y => (abs (X x y))) (fun _ _ => abs_nonneg _) _ _ row col a b
+  calc |bil X a b| ≤ ∑ x,∑ y,(abs (X x y))*(abs (a x))*(abs (b y)) := by
+        unfold bil
+        refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun x _ => (abs_sum_le_sum_abs _ _).trans
+          (sum_le_sum fun y _ => le_of_eq ?_))
+        rw [abs_mul,abs_mul]; ring
+    _ ≤ _ := w
+    _=_ := by
+        have e1 : ∑ x,L*faceC s*Real.exp (-s*faceDepth x)*a x^2=L*faceC s*∑ x,Real.exp (-s*faceDepth x)*a x^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        have e2 : ∑ y,L*faceC s*Real.exp (-s*faceDepth y)*b y^2=L*faceC s*∑ y,Real.exp (-s*faceDepth y)*b y^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        rw [e1,e2]; ring
+
 end
 end SlabHeat3D
