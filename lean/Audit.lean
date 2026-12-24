@@ -12249,3 +12249,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ret2_ten
 #print axioms SlabHeat3D.corr_drift
 #print axioms SlabHeat3D.drift_splitJ
+#print axioms SlabHeat3D.HmC_actL
+#print axioms SlabHeat3D.HmC_leg_norm
+#print axioms SlabHeat3D.offC_norm
+#print axioms SlabHeat3D.near_of_steps
+#print axioms SlabHeat3D.comm_exp

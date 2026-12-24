@@ -32,4 +32,50 @@ theorem drift_splitJ {J' P K : Matrix J J ℝ} (hJ : J'ᵀ=-J') :
     (J'+P)ᵀ*K+K*(J'+P)=-(J'*K-K*J')+(Pᵀ*K+K*P) := by
   rw [transpose_add,hJ]; noncomm_ring
 
+section HmC
+open EulerSum FiniteMin ProdBasis
+open scoped ComplexConjugate
+variable {n M : ℕ} [NeZero M] {ν : ℝ} {c : SlabGrid n M → Bool → Bool → ℂ}
+
+theorem HmC_actL (hc : ∀ k s s',c (-k) (!s) (!s')=conj (c k s s')) :
+    ActL pe (HmC (n:=n) (M:=M) ν c) fun β β' => if β'=flipS β then offC ν c β else 0 := by
+  intro β y
+  rw [HmC_act hc]
+  simp only [ite_mul,zero_mul,sum_ite_eq',Finset.mem_univ,if_true]
+
+/-- **`H_c` is bounded on tensors** by the sup of the off-diagonal symbol over `2Ω`. -/
+theorem HmC_leg_norm (hc : ∀ k s s',c (-k) (!s) (!s')=conj (c k s s')) {G : ℝ} (hG0 : 0 ≤ G)
+    (hG : ∀ β,‖offC (n:=n) (M:=M) ν c β‖ ≤ G) {j : ℕ} (i : Fin j) (Z : Ten (SlabCoord (Site n M)) j) :
+    ‖legOp (HmC (n:=n) (M:=M) ν c) i Z‖ ≤ G*‖Z‖ := by
+  have h2 : ‖legOp (HmC (n:=n) (M:=M) ν c) i Z‖^2 ≤ (G*‖Z‖)^2 := by
+    have e : ∑ α,‖tcoef pe Z α‖^2=∑ α,‖tcoef pe Z (legFlipE (n:=n) (M:=M) i α)‖^2 :=
+      ((legFlipE i).sum_comp (fun α => ‖tcoef pe Z α‖^2)).symm
+    rw [mul_pow,tparseval pe_orth pe_compl Z,e,tparseval pe_orth pe_compl,mul_sum]
+    have hco : ∀ α,tcoef pe (legOp (HmC (n:=n) (M:=M) ν c) i Z) α=offC ν c (α i)*tcoef pe Z (legFlip i α) := by
+      intro α
+      rw [tcoef_act (HmC_actL hc) i Z α]
+      simp only [ite_mul,zero_mul,sum_ite_eq',Finset.mem_univ,if_true,legFlip]
+    simp only [hco]
+    refine sum_le_sum fun α _ => ?_
+    rw [norm_mul,mul_pow]
+    have := hG (α i)
+    gcongr
+    exact le_of_eq rfl
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (mul_nonneg hG0 (norm_nonneg Z)) two_ne_zero).1 h2
+
+/-- The off-diagonal symbol is at most `|c|/(2ν)`. -/
+theorem offC_norm (hν : 0<ν) {G : ℝ} (hG : ∀ k s s',‖c k s s'‖ ≤ G) (β : SlabGrid n M × Bool) :
+    ‖offC ν c β‖ ≤ G/(2*ν) := by
+  have hW0 : ν ≤ bareFrequency ν (gridPoint 0 β.1) := omega_ge hν _
+  unfold offC
+  rw [lam_flip,norm_div,norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
+  have hs : |waveSign β.2| = 1 := by cases β.2 <;> simp [waveSign]
+  rw [abs_mul,abs_mul,hs,abs_of_pos (hν.trans_le hW0),abs_two,mul_one]
+  have h0 : 0 ≤ G := (norm_nonneg _).trans (hG β.1 β.2 (!β.2))
+  calc _ ≤ G/(2*bareFrequency ν (gridPoint 0 β.1)) :=
+        div_le_div_of_nonneg_right (hG _ _ _) (by linarith)
+    _ ≤ G/(2*ν) := div_le_div_of_nonneg_left h0 (by positivity) (by linarith)
+
+end HmC
+
 end SlabHeat3D
