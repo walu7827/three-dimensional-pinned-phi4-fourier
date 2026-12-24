@@ -12197,3 +12197,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cut3_leg_real
 #print axioms SlabHeat3D.pair_bil
 #print axioms SlabHeat3D.cut3_bil
+#print axioms SlabHeat3D.comm_lip
+#print axioms SlabHeat3D.root_posMul
+#print axioms SlabHeat3D.line_freeze
+#print axioms SlabHeat3D.kerM_freeze
