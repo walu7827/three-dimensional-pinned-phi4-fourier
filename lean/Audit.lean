@@ -12161,3 +12161,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.prodOp_smul_one
 #print axioms SlabHeat3D.S_pair_le
 #print axioms SlabHeat3D.ret_swap
+#print axioms SlabHeat3D.ptsum_mono
+#print axioms SlabHeat3D.trig_kernels
