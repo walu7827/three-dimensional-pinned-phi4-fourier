@@ -11788,3 +11788,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.wrap_neg
 #print axioms SlabHeat3D.read_even
 #print axioms SlabHeat3D.read_odd
+#print axioms SlabHeat3D.depth_crep
+#print axioms SlabHeat3D.rho0_perK

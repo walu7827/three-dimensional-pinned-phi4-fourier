@@ -415,5 +415,42 @@ theorem read_odd {ν : ℝ} (hν : 0<ν) {R : ℕ} {f : ℤ → Face M → ℝ} 
   rw [eσ] at h
   rw [h]
 
+/-- Layers whose periodic normal difference is at most `R'` have depths within `R'`. -/
+theorem depth_crep {R' : ℕ} (l u : I) (h : (abs (crep (l-u).1)) ≤ (R':ℤ)) : depthR u ≤ depthR l+R' := by
+  have hv := fin_sub_val l.1 u.1
+  have hl := l.1.isLt; have hu := u.1.isLt
+  unfold depthR
+  have : min u.1.val (n-u.1.val) ≤ min l.1.val (n-l.1.val)+R' := by
+    simp only [Prod.fst_sub] at h
+    unfold crep at h
+    split_ifs at hv h <;> rw [abs_le] at h <;> omega
+  exact_mod_cast this
+
+/-- **The `ρ_0`-weighted columns of a periodized kernel of normal range `R'`.** -/
+theorem rho0_perK {R' : ℕ} {t : ℝ} (ht : 0<t) (g : I → ℝ) (hg : ∀ d : I,(R':ℤ)<(abs (crep d.1)) → g d=0)
+    {A : ℝ} (hA : ∀ u : I,∑ l : I,(abs (perK g l u)) ≤ A) (u : I) :
+    ∑ l,rho0 t l*(abs (perK g l u)) ≤ Real.exp (t/2*R')*A*rho0 t u := by
+  have pt : ∀ l,rho0 t l*(abs (perK g l u)) ≤ Real.exp (t/2*R')*rho0 t u*(abs (perK g l u)) := by
+    intro l
+    by_cases h : (abs (crep (l-u).1)) ≤ (R':ℤ)
+    · have hd := depth_crep l u h
+      refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
+      unfold rho0
+      have e1 : Real.exp (-(t/2)*depthR l) ≤ Real.exp (t/2*R')*Real.exp (-(t/2)*depthR u) := by
+        rw [← Real.exp_add]; apply Real.exp_le_exp.mpr
+        have : depthR u-R' ≤ depthR l := by linarith
+        nlinarith
+      have e2 : 1 ≤ Real.exp (t/2*R') := Real.one_le_exp (by positivity)
+      have : (0:ℝ) ≤ 2/t := by positivity
+      have : (0:ℝ) ≤ (n+1:ℝ)*Real.exp (-(t/2)*depthR u) := by positivity
+      have := mul_le_mul_of_nonneg_left e1 (by positivity : (0:ℝ) ≤ n+1)
+      nlinarith
+    · rw [show perK g l u=g (l-u) from rfl,hg _ (not_le.mp h)]; simp
+  calc _ ≤ ∑ l,Real.exp (t/2*R')*rho0 t u*(abs (perK g l u)) := sum_le_sum fun l _ => pt l
+    _=Real.exp (t/2*R')*rho0 t u*∑ l,(abs (perK g l u)) := by rw [mul_sum]
+    _ ≤ Real.exp (t/2*R')*rho0 t u*A := mul_le_mul_of_nonneg_left (hA u) (by
+        have := rho0_nonneg ht u; positivity)
+    _=_ := by ring
+
 end
 end SlabHeat3D
