@@ -259,5 +259,154 @@ theorem fb_comm (W P : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
   have a2 : ∑ l,rho0 t l*x l^2 ≤ max (A*K) 1*∑ l,rho0 t l*x l^2 := le_mul_of_one_le_left x0 m2
   nlinarith [mul_le_mul_of_nonneg_left a1 hk0,mul_le_mul_of_nonneg_left a2 hk0]
 
+theorem realMat_add (W E O E' O' : Matrix I I ℝ) :
+    realMat W (E+E') (O+O')=realMat W E O+realMat W E' O' := by
+  simp only [realMat,fromBlocks_add,Matrix.mul_add,Matrix.add_mul,neg_add,smul_add]
+  congr 1; abel
+
+theorem wsum_add' (ρ ρ' : I → ℝ) (y : J → ℝ) : wsum (fun l => ρ l+ρ' l) y=wsum ρ y+wsum ρ' y := by
+  simp only [wsum,add_mul,sum_add_distrib]; ring
+
+theorem fb_scale {X : Matrix I I ℝ} {ρ : I → ℝ} (hρ : ∀ l,0 ≤ ρ l) (hX : FormBd X ρ) {c : ℝ} (hc : |c| ≤ 1) :
+    FormBd (c • X) ρ :=
+  fb_mono (fb_smul hX c) fun l => by nlinarith [hρ l,abs_nonneg c]
+
+theorem fb_half {X Y : Matrix I I ℝ} {ρ : I → ℝ} (hρ : ∀ l,0 ≤ ρ l) (hX : FormBd X ρ) (hY : FormBd Y ρ)
+    {c : ℝ} (hc : 2*|c| ≤ 1) : FormBd (c • (X+Y)) ρ :=
+  fb_mono (fb_smul (fb_add hX hY) c) fun l => by nlinarith [hρ l,abs_nonneg c]
+
+/-- One-leg conditions on a translation-invariant kernel matrix (row sums, `ρ_0`-weighted columns). -/
+def PGood (t A K : ℝ) (P : Matrix I I ℝ) : Prop :=
+  (∀ l,∑ u,(abs (P l u)) ≤ A) ∧ ∀ u,∑ l,rho0 t l*(abs (P l u)) ≤ K*rho0 t u
+
+/-- **The realization against the readout, bare root, zeroth order** (directional.tex, realization:
+"the kernels can be moved past position multipliers"): for midpoint kernels, the realization
+`A(E_{c_E}f_E,E_{c_O}f_O)` with the bare periodic root differs from `[a]`, the symmetric product of the
+positions with the sampled `Ω^2\hat f_E-isΩ\hat f_O`, by `O(R/n)+O(1/n)` and face weights. -/
+theorem zero_bare {ν : ℝ} (hν : 0<ν) {R : ℕ} (hR : 2*R<n+1) {fE fO : ℤ → Face M → ℝ} {cE cO : ℝ → ℝ}
+    {L c0 F1 t s Q Q2 A K : ℝ} (hL : 0 ≤ L) (ht : 0<t) (hts : t ≤ s) (hQ : 0 ≤ Q) (hQ2 : 0 ≤ Q2)
+    (gE : GoodMid (n:=n) L c0 R F1 cE fE) (gO : GoodMid (n:=n) L c0 R F1 cO fO)
+    (wE : GoodWrap (n:=n) F1 fE) (wO : GoodWrap (n:=n) F1 fO)
+    (hWs : ∀ i j,|bareRoot ν n M i j| ≤ Q*Real.exp (-s*torusSteps i j))
+    (hWt : ∀ i j,|bareRoot ν n M i j| ≤ Q2*Real.exp (-t*torusSteps i j))
+    (hW2 : ∀ i j,|(bareRoot ν n M*bareRoot ν n M) i j| ≤ Q2*Real.exp (-t*torusSteps i j))
+    (pE : PGood t A K (perK (n:=n) (M:=M) (wrapP fE))) (pE' : PGood t A K (perK (n:=n) (M:=M) (wrapP fE))ᵀ)
+    (pO : PGood t A K (perK (n:=n) (M:=M) (wrapP fO))) (pO' : PGood t A K (perK (n:=n) (M:=M) (wrapP fO))ᵀ)
+    (y : J → ℝ) :
+    let σE : SlabGrid n M × Bool → ℂ := fun β => (bareFrequency ν (gridPoint 0 β.1):ℂ)^2*perHat (wrapP fE) β.1
+    let σO : SlabGrid n M × Bool → ℂ := fun β =>
+      -(Complex.I*waveSign β.2*(bareFrequency ν (gridPoint 0 β.1):ℂ)*perHat (wrapP fO) β.1)
+    let m := mvC Q s t
+    let k := L/n*(Q2*(2*(1+1/(t/2)))^3)*max (A*K) 1
+    |bil (realMat (bareRoot ν n M) (midK n cE fE) (midK n cO fO)) y y-
+        bil ((1/2:ℝ) • (posJ cE*polMat σE+polMat σE*posJ cE)+(1/2:ℝ) • (posJ cO*polMat σO+polMat σO*posJ cO)) y y| ≤
+      2*wsum (eW t (m^2*(L*R/(2*n)*F1)+m*(k*(2/t))) (m^2*(c0*F1*Real.exp (t*R))+m*(k*(n+1)))) y := by
+  intro σE σO m k
+  set W := bareRoot ν n M
+  set PE := perK (n:=n) (M:=M) (wrapP fE)
+  set PO := perK (n:=n) (M:=M) (wrapP fO)
+  set ΦE := posMul (n:=n) (M:=M) cE
+  set ΦO := posMul (n:=n) (M:=M) cO
+  have hWsym : Wᵀ=W := bare_root_symm hν
+  have hm1 : 1 ≤ m := one_le_mvC Q s t
+  have hF1 : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (gE.2.2.2.1 (Classical.arbitrary I))
+  have hc0 : 0 ≤ c0 := (abs_nonneg _).trans (gE.2.1 0)
+  have hk : 0 ≤ k := by positivity
+  set aM := L*R/(2*n)*F1
+  set bM := c0*F1*Real.exp (t*R)
+  have haM : 0 ≤ aM := by positivity
+  have hbM : 0 ≤ bM := by positivity
+  set kc := k*(2/t)
+  set kd := k*(n+1)
+  have hkc : 0 ≤ kc := by positivity
+  have hkd : 0 ≤ kd := by positivity
+  -- the decomposition
+  set dE := midK n cE fE-symK (n:=n) (M:=M) cE fE
+  set dO := midK n cO fO-symK (n:=n) (M:=M) cO fO
+  have hsplit : realMat W (midK n cE fE) (midK n cO fO)=realMat W dE dO+
+      realMat W ((1/2:ℝ) • (ΦE*PE+PE*ΦE)) ((1/2:ℝ) • (ΦO*PO+PO*ΦO)) := by
+    rw [← realMat_add]; congr 1 <;> exact (sub_add_cancel _ _).symm
+  have hsym := real_sym (n:=n) (M:=M) W PE PO cE cO
+  simp only at hsym
+  have hE0 : realMat W PE 0=polMat σE := by
+    have h := per_real_polMat (n:=n) (M:=M) hν (wrapP fE) (fun _ => 0)
+    rw [perK_zero'] at h
+    rw [h]; congr 1; funext β; simp [σE,perHat]
+  have hO0 : realMat W 0 PO=polMat σO := by
+    have h := per_real_polMat (n:=n) (M:=M) hν (fun _ => 0) (wrapP fO)
+    rw [perK_zero'] at h
+    rw [h]; congr 1; funext β; simp [σO,perHat]
+  rw [hE0,hO0] at hsym
+  rw [hsplit,hsym]
+  set Rd := (1/2:ℝ) • (posJ cE*polMat σE+polMat σE*posJ cE)+(1/2:ℝ) • (posJ cO*polMat σO+polMat σO*posJ cO)
+  set Cm := fromBlocks ((1/2:ℝ) • ((W*ΦE-ΦE*W)*PE*W+W*PE*(ΦE*W-W*ΦE))) ((1/2:ℝ) • ((W*ΦO-ΦO*W)*PO))
+        ((1/2:ℝ) • (PO*(W*ΦO-ΦO*W))) ((1/4:ℝ) • ((W*W*ΦE-ΦE*(W*W))*PE+PE*(ΦE*(W*W)-W*W*ΦE)))
+  rw [bil_add,bil_add]
+  have e : bil (realMat W dE dO) y y+(bil Rd y y+bil Cm y y)-bil Rd y y=bil (realMat W dE dO) y y+bil Cm y y := by ring
+  rw [e]
+  -- the deviation blocks
+  set ρ1 := eW (n:=n) (M:=M) t (m^2*aM) (m^2*bM)
+  have hρ1 : ∀ l,0 ≤ ρ1 l := eW_nonneg (by positivity) (by positivity)
+  have fE' : FormBd dE (eW t aM bM) := fb_mid hL hR ht gE wE
+  have fO' : FormBd dO (eW t aM bM) := fb_mid hL hR ht gO wO
+  have q1 : ∀ a : ℝ,0 ≤ a → m*a ≤ m^2*a := fun a ha => by
+    have := mul_le_mul_of_nonneg_right hm1 (mul_nonneg (zero_le_one.trans hm1) ha); nlinarith
+  have q0 : ∀ a : ℝ,0 ≤ a → a ≤ m*a := fun a ha => le_mul_of_one_le_left ha hm1
+  have up1 : ∀ {X : Matrix I I ℝ},FormBd X (eW t (m*aM) (m*bM)) → FormBd X ρ1 := fun h =>
+    fb_mono h fun l => eW_mono (q1 _ haM) (q1 _ hbM) l
+  have up2 : ∀ {X : Matrix I I ℝ},FormBd X (eW t (m*(m*aM)) (m*(m*bM))) → FormBd X ρ1 := fun h =>
+    fb_mono h fun l => eW_mono (le_of_eq (by ring)) (le_of_eq (by ring)) l
+  have bA : FormBd (W*dE*W) ρ1 := up2 (fb_mulR hQ ht hts hWs (by positivity) (by positivity)
+    (fb_mulL hQ ht hts hWs haM hbM fE'))
+  have bB : FormBd (W*dO) ρ1 := up1 (fb_mulL hQ ht hts hWs haM hbM fO')
+  have bC : FormBd (-(dO*W)) ρ1 := fb_neg (up1 (fb_mulR hQ ht hts hWs haM hbM fO'))
+  have bD : FormBd ((1/2:ℝ) • (W*W*dE+dE*(W*W))) ρ1 := by
+    refine fb_half hρ1 ?_ ?_ (by norm_num [abs_of_pos])
+    · rw [Matrix.mul_assoc]; exact up2 (fb_mulL hQ ht hts hWs (by positivity) (by positivity)
+        (fb_mulL hQ ht hts hWs haM hbM fE'))
+    · rw [← Matrix.mul_assoc]; exact up2 (fb_mulR hQ ht hts hWs (by positivity) (by positivity)
+        (fb_mulR hQ ht hts hWs haM hbM fE'))
+  have d1 := fb_blocks bA bB bC bD y
+  -- the commutator blocks
+  set ρ2 := eW (n:=n) (M:=M) t (m*kc) (m*kd)
+  have hρ2 : ∀ l,0 ≤ ρ2 l := eW_nonneg (by positivity) (by positivity)
+  have cW : ∀ P,PGood t A K P → FormBd ((W*ΦE-ΦE*W)*P) (eW t kc kd) := fun P hP =>
+    fb_comm W P hQ2 ht hWt hL gE.1 hP.1 hP.2
+  have cWO : ∀ P,PGood t A K P → FormBd ((W*ΦO-ΦO*W)*P) (eW t kc kd) := fun P hP =>
+    fb_comm W P hQ2 ht hWt hL gO.1 hP.1 hP.2
+  have cW2 : ∀ P,PGood t A K P → FormBd ((W*W*ΦE-ΦE*(W*W))*P) (eW t kc kd) := fun P hP =>
+    fb_comm (W*W) P hQ2 ht hW2 hL gE.1 hP.1 hP.2
+  have up3 : ∀ {X : Matrix I I ℝ},FormBd X (eW t kc kd) → FormBd X ρ2 := fun h =>
+    fb_mono h fun l => eW_mono (q0 _ hkc) (q0 _ hkd) l
+  have hΦE : ΦEᵀ=ΦE := posMul_tr cE
+  have hΦO : ΦOᵀ=ΦO := posMul_tr cO
+  have tr1 : W*PE*(ΦE*W-W*ΦE)=((W*ΦE-ΦE*W)*PEᵀ*W)ᵀ := by
+    rw [transpose_mul,transpose_mul,transpose_transpose,transpose_sub,transpose_mul,transpose_mul,hWsym,hΦE,
+      Matrix.mul_assoc]
+  have tr2 : PO*(W*ΦO-ΦO*W)=-((W*ΦO-ΦO*W)*POᵀ)ᵀ := by
+    rw [transpose_mul,transpose_transpose,transpose_sub,transpose_mul,transpose_mul,hWsym,hΦO,← Matrix.mul_neg,
+      neg_sub]
+  have hW2s : (W*W)ᵀ=W*W := by rw [transpose_mul,hWsym]
+  have tr3 : PE*(ΦE*(W*W)-W*W*ΦE)=((W*W*ΦE-ΦE*(W*W))*PEᵀ)ᵀ := by
+    simp only [transpose_mul,transpose_sub,transpose_transpose,hWsym,hΦE,Matrix.mul_assoc]
+  have mR : ∀ {X : Matrix I I ℝ},FormBd X (eW t kc kd) → FormBd (X*W) ρ2 := fun h =>
+    fb_mulR hQ ht hts hWs hkc hkd h
+  have cA : FormBd ((1/2:ℝ) • ((W*ΦE-ΦE*W)*PE*W+W*PE*(ΦE*W-W*ΦE))) ρ2 := by
+    refine fb_half hρ2 (mR (cW PE pE)) ?_ (by norm_num [abs_of_pos])
+    rw [tr1]; exact fb_transpose (mR (cW _ pE'))
+  have cB : FormBd ((1/2:ℝ) • ((W*ΦO-ΦO*W)*PO)) ρ2 := fb_scale hρ2 (up3 (cWO PO pO)) (by norm_num [abs_of_pos])
+  have cC : FormBd ((1/2:ℝ) • (PO*(W*ΦO-ΦO*W))) ρ2 := by
+    rw [tr2]; exact fb_scale hρ2 (fb_neg (fb_transpose (up3 (cWO _ pO')))) (by norm_num [abs_of_pos])
+  have cD : FormBd ((1/4:ℝ) • ((W*W*ΦE-ΦE*(W*W))*PE+PE*(ΦE*(W*W)-W*W*ΦE))) ρ2 := by
+    refine fb_half hρ2 (up3 (cW2 PE pE)) ?_ (by norm_num [abs_of_pos])
+    rw [tr3]; exact fb_transpose (up3 (cW2 _ pE'))
+  have d2 := fb_blocks cA cB cC cD y
+  have ew : eW (n:=n) (M:=M) t (m^2*aM+m*kc) (m^2*bM+m*kd)=fun l => ρ1 l+ρ2 l := by
+    rw [eW_add]
+  rw [ew,wsum_add']
+  have hr : realMat W dE dO=fromBlocks (W*dE*W) (W*dO) (-(dO*W)) ((1/2:ℝ) • (W*W*dE+dE*(W*W))) := rfl
+  rw [hr]
+  exact (abs_add_le _ _).trans (by linarith)
+
 end
 end SlabHeat3D

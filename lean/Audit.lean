@@ -11913,3 +11913,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.face_le_eW
 #print axioms SlabHeat3D.fb_mid
 #print axioms SlabHeat3D.fb_comm
+#print axioms SlabHeat3D.realMat_add
+#print axioms SlabHeat3D.wsum_add'
+#print axioms SlabHeat3D.fb_scale
+#print axioms SlabHeat3D.fb_half
+#print axioms SlabHeat3D.PGood
+#print axioms SlabHeat3D.zero_bare
