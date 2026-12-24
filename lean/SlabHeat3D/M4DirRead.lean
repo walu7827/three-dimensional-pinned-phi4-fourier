@@ -452,5 +452,163 @@ theorem rho0_perK {R' : ℕ} {t : ℝ} (ht : 0<t) (g : I → ℝ) (hg : ∀ d : 
         have := rho0_nonneg ht u; positivity)
     _=_ := by ring
 
+/-- **The commutator part of the energy-coordinate change** has form at most
+`\frac14\frac LnQ_cAK\|w\|^2_{ρ_0}`. -/
+theorem comm_part (U P : Matrix I I ℝ) (hUs : Uᵀ=U) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|U i j| ≤ Q*Real.exp (-t*torusSteps i j)) {c : ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L)
+    (hc : ∀ x y,|c x-c y| ≤ L*|x-y|) {A K : ℝ} (hA : ∀ l,∑ u,(abs (P l u)) ≤ A)
+    (hK : ∀ u,∑ l,rho0 t l*(abs (P l u)) ≤ K*rho0 t u) (h1 : 1 ≤ A*K) (w : J → ℝ) :
+    |bil (fromBlocks 0 ((1/4:ℝ) • ((U*posMul c-posMul c*U)*P)) ((1/4:ℝ) • (Pᵀ*(posMul c*U-U*posMul c))) 0) w w| ≤
+      (1/4)*(L/n*(Q*(2*(1+1/(t/2)))^3))*(A*K)*wsum (rho0 t) w := by
+  have z : ∀ a b : I → ℝ,bil (0 : Matrix I I ℝ) a b=0 := fun a b => by simp [bil]
+  have hT : (Pᵀ*(posMul (n:=n) (M:=M) c*U-U*posMul c))ᵀ=(U*posMul c-posMul c*U)*P := by
+    rw [transpose_mul,transpose_transpose,transpose_sub,transpose_mul,transpose_mul,hUs,posMul_tr]
+  rw [bil_fromBlocks,z,z,bil_smul,bil_smul,← bil_transpose (Pᵀ*_),hT]
+  have b := posComm_mul_form U P hQ ht hW hL hc hA hK (w ∘ Sum.inl) (w ∘ Sum.inr)
+  set Qc := L/n*(Q*(2*(1+1/(t/2)))^3)
+  have hQc : 0 ≤ Qc := by positivity
+  have e : 0+(1/4:ℝ)*bil ((U*posMul c-posMul c*U)*P) (w ∘ Sum.inl) (w ∘ Sum.inr)+
+      (1/4:ℝ)*bil ((U*posMul c-posMul c*U)*P) (w ∘ Sum.inl) (w ∘ Sum.inr)+0=
+      (1/2)*bil ((U*posMul c-posMul c*U)*P) (w ∘ Sum.inl) (w ∘ Sum.inr) := by ring
+  rw [e,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<1/2)]
+  have b' : |bil ((U*posMul c-posMul c*U)*P) (w ∘ Sum.inl) (w ∘ Sum.inr)| ≤
+      Qc*((1/2)*∑ l,rho0 t l*(w ∘ Sum.inl) l^2+(1/2)*(A*K*∑ l,rho0 t l*(w ∘ Sum.inr) l^2)) := by
+    simpa only [bil] using b
+  have s1 : 0 ≤ ∑ l,rho0 t l*(w ∘ Sum.inl) l^2 := sum_nonneg fun l _ => mul_nonneg (rho0_nonneg ht l) (sq_nonneg _)
+  have s2 : 0 ≤ ∑ l,rho0 t l*(w ∘ Sum.inr) l^2 := sum_nonneg fun l _ => mul_nonneg (rho0_nonneg ht l) (sq_nonneg _)
+  have ww : wsum (rho0 t) w=∑ l,rho0 t l*(w ∘ Sum.inl) l^2+∑ l,rho0 t l*(w ∘ Sum.inr) l^2 := by simp [wsum]
+  rw [ww]
+  have : Qc*((1/2)*∑ l,rho0 t l*(w ∘ Sum.inl) l^2) ≤ Qc*((1/2)*(A*K*∑ l,rho0 t l*(w ∘ Sum.inl) l^2)) := by
+    apply mul_le_mul_of_nonneg_left _ hQc; nlinarith
+  nlinarith
+
+/-- The polarization-diagonal half. -/
+def dhalf (X : Matrix J J ℝ) : Matrix J J ℝ := (1/2:ℝ) • (X-rotS*X*rotS)
+
+theorem dhalf_add (X Y : Matrix J J ℝ) : dhalf (n:=n) (M:=M) (X+Y)=dhalf X+dhalf Y := by
+  simp only [dhalf,Matrix.mul_add,Matrix.add_mul]; module
+
+theorem dm_odd (U X : Matrix I I ℝ) :
+    (fromBlocks U 0 0 1 : Matrix J J ℝ)*fromBlocks 0 0 0 X*fromBlocks U 0 0 1=fromBlocks 0 0 0 X := by
+  simp [fromBlocks_multiply]
+
+theorem odd_sym (c : ℝ → ℝ) (P : Matrix I I ℝ) :
+    let S := (1/2:ℝ) • (posMul (n:=n) (M:=M) c*P+P*posMul c)
+    (fromBlocks 0 0 0 (-((1/2:ℝ) • (S+Sᵀ))) : Matrix J J ℝ)=
+      (1/2:ℝ) • (posJ c*fromBlocks 0 0 0 (-((1/2:ℝ) • (P+Pᵀ)))+fromBlocks 0 0 0 (-((1/2:ℝ) • (P+Pᵀ)))*posJ c) := by
+  intro S
+  have hS : Sᵀ=(1/2:ℝ) • (Pᵀ*posMul c+posMul c*Pᵀ) := by
+    simp only [S,transpose_smul,transpose_add,transpose_mul,posMul_tr]
+  rw [hS]
+  simp only [posJ,fromBlocks_multiply,fromBlocks_smul,fromBlocks_add,Matrix.mul_zero,Matrix.zero_mul,add_zero,
+    zero_add,smul_zero]
+  congr 1
+  simp only [S,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_add,Matrix.add_mul,Matrix.mul_neg,Matrix.neg_mul,smul_add,
+    smul_neg,smul_smul]
+  module
+
+/-- **One-leg readout of the first-order term** (le:dir-transport, "the commutator of the latter
+with `J` vanishes on the polarization diagonal, and `[X,isΩ]=-s∂_1Ω` gives the diagonal value
+`v_s∂_xa_s`"; realization: "the two differ by `η_*`, because the kernels can be moved past position
+multipliers"). The polarization-diagonal half of the energy-coordinate first-order matrix built from
+midpoint kernels `E_{c_E}(ndiff f_E)` and `E_{c_O}(ndiff f_O)` is the sum of the two exact readouts
+`[v_s∂_xa_s]` of `read_even` and `read_odd`, up to `O(R/n)` in `‖y‖^2`, the face weight `ρ_F` and
+`O(1/n)` in the face weight `ρ_0`. -/
+theorem read_leg {ν : ℝ} (hν : 0<ν) {R : ℕ} (hR : 2*(R+1)<n+1) {fE fO : ℤ → Face M → ℝ}
+    (hfE : NRange R fE) (hfO : NRange R fO) (hsE : ∀ p x,fE (-p) (-x)=fE p x) (hsO : ∀ p x,fO (-p) (-x)=-fO p x)
+    {cE cO : ℝ → ℝ} {L c0 F1 t : ℝ} (hL : 0 ≤ L) (ht : 0<t)
+    (gE : GoodMid (n:=n) L c0 (R+1) F1 cE (ndiff fE)) (gO : GoodMid (n:=n) L c0 (R+1) F1 cO (ndiff fO))
+    (wE : GoodWrap (n:=n) F1 (ndiff fE)) (wO : GoodWrap (n:=n) F1 (ndiff fO))
+    {Q : ℝ} (hQ : 0 ≤ Q) (hU : ∀ i j,|bareRoot ν n M i j| ≤ Q*Real.exp (-t*torusSteps i j))
+    {AU K1 KF : ℝ} (hAU : ∀ l,∑ u,(abs (bareRoot ν n M l u)) ≤ AU)
+    (hK1 : ∀ u,∑ l,(fun _ => (1:ℝ)) l*(abs (bareRoot ν n M l u)) ≤ K1*(fun _ => (1:ℝ)) u)
+    (hKF : ∀ u,∑ l,rhoF t (R+1) l*(abs (bareRoot ν n M l u)) ≤ KF*rhoF t (R+1) u)
+    (h11 : 1 ≤ AU*K1) (h1F : 1 ≤ AU*KF)
+    {AP KP : ℝ} (hAP : ∀ l,∑ u,(abs (perK (n:=n) (M:=M) (wrapP (ndiff fE)) l u)) ≤ AP)
+    (hKP : ∀ u,∑ l,rho0 t l*(abs (perK (n:=n) (M:=M) (wrapP (ndiff fE)) l u)) ≤ KP*rho0 t u) (h1P : 1 ≤ AP*KP) (y : J → ℝ) :
+    let mE := midK n cE (ndiff fE)
+    let mO := midK n cO (ndiff fO)
+    let A := Dm ν*fromBlocks 0 ((1/2:ℝ) • mE) ((1/2:ℝ) • mEᵀ) (-((1/2:ℝ) • (mO+mOᵀ)))*Dm (n:=n) (M:=M) ν
+    let σE : SlabGrid n M × Bool → ℂ := fun β => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*((bareFrequency ν (gridPoint 0 β.1):ℂ)^2*perHat (wrapP fE) β.1)
+    let σO : SlabGrid n M × Bool → ℂ := fun β => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*(-(Complex.I*waveSign β.2*(bareFrequency ν (gridPoint 0 β.1):ℂ)*
+        perHat (wrapP fO) β.1))
+    |bil (dhalf A) y y-bil ((1/2:ℝ) • (posJ cE*polMat σE+polMat σE*posJ cE)) y y-
+        bil ((1/2:ℝ) • (posJ cO*polMat σO+polMat σO*posJ cO)) y y| ≤
+      (3/2)*(L*((R+1:ℕ):ℝ)/(2*n)*F1*(AU*K1)*wsum (fun _ => 1) y+c0*F1*(AU*KF)*wsum (rhoF t (R+1)) y)+
+        (1/4)*(L/n*(Q*(2*(1+1/(t/2)))^3))*(AP*KP)*wsum (rho0 t) y := by
+  intro mE mO A σE σO
+  set U := bareRoot ν n M
+  have hUs : Uᵀ=U := bare_root_symm hν
+  set PE := perK (wrapP (ndiff fE))
+  set PO := perK (wrapP (ndiff fO))
+  set SE := symK (n:=n) (M:=M) cE (ndiff fE)
+  set SO := symK (n:=n) (M:=M) cO (ndiff fO)
+  set dE := mE-SE
+  set dO := mO-SO
+  set Δ : Matrix J J ℝ := fromBlocks 0 ((1/2:ℝ) • dE) ((1/2:ℝ) • dEᵀ) (-((1/2:ℝ) • (dO+dOᵀ)))
+  set FE : Matrix J J ℝ := fromBlocks 0 ((1/2:ℝ) • (U*PE)) ((1/2:ℝ) • (PEᵀ*U)) 0
+  set FO : Matrix J J ℝ := fromBlocks 0 0 0 (-((1/2:ℝ) • (PO+POᵀ)))
+  set CE : Matrix J J ℝ := fromBlocks 0 ((1/4:ℝ) • ((U*posMul cE-posMul cE*U)*PE))
+    ((1/4:ℝ) • (PEᵀ*(posMul cE*U-U*posMul cE))) 0
+  set D : Matrix J J ℝ := fromBlocks U 0 0 1
+  -- the matrix decomposition
+  have hsplit : fromBlocks 0 ((1/2:ℝ) • mE) ((1/2:ℝ) • mEᵀ) (-((1/2:ℝ) • (mO+mOᵀ)))=
+      Δ+fromBlocks 0 ((1/2:ℝ) • SE) ((1/2:ℝ) • SEᵀ) 0+fromBlocks 0 0 0 (-((1/2:ℝ) • (SO+SOᵀ))) := by
+    simp only [Δ,dE,dO,fromBlocks_add,transpose_sub]
+    congr 1 <;> module
+  have hA : A=D*Δ*D+((1/2:ℝ) • (posJ cE*FE+FE*posJ cE)+CE)+(1/2:ℝ) • (posJ cO*FO+FO*posJ cO) := by
+    have e1 := energy_sym (n:=n) (M:=M) U PE cE
+    have e2 := odd_sym (n:=n) (M:=M) cO PO
+    simp only at e1 e2
+    have eD : Dm (n:=n) (M:=M) ν=D := rfl
+    simp only [A,eD,hsplit,Matrix.mul_add,Matrix.add_mul]
+    rw [dm_odd]
+    have q1 : (1/2:ℝ) • (posMul cE*PE+PE*posMul cE)=SE := rfl
+    have q2 : (1/2:ℝ) • (posMul cO*PO+PO*posMul cO)=SO := rfl
+    rw [q1] at e1; rw [q2] at e2
+    rw [e1,e2]
+  have rE := read_even (n:=n) (M:=M) hν hfE hR hsE cE
+  have rO := read_odd (n:=n) (M:=M) hν hfO hR hsO cO
+  simp only at rE rO
+  have rE' : dhalf ((1/2:ℝ) • (posJ cE*FE+FE*posJ cE))=(1/2:ℝ) • (posJ cE*polMat σE+polMat σE*posJ cE) := rE
+  have rO' : dhalf ((1/2:ℝ) • (posJ cO*FO+FO*posJ cO))=(1/2:ℝ) • (posJ cO*polMat σO+polMat σO*posJ cO) := rO
+  rw [hA,dhalf_add,dhalf_add,dhalf_add,rE',rO',bil_add,bil_add,bil_add]
+  -- the two error bounds
+  have hD : Dᵀ=D := by simp only [D,fromBlocks_transpose,hUs,transpose_zero,transpose_one]
+  have ha : 0 ≤ L*((R+1:ℕ):ℝ)/(2*n)*F1 := by
+    have : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (gE.2.2.2.1 (Classical.arbitrary I)); positivity
+  have hb : 0 ≤ c0*F1 := by
+    have : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (gE.2.2.2.1 (Classical.arbitrary I))
+    have : 0 ≤ c0 := (abs_nonneg _).trans (gE.2.1 0); positivity
+  set Ψ1 : (J → ℝ) → ℝ := fun w => (3/2)*(L*((R+1:ℕ):ℝ)/(2*n)*F1*(AU*K1)*wsum (fun _ => 1) w+
+    c0*F1*(AU*KF)*wsum (rhoF t (R+1)) w)
+  have b1 : ∀ w,|bil (D*Δ*D) w w| ≤ Ψ1 w := by
+    intro w
+    rw [bil_dm D Δ hD w]
+    have p := phys_dev (n:=n) (M:=M) hL hR ht gE gO wE wO (dmv U w)
+    simp only at p
+    have q1 := wsum_dmv U (fun _ => (1:ℝ)) (fun _ => zero_le_one) hAU hK1 h11 w
+    have q2 := wsum_dmv U (rhoF t (R+1)) (fun l => by unfold rhoF; positivity) hAU hKF h1F w
+    have e : (fun b => ∑ c,D b c*w c)=dmv U w := rfl
+    rw [e]
+    refine p.trans ?_
+    simp only [Ψ1]
+    have := mul_le_mul_of_nonneg_left q1 ha
+    have := mul_le_mul_of_nonneg_left q2 hb
+    nlinarith
+  have d1 := diag_dev (D*Δ*D) Ψ1 b1 y (by simp only [Ψ1,wsum_rotR])
+  set Ψ2 : (J → ℝ) → ℝ := fun w => (1/4)*(L/n*(Q*(2*(1+1/(t/2)))^3))*(AP*KP)*wsum (rho0 t) w
+  have b2 : ∀ w,|bil CE w w| ≤ Ψ2 w := fun w => comm_part U PE hUs hQ ht hU hL gE.1 hAP hKP h1P w
+  have d2 := diag_dev CE Ψ2 b2 y (by simp only [Ψ2,wsum_rotR])
+  have e : bil (dhalf (D*Δ*D)) y y+(bil ((1/2:ℝ) • (posJ cE*polMat σE+polMat σE*posJ cE)) y y+bil (dhalf CE) y y)+
+      bil ((1/2:ℝ) • (posJ cO*polMat σO+polMat σO*posJ cO)) y y-
+      bil ((1/2:ℝ) • (posJ cE*polMat σE+polMat σE*posJ cE)) y y-
+      bil ((1/2:ℝ) • (posJ cO*polMat σO+polMat σO*posJ cO)) y y=bil (dhalf (D*Δ*D)) y y+bil (dhalf CE) y y := by ring
+  rw [e]
+  refine (abs_add_le _ _).trans ?_
+  exact add_le_add d1 d2
+
 end
 end SlabHeat3D
