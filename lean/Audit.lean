@@ -11982,3 +11982,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.hartreeM_symm
 #print axioms SlabHeat3D.hartree_col
 #print axioms SlabHeat3D.transport_term
+#print axioms SlabHeat3D.sq_decay
+#print axioms SlabHeat3D.sym_root_norm
+#print axioms SlabHeat3D.crep_neg_abs
+#print axioms SlabHeat3D.pgood_pt
+#print axioms SlabHeat3D.wsum_eW
+#print axioms SlabHeat3D.wsum_depth_face
+#print axioms SlabHeat3D.readout_term
