@@ -1074,5 +1074,122 @@ theorem band_pay {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4) (y :
         ∑ l ∈ range (2*D+2),faceMom (hartreeEnergyRoot n M hν zero_le_one hε hs) y l^2 := by
   rw [band_wsum]; exact dir_band_slab hν hε hs y D
 
+/-- **A form with a two-sided weight on the entries**: if `|X(l,l')|≤(w_l+w_{l'})|E(l,l')|`,
+`w≥0`, the weights on the support of `E` are comparable within a factor `q`, and the row and
+column sums of `|E|` are at most `F`, then `|⟨x,Xz⟩|≤\frac{1+q}2F(\sum wx^2+\sum wz^2)`. -/
+theorem wpair_form (X E : Matrix I I ℝ) (w : I → ℝ) (hw : ∀ l,0 ≤ w l) {q F : ℝ} (hq0 : 0 ≤ q)
+    (hX : ∀ l l',(abs (X l l')) ≤ (w l+w l')*(abs (E l l')))
+    (hq : ∀ l l',E l l' ≠ 0 → w l ≤ q*w l' ∧ w l' ≤ q*w l)
+    (hr : ∀ l,∑ l',(abs (E l l')) ≤ F) (hc : ∀ l',∑ l,(abs (E l l')) ≤ F) (x z : I → ℝ) :
+    |bil X x z| ≤ (1+q)/2*F*(∑ l,w l*x l^2+∑ l,w l*z l^2) := by
+  have pt : ∀ l l',(abs (X l l'))*(abs (x l))*(abs (z l')) ≤
+      (1+q)/2*(abs (E l l'))*(w l*x l^2+w l'*z l'^2) := by
+    intro l l'
+    by_cases hE : E l l'=0
+    · have : (abs (X l l'))=0 := le_antisymm (by simpa [hE] using hX l l') (abs_nonneg _)
+      rw [this,hE]; simp
+    obtain ⟨h1,h2⟩ := hq l l' hE
+    have ha := abs_nonneg (E l l')
+    have hx := abs_nonneg (x l); have hz := abs_nonneg (z l')
+    have hxx : x l^2=(abs (x l))^2 := (sq_abs _).symm
+    have hzz : z l'^2=(abs (z l'))^2 := (sq_abs _).symm
+    rw [hxx,hzz]
+    have amgm1 : w l*((abs (x l))*(abs (z l'))) ≤ w l*(abs (x l))^2/2+q*w l'*(abs (z l'))^2/2 := by
+      nlinarith [mul_nonneg (hw l) (sq_nonneg ((abs (x l))-(abs (z l')))),mul_nonneg (sub_nonneg.mpr h1) (sq_nonneg (abs (z l'))),hw l']
+    have amgm2 : w l'*((abs (x l))*(abs (z l'))) ≤ q*w l*(abs (x l))^2/2+w l'*(abs (z l'))^2/2 := by
+      nlinarith [mul_nonneg (hw l') (sq_nonneg ((abs (x l))-(abs (z l')))),mul_nonneg (sub_nonneg.mpr h2) (sq_nonneg (abs (x l))),hw l]
+    have hxz := mul_nonneg hx hz
+    calc (abs (X l l'))*(abs (x l))*(abs (z l')) ≤ (w l+w l')*(abs (E l l'))*((abs (x l))*(abs (z l'))) := by
+          rw [mul_assoc]; exact mul_le_mul_of_nonneg_right (hX l l') hxz
+      _=(abs (E l l'))*(w l*((abs (x l))*(abs (z l')))+w l'*((abs (x l))*(abs (z l')))) := by ring
+      _ ≤ (abs (E l l'))*((w l*(abs (x l))^2/2+q*w l'*(abs (z l'))^2/2)+(q*w l*(abs (x l))^2/2+w l'*(abs (z l'))^2/2)) :=
+          mul_le_mul_of_nonneg_left (add_le_add amgm1 amgm2) ha
+      _=_ := by ring
+  have tot : |bil X x z| ≤ (1+q)/2*F*(∑ l,w l*x l^2+∑ l,w l*z l^2) := by
+    unfold bil
+    calc |∑ l,∑ l',x l*X l l'*z l'| ≤ ∑ l,∑ l',(abs (X l l'))*(abs (x l))*(abs (z l')) :=
+          (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => (abs_sum_le_sum_abs _ _).trans
+            (sum_le_sum fun l' _ => le_of_eq (by rw [abs_mul,abs_mul]; ring)))
+      _ ≤ ∑ l,∑ l',(1+q)/2*(abs (E l l'))*(w l*x l^2+w l'*z l'^2) :=
+          sum_le_sum fun l _ => sum_le_sum fun l' _ => pt l l'
+      _=(1+q)/2*(∑ l,(∑ l',(abs (E l l')))*(w l*x l^2)+∑ l',(∑ l,(abs (E l l')))*(w l'*z l'^2)) := by
+          simp only [mul_add,sum_add_distrib,mul_sum,sum_mul]
+          rw [sum_comm (f := fun l l' => (1+q)/2*(abs (E l l'))*(w l'*z l'^2))]
+          congr 1 <;> exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+      _ ≤ (1+q)/2*(∑ l,F*(w l*x l^2)+∑ l',F*(w l'*z l'^2)) := by
+          have : 0 ≤ (1+q)/2 := by linarith
+          gcongr with l _ l' _
+          · have := hw l; positivity
+          · exact hr l
+          · have := hw l'; positivity
+          · exact hc l'
+      _=_ := by rw [← mul_sum,← mul_sum]; ring
+  exact tot
+
+/-- **The potential tail is paid by a depth weight** (le:dir-transport, "the tail `v_l` of the
+self-consistent potential costs `C n ε‖(D_κ)Z‖^2`"): if `|3ε(v_l-\bar c)|≤C_vw_l`, then
+`|⟨x,\mathrm{tailM}\,z⟩|≤nC_v\frac{1+q}2F(\sum wx^2+\sum wz^2)`. -/
+theorem tail_form (ε : ℝ) (v : Field n M) (cb : ℝ) (w : I → ℝ) (hw : ∀ l,0 ≤ w l) {Cv q F : ℝ}
+    (hCv : 0 ≤ Cv) (hq0 : 0 ≤ q) (hv : ∀ l,|3*ε*(v l-cb)| ≤ Cv*w l) (E : Matrix I I ℝ)
+    (hq : ∀ l l',E l l' ≠ 0 → w l ≤ q*w l' ∧ w l' ≤ q*w l)
+    (hr : ∀ l,∑ l',(abs (E l l')) ≤ F) (hc : ∀ l',∑ l,(abs (E l l')) ≤ F) (x z : I → ℝ) :
+    |bil (tailM ε v E) x z| ≤ (1+q)/2*((n:ℝ)*Cv*F)*(∑ l,w l*x l^2+∑ l,w l*z l^2) := by
+  have hnC : 0 ≤ (n:ℝ)*Cv := by positivity
+  refine wpair_form _ (((n:ℝ)*Cv) • E) w hw hq0 (fun l l' => ?_) (fun l l' h => hq l l' (fun h0 => h (by simp [h0])))
+    (fun l => ?_) (fun l' => ?_) x z
+  · simp only [tailM,smul_apply,smul_eq_mul,abs_mul,Nat.abs_cast,abs_of_nonneg hnC]
+    have e : 3*ε*(v l-v l')=3*ε*(v l-cb)-3*ε*(v l'-cb) := by ring
+    have h1 : |3*ε*(v l-v l')| ≤ Cv*w l+Cv*w l' := by
+      rw [e]; exact (abs_sub _ _).trans (add_le_add (hv l) (hv l'))
+    have h3 : (abs (3:ℝ))*(abs ε)*(abs (v l-v l'))=(abs (3*ε*(v l-v l'))) := by rw [abs_mul,abs_mul]
+    rw [h3]
+    have := abs_nonneg (E l l')
+    calc (n:ℝ)*((abs (3*ε*(v l-v l')))*(abs (E l l'))) ≤ (n:ℝ)*((Cv*w l+Cv*w l')*(abs (E l l'))) := by gcongr
+      _=_ := by ring
+  · simp only [smul_apply,smul_eq_mul,abs_mul,abs_of_nonneg hnC,← mul_sum]
+    exact mul_le_mul_of_nonneg_left (hr l) hnC
+  · simp only [smul_apply,smul_eq_mul,abs_mul,abs_of_nonneg hnC,← mul_sum]
+    exact mul_le_mul_of_nonneg_left (hc l') hnC
+
+/-- The tail of the physical block matrix. -/
+theorem tail_phys (ε : ℝ) (v : Field n M) (cb : ℝ) (w : I → ℝ) (hw : ∀ l,0 ≤ w l) {Cv q F : ℝ}
+    (hCv : 0 ≤ Cv) (hq0 : 0 ≤ q) (hv : ∀ l,|3*ε*(v l-cb)| ≤ Cv*w l) (E O : Matrix I I ℝ)
+    (hqE : ∀ l l',E l l' ≠ 0 → w l ≤ q*w l' ∧ w l' ≤ q*w l)
+    (hrE : ∀ l,∑ l',(abs (E l l')) ≤ F) (hcE : ∀ l',∑ l,(abs (E l l')) ≤ F)
+    (hqO : ∀ l l',O l l' ≠ 0 → w l ≤ q*w l' ∧ w l' ≤ q*w l)
+    (hrO : ∀ l,∑ l',(abs (O l l')) ≤ F) (hcO : ∀ l',∑ l,(abs (O l l')) ≤ F) (y : J → ℝ) :
+    |bil (physM (tailM ε v E) (tailM ε v O)) y y| ≤ 3*((1+q)/2*((n:ℝ)*Cv*F))*wsum w y := by
+  rw [physM,phys_form]
+  have h1 := tail_form ε v cb w hw hCv hq0 hv E hqE hrE hcE (y ∘ Sum.inl) (y ∘ Sum.inr)
+  have h2 := tail_form ε v cb w hw hCv hq0 hv O hqO hrO hcO (y ∘ Sum.inr) (y ∘ Sum.inr)
+  have hk : 0 ≤ (1+q)/2*((n:ℝ)*Cv*F) := by
+    have : 0 ≤ F := (sum_nonneg fun _ _ => abs_nonneg _).trans (hrE (Classical.arbitrary I))
+    have : 0 ≤ (1+q)/2 := by linarith
+    positivity
+  have s1 : 0 ≤ ∑ l,w l*(y ∘ Sum.inl) l^2 := sum_nonneg fun l _ => mul_nonneg (hw l) (sq_nonneg _)
+  have s2 : 0 ≤ ∑ l,w l*(y ∘ Sum.inr) l^2 := sum_nonneg fun l _ => mul_nonneg (hw l) (sq_nonneg _)
+  have hws : wsum w y=∑ l,w l*(y ∘ Sum.inl) l^2+∑ l,w l*(y ∘ Sum.inr) l^2 := rfl
+  rw [hws]
+  refine (abs_sub _ _).trans ?_
+  nlinarith [mul_nonneg hk s1,mul_nonneg hk s2]
+
+/-- On the range of a midpoint kernel the face weights `e^{-α·depth}` are comparable within
+`e^{αR}`. -/
+theorem midK_weight {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (c : ℝ → ℝ) {α : ℝ} (ha : 0 ≤ α)
+    (l l' : I) (h : midK n c f l l' ≠ 0) :
+    endWeight α l ≤ Real.exp (α*R)*endWeight α l' ∧ endWeight α l' ≤ Real.exp (α*R)*endWeight α l := by
+  have hn : ¬ (R+1 ≤ l.1.val-l'.1.val ∨ R+1 ≤ l'.1.val-l.1.val) := fun hc => h (midK_range hf c l l' hc)
+  push Not at hn
+  obtain ⟨h1,h2⟩ := hn
+  have hl := l.1.isLt; have hl' := l'.1.isLt
+  have hd1 : (endDepth l.1:ℝ) ≤ endDepth l'.1+R := by
+    unfold endDepth; exact_mod_cast (by omega : min l.1.val (n-l.1.val) ≤ min l'.1.val (n-l'.1.val)+R)
+  have hd2 : (endDepth l'.1:ℝ) ≤ endDepth l.1+R := by
+    unfold endDepth; exact_mod_cast (by omega : min l'.1.val (n-l'.1.val) ≤ min l.1.val (n-l.1.val)+R)
+  unfold endWeight
+  constructor
+  · rw [← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
+  · rw [← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
+
 end
 end SlabHeat3D

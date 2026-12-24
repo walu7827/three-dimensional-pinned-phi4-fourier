@@ -11811,3 +11811,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.leg_lift
 #print axioms SlabHeat3D.band_wsum
 #print axioms SlabHeat3D.band_pay
+#print axioms SlabHeat3D.wpair_form
+#print axioms SlabHeat3D.tail_form
+#print axioms SlabHeat3D.tail_phys
+#print axioms SlabHeat3D.midK_weight
