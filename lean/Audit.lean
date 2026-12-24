@@ -12228,3 +12228,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ret2_read
 #print axioms SlabHeat3D.retSym_re_tail
 #print axioms SlabHeat3D.ret2_tail
+#print axioms SlabHeat3D.prodOp_update_leg
+#print axioms SlabHeat3D.wLeg_factor
+#print axioms SlabHeat3D.retG_inner
