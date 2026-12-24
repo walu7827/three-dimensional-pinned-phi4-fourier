@@ -12174,3 +12174,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.newKer_norm_le
 #print axioms SlabHeat3D.phys_expand
 #print axioms SlabHeat3D.readS_decay
+#print axioms SlabHeat3D.newKer_S_bound

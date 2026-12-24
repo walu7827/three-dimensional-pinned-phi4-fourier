@@ -370,6 +370,51 @@ theorem newKer_norm_le (A : Matrix I I ℝ) (Φ : Matrix (SlabCoord I) (SlabCoor
     · simp only [of_apply,ent,Sum.elim_inr,Fintype.sum_sum_type,Sum.elim_inl,abs_zero,sum_const_zero,zero_add]
       exact cube_abs_sum (fun i' => readAt A Φ i' i) hd (fun i' => hD i' i) (hc i)
 
+theorem mat_transpose_norm (A : Matrix I I ℝ) : ‖Aᵀ‖=‖A‖ := by
+  rw [← conjTranspose_eq_transpose_of_trivial]; exact l2_opNorm_conjTranspose A
+
+theorem posRow_sq (A : Matrix I I ℝ) (i : I) : ∑ x,energyPositionRow A i x^2 ≤ ‖A‖^2 := by
+  have h := sq_mulVec_opn Aᵀ (Pi.single i 1)
+  rw [mat_transpose_norm] at h
+  have e1 : ∑ x,energyPositionRow A i x^2=∑ u,(Aᵀ *ᵥ Pi.single i 1) u^2 := by
+    rw [Fintype.sum_sum_type]
+    simp [energyPositionRow,mulVec_single_one,transpose_apply]
+  have e2 : ∑ x,(Pi.single i (1:ℝ) : I → ℝ) x^2=1 := by
+    rw [Finset.sum_eq_single i (fun b _ hb => by simp [Pi.single_apply,hb]) (by simp)]; simp
+  rw [e1]; simpa [e2] using h
+
+theorem posRead_sq (A : Matrix I I ℝ) (w : SlabCoord I → ℝ) :
+    ∑ i,(energyPositionRow A i ⬝ᵥ w)^2 ≤ ‖A‖^2*∑ x,w x^2 := by
+  have e : ∀ i,energyPositionRow A i ⬝ᵥ w=(A *ᵥ fun u => w (Sum.inl u)) i := fun i => by
+    simp [dotProduct,energyPositionRow,mulVec,Fintype.sum_sum_type]
+  simp_rw [e]
+  refine (sq_mulVec_opn A _).trans (mul_le_mul_of_nonneg_left ?_ (sq_nonneg _))
+  rw [Fintype.sum_sum_type]
+  exact le_add_of_nonneg_right (sum_nonneg fun _ _ => sq_nonneg _)
+
+/-- **Square sums of the readings**: rows and columns of `(a_{i'}^*Ma_i)^2` sum to at most `‖A‖^4‖M‖^2`. -/
+theorem readAt_sq (A : Matrix I I ℝ) (Φ : Matrix (SlabCoord I) (SlabCoord I) ℝ) :
+    (∀ i',∑ i,readAt A Φ i' i^2 ≤ ‖A‖^4*‖Φ‖^2) ∧ (∀ i,∑ i',readAt A Φ i' i^2 ≤ ‖A‖^4*‖Φ‖^2) := by
+  constructor
+  · intro i'
+    have e : ∀ i,readAt A Φ i' i=energyPositionRow A i ⬝ᵥ (Φᵀ *ᵥ energyPositionRow A i') := fun i => by
+      rw [readAt_eq,dotProduct_mulVec,← mulVec_transpose,dotProduct_comm]
+    simp_rw [e]
+    refine (posRead_sq A _).trans ?_
+    have h := sq_mulVec_opn Φᵀ (energyPositionRow A i')
+    rw [mat_transpose_norm] at h
+    calc ‖A‖^2*∑ x,(Φᵀ *ᵥ energyPositionRow A i') x^2 ≤ ‖A‖^2*(‖Φ‖^2*‖A‖^2) :=
+          mul_le_mul_of_nonneg_left (h.trans (mul_le_mul_of_nonneg_left (posRow_sq A i') (sq_nonneg _))) (sq_nonneg _)
+      _ = ‖A‖^4*‖Φ‖^2 := by ring
+  · intro i
+    have e : ∀ i',readAt A Φ i' i=energyPositionRow A i' ⬝ᵥ (Φ *ᵥ energyPositionRow A i) := fun i' => readAt_eq A Φ i' i
+    simp_rw [e]
+    refine (posRead_sq A _).trans ?_
+    have h := sq_mulVec_opn Φ (energyPositionRow A i)
+    calc ‖A‖^2*∑ x,(Φ *ᵥ energyPositionRow A i) x^2 ≤ ‖A‖^2*(‖Φ‖^2*‖A‖^2) :=
+          mul_le_mul_of_nonneg_left (h.trans (mul_le_mul_of_nonneg_left (posRow_sq A i) (sq_nonneg _))) (sq_nonneg _)
+      _ = ‖A‖^4*‖Φ‖^2 := by ring
+
 end ker
 
 section mixed
@@ -437,6 +482,39 @@ theorem readS_decay {C t : ℝ} (hc : 0<C) (ht : 0≤t)
     ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => ?_))
   · rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hb false l) (abs_nonneg _)
   · rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hb true l) (abs_nonneg _)
+
+/-- **The weighted head kernel is integrable** (the `g_0` of `newest_gen_S`):
+`‖newKer(U^{-1},SU(t))‖≤L C_{mix}(1+t)^{-14/13}‖U^{-1}‖^4c_S^2` when `‖S^*a_{i'}‖_{ℓ¹,phys}≤L`. -/
+theorem newKer_S_bound {C t : ℝ} (hc : 0<C) (ht : 0≤t)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) t,positionMaximum (hartreeEnergyRoot n M hν zero_le_one hε hs)
+      (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) {cS L : ℝ} (hcS : 0 ≤ cS) (hS : ‖S‖ ≤ cS)
+    (hL : ∀ i',physL1 (hartreeEnergyRoot n M hν zero_le_one hε hs)
+      (Sᵀ *ᵥ energyPositionRow (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ i') ≤ L) :
+    ‖(Matrix.of fun x y => newKer (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹
+        (S*flowMat (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ t) x y :
+      Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)‖ ≤
+      (L*(mixedCost44 ν C*markDecay t))*(‖(hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹‖^4*cS^2) := by
+  set U := hartreeEnergyRoot n M hν zero_le_one hε hs
+  set Φ := S*flowMat (energyDriftMatrix U)ᵀ t
+  have hU : Uᵀ=U := energy_root_symm hν hε hs
+  have hK : 0 ≤ mixedCost44 ν C*markDecay t :=
+    mul_nonneg (mixed_cost_pos hc).le (mark_decay_pos ht).le
+  have hΦ : ‖Φ‖ ≤ cS := by
+    refine (l2_opNorm_mul _ _).trans ?_
+    have := oneLeg_norm hU ht
+    rw [flowMat_eq]
+    calc ‖S‖*‖oneLegMat U t‖ ≤ cS*1 := mul_le_mul hS this (norm_nonneg _) hcS
+      _ = cS := mul_one _
+  have hD : ∀ i' i,|readAt U⁻¹ Φ i' i| ≤ L*(mixedCost44 ν C*markDecay t) := fun i' i =>
+    (readS_decay hν hε hs hc ht decay S i' i).trans (mul_le_mul_of_nonneg_right (hL i') hK)
+  have hL0 : 0 ≤ L := by
+    obtain ⟨i⟩ : Nonempty (Site n M) := inferInstance
+    exact (sum_nonneg fun _ _ => abs_nonneg _).trans ((le_add_of_nonneg_right (sum_nonneg fun _ _ => abs_nonneg _)).trans (hL i))
+  have hF : ‖U⁻¹‖^4*‖Φ‖^2 ≤ ‖U⁻¹‖^4*cS^2 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hΦ 2) (by positivity)
+  obtain ⟨hr,hcol⟩ := readAt_sq U⁻¹ Φ
+  exact newKer_norm_le U⁻¹ Φ (mul_nonneg hL0 hK) (by positivity) hD (fun i' => (hr i').trans hF) (fun i => (hcol i).trans hF)
 
 end mixed
 
