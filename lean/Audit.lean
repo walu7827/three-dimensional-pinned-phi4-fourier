@@ -12446,3 +12446,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.sgnW_read
 #print axioms SlabHeat3D.jLim_tri
 #print axioms SlabHeat3D.gW_true
+#print axioms SlabHeat3D.EulerSum.retJ_integrable
+#print axioms SlabHeat3D.EulerSum.retJ_lip
+#print axioms SlabHeat3D.EulerSum.le_of_forall_lin
+#print axioms SlabHeat3D.EulerSum.dir_strict_frozen
+#print axioms SlabHeat3D.vE_sample
+#print axioms SlabHeat3D.vO_sample
+#print axioms SlabHeat3D.symRD_quant
