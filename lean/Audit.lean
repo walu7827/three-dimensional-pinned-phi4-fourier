@@ -11786,3 +11786,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.wsum_dmv
 #print axioms SlabHeat3D.wrap_ndiff
 #print axioms SlabHeat3D.wrap_neg
+#print axioms SlabHeat3D.read_even
+#print axioms SlabHeat3D.read_odd

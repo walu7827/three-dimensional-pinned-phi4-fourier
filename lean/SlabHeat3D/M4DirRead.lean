@@ -349,5 +349,71 @@ theorem wrap_neg {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 
   · rw [c,hs]
   · rw [hf _ _ c1,hf _ _ c2,mul_zero]
 
+theorem perK_zero' : perK (n:=n) (M:=M) (fun _ => 0)=0 := by ext x y; simp [perK]
+
+/-- **The readout `[v_s∂_xa_s]` of the even first-order term** (exact, frozen periodic lattice):
+the polarization-diagonal half of the symmetric product of the position factor `c` with the
+energy matrix of `⟨m,P p⟩`, `P` the periodized normal difference of the even profile `f`, is the
+symmetric product of `c` with the multiplier `s∂_θΩ·Ω^2\hat f`. -/
+theorem read_even {ν : ℝ} (hν : 0<ν) {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 2*(R+1)<n+1)
+    (hs : ∀ p x,f (-p) (-x)=f p x) (c : ℝ → ℝ) :
+    let P := perK (wrapP (ndiff f))
+    let F : Matrix J J ℝ := fromBlocks 0 ((1/2:ℝ) • (bareRoot ν n M*P)) ((1/2:ℝ) • (Pᵀ*bareRoot ν n M)) 0
+    let G := (1/2:ℝ) • (posJ c*F+F*posJ c)
+    let σ : SlabGrid n M × Bool → ℂ := fun β => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*((bareFrequency ν (gridPoint 0 β.1):ℂ)^2*perHat (wrapP f) β.1)
+    (1/2:ℝ) • (G-rotS*G*rotS)=(1/2:ℝ) • (posJ c*polMat σ+polMat σ*posJ c) := by
+  intro P F G σ
+  rw [diag_half_sym]
+  have hE : ∀ d : I,wrapP f (-d)=wrapP f d := fun d => by rw [wrap_neg hf hR (σ:=1) (by simpa using hs) d,one_mul]
+  have h := first_polMat hν (wrapP f) (fun _ => 0) hE (fun _ => by simp) 1 0
+  simp only at h
+  have eP : perK (fun d : I => 1*(wrapP f (d-normalUnit n M)-wrapP f (d+normalUnit n M)))=P := by
+    simp only [P]; congr 1; funext d; rw [one_mul,wrap_ndiff hf hR]
+  have eO : perK (n:=n) (M:=M) (fun d : I => (0:ℝ)*((fun _ => (0:ℝ)) (d-normalUnit n M)-(fun _ => (0:ℝ)) (d+normalUnit n M)))=0 := by
+    simp only [zero_mul]; exact perK_zero'
+  rw [eP,eO] at h
+  have eF : fromBlocks (0 : Matrix I I ℝ) ((1/2:ℝ) • (bareRoot ν n M*P)) ((1/2:ℝ) • (Pᵀ*bareRoot ν n M))
+      (-((1/2:ℝ) • ((0 : Matrix I I ℝ)+(0 : Matrix I I ℝ)ᵀ)))=F := by simp [F]
+  rw [eF] at h
+  have eσ : (fun β : SlabGrid n M × Bool => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*((bareFrequency ν (gridPoint 0 β.1):ℂ)^2*((1:ℝ)*perHat (wrapP f) β.1)-
+        Complex.I*waveSign β.2*(bareFrequency ν (gridPoint 0 β.1):ℂ)*((0:ℝ)*perHat (fun _ => 0) β.1)))=σ := by
+    funext β; simp [σ]
+  rw [eσ] at h
+  rw [h]
+
+/-- **The readout of the odd first-order term** `-⟨p,Pp⟩` (exact, frozen periodic lattice): the
+multiplier is `s∂_θΩ·(-isΩ\hat f)`. -/
+theorem read_odd {ν : ℝ} (hν : 0<ν) {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) (hR : 2*(R+1)<n+1)
+    (hs : ∀ p x,f (-p) (-x)=-f p x) (c : ℝ → ℝ) :
+    let P := perK (wrapP (ndiff f))
+    let F : Matrix J J ℝ := fromBlocks 0 0 0 (-((1/2:ℝ) • (P+Pᵀ)))
+    let G := (1/2:ℝ) • (posJ c*F+F*posJ c)
+    let σ : SlabGrid n M × Bool → ℂ := fun β => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*(-(Complex.I*waveSign β.2*(bareFrequency ν (gridPoint 0 β.1):ℂ)*
+        perHat (wrapP f) β.1))
+    (1/2:ℝ) • (G-rotS*G*rotS)=(1/2:ℝ) • (posJ c*polMat σ+polMat σ*posJ c) := by
+  intro P F G σ
+  rw [diag_half_sym]
+  have hO : ∀ d : I,wrapP f (-d)=-wrapP f d := fun d => by
+    rw [wrap_neg hf hR (σ:=-1) (by simpa using hs) d]; ring
+  have h := first_polMat hν (fun _ => 0) (wrapP f) (fun _ => rfl) hO 0 1
+  simp only at h
+  have eP : perK (fun d : I => 1*(wrapP f (d-normalUnit n M)-wrapP f (d+normalUnit n M)))=P := by
+    simp only [P]; congr 1; funext d; rw [one_mul,wrap_ndiff hf hR]
+  have eE : perK (n:=n) (M:=M) (fun d : I => (0:ℝ)*((fun _ => (0:ℝ)) (d-normalUnit n M)-(fun _ => (0:ℝ)) (d+normalUnit n M)))=0 := by
+    simp only [zero_mul]; exact perK_zero'
+  rw [eP,eE] at h
+  have eF : fromBlocks (0 : Matrix I I ℝ) ((1/2:ℝ) • (bareRoot ν n M*0)) ((1/2:ℝ) • ((0 : Matrix I I ℝ)ᵀ*bareRoot ν n M))
+      (-((1/2:ℝ) • (P+Pᵀ)))=F := by simp [F]
+  rw [eF] at h
+  have eσ : (fun β : SlabGrid n M × Bool => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*((bareFrequency ν (gridPoint 0 β.1):ℂ)^2*((0:ℝ)*perHat (fun _ => 0) β.1)-
+        Complex.I*waveSign β.2*(bareFrequency ν (gridPoint 0 β.1):ℂ)*((1:ℝ)*perHat (wrapP f) β.1)))=σ := by
+    funext β; simp [σ]
+  rw [eσ] at h
+  rw [h]
+
 end
 end SlabHeat3D
