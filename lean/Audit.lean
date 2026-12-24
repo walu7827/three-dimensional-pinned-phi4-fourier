@@ -12458,3 +12458,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.kinetic_width_analytic
 #print axioms SlabHeat3D.analytic_continuation_pos
 #print axioms SlabHeat3D.crossing_bath_bounds
+#print axioms SlabHeat3D.EulerSum.lc_neg
+#print axioms SlabHeat3D.EulerSum.triSum_neg
+#print axioms SlabHeat3D.EulerSum.JS_neg
+#print axioms SlabHeat3D.EulerSum.JS_neg_swap
+#print axioms SlabHeat3D.EulerSum.wtOK_swap
+#print axioms SlabHeat3D.EulerSum.jLim_tri_false
+#print axioms SlabHeat3D.gW_false
