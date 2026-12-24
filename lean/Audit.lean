@@ -12153,3 +12153,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.quant_weight
 #print axioms SlabHeat3D.gB_reg
 #print axioms SlabHeat3D.ret_weight_leg
+#print axioms SlabHeat3D.ret_ten_NS
+#print axioms SlabHeat3D.faceBand_psd
+#print axioms SlabHeat3D.wdiag_psd
+#print axioms SlabHeat3D.weight_half
