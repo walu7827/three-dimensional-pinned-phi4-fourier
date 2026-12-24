@@ -12262,3 +12262,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.symP_tr
 #print axioms SlabHeat3D.edLin
 #print axioms SlabHeat3D.weight_corr
+#print axioms SlabHeat3D.tensor_absorbW
+#print axioms SlabHeat3D.tensor_corr
