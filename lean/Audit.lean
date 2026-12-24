@@ -12498,3 +12498,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ray_fiber_ae
 #print axioms SlabHeat3D.ray_laplace_real
 #print axioms SlabHeat3D.ray_int_memLp
+#print axioms SlabHeat3D.dir_level_combine
+#print axioms SlabHeat3D.inner_diag_leg
+#print axioms SlabHeat3D.band_le_depth
+#print axioms SlabHeat3D.faceWt_eq_depth
+#print axioms SlabHeat3D.face_pay

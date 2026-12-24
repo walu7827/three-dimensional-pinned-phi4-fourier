@@ -108,4 +108,42 @@ theorem wLeg_sub_norm {S1 S2 : Matrix J J ℝ} {c : ℝ} (hc : 0 ≤ c) (h1 : �
     k.trans (mul_le_mul (mul_le_mul_of_nonneg_right hs this) hl (norm_nonneg _) (by positivity))
   exact (mul_le_mul_of_nonneg_right hn (norm_nonneg Z)).trans (le_of_eq (by ring))
 
+/-- **One level of pr:dir-energy, combined.** directional.tex, proof of pr:dir-energy: "The weight
+derivative and the harmonic terms give the left-hand side of le:dir-transport; the same-degree work
+and the input of the next level are given by le:dir-return … at the last level `\mathcal J(a)\ge0`
+allows the main term of the second line to be added to the upper bound. … On each leg the main term
+is then the quadratic form, on `Y_h`, of the symbol in le:dir-strict." Inputs: the transport bound
+(`hT`, le:dir-transport with the corrected weight `S_n`), the first line (`hF`, read with the
+eq:dir-S weight `S_s`), the second line as an upper bound for the rise into the next level (`hS`;
+at the last level `Rise=0` and it is the lower bound `\mathcal J(a)\ge0`), the correction against
+the commutator of the second line (`hK`), the change of weight in the transport symbol (`hX`) and
+(P1) for the main symbol (`hP`). -/
+theorem dir_level_combine {Sn Ss Sn' B X1 Q Λ Kt Cm : Matrix J J ℝ} (hSn : Snᵀ=Sn) (Z Pz : Ten J j)
+    {n s b0 Rise Fr Et E1 E2 EK EX PB : ℝ} (hb0 : 0 ≤ b0)
+    (hT : n*(inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z))-
+      ∑ h,wLeg Sn h Sn' Z ≤ ∑ h,wLeg Sn h (X1+Kt) Z-Fr+Et)
+    (hF : |inner ℝ (prodOp (fun _ => Sn) Z) Pz+∑ h,wLeg Ss h Λ Z| ≤ E1)
+    (hS : Rise ≤ b0*∑ h,(wLeg Ss h Q Z+wLeg Ss h Cm Z)+E2)
+    (hK : ∑ h,wLeg Sn h Kt Z+2*b0*∑ h,wLeg Ss h Cm Z ≤ EK)
+    (hX : ∑ h,wLeg Sn h X1 Z ≤ ∑ h,wLeg Ss h X1 Z+EX)
+    (hP : ∑ h,wLeg Ss h (X1+(2*b0) • (Q-Λ)) Z ≤ PB) :
+    -∑ h,wLeg Sn h Sn' Z+2*inner ℝ (prodOp (fun _ => Sn) Z) ((n:ℝ) • cSum B Z-s • Z)+
+        2*b0*inner ℝ (prodOp (fun _ => Sn) Z) Pz+2*Rise ≤
+      PB-Fr+Et+2*b0*E1+2*E2+EK+EX-2*s*inner ℝ (prodOp (fun _ => Sn) Z) Z := by
+  have e1 : 2*inner ℝ (prodOp (fun _ => Sn) Z) ((n:ℝ) • cSum B Z-s • Z)=
+      n*(inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z))-
+        2*s*inner ℝ (prodOp (fun _ => Sn) Z) Z := by
+    have : inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z=inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z) := by
+      rw [inner_prodOp,real_inner_comm]; simp only [hSn]
+    rw [inner_sub_right,inner_smul_right,inner_smul_right,this]; ring
+  have eP : ∑ h,wLeg Ss h (X1+(2*b0) • (Q-Λ)) Z=∑ h,wLeg Ss h X1 Z+2*b0*(∑ h,wLeg Ss h Q Z-∑ h,wLeg Ss h Λ Z) := by
+    simp only [wLeg_add,wLeg_smul,wLeg_sub,sum_add_distrib,← mul_sum,sum_sub_distrib]
+  have eT : ∑ h,wLeg Sn h (X1+Kt) Z=∑ h,wLeg Sn h X1 Z+∑ h,wLeg Sn h Kt Z := by
+    simp only [wLeg_add,sum_add_distrib]
+  have eS : ∑ h,(wLeg Ss h Q Z+wLeg Ss h Cm Z)=∑ h,wLeg Ss h Q Z+∑ h,wLeg Ss h Cm Z := sum_add_distrib
+  rw [eP] at hP; rw [eT] at hT; rw [eS] at hS
+  have hF' := (abs_le.mp hF).2
+  rw [e1]
+  nlinarith
+
 end SlabHeat3D
