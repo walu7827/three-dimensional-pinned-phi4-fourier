@@ -12219,3 +12219,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.retW3_eps
 #print axioms SlabHeat3D.retW3_leg
 #print axioms SlabHeat3D.retW3_int
+#print axioms SlabHeat3D.mat_iint_apply
+#print axioms SlabHeat3D.retW_wdiff
+#print axioms SlabHeat3D.ret2_leg
