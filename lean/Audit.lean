@@ -11756,3 +11756,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.moment_bound
 #print axioms SlabHeat3D.wschur
 #print axioms SlabHeat3D.freeze_form
+#print axioms SlabHeat3D.shallow_row
+#print axioms SlabHeat3D.shallow_col
+#print axioms SlabHeat3D.per_mid_comm_form
+#print axioms SlabHeat3D.depth_lip

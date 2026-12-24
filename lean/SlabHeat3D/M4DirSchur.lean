@@ -307,5 +307,309 @@ theorem freeze_form (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
         simp only [mul_add,mul_sum,← sum_add_distrib]
         refine sum_congr rfl fun l _ => by ring
 
+/-- The depth is `1`-Lipschitz in the torus normal distance. -/
+theorem depth_lip (a b : Fin (n+1)) :
+    min a.val (n-a.val) ≤ min b.val (n-b.val)+(zN (b-a)).valMinAbs.natAbs := by
+  rw [ZMod.valMinAbs_natAbs_eq_min,zN_val']
+  have hv := fin_sub_val b a
+  have hlt := (b-a).isLt
+  have ha := a.isLt
+  have hb := b.isLt
+  simp only [min_def]
+  split_ifs at hv ⊢ <;> omega
+
+theorem depthR_lip (l u : I) : depthR l ≤ depthR u+torusSteps l u := by
+  unfold depthR
+  have h := depth_lip l.1 u.1
+  have hse := torusSteps_eq l u
+  have htr : (0:ℝ) ≤ trd l u := Nat.cast_nonneg _
+  have : ((min l.1.val (n-l.1.val):ℕ):ℝ) ≤ ((min u.1.val (n-u.1.val)+(zN (u.1-l.1)).valMinAbs.natAbs:ℕ):ℝ) := by
+    exact_mod_cast h
+  rw [Nat.cast_add] at this; linarith
+
+/-- Exponential sums restricted to layers of depth at most `D_0`. -/
+theorem face_exp_sum (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) (D0 : ℝ) (l : I) :
+    ∑ u,(if depthR u ≤ D0 then (abs (W l u)) else 0) ≤
+      Q*(2*(1+1/(t/2)))^3*(Real.exp (t/2*D0)*Real.exp (-(t/2)*depthR l)) := by
+  have pt : ∀ u : I,(if depthR u ≤ D0 then (abs (W l u)) else 0) ≤
+      Q*(Real.exp (t/2*D0)*Real.exp (-(t/2)*depthR l))*Real.exp (-(t/2)*torusSteps l u) := by
+    intro u
+    split_ifs with h
+    · refine (hW l u).trans ?_
+      have hl := depthR_lip l u
+      have : Real.exp (-t*torusSteps l u) ≤ (Real.exp (t/2*D0)*Real.exp (-(t/2)*depthR l))*Real.exp (-(t/2)*torusSteps l u) := by
+        rw [← Real.exp_add,← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
+      calc Q*Real.exp (-t*torusSteps l u) ≤ Q*((Real.exp (t/2*D0)*Real.exp (-(t/2)*depthR l))*Real.exp (-(t/2)*torusSteps l u)) :=
+            mul_le_mul_of_nonneg_left this hQ
+        _=_ := by ring
+    · positivity
+  refine (sum_le_sum fun u _ => pt u).trans ?_
+  rw [← mul_sum]
+  have hs := torus_exp_sum l (show 0<t/2 by positivity)
+  have h0 : 0 ≤ Q*(Real.exp (t/2*D0)*Real.exp (-(t/2)*depthR l)) := by positivity
+  calc Q*(Real.exp (t/2*D0)*Real.exp (-(t/2)*depthR l))*∑ u,Real.exp (-(t/2)*torusSteps l u) ≤
+        Q*(Real.exp (t/2*D0)*Real.exp (-(t/2)*depthR l))*(2*(1+1/(t/2)))^3 := mul_le_mul_of_nonneg_left hs h0
+    _=_ := by ring
+
+theorem row_exp_sum (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) (l : I) :
+    ∑ u,(abs (W l u)) ≤ Q*(2*(1+1/(t/2)))^3 := by
+  have pt : ∀ u : I,(abs (W l u)) ≤ Q*Real.exp (-(t/2)*torusSteps l u) := by
+    intro u
+    refine (hW l u).trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hQ)
+    have : (0:ℝ) ≤ torusSteps l u := Nat.cast_nonneg _
+    nlinarith
+  refine (sum_le_sum fun u _ => pt u).trans ?_
+  rw [← mul_sum]
+  exact mul_le_mul_of_nonneg_left (torus_exp_sum l (show 0<t/2 by positivity)) hQ
+
+theorem decay_transpose (W : Matrix I I ℝ) {Q t : ℝ} (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) :
+    ∀ i j,|Wᵀ i j| ≤ Q*Real.exp (-t*torusSteps i j) := fun i j => by
+  rw [transpose_apply,torusSteps_symm]; exact hW j i
+
+/-- The face weight `e^{tR}e^{-td(l)/2}`. -/
+def rhoF (t : ℝ) (R : ℕ) (l : I) : ℝ := Real.exp (t*R)*Real.exp (-(t/2)*depthR l)
+
+theorem one_le_rhoF {t : ℝ} (ht : 0<t) {R : ℕ} {l : I} (h : depthR l ≤ R) : 1 ≤ rhoF t R l := by
+  unfold rhoF
+  rw [← Real.exp_add]; apply Real.one_le_exp
+  have : (0:ℝ) ≤ depthR l := by unfold depthR; positivity
+  nlinarith
+
+/-- **Rows near a face** of a commutator with a constant midpoint kernel of range `R`. -/
+theorem shallow_row (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f)
+    {F1 : ℝ} (hF : ∀ v : I,∑ u : I,(abs (f ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2))) ≤ F1)
+    (hF' : ∀ v : I,∑ u : I,(abs (f ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2))) ≤ F1) (x z : I → ℝ) :
+    ∑ l,∑ l',(if depthR l ≤ R then
+        (abs (x l))*(abs ((W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W) l l'))*(abs (z l')) else 0) ≤
+      F1*(Q*(2*(1+1/(t/2)))^3)*(∑ l,rhoF t R l*x l^2+∑ l,rhoF t R l*z l^2) := by
+  set S := Q*(2*(1+1/(t/2)))^3
+  have hS : 0 ≤ S := by positivity
+  have hF0 : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (hF (Classical.arbitrary I))
+  have hWt := decay_transpose W hW
+  have hrF : ∀ l : I,0 ≤ rhoF t R l := fun l => by unfold rhoF; positivity
+  set A1 : I → I → ℝ := fun l l' => ∑ u,(abs (W l u))*(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))
+  set B1 : I → I → ℝ := fun l l' => ∑ u,(abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)))*(abs (W u l'))
+  set A : I → I → ℝ := fun l l' => if depthR l ≤ R then A1 l l'+B1 l l' else 0
+  have hA1 : ∀ l l',0 ≤ A1 l l' := fun l l' => sum_nonneg fun u _ => by positivity
+  have hB1 : ∀ l l',0 ≤ B1 l l' := fun l l' => sum_nonneg fun u _ => by positivity
+  have hA0 : ∀ l l',0 ≤ A l l' := fun l l' => by
+    simp only [A]; split_ifs
+    · exact add_nonneg (hA1 l l') (hB1 l l')
+    · exact le_refl _
+  have hK : ∀ l l',(abs ((W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W) l l')) ≤ A1 l l'+B1 l l' := by
+    intro l l'
+    simp only [sub_apply,Matrix.mul_apply,midK,one_mul,A1,B1]
+    refine (abs_sub _ _).trans (add_le_add ((abs_sum_le_sum_abs _ _).trans (le_of_eq ?_))
+      ((abs_sum_le_sum_abs _ _).trans (le_of_eq ?_)))
+    · exact sum_congr rfl fun u _ => abs_mul _ _
+    · exact sum_congr rfl fun u _ => abs_mul _ _
+  -- row bound
+  have A1row : ∀ l,∑ l',A1 l l' ≤ S*F1 := by
+    intro l; simp only [A1]; rw [sum_comm]
+    have : ∀ u : I,∑ l' : I,(abs (W l u))*(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2))) ≤ (abs (W l u))*F1 := by
+      intro u; rw [← mul_sum]; exact mul_le_mul_of_nonneg_left (hF u) (abs_nonneg _)
+    refine (sum_le_sum fun u _ => this u).trans ?_
+    rw [← sum_mul]; exact mul_le_mul_of_nonneg_right (row_exp_sum W hQ ht hW l) hF0
+  have B1row : ∀ l,∑ l',B1 l l' ≤ F1*S := by
+    intro l; simp only [B1]; rw [sum_comm]
+    have : ∀ u : I,∑ l' : I,(abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)))*(abs (W u l')) ≤
+        (abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2)))*S := by
+      intro u; rw [← mul_sum]; exact mul_le_mul_of_nonneg_left (row_exp_sum W hQ ht hW u) (abs_nonneg _)
+    refine (sum_le_sum fun u _ => this u).trans ?_
+    rw [← sum_mul]; exact mul_le_mul_of_nonneg_right (hF l) hS
+  have Arow : ∀ l,∑ l',A l l' ≤ 2*(F1*S)*rhoF t R l := by
+    intro l
+    simp only [A]
+    split_ifs with h
+    · rw [sum_add_distrib]
+      have := one_le_rhoF ht h
+      have h1 := A1row l; have h2 := B1row l
+      have : 0 ≤ F1*S := mul_nonneg hF0 hS
+      nlinarith
+    · simp only [sum_const_zero]; have := hrF l; positivity
+  -- column bound
+  have A1col : ∀ l',∑ l,(if depthR l ≤ R then A1 l l' else 0) ≤ F1*(S*rhoF t R l') := by
+    intro l'
+    have e : ∑ l,(if depthR l ≤ R then A1 l l' else 0)=
+        ∑ u,(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))*∑ l,(if depthR l ≤ R then (abs (Wᵀ u l)) else 0) := by
+      simp only [A1,transpose_apply,mul_sum]
+      rw [sum_comm]
+      refine sum_congr rfl fun l _ => ?_
+      split_ifs
+      · exact sum_congr rfl fun u _ => by ring
+      · simp
+    rw [e]
+    have pt : ∀ u : I,(abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))*∑ l,(if depthR l ≤ R then (abs (Wᵀ u l)) else 0) ≤
+        (abs (f ((u.1:ℕ)-(l'.1:ℕ):ℤ) (u.2-l'.2)))*(S*(Real.exp (t/2*R)*Real.exp (-(t/2)*depthR u))) :=
+      fun u => mul_le_mul_of_nonneg_left (face_exp_sum Wᵀ hQ ht hWt R u) (abs_nonneg _)
+    refine (sum_le_sum fun u _ => pt u).trans ?_
+    refine prof_gen (R:=R) l' _ _ (fun u => abs_nonneg _) (fun u hu => by rw [hf _ _ hu,abs_zero]) (hF' l')
+      (mul_nonneg hS (hrF l')) (fun u hu => ?_)
+    refine mul_le_mul_of_nonneg_left ?_ hS
+    have hd := depth_shift l' u hu
+    unfold rhoF
+    rw [← Real.exp_add,← Real.exp_add]; apply Real.exp_le_exp.mpr; nlinarith
+  have B1col : ∀ l',∑ l,(if depthR l ≤ R then B1 l l' else 0) ≤ F1*(S*rhoF t R l') := by
+    intro l'
+    have inner : ∀ u : I,∑ l : I,(if depthR l ≤ (R:ℝ) then (abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2))) else (0:ℝ)) ≤
+        if depthR u ≤ 2*(R:ℝ) then F1 else 0 := by
+      intro u
+      split_ifs with hu
+      · refine (sum_le_sum fun l _ => ?_).trans (hF' u)
+        split_ifs
+        · exact le_refl _
+        · exact abs_nonneg _
+      · refine le_of_eq (sum_eq_zero fun l _ => ?_)
+        split_ifs with hl
+        · by_cases hr : (|((l.1:ℕ):ℤ)-((u.1:ℕ):ℤ)|) ≤ R
+          · exfalso
+            have := depth_shift (R:=R) u l hr
+            push_neg at hu; linarith
+          · rw [hf _ _ (not_le.mp hr),abs_zero]
+        · rfl
+    have e : ∑ l,(if depthR l ≤ R then B1 l l' else 0)=
+        ∑ u : I,(abs (W u l'))*∑ l : I,(if depthR l ≤ (R:ℝ) then (abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2))) else (0:ℝ)) := by
+      simp only [B1,mul_sum]
+      rw [sum_comm]
+      refine sum_congr rfl fun l _ => ?_
+      split_ifs
+      · exact sum_congr rfl fun u _ => by ring
+      · simp
+    rw [e]
+    have pt : ∀ u : I,(abs (W u l'))*∑ l : I,(if depthR l ≤ (R:ℝ) then (abs (f ((l.1:ℕ)-(u.1:ℕ):ℤ) (l.2-u.2))) else (0:ℝ)) ≤
+        F1*(if depthR u ≤ 2*(R:ℝ) then (abs (Wᵀ l' u)) else 0) := by
+      intro u
+      refine (mul_le_mul_of_nonneg_left (inner u) (abs_nonneg _)).trans (le_of_eq ?_)
+      rw [transpose_apply]; split_ifs <;> ring
+    refine (sum_le_sum fun u _ => pt u).trans ?_
+    rw [← mul_sum]
+    refine mul_le_mul_of_nonneg_left ?_ hF0
+    refine (face_exp_sum Wᵀ hQ ht hWt (2*(R:ℝ)) l').trans (le_of_eq ?_)
+    unfold rhoF; rw [show t/2*(2*(R:ℝ))=t*R by ring]
+  have Acol : ∀ l',∑ l,A l l' ≤ 2*(F1*S)*rhoF t R l' := by
+    intro l'
+    have e : ∑ l,A l l'=∑ l,(if depthR l ≤ R then A1 l l' else 0)+∑ l,(if depthR l ≤ R then B1 l l' else 0) := by
+      rw [← sum_add_distrib]; refine sum_congr rfl fun l _ => ?_
+      simp only [A]; split_ifs <;> ring
+    rw [e]
+    have := A1col l'; have := B1col l'
+    nlinarith
+  have pt : ∀ l l',(if depthR l ≤ R then
+      (abs (x l))*(abs ((W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W) l l'))*(abs (z l')) else 0) ≤
+      A l l'*(abs (x l))*(abs (z l')) := by
+    intro l l'
+    simp only [A]
+    split_ifs
+    · have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hK l l') (abs_nonneg (x l))) (abs_nonneg (z l'))
+      nlinarith [this]
+    · simp
+  refine (sum_le_sum fun l _ => sum_le_sum fun l' _ => pt l l').trans ?_
+  refine (wschur_le A hA0 _ _ Arow Acol x z).trans (le_of_eq ?_)
+  simp only [mul_add,mul_sum]
+  congr 1 <;> refine sum_congr rfl fun l _ => by ring
+
+/-- The reflected profile. -/
+def reflP (f : ℤ → Face M → ℝ) : ℤ → Face M → ℝ := fun d y => f (-d) (-y)
+
+theorem midK_transpose_gen (c : ℝ → ℝ) (f : ℤ → Face M → ℝ) : (midK n c f)ᵀ=midK n c (reflP f) := by
+  ext l l'
+  simp only [transpose_apply,midK,reflP]
+  rw [add_comm (((l'.1:ℕ):ℝ))]
+  congr 2 <;> [push_cast; abel] <;> ring
+
+theorem reflP_range {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) : NRange R (reflP f) := by
+  intro d y h; simp only [reflP]; exact hf _ _ (by rwa [abs_neg])
+
+/-- **Columns near a face**, by transposition. -/
+theorem shallow_col (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f)
+    {F1 : ℝ} (hF : ∀ v : I,∑ u : I,(abs (f ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2))) ≤ F1)
+    (hF' : ∀ v : I,∑ u : I,(abs (f ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2))) ≤ F1) (x z : I → ℝ) :
+    ∑ l,∑ l',(if depthR l' ≤ R then
+        (abs (x l))*(abs ((W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W) l l'))*(abs (z l')) else 0) ≤
+      F1*(Q*(2*(1+1/(t/2)))^3)*(∑ l,rhoF t R l*z l^2+∑ l,rhoF t R l*x l^2) := by
+  have hG : ∀ v : I,∑ u : I,(abs (reflP f ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2))) ≤ F1 := by
+    intro v; simp only [reflP,neg_sub]; exact hF' v
+  have hG' : ∀ v : I,∑ u : I,(abs (reflP f ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2))) ≤ F1 := by
+    intro v; simp only [reflP,neg_sub]; exact hF v
+  have h := shallow_row Wᵀ hQ ht (decay_transpose W hW) (reflP_range hf) hG hG' z x
+  refine le_of_eq_of_le ?_ h
+  rw [sum_comm]
+  refine sum_congr rfl fun l' _ => sum_congr rfl fun l _ => ?_
+  split_ifs
+  · have e : (W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W) l l'=
+        -(Wᵀ*midK n (fun _ => 1) (reflP f)-midK n (fun _ => 1) (reflP f)*Wᵀ) l' l := by
+      rw [← midK_transpose_gen]
+      simp only [← transpose_mul,sub_apply,transpose_apply]; ring
+    rw [e,abs_neg]; ring
+  · rfl
+
+/-- **The commutator of a periodic exponentially local kernel with a midpoint kernel**
+(directional.tex, le:dir-transport, precision (P2)): in quadratic form it is `O(1/n)` with the
+weight `ρ_R`, plus face terms with the exponential face weight `ρ_F`. -/
+theorem per_mid_comm_form (w : I → ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|perK w i j| ≤ Q*Real.exp (-t*torusSteps i j)) {c : ℝ → ℝ} {L c0 : ℝ} (hL : 0 ≤ L)
+    (hc : ∀ x y,|c x-c y| ≤ L*|x-y|) (hc0 : ∀ x,|c x| ≤ c0) {R : ℕ} (hR : 2*R<n+1)
+    {f : ℤ → Face M → ℝ} (hf : NRange R f) {F1 : ℝ}
+    (hF : ∀ v : I,∑ u : I,(abs (f ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2))) ≤ F1)
+    (hF' : ∀ v : I,∑ u : I,(abs (f ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2))) ≤ F1) (x z : I → ℝ) :
+    |∑ l,∑ l',x l*(perK w*midK n c f-midK n c f*perK w) l l'*z l'| ≤
+      L/(2*n)*(F1*(Q*(2*(1+1/(t/2)))^3))*(∑ l,rhoR t R l*x l^2+∑ l,rhoR t R l*z l^2)+
+      c0*(F1*(Q*(2*(1+1/(t/2)))^3))*(2*(∑ l,rhoF t R l*x l^2+∑ l,rhoF t R l*z l^2)) := by
+  set W := perK w
+  set K1 := W*midK n (fun _ => 1) f-midK n (fun _ => 1) f*W
+  set μ : I → I → ℝ := fun l l' => (((l.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n)
+  have hc0' : 0 ≤ c0 := (abs_nonneg _).trans (hc0 0)
+  have split : ∑ l,∑ l',x l*(W*midK n c f-midK n c f*W) l l'*z l'=
+      ∑ l,∑ l',x l*((W*midK n c f-midK n c f*W) l l'-c (μ l l')*K1 l l')*z l'+
+      ∑ l,∑ l',x l*(c (μ l l')*K1 l l')*z l' := by
+    rw [← sum_add_distrib]; refine sum_congr rfl fun l _ => ?_
+    rw [← sum_add_distrib]; refine sum_congr rfl fun l' _ => by ring
+  rw [split]
+  refine (abs_add_le _ _).trans (add_le_add (freeze_form W hQ ht hW hL hc hf hF hF' x z) ?_)
+  have pt : ∀ l l',|x l*(c (μ l l')*K1 l l')*z l'| ≤
+      c0*((if depthR l ≤ R then (abs (x l))*(abs (K1 l l'))*(abs (z l')) else 0)+
+        (if depthR l' ≤ R then (abs (x l))*(abs (K1 l l'))*(abs (z l')) else 0)) := by
+    intro l l'
+    have e : |x l*(c (μ l l')*K1 l l')*z l'|=(abs (c (μ l l')))*((abs (x l))*(abs (K1 l l'))*(abs (z l'))) := by
+      simp only [abs_mul]; ring
+    rw [e]
+    have h0 : 0 ≤ (abs (x l))*(abs (K1 l l'))*(abs (z l')) := by positivity
+    by_cases hl : depthR l ≤ R
+    · rw [if_pos hl]
+      have : 0 ≤ (if depthR l' ≤ R then (abs (x l))*(abs (K1 l l'))*(abs (z l')) else 0) := by
+        split_ifs <;> [exact h0; exact le_refl _]
+      nlinarith [mul_le_mul_of_nonneg_right (hc0 (μ l l')) h0]
+    · by_cases hl' : depthR l' ≤ R
+      · rw [if_neg hl,if_pos hl']
+        nlinarith [mul_le_mul_of_nonneg_right (hc0 (μ l l')) h0]
+      · have deep : ∀ v : I,¬depthR v ≤ R → R ≤ v.1.val ∧ v.1.val+R ≤ n := by
+          intro v hv
+          unfold depthR at hv
+          have hv2 : (R:ℝ) < ((min v.1.val (n-v.1.val):ℕ):ℝ) := lt_of_not_ge hv
+          have hv' : R < min v.1.val (n-v.1.val) := by exact_mod_cast hv2
+          have := v.1.isLt
+          constructor <;> [exact (lt_min_iff.mp hv').1.le; omega]
+        have hK : K1 l l'=0 := per_mid_comm_deep hf hR w l l' (deep l hl) (deep l' hl')
+        rw [hK,abs_zero,mul_zero,zero_mul,mul_zero]
+        rw [if_neg hl,if_neg hl']; simp
+  refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun l _ => abs_sum_le_sum_abs _ _).trans ?_)
+  refine (sum_le_sum fun l _ => sum_le_sum fun l' _ => pt l l').trans ?_
+  have h1 := shallow_row W hQ ht hW hf hF hF' x z
+  have h2 := shallow_col W hQ ht hW hf hF hF' x z
+  have e : ∑ l,∑ l',c0*((if depthR l ≤ R then (abs (x l))*(abs (K1 l l'))*(abs (z l')) else 0)+
+        (if depthR l' ≤ R then (abs (x l))*(abs (K1 l l'))*(abs (z l')) else 0))=
+      c0*(∑ l,∑ l',(if depthR l ≤ R then (abs (x l))*(abs (K1 l l'))*(abs (z l')) else 0)+
+        ∑ l,∑ l',(if depthR l' ≤ R then (abs (x l))*(abs (K1 l l'))*(abs (z l')) else 0)) := by
+    rw [← sum_add_distrib,mul_sum]; refine sum_congr rfl fun l _ => ?_
+    rw [← sum_add_distrib,mul_sum]
+  rw [e]
+  have := mul_le_mul_of_nonneg_left (add_le_add h1 h2) hc0'
+  refine this.trans (le_of_eq ?_)
+  ring
+
 end
 end SlabHeat3D
