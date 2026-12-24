@@ -12201,3 +12201,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.root_posMul
 #print axioms SlabHeat3D.line_freeze
 #print axioms SlabHeat3D.kerM_freeze
+#print axioms SlabHeat3D.EulerSum.line_far_w
+#print axioms SlabHeat3D.EulerSum.ker_far_w
+#print axioms SlabHeat3D.EulerSum.retW_far_alg
+#print axioms SlabHeat3D.EulerSum.weight_far
+#print axioms SlabHeat3D.EulerSum.weight_cut
+#print axioms SlabHeat3D.EulerSum.retW_far
