@@ -12406,3 +12406,16 @@ import SlabHeat3D
 #print axioms SlabHeat3D.real_collision_nonneg
 #print axioms SlabHeat3D.resolvent_inner_coercive
 #print axioms SlabHeat3D.resolvent_norm_le
+#print axioms SlabHeat3D.EulerSum.fourier_lip
+#print axioms SlabHeat3D.EulerSum.stepWave_chlip
+#print axioms SlabHeat3D.EulerSum.frep_chlip
+#print axioms SlabHeat3D.EulerSum.om_chlip
+#print axioms SlabHeat3D.EulerSum.chlip_holder
+#print axioms SlabHeat3D.EulerSum.holder_even
+#print axioms SlabHeat3D.EulerSum.holder_odd
+#print axioms SlabHeat3D.EulerSum.bound_even
+#print axioms SlabHeat3D.EulerSum.bound_odd
+#print axioms SlabHeat3D.EulerSum.om_neg
+#print axioms SlabHeat3D.EulerSum.om_cont
+#print axioms SlabHeat3D.EulerSum.sym_even
+#print axioms SlabHeat3D.EulerSum.sym_odd
