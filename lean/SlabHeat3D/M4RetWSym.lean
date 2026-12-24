@@ -25,12 +25,12 @@ open scoped Real ComplexConjugate
 variable {ν : ℝ} (p : 0<ν)
 
 /-- The complexified real weight. -/
-def cw (g : SlabWave → ℝ) : SlabWave → ℂ := fun x => (g x:ℂ)
+def rcw (g : SlabWave → ℝ) : SlabWave → ℂ := fun x => (g x:ℂ)
 
 /-- The three-weight convolution for the sign triple `σ`; `g i b` is the weight of leg `i` on the
 amplitude `e^{iσ_btΩ}/Ω²`. -/
 def hWS (ν : ℝ) (g : Fin 3 → Bool → SlabWave → ℝ) (σ : Bool × Bool × Bool) (t : ℝ) (k : SlabWave) : ℂ :=
-  hT ν σ.1 σ.2.1 σ.2.2 (cw (g 0 σ.1)) (cw (g 1 σ.2.1)) (cw (g 2 σ.2.2)) t k
+  hT ν σ.1 σ.2.1 σ.2.2 (rcw (g 0 σ.1)) (rcw (g 1 σ.2.1)) (rcw (g 2 σ.2.2)) t k
 
 /-- **The cut weighted symbol** `ρ^T_s=\frac38∑_σ∫_0^Th^σ_te^{-isΩt}dt`. -/
 def retSym (ν : ℝ) (g : Fin 3 → Bool → SlabWave → ℝ) (T : ℝ) (s : Bool) (k : SlabWave) : ℂ :=
@@ -38,30 +38,30 @@ def retSym (ν : ℝ) (g : Fin 3 → Bool → SlabWave → ℝ) (T : ℝ) (s : B
 
 /-- **The continuous representative of eq:dir-J**, `\mathcal J=∑_σL^σ`. -/
 def JS (ν : ℝ) (g : Fin 3 → Bool → SlabWave → ℝ) (k : SlabWave) : ℂ :=
-  ∑ σ : Bool × Bool × Bool,LT ν σ.1 σ.2.1 σ.2.2 (cw (g 0 σ.1)) (cw (g 1 σ.2.1)) (cw (g 2 σ.2.2)) k
+  ∑ σ : Bool × Bool × Bool,LT ν σ.1 σ.2.1 σ.2.2 (rcw (g 0 σ.1)) (rcw (g 1 σ.2.1)) (rcw (g 2 σ.2.2)) k
 
 /-- The standing assumptions on the weights: continuous, bounded, and the third leg dispersive. -/
 structure WtOK (ν : ℝ) (g : Fin 3 → Bool → SlabWave → ℝ) (G : ℝ) : Prop where
   nonneg : 0 ≤ G
   cont : ∀ i b,Continuous (g i b)
   bound : ∀ i b k,|g i b k| ≤ G
-  decay : ∀ b,LegDecay ν b (cw (g 2 b))
+  decay : ∀ b,LegDecay ν b (rcw (g 2 b))
 
-theorem cw_cont {g : SlabWave → ℝ} (c : Continuous g) : Continuous (cw g) := Complex.continuous_ofReal.comp c
+theorem rcw_cont {g : SlabWave → ℝ} (c : Continuous g) : Continuous (rcw g) := Complex.continuous_ofReal.comp c
 
-theorem cw_bound {g : SlabWave → ℝ} {G : ℝ} (b : ∀ k,|g k| ≤ G) : ∀ k,‖cw g k‖ ≤ G := cbd b
+theorem rcw_bound {g : SlabWave → ℝ} {G : ℝ} (b : ∀ k,|g k| ≤ G) : ∀ k,‖rcw g k‖ ≤ G := cbd b
 
 include p in
 theorem hWS_decay {g : Fin 3 → Bool → SlabWave → ℝ} {G : ℝ} (w : WtOK ν g G) (σ : Bool × Bool × Bool) :
     ∃ C : ℝ,0<C ∧ ∀ t : ℝ,0 ≤ t → ∀ k,‖hWS ν g σ t k‖ ≤ C*(1+t)^(-(7:ℝ)/6) :=
-  hT_decay p (cw_cont (w.cont 0 σ.1)) (cw_cont (w.cont 1 σ.2.1)) w.nonneg w.nonneg
-    (cw_bound (w.bound 0 σ.1)) (cw_bound (w.bound 1 σ.2.1)) (w.decay σ.2.2)
+  hT_decay p (rcw_cont (w.cont 0 σ.1)) (rcw_cont (w.cont 1 σ.2.1)) w.nonneg w.nonneg
+    (rcw_bound (w.bound 0 σ.1)) (rcw_bound (w.bound 1 σ.2.1)) (w.decay σ.2.2)
 
 include p in
 theorem hWS_cont {g : Fin 3 → Bool → SlabWave → ℝ} {G : ℝ} (w : WtOK ν g G) (σ : Bool × Bool × Bool) :
     Continuous fun x : ℝ × SlabWave => hWS ν g σ x.1 x.2 :=
-  hT_cont p (cw_cont (w.cont 0 σ.1)) (cw_cont (w.cont 1 σ.2.1)) (cw_cont (w.cont 2 σ.2.2)) w.nonneg w.nonneg
-    w.nonneg (cw_bound (w.bound 0 σ.1)) (cw_bound (w.bound 1 σ.2.1)) (cw_bound (w.bound 2 σ.2.2))
+  hT_cont p (rcw_cont (w.cont 0 σ.1)) (rcw_cont (w.cont 1 σ.2.1)) (rcw_cont (w.cont 2 σ.2.2)) w.nonneg w.nonneg
+    w.nonneg (rcw_bound (w.bound 0 σ.1)) (rcw_bound (w.bound 1 σ.2.1)) (rcw_bound (w.bound 2 σ.2.2))
 
 theorem lineRate_false (w t : ℝ) : Complex.exp (lineRate w false*t)=Complex.exp ((t*w:ℝ)*Complex.I) := by
   unfold lineRate; congr 1; simp [waveSign]; ring
@@ -75,7 +75,7 @@ theorem retSym_tail {g : Fin 3 → Bool → SlabWave → ℝ} {G : ℝ} (w : WtO
   refine ⟨(3/8)*∑ σ,C σ*6,mul_nonneg (by norm_num) (sum_nonneg fun σ _ => by linarith [hC σ]),fun T hT k => ?_⟩
   have key : ∀ σ : Bool × Bool × Bool,
       |((∫ t in (0)..T,hWS ν g σ t k*Complex.exp (lineRate (om ν k) false*t))).re-
-        (∫ t in Ioi (0:ℝ),oscT ν σ.1 σ.2.1 σ.2.2 (cw (g 0 σ.1)) (cw (g 1 σ.2.1)) (cw (g 2 σ.2.2)) t k).re| ≤
+        (∫ t in Ioi (0:ℝ),oscT ν σ.1 σ.2.1 σ.2.2 (rcw (g 0 σ.1)) (rcw (g 1 σ.2.1)) (rcw (g 2 σ.2.2)) t k).re| ≤
         C σ*(6*(1+T)^(-(1:ℝ)/6)) := by
     intro σ
     set W : ℝ → ℂ := fun t => hWS ν g σ t k*Complex.exp (lineRate (om ν k) false*t)
@@ -86,7 +86,7 @@ theorem retSym_tail {g : Fin 3 → Bool → SlabWave → ℝ} {G : ℝ} (w : WtO
         have hu : ‖Complex.exp (lineRate (om ν k) false*t)‖=1 := by
           rw [lineRate_false,Complex.norm_exp_ofReal_mul_I]
         simp only [W,norm_mul,hu,mul_one]; exact hd σ t ht k)
-    have e1 : (∫ t in Ioi (0:ℝ),oscT ν σ.1 σ.2.1 σ.2.2 (cw (g 0 σ.1)) (cw (g 1 σ.2.1)) (cw (g 2 σ.2.2)) t k)=
+    have e1 : (∫ t in Ioi (0:ℝ),oscT ν σ.1 σ.2.1 σ.2.2 (rcw (g 0 σ.1)) (rcw (g 1 σ.2.1)) (rcw (g 2 σ.2.2)) t k)=
         ((∫ t in Ioi (0:ℝ),W t).re:ℂ) := by
       have h1 : (∫ t in Ioi (0:ℝ),W t).re=∫ t in Ioi (0:ℝ),(W t).re := (integral_re tl.1).symm
       rw [h1,← integral_complex_ofReal]
@@ -97,7 +97,7 @@ theorem retSym_tail {g : Fin 3 → Bool → SlabWave → ℝ} {G : ℝ} (w : WtO
     exact (Complex.abs_re_le_norm _).trans tl.2
   have e : (retSym ν g T false k).re-(JS ν g k).re=
       (3/8)*∑ σ : Bool × Bool × Bool,(((∫ t in (0)..T,hWS ν g σ t k*Complex.exp (lineRate (om ν k) false*t))).re-
-        (∫ t in Ioi (0:ℝ),oscT ν σ.1 σ.2.1 σ.2.2 (cw (g 0 σ.1)) (cw (g 1 σ.2.1)) (cw (g 2 σ.2.2)) t k).re) := by
+        (∫ t in Ioi (0:ℝ),oscT ν σ.1 σ.2.1 σ.2.2 (rcw (g 0 σ.1)) (rcw (g 1 σ.2.1)) (rcw (g 2 σ.2.2)) t k).re) := by
     have q : ∀ z : ℂ,((3/8:ℂ)*z).re=(3/8)*z.re := fun z => by
       rw [Complex.mul_re]; norm_num
     simp only [retSym,JS,LT,mul_sum,Complex.re_sum,q,← sum_sub_distrib,← mul_sub]
