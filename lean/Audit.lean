@@ -12223,3 +12223,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.retW_wdiff
 #print axioms SlabHeat3D.ret2_leg
 #print axioms SlabHeat3D.ret2_pair
+#print axioms SlabHeat3D.retSym_cont
+#print axioms SlabHeat3D.fibre_lift
+#print axioms SlabHeat3D.ret2_read
