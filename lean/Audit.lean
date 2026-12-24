@@ -12211,3 +12211,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.retW_eps
 #print axioms SlabHeat3D.retW_leg
 #print axioms SlabHeat3D.retW_int
+#print axioms SlabHeat3D.EulerSum.had3_far
+#print axioms SlabHeat3D.EulerSum.ker3_far_w
+#print axioms SlabHeat3D.EulerSum.retK_far_alg
+#print axioms SlabHeat3D.EulerSum.retW3_far
+#print axioms SlabHeat3D.retW3_diff
+#print axioms SlabHeat3D.retW3_eps
+#print axioms SlabHeat3D.retW3_leg
+#print axioms SlabHeat3D.retW3_int
