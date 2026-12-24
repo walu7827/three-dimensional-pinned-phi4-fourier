@@ -11888,3 +11888,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.slab_boundary
 #print axioms SlabHeat3D.faceMom_sq
 #print axioms SlabHeat3D.band_absorb
+#print axioms SlabHeat3D.per_real_polMat
+#print axioms SlabHeat3D.real_sym
