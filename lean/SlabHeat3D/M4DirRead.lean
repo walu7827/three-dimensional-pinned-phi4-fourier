@@ -1047,5 +1047,32 @@ theorem transport_decomp {ν : ℝ} {U E O : Matrix I I ℝ} (hU : Uᵀ=U) (hE :
   simp only [B] at d1
   linarith [d2,d3,d4]
 
+/-- The band norm of the energy coordinates is the layer sum of `dir_band_slab`. -/
+theorem band_wsum (U : Matrix I I ℝ) (y : J → ℝ) (D : ℕ) :
+    wsum (bandW D) (dmv U y)=∑ a ∈ (univ : Finset (Fin (n+1))).filter (fun a => endDepth a ≤ D),
+      (‖layerV (U *ᵥ fun i => y (Sum.inl i)) a‖^2+‖layerV (fun i => y (Sum.inr i)) a‖^2) := by
+  simp only [wsum,dmv_inl,dmv_inr,layerV,EuclideanSpace.norm_sq_eq,Real.norm_eq_abs,sq_abs]
+  rw [sum_filter,← sum_add_distrib]
+  rw [Fintype.sum_prod_type]
+  refine sum_congr rfl fun a _ => ?_
+  by_cases h : endDepth a ≤ D
+  · rw [if_pos h,← sum_add_distrib]
+    refine sum_congr rfl fun x _ => ?_
+    have hx : depthR (n:=n) (M:=M) (a,x) ≤ (D:ℝ) := by
+      simp only [depthR]; exact_mod_cast h
+    simp only [bandW,if_pos hx,one_mul,mulVec,dotProduct]
+  · rw [if_neg h]
+    have hx : ∀ x,¬ depthR (n:=n) (M:=M) (a,x) ≤ (D:ℝ) := by
+      intro x hx; apply h; simp only [depthR] at hx; exact_mod_cast hx
+    simp [bandW,hx]
+
+/-- **The face band is paid by the face momenta** (le:dir-boundary, first inequality, at the
+Hartree root): `\|E_D(Um,p)\|^2≤C_D\sum_{l\le2D+1}\|\Gamma B_1^ly\|^2`. -/
+theorem band_pay {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4) (y : J → ℝ) (D : ℕ) :
+    wsum (bandW D) (dmv (hartreeEnergyRoot n M hν zero_le_one hε hs) y) ≤
+      (2*(D+1))*(16*(2*ν^2+14)^(2*D)*(2*D+2))*
+        ∑ l ∈ range (2*D+2),faceMom (hartreeEnergyRoot n M hν zero_le_one hε hs) y l^2 := by
+  rw [band_wsum]; exact dir_band_slab hν hε hs y D
+
 end
 end SlabHeat3D

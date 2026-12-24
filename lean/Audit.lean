@@ -11809,3 +11809,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.legOp_eq_prodOp
 #print axioms SlabHeat3D.prodOp_comm_leg
 #print axioms SlabHeat3D.leg_lift
+#print axioms SlabHeat3D.band_wsum
+#print axioms SlabHeat3D.band_pay
