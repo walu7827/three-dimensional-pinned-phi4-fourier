@@ -1439,5 +1439,107 @@ theorem pert_face (H : Matrix J J ℝ) (U U1 U' : Matrix I I ℝ) {e L s δ : �
 
 end
 
+theorem gm_L {L c0 F1 : ℝ} {R : ℕ} {c : ℝ → ℝ} {f : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f) : 0 ≤ L := by
+  have := g.1 1 0; norm_num at this; linarith [abs_nonneg (c 1-c 0)]
+
+theorem gm_c0 {L c0 F1 : ℝ} {R : ℕ} {c : ℝ → ℝ} {f : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f) : 0 ≤ c0 :=
+  (abs_nonneg _).trans (g.2.1 0)
+
+theorem gm_mono {L c0 F1 L' c0' F1' : ℝ} {R : ℕ} {c : ℝ → ℝ} {f : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f)
+    (hL : L ≤ L') (hc : c0 ≤ c0') (hF : F1 ≤ F1') : GoodMid (n:=n) L' c0' R F1' c f :=
+  ⟨fun x y => (g.1 x y).trans (mul_le_mul_of_nonneg_right hL (abs_nonneg _)),fun x => (g.2.1 x).trans hc,g.2.2.1,
+    fun v => (g.2.2.2.1 v).trans hF,fun v => (g.2.2.2.2 v).trans hF⟩
+
+theorem gm_zero {L c0 F1 : ℝ} {R : ℕ} {c : ℝ → ℝ} {f : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f) :
+    GoodMid (n:=n) L c0 R F1 (fun _ => 0) f :=
+  ⟨fun x y => by simp only [sub_self,abs_zero]; exact mul_nonneg (gm_L g) (abs_nonneg _),
+    fun x => by simp only [abs_zero]; exact gm_c0 g,g.2.2.1,g.2.2.2.1,g.2.2.2.2⟩
+
+theorem gm_smul {L c0 F1 : ℝ} {R : ℕ} {c : ℝ → ℝ} {f : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f)
+    {a : ℝ} (ha : |a| ≤ 1) : GoodMid (n:=n) L c0 R F1 (fun x => a*c x) f := by
+  refine ⟨fun x y => ?_,fun x => ?_,g.2.2.1,g.2.2.2.1,g.2.2.2.2⟩
+  · show (abs (a*c x-a*c y)) ≤ _
+    rw [← mul_sub,abs_mul]
+    calc (abs a)*(abs (c x-c y)) ≤ 1*(abs (c x-c y)) := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
+      _ ≤ _ := by rw [one_mul]; exact g.1 x y
+  · show (abs (a*c x)) ≤ _
+    rw [abs_mul]
+    calc (abs a)*(abs (c x)) ≤ 1*(abs (c x)) := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
+      _ ≤ _ := by rw [one_mul]; exact g.2.1 x
+
+theorem gm_refl {L c0 F1 : ℝ} {R : ℕ} {c : ℝ → ℝ} {f : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f) :
+    GoodMid (n:=n) L c0 R F1 c (reflP f) := by
+  refine ⟨g.1,g.2.1,reflP_range g.2.2.1,fun v => ?_,fun v => ?_⟩
+  · have := g.2.2.2.2 v
+    simp only [reflP]
+    refine le_of_eq_of_le (sum_congr rfl fun u _ => ?_) this
+    congr 2 <;> [ring; abel]
+  · have := g.2.2.2.1 v
+    simp only [reflP]
+    refine le_of_eq_of_le (sum_congr rfl fun u _ => ?_) this
+    congr 2 <;> [ring; abel]
+
+theorem gm_add {L c0 F1 : ℝ} {R : ℕ} {c : ℝ → ℝ} {f f' : ℤ → Face M → ℝ} (g : GoodMid (n:=n) L c0 R F1 c f)
+    (g' : GoodMid (n:=n) L c0 R F1 c f') : GoodMid (n:=n) L c0 R (2*F1) c (fun d y => f d y+f' d y) := by
+  refine ⟨g.1,g.2.1,fun d y h => by show f d y+f' d y=0; rw [g.2.2.1 d y h,g'.2.2.1 d y h,add_zero],fun v => ?_,fun v => ?_⟩
+  · calc _ ≤ ∑ u : I,((abs (f ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2)))+(abs (f' ((v.1:ℕ)-(u.1:ℕ):ℤ) (v.2-u.2)))) :=
+          sum_le_sum fun u _ => abs_add_le _ _
+      _ ≤ F1+F1 := by rw [sum_add_distrib]; exact add_le_add (g.2.2.2.1 v) (g'.2.2.2.1 v)
+      _=_ := by ring
+  · calc _ ≤ ∑ u : I,((abs (f ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2)))+(abs (f' ((u.1:ℕ)-(v.1:ℕ):ℤ) (u.2-v.2)))) :=
+          sum_le_sum fun u _ => abs_add_le _ _
+      _ ≤ F1+F1 := by rw [sum_add_distrib]; exact add_le_add (g.2.2.2.2 v) (g'.2.2.2.2 v)
+      _=_ := by ring
+
+/-- The physical block matrix of midpoint kernels is a block matrix of midpoint kernels. -/
+theorem phys_midK (c c' : ℝ → ℝ) (f f' : ℤ → Face M → ℝ) :
+    physM (midK n c f) (midK n c' f')=fromBlocks (midK n (fun _ => 0) f) (midK n (fun x => (1/2)*c x) f)
+      (midK n (fun x => (1/2)*c x) (reflP f)) (midK n (fun x => (-(1/2))*c' x) (fun d y => f' d y+reflP f' d y)) := by
+  rw [physM,midK_transpose_gen,midK_transpose_gen]
+  congr 1
+  · ext l l'; simp [midK]
+  · ext l l'; simp [midK]; ring
+  · ext l l'; simp [midK,transpose_apply]; ring
+  · ext l l'; simp only [midK,neg_apply,smul_apply,add_apply,transpose_apply,smul_eq_mul,reflP]; ring
+
+/-- The bound of `transport_offdiag`. -/
+def offBd (t s Qi Qu L c0 F1 : ℝ) (R : ℕ) (y : J → ℝ) : ℝ :=
+  (1/2)*(2*(L/(2*n)*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoR t R) y)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoR t R) y)+
+        c0*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          (2*((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoF t R) y)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoF t R) y))))
+
+/-- **The off-diagonal half of the one-leg first-order matrix is removed by the correction**
+(le:dir-transport, "removed with precision (P2)"): `transport_offdiag` for the physical block matrix
+of the two midpoint kernels `E_{gc'}(\mathrm{ndiff}\,f)`. -/
+theorem offdiag_leg {ν : ℝ} (hν : 0<ν) {Qi Qu t s : ℝ} (hQi : 0 ≤ Qi) (hQu : 0 ≤ Qu) (ht : 0<t) (hts : t ≤ s)
+    (hi : ∀ i j : I,|(bareRoot ν n M)⁻¹ i j| ≤ Qi*Real.exp (-t*torusSteps i j))
+    (hu : ∀ i j : I,|bareRoot ν n M i j| ≤ Qu*Real.exp (-s*torusSteps i j))
+    {L c0 F1 : ℝ} {R : ℕ} (hR : 2*R<n+1) {cE cO : ℝ → ℝ} {fE fO : ℤ → Face M → ℝ}
+    (gE : GoodMid (n:=n) L c0 R F1 cE fE) (gO : GoodMid (n:=n) L c0 R F1 cO fO) (y : J → ℝ) :
+    let A := Dm (n:=n) (M:=M) ν*physM (midK n cE fE) (midK n cO fO)*Dm ν
+    let H : Matrix J J ℝ := (1/4:ℝ) • ((A*rotS-rotS*A)*Wm ν)
+    |bil ((perGen ν n M)ᵀ*H+H*perGen ν n M+ohalf A) y y| ≤ offBd t s Qi Qu L c0 (2*F1) R y := by
+  intro A H
+  have hF : 0 ≤ F1 := (sum_nonneg fun _ _ => abs_nonneg _).trans (gE.2.2.2.1 (Classical.arbitrary I))
+  have h2 : F1 ≤ 2*F1 := by linarith
+  have h12 : |(1/2:ℝ)| ≤ 1 := by rw [abs_of_pos (by norm_num)]; norm_num
+  have h22 : |(-(1/2):ℝ)| ≤ 1 := by rw [abs_neg,abs_of_pos (by norm_num)]; norm_num
+  have g11 := gm_mono (gm_zero gE) le_rfl le_rfl h2
+  have g12 := gm_mono (gm_smul gE h12) le_rfl le_rfl h2
+  have g21 := gm_mono (gm_smul (gm_refl gE) h12) le_rfl le_rfl h2
+  have g22 := gm_add (gm_smul gO h22) (gm_smul (gm_refl gO) h22)
+  have hA : A=Dm (n:=n) (M:=M) ν*fromBlocks (midK n (fun _ => 0) fE) (midK n (fun x => (1/2)*cE x) fE)
+      (midK n (fun x => (1/2)*cE x) (reflP fE)) (midK n (fun x => (-(1/2))*cO x) (fun d y => fO d y+reflP fO d y))*
+      Dm ν := by
+    simp only [A]; rw [phys_midK]
+  have := transport_offdiag hν hQi hQu ht hts hi hu (gm_L gE) (gm_c0 gE) hR g11 g12 g21 g22 y
+  simp only [H,hA,ohalf,bil,offBd] at this ⊢
+  exact this
+
 end
 end SlabHeat3D

@@ -11827,3 +11827,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.sumsq_face
 #print axioms SlabHeat3D.sumsq_opn
 #print axioms SlabHeat3D.pert_face
+#print axioms SlabHeat3D.gm_L
+#print axioms SlabHeat3D.gm_c0
+#print axioms SlabHeat3D.gm_mono
+#print axioms SlabHeat3D.gm_zero
+#print axioms SlabHeat3D.gm_smul
+#print axioms SlabHeat3D.gm_refl
+#print axioms SlabHeat3D.gm_add
+#print axioms SlabHeat3D.phys_midK
+#print axioms SlabHeat3D.offdiag_leg
