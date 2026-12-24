@@ -12094,3 +12094,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.faceWt_near
 #print axioms SlabHeat3D.trig_approx
 #print axioms SlabHeat3D.dT_cont
+#print axioms SlabHeat3D.polMat_transpose
+#print axioms SlabHeat3D.sym_form
+#print axioms SlabHeat3D.ret_ident
+#print axioms SlabHeat3D.polMat_bil_half
+#print axioms SlabHeat3D.polMat_tvec
+#print axioms SlabHeat3D.comm_term
+#print axioms SlabHeat3D.ret_q
+#print axioms SlabHeat3D.fric_leg
