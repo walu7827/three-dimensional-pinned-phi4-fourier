@@ -12362,3 +12362,15 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cFar_nonneg
 #print axioms SlabHeat3D.cCut_nonneg
 #print axioms SlabHeat3D.frozen_far
+#print axioms SlabHeat3D.int_vm
+#print axioms SlabHeat3D.pwR_le3
+#print axioms SlabHeat3D.pwR3_le
+#print axioms SlabHeat3D.kloc_mono
+#print axioms SlabHeat3D.ptK_kloc
+#print axioms SlabHeat3D.kloc_sum
+#print axioms SlabHeat3D.kloc_add
+#print axioms SlabHeat3D.kloc_sub
+#print axioms SlabHeat3D.pm_kloc
+#print axioms SlabHeat3D.evenK_kloc
+#print axioms SlabHeat3D.oddK_kloc
+#print axioms SlabHeat3D.trig_kernels_loc
