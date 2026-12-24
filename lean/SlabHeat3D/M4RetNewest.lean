@@ -331,4 +331,113 @@ theorem newest_gen_S (hn : 0<n) {U : Matrix (Site n M) (Site n M) ℝ} (hu : U�
 
 end slab
 
+section ker
+variable {I : Type} [Fintype I] [DecidableEq I]
+
+/-- The reading `a_{i'}^*Φa_i` of a matrix between two physical rows. -/
+def readAt (A : Matrix I I ℝ) (Φ : Matrix (SlabCoord I) (SlabCoord I) ℝ) (i' i : I) : ℝ :=
+  ∑ u,∑ u',energyPositionRow A i' u*Φ u u'*energyPositionRow A i u'
+
+theorem readAt_eq (A : Matrix I I ℝ) (Φ : Matrix (SlabCoord I) (SlabCoord I) ℝ) (i' i : I) :
+    readAt A Φ i' i=energyPositionRow A i' ⬝ᵥ (Φ *ᵥ energyPositionRow A i) := by
+  simp only [readAt,dotProduct,mulVec,mul_sum,mul_assoc]
+
+theorem cube_abs_sum (v : I → ℝ) {D F : ℝ} (hd : 0 ≤ D) (h : ∀ i,|v i| ≤ D) (u : ∑ i,v i^2 ≤ F) :
+    ∑ i,|v i^3| ≤ D*F := by
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left u hd)
+  rw [mul_sum]
+  refine sum_le_sum fun i _ => ?_
+  rw [pow_succ,abs_mul,abs_of_nonneg (sq_nonneg _),mul_comm]
+  exact mul_le_mul_of_nonneg_right (h i) (sq_nonneg _)
+
+/-- **The kernel norm from the readings** (the proof of `kernel_norm197` for any `Φ`): if
+`|a_{i'}^*Φa_i|≤D` and the squares of the readings have row and column sums `≤F`, then
+`‖newKer(A,Φ)‖≤DF`. -/
+theorem newKer_norm_le (A : Matrix I I ℝ) (Φ : Matrix (SlabCoord I) (SlabCoord I) ℝ) {D F : ℝ} (hd : 0 ≤ D) (hF : 0 ≤ F)
+    (hD : ∀ i' i,|readAt A Φ i' i| ≤ D) (hr : ∀ i',∑ i,readAt A Φ i' i^2 ≤ F)
+    (hc : ∀ i,∑ i',readAt A Φ i' i^2 ≤ F) :
+    ‖(Matrix.of fun x y => newKer A Φ x y : Matrix (SlabCoord I) (SlabCoord I) ℝ)‖ ≤ D*F := by
+  have ent : ∀ x y,newKer A Φ x y=Sum.elim (fun _ => 0) (fun i' => Sum.elim (fun _ => 0)
+      (fun i => readAt A Φ i' i^3) y) x := fun x y => rfl
+  refine op192 (mul_nonneg hd hF) ?_
+  refine absolute_rows_operator _ (mul_nonneg hd hF) (fun x => ?_) (fun y => ?_)
+  · rcases x with x | i'
+    · simp [ent]; positivity
+    · simp only [of_apply,ent,Sum.elim_inr,Fintype.sum_sum_type,Sum.elim_inl,abs_zero,sum_const_zero,zero_add]
+      exact cube_abs_sum _ hd (fun i => hD i' i) (hr i')
+  · rcases y with y | i
+    · simp [ent]; positivity
+    · simp only [of_apply,ent,Sum.elim_inr,Fintype.sum_sum_type,Sum.elim_inl,abs_zero,sum_const_zero,zero_add]
+      exact cube_abs_sum (fun i' => readAt A Φ i' i) hd (fun i' => hD i' i) (hc i)
+
+end ker
+
+section mixed
+open EulerSum
+variable {n M : ℕ} [NeZero M]
+
+/-- The `ℓ¹` size of a vector in the physical columns: position rows of `B^{-1}` and momentum units. -/
+def physL1 (B : Matrix (Site n M) (Site n M) ℝ) (w : SlabCoord (Site n M) → ℝ) : ℝ :=
+  ∑ l,|(B *ᵥ fun u => w (Sum.inl u)) l|+∑ l,|w (Sum.inr l)|
+
+/-- **Expansion in the physical columns**: `w=∑_l(Bw_q)_la_l+∑_lw_{p,l}e_l`. -/
+theorem phys_expand (B : Matrix (Site n M) (Site n M) ℝ) (hB : Bᵀ=B) (hinv : B*B⁻¹=1) (w : SlabCoord (Site n M) → ℝ) :
+    w=∑ l,(B *ᵥ fun u => w (Sum.inl u)) l • lagRow44 B false l+∑ l,w (Sum.inr l) • lagRow44 B true l := by
+  funext x
+  simp only [Pi.add_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,lagRow44,siteReadingRow]
+  rcases x with v | v
+  · simp only [Bool.false_eq_true,if_false,if_true,chartEntry,mul_zero,sum_const_zero,add_zero]
+    simp only [mulVec,dotProduct,sum_mul]
+    rw [sum_comm]
+    have : ∀ u,∑ l,B l u*w (Sum.inl u)*B⁻¹ l v=w (Sum.inl u)*(B*B⁻¹) u v := fun u => by
+      rw [mul_apply,mul_sum]
+      refine sum_congr rfl fun l _ => ?_
+      have : B l u=B u l := by rw [← transpose_apply B u l,hB]
+      rw [this]; ring
+    simp_rw [this,hinv,one_apply]
+    simp
+  · simp only [Bool.false_eq_true,if_false,if_true,chartEntry,mul_zero,sum_const_zero,zero_add]
+    simp [mul_ite]
+
+variable {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
+
+/-- **One output `S` between physical columns keeps the integrable maximal entry** (le:gr-read,
+used in the proof of le:dir-return): `|a_{i'}^*SU(t)a_i|≤‖S^*a_{i'}‖_{ℓ¹,phys}·C_{mix}(1+t)^{-14/13}`,
+from co:mixed (`mixed_forward_bound`). -/
+theorem readS_decay {C t : ℝ} (hc : 0<C) (ht : 0≤t)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) t,positionMaximum (hartreeEnergyRoot n M hν zero_le_one hε hs)
+      (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    (S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (i' i : Site n M) :
+    |readAt (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹
+        (S*flowMat (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ t) i' i| ≤
+      physL1 (hartreeEnergyRoot n M hν zero_le_one hε hs)
+        (Sᵀ *ᵥ energyPositionRow (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ i')*(mixedCost44 ν C*markDecay t) := by
+  set U := hartreeEnergyRoot n M hν zero_le_one hε hs
+  set D := (energyDriftMatrix U)ᵀ
+  set w := Sᵀ *ᵥ energyPositionRow U⁻¹ i'
+  have hU : Uᵀ=U := energy_root_symm hν hε hs
+  have hinv : U*U⁻¹=1 :=
+    mul_nonsing_inv _ ((U).isUnit_iff_isUnit_det.mp (physical_energy_root_posDef hν zero_le_one hε hs).isUnit)
+  have e1 : readAt U⁻¹ (S*flowMat D t) i' i=w ⬝ᵥ oneCoefficientFlow U t (lagRow44 U false i) := by
+    have f : oneCoefficientFlow U t (lagRow44 U false i)=flowMat D t *ᵥ energyPositionRow U⁻¹ i := by
+      rw [lagRow44,position_site_row,flowMat_eq,← oneLeg_mulVec]; rfl
+    rw [f,readAt_eq,← mulVec_mulVec,dotProduct_mulVec]
+    simp only [w]
+    rw [mulVec_transpose]
+  rw [e1]
+  conv_lhs => rw [phys_expand U hU hinv w,add_dotProduct,sum_dotProduct,sum_dotProduct]
+  simp only [smul_dotProduct,smul_eq_mul]
+  have hb : ∀ c (l : Site n M),|lagRow44 U c l ⬝ᵥ oneCoefficientFlow U t (lagRow44 U false i)| ≤
+      mixedCost44 ν C*markDecay t := fun c l => mixed_forward_bound hν hε hs hc ht decay c false l i
+  have hK : 0 ≤ mixedCost44 ν C*markDecay t := (abs_nonneg _).trans (hb false i)
+  refine (abs_add_le _ _).trans ?_
+  unfold physL1
+  rw [add_mul,sum_mul,sum_mul]
+  refine add_le_add ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => ?_))
+    ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => ?_))
+  · rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hb false l) (abs_nonneg _)
+  · rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hb true l) (abs_nonneg _)
+
+end mixed
+
 end SlabHeat3D

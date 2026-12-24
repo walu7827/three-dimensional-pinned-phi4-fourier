@@ -12171,3 +12171,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.prodOp_update_norm
 #print axioms SlabHeat3D.tOp_near_S
 #print axioms SlabHeat3D.newest_gen_S
+#print axioms SlabHeat3D.newKer_norm_le
+#print axioms SlabHeat3D.phys_expand
+#print axioms SlabHeat3D.readS_decay
