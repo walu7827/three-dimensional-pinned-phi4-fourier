@@ -12189,3 +12189,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.wlk_holder
 #print axioms SlabHeat3D.EulerSum.triG_rate
 #print axioms SlabHeat3D.legTri_rate
+#print axioms SlabHeat3D.cut3_act
+#print axioms SlabHeat3D.cut3_diag
