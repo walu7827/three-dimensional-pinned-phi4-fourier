@@ -64,4 +64,23 @@ theorem prodOp_exp (S M : Matrix J J ℝ) (τ : ℝ) {j : ℕ} (W : Ten J j) :
     ext a; rw [exp_cSum]; rfl
   rw [e,← ContinuousLinearMap.comp_apply,prodOp_comp]
 
+/-- **The weights of the old legs come out**: `𝖳(K,SΦ)=∑_hS_{≠h}(K_hΦ^{⊗}_{≠h})`, the head kernel `K`
+staying on leg `h`. -/
+theorem tOp_weight {m : ℕ} (K S Φ : Matrix J J ℝ) (X : Ten J m) :
+    WithLp.toLp 2 (tOp K (S*Φ) X.ofLp)=∑ h,prodOp (update (fun _ => S) h 1) (prodOp (update (fun _ => Φ) h K) X) := by
+  have e : ∀ h : Fin m,prodOp (update (fun _ => S) h 1) (prodOp (update (fun _ => Φ) h K) X)=
+      prodOp (update (fun _ => S*Φ) h K) X := by
+    intro h
+    rw [← ContinuousLinearMap.comp_apply,prodOp_comp]
+    congr 2
+    funext r
+    by_cases hr : r=h
+    · subst hr; simp
+    · simp [update_of_ne hr]
+  simp_rw [e]
+  ext t
+  simp only [tOp]
+  rw [WithLp.ofLp_sum,Finset.sum_apply]
+  rfl
+
 end SlabHeat3D
