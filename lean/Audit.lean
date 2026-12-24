@@ -11940,3 +11940,14 @@ import SlabHeat3D
 #print axioms SlabHeat3D.clampF_bd
 #print axioms SlabHeat3D.clampF_lip
 #print axioms SlabHeat3D.clampF_deriv
+#print axioms SlabHeat3D.mid_mem
+#print axioms SlabHeat3D.pos_mem
+#print axioms SlabHeat3D.midK_congr
+#print axioms SlabHeat3D.posMul_congr
+#print axioms SlabHeat3D.posJ_congr
+#print axioms SlabHeat3D.gm_clampF
+#print axioms SlabHeat3D.gw_pt
+#print axioms SlabHeat3D.ptsum_mass
+#print axioms SlabHeat3D.midK_face
+#print axioms SlabHeat3D.perK_rows
+#print axioms SlabHeat3D.fric_rows
