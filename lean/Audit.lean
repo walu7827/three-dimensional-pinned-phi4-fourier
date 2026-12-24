@@ -12182,3 +12182,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.desc_rec_S
 #print axioms SlabHeat3D.posflow_local_gen
 #print axioms SlabHeat3D.desc_rec_all_S
+#print axioms SlabHeat3D.EulerSum.LT_test
+#print axioms SlabHeat3D.EulerSum.legDecay_fourier
