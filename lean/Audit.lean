@@ -12296,3 +12296,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.stX_apply
 #print axioms SlabHeat3D.stPQ_le
 #print axioms SlabHeat3D.ker_hb
+#print axioms SlabHeat3D.iint_form
+#print axioms SlabHeat3D.ret2_symF
+#print axioms SlabHeat3D.ret2_tenF
+#print axioms SlabHeat3D.ker_hb_leg
+#print axioms SlabHeat3D.ret2_fullF
