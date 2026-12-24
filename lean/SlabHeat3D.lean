@@ -659,3 +659,4 @@ import SlabHeat3D.M4DirDiag
 import SlabHeat3D.M4DirRead
 import SlabHeat3D.M4DirTensor
 import SlabHeat3D.M4DirLeg
+import SlabHeat3D.M4DirWaveKernel
