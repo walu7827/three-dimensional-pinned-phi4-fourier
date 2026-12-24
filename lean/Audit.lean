@@ -11796,3 +11796,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.opn_bil
 #print axioms SlabHeat3D.root_swap_eq
 #print axioms SlabHeat3D.root_swap_bound
+#print axioms SlabHeat3D.deriv_bil

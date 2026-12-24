@@ -793,5 +793,25 @@ theorem root_swap_bound (U U1 U' P : Matrix I I ℝ) {e L s : ℝ} (hs : 0<s) (h
 
 end
 
+theorem bil_dot {X : Type*} [Fintype X] (A : Matrix X X ℝ) (a b : X → ℝ) : bil A a b=a ⬝ᵥ (A *ᵥ b) := by
+  simp only [bil,dotProduct,mulVec,mul_sum]; exact sum_congr rfl fun x _ => sum_congr rfl fun y _ => by ring
+
+/-- **`n·D_B` of the realization in energy coordinates** (le:dir-transport, "differentiate the
+realization with `B_1`"): `n·2⟨B_1y,A_ay⟩` is the form of the first-order matrix with blocks
+`n[K,E]`, `n[K,O]` at `(Um,p)`, minus the friction terms. -/
+theorem deriv_bil {U E O : Matrix I I ℝ} (hU : Uᵀ=U) (hE : Eᵀ=E) (hO : Oᵀ=-O) (y : J → ℝ) :
+    (n:ℝ)*(2*(((energyDriftMatrix U)ᵀ *ᵥ y) ⬝ᵥ (realMat U E O *ᵥ y)))=
+      bil (fromBlocks 0 ((1/2:ℝ) • ((n:ℝ) • (U*U*E-E*(U*U)))) ((1/2:ℝ) • ((n:ℝ) • (U*U*E-E*(U*U)))ᵀ)
+          (-((1/2:ℝ) • ((n:ℝ) • (U*U*O-O*(U*U))+((n:ℝ) • (U*U*O-O*(U*U)))ᵀ)))) (dmv U y) (dmv U y)-
+        (n:ℝ)*(2*((fun i => y (Sum.inr i)) ⬝ᵥ (((1/2:ℝ) • (U*U*E+E*(U*U))) *ᵥ
+          (diagonal friction *ᵥ fun i => y (Sum.inr i))))+
+          2*((U *ᵥ fun i => y (Sum.inl i)) ⬝ᵥ (O *ᵥ (diagonal friction *ᵥ fun i => y (Sum.inr i))))) := by
+  rw [realMat_deriv hU hE hO,phys_form,bil_smul,bil_smul,bil_dot,bil_dot]
+  have e1 : (dmv U y ∘ Sum.inl)=U *ᵥ fun i => y (Sum.inl i) := by
+    funext l; simp [Function.comp,dmv_inl,mulVec,dotProduct]
+  have e2 : (dmv U y ∘ Sum.inr)=fun i => y (Sum.inr i) := by
+    funext l; simp [Function.comp,dmv_inr]
+  rw [e1,e2]; ring
+
 end
 end SlabHeat3D
