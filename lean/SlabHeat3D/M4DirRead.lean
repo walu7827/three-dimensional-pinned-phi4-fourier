@@ -181,5 +181,88 @@ theorem energy_sym (U P : Matrix I I ℝ) (c : ℝ → ℝ) :
       smul_add,smul_sub,smul_smul,Matrix.mul_assoc]
     module
 
+theorem bil_rot (A : Matrix J J ℝ) (y : J → ℝ) :
+    bil (rotS*A*rotS) y y=-bil A (fun b => ∑ c,(rotS : Matrix J J ℝ) b c*y c) (fun b => ∑ c,(rotS : Matrix J J ℝ) b c*y c) := by
+  unfold bil
+  rw [pair_right,pair_left]
+  have e : ∀ a,∑ c,(rotS : Matrix J J ℝ) c a*y c=-∑ c,(rotS : Matrix J J ℝ) a c*y c := by
+    intro a
+    rw [← neg_one_smul ℝ (∑ c,_),smul_sum]
+    refine sum_congr rfl fun c _ => ?_
+    have : (rotS : Matrix J J ℝ) c a=-(rotS : Matrix J J ℝ) a c := by
+      rcases a with a|a <;> rcases c with c|c <;> simp [rotS,Matrix.one_apply,eq_comm]
+    rw [this]; simp
+  simp only [e,neg_mul,sum_neg_distrib]
+
+/-- **A form bound passes to the polarization-diagonal half** when the bound is invariant under
+the polarization rotation `S` (as the face-weighted sums are, `wsum_rotR`). -/
+theorem diag_dev (A : Matrix J J ℝ) (Ψ : (J → ℝ) → ℝ) (hΨ : ∀ w,|bil A w w| ≤ Ψ w) (y : J → ℝ)
+    (hrot : Ψ (fun b => ∑ c,(rotS : Matrix J J ℝ) b c*y c)=Ψ y) :
+    |bil ((1/2:ℝ) • (A-rotS*A*rotS)) y y| ≤ Ψ y := by
+  rw [bil_smul,bil_sub,bil_rot]
+  have h1 := hΨ y
+  have h2 := hΨ (fun b => ∑ c,(rotS : Matrix J J ℝ) b c*y c)
+  rw [hrot] at h2
+  rw [abs_mul,abs_of_pos (by norm_num : (0:ℝ)<1/2)]
+  have := abs_add_le (bil A y y) (bil A (fun b => ∑ c,(rotS : Matrix J J ℝ) b c*y c) (fun b => ∑ c,(rotS : Matrix J J ℝ) b c*y c))
+  rw [sub_neg_eq_add]
+  linarith
+
+theorem bil_transpose {X : Type*} [Fintype X] (A : Matrix X X ℝ) (y z : X → ℝ) : bil Aᵀ y z=bil A z y := by
+  unfold bil; rw [sum_comm]
+  exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => by rw [transpose_apply]; ring
+
+/-- The symmetric product of the position factor with the periodized kernel. -/
+def symK (c : ℝ → ℝ) (f : ℤ → Face M → ℝ) : Matrix I I ℝ :=
+  (1/2:ℝ) • (posMul c*perK (wrapP f)+perK (wrapP f)*posMul c)
+
+/-- The periodized profile has row and column absolute sums `≤F_1`. -/
+def GoodWrap (F1 : ℝ) (f : ℤ → Face M → ℝ) : Prop :=
+  (∀ v : I,∑ u : I,(abs (wrapP f (v-u))) ≤ F1) ∧ (∀ v : I,∑ u : I,(abs (wrapP f (u-v))) ≤ F1)
+
+/-- **The physical first-order matrix against its symmetric-product form** (both the even and
+the odd profile): the form of the difference is at most
+`\frac32(\frac{LR}{2n}F_1\|v\|^2+c_0F_1\|v\|^2_{ρ_F})`. -/
+theorem phys_dev {L c0 F1 t : ℝ} {R : ℕ} (hL : 0 ≤ L) (hR : 2*R<n+1) (ht : 0<t)
+    {cE cO : ℝ → ℝ} {fE fO : ℤ → Face M → ℝ}
+    (gE : GoodMid (n:=n) L c0 R F1 cE fE) (gO : GoodMid (n:=n) L c0 R F1 cO fO)
+    (wE : GoodWrap (n:=n) F1 fE) (wO : GoodWrap (n:=n) F1 fO) (v : J → ℝ) :
+    let dE := midK n cE fE-symK (n:=n) cE fE
+    let dO := midK n cO fO-symK (n:=n) cO fO
+    |bil (fromBlocks 0 ((1/2:ℝ) • dE) ((1/2:ℝ) • dEᵀ) (-((1/2:ℝ) • (dO+dOᵀ)))) v v| ≤
+      (3/2)*(L*R/(2*n)*F1*wsum (fun _ => 1) v+c0*F1*wsum (rhoF t R) v) := by
+  intro dE dO
+  obtain ⟨hcE,hcE0,hfE,hFE,hFE'⟩ := gE
+  obtain ⟨hcO,hcO0,hfO,hFO,hFO'⟩ := gO
+  have bE := sym_mid_form hL hcE hcE0 hR hfE hFE hFE' wE.1 wE.2 ht (v ∘ Sum.inl) (v ∘ Sum.inr)
+  have bO := sym_mid_form hL hcO hcO0 hR hfO hFO hFO' wO.1 wO.2 ht (v ∘ Sum.inr) (v ∘ Sum.inr)
+  have e : bil (fromBlocks 0 ((1/2:ℝ) • dE) ((1/2:ℝ) • dEᵀ) (-((1/2:ℝ) • (dO+dOᵀ)))) v v=
+      bil dE (v ∘ Sum.inl) (v ∘ Sum.inr)-bil dO (v ∘ Sum.inr) (v ∘ Sum.inr) := by
+    have z : bil (0 : Matrix I I ℝ) (v ∘ Sum.inl) (v ∘ Sum.inl)=0 := by simp [bil]
+    rw [bil_fromBlocks,bil_smul,bil_smul,bil_transpose,show -((1/2:ℝ) • (dO+dOᵀ))=(-(1/2:ℝ)) • (dO+dOᵀ) by
+      rw [neg_smul],bil_smul,bil_add,bil_transpose,z]
+    ring
+  rw [e]
+  have b1 : |bil dE (v ∘ Sum.inl) (v ∘ Sum.inr)| ≤ L*R/(2*n)*F1*((1/2)*∑ l,(v ∘ Sum.inl) l^2+(1/2)*∑ l,(v ∘ Sum.inr) l^2)+
+      c0*F1*((1/2)*∑ l,rhoF t R l*(v ∘ Sum.inl) l^2+(1/2)*∑ l,rhoF t R l*(v ∘ Sum.inr) l^2) := by
+    simpa only [bil,dE,symK] using bE
+  have b2 : |bil dO (v ∘ Sum.inr) (v ∘ Sum.inr)| ≤ L*R/(2*n)*F1*((1/2)*∑ l,(v ∘ Sum.inr) l^2+(1/2)*∑ l,(v ∘ Sum.inr) l^2)+
+      c0*F1*((1/2)*∑ l,rhoF t R l*(v ∘ Sum.inr) l^2+(1/2)*∑ l,rhoF t R l*(v ∘ Sum.inr) l^2) := by
+    simpa only [bil,dO,symK] using bO
+  have ha : 0 ≤ L*R/(2*n)*F1 := by
+    have : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (hFE (Classical.arbitrary I)); positivity
+  have hb : 0 ≤ c0*F1 := by
+    have : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (hFE (Classical.arbitrary I))
+    have : 0 ≤ c0 := (abs_nonneg _).trans (hcE0 0); positivity
+  have s1 : 0 ≤ ∑ l,(v ∘ Sum.inl) l^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have s2 : 0 ≤ ∑ l,rhoF t R l*(v ∘ Sum.inl) l^2 := sum_nonneg fun l _ => by
+    have : 0 ≤ rhoF t R l := by unfold rhoF; positivity
+    positivity
+  have w1 : wsum (fun _ => 1) v=∑ l,(v ∘ Sum.inl) l^2+∑ l,(v ∘ Sum.inr) l^2 := by simp [wsum]
+  have w2 : wsum (rhoF t R) v=∑ l,rhoF t R l*(v ∘ Sum.inl) l^2+∑ l,rhoF t R l*(v ∘ Sum.inr) l^2 := by simp [wsum]
+  rw [w1,w2]
+  refine (abs_sub _ _).trans ?_
+  nlinarith [mul_nonneg ha s1,mul_nonneg hb s2]
+
 end
 end SlabHeat3D
