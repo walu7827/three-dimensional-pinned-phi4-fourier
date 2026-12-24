@@ -12388,3 +12388,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.primitive_parts
 #print axioms SlabHeat3D.primitive_trace_left
 #print axioms SlabHeat3D.primitive_trace_right
+#print axioms SlabHeat3D.real_collision_symm
+#print axioms SlabHeat3D.real_collision_nonneg
+#print axioms SlabHeat3D.resolvent_inner_coercive
+#print axioms SlabHeat3D.resolvent_norm_le
