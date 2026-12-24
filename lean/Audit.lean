@@ -12004,5 +12004,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.symA
 #print axioms SlabHeat3D.symAt
 #print axioms SlabHeat3D.symRD
-#print axioms SlabHeat3D.drift_split
+#print axioms SlabHeat3D.drift_corr_split
 #print axioms SlabHeat3D.sym_step
