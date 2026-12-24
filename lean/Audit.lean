@@ -11755,3 +11755,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.per_mid_comm_bound
 #print axioms SlabHeat3D.moment_bound
 #print axioms SlabHeat3D.wschur
+#print axioms SlabHeat3D.freeze_form
