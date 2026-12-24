@@ -11767,3 +11767,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.offX_form
 #print axioms SlabHeat3D.conjX
 #print axioms SlabHeat3D.offX_conj_form
+#print axioms SlabHeat3D.transport_offdiag

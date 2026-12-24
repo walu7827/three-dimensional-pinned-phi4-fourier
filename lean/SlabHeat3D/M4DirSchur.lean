@@ -935,5 +935,72 @@ theorem offX_conj_form {ν : ℝ} (hν : 0<ν) {Qi Qu t s : ℝ} (hQi : 0 ≤ Qi
   gcongr
   all_goals first | exact a1 | exact a2 | exact a3 | exact a4
 
+theorem wsum_rotL (ρ : I → ℝ) (y : I ⊕ I → ℝ) :
+    wsum ρ (fun a => ∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) c a*y c)=wsum ρ y := by
+  simp [wsum,rotS,Fintype.sum_sum_type,Matrix.one_apply,Matrix.neg_apply]
+  ring
+
+theorem wsum_rotR (ρ : I → ℝ) (y : I ⊕ I → ℝ) :
+    wsum ρ (fun b => ∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) b c*y c)=wsum ρ y := by
+  simp [wsum,rotS,Fintype.sum_sum_type,Matrix.one_apply,Matrix.neg_apply]
+  ring
+
+/-- **The homological correction removes the off-diagonal part** (directional.tex,
+le:dir-transport: "the remaining off-diagonal terms … are removed with precision (P2)"):
+for `F=DF_0D` with midpoint-kernel blocks and `H=¼(FS-SF)W`, the derivative of `⟨y,Hy⟩` along
+the bare periodic generator plus the polarization off-diagonal part `½(F+SFS)` of `F` is
+`-¼(X+SXS)`, at most half the bound of `offX_conj_form` on the diagonal. -/
+theorem transport_offdiag {ν : ℝ} (hν : 0<ν) {Qi Qu t s : ℝ} (hQi : 0 ≤ Qi) (hQu : 0 ≤ Qu) (ht : 0<t) (hts : t ≤ s)
+    (hi : ∀ i j : I,|(bareRoot ν n M)⁻¹ i j| ≤ Qi*Real.exp (-t*torusSteps i j))
+    (hu : ∀ i j : I,|bareRoot ν n M i j| ≤ Qu*Real.exp (-s*torusSteps i j))
+    {L c0 F1 : ℝ} (hL : 0 ≤ L) (hc0 : 0 ≤ c0) {R : ℕ} (hR : 2*R<n+1)
+    {c11 c12 c21 c22 : ℝ → ℝ} {f11 f12 f21 f22 : ℤ → Face M → ℝ}
+    (g11 : GoodMid (n:=n) L c0 R F1 c11 f11) (g12 : GoodMid (n:=n) L c0 R F1 c12 f12)
+    (g21 : GoodMid (n:=n) L c0 R F1 c21 f21) (g22 : GoodMid (n:=n) L c0 R F1 c22 f22) (y : I ⊕ I → ℝ) :
+    let F := Dm (n:=n) (M:=M) ν*fromBlocks (midK n c11 f11) (midK n c12 f12) (midK n c21 f21) (midK n c22 f22)*Dm ν
+    let H : Matrix (I ⊕ I) (I ⊕ I) ℝ := (1/4:ℝ) • ((F*rotS-rotS*F)*Wm ν)
+    |∑ a,∑ b,y a*((perGen ν n M)ᵀ*H+H*perGen ν n M+(1/2:ℝ) • (F+rotS*F*rotS) : Matrix (I ⊕ I) (I ⊕ I) ℝ) a b*y b| ≤
+      (1/2)*(2*(L/(2*n)*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoR t R) y)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoR t R) y)+
+        c0*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          (2*((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoF t R) y)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoF t R) y)))) := by
+  intro F H
+  set X : Matrix (I ⊕ I) (I ⊕ I) ℝ := Wim (n:=n) (M:=M) ν*(F*Wm ν-Wm ν*F)
+  have hper := per_offdiag (n:=n) (M:=M) hν F
+  have e : (perGen ν n M)ᵀ*H+H*perGen ν n M+(1/2:ℝ) • (F+rotS*F*rotS)=-((1/4:ℝ) • (X+rotS*X*rotS)) := by
+    rw [perGen_tr hν]
+    have : -perGen ν n M*H+H*perGen ν n M=-(perGen ν n M*H-H*perGen ν n M) := by noncomm_ring
+    rw [this]
+    change -(perGen ν n M*((1/4:ℝ) • ((F*rotS-rotS*F)*Wm ν))-((1/4:ℝ) • ((F*rotS-rotS*F)*Wm ν))*perGen ν n M)+_=_
+    rw [hper]; abel
+  rw [e]
+  set Bd := fun (ρa ρb : ℝ) => 2*(L/(2*n)*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*ρa)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*ρa)+
+        c0*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          (2*((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*ρb)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*ρb))) with hBd
+  have h1 := offX_conj_form hν hQi hQu ht hts hi hu hL hc0 hR g11 g12 g21 g22 y y
+  have h2 := offX_conj_form hν hQi hQu ht hts hi hu hL hc0 hR g11 g12 g21 g22
+    (fun a => ∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) c a*y c) (fun b => ∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) b c*y c)
+  rw [wsum_rotL,wsum_rotL,wsum_rotR,wsum_rotR] at h2
+  have q2 : ∑ a,∑ b,y a*(rotS*X*rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) a b*y b=
+      ∑ a,∑ b,(∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) c a*y c)*X a b*(∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) b c*y c) := by
+    rw [pair_right,pair_left]
+  have q : ∑ a,∑ b,y a*(-((1/4:ℝ) • (X+rotS*X*rotS)) : Matrix (I ⊕ I) (I ⊕ I) ℝ) a b*y b=
+      -(1/4)*(∑ a,∑ b,y a*X a b*y b+∑ a,∑ b,y a*(rotS*X*rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) a b*y b) := by
+    simp only [neg_apply,smul_apply,add_apply,smul_eq_mul,mul_sum,← sum_add_distrib]
+    refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => by ring
+  rw [q,q2,abs_mul,abs_neg,abs_of_pos (by norm_num : (0:ℝ)<1/4)]
+  have := abs_add_le (∑ a,∑ b,y a*X a b*y b)
+    (∑ a,∑ b,(∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) c a*y c)*X a b*(∑ c,(rotS : Matrix (I ⊕ I) (I ⊕ I) ℝ) b c*y c))
+  linarith
+
 end
 end SlabHeat3D
