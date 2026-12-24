@@ -1275,5 +1275,169 @@ theorem friction_terms {R : ℕ} {U P O : Matrix I I ℝ} (hP : NFar R P) (hO : 
   rw [abs_mul,abs_mul,abs_two]
   nlinarith [mul_nonneg hA s1,mul_nonneg hA s2]
 
+theorem sq_row {X : Type*} [Fintype X] (a b : X → ℝ) (ha : ∀ u,0 ≤ a u) :
+    (∑ u,a u*b u)^2 ≤ (∑ u,a u)*∑ u,a u*b u^2 := by
+  have h := sum_mul_sq_le_sq_mul_sq univ (fun u => Real.sqrt (a u)) (fun u => Real.sqrt (a u)*b u)
+  have e1 : ∀ u,Real.sqrt (a u)*(Real.sqrt (a u)*b u)=a u*b u := fun u => by
+    rw [← mul_assoc,Real.mul_self_sqrt (ha u)]
+  have e2 : ∀ u,Real.sqrt (a u)^2=a u := fun u => Real.sq_sqrt (ha u)
+  have e3 : ∀ u,(Real.sqrt (a u)*b u)^2=a u*b u^2 := fun u => by rw [mul_pow,e2]
+  simpa only [e1,e2,e3] using h
+
+/-- A face-localized kernel maps into the face-weighted norm:
+`\sum_l(Xv)_l^2≤(LC_s)^2\sum_ue^{-s\,\mathrm{depth}\,u}v_u^2`. -/
+theorem sumsq_face (X : Matrix I I ℝ) {L s : ℝ} (hs : 0<s) (hL : 0 ≤ L)
+    (hX : ∀ x y,|X x y| ≤ L*Real.exp (-s*faceDist x y)) (v : I → ℝ) :
+    ∑ l,(X *ᵥ v) l^2 ≤ (L*faceC s)^2*∑ u,Real.exp (-s*faceDepth u)*v u^2 := by
+  have hC : 0 ≤ L*faceC s := by unfold faceC; have := hs.le; positivity
+  have row : ∀ l,∑ u,(abs (X l u)) ≤ L*faceC s := fun l => by
+    calc _ ≤ ∑ u,L*Real.exp (-s*faceDist l u) := sum_le_sum fun u _ => hX l u
+      _=L*∑ u,Real.exp (-s*faceDist l u) := by rw [mul_sum]
+      _ ≤ L*(Real.exp (-s*faceDepth l)*faceC s) := mul_le_mul_of_nonneg_left (face_row hs l) hL
+      _ ≤ L*(1*faceC s) := by
+          have : Real.exp (-s*faceDepth l) ≤ 1 := Real.exp_le_one_iff.mpr (by
+            have : (0:ℝ) ≤ faceDepth l := Nat.cast_nonneg _
+            nlinarith)
+          have : 0 ≤ faceC s := by unfold faceC; have := hs.le; positivity
+          gcongr
+      _=_ := by ring
+  have col : ∀ u,∑ l,(abs (X l u)) ≤ L*faceC s*Real.exp (-s*faceDepth u) := fun u => by
+    calc _ ≤ ∑ l,L*Real.exp (-s*faceDist l u) := sum_le_sum fun l _ => hX l u
+      _=L*∑ l,Real.exp (-s*faceDist l u) := by rw [mul_sum]
+      _ ≤ L*(Real.exp (-s*faceDepth u)*faceC s) := mul_le_mul_of_nonneg_left (face_col hs u) hL
+      _=_ := by ring
+  have pt : ∀ l,(X *ᵥ v) l^2 ≤ (L*faceC s)*∑ u,(abs (X l u))*v u^2 := by
+    intro l
+    have h1 : |(X *ᵥ v) l| ≤ ∑ u,(abs (X l u))*(abs (v u)) := by
+      simp only [mulVec,dotProduct]
+      exact (abs_sum_le_sum_abs _ _).trans (le_of_eq (sum_congr rfl fun u _ => abs_mul _ _))
+    have h2 := sq_row (fun u => (abs (X l u))) (fun u => (abs (v u))) (fun u => abs_nonneg _)
+    simp only [sq_abs] at h2
+    have h0 : 0 ≤ ∑ u,(abs (X l u))*(abs (v u)) := sum_nonneg fun u _ => mul_nonneg (abs_nonneg _) (abs_nonneg _)
+    have h3 : 0 ≤ ∑ u,(abs (X l u))*v u^2 := sum_nonneg fun u _ => mul_nonneg (abs_nonneg _) (sq_nonneg _)
+    calc (X *ᵥ v) l^2=|(X *ᵥ v) l|^2 := (sq_abs _).symm
+      _ ≤ (∑ u,(abs (X l u))*(abs (v u)))^2 := pow_le_pow_left₀ (abs_nonneg _) h1 2
+      _ ≤ _ := h2
+      _ ≤ _ := mul_le_mul_of_nonneg_right (row l) h3
+  calc ∑ l,(X *ᵥ v) l^2 ≤ ∑ l,(L*faceC s)*∑ u,(abs (X l u))*v u^2 := sum_le_sum fun l _ => pt l
+    _=(L*faceC s)*∑ u,(∑ l,(abs (X l u)))*v u^2 := by
+        rw [← mul_sum,sum_comm]; congr 1; exact sum_congr rfl fun u _ => by rw [sum_mul]
+    _ ≤ (L*faceC s)*∑ u,(L*faceC s*Real.exp (-s*faceDepth u))*v u^2 := by
+        gcongr with u _; exact col u
+    _=_ := by rw [mul_sum,mul_sum]; exact sum_congr rfl fun u _ => by ring
+
+section
+open scoped Matrix.Norms.L2Operator
+
+theorem sumsq_opn {X : Type*} [Fintype X] [DecidableEq X] (A : Matrix X X ℝ) (v : X → ℝ) :
+    ∑ l,(A *ᵥ v) l^2 ≤ ‖A‖^2*∑ l,v l^2 := by
+  have hx : FiniteMin.en (A *ᵥ v) ≤ ‖A‖*FiniteMin.en v := by
+    have := A.l2_opNorm_mulVec (WithLp.toLp 2 v)
+    simpa [FiniteMin.en] using this
+  have h0 : 0 ≤ FiniteMin.en (A *ᵥ v) := norm_nonneg _
+  have h2 := pow_le_pow_left₀ h0 hx 2
+  rw [mul_pow,FiniteMin.en_sq,FiniteMin.en_sq] at h2
+  simpa [dotProduct,sq] using h2
+
+/-- **The change of generator in the derivative of the correction** (le:dir-transport, the
+correction `H` along `B_1=J+D(U-U')-\Gamma` instead of `J`): for any precision `δ>0`,
+`|⟨y,(P^TH+HP)y⟩|≤‖H‖(δ\|y\|^2+δ^{-1}(4e^2\|y\|^2+(4(LC_s)^2+8)\|y\|^2_{e^{-s\,\mathrm{depth}}}))`. -/
+theorem pert_face (H : Matrix J J ℝ) (U U1 U' : Matrix I I ℝ) {e L s δ : ℝ} (hs : 0<s) (hL : 0 ≤ L)
+    (he : ‖U-U1‖ ≤ e) (hX : ∀ x y,|(U1-U') x y| ≤ L*Real.exp (-s*faceDist x y)) (hδ : 0<δ) (y : J → ℝ) :
+    let P := rootPert (U-U')-faceGamma (n:=n) (M:=M)
+    |bil (Pᵀ*H+H*P) y y| ≤ ‖H‖*(δ*wsum (fun _ => 1) y+δ⁻¹*(4*e^2*wsum (fun _ => 1) y+
+      (4*(L*faceC s)^2+8)*wsum (fun x => Real.exp (-s*faceDepth x)) y)) := by
+  intro P
+  rw [bil_pert_eq]
+  set w : I → ℝ := fun x => Real.exp (-s*faceDepth x)
+  have hw : ∀ x,0 ≤ w x := fun x => (Real.exp_pos _).le
+  -- the vector `Py`
+  set X := U-U'
+  have hPl : ∀ l,(P *ᵥ y) (Sum.inl l)=-(X *ᵥ fun i => y (Sum.inr i)) l := by
+    intro l; simp [P,rootPert,faceGamma,mulVec,dotProduct,Fintype.sum_sum_type,sub_apply,fromBlocks]
+    rw [← sum_neg_distrib]; exact sum_congr rfl fun x _ => by simp only [X,sub_apply]; ring
+  have hPr : ∀ l,(P *ᵥ y) (Sum.inr l)=(X *ᵥ fun i => y (Sum.inl i)) l-friction l*y (Sum.inr l) := by
+    intro l
+    simp [P,rootPert,faceGamma,mulVec,dotProduct,Fintype.sum_sum_type,sub_apply,fromBlocks,diagonal_apply,
+      Finset.sum_ite_eq]
+    simp only [X,sub_apply]; ring
+  -- `Σ(Xv)^2≤2e^2Σv^2+2(LC)^2Σwv^2`
+  have hXv : ∀ v : I → ℝ,∑ l,(X *ᵥ v) l^2 ≤ 2*e^2*∑ l,v l^2+2*(L*faceC s)^2*∑ l,w l*v l^2 := by
+    intro v
+    have e0 : X=(U-U1)+(U1-U') := by simp only [X]; abel
+    have h1 := sumsq_opn (U-U1) v
+    have h2 := sumsq_face (U1-U') hs hL hX v
+    have hn : ‖U-U1‖^2 ≤ e^2 := pow_le_pow_left₀ (norm_nonneg _) he 2
+    have hv : 0 ≤ ∑ l,v l^2 := sum_nonneg fun _ _ => sq_nonneg _
+    calc ∑ l,(X *ᵥ v) l^2 ≤ ∑ l,(2*((U-U1) *ᵥ v) l^2+2*((U1-U') *ᵥ v) l^2) := sum_le_sum fun l _ => by
+          rw [e0,add_mulVec,Pi.add_apply]; nlinarith [sq_nonneg (((U-U1) *ᵥ v) l-((U1-U') *ᵥ v) l)]
+      _=2*∑ l,((U-U1) *ᵥ v) l^2+2*∑ l,((U1-U') *ᵥ v) l^2 := by rw [sum_add_distrib,mul_sum,mul_sum]
+      _ ≤ 2*(e^2*∑ l,v l^2)+2*((L*faceC s)^2*∑ l,w l*v l^2) := by
+          linarith [h1.trans (mul_le_mul_of_nonneg_right hn hv),h2]
+      _=_ := by ring
+  have hfr : ∀ l : I,friction l^2 ≤ 4*w l := by
+    intro l
+    by_cases h : friction l=0
+    · rw [h]; have := hw l; nlinarith
+    · have hf : l.1=0 ∨ l.1=Fin.last n := by
+        by_contra hc; push Not at hc; apply h; simp [friction,hc.1,hc.2]
+      have hd : faceDepth l=0 := by
+        unfold faceDepth
+        rcases hf with hf | hf
+        · rw [hf]; simp
+        · rw [hf]; simp
+      have : w l=1 := by simp [w,hd]
+      rw [this]
+      have := friction_abs_le l
+      have := sq_abs (friction l)
+      nlinarith [abs_nonneg (friction l)]
+  set ym : I → ℝ := fun i => y (Sum.inl i)
+  set yp : I → ℝ := fun i => y (Sum.inr i)
+  have hN : wsum (fun _ => 1) y=∑ l,ym l^2+∑ l,yp l^2 := by simp [wsum,ym,yp]
+  have hW : wsum w y=∑ l,w l*ym l^2+∑ l,w l*yp l^2 := rfl
+  have hPy : ∑ c,(P *ᵥ y) c^2 ≤ 4*e^2*wsum (fun _ => 1) y+(4*(L*faceC s)^2+8)*wsum w y := by
+    rw [Fintype.sum_sum_type]
+    simp only [hPl,hPr,neg_sq]
+    have a1 := hXv yp
+    have a2 := hXv ym
+    have a3 : ∑ l,((X *ᵥ ym) l-friction l*yp l)^2 ≤ 2*∑ l,(X *ᵥ ym) l^2+8*∑ l,w l*yp l^2 := by
+      calc _ ≤ ∑ l,(2*(X *ᵥ ym) l^2+8*(w l*yp l^2)) := sum_le_sum fun l _ => by
+            have := hfr l
+            nlinarith [sq_nonneg ((X *ᵥ ym) l+friction l*yp l),sq_nonneg (yp l),mul_le_mul_of_nonneg_right this (sq_nonneg (yp l))]
+        _=_ := by rw [sum_add_distrib,mul_sum,mul_sum]
+    rw [hN,hW]
+    have s1 : 0 ≤ ∑ l,w l*ym l^2 := sum_nonneg fun l _ => mul_nonneg (hw l) (sq_nonneg _)
+    have s2 : 0 ≤ ∑ l,ym l^2 := sum_nonneg fun l _ => sq_nonneg _
+    have s3 : 0 ≤ ∑ l,yp l^2 := sum_nonneg fun l _ => sq_nonneg _
+    have s4 : 0 ≤ ∑ l,w l*yp l^2 := sum_nonneg fun l _ => mul_nonneg (hw l) (sq_nonneg _)
+    have : 0 ≤ (L*faceC s)^2 := sq_nonneg _
+    have : 0 ≤ e^2 := sq_nonneg _
+    nlinarith [mul_nonneg this s1,mul_nonneg this s4]
+  have hy : ∑ c,y c^2=wsum (fun _ => 1) y := by rw [hN,Fintype.sum_sum_type]
+  -- scaled operator-norm bound
+  have ea : ∑ c,(P *ᵥ y) c^2=FiniteMin.en (P *ᵥ y)^2 := by rw [FiniteMin.en_sq]; simp [dotProduct,sq]
+  have eb : ∑ c,y c^2=FiniteMin.en y^2 := by rw [FiniteMin.en_sq]; simp [dotProduct,sq]
+  have amgm : FiniteMin.en (P *ᵥ y)*FiniteMin.en y ≤ (1/2)*δ⁻¹*FiniteMin.en (P *ᵥ y)^2+(1/2)*δ*FiniteMin.en y^2 := by
+    have h0 := mul_nonneg hδ.le (sq_nonneg (δ⁻¹*FiniteMin.en (P *ᵥ y)-FiniteMin.en y))
+    have e : δ*(δ⁻¹*FiniteMin.en (P *ᵥ y)-FiniteMin.en y)^2=
+        δ⁻¹*FiniteMin.en (P *ᵥ y)^2-2*(FiniteMin.en (P *ᵥ y)*FiniteMin.en y)+δ*FiniteMin.en y^2 := by
+      field_simp; ring
+    rw [e] at h0
+    linarith
+  have hH := norm_nonneg H
+  have b1 := bil_en H (P *ᵥ y) y
+  have b2 := bil_en H y (P *ᵥ y)
+  rw [mul_comm (FiniteMin.en y)] at b2
+  have hsum : |bil H (P *ᵥ y) y+bil H y (P *ᵥ y)| ≤ ‖H‖*(δ⁻¹*∑ c,(P *ᵥ y) c^2+δ*∑ c,y c^2) := by
+    rw [ea,eb]
+    refine (abs_add_le _ _).trans ?_
+    nlinarith [mul_le_mul_of_nonneg_left amgm hH]
+  refine hsum.trans (mul_le_mul_of_nonneg_left ?_ hH)
+  rw [hy]
+  have := mul_le_mul_of_nonneg_left hPy (inv_pos.mpr hδ).le
+  linarith
+
+end
+
 end
 end SlabHeat3D

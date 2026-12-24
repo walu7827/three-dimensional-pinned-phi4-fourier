@@ -11823,3 +11823,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.nfar_mono
 #print axioms SlabHeat3D.friction_bil
 #print axioms SlabHeat3D.friction_terms
+#print axioms SlabHeat3D.sq_row
+#print axioms SlabHeat3D.sumsq_face
+#print axioms SlabHeat3D.sumsq_opn
+#print axioms SlabHeat3D.pert_face
