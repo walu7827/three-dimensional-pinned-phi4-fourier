@@ -11777,3 +11777,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.posComm_form
 #print axioms SlabHeat3D.bil_fromBlocks
 #print axioms SlabHeat3D.diag_half_sym
+#print axioms SlabHeat3D.first_form
+#print axioms SlabHeat3D.first_face

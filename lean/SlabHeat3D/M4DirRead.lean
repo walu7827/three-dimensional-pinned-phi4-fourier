@@ -56,5 +56,80 @@ theorem diag_half_sym (c : ℝ → ℝ) (P : Matrix J J ℝ) :
   simp only [Matrix.mul_smul,Matrix.smul_mul,mul_add,add_mul,Matrix.mul_sub,Matrix.sub_mul,smul_sub,smul_add,e1,e2]
   module
 
+/-- The normal difference profile `f(δ-1)-f(δ+1)` of the first-order term. -/
+def ndiff (f : ℤ → Face M → ℝ) : ℤ → Face M → ℝ := fun d y => f (d-1) y-f (d+1) y
+
+/-- Both layers interior. -/
+def bothInt (l l' : I) : Prop := 0<l.1.val ∧ l.1.val<n ∧ 0<l'.1.val ∧ l'.1.val<n
+
+instance (l l' : I) : Decidable (bothInt l l') := by unfold bothInt; infer_instance
+
+/-- **First-order expansion in `1/n`, as a quadratic form** (le:dir-transport, "expand the
+midpoint coefficients to first order in `1/n`; the second-order remainder times `n` is
+negligible"): on interior pairs, `n([K_H,E_c]-\text{tail})` is the midpoint kernel
+`E_{gc'}(ndiff f)` up to `gB/(2n)·F_1`. -/
+theorem first_form (ν g ε : ℝ) (hg : 0 ≤ g) (v : Field n M) {c c1 c2 : ℝ → ℝ} {B : ℝ}
+    (hc : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt c (c1 x) x) (hc1 : ∀ x ∈ Set.Icc (0:ℝ) 1,HasDerivAt c1 (c2 x) x)
+    (hB : ∀ x ∈ Set.Icc (0:ℝ) 1,|c2 x| ≤ B) (f : ℤ → Face M → ℝ) {F1 : ℝ}
+    (hF : ∀ l : I,∑ l' : I,(abs (ndiff f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2))) ≤ F1)
+    (hF' : ∀ l' : I,∑ l : I,(abs (ndiff f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2))) ≤ F1) (x z : I → ℝ) :
+    |∑ l,∑ l',x l*(if bothInt l l' then (n:ℝ)*((hartreeMatrix ν g ε v*midK n c f-midK n c f*hartreeMatrix ν g ε v) l l'-
+        3*ε*(v l-v l')*midK n c f l l')-midK n (fun y => g*c1 y) (ndiff f) l l' else 0)*z l'| ≤
+      g*B/(2*n)*F1*((1/2)*∑ l,x l^2+(1/2)*∑ l,z l^2) := by
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB 0 ⟨le_rfl,zero_le_one⟩)
+  set k := g*B/(2*n)
+  have hk : 0 ≤ k := by positivity
+  set A : I → I → ℝ := fun l l' => k*(abs (ndiff f ((l.1:ℕ)-(l'.1:ℕ):ℤ) (l.2-l'.2)))
+  have hA0 : ∀ l l',0 ≤ A l l' := fun l l' => by positivity
+  have pt : ∀ l l',|(if bothInt l l' then (n:ℝ)*((hartreeMatrix ν g ε v*midK n c f-midK n c f*hartreeMatrix ν g ε v) l l'-
+        3*ε*(v l-v l')*midK n c f l l')-midK n (fun y => g*c1 y) (ndiff f) l l' else 0)| ≤ A l l' := by
+    intro l l'
+    split_ifs with h
+    · obtain ⟨h0,h1,h0',h1'⟩ := h
+      have := mid_comm_first ν g ε hg v hc hc1 hB f l l' h0 h1 h0' h1'
+      have e : midK n (fun y => g*c1 y) (ndiff f) l l'=g*c1 ((((l.1:ℕ):ℝ)+((l'.1:ℕ):ℝ))/(2*n))*
+          (f ((l.1:ℕ)-(l'.1:ℕ)-1:ℤ) (l.2-l'.2)-f ((l.1:ℕ)-(l'.1:ℕ)+1:ℤ) (l.2-l'.2)) := by
+        simp only [midK,ndiff]
+      rw [e]; simpa only [A,ndiff] using this
+    · rw [abs_zero]; exact hA0 l l'
+  have row : ∀ l,∑ l',A l l' ≤ k*F1 := fun l => by
+    simp only [A,← mul_sum]; exact mul_le_mul_of_nonneg_left (hF l) hk
+  have col : ∀ l',∑ l,A l l' ≤ k*F1 := fun l' => by
+    simp only [A,← mul_sum]; exact mul_le_mul_of_nonneg_left (hF' l') hk
+  calc _ ≤ ∑ l,∑ l',A l l'*(abs (x l))*(abs (z l')) := by
+        refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => (abs_sum_le_sum_abs _ _).trans
+          (sum_le_sum fun l' _ => ?_))
+        rw [abs_mul,abs_mul]
+        have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (pt l l') (abs_nonneg (x l))) (abs_nonneg (z l'))
+        linarith
+    _ ≤ (1/2)*∑ l,k*F1*x l^2+(1/2)*∑ l,k*F1*z l^2 := wschur_le A hA0 _ _ row col x z
+    _=_ := by simp only [← mul_sum]; ring
+
+theorem ndiff_range {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f) : NRange (R+1) (ndiff f) := by
+  intro d y hd
+  simp only [ndiff]
+  rw [hf _ _ (by rw [lt_abs] at hd ⊢; push_cast at hd; omega),hf _ _ (by rw [lt_abs] at hd ⊢; push_cast at hd; omega),
+    sub_zero]
+
+/-- **The rest is confined to the fixed face band** (le:dir-transport, "terms confined to a fixed
+face band, coming from the cut bonds, the free ends…"): off interior pairs, the first-order
+remainder vanishes unless both layers have depth at most `R+1`. -/
+theorem first_face (ν g ε : ℝ) (v : Field n M) {R : ℕ} {f : ℤ → Face M → ℝ} (hf : NRange R f)
+    (c c1 : ℝ → ℝ) (l l' : I) (hi : ¬ bothInt l l')
+    (hne : (n:ℝ)*((hartreeMatrix ν g ε v*midK n c f-midK n c f*hartreeMatrix ν g ε v) l l'-
+        3*ε*(v l-v l')*midK n c f l l')-midK n (fun y => g*c1 y) (ndiff f) l l' ≠ 0) :
+    depthR l ≤ (R+1:ℕ) ∧ depthR l' ≤ (R+1:ℕ) := by
+  have near : l.1.val ≤ l'.1.val+(R+1) ∧ l'.1.val ≤ l.1.val+(R+1) := by
+    by_contra hc
+    have hc' : R+2 ≤ l.1.val-l'.1.val ∨ R+2 ≤ l'.1.val-l.1.val := by omega
+    apply hne
+    rw [mid_comm_range ν g ε v hf c l l' hc',midK_range hf c l l' (by omega),
+      midK_range (ndiff_range hf) _ l l' (by omega)]
+    ring
+  have hl := l.1.isLt; have hl' := l'.1.isLt
+  unfold bothInt at hi
+  unfold depthR
+  constructor <;> (norm_cast; omega)
+
 end
 end SlabHeat3D
