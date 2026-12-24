@@ -12242,3 +12242,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cut3_dec
 #print axioms SlabHeat3D.cut3_pair_comm
 #print axioms SlabHeat3D.ret2_pairC
+#print axioms SlabHeat3D.ret2_sym
+#print axioms SlabHeat3D.jLim_retJ3
