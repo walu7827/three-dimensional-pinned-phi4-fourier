@@ -12,6 +12,7 @@ derived from the data.
 
 namespace SlabHeat3D
 open Finset Matrix EulerSum Set
+open scoped Matrix.Norms.L2Operator
 
 noncomputable section
 
@@ -126,6 +127,155 @@ theorem fric_rows (K E : Matrix I I ℝ) {a b : ℝ} (hKr : ∀ l,∑ u,(abs (K 
     calc _ ≤ ∑ l,((1/2)*(abs ((K*E) l l'))+(1/2)*(abs ((E*K) l l'))) := sum_le_sum fun l _ => pt l l'
       _=(1/2)*∑ l,(abs ((K*E) l l'))+(1/2)*∑ l,(abs ((E*K) l l')) := by rw [sum_add_distrib,mul_sum,mul_sum]
       _ ≤ _ := by linarith
+
+/-! ### Row and column sums, and the norm of the off-diagonal correction -/
+
+/-- Row and column sums at most `r`. -/
+def RC {X : Type*} [Fintype X] (A : Matrix X X ℝ) (r : ℝ) : Prop :=
+  (∀ i,∑ j,(abs (A i j)) ≤ r) ∧ ∀ j,∑ i,(abs (A i j)) ≤ r
+
+theorem rc_nonneg {X : Type*} [Fintype X] [Nonempty X] {A : Matrix X X ℝ} {r : ℝ} (h : RC A r) : 0 ≤ r :=
+  (Finset.sum_nonneg fun _ _ => abs_nonneg _).trans (h.1 (Classical.arbitrary X))
+
+theorem rc_mono {X : Type*} [Fintype X] {A : Matrix X X ℝ} {r r' : ℝ} (h : RC A r) (hr : r ≤ r') : RC A r' :=
+  ⟨fun i => (h.1 i).trans hr,fun j => (h.2 j).trans hr⟩
+
+theorem rc_mul {X : Type*} [Fintype X] {A B : Matrix X X ℝ} {a b : ℝ} (hA : RC A a) (hB : RC B b) (ha : 0 ≤ a)
+    (hb : 0 ≤ b) : RC (A*B) (a*b) := by
+  constructor
+  · intro i
+    calc ∑ j,(abs ((A*B) i j)) ≤ ∑ j,∑ k,(abs (A i k))*(abs (B k j)) := Finset.sum_le_sum fun j _ => by
+          rw [mul_apply]; exact (Finset.abs_sum_le_sum_abs _ _).trans (le_of_eq (by simp [abs_mul]))
+      _=∑ k,(abs (A i k))*∑ j,(abs (B k j)) := by rw [Finset.sum_comm]; simp [Finset.mul_sum]
+      _ ≤ ∑ k,(abs (A i k))*b := Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (hB.1 k) (abs_nonneg _)
+      _ ≤ a*b := by rw [← Finset.sum_mul]; exact mul_le_mul_of_nonneg_right (hA.1 i) hb
+  · intro j
+    calc ∑ i,(abs ((A*B) i j)) ≤ ∑ i,∑ k,(abs (A i k))*(abs (B k j)) := Finset.sum_le_sum fun i _ => by
+          rw [mul_apply]; exact (Finset.abs_sum_le_sum_abs _ _).trans (le_of_eq (by simp [abs_mul]))
+      _=∑ k,(abs (B k j))*∑ i,(abs (A i k)) := by
+          rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun k _ => ?_
+          rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+      _ ≤ ∑ k,(abs (B k j))*a := Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (hA.2 k) (abs_nonneg _)
+      _ ≤ a*b := by rw [← Finset.sum_mul,mul_comm]; exact mul_le_mul_of_nonneg_left (hB.2 j) ha
+
+theorem rc_add {X : Type*} [Fintype X] {A B : Matrix X X ℝ} {a b : ℝ} (hA : RC A a) (hB : RC B b) :
+    RC (A+B) (a+b) := by
+  constructor
+  · intro i
+    calc ∑ j,(abs ((A+B) i j)) ≤ ∑ j,((abs (A i j))+(abs (B i j))) := Finset.sum_le_sum fun j _ => abs_add_le _ _
+      _ ≤ a+b := by rw [Finset.sum_add_distrib]; exact add_le_add (hA.1 i) (hB.1 i)
+  · intro j
+    calc ∑ i,(abs ((A+B) i j)) ≤ ∑ i,((abs (A i j))+(abs (B i j))) := Finset.sum_le_sum fun i _ => abs_add_le _ _
+      _ ≤ a+b := by rw [Finset.sum_add_distrib]; exact add_le_add (hA.2 j) (hB.2 j)
+
+theorem rc_smul {X : Type*} [Fintype X] {A : Matrix X X ℝ} {a : ℝ} (hA : RC A a) (c : ℝ) :
+    RC (c • A) ((abs c)*a) := by
+  constructor
+  · intro i; simp only [smul_apply,smul_eq_mul,abs_mul,← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left (hA.1 i) (abs_nonneg c)
+  · intro j; simp only [smul_apply,smul_eq_mul,abs_mul,← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left (hA.2 j) (abs_nonneg c)
+
+theorem rc_neg {X : Type*} [Fintype X] {A : Matrix X X ℝ} {a : ℝ} (hA : RC A a) : RC (-A) a :=
+  ⟨fun i => by simpa using hA.1 i,fun j => by simpa using hA.2 j⟩
+
+theorem rc_sub {X : Type*} [Fintype X] {A B : Matrix X X ℝ} {a b : ℝ} (hA : RC A a) (hB : RC B b) :
+    RC (A-B) (a+b) := by rw [sub_eq_add_neg]; exact rc_add hA (rc_neg hB)
+
+theorem rc_transpose {X : Type*} [Fintype X] {A : Matrix X X ℝ} {a : ℝ} (hA : RC A a) : RC Aᵀ a :=
+  ⟨fun i => by simpa using hA.2 i,fun j => by simpa using hA.1 j⟩
+
+theorem rc_zero {X : Type*} [Fintype X] {a : ℝ} (ha : 0 ≤ a) : RC (0 : Matrix X X ℝ) a :=
+  ⟨fun i => by simpa using ha,fun j => by simpa using ha⟩
+
+theorem rc_one {X : Type*} [Fintype X] [DecidableEq X] : RC (1 : Matrix X X ℝ) 1 := by
+  constructor
+  · intro i; rw [Finset.sum_eq_single i (fun j _ hj => by simp [one_apply_ne' hj]) (by simp)]; simp
+  · intro j; rw [Finset.sum_eq_single j (fun i _ hi => by simp [one_apply_ne hi]) (by simp)]; simp
+
+theorem rc_blocks {A B C D : Matrix I I ℝ} {a b c d : ℝ} (hA : RC A a) (hB : RC B b) (hC : RC C c) (hD : RC D d) :
+    RC (fromBlocks A B C D) (max (a+b) (c+d)+max (a+c) (b+d)) := by
+  have ha : 0 ≤ a := rc_nonneg hA; have hb : 0 ≤ b := rc_nonneg hB
+  have hc : 0 ≤ c := rc_nonneg hC; have hd : 0 ≤ d := rc_nonneg hD
+  constructor
+  · intro i
+    rcases i with i|i
+    · simp only [Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₁₂]
+      have := add_le_add (hA.1 i) (hB.1 i)
+      have : a+b ≤ max (a+b) (c+d) := le_max_left _ _
+      have : 0 ≤ max (a+c) (b+d) := le_max_of_le_left (by positivity)
+      linarith
+    · simp only [Fintype.sum_sum_type,fromBlocks_apply₂₁,fromBlocks_apply₂₂]
+      have := add_le_add (hC.1 i) (hD.1 i)
+      have : c+d ≤ max (a+b) (c+d) := le_max_right _ _
+      have : 0 ≤ max (a+c) (b+d) := le_max_of_le_left (by positivity)
+      linarith
+  · intro j
+    rcases j with j|j
+    · simp only [Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₂₁]
+      have := add_le_add (hA.2 j) (hC.2 j)
+      have : a+c ≤ max (a+c) (b+d) := le_max_left _ _
+      have : 0 ≤ max (a+b) (c+d) := le_max_of_le_left (by positivity)
+      linarith
+    · simp only [Fintype.sum_sum_type,fromBlocks_apply₁₂,fromBlocks_apply₂₂]
+      have := add_le_add (hB.2 j) (hD.2 j)
+      have : b+d ≤ max (a+c) (b+d) := le_max_right _ _
+      have : 0 ≤ max (a+b) (c+d) := le_max_of_le_left (by positivity)
+      linarith
+
+theorem rc_norm {X : Type} [Fintype X] [DecidableEq X] {A : Matrix X X ℝ} {r : ℝ} (hr : 0 ≤ r) (h : RC A r) :
+    ‖A‖ ≤ r := by
+  have := opn_schur A hr hr h.1 h.2
+  rwa [Real.sqrt_mul_self hr] at this
+
+theorem rc_decay (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) : RC W (Q*(2*(1+1/(t/2)))^3) :=
+  ⟨fun l => row_exp_sum W hQ ht hW l,fun u => by
+    have := row_exp_sum Wᵀ hQ ht (decay_transpose W hW) u; simpa using this⟩
+
+/-- **The off-diagonal correction is bounded uniformly in the slab**: with `RC` bounds on the bare
+root `Ω`, on `Ω^{-1}` and on the midpoint kernels, `H=\frac14((Ar-rA)W)` with `A=D\,\mathrm{phys}\,D`
+has an explicit norm bound. -/
+theorem hcorr_norm {ν : ℝ} {mE mO : Matrix I I ℝ} {aU ai F : ℝ} (hU : RC (bareRoot ν n M) aU)
+    (hi : RC (bareRoot ν n M)⁻¹ ai) (hE : RC mE F) (hO : RC mO F) :
+    let A := Dm (n:=n) (M:=M) ν*physM mE mO*Dm ν
+    ‖(1/4:ℝ) • ((A*rotS-rotS*A)*Wm (n:=n) (M:=M) ν)‖ ≤
+      (1/2)*((2*(aU+1))*(2*(4*F))*(2*(aU+1)))*4*(2*(2*ai)) := by
+  intro A
+  have h0 := rc_nonneg hU; have h1 := rc_nonneg hi; have h2 := rc_nonneg hE
+  have r1 : RC (1 : Matrix I I ℝ) 1 := rc_one
+  have z : ∀ {a : ℝ},0 ≤ a → RC (0 : Matrix I I ℝ) a := fun h => rc_zero h
+  -- the blocks
+  have hD : RC (Dm (n:=n) (M:=M) ν) (2*(aU+1)) := by
+    have := rc_blocks hU (rc_zero (a:=0) le_rfl) (rc_zero (a:=0) le_rfl) r1
+    refine rc_mono this ?_
+    have : max (aU+0) (0+1) ≤ aU+1 := max_le (by linarith) (by linarith)
+    linarith
+  have hP : RC (physM mE mO) (2*(4*F)) := by
+    have b1 := rc_smul hE (1/2:ℝ); have b2 := rc_smul (rc_transpose hE) (1/2:ℝ)
+    have b3 := rc_neg (rc_smul (rc_add hO (rc_transpose hO)) (1/2:ℝ))
+    have hh : |(1/2:ℝ)|=1/2 := by norm_num
+    rw [hh] at b1 b2 b3
+    have := rc_blocks (rc_zero (a:=0) le_rfl) b1 b2 b3
+    refine rc_mono this ?_
+    have e1 : max (0+1/2*F) (1/2*F+1/2*(F+F)) ≤ 4*F := max_le (by linarith) (by linarith)
+    linarith
+  have hW : RC (Wm (n:=n) (M:=M) ν) (2*(2*ai)) := by
+    have := rc_blocks hi (rc_zero (a:=0) le_rfl) (rc_zero (a:=0) le_rfl) hi
+    refine rc_mono this ?_
+    have : max (ai+0) (0+ai) ≤ 2*ai := max_le (by linarith) (by linarith)
+    linarith
+  have hr : RC (rotS : Matrix J J ℝ) 4 := by
+    have := rc_blocks (rc_zero (a:=0) le_rfl) (rc_neg r1) r1 (rc_zero (a:=0) le_rfl)
+    refine rc_mono this ?_
+    norm_num
+  have hA : RC A ((2*(aU+1))*(2*(4*F))*(2*(aU+1))) :=
+    rc_mul (rc_mul hD hP (by positivity) (by positivity)) hD (by positivity) (by positivity)
+  have hX := rc_smul (rc_mul (rc_sub (rc_mul hA hr (by positivity) (by norm_num))
+    (rc_mul hr hA (by norm_num) (by positivity))) hW (by positivity) (by positivity)) (1/4:ℝ)
+  refine rc_norm (by positivity) (rc_mono hX ?_)
+  rw [abs_of_pos (by norm_num : (0:ℝ)<1/4)]
+  apply le_of_eq; ring
 
 end
 end SlabHeat3D
