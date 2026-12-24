@@ -12039,3 +12039,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ed_midK_cX
 #print axioms SlabHeat3D.ed_hcorr
 #print axioms SlabHeat3D.symA_deriv
+#print axioms SlabHeat3D.prodOp_legOp
+#print axioms SlabHeat3D.legOp_prodOp
+#print axioms SlabHeat3D.prodOp_update_eq
+#print axioms SlabHeat3D.drift_leg
+#print axioms SlabHeat3D.drift_tensor
+#print axioms SlabHeat3D.prodOp_deriv
+#print axioms SlabHeat3D.psd_of_bil
+#print axioms SlabHeat3D.legOp_sub
+#print axioms SlabHeat3D.tensor_step
