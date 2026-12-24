@@ -678,3 +678,8 @@ import SlabHeat3D.M4DirTail
 import SlabHeat3D.M4DirTensorCmp
 import SlabHeat3D.M4DirTransY
 import SlabHeat3D.M4DirTransTen
+import SlabHeat3D.M4P1Kernel
+import SlabHeat3D.M4P1Form
+import SlabHeat3D.M4P1Pou
+import SlabHeat3D.M4P1Aux
+import SlabHeat3D.M4P1
