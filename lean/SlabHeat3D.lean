@@ -671,3 +671,4 @@ import SlabHeat3D.M4DirCoefT
 import SlabHeat3D.M4DirSymStep
 import SlabHeat3D.M4DirSymNorm
 import SlabHeat3D.M4DirBoundU
+import SlabHeat3D.M4DirSymDt
