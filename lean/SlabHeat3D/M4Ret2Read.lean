@@ -152,5 +152,70 @@ theorem ret2_read {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι
   have : 0 ≤ ζ'*1*‖Y‖^2 := by positivity
   nlinarith
 
+/-- The limit readout symbol `\frac16\mathrm{Re}\,\mathcal J`, with the momentum reflected on the
+`false` sheet as in the readout `ρ(-k)`. -/
+def jLim (ν : ℝ) (g : Fin 3 → Bool → SlabWave → ℝ) (s : Bool) (k : SlabWave) : ℝ :=
+  (1/6)*(JS ν g (if s then k else -k)).re
+
+theorem retSym_re_tail {ν : ℝ} (p : 0<ν) {g : Fin 3 → Bool → SlabWave → ℝ} {G : ℝ} (w : WtOK ν g G)
+    (hg : ∀ l s k,g l (!s) (-k)=g l s k) :
+    ∃ D : ℝ,0 ≤ D ∧ ∀ T : ℝ,0 ≤ T → ∀ s k,|1*((1/6)*retSym ν g T s (-k)).re-jLim ν g s k| ≤ D*(1+T)^(-(1:ℝ)/6) := by
+  obtain ⟨D,hD,h⟩ := retSym_tail p w
+  refine ⟨D/6,by positivity,fun T hT s k => ?_⟩
+  have e6 : ∀ z : ℂ,((1/6:ℂ)*z).re=(1/6)*z.re := fun z => by
+    rw [show (1/6:ℂ)=((1/6:ℝ):ℂ) by push_cast; ring,Complex.re_ofReal_mul]
+  cases s with
+  | false =>
+    simp only [jLim,one_mul,e6,Bool.false_eq_true,if_false]
+    rw [← mul_sub,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<1/6)]
+    have := h T hT (-k); nlinarith [abs_nonneg ((retSym ν g T false (-k)).re-(JS ν g (-k)).re)]
+  | true =>
+    have hf := EulerSum.retSym_flip (ν:=ν) hg T false (-k)
+    simp only [Bool.not_false,neg_neg] at hf
+    simp only [jLim,one_mul,e6,if_true,hf,Complex.conj_re]
+    rw [← mul_sub,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<1/6)]
+    have := h T hT k; nlinarith [abs_nonneg ((retSym ν g T false k).re-(JS ν g k).re)]
+
+set_option maxHeartbeats 1000000 in
+/-- **The `T`-tail of the readout**: the truncated real symbol against `\frac16\mathrm{Re}\,\mathcal J`,
+summed over the triples, at the rate `(1+T)^{-1/6}` of `retSym_tail`. -/
+theorem ret2_tail {ν : ℝ} (p : 0<ν) {ι : Type} [Fintype ι] (φ : ι → ℝ → ℝ)
+    (g : ι → Bool → SlabWave → ℝ) {G Gw : ℝ} (hG : 0 ≤ G) (hφb : ∀ r,∀ x ∈ Set.Icc (0:ℝ) 1,|φ r x| ≤ G)
+    (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) Gw) (hg : ∀ r s k,g r (!s) (-k)=g r s k) :
+    ∃ D : ℝ,0 ≤ D ∧ ∀ T : ℝ,0 ≤ T → ∀ n M (_ : NeZero M) {j : ℕ} (i : Fin j) (Y : Ten (SlabCoord (Site n M)) j),
+      |∑ r : Fin 3 → ι,inner ℝ (legOp (quantSymC (n:=n) (M:=M) (fun _ : Unit => fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)
+          (fun _ s k => 1*((1/6)*retSym ν (fun l => g (r l)) T s (-k)).re)) i Y) Y-
+        ∑ r : Fin 3 → ι,inner ℝ (legOp (quantSymC (n:=n) (M:=M) (fun _ : Unit => fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)
+          (fun _ s k => jLim ν (fun l => g (r l)) s k)) i Y) Y| ≤ D*(1+T)^(-(1:ℝ)/6)*‖Y‖^2 := by
+  have hD := fun r : Fin 3 → ι => retSym_re_tail p (w r) (fun l s k => hg (r l) s k)
+  choose D hD0 hD using hD
+  refine ⟨∑ r,(D r/2)*(1+(G^3)^2),sum_nonneg fun r _ => by have := hD0 r; positivity,fun T hT n M _ j i Y => ?_⟩
+  have hT6 : 0 ≤ (1+T)^(-(1:ℝ)/6) := Real.rpow_nonneg (by linarith) _
+  rw [← sum_sub_distrib,sum_mul,sum_mul]
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun r _ => ?_)
+  have hb : ∀ x ∈ Set.Icc (0:ℝ) 1,|φ (r 0) x*φ (r 1) x*φ (r 2) x| ≤ G^3 := fun x hx => by
+    rw [abs_mul,abs_mul]
+    calc _ ≤ G*G*G := mul_le_mul (mul_le_mul (hφb (r 0) x hx) (hφb (r 1) x hx) (abs_nonneg _) hG)
+          (hφb (r 2) x hx) (abs_nonneg _) (by positivity)
+      _ = G^3 := by ring
+  set Φ : Unit → ℝ → ℝ := fun _ x => φ (r 0) x*φ (r 1) x*φ (r 2) x with hΦ
+  set A : Unit → Bool → SlabWave → ℝ := fun _ s k => 1*((1/6)*retSym ν (fun l => g (r l)) T s (-k)).re with hA
+  set B : Unit → Bool → SlabWave → ℝ := fun _ s k => jLim ν (fun l => g (r l)) s k with hB
+  have hAB : ∀ (u : Unit) s k,|(fun u s k => A u s k-B u s k) u s k| ≤ D r*(1+T)^(-(1:ℝ)/6) :=
+    fun _ s k => hD r T hT s k
+  have hv : ∀ v : SlabCoord (Site n M) → ℝ,|bil (quantSymC (n:=n) (M:=M) Φ A) v v-bil (quantSymC (n:=n) (M:=M) Φ B) v v| ≤
+      (D r/2)*(1+(G^3)^2)*(1+T)^(-(1:ℝ)/6)*∑ x,v x^2+0*bil (faceBand (n:=n) (M:=M) 0) v v := by
+    intro v
+    rw [← bil_sub,quantSymC_sub,zero_mul,add_zero]
+    have k := quantSymC_bil_le (n:=n) (M:=M) Φ (fun _ => hb) (fun u s k => A u s k-B u s k)
+      (b:=D r*(1+T)^(-(1:ℝ)/6)) (by have := hD0 r; positivity) hAB v
+    rw [Fintype.card_unit,Nat.cast_one,one_mul] at k
+    calc _ ≤ _ := k
+      _ = _ := by ring
+  have := fibre_lift _ _ hv i Y
+  rw [zero_mul,add_zero] at this
+  calc _ ≤ _ := this
+    _ = _ := by ring
+
 end
 end SlabHeat3D
