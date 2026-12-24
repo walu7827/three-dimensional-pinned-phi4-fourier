@@ -610,7 +610,7 @@ theorem read_leg {ν : ℝ} (hν : 0<ν) {R : ℕ} (hR : 2*(R+1)<n+1) {fE fO : �
   refine (abs_add_le _ _).trans ?_
   exact add_le_add d1 d2
 
-/-- The face constant of `face_schur`. -/
+/-- The face constant of `face_form`. -/
 def faceC (s : ℝ) : ℝ := 4*(1+1/s)*(2*(1+1/s))^2
 
 theorem face_row {s : ℝ} (hs : 0<s) (x : I) :
@@ -649,7 +649,7 @@ theorem face_col {s : ℝ} (hs : 0<s) (y : I) :
 /-- **A face-localized matrix has a face-weighted form on both sides** (realization, "the slab
 changed as in Lemma le:gr-loc, at the cost of the face band"): if `|X(x,y)|≤Le^{-s\,d_F(x,y)}` then
 `|⟨a,Xb⟩|≤\frac{LC_s}2(\|a\|^2_{e^{-sd}}+\|b\|^2_{e^{-sd}})`. -/
-theorem face_schur (X : Matrix I I ℝ) {L s : ℝ} (hs : 0<s) (hL : 0 ≤ L)
+theorem face_form (X : Matrix I I ℝ) {L s : ℝ} (hs : 0<s) (hL : 0 ≤ L)
     (hX : ∀ x y,|X x y| ≤ L*Real.exp (-s*faceDist x y)) (a b : I → ℝ) :
     |bil X a b| ≤ L*faceC s*((1/2)*∑ x,Real.exp (-s*faceDepth x)*a x^2+(1/2)*∑ y,Real.exp (-s*faceDepth y)*b y^2) := by
   have row : ∀ x,∑ y,(abs (X x y)) ≤ L*faceC s*Real.exp (-s*faceDepth x) := fun x => by
