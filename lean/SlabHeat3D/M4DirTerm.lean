@@ -277,5 +277,64 @@ theorem hcorr_norm {ν : ℝ} {mE mO : Matrix I I ℝ} {aU ai F : ℝ} (hU : RC 
   rw [abs_of_pos (by norm_num : (0:ℝ)<1/4)]
   apply le_of_eq; ring
 
+/-! ### Summing the error forms of the one-leg transport -/
+
+theorem bil_smul_wdiag (c : ℝ) (ρ : I → ℝ) (y : J → ℝ) : bil (c • wdiag ρ) y y=c*wsum ρ y := by
+  rw [bil_smul,← wsum_bil]
+
+theorem bil_smul_dWE (c : ℝ) (U : Matrix I I ℝ) (ρ : I → ℝ) (y : J → ℝ) :
+    bil (c • dWE U ρ) y y=c*wsum ρ (dmv U y) := by
+  rw [bil_smul,← wsum_dW]
+
+theorem wsum_mono' {ρ ρ' : I → ℝ} (h : ∀ l,ρ l ≤ ρ' l) (y : J → ℝ) : wsum ρ y ≤ wsum ρ' y := by
+  unfold wsum
+  exact add_le_add (sum_le_sum fun l _ => mul_le_mul_of_nonneg_right (h l) (sq_nonneg _))
+    (sum_le_sum fun l _ => mul_le_mul_of_nonneg_right (h l) (sq_nonneg _))
+
+theorem wsum_nonneg' {ρ : I → ℝ} (h : ∀ l,0 ≤ ρ l) (y : J → ℝ) : 0 ≤ wsum ρ y := by
+  unfold wsum
+  exact add_nonneg (sum_nonneg fun l _ => mul_nonneg (h l) (sq_nonneg _))
+    (sum_nonneg fun l _ => mul_nonneg (h l) (sq_nonneg _))
+
+theorem wsum_cmul (c : ℝ) (ρ : I → ℝ) (y : J → ℝ) : wsum (fun l => c*ρ l) y=c*wsum ρ y := by
+  simp only [wsum,mul_assoc,← mul_sum]; ring
+
+/-- The face weight `e^{-σd}` of the summary. -/
+def faceWt (σ : ℝ) (l : I) : ℝ := Real.exp (-σ*faceDepth l)
+
+theorem faceWt_nonneg (σ : ℝ) (l : I) : 0 ≤ faceWt σ l := (Real.exp_pos _).le
+
+theorem exp_face_le {σ s : ℝ} (hσ : σ ≤ s) (l : I) : Real.exp (-s*faceDepth l) ≤ faceWt σ l := by
+  unfold faceWt; have : (0:ℝ) ≤ faceDepth l := Nat.cast_nonneg _
+  exact Real.exp_le_exp.mpr (by nlinarith)
+
+theorem depth_face_le {σ t : ℝ} (hσ : σ ≤ t/2) (l : I) : Real.exp (-(t/2)*depthR l) ≤ faceWt σ l := by
+  have e : depthR l=(faceDepth l:ℝ) := rfl
+  rw [e]; exact exp_face_le hσ l
+
+theorem wsum_rhoF {σ t : ℝ} (hσ : σ ≤ t/2) (R : ℕ) (y : J → ℝ) :
+    wsum (rhoF t R) y ≤ Real.exp (t*R)*wsum (faceWt σ) y := by
+  rw [← wsum_cmul]; refine wsum_mono' (fun l => ?_) y
+  unfold rhoF; exact mul_le_mul_of_nonneg_left (depth_face_le hσ l) (Real.exp_pos _).le
+
+theorem wsum_rho0 {σ t : ℝ} (hσ : σ ≤ t/2) (y : J → ℝ) :
+    wsum (rho0 t) y ≤ 2/t*wsum (fun _ => 1) y+(n+1)*wsum (faceWt σ) y := by
+  rw [← wsum_cmul,← wsum_cmul,← wsum_add']; refine wsum_mono' (fun l => ?_) y
+  unfold rho0
+  have := mul_le_mul_of_nonneg_left (depth_face_le (n:=n) (M:=M) hσ l) (by positivity : (0:ℝ) ≤ n+1)
+  linarith
+
+theorem wsum_rhoR {σ t : ℝ} (hσ : σ ≤ t/2) (R : ℕ) (y : J → ℝ) :
+    wsum (rhoR t R) y ≤ 2/t*wsum (fun _ => 1) y+(n+1)*Real.exp (t/2*R)*wsum (faceWt σ) y := by
+  rw [← wsum_cmul,← wsum_cmul,← wsum_add']; refine wsum_mono' (fun l => ?_) y
+  unfold rhoR
+  have := mul_le_mul_of_nonneg_left (depth_face_le (n:=n) (M:=M) hσ l)
+    (by positivity : (0:ℝ) ≤ (n+1)*Real.exp (t/2*R))
+  linarith
+
+theorem wsum_expf {σ s : ℝ} (hσ : σ ≤ s) (y : J → ℝ) :
+    wsum (fun x => Real.exp (-s*faceDepth x)) y ≤ wsum (faceWt (n:=n) (M:=M) σ) y :=
+  wsum_mono' (fun l => exp_face_le hσ l) y
+
 end
 end SlabHeat3D

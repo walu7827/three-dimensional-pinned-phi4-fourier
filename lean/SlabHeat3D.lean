@@ -664,3 +664,4 @@ import SlabHeat3D.M4DirAbsorb
 import SlabHeat3D.M4DirZero
 import SlabHeat3D.M4DirCoef
 import SlabHeat3D.M4DirTerm
+import SlabHeat3D.M4DirTermInst
