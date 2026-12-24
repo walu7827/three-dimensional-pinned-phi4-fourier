@@ -12379,3 +12379,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.polE_eq
 #print axioms SlabHeat3D.polO_eq
 #print axioms SlabHeat3D.frozen_pieces
+
+#print axioms SlabHeat3D.primitive_parts
+#print axioms SlabHeat3D.primitive_trace_left
+#print axioms SlabHeat3D.primitive_trace_right
