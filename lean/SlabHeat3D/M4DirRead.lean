@@ -956,5 +956,43 @@ theorem expand_form (ν g ε : ℝ) (hg : 0 ≤ g) (v : Field n M) {R : ℕ} {B 
   have a2 := abs_sub (bil FE x z) (bil FO z z)
   nlinarith [mul_nonneg hk s1,mul_nonneg hk s3,mul_nonneg hC s2,mul_nonneg hC s4]
 
+section
+open scoped Matrix.Norms.L2Operator
+
+theorem bil_en {X : Type*} [Fintype X] [DecidableEq X] (A : Matrix X X ℝ) (a b : X → ℝ) :
+    |bil A a b| ≤ ‖A‖*(FiniteMin.en a*FiniteMin.en b) := by
+  rw [bil_dot]
+  have cs := abs_real_inner_le_norm (WithLp.toLp 2 a : EuclideanSpace ℝ X) (WithLp.toLp 2 (A *ᵥ b))
+  have hi : inner ℝ (WithLp.toLp 2 a : EuclideanSpace ℝ X) (WithLp.toLp 2 (A *ᵥ b))=a ⬝ᵥ (A *ᵥ b) := by
+    simp only [PiLp.inner_apply,dotProduct]
+    exact sum_congr rfl fun x _ => by rw [real_inner_eq_re_inner]; simp [mul_comm]
+  rw [hi] at cs
+  have hx : FiniteMin.en (A *ᵥ b) ≤ ‖A‖*FiniteMin.en b := by
+    have := A.l2_opNorm_mulVec (WithLp.toLp 2 b)
+    simpa [FiniteMin.en] using this
+  have na : 0 ≤ FiniteMin.en a := norm_nonneg _
+  calc _ ≤ FiniteMin.en a*FiniteMin.en (A *ᵥ b) := cs
+    _ ≤ FiniteMin.en a*(‖A‖*FiniteMin.en b) := mul_le_mul_of_nonneg_left hx na
+    _=_ := by ring
+
+theorem bil_pert_eq {X : Type*} [Fintype X] (H P : Matrix X X ℝ) (y : X → ℝ) :
+    bil (Pᵀ*H+H*P) y y=bil H (P *ᵥ y) y+bil H y (P *ᵥ y) := by
+  rw [bil_add]
+  unfold bil
+  rw [pair_left,pair_right]
+  simp only [transpose_apply,mulVec,dotProduct]
+
+/-- **A perturbation of the generator, operator-norm form**: `|⟨y,(P^TH+HP)y⟩|≤2‖H‖‖Py‖‖y‖`. -/
+theorem pert_en {X : Type*} [Fintype X] [DecidableEq X] (H P : Matrix X X ℝ) (y : X → ℝ) :
+    |bil (Pᵀ*H+H*P) y y| ≤ 2*‖H‖*(FiniteMin.en (P *ᵥ y)*FiniteMin.en y) := by
+  rw [bil_pert_eq]
+  have h1 := bil_en H (P *ᵥ y) y
+  have h2 := bil_en H y (P *ᵥ y)
+  refine (abs_add_le _ _).trans ?_
+  nlinarith
+
+
+end
+
 end
 end SlabHeat3D
