@@ -709,3 +709,5 @@ import SlabHeat3D.M4RetAllS
 import SlabHeat3D.M4RetSign3
 import SlabHeat3D.M4RetWSym
 import SlabHeat3D.M4RetPerW
+import SlabHeat3D.M4RetSample3
+import SlabHeat3D.M4RetTriRate
