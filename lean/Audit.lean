@@ -12419,3 +12419,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.om_cont
 #print axioms SlabHeat3D.EulerSum.sym_even
 #print axioms SlabHeat3D.EulerSum.sym_odd
+#print axioms SlabHeat3D.wtp_one
+#print axioms SlabHeat3D.wtp_even
+#print axioms SlabHeat3D.wtp_odd
+#print axioms SlabHeat3D.wtp_family
+#print axioms SlabHeat3D.gW_ok

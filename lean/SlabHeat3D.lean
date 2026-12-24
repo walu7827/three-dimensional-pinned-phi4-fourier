@@ -752,6 +752,7 @@ import SlabHeat3D.M4Ret2FrzQ
 import SlabHeat3D.M4Ret2FrzN
 import SlabHeat3D.M4Ret2WtD
 import SlabHeat3D.M4Ret2WtH
+import SlabHeat3D.M4Ret2WtF
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
