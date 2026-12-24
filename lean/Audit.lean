@@ -11850,3 +11850,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.wsum_dW
 #print axioms SlabHeat3D.drv_bil
 #print axioms SlabHeat3D.transport_leg_mat
+#print axioms SlabHeat3D.bare_consts

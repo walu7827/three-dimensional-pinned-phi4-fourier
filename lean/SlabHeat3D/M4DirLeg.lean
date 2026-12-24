@@ -448,5 +448,46 @@ theorem transport_leg_mat {ν ε : ℝ} (hν : 0<ν) (v : Field n M) {U U1 : Mat
   rw [hX,hY]
   exact h
 
+/-- **The bare-root constants of `transport_leg`**, uniform in `n,M,R`: rates `t ≤ s` with the decay
+of `Ω` (rate `s`, hence also `t`) and of `Ω^{-1}` (rate `t`), and the row sums and the weighted
+column sums of `|Ω|` for the weights `1` and `ρ_F`. -/
+theorem bare_consts {ν : ℝ} (hν : 0<ν) :
+    ∃ t s Q Qi AU K1 KF : ℝ,0<t ∧ t ≤ s ∧ 0 ≤ Q ∧ 0 ≤ Qi ∧ 1 ≤ AU*K1 ∧ 1 ≤ AU*KF ∧
+      ∀ (n M : ℕ) [NeZero M] (R : ℕ),
+      (∀ i j : Site n M,|bareRoot ν n M i j| ≤ Q*Real.exp (-t*torusSteps i j)) ∧
+      (∀ i j : Site n M,|bareRoot ν n M i j| ≤ Q*Real.exp (-s*torusSteps i j)) ∧
+      (∀ i j : Site n M,|(bareRoot ν n M)⁻¹ i j| ≤ Qi*Real.exp (-t*torusSteps i j)) ∧
+      (∀ l : Site n M,∑ u,(abs (bareRoot ν n M l u)) ≤ AU) ∧
+      (∀ u : Site n M,∑ l,(fun _ => (1:ℝ)) l*(abs (bareRoot ν n M l u)) ≤ K1*(fun _ => (1:ℝ)) u) ∧
+      (∀ u : Site n M,∑ l,rhoF t (R+1) l*(abs (bareRoot ν n M l u)) ≤ KF*rhoF t (R+1) u) := by
+  obtain ⟨s,hs,Q,hQ,hU⟩ := bare_root_decay hν
+  obtain ⟨tV,htV,Qi,hQi,hV⟩ := inv_root_decay hν
+  set t := min s tV
+  have ht : 0<t := lt_min hs htV
+  have hts : t ≤ s := min_le_left _ _
+  have htV' : t ≤ tV := min_le_right _ _
+  set c := Q*(2*(1+1/(s-t/2)))^3
+  refine ⟨t,s,Q,Qi,max (Q*(2*(1+1/(s/2)))^3) 1,max c 1,max c 1,ht,hts,hQ.le,hQi.le,?_,?_,?_⟩
+  · nlinarith [le_max_right (Q*(2*(1+1/(s/2)))^3) 1,le_max_right c 1]
+  · nlinarith [le_max_right (Q*(2*(1+1/(s/2)))^3) 1,le_max_right c 1]
+  intro n M _ R
+  have mono : ∀ (a b : ℝ),a ≤ b → ∀ i j : Site n M,Real.exp (-b*torusSteps i j) ≤ Real.exp (-a*torusSteps i j) := by
+    intro a b hab i j
+    have h0 : (0:ℝ) ≤ (torusSteps i j:ℝ) := Nat.cast_nonneg _
+    exact Real.exp_le_exp.mpr (by nlinarith)
+  have hUt : ∀ i j : Site n M,|bareRoot ν n M i j| ≤ Q*Real.exp (-t*torusSteps i j) := fun i j =>
+    (hU n M i j).trans (mul_le_mul_of_nonneg_left (mono t s hts i j) hQ.le)
+  refine ⟨hUt,hU n M,fun i j => (hV n M i j).trans (mul_le_mul_of_nonneg_left (mono t tV htV' i j) hQi.le),
+    fun l => (row_exp_sum _ hQ.le hs (hU n M) l).trans (le_max_left _ _),fun u => ?_,fun u => ?_⟩
+  · have h := weight_move (bareRoot ν n M) hQ.le ht hts (hU n M) zero_le_one le_rfl u
+    simp only [zero_mul,add_zero] at h
+    simp only [one_mul,mul_one] at h ⊢
+    exact h.trans (le_max_left _ _)
+  · have h := weight_move (bareRoot ν n M) hQ.le ht hts (hU n M) le_rfl (Real.exp_pos (t*((R+1:ℕ):ℝ))).le u
+    simp only [zero_add] at h
+    simp only [rhoF]
+    refine h.trans ?_
+    exact mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+
 end
 end SlabHeat3D
