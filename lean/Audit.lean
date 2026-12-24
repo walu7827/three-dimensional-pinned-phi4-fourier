@@ -12048,3 +12048,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.psd_of_bil
 #print axioms SlabHeat3D.legOp_sub
 #print axioms SlabHeat3D.tensor_step
+#print axioms SlabHeat3D.bil_symm_part
+#print axioms SlabHeat3D.drift_symm_part
+#print axioms SlabHeat3D.dir_transport
