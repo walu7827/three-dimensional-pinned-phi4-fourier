@@ -12301,3 +12301,15 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ret2_tenF
 #print axioms SlabHeat3D.ker_hb_leg
 #print axioms SlabHeat3D.ret2_fullF
+#print axioms SlabHeat3D.fromBlocks_sub'
+#print axioms SlabHeat3D.realMat_add'
+#print axioms SlabHeat3D.realMat_subE
+#print axioms SlabHeat3D.realMat_subO
+#print axioms SlabHeat3D.m2
+#print axioms SlabHeat3D.realMat_root
+#print axioms SlabHeat3D.midK_left
+#print axioms SlabHeat3D.posJ_fromBlocks
+#print axioms SlabHeat3D.posJ_fromBlocksO
+#print axioms SlabHeat3D.realMat_posE
+#print axioms SlabHeat3D.realMat_posO
+#print axioms SlabHeat3D.realMat_frozen
