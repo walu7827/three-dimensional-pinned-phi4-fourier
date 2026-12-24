@@ -12011,3 +12011,12 @@ import SlabHeat3D
 #print axioms SlabHeat3D.FiniteMin.dir_boundary_u
 #print axioms SlabHeat3D.slab_boundary_u
 #print axioms SlabHeat3D.leg_transport
+#print axioms SlabHeat3D.upRBlock_norm
+#print axioms SlabHeat3D.dnRBlock_norm
+#print axioms SlabHeat3D.fromBlocks_norm_le
+#print axioms SlabHeat3D.realMat_norm_le
+#print axioms SlabHeat3D.sym_norm
+#print axioms SlabHeat3D.FiniteMin.bdH
+#print axioms SlabHeat3D.FiniteMin.proj_norm_le
+#print axioms SlabHeat3D.FiniteMin.pow_norm_le
+#print axioms SlabHeat3D.FiniteMin.faceH_norm
