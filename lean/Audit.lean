@@ -12276,3 +12276,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.momT_mulVec
 #print axioms SlabHeat3D.face_w
 #print axioms SlabHeat3D.depth_band
+#print axioms SlabHeat3D.FiniteMin.dir_boundary_u
+#print axioms SlabHeat3D.slab_boundary_u
+#print axioms SlabHeat3D.leg_transport
+#print axioms SlabHeat3D.dir_transport
+#print axioms SlabHeat3D.dir_transport_y
+#print axioms SlabHeat3D.dir_transport_ten
+#print axioms SlabHeat3D.dir_transport_tenC
+#print axioms SlabHeat3D.faceHM_symm

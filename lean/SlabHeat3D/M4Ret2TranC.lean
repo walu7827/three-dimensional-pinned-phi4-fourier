@@ -28,6 +28,7 @@ theorem dir_transport_tenC {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) 
     ∃ Hb : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,Hbᵀ=Hb ∧
     (∀ x z : SlabCoord (Site n M) → ℝ,|bil Hb x z| ≤ (KH/2)*(∑ w,x w^2+∑ w,z w^2)) ∧
     (∀ y : SlabCoord (Site n M) → ℝ,|bil Hb y y| ≤ KH*∑ l ∈ Finset.range (2*R+5),faceMom U y l^2) ∧
+    (∃ cb : ℕ → ℝ,(∀ l,|cb l| ≤ KH) ∧ Hb=∑ l ∈ Finset.range (2*R+3),cb l • faceHM B l) ∧
     let Sw := fun t => 1+τ • (symA U ν S c d fE fO t-Cn • Hb+δb • ((B^(2*R+4))ᵀ*B^(2*R+4)))
     let Ss := fun t => (1/2:ℝ) • (Sw t+(Sw t)ᵀ)
     ∀ t ∈ Set.Icc 0 T0,t ≠ T1 →
@@ -52,8 +53,8 @@ theorem dir_transport_tenC {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) 
   refine ⟨K,Cn,b,η₀,Cf,hK,hCn,hb,hη₀,hCf,fun {δb} hδb => ?_⟩
   obtain ⟨τ1,KH,hτ1,hKH,dy2⟩ := dy hδb
   refine ⟨τ1,KH,hτ1,hKH,fun {τ} hτ hτ1' {δ} hδ n M _ ε hε hs heε hR hn2 c0 hv fE fO hf => ?_⟩
-  obtain ⟨Hb,hHb,hHo,hHf,dy3⟩ := dy2 hτ hτ1' hδ n M ε hε hs heε hR hf
-  refine ⟨Hb,hHb,hHo,hHf,?_⟩
+  obtain ⟨Hb,hHb,hHo,hHf,hHs,dy3⟩ := dy2 hτ hτ1' hδ n M ε hε hs heε hR hf
+  refine ⟨Hb,hHb,hHo,hHf,hHs,?_⟩
   intro Sw Ss t ht hT S' a s Kc Kc' κ hKd hKb hKn Sn Sn' j Z
   obtain ⟨h1,h2,h3,h4⟩ := dy3 t ht hT
   have hn : 0<n := by omega
