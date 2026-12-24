@@ -11884,3 +11884,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ptsum_ndiff
 #print axioms SlabHeat3D.evenK_ptsum
 #print axioms SlabHeat3D.oddK_ptsum
+#print axioms SlabHeat3D.faceMom_eq
+#print axioms SlabHeat3D.slab_boundary
+#print axioms SlabHeat3D.faceMom_sq
+#print axioms SlabHeat3D.band_absorb
