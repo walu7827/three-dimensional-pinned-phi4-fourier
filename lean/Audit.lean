@@ -12475,3 +12475,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.p1_trig_U
 #print axioms SlabHeat3D.p1_leg_U
 #print axioms SlabHeat3D.p1_ten_U
+#print axioms SlabHeat3D.driven_laplace_eq
