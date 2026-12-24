@@ -12379,3 +12379,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.polE_eq
 #print axioms SlabHeat3D.polO_eq
 #print axioms SlabHeat3D.frozen_pieces
+#print axioms SlabHeat3D.root_norm_le
+#print axioms SlabHeat3D.midK_norm_gm
+#print axioms SlabHeat3D.gm_one
+#print axioms SlabHeat3D.term_frozen
+#print axioms SlabHeat3D.symA_frozen
