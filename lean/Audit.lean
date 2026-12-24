@@ -11836,3 +11836,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gm_add
 #print axioms SlabHeat3D.phys_midK
 #print axioms SlabHeat3D.offdiag_leg
+#print axioms SlabHeat3D.midK_neg
+#print axioms SlabHeat3D.transport_leg
