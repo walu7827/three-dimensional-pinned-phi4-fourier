@@ -12469,3 +12469,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gB_aB_sum
 #print axioms SlabHeat3D.gB_aB_q
 #print axioms SlabHeat3D.main_symbol_pt
+#print axioms SlabHeat3D.driven_causal
+#print axioms SlabHeat3D.driven_global_growth
+#print axioms SlabHeat3D.driven_global_bulk
