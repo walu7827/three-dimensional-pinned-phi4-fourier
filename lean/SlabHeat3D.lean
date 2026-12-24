@@ -767,3 +767,5 @@ import SlabHeat3D.M6Fiber
 import SlabHeat3D.M6Collision
 import SlabHeat3D.M6Graph
 import SlabHeat3D.M6Primal
+import SlabHeat3D.M6Closure
+import SlabHeat3D.M6KineticAnalytic
