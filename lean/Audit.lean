@@ -12492,3 +12492,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ray_fiber_neg
 #print axioms SlabHeat3D.ray_fiber_primitive
 #print axioms SlabHeat3D.ray_fiber_ae
+#print axioms SlabHeat3D.ray_laplace_real
+#print axioms SlabHeat3D.ray_int_memLp
