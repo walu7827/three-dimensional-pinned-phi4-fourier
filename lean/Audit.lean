@@ -12419,3 +12419,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.om_cont
 #print axioms SlabHeat3D.EulerSum.sym_even
 #print axioms SlabHeat3D.EulerSum.sym_odd
+#print axioms SlabHeat3D.PrimitiveState.left_sq_integrable
+#print axioms SlabHeat3D.PrimitiveState.right_sq_integrable
+#print axioms SlabHeat3D.PrimitiveState.parts_slab
