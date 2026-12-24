@@ -741,5 +741,6 @@ import SlabHeat3D.M4Ret2TranC
 import SlabHeat3D.M4Ret2Full
 import SlabHeat3D.M4Ret2CorrT
 import SlabHeat3D.M4Ret2Face
+import SlabHeat3D.M4Ret2FaceD
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge

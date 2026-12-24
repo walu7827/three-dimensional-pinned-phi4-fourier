@@ -12284,3 +12284,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.dir_transport_ten
 #print axioms SlabHeat3D.dir_transport_tenC
 #print axioms SlabHeat3D.faceHM_symm
+#print axioms SlabHeat3D.drift_row
+#print axioms SlabHeat3D.face_steps
+#print axioms SlabHeat3D.rowB_decay
+#print axioms SlabHeat3D.face_X
