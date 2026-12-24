@@ -753,3 +753,4 @@ import SlabHeat3D.M4Ret2FrzN
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
+import SlabHeat3D.M6Fiber

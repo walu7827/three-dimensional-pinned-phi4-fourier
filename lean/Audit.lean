@@ -12384,3 +12384,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.gm_one
 #print axioms SlabHeat3D.term_frozen
 #print axioms SlabHeat3D.symA_frozen
+
+#print axioms SlabHeat3D.primitive_parts
+#print axioms SlabHeat3D.primitive_trace_left
+#print axioms SlabHeat3D.primitive_trace_right
