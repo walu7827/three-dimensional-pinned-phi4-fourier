@@ -12207,3 +12207,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.weight_far
 #print axioms SlabHeat3D.EulerSum.weight_cut
 #print axioms SlabHeat3D.EulerSum.retW_far
+#print axioms SlabHeat3D.retW_diff
+#print axioms SlabHeat3D.retW_eps
+#print axioms SlabHeat3D.retW_leg
+#print axioms SlabHeat3D.retW_int
