@@ -707,3 +707,4 @@ import SlabHeat3D.M4RetInsS
 import SlabHeat3D.M4PosLocalGen
 import SlabHeat3D.M4RetAllS
 import SlabHeat3D.M4RetSign3
+import SlabHeat3D.M4RetWSym
