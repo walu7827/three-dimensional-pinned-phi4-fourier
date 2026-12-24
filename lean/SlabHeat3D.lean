@@ -696,3 +696,4 @@ import SlabHeat3D.M4RetFaceMom
 import SlabHeat3D.M4RetWeight
 import SlabHeat3D.M4RetLine1
 import SlabHeat3D.M4RetLine1T
+import SlabHeat3D.M4RetLine1W

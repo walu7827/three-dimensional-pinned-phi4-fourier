@@ -163,7 +163,7 @@ theorem ret_weight_leg {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0
     (TE TO : ι → SlabWave → ℝ) (hTE : ∀ i k,TE i (-k)=TE i k) (hTO : ∀ i k,TO i (-k)=-TO i k)
     {BT : ℝ} (hBT : ∀ i k,|TE i k| ≤ BT ∧ |TO i k| ≤ BT) {T : ℝ} (hT : 0 ≤ T)
     {τ1 Cn KH : ℝ} (hτ1 : 0 ≤ τ1) (hCn : 0 ≤ Cn) (hKH : 0 ≤ KH) (L : ℕ) {ζ : ℝ} (hζ : 0<ζ) :
-    ∃ σ K1 Bs G D Bd : ℝ,∃ Rr N : ℕ,∃ C C1 α0 : ℝ,0<σ ∧ 0 ≤ K1 ∧ 0 ≤ D ∧ 0 ≤ Bd ∧ 0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧
+    ∃ σ K1 Bs G D Bd : ℝ,∃ Rr N : ℕ,∃ C C1 α0 : ℝ,0<σ ∧ 0 ≤ K1 ∧ 0 ≤ Bs ∧ 0 ≤ D ∧ 0 ≤ Bd ∧ 0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧
     ∀ n ≥ N,∀ (M : ℕ) [NeZero M] (ε : ℝ) (hε : 0 ≤ ε) (hs : 3*ε<ν^4),ε ≤ e0 → 2*(R+1)<n+1 →
     ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R (fE i) ∧ PtSum A R (fO i)) →
     (∀ i,∀ k : SlabGrid n M,perHat (wrapP (fE i)) k=TE i (gwv k)) →
@@ -209,7 +209,7 @@ theorem ret_weight_leg {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0
   have hK1 : 0 ≤ K1 := by positivity
   obtain ⟨D,Bd,Rr,N,C,C1,α0,hD,hBd,hC,hC1,hα0,h⟩ :=
     ret_split (ι:=Unit ⊕ ({i // i ∈ S} × Bool)) hν hCL hGb hBs hT hσ.le hEb hζ
-  refine ⟨σ,K1,Bs,Gb,D,Bd,Rr,N,C,C1,α0,hσ,hK1,hD,hBd,hC,hC1,hα0,?_⟩
+  refine ⟨σ,K1,Bs,Gb,D,Bd,Rr,N,C,C1,α0,hσ,hK1,hBs,hD,hBd,hC,hC1,hα0,?_⟩
   intro n hn M _ ε hε hs heε hR fE fO hf hfE hfO Hb E hHb hE hHo hHf eE heE hEo τ δ hτ hττ hδ hα t ht v
   set U := hartreeEnergyRoot n M hν zero_le_one hε hs
   set SA := symA U ν S c d fE fO t
