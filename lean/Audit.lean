@@ -12465,3 +12465,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.wtOK_swap
 #print axioms SlabHeat3D.EulerSum.jLim_tri_false
 #print axioms SlabHeat3D.gW_false
+#print axioms SlabHeat3D.loss_neg
+#print axioms SlabHeat3D.gB_aB_sum
+#print axioms SlabHeat3D.gB_aB_q
+#print axioms SlabHeat3D.main_symbol_pt

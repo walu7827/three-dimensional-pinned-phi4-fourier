@@ -18,15 +18,6 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {ν : ℝ} (p : 0<ν)
 
-theorem nvel_neg (k : SlabWave) : nvel ν (-k)=-nvel ν k := by
-  have e : bareFrequency ν (0,-k)=bareFrequency ν (0,k) := om_negk k
-  have f : (fourier 1 (-k).1).im=-(fourier 1 k.1).im := by
-    rw [Prod.fst_neg,fourier_apply,fourier_apply,smul_neg,AddCircle.toCircle_neg,Circle.coe_inv,
-      Complex.inv_im]
-    have := Circle.normSq_coe (AddCircle.toCircle ((1:ℤ) • k.1))
-    rw [this,div_one]
-  simp only [nvel,e,f,neg_div]
-
 include p in
 /-- **`λ` is even**: `λ(-k)=λ(k)`. -/
 theorem loss_neg (k : SlabWave) : loss208 ν (-k)=loss208 ν k := by
