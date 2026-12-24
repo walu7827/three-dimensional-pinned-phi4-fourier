@@ -12078,3 +12078,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.wB_step
 #print axioms SlabHeat3D.err_bound
 #print axioms SlabHeat3D.p1_trig
+#print axioms SlabHeat3D.pwsum_exp
+#print axioms SlabHeat3D.polMat_sub
+#print axioms SlabHeat3D.polMat_const_bil
+#print axioms SlabHeat3D.p1_leg
+#print axioms SlabHeat3D.p1_ten
