@@ -12193,3 +12193,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.cut3_diag
 #print axioms SlabHeat3D.pair_leg
 #print axioms SlabHeat3D.cut3_leg
+#print axioms SlabHeat3D.EulerSum.retSym_flip
+#print axioms SlabHeat3D.cut3_leg_real
