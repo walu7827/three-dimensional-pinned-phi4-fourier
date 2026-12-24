@@ -222,5 +222,37 @@ theorem diag_half_polMat (A B C D : Matrix I I ℝ) (lA lB lC lD : SlabGrid n M 
     have : ((k',s'):SlabGrid n M × Bool) ≠ (k,s) := fun h => hk (congrArg Prod.fst h)
     rw [if_neg this,mul_zero]
 
+/-- **The periodic first-order matrix reads out `v_s∂_xa_s`**: the polarization-diagonal half of
+the frozen first-order matrix of `diag_first` is the multiplier sampled from
+`s·∂_θΩ·(Ω^2c_E\hat f_E-isΩc_O\hat f_O)` (`bareFreq_deriv`), i.e. the periodically sampled wave-number
+factor of `[v_s∂_xa_s]`. -/
+theorem first_polMat {ν : ℝ} (hν : 0<ν) (fE fO : I → ℝ) (hE : ∀ d,fE (-d)=fE d) (hO : ∀ d,fO (-d)=-fO d)
+    (cE cO : ℝ) :
+    let DE : I → ℝ := fun d => cE*(fE (d-normalUnit n M)-fE (d+normalUnit n M))
+    let DO : I → ℝ := fun d => cO*(fO (d-normalUnit n M)-fO (d+normalUnit n M))
+    let F := fromBlocks 0 ((1/2:ℝ) • (bareRoot ν n M*perK DE)) ((1/2:ℝ) • ((perK DE)ᵀ*bareRoot ν n M))
+      (-((1/2:ℝ) • (perK DO+(perK DO)ᵀ)))
+    (1/2:ℝ) • (F-rotS*F*rotS)=polMat (fun β => waveSign β.2*((fourier 1 (gridAngle β.1.1)).im/
+      (bareFrequency ν (gridPoint 0 β.1):ℂ))*((bareFrequency ν (gridPoint 0 β.1):ℂ)^2*(cE*perHat fE β.1)-
+        Complex.I*waveSign β.2*(bareFrequency ν (gridPoint 0 β.1):ℂ)*(cO*perHat fO β.1))) := by
+  intro DE DO F
+  have hU := root_char' (n:=n) (M:=M) hν
+  have hDE := perK_char DE
+  have hDEt : ∀ k,cAct (perK DE)ᵀ (slabChar k)=conj (perHat DE k) • slabChar k := by
+    intro k; rw [perK_transpose,perK_char,perHat_neg]
+  have hDOt : ∀ k,cAct (perK DO)ᵀ (slabChar k)=conj (perHat DO k) • slabChar k := by
+    intro k; rw [perK_transpose,perK_char,perHat_neg]
+  have h := diag_half_polMat (0 : Matrix I I ℝ) ((1/2:ℝ) • (bareRoot ν n M*perK DE))
+    ((1/2:ℝ) • ((perK DE)ᵀ*bareRoot ν n M)) (-((1/2:ℝ) • (perK DO+(perK DO)ᵀ)))
+    (fun _ => 0) (fun k => ((1/2:ℝ):ℂ)*(bareFrequency ν (gridPoint 0 k)*perHat DE k))
+    (fun k => ((1/2:ℝ):ℂ)*(conj (perHat DE k)*bareFrequency ν (gridPoint 0 k)))
+    (fun k => -(((1/2:ℝ):ℂ)*(perHat DO k+conj (perHat DO k))))
+    (fun k => by rw [cAct_zero'])
+    (fun k => by rw [cAct_smul,cAct_mul,hDE,cAct_smulv,hU,smul_smul,smul_smul]; ring_nf)
+    (fun k => by rw [cAct_smul,cAct_mul,hU,cAct_smulv,hDEt,smul_smul,smul_smul]; ring_nf)
+    (fun k => by rw [cAct_neg,cAct_smul,cAct_add,perK_char,hDOt,← add_smul,smul_smul,neg_smul])
+  refine h.trans (congrArg polMat (funext fun β => ?_))
+  exact diag_first hν fE fO hE hO cE cO β.1 β.2
+
 end
 end SlabHeat3D
