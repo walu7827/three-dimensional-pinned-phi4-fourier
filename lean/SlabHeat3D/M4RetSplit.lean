@@ -21,13 +21,13 @@ theorem DT_vec {ν : ℝ} {T Bd : ℝ} (hBd0 : 0 ≤ Bd) (hBd : ∀ k s,‖dT ν
     ∑ x,(DT (n:=n) (M:=M) ν T *ᵥ v) x^2 ≤ Bd^2*∑ x,v x^2 :=
   polMat_vec (fun β => hBd _ _) hBd0 v
 
-theorem ret_split {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] (g : ι → ℝ → ℝ) {L G : ℝ} (hL : 0 ≤ L) (hG0 : 0 ≤ G)
-    (hgL : ∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|g i x-g i y| ≤ L*|x-y|)
-    (hG : ∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,|g i x| ≤ G)
-    (A : ι → Bool → SlabWave → ℝ) (hA : ∀ i s k,A i (!s) (-k)=A i s k) {B : ℝ} (hB : 0 ≤ B)
-    (hAB : ∀ i s k,|A i s k| ≤ B) {T : ℝ} (hT : 0 ≤ T) {σ : ℝ} (hσ : 0 ≤ σ) {Eb : ℝ} (hEb0 : 0 ≤ Eb)
+theorem ret_split {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] {L G : ℝ} (hL : 0 ≤ L) (hG0 : 0 ≤ G)
+    {B : ℝ} (hB : 0 ≤ B) {T : ℝ} (hT : 0 ≤ T) {σ : ℝ} (hσ : 0 ≤ σ) {Eb : ℝ} (hEb0 : 0 ≤ Eb)
     {ζ : ℝ} (hζ : 0<ζ) :
-    ∃ D Bd : ℝ,∃ R N : ℕ,∃ C C1 α0 : ℝ,0 ≤ D ∧ 0 ≤ Bd ∧ 0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧
+    ∃ D Bd : ℝ,∃ R N : ℕ,∃ C C1 α0 : ℝ,0 ≤ D ∧ 0 ≤ Bd ∧ 0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧ ∀ (g : ι → ℝ → ℝ),
+    (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|g i x-g i y| ≤ L*|x-y|) →
+    (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,|g i x| ≤ G) →
+    ∀ (A : ι → Bool → SlabWave → ℝ),(∀ i s k,A i (!s) (-k)=A i s k) → (∀ i s k,|A i s k| ≤ B) →
     ∀ n ≥ N,∀ M (_ : NeZero M) (S E2 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ),Sᵀ=S → E2ᵀ=E2 →
     ∀ {α β e2 : ℝ},0 ≤ α → α ≤ α0 → 0 ≤ β → 0 ≤ e2 →
     (∀ y,|bil (S-E2-quantSymC g A) y y| ≤ α*∑ x,y x^2+β*∑ x,faceWt σ (jSite x)*y x^2) →
@@ -37,11 +37,11 @@ theorem ret_split {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] (g : ι → �
       (ζ+(Fintype.card ι:ℝ)*((B*(D*(1+T)^(-(1:ℝ)/6))/2)*(1+G^2))+(e2/2)*(1+Bd^2))*∑ x,v x^2+
         C*bil (faceBand R) v v+C1*β*∑ x,faceWt σ (jSite x)*v x^2 := by
   obtain ⟨Bd,hBd0,hBd⟩ := dT_uniform hν
-  obtain ⟨D,R,N,C,C1,α0,hD,hC,hC1,hα0,h⟩ := ret_one hν g hL hG0 hgL hG A hA hB hAB hT hσ hEb0 hζ
+  obtain ⟨D,R,N,C,C1,α0,hD,hC,hC1,hα0,h⟩ := ret_one (ι:=ι) hν hL hG0 hB hT hσ hEb0 hζ
   refine ⟨D,Bd,R,N,C,C1,α0,hD,hBd0,hC,hC1,hα0,?_⟩
-  intro n hn M _ S E2 hS hE2 α β e2 hα hαα hβ he2 hQ hEb hE2b v
+  intro g hgL hG A hA hAB n hn M _ S E2 hS hE2 α β e2 hα hαα hβ he2 hQ hEb hE2b v
   have hS' : (S-E2)ᵀ=S-E2 := by rw [transpose_sub,hS,hE2]
-  have k := h n hn M ‹_› (S-E2) hS' hα hαα hβ hQ hEb v
+  have k := h g hgL hG A hA hAB n hn M ‹_› (S-E2) hS' hα hαα hβ hQ hEb v
   have split : S*DT ν T=(S-E2)*DT ν T+E2*DT ν T := by rw [Matrix.sub_mul]; abel
   rw [split,bil_add,bil_mulRt E2]
   have k2 := hE2b v (DT (n:=n) (M:=M) ν T *ᵥ v)

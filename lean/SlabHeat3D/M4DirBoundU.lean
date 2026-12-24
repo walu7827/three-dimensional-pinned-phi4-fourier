@@ -376,7 +376,7 @@ theorem leg_transport {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00
     refine this.trans (mul_le_mul_of_nonneg_right (by linarith) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
   · -- `I/2≤S≤3I/2`
     rw [← hβ0d] at hβ hHn
-    have hAn := hKA n M ε hε hs heε hR (fun i => ⟨(hf i).1,(hf i).2.1⟩) t ht
+    have hAn := (hKA n M ε hε hs heε hR (fun i => ⟨(hf i).1,(hf i).2.1⟩) t ht).1
     have hP : ‖(((energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ)^(2*R+4))ᵀ*
         ((energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ)^(2*R+4)‖ ≤ (β0^(2*R+4))^2 := by
       have pw : ‖((energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ)^(2*R+4)‖ ≤ β0^(2*R+4) :=

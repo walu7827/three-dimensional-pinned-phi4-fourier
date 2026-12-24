@@ -224,13 +224,14 @@ theorem sampleC_flip {ρ : Bool → SlabWave → ℂ} (hρ : ∀ s k,ρ (!s) (-k
 /-- **One leg** (directional.tex, proof of le:dir-return, `𝒫_j` part): for Lipschitz position factors,
 real wave-number factors `A_i` and a continuous multiplier `ρ` with `ρ_{-s}(-k)=\overline{ρ_s(k)}`,
 `⟨v,[a]ρv⟩≥⟨v,[a\,\mathrm{Re}ρ]v⟩` up to `ζ‖v‖^2` and a face band, for `n≥N`. -/
-theorem fric_leg {ι : Type} [Fintype ι] (g : ι → ℝ → ℝ) {L G : ℝ} (hL : 0 ≤ L) (hG0 : 0 ≤ G)
-    (hgL : ∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|g i x-g i y| ≤ L*|x-y|)
-    (hG : ∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,|g i x| ≤ G)
-    (A : ι → Bool → SlabWave → ℝ) (hA : ∀ i s k,A i (!s) (-k)=A i s k) {B : ℝ} (hB : 0 ≤ B)
-    (hAB : ∀ i s k,|A i s k| ≤ B) (ρ : Bool → SlabWave → ℂ) (hρc : ∀ s,Continuous (ρ s))
+theorem fric_leg {ι : Type} [Fintype ι] {L G : ℝ} (hL : 0 ≤ L) (hG0 : 0 ≤ G) {B : ℝ} (hB : 0 ≤ B)
+    (ρ : Bool → SlabWave → ℂ) (hρc : ∀ s,Continuous (ρ s))
     (hρ : ∀ s k,ρ (!s) (-k)=conj (ρ s k)) {ζ : ℝ} (hζ : 0<ζ) :
-    ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧ ∀ n ≥ N,∀ M (_ : NeZero M) (v : SlabCoord (Site n M) → ℝ),
+    ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧ ∀ (g : ι → ℝ → ℝ),
+    (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|g i x-g i y| ≤ L*|x-y|) →
+    (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,|g i x| ≤ G) →
+    ∀ (A : ι → Bool → SlabWave → ℝ),(∀ i s k,A i (!s) (-k)=A i s k) → (∀ i s k,|A i s k| ≤ B) →
+    ∀ n ≥ N,∀ M (_ : NeZero M) (v : SlabCoord (Site n M) → ℝ),
       |bil (quantSymC g A*polMat (sampleC ρ)) v v-bil (quantSymC g (fun i s k => A i s k*(ρ s k).re)) v v| ≤
         ζ*∑ x,v x^2+C*bil (faceBand R) v v := by
   classical
@@ -250,7 +251,7 @@ theorem fric_leg {ι : Type} [Fintype ι] (g : ι → ℝ → ℝ) {L G : ℝ} (
   have hh : ∀ e : {e // e ∈ H},|(e.1).1| ≤ (R:ℤ) := fun e => by
     rw [Int.abs_eq_natAbs]; exact_mod_cast Finset.le_sup (f:=fun e : ℤ × ℤ × ℤ => e.1.natAbs) e.2
   set K := 3*m*Cs*L*R*(t2*B^2+1/t2)/(2*ζ)
-  refine ⟨R,⌈K⌉₊+2*R+1,m*((1/2)*(2*G*Cs*(1/t2))),by positivity,fun n hn M _ v => ?_⟩
+  refine ⟨R,⌈K⌉₊+2*R+1,m*((1/2)*(2*G*Cs*(1/t2))),by positivity,fun g hgL hG A hA hAB n hn M _ v => ?_⟩
   have hR : 2*R<n+1 := by omega
   have hn1 : 1 ≤ n := by omega
   have hn0 : (0:ℝ)<n := by exact_mod_cast hn1

@@ -82,7 +82,8 @@ theorem sym_norm {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he00 : 0 ≤ e0) (S : Finse
     ∃ KA : ℝ,0 ≤ KA ∧
     ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (hε : 0 ≤ ε) (hs : 3*ε<ν^4),ε ≤ e0 → 2*(R+1)<n+1 →
     ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R (fE i) ∧ PtSum A R (fO i)) →
-    ∀ t ∈ Icc 0 T0,‖symA (hartreeEnergyRoot n M hν zero_le_one hε hs) ν S c d fE fO t‖ ≤ KA := by
+    ∀ t ∈ Icc 0 T0,‖symA (hartreeEnergyRoot n M hν zero_le_one hε hs) ν S c d fE fO t‖ ≤ KA ∧
+      ∀ i ∈ S,‖hcorr (n:=n) (M:=M) ν (cX (c i) t) (cX (d i) t) (fE i) (fO i)‖ ≤ KA := by
   choose C1 hC1 hB1 using fun i => (piece_slice (hc i).1 T0).2
   choose C3 hC3 hB3 using fun i => (piece_slice (hc i).2 T0).2
   obtain ⟨C,hCd⟩ : ∃ x : ℝ,x=∑ i ∈ S,(C1 i+C3 i) := ⟨_,rfl⟩
@@ -135,6 +136,27 @@ theorem sym_norm {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he00 : 0 ≤ e0) (S : Finse
       fun u => (hartree_col ν 1 ε zero_le_one v u).trans (hKb' u)⟩
   have hUn : ‖hartreeEnergyRoot n M hν zero_le_one hε hs‖ ≤ N1 := by
     rw [hN1d]; exact sym_root_norm hU hK hKn
+  refine ⟨?_,fun i hi => ?_⟩
+  swap
+  · obtain ⟨l1,l3⟩ := hle i hi
+    obtain ⟨pE,pO⟩ := hf i
+    have dc := (piece_slice (hc i).1 T0).1 t'
+    have dd := (piece_slice (hc i).2 T0).1 t'
+    have gEt := gm_clampF (n:=n) (fun x => (dc x).2)
+      (fun x hx => ⟨((hB1 i t' ht' x hx).2.1).trans l1,((hB1 i t' ht' x hx).2.2).trans l1⟩) (ptsum_ndiff pE)
+    have gOt := gm_clampF (n:=n) (fun x => (dd x).2)
+      (fun x hx => ⟨((hB3 i t' ht' x hx).2.1).trans l3,((hB3 i t' ht' x hx).2.2).trans l3⟩) (ptsum_ndiff pO)
+    have sEt := midK_sums gEt
+    have sOt := midK_sums gOt
+    have hHt := hcorr_norm (rc_decay _ hQ ht hUt) (rc_decay _ hQi ht hiv) ⟨sEt.1,sEt.2⟩ ⟨sOt.1,sOt.2⟩
+    dsimp only at hHt
+    rw [← haUd,← haqd,← hKHd] at hHt
+    have hH : ‖hcorr (n:=n) (M:=M) ν (cX (c i) t') (cX (d i) t') (fE i) (fO i)‖ ≤ KH := by
+      unfold hcorr
+      convert hHt using 3
+    have c1 : (1:ℝ) ≤ S.card := by exact_mod_cast Finset.card_pos.mpr ⟨i,hi⟩
+    have : 0 ≤ 2*(N1*N1*N0)+2*(N1*N0) := by positivity
+    nlinarith
   unfold symA
   refine (norm_sum_le _ _).trans ?_
   rw [← nsmul_eq_mul,← sum_const]

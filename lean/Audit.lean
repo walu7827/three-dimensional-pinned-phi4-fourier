@@ -12131,3 +12131,15 @@ import SlabHeat3D
 #print axioms SlabHeat3D.dir_transport
 #print axioms SlabHeat3D.dir_transport_y
 #print axioms SlabHeat3D.dir_transport_ten
+#print axioms SlabHeat3D.polMat_one'
+#print axioms SlabHeat3D.posJ_one
+#print axioms SlabHeat3D.quantSymC_one
+#print axioms SlabHeat3D.quantSymC_sum
+#print axioms SlabHeat3D.quantSymC_smulA
+#print axioms SlabHeat3D.tauE_sample
+#print axioms SlabHeat3D.tauO_sample
+#print axioms SlabHeat3D.symA_read
+#print axioms SlabHeat3D.sym_norm
+#print axioms SlabHeat3D.fric_leg
+#print axioms SlabHeat3D.ret_one
+#print axioms SlabHeat3D.ret_split

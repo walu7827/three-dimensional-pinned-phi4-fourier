@@ -85,13 +85,13 @@ theorem quantSymC_zero {ι : Type} [Fintype ι] (g : ι → ℝ → ℝ) :
 /-- **le:dir-return, first line, on one leg**: `⟨v,SD_Tv⟩+⟨v,[λa]v⟩` is at most
 `(ζ+\text{tail})‖v‖^2` plus a face band and a face weight, for every weight `S` whose difference from
 `[a]` is a form `≤α‖y‖^2+β‖y‖^2_w` with `α≤α_0` and bounded in operator norm by `E_b`. -/
-theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] (g : ι → ℝ → ℝ) {L G : ℝ} (hL : 0 ≤ L) (hG0 : 0 ≤ G)
-    (hgL : ∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|g i x-g i y| ≤ L*|x-y|)
-    (hG : ∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,|g i x| ≤ G)
-    (A : ι → Bool → SlabWave → ℝ) (hA : ∀ i s k,A i (!s) (-k)=A i s k) {B : ℝ} (hB : 0 ≤ B)
-    (hAB : ∀ i s k,|A i s k| ≤ B) {T : ℝ} (hT : 0 ≤ T) {σ : ℝ} (hσ : 0 ≤ σ) {Eb : ℝ} (hEb0 : 0 ≤ Eb)
+theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] {L G : ℝ} (hL : 0 ≤ L) (hG0 : 0 ≤ G)
+    {B : ℝ} (hB : 0 ≤ B) {T : ℝ} (hT : 0 ≤ T) {σ : ℝ} (hσ : 0 ≤ σ) {Eb : ℝ} (hEb0 : 0 ≤ Eb)
     {ζ : ℝ} (hζ : 0<ζ) :
-    ∃ D : ℝ,∃ R N : ℕ,∃ C C1 α0 : ℝ,0 ≤ D ∧ 0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧
+    ∃ D : ℝ,∃ R N : ℕ,∃ C C1 α0 : ℝ,0 ≤ D ∧ 0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧ ∀ (g : ι → ℝ → ℝ),
+    (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|g i x-g i y| ≤ L*|x-y|) →
+    (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,|g i x| ≤ G) →
+    ∀ (A : ι → Bool → SlabWave → ℝ),(∀ i s k,A i (!s) (-k)=A i s k) → (∀ i s k,|A i s k| ≤ B) →
     ∀ n ≥ N,∀ M (_ : NeZero M) (S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ),Sᵀ=S →
     ∀ {α β : ℝ},0 ≤ α → α ≤ α0 → 0 ≤ β →
     (∀ y,|bil (S-quantSymC g A) y y| ≤ α*∑ x,y x^2+β*∑ x,faceWt σ (jSite x)*y x^2) →
@@ -104,7 +104,7 @@ theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] (g : ι → ℝ
   set ρ : Bool → SlabWave → ℂ := fun s k => dT ν T k s
   have hρc : ∀ s,Continuous (ρ s) := fun s => dT_cont hν T s
   have hρf : ∀ s k,ρ (!s) (-k)=conj (ρ s k) := fun s k => dT_flip hν T s k
-  obtain ⟨R1,N1,C1',hC1',hF⟩ := fric_leg g hL hG0 hgL hG A hA hB hAB ρ hρc hρf (by positivity : (0:ℝ)<ζ/3)
+  obtain ⟨R1,N1,C1',hC1',hF⟩ := fric_leg (ι:=ι) hL hG0 hB ρ hρc hρf (by positivity : (0:ℝ)<ζ/3)
   set ε' := ζ/(3*(Eb+1))
   have hε' : 0<ε' := by positivity
   obtain ⟨H,c,hc⟩ := trig_approx ρ hρc hε'
@@ -115,7 +115,7 @@ theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] (g : ι → ℝ
   set m : ℝ := (Fintype.card ι:ℝ)
   set α0 := (2*ζ/3)/(1+4*Cs^2)
   refine ⟨D,R1,max N1 (2*R2+1),C1',(1/2)*(1+4*Cs^2*Real.exp (σ*R2)),α0,hD0,hC1',by positivity,by positivity,?_⟩
-  intro n hn M _ S hS α β hα hαα hβ hQ hEb v
+  intro g hgL hG A hA hAB n hn M _ S hS α β hα hαα hβ hQ hEb v
   have hR2 : 2*R2<n+1 := by have := le_max_right N1 (2*R2+1); omega
   set Q := quantSymC (n:=n) (M:=M) g A
   set E := S-Q
@@ -124,7 +124,7 @@ theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] (g : ι → ℝ
   have split : S*DT (n:=n) (M:=M) ν T=Q*polMat (sampleC ρ)+E*polMat (sampleC ρ) := by
     rw [hDT,← Matrix.add_mul]; simp only [E]; abel_nf
   -- the three pieces
-  have p1 := hF n (le_of_max_le_left hn) M ‹_› v
+  have p1 := hF g hgL hG A hA hAB n (le_of_max_le_left hn) M ‹_› v
   have hτ : ∀ β,‖sampleC (n:=n) (M:=M) ρ β-trigSym c (fun e => e.1) β‖ ≤ ε' := fun β => by
     rw [norm_sub_rev]; exact (hc β.2 (gwv β.1)).le
   have p2 := real_err (n:=n) (M:=M) c (fun e => e.1) hR2 hh hE hα hβ (fun x => faceWt σ (jSite x))
