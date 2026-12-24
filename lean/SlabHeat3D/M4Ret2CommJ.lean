@@ -167,4 +167,24 @@ theorem form_lift {n M : ℕ} [NeZero M] (X : Matrix (SlabCoord (Site n M)) (Sla
   rw [z,ContinuousLinearMap.zero_apply,inner_zero_left,sub_zero] at this
   rwa [real_inner_comm]
 
+/-- **The derivative of the second-line correction, one leg**: with `K=∑_rφ_rH_r` and
+`B=(energyDrift U)^T=J+P`, `D_BK+∑_rφ_r[J,H_r]=∑_r[φ_r,J]H_r+(P^TK+KP)`, so the commutator of the
+second line of le:dir-return is cancelled by the correction up to `[φ,J]` (`comm_JH`) and the generator
+perturbation (`pert_face`). -/
+theorem corr_split {n M : ℕ} [NeZero M] {ν : ℝ} (hν : 0<ν) {U : Matrix (Site n M) (Site n M) ℝ} (hU : Uᵀ=U)
+    {ι : Type*} [Fintype ι] (φ : ι → ℝ → ℝ) (H : ι → Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) :
+    let K := ∑ r,posJ (n:=n) (M:=M) (φ r)*H r
+    let B := (energyDriftMatrix U)ᵀ
+    let P := rootPert (U-bareRoot ν n M)-faceGamma (n:=n) (M:=M)
+    Bᵀ*K+K*B+∑ r,posJ (φ r)*(perGen ν n M*H r-H r*perGen ν n M)=
+      ∑ r,(posJ (φ r)*perGen ν n M-perGen ν n M*posJ (φ r))*H r+(Pᵀ*K+K*P) := by
+  intro K B P
+  have hB : B=perGen ν n M+P := by
+    simp only [B,P,perGen]; rw [driftT_split hU (bareRoot_symm hν)]; abel
+  rw [hB,drift_splitJ (perGen_tr hν)]
+  simp only [K,mul_sum,sum_mul,← sum_add_distrib]
+  rw [← sum_sub_distrib,← sum_neg_distrib,← sum_add_distrib,← sum_add_distrib]
+  refine sum_congr rfl fun r _ => ?_
+  noncomm_ring
+
 end SlabHeat3D

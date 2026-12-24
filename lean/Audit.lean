@@ -12258,3 +12258,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.bil_mulH
 #print axioms SlabHeat3D.comm_JH
 #print axioms SlabHeat3D.form_lift
+#print axioms SlabHeat3D.corr_split
