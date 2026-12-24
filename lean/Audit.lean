@@ -12264,3 +12264,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.weight_corr
 #print axioms SlabHeat3D.tensor_absorbW
 #print axioms SlabHeat3D.tensor_corr
+#print axioms SlabHeat3D.bil_sum
+#print axioms SlabHeat3D.corr_leg
