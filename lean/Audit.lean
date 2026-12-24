@@ -12017,6 +12017,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.realMat_norm_le
 #print axioms SlabHeat3D.sym_norm
 #print axioms SlabHeat3D.FiniteMin.bdH
-#print axioms SlabHeat3D.FiniteMin.proj_norm_le
+#print axioms SlabHeat3D.FiniteMin.projCLM_norm_le
 #print axioms SlabHeat3D.FiniteMin.pow_norm_le
 #print axioms SlabHeat3D.FiniteMin.faceH_norm

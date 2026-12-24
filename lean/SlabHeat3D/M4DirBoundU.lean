@@ -33,7 +33,7 @@ noncomputable def bdH : ℕ → ℝ → ℝ → ℝ
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 local notation "⟪" x ", " y "⟫" => @inner ℝ _ _ x y
 
-theorem proj_norm_le (G : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) : ‖G‖ ≤ 1 := by
+theorem projCLM_norm_le (G : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) : ‖G‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => ?_
   have e : ‖G x‖^2=⟪x, G x⟫ := by
     rw [← real_inner_self_eq_norm_sq]
@@ -57,7 +57,7 @@ theorem pow_norm_le (B : V →L[ℝ] V) {β : ℝ} (hβ0 : 0 ≤ β) (hβ : ‖B
 
 theorem faceH_norm (G B : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) {β : ℝ} (hβ0 : 0 ≤ β) (hβ : ‖B‖ ≤ β)
     (l : ℕ) : ‖faceH G B l‖ ≤ β^(2*l+1) := by
-  have g := proj_norm_le G hG hGG
+  have g := projCLM_norm_le G hG hGG
   have p1 := pow_norm_le B hβ0 hβ l
   have p2 := pow_norm_le B hβ0 hβ (l+1)
   have a1 : ‖adjoint (B^l)‖ ≤ β^l := by rw [ContinuousLinearMap.adjoint.norm_map]; exact p1
