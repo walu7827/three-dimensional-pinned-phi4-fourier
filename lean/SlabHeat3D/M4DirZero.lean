@@ -408,5 +408,172 @@ theorem zero_bare {ν : ℝ} (hν : 0<ν) {R : ℕ} (hR : 2*R<n+1) {fE fO : ℤ 
   rw [hr]
   exact (abs_add_le _ _).trans (by linarith)
 
+/-! ### The change of root at zeroth order -/
+
+theorem bil_mulR (X Y : Matrix I I ℝ) (a b : I → ℝ) : bil (X*Y) a b=bil X a (Y *ᵥ b) := by
+  unfold bil; rw [pair_right]; rfl
+
+theorem bil_mulL (X Y : Matrix I I ℝ) (a b : I → ℝ) : bil (X*Y) a b=bil Y (Xᵀ *ᵥ a) b := by
+  unfold bil; rw [pair_left]; rfl
+
+theorem bil_self_tr (X : Matrix I I ℝ) (a : I → ℝ) : bil X a a=bil Xᵀ a a := by rw [bil_transpose]
+
+theorem faceC_pos {s : ℝ} (hs : 0<s) : 0<faceC s := by unfold faceC; positivity
+
+/-- One factor of the root change: `|⟨a,(U-Ω)c⟩|`, the face weight on `a` only, with a free precision `μ`. -/
+theorem swap_atom {U U1 W : Matrix I I ℝ} {e Lf sf : ℝ} (hsf : 0<sf) (hLf : 0 ≤ Lf) (he : ‖U-U1‖ ≤ e)
+    (hX : ∀ x y,|(U1-W) x y| ≤ Lf*Real.exp (-sf*faceDist x y)) {μ : ℝ} (hμ : 0<μ) (a c : I → ℝ) :
+    |bil (U-W) a c| ≤ e*((1/2)*∑ x,a x^2+(1/2)*∑ x,c x^2)+
+      Lf*faceC sf*((μ^2)⁻¹/2*∑ x,Real.exp (-sf*faceDepth x)*a x^2+μ^2/2*∑ x,c x^2) := by
+  have sp : bil (U-W) a c=bil (U-U1) a c+bil (U1-W) a c := by rw [← bil_add]; congr 1; abel
+  rw [sp]
+  have b1 := opn_bil (U-U1) a c
+  have b1' : |bil (U-U1) a c| ≤ e*((1/2)*∑ x,a x^2+(1/2)*∑ x,c x^2) :=
+    b1.trans (mul_le_mul_of_nonneg_right he (by positivity))
+  have es : bil (U1-W) a c=bil (U1-W) (fun x => μ⁻¹*a x) (fun x => μ*c x) := by
+    unfold bil; refine sum_congr rfl fun x _ => sum_congr rfl fun y _ => ?_
+    field_simp
+  have b2 := face_form (U1-W) hsf hLf hX (fun x => μ⁻¹*a x) (fun x => μ*c x)
+  rw [← es] at b2
+  have k0 : 0 ≤ Lf*faceC sf := mul_nonneg hLf (faceC_pos hsf).le
+  have s1 : ∑ x,Real.exp (-sf*faceDepth x)*(μ⁻¹*a x)^2=(μ^2)⁻¹*∑ x,Real.exp (-sf*faceDepth x)*a x^2 := by
+    rw [mul_sum]; exact sum_congr rfl fun x _ => by rw [mul_pow,inv_pow]; ring
+  have s2 : ∑ x,Real.exp (-sf*faceDepth x)*(μ*c x)^2 ≤ μ^2*∑ x,c x^2 := by
+    rw [mul_sum]; refine sum_le_sum fun x _ => ?_
+    have h1 : Real.exp (-sf*faceDepth x) ≤ 1 := Real.exp_le_one_iff.mpr (by
+      have : (0:ℝ) ≤ faceDepth x := Nat.cast_nonneg _
+      nlinarith)
+    have h2 : 0 ≤ (μ*c x)^2 := sq_nonneg _
+    nlinarith
+  rw [s1] at b2
+  have b2' : |bil (U1-W) a c| ≤ Lf*faceC sf*((μ^2)⁻¹/2*∑ x,Real.exp (-sf*faceDepth x)*a x^2+μ^2/2*∑ x,c x^2) := by
+    refine b2.trans (mul_le_mul_of_nonneg_left ?_ k0); linarith
+  exact (abs_add_le _ _).trans (add_le_add b1' b2')
+
+/-- **The change of root in the realization** (directional.tex, realization: "the slab changed as in
+le:gr-loc, at the cost of the face band and of `O(ε)`"): replacing the bare periodic root `Ω` by the actual
+root `U` in `A(E,O)` costs `O(e+μ^2)‖y‖^2` and the face weight `μ^{-2}e^{-(t/2)d}`. -/
+theorem zero_swap {U U1 W : Matrix I I ℝ} (hU : Uᵀ=U) (hWt : Wᵀ=W) {e Lf sf : ℝ} (hsf : 0<sf) (hLf : 0 ≤ Lf)
+    (he : ‖U-U1‖ ≤ e) (hX : ∀ x y,|(U1-W) x y| ≤ Lf*Real.exp (-sf*faceDist x y))
+    {Q s t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t) (hts : t ≤ s) (htf : t/2 ≤ sf)
+    (hWs : ∀ i j,|W i j| ≤ Q*Real.exp (-s*torusSteps i j))
+    (E O : Matrix I I ℝ) {N0 N1 : ℝ} (hN0 : 0 ≤ N0) (hN1 : 0 ≤ N1) (hE : ‖E‖ ≤ N0) (hO : ‖O‖ ≤ N0)
+    (hUn : ‖U‖ ≤ N1) (hWn : ‖W‖ ≤ N1) {μ : ℝ} (hμ : 0<μ) (y : J → ℝ) :
+    |bil (realMat U E O) y y-bil (realMat W E O) y y| ≤
+      3*(e*(1+N1^2+(N0*(N1+1))^2)+Lf*faceC sf*μ^2*(N0*(N1+1))^2)*wsum (fun _ => 1) y+
+      3*(Lf*faceC sf*(μ^2)⁻¹*mvC Q s t)*wsum (eW t 0 1) y := by
+  set D := U-W with hDdef
+  set q : I → ℝ := y ∘ Sum.inl
+  set p : I → ℝ := y ∘ Sum.inr
+  set N := N0*(N1+1)
+  set κ := Lf*faceC sf
+  set m := mvC Q s t
+  have hD : Dᵀ=D := by rw [hDdef,transpose_sub,hU,hWt]
+  have hκ : 0 ≤ κ := mul_nonneg hLf (faceC_pos hsf).le
+  have hm : 1 ≤ m := one_le_mvC Q s t
+  have e0 : 0 ≤ e := (norm_nonneg _).trans he
+  set S := wsum (n:=n) (M:=M) (fun _ => (1:ℝ)) y
+  set F := wsum (eW (n:=n) (M:=M) t 0 1) y
+  have hS : S=∑ l,q l^2+∑ l,p l^2 := by simp [S,wsum,q,p]
+  have hF : F=∑ l,eW t 0 1 l*q l^2+∑ l,eW t 0 1 l*p l^2 := rfl
+  have q0 : 0 ≤ ∑ l,q l^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have p0 : 0 ≤ ∑ l,p l^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have qF : 0 ≤ ∑ l,eW t 0 1 l*q l^2 := sum_nonneg fun l _ => mul_nonneg (eW_nonneg le_rfl zero_le_one l) (sq_nonneg _)
+  have pF : 0 ≤ ∑ l,eW t 0 1 l*p l^2 := sum_nonneg fun l _ => mul_nonneg (eW_nonneg le_rfl zero_le_one l) (sq_nonneg _)
+  have hN : 0 ≤ N := by positivity
+  have vY : ∀ (Y : Matrix I I ℝ) (v : I → ℝ),‖Y‖ ≤ N → ∑ l,(Y *ᵥ v) l^2 ≤ N^2*∑ l,v l^2 := fun Y v h =>
+    (mulVec_sq_le Y v).trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) h 2)
+      (sum_nonneg fun _ _ => sq_nonneg _))
+  have nT : ∀ Y : Matrix I I ℝ,‖Yᵀ‖=‖Y‖ := fun Y => by
+    rw [← conjTranspose_eq_transpose_of_trivial,l2_opNorm_conjTranspose]
+  have hNN : N0 ≤ N := by simp only [N]; nlinarith
+  have m1 : ∀ X Y : Matrix I I ℝ,‖X‖ ≤ N0 → ‖Y‖ ≤ N1 → ‖X*Y‖ ≤ N := fun X Y hx hy => by
+    refine (l2_opNorm_mul X Y).trans ((mul_le_mul hx hy (norm_nonneg _) hN0).trans ?_); simp only [N]; nlinarith
+  have m2 : ∀ X Y : Matrix I I ℝ,‖X‖ ≤ N1 → ‖Y‖ ≤ N0 → ‖X*Y‖ ≤ N := fun X Y hx hy => by
+    refine (l2_opNorm_mul X Y).trans ((mul_le_mul hx hy (norm_nonneg _) hN1).trans ?_); simp only [N]; nlinarith
+  have fw : ∀ v : I → ℝ,∑ l,Real.exp (-sf*faceDepth l)*v l^2 ≤ ∑ l,eW t 0 1 l*v l^2 := fun v =>
+    sum_le_sum fun l _ => mul_le_mul_of_nonneg_right (by
+      have := face_le_eW (n:=n) (M:=M) htf zero_le_one l; rwa [one_mul] at this) (sq_nonneg _)
+  set T := (1/2)*(e*(1+N1^2+N^2)+κ*μ^2*N^2)*S+(1/2)*(κ*(μ^2)⁻¹*m)*F
+  have use : ∀ a c : I → ℝ,∑ x,a x^2 ≤ (1+N1^2)*S → ∑ x,c x^2 ≤ N^2*S → ∑ x,eW t 0 1 x*a x^2 ≤ m*F →
+      |bil D a c| ≤ T := by
+    intro a c ha hc hf
+    refine (swap_atom hsf hLf he hX hμ a c).trans ?_
+    have h1 := fw a
+    have k1 : e*((1/2)*∑ x,a x^2+(1/2)*∑ x,c x^2) ≤ e*((1/2)*((1+N1^2)*S)+(1/2)*(N^2*S)) :=
+      mul_le_mul_of_nonneg_left (by linarith) e0
+    have hμ2 : 0 ≤ (μ^2)⁻¹ := by positivity
+    have k2 : κ*((μ^2)⁻¹/2*∑ x,Real.exp (-sf*faceDepth x)*a x^2+μ^2/2*∑ x,c x^2) ≤
+        κ*((μ^2)⁻¹/2*(m*F)+μ^2/2*(N^2*S)) := by
+      refine mul_le_mul_of_nonneg_left ?_ hκ
+      have := mul_le_mul_of_nonneg_left (h1.trans hf) hμ2
+      have := mul_le_mul_of_nonneg_left hc (sq_nonneg μ)
+      linarith
+    have : T=e*((1/2)*((1+N1^2)*S)+(1/2)*(N^2*S))+κ*((μ^2)⁻¹/2*(m*F)+μ^2/2*(N^2*S)) := by simp only [T]; ring
+    rw [this]; linarith
+  have SS : S ≤ (1+N1^2)*S := le_mul_of_one_le_left (by rw [hS]; linarith) (by nlinarith)
+  have aq : ∑ x,q x^2 ≤ (1+N1^2)*S := by linarith
+  have ap : ∑ x,p x^2 ≤ (1+N1^2)*S := by linarith
+  have aW : ∑ x,(W *ᵥ p) x^2 ≤ (1+N1^2)*S := by
+    have := (mulVec_sq_le W p).trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) hWn 2) p0)
+    nlinarith
+  have F0 : 0 ≤ F := by rw [hF]; linarith
+  have fq : ∑ x,eW t 0 1 x*q x^2 ≤ m*F := by nlinarith
+  have fp : ∑ x,eW t 0 1 x*p x^2 ≤ m*F := by nlinarith
+  have fW : ∑ x,eW t 0 1 x*(W *ᵥ p) x^2 ≤ m*F := by
+    have := move_vec W hQ ht hts hWs le_rfl zero_le_one p
+    have e2 : ∑ x,eW t 0 1 x*(W *ᵥ p) x^2=∑ l,eW t 0 1 l*(∑ u,W l u*p u)^2 := rfl
+    rw [e2]; refine this.trans (mul_le_mul_of_nonneg_left ?_ (zero_le_one.trans hm)); linarith
+  have cq : ∀ Y : Matrix I I ℝ,‖Y‖ ≤ N → ∑ x,(Y *ᵥ q) x^2 ≤ N^2*S := fun Y h => by
+    have := vY Y q h; have : N^2*∑ l,q l^2 ≤ N^2*S := mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _); linarith
+  have cp : ∀ Y : Matrix I I ℝ,‖Y‖ ≤ N → ∑ x,(Y *ᵥ p) x^2 ≤ N^2*S := fun Y h => by
+    have := vY Y p h; have : N^2*∑ l,p l^2 ≤ N^2*S := mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _); linarith
+  -- the atoms
+  have t1 := use q _ aq (cq (E*U) (m1 E U hE hUn)) fq
+  have t2 := use q _ aq (cq (W*E)ᵀ (by rw [nT]; exact m2 W E hWn hE)) fq
+  have t3 := use q _ aq (cp O (hO.trans hNN)) fq
+  have t4 := use q _ aq (cp Oᵀ (by rw [nT]; exact hO.trans hNN)) fq
+  have t5 := use p _ ap (cp (U*E) (m2 U E hUn hE)) fp
+  have t6 := use (W *ᵥ p) _ aW (cp E (hE.trans hNN)) fW
+  have t7 := use p _ ap (cp (E*U)ᵀ (by rw [nT]; exact m1 E U hE hUn)) fp
+  have t8 := use (W *ᵥ p) _ aW (cp Eᵀ (by rw [nT]; exact hE.trans hNN)) fW
+  -- the identity
+  have b1 : U*E*U-W*E*W=D*(E*U)+(W*E)*D := by
+    simp only [hDdef,Matrix.sub_mul,Matrix.mul_sub,Matrix.mul_assoc]; abel
+  have b2 : U*O-W*O=D*O := by simp only [hDdef,Matrix.sub_mul]
+  have b3 : -(O*U)-(-(O*W))=-(O*D) := by simp only [hDdef,Matrix.mul_sub]; abel
+  have b4 : (1/2:ℝ) • (U*U*E+E*(U*U))-(1/2:ℝ) • (W*W*E+E*(W*W))=
+      (1/2:ℝ) • (D*(U*E)+W*(D*E)+(E*U)*D+E*(D*W)) := by
+    rw [← smul_sub]; congr 1
+    simp only [hDdef,Matrix.sub_mul,Matrix.mul_sub,Matrix.mul_assoc]; abel
+  have hdiff : bil (realMat U E O) y y-bil (realMat W E O) y y=
+      bil (fromBlocks (U*E*U-W*E*W) (U*O-W*O) (-(O*U)-(-(O*W)))
+        ((1/2:ℝ) • (U*U*E+E*(U*U))-(1/2:ℝ) • (W*W*E+E*(W*W)))) y y := by
+    rw [← bil_sub]; congr 1
+    ext i j; rcases i with i|i <;> rcases j with j|j <;> simp [realMat]
+  rw [hdiff,b1,b2,b3,b4,bil_fromBlocks]
+  have e1 : bil (D*(E*U)+(W*E)*D) q q=bil D q ((E*U) *ᵥ q)+bil D q ((W*E)ᵀ *ᵥ q) := by
+    rw [bil_add,bil_mulR,bil_self_tr ((W*E)*D),transpose_mul,hD,bil_mulR]
+  have e2 : bil (D*O) q p=bil D q (O *ᵥ p) := bil_mulR _ _ _ _
+  have e3 : bil (-(O*D)) p q=-bil D q (Oᵀ *ᵥ p) := by
+    rw [← neg_one_smul ℝ (O*D),bil_smul,← bil_transpose,transpose_mul,hD,bil_mulR]; ring
+  have e4 : bil ((1/2:ℝ) • (D*(U*E)+W*(D*E)+(E*U)*D+E*(D*W))) p p=
+      (1/2)*(bil D p ((U*E) *ᵥ p)+bil D (W *ᵥ p) (E *ᵥ p)+bil D p ((E*U)ᵀ *ᵥ p)+bil D (W *ᵥ p) (Eᵀ *ᵥ p)) := by
+    have h5 : bil (D*(U*E)) p p=bil D p ((U*E) *ᵥ p) := bil_mulR _ _ _ _
+    have h6 : bil (W*(D*E)) p p=bil D (W *ᵥ p) (E *ᵥ p) := by rw [bil_mulL,hWt,bil_mulR]
+    have h7 : bil ((E*U)*D) p p=bil D p ((E*U)ᵀ *ᵥ p) := by
+      rw [bil_self_tr,Matrix.transpose_mul (E*U) D,hD,bil_mulR]
+    have h8 : bil (E*(D*W)) p p=bil D (W *ᵥ p) (Eᵀ *ᵥ p) := by
+      rw [bil_self_tr,Matrix.transpose_mul E (D*W),Matrix.transpose_mul D W,hD,hWt,bil_mulR,bil_mulL,hWt]
+    rw [bil_smul,bil_add,bil_add,bil_add,h5,h6,h7,h8]
+  have hq : (y ∘ Sum.inl)=q := rfl
+  have hp : (y ∘ Sum.inr)=p := rfl
+  rw [hq,hp,e1,e2,e3,e4]
+  have hT : 3*(e*(1+N1^2+N^2)+κ*μ^2*N^2)*S+3*(κ*(μ^2)⁻¹*m)*F=6*T := by simp only [T]; ring
+  rw [hT]
+  have a1 := abs_le.mp t1; have a2 := abs_le.mp t2; have a3 := abs_le.mp t3; have a4 := abs_le.mp t4
+  have a5 := abs_le.mp t5; have a6 := abs_le.mp t6; have a7 := abs_le.mp t7; have a8 := abs_le.mp t8
+  rw [abs_le]; constructor <;> linarith
+
 end
 end SlabHeat3D

@@ -11919,3 +11919,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.fb_half
 #print axioms SlabHeat3D.PGood
 #print axioms SlabHeat3D.zero_bare
+#print axioms SlabHeat3D.bil_mulR
+#print axioms SlabHeat3D.bil_mulL
+#print axioms SlabHeat3D.bil_self_tr
+#print axioms SlabHeat3D.faceC_pos
+#print axioms SlabHeat3D.swap_atom
+#print axioms SlabHeat3D.zero_swap
