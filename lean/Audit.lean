@@ -11765,3 +11765,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.weight_conj
 #print axioms SlabHeat3D.pair_left
 #print axioms SlabHeat3D.offX_form
+#print axioms SlabHeat3D.conjX
+#print axioms SlabHeat3D.offX_conj_form

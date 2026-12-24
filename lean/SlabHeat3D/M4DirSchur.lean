@@ -823,5 +823,117 @@ theorem offX_form {ν : ℝ} (hν : 0<ν) {Qi Qu t s : ℝ} (hQi : 0 ≤ Qi) (hQ
   have := mul_le_mul_of_nonneg_left e2 k2
   nlinarith
 
+/-- `D=diag(U,1)`: the realization in the energy coordinates `y=(m,p)` is `D(·)D` (`realMat`). -/
+def Dm (ν : ℝ) : Matrix (I ⊕ I) (I ⊕ I) ℝ := fromBlocks (bareRoot ν n M) 0 0 1
+
+theorem root_inv_comm {ν : ℝ} (hν : 0<ν) : bareRoot ν n M*(bareRoot ν n M)⁻¹=(bareRoot ν n M)⁻¹*bareRoot ν n M := by
+  rw [Matrix.mul_nonsing_inv _ (root_unit hν),Matrix.nonsing_inv_mul _ (root_unit hν)]
+
+theorem Dm_Wm {ν : ℝ} (hν : 0<ν) : Dm (n:=n) (M:=M) ν*Wm ν=Wm ν*Dm ν := by
+  rw [Dm,Wm,fromBlocks_multiply,fromBlocks_multiply]; simp [root_inv_comm hν]
+
+theorem Dm_Wim (ν : ℝ) : Dm (n:=n) (M:=M) ν*Wim ν=Wim ν*Dm ν := by
+  rw [Dm,Wim,fromBlocks_multiply,fromBlocks_multiply]; simp
+
+theorem conjX {ν : ℝ} (hν : 0<ν) (F0 : Matrix (I ⊕ I) (I ⊕ I) ℝ) :
+    Wim (n:=n) (M:=M) ν*((Dm ν*F0*Dm ν)*Wm ν-Wm ν*(Dm ν*F0*Dm ν))=
+      Dm ν*(Wim ν*(F0*Wm ν-Wm ν*F0))*Dm ν := by
+  have h1 := Dm_Wm (n:=n) (M:=M) hν
+  have h2 := Dm_Wim (n:=n) (M:=M) ν
+  have h3 := Wim_Wm (n:=n) (M:=M) hν
+  simp only [mul_sub,sub_mul,mul_assoc]
+  congr 1
+  · rw [h1,← mul_assoc (Wim ν),← h2,mul_assoc]
+  · rw [← mul_assoc (Wim ν),h3,Matrix.one_mul,← mul_assoc (Wim ν) (Wm ν),h3,Matrix.one_mul]
+
+theorem pair_right {X : Type*} [Fintype X] (C P : Matrix X X ℝ) (y z : X → ℝ) :
+    ∑ a,∑ b,y a*(C*P) a b*z b=∑ a,∑ b,y a*C a b*(∑ c,P b c*z c) := by
+  simp only [Matrix.mul_apply,sum_mul,mul_sum]
+  refine sum_congr rfl fun a _ => ?_
+  calc ∑ b,∑ c,y a*(C a c*P c b)*z b=∑ c,∑ b,y a*(C a c*P c b)*z b := sum_comm
+    _=_ := sum_congr rfl fun c _ => sum_congr rfl fun b _ => by ring
+
+/-- **The off-diagonal remainder for a realization-shaped `F=DF_0D`** (`D=diag(U,1)`, `F_0` of
+midpoint-kernel blocks): `D` commutes with `W` and `W^{-1}` (`conjX`), so `offX_form` applies to
+`Dy`, `Dz`, and the weights move through `U`. -/
+theorem offX_conj_form {ν : ℝ} (hν : 0<ν) {Qi Qu t s : ℝ} (hQi : 0 ≤ Qi) (hQu : 0 ≤ Qu) (ht : 0<t) (hts : t ≤ s)
+    (hi : ∀ i j : I,|(bareRoot ν n M)⁻¹ i j| ≤ Qi*Real.exp (-t*torusSteps i j))
+    (hu : ∀ i j : I,|bareRoot ν n M i j| ≤ Qu*Real.exp (-s*torusSteps i j))
+    {L c0 F1 : ℝ} (hL : 0 ≤ L) (hc0 : 0 ≤ c0) {R : ℕ} (hR : 2*R<n+1)
+    {c11 c12 c21 c22 : ℝ → ℝ} {f11 f12 f21 f22 : ℤ → Face M → ℝ}
+    (g11 : GoodMid (n:=n) L c0 R F1 c11 f11) (g12 : GoodMid (n:=n) L c0 R F1 c12 f12)
+    (g21 : GoodMid (n:=n) L c0 R F1 c21 f21) (g22 : GoodMid (n:=n) L c0 R F1 c22 f22) (y z : I ⊕ I → ℝ) :
+    |∑ a,∑ b,y a*(Wim (n:=n) (M:=M) ν*((Dm (n:=n) (M:=M) ν*fromBlocks (midK n c11 f11) (midK n c12 f12) (midK n c21 f21)
+        (midK n c22 f22)*Dm (n:=n) (M:=M) ν)*Wm (n:=n) (M:=M) ν-Wm (n:=n) (M:=M) ν*(Dm (n:=n) (M:=M) ν*fromBlocks (midK n c11 f11) (midK n c12 f12) (midK n c21 f21)
+        (midK n c22 f22)*Dm (n:=n) (M:=M) ν))) a b*z b| ≤
+      2*(L/(2*n)*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoR t R) y)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoR t R) z)+
+        c0*(F1*(Qi*(2*(1+1/(t/2)))^3))*
+          (2*((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))*
+              (((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoF t R) y)+
+            ((Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3))+1)*wsum (rhoF t R) z))) := by
+  set U := bareRoot ν n M
+  set AK := Qu*(2*(1+1/(s/2)))^3*(Qu*(2*(1+1/(s-t/2)))^3)
+  set F0 := fromBlocks (midK n c11 f11) (midK n c12 f12) (midK n c21 f21) (midK n c22 f22)
+  rw [conjX hν F0,pair_right,pair_left]
+  set y' : I ⊕ I → ℝ := fun a => ∑ c,Dm (n:=n) (M:=M) ν c a*y c
+  set z' : I ⊕ I → ℝ := fun b => ∑ c,Dm (n:=n) (M:=M) ν b c*z c
+  have h := offX_form hν hQi hQu ht hts hi hu hL hc0 hR g11 g12 g21 g22 y' z'
+  refine h.trans ?_
+  have hUt := bare_root_symm (n:=n) (M:=M) hν
+  have hs : 0<s := lt_of_lt_of_le ht hts
+  have hA : ∀ l,∑ u,(abs (U l u)) ≤ Qu*(2*(1+1/(s/2)))^3 := row_exp_sum U hQu hs hu
+  have hs2 : 0<s-t/2 := by linarith
+  have hAK : 0 ≤ AK := by
+    have : 0 ≤ 1/(s/2) := div_nonneg zero_le_one (by linarith)
+    have : 0 ≤ 1/(s-t/2) := div_nonneg zero_le_one hs2.le
+    simp only [AK]; positivity
+  have yl : ∀ l : I,y' (Sum.inl l)=∑ u,U l u*y (Sum.inl u) := by
+    intro l; simp only [y',Dm,Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₂₁,
+      Matrix.zero_apply,zero_mul,sum_const_zero,add_zero]
+    refine sum_congr rfl fun u _ => ?_
+    rw [← hUt]; rfl
+  have yr : ∀ l : I,y' (Sum.inr l)=y (Sum.inr l) := by
+    intro l; simp [y',Dm,Fintype.sum_sum_type,Matrix.one_apply]
+  have zl : ∀ l : I,z' (Sum.inl l)=∑ u,U l u*z (Sum.inl u) := by
+    intro l; simp only [z',Dm,Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₁₂,
+      Matrix.zero_apply,zero_mul,sum_const_zero,add_zero]
+    rfl
+  have zr : ∀ l : I,z' (Sum.inr l)=z (Sum.inr l) := by
+    intro l; simp [z',Dm,Fintype.sum_sum_type,Matrix.one_apply]
+  have convW : ∀ (ρ : I → ℝ),(∀ l,0 ≤ ρ l) → (∀ u,∑ l,ρ l*(abs (U l u)) ≤ (Qu*(2*(1+1/(s-t/2)))^3)*ρ u) →
+      ∀ (v w : I ⊕ I → ℝ),(∀ l,w (Sum.inl l)=∑ u,U l u*v (Sum.inl u)) → (∀ l,w (Sum.inr l)=v (Sum.inr l)) →
+      wsum ρ w ≤ (AK+1)*wsum ρ v := by
+    intro ρ hρ hK v w hl hr
+    unfold wsum
+    simp only [hl,hr]
+    have c1 : ∑ l,ρ l*(∑ u,U l u*v (Sum.inl u))^2 ≤ AK*∑ l,ρ l*v (Sum.inl l)^2 :=
+      weight_conj U ρ hρ hA hK (fun u => v (Sum.inl u))
+    have p1 : 0 ≤ ∑ l,ρ l*v (Sum.inl l)^2 := sum_nonneg fun l _ => mul_nonneg (hρ l) (sq_nonneg _)
+    have p2 : 0 ≤ ∑ l,ρ l*v (Sum.inr l)^2 := sum_nonneg fun l _ => mul_nonneg (hρ l) (sq_nonneg _)
+    nlinarith [mul_nonneg hAK p2]
+  have hRw : ∀ u,∑ l,rhoR t R l*(abs (U l u)) ≤ (Qu*(2*(1+1/(s-t/2)))^3)*rhoR t R u := by
+    intro u
+    have := weight_move U hQu ht hts hu (α:=2/t) (β:=(n+1)*Real.exp (t/2*R)) (by positivity) (by positivity) u
+    unfold rhoR; simpa only [mul_assoc] using this
+  have hFw : ∀ u,∑ l,rhoF t R l*(abs (U l u)) ≤ (Qu*(2*(1+1/(s-t/2)))^3)*rhoF t R u := by
+    intro u
+    have := weight_move U hQu ht hts hu (α:=0) (β:=Real.exp (t*R)) (le_refl _) (by positivity) u
+    unfold rhoF; simpa only [zero_add] using this
+  have hR0 : ∀ l : I,0 ≤ rhoR t R l := fun l => (rho0_nonneg ht l).trans (rho0_le_rhoR ht R l)
+  have hF0' : ∀ l : I,0 ≤ rhoF t R l := fun l => by unfold rhoF; positivity
+  have a1 := convW _ hR0 hRw y y' yl yr
+  have a2 := convW _ hR0 hRw z z' zl zr
+  have a3 := convW _ hF0' hFw y y' yl yr
+  have a4 := convW _ hF0' hFw z z' zl zr
+  have hF1 : 0 ≤ F1 := (sum_nonneg fun u _ => abs_nonneg _).trans (g11.2.2.2.1 (Classical.arbitrary I))
+  have ht2 : 0 ≤ 1/(t/2) := div_nonneg zero_le_one (by linarith)
+  have k1 : 0 ≤ L/(2*n)*(F1*(Qi*(2*(1+1/(t/2)))^3)) := by positivity
+  have k2 : 0 ≤ c0*(F1*(Qi*(2*(1+1/(t/2)))^3)) := by positivity
+  gcongr
+  all_goals first | exact a1 | exact a2 | exact a3 | exact a4
+
 end
 end SlabHeat3D
