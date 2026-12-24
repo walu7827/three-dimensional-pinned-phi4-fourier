@@ -12427,3 +12427,10 @@ import SlabHeat3D
 #print axioms SlabHeat3D.PrimitiveState.left_sq_integrable
 #print axioms SlabHeat3D.PrimitiveState.right_sq_integrable
 #print axioms SlabHeat3D.PrimitiveState.parts_slab
+#print axioms SlabHeat3D.mat_norm_of_vec
+#print axioms SlabHeat3D.polMat_norm_le
+#print axioms SlabHeat3D.one_far
+#print axioms SlabHeat3D.one_cut
+#print axioms SlabHeat3D.posJ_smul'
+#print axioms SlabHeat3D.frozen_sum
+#print axioms SlabHeat3D.S0_frozen
