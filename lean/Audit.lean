@@ -12053,3 +12053,9 @@ import SlabHeat3D
 #print axioms SlabHeat3D.dir_transport
 #print axioms SlabHeat3D.sq_three
 #print axioms SlabHeat3D.tail_dmv
+#print axioms SlabHeat3D.prodOp_psd
+#print axioms SlabHeat3D.prodOp_mono
+#print axioms SlabHeat3D.prodOp_smul
+#print axioms SlabHeat3D.weight_compare
+#print axioms SlabHeat3D.wsum_one_dmv
+#print axioms SlabHeat3D.dir_transport_y
