@@ -12270,3 +12270,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ret2_full
 #print axioms SlabHeat3D.corr_ten
 #print axioms SlabHeat3D.had_face
+#print axioms SlabHeat3D.col_sq_le
+#print axioms SlabHeat3D.pair_le
+#print axioms SlabHeat3D.ker_face

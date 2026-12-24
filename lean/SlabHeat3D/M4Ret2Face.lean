@@ -56,4 +56,87 @@ theorem had_face {I K : Type*} [Fintype I] [Fintype K] (X : Matrix I K ℝ) (γ 
         rw [hA,mul_assoc]
         exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hB) (Real.sqrt_nonneg _)) hW'0
 
+section
+open scoped Matrix.Norms.L2Operator
+
+theorem en_eq_sqrt {σ : Type*} [Fintype σ] (v : σ → ℝ) :
+    ‖(WithLp.toLp 2 v : EuclideanSpace ℝ σ)‖=Real.sqrt (∑ x,v x^2) := by
+  rw [EuclideanSpace.norm_eq]; simp only [Real.norm_eq_abs,sq_abs]
+
+/-- A column is bounded by the operator norm. -/
+theorem col_sq_le {K I : Type*} [Fintype K] [Fintype I] [DecidableEq I] (W : Matrix K I ℝ) (y : I) :
+    ∑ f,W f y^2 ≤ ‖W‖^2 := by
+  have h := W.l2_opNorm_mulVec (WithLp.toLp 2 (Pi.single y 1))
+  have e : W *ᵥ Pi.single y 1=fun f => W f y := by
+    funext f; simp [mulVec,dotProduct,Pi.single_apply]
+  have h1 : ‖(WithLp.toLp 2 (Pi.single y (1:ℝ)) : EuclideanSpace ℝ I)‖=1 := by
+    rw [en_eq_sqrt]
+    have : ∑ x,(Pi.single y (1:ℝ) : I → ℝ) x^2=1 := by simp [Pi.single_apply]
+    rw [this,Real.sqrt_one]
+  simp only [e,h1,mul_one] at h
+  rw [en_eq_sqrt] at h
+  have h0 : 0 ≤ Real.sqrt (∑ f,W f y^2) := Real.sqrt_nonneg _
+  have := pow_le_pow_left₀ h0 h 2
+  rwa [Real.sq_sqrt (sum_nonneg fun _ _ => sq_nonneg _)] at this
+
+/-- A bilinear pairing is bounded by the operator norm. -/
+theorem pair_le {I : Type*} [Fintype I] [DecidableEq I] (W' : Matrix I I ℝ) (a b : I → ℝ) :
+    |∑ x,∑ y,a x*W' x y*b y| ≤ ‖W'‖*Real.sqrt (∑ x,a x^2)*Real.sqrt (∑ y,b y^2) := by
+  have e : ∑ x,∑ y,a x*W' x y*b y=∑ x,a x*(W' *ᵥ b) x := by
+    simp only [mulVec,dotProduct,mul_sum]
+    exact sum_congr rfl fun x _ => sum_congr rfl fun y _ => by ring
+  rw [e]
+  have h1 := sumsq_opn W' b
+  have cs := Finset.sum_mul_sq_le_sq_mul_sq univ a (W' *ᵥ b)
+  have hb0 : 0 ≤ ∑ y,b y^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have ha0 : 0 ≤ ∑ x,a x^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have q : (∑ x,a x*(W' *ᵥ b) x)^2 ≤ (‖W'‖*Real.sqrt (∑ x,a x^2)*Real.sqrt (∑ y,b y^2))^2 := by
+    rw [mul_pow,mul_pow,Real.sq_sqrt ha0,Real.sq_sqrt hb0]
+    calc _ ≤ (∑ x,a x^2)*∑ x,(W' *ᵥ b) x^2 := cs
+      _ ≤ (∑ x,a x^2)*(‖W'‖^2*∑ y,b y^2) := mul_le_mul_of_nonneg_left h1 ha0
+      _=_ := by ring
+  exact abs_le_of_sq_le_sq' q (by positivity) |> abs_le.mpr
+
+end
+
+section
+open scoped Matrix.Norms.L2Operator
+variable {n M : ℕ} [NeZero M]
+local notation "I" => Site n M
+local notation "J" => SlabCoord I
+
+theorem bil_sandwichPQ {K : Type*} [Fintype K] (P Q : Matrix K J ℝ) (D : Matrix K K ℝ) (y : J → ℝ) :
+    bil (Pᵀ*D*Q) y y=bil D (P *ᵥ y) (Q *ᵥ y) := by
+  rw [bil_dot,bil_dot,← Matrix.mulVec_mulVec,← Matrix.mulVec_mulVec,Matrix.dotProduct_mulVec,
+    Matrix.vecMul_transpose]
+
+theorem mul_diag_apply {K : Type*} [Fintype K] [DecidableEq K] (X : Matrix I K ℝ) (γ : K → ℝ) (W : Matrix K I ℝ)
+    (x y : I) : (X*diagonal γ*W) x y=∑ f,X x f*γ f*W f y := by
+  simp only [mul_apply,diagonal_apply,mul_ite,mul_zero,sum_ite_eq',mem_univ,if_true]
+
+/-- **The kernel change for a face-sandwiched weight change** `S-S_0=X_fΓW_f`. -/
+theorem ker_face (A : Matrix I I ℝ) {S S0 E Xf Wf : Matrix J J ℝ} {γ : J → ℝ}
+    (hS : S-S0=Xf*diagonal γ*Wf) (y : J → ℝ) :
+    let L := lineM A (S*E)
+    let L0 := lineM A (S0*E)
+    let X := rowsF A*Xf
+    |bil (kerM A (S*E)*Eᵀ-kerM A (S0*E)*Eᵀ) y y| ≤
+      ‖L ⊙ L+L ⊙ L0+L0 ⊙ L0‖*Real.sqrt (∑ x,(∑ f,γ f^2*X x f^2)*((momT : Matrix I J ℝ) *ᵥ y) x^2)*
+        Real.sqrt (‖Wf*E*(rowsF A)ᵀ‖^2*∑ x,((momT : Matrix I J ℝ) *ᵥ (Eᵀ *ᵥ y)) x^2) := by
+  intro L L0 X
+  have hD : L-L0=X*diagonal γ*(Wf*E*(rowsF A)ᵀ) := by
+    simp only [L,L0,X,lineM]
+    rw [← Matrix.sub_mul,← Matrix.mul_sub,← Matrix.sub_mul,hS]; simp only [Matrix.mul_assoc]
+  have e : kerM A (S*E)*Eᵀ-kerM A (S0*E)*Eᵀ=
+      (momT : Matrix I J ℝ)ᵀ*((X*diagonal γ*(Wf*E*(rowsF A)ᵀ)) ⊙ (L ⊙ L+L ⊙ L0+L0 ⊙ L0))*((momT : Matrix I J ℝ)*(Eᵀ : Matrix J J ℝ) : Matrix I J ℝ) := by
+    rw [← Matrix.sub_mul,ker_sub,cube_sub]; simp only [Matrix.mul_assoc,L,L0] at hD ⊢; rw [hD]; exact (Matrix.mul_assoc _ _ _).trans (Matrix.mul_assoc _ _ _)
+  rw [e,bil_sandwichPQ,bil,← Matrix.mulVec_mulVec]
+  have := had_face X γ (Wf*E*(rowsF A)ᵀ) (L ⊙ L+L ⊙ L0+L0 ⊙ L0) (fun y' => col_sq_le _ y') (norm_nonneg _)
+    (pair_le _) ((momT : Matrix I J ℝ) *ᵥ y) ((momT : Matrix I J ℝ) *ᵥ (Eᵀ *ᵥ y))
+  simp only [hadamard_apply,mul_diag_apply]
+  convert this using 3
+  ring
+
+end
+
 end SlabHeat3D
