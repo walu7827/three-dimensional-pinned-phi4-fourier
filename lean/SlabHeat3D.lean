@@ -656,3 +656,4 @@ import SlabHeat3D.M4DirPer
 import SlabHeat3D.M4DirOff
 import SlabHeat3D.M4DirSchur
 import SlabHeat3D.M4DirDiag
+import SlabHeat3D.M4DirRead
