@@ -12266,3 +12266,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.tensor_corr
 #print axioms SlabHeat3D.bil_sum
 #print axioms SlabHeat3D.corr_leg
+#print axioms SlabHeat3D.dir_transport_tenC
