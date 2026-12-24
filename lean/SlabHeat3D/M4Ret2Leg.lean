@@ -13,7 +13,7 @@ open/torus comparison (`retW3_int`) (`ret2_leg`).
 -/
 
 namespace SlabHeat3D
-open Finset Matrix EulerSum Tensor
+open Finset Matrix EulerSum Tensor FejerHolder
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -207,6 +207,38 @@ theorem ret2_leg {ν : ℝ} (hν : 0<ν) {σ Qs cs : ℝ} (hσ : 0 ≤ σ) (hQs 
     refine (norm_sum_le _ _).trans ((sum_le_sum fun r _ => hr r).trans (le_of_eq ?_))
     rw [sum_const,card_univ,Fintype.card_fun,Fintype.card_fin,nsmul_eq_mul]
     push_cast; ring
+
+/-- **The pairing of one leg**: the integrated weighted return against the frozen readout
+`∑_{\vec r}⟨φ_{\vec r}Y,[\frac16ρ^T_{\vec r}(-k)]Y⟩`, through `cut3_bil` for each triple. -/
+theorem ret2_pair {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] [DecidableEq ι] (φ : ι → ℝ → ℝ)
+    (g : ι → Bool → SlabWave → ℝ) {G Lg : ℝ} (w : ∀ r : Fin 3 → ι,WtOK ν (fun l => g (r l)) G) (hLg : 0 ≤ Lg)
+    (hL : ∀ r b x y,|g r b x-g r b y| ≤ Lg*(ch3 x y)^(1/4:ℝ)) (hg : ∀ r s k,g r (!s) (-k)=g r s k)
+    {T : ℝ} (hT : 0 ≤ T) {N : ℕ} (hn : 2*N<n+1) (hM : 2*N<M) (K : Matrix J J ℝ) {j : ℕ} (i : Fin j)
+    (Y : Ten J j) {E1 : ℝ}
+    (hK : ‖legOp (K-∑ r : Fin 3 → ι,posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)*
+      cut3 ν (fun l b => rcw (g (r l) b)) T) i Y‖ ≤ E1) :
+    |inner ℝ Y (legOp K i Y)-∑ r : Fin 3 → ι,inner ℝ (legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y)
+        (legOp (polMat (sampleC (n:=n) (M:=M) fun s k => (1/6)*retSym ν (fun l => g (r l)) T s (-k))) i Y)| ≤
+      ‖Y‖*E1+∑ r : Fin 3 → ι,((1/2)*(T*rate3 ν G Lg T N)*
+        (‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y‖*‖Y‖)+
+        T*(G*(1/ν^2))^3/(4*ν)*(‖cSum (perGen ν n M) (legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y)‖*‖Y‖+
+          ‖legOp (posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)) i Y‖*‖cSum (perGen ν n M) Y‖)) := by
+  set Φ : (Fin 3 → ι) → Matrix J J ℝ := fun r => posJ (fun x => φ (r 0) x*φ (r 1) x*φ (r 2) x)
+  have hsplit : inner ℝ Y (legOp K i Y)=inner ℝ Y (legOp (K-∑ r,Φ r*cut3 ν (fun l b => rcw (g (r l) b)) T) i Y)+
+      ∑ r,inner ℝ (legOp (Φ r) i Y) (legOp (cut3 ν (fun l b => rcw (g (r l) b)) T) i Y) := by
+    have e : ∀ r,inner ℝ Y (legOp (Φ r*cut3 ν (fun l b => rcw (g (r l) b)) T) i Y)=
+        inner ℝ (legOp (Φ r) i Y) (legOp (cut3 ν (fun l b => rcw (g (r l) b)) T) i Y) := by
+      intro r
+      rw [← legOp_mul,ContinuousLinearMap.comp_apply,inner_legOp (Φ r)]
+      simp only [Φ,posJ_tr]
+    rw [legOp_sub,ContinuousLinearMap.sub_apply,inner_sub_right,legOp_sum,ContinuousLinearMap.sum_apply,
+      inner_sum,Finset.sum_congr rfl fun r _ => e r]
+    ring
+  rw [hsplit,add_sub_assoc,← sum_sub_distrib]
+  refine (abs_add_le _ _).trans (add_le_add ?_ ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun r _ => ?_)))
+  · refine (abs_real_inner_le_norm _ _).trans ?_
+    exact mul_le_mul_of_nonneg_left hK (norm_nonneg _)
+  · exact cut3_bil hν (w r) hLg (fun l b x y => hL (r l) b x y) (fun l s k => hg (r l) s k) hT hn hM i _ _
 
 end
 end SlabHeat3D

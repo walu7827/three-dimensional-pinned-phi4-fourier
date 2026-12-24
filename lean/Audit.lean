@@ -12222,3 +12222,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.mat_iint_apply
 #print axioms SlabHeat3D.retW_wdiff
 #print axioms SlabHeat3D.ret2_leg
+#print axioms SlabHeat3D.ret2_pair
