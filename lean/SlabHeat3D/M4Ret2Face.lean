@@ -139,4 +139,61 @@ theorem ker_face (A : Matrix I I ℝ) {S S0 E Xf Wf : Matrix J J ℝ} {γ : J �
 
 end
 
+section
+open EulerSum
+variable {n M : ℕ} [NeZero M]
+local notation "I" => Site n M
+local notation "J" => SlabCoord I
+
+theorem momT_mulVec (y : J → ℝ) (x : I) : ((momT : Matrix I J ℝ) *ᵥ y) x=y (Sum.inr x) := by
+  simp [momT,mulVec,dotProduct]
+
+/-- **The face weight is exponentially small in the depth** when the face-sandwiched factor decays
+in the face distance. -/
+theorem face_w {X : Matrix I J ℝ} {γ : J → ℝ} {Lx s : ℝ} (hs : 0<s)
+    (hX : ∀ x f,|γ f*X x f| ≤ Lx*Real.exp (-s*faceDist x (jSite f))) (x : I) :
+    ∑ f,γ f^2*X x f^2 ≤ 2*Lx^2*faceC (2*s)*Real.exp (-(2*s)*faceDepth x) := by
+  have h1 : ∀ f,γ f^2*X x f^2 ≤ Lx^2*Real.exp (-(2*s)*faceDist x (jSite f)) := fun f => by
+    have := hX x f
+    have h0 : 0 ≤ |γ f*X x f| := abs_nonneg _
+    have := pow_le_pow_left₀ h0 this 2
+    rw [sq_abs,mul_pow,mul_pow,← Real.exp_nat_mul] at this
+    refine this.trans_eq ?_
+    congr 2; push_cast; ring
+  have hr := face_row (n:=n) (M:=M) (by linarith : 0<2*s) x
+  calc _ ≤ ∑ f : J,Lx^2*Real.exp (-(2*s)*faceDist x (jSite f)) := sum_le_sum fun f _ => h1 f
+    _=Lx^2*(2*∑ y : I,Real.exp (-(2*s)*faceDist x y)) := by
+        rw [← mul_sum,Fintype.sum_sum_type]; simp only [jSite,Sum.elim_inl,Sum.elim_inr,id]; ring
+    _ ≤ Lx^2*(2*(Real.exp (-(2*s)*faceDepth x)*faceC (2*s))) := by gcongr
+    _=_ := by ring
+
+/-- **An exponential depth weight is a face band plus a small tail.** -/
+theorem depth_band {c : ℝ} (hc : 0 ≤ c) (R : ℕ) (y : J → ℝ) :
+    ∑ x : I,Real.exp (-c*faceDepth x)*y (Sum.inr x)^2 ≤
+      Real.exp (-c*R)*∑ z,y z^2+bil (faceBand (n:=n) (M:=M) R) y y := by
+  rw [faceBand_bil,Fintype.sum_sum_type,Fintype.sum_sum_type,mul_add]
+  have h0 : 0 ≤ Real.exp (-c*R)*∑ l : I,y (Sum.inl l)^2 :=
+    mul_nonneg (Real.exp_pos _).le (sum_nonneg fun _ _ => sq_nonneg _)
+  have h1 : 0 ≤ ∑ l : I,(if faceDepth (jSite (Sum.inl l : J))<R then y (Sum.inl l)^2 else 0) :=
+    sum_nonneg fun _ _ => by split_ifs <;> simp [sq_nonneg]
+  have h2 : ∑ x : I,Real.exp (-c*faceDepth x)*y (Sum.inr x)^2 ≤
+      Real.exp (-c*R)*∑ x : I,y (Sum.inr x)^2+
+        ∑ x : I,(if faceDepth (jSite (Sum.inr x : J))<R then y (Sum.inr x)^2 else 0) := by
+    rw [mul_sum,← sum_add_distrib]
+    refine sum_le_sum fun x _ => ?_
+    simp only [jSite,Sum.elim_inr,id]
+    have hy := sq_nonneg (y (Sum.inr x))
+    split_ifs with h
+    · have : Real.exp (-c*faceDepth x) ≤ 1 := Real.exp_le_one_iff.mpr (by
+        have : (0:ℝ) ≤ faceDepth x := Nat.cast_nonneg _
+        nlinarith)
+      nlinarith [(Real.exp_pos (-c*R)).le]
+    · have : Real.exp (-c*faceDepth x) ≤ Real.exp (-c*R) := Real.exp_le_exp.mpr (by
+        have : (R:ℝ) ≤ faceDepth x := by exact_mod_cast (not_lt.mp h)
+        nlinarith)
+      nlinarith
+  linarith
+
+end
+
 end SlabHeat3D

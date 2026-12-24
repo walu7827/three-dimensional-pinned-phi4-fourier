@@ -12273,3 +12273,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.col_sq_le
 #print axioms SlabHeat3D.pair_le
 #print axioms SlabHeat3D.ker_face
+#print axioms SlabHeat3D.momT_mulVec
+#print axioms SlabHeat3D.face_w
+#print axioms SlabHeat3D.depth_band
