@@ -12123,3 +12123,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.drift_pow
 #print axioms SlabHeat3D.faceMom_wsum
 #print axioms SlabHeat3D.faceMom_local
+#print axioms SlabHeat3D.FiniteMin.faceH_form
+#print axioms SlabHeat3D.FiniteMin.dir_boundary_u
+#print axioms SlabHeat3D.slab_boundary_u
+#print axioms SlabHeat3D.opn_bil_gen
+#print axioms SlabHeat3D.leg_transport
+#print axioms SlabHeat3D.dir_transport
+#print axioms SlabHeat3D.dir_transport_y
+#print axioms SlabHeat3D.dir_transport_ten

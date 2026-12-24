@@ -30,8 +30,35 @@ noncomputable def bdH : ℕ → ℝ → ℝ → ℝ
   | 0,_,_ => 0
   | q+1,δ,β => bdH q (2*(min δ 1/4)) β+(1+2*(min δ 1/4))*(2*β^(2*q+1)+(1/(2*(min δ 1/4)))*bdH q (2*(min δ 1/4)) β)
 
+/-- A face-form bound for the `H_b` of the induction: `|⟨y,H_by⟩|≤bdF·∑_{l≤q+1}‖P_l(y)‖²`. -/
+noncomputable def bdF : ℕ → ℝ → ℝ
+  | 0,_ => 0
+  | q+1,δ => bdF q (2*(min δ 1/4))+(1+2*(min δ 1/4))*(1+(1/(2*(min δ 1/4)))*bdF q (2*(min δ 1/4)))
+
+theorem bdF_nonneg : ∀ (q : ℕ) (δ : ℝ),0<δ → 0 ≤ bdF q δ
+  | 0,_,_ => by simp [bdF]
+  | q+1,δ,hδ => by
+    have hm : (0:ℝ) < min δ 1/4 := div_pos (lt_min hδ one_pos) (by norm_num)
+    have := bdF_nonneg q (2*(min δ 1/4)) (by positivity)
+    simp only [bdF]
+    positivity
+
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 local notation "⟪" x ", " y "⟫" => @inner ℝ _ _ x y
+
+/-- `⟨y,H_ly⟩=⟨P_l,P_{l+1}⟩`, so `|⟨y,H_ly⟩|≤(‖P_l‖²+‖P_{l+1}‖²)/2`. -/
+theorem faceH_form (G B : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) (l : ℕ) (y : V) :
+    |⟪y, faceH G B l y⟫| ≤ (1/2)*(‖faceP G B l y‖^2+‖faceP G B (l+1) y‖^2) := by
+  have hM : ∀ X Z : V →L[ℝ] V,∀ w v,⟪w, (adjoint X*G*Z) v⟫=⟪G (X w), G (Z v)⟫ := by
+    intro X Z w v
+    change ⟪w, adjoint X (G (Z v))⟫=_
+    rw [adjoint_inner_right,← adjoint_inner_right G (X w) (G (Z v)),hG,← mul_apply G G,hGG]
+  have e : ⟪y, faceH G B l y⟫=⟪faceP G B l y, faceP G B (l+1) y⟫ := by
+    simp only [faceH,smul_apply,add_apply,real_inner_smul_right,inner_add_right,hM]
+    rw [real_inner_comm (G ((B^l) y)) (G ((B^(l+1)) y))]; simp only [faceP]; ring
+  rw [e]
+  have cs := abs_real_inner_le_norm (faceP G B l y) (faceP G B (l+1) y)
+  nlinarith [sq_nonneg (‖faceP G B l y‖-‖faceP G B (l+1) y‖)]
 
 theorem projCLM_norm_le (G : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) : ‖G‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => ?_
@@ -84,12 +111,13 @@ theorem faceH_norm (G B : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) {β : 
 
 theorem dir_boundary_u (G B : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) {β : ℝ} (hβ0 : 0 ≤ β)
     (hβ : ‖B‖ ≤ β) (q : ℕ) :
-    ∀ δ>0,∃ H,‖H‖ ≤ bdH q δ β ∧ ∀ y,∑ l ∈ Finset.range (q+1),‖faceP G B l y‖^2 ≤
+    ∀ δ>0,∃ H,‖H‖ ≤ bdH q δ β ∧ (∀ y,|⟪y, H y⟫| ≤ bdF q δ*∑ l ∈ Finset.range (q+2),‖faceP G B l y‖^2) ∧
+      ∀ y,∑ l ∈ Finset.range (q+1),‖faceP G B l y‖^2 ≤
       bdC q δ*‖faceP G B 0 y‖^2+δ*‖faceP G B (q+1) y‖^2+dB B H y := by
   induction q with
   | zero =>
     intro δ hδ
-    refine ⟨0,by simp [bdH],fun y => ?_⟩
+    refine ⟨0,by simp [bdH],fun y => by simp [bdF],fun y => ?_⟩
     simp only [bdC]
     rw [dB_zero,Finset.sum_range_one]
     nlinarith [sq_nonneg ‖faceP G B 1 y‖]
@@ -101,12 +129,12 @@ theorem dir_boundary_u (G B : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) {�
     have hdδ : (1+2*d)*(2*d) ≤ δ := by
       have : d ≤ δ/4 := by rw [hd]; have := min_le_left δ 1; linarith
       nlinarith
-    obtain ⟨H',hH',h'⟩ := ih (2*d) (by positivity)
+    obtain ⟨H',hH',hF',h'⟩ := ih (2*d) (by positivity)
     have hC' : 0 ≤ bdC q (2*d) := bdC_nonneg q (2*d) (by positivity)
     set C' := bdC q (2*d) with hC'd
     have eC : bdC (q+1) δ=C'+(1+2*d)*(C'/(2*d)) := by simp only [bdC,hC'd,hd]
     rw [eC]
-    refine ⟨H'+(1+2*d) • ((2:ℝ) • faceH G B q+(1/(2*d)) • H'),?_,fun y => ?_⟩
+    refine ⟨H'+(1+2*d) • ((2:ℝ) • faceH G B q+(1/(2*d)) • H'),?_,fun y => ?_,fun y => ?_⟩
     · have eH : bdH (q+1) δ β=bdH q (2*d) β+(1+2*d)*(2*β^(2*q+1)+(1/(2*d))*bdH q (2*d) β) := by
         simp only [bdH,hd]
       rw [eH]
@@ -117,6 +145,35 @@ theorem dir_boundary_u (G B : V →L[ℝ] V) (hG : adjoint G=G) (hGG : G*G=G) {�
       · rw [norm_smul,Real.norm_of_nonneg (by norm_num)]; linarith
       · rw [norm_smul,Real.norm_of_nonneg (by positivity)]
         exact mul_le_mul_of_nonneg_left hH' (by positivity)
+    · have eF : bdF (q+1) δ=bdF q (2*d)+(1+2*d)*(1+(1/(2*d))*bdF q (2*d)) := by simp only [bdF,hd]
+      rw [eF]
+      have hF0 : 0 ≤ bdF q (2*d) := bdF_nonneg q (2*d) (by positivity)
+      set S2 := ∑ l ∈ Finset.range (q+2),‖faceP G B l y‖^2
+      set S3 := ∑ l ∈ Finset.range (q+3),‖faceP G B l y‖^2
+      have h23 : S2 ≤ S3 := by
+        simp only [S2,S3]; rw [Finset.sum_range_succ _ (q+2)]; linarith [sq_nonneg ‖faceP G B (q+2) y‖]
+      have hq : ‖faceP G B q y‖^2+‖faceP G B (q+1) y‖^2 ≤ S3 := by
+        have : ‖faceP G B q y‖^2+‖faceP G B (q+1) y‖^2=∑ l ∈ ({q,q+1} : Finset ℕ),‖faceP G B l y‖^2 := by
+          rw [Finset.sum_pair (by omega)]
+        rw [this]
+        exact Finset.sum_le_sum_of_subset_of_nonneg (by intro x; simp; omega) (fun _ _ _ => sq_nonneg _)
+      have f1 := hF' y
+      have f2 := faceH_form G B hG hGG q y
+      have S0 : 0 ≤ S2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+      simp only [add_apply,smul_apply,inner_add_right,real_inner_smul_right]
+      have k1 : |⟪y, H' y⟫| ≤ bdF q (2*d)*S3 := f1.trans (mul_le_mul_of_nonneg_left h23 hF0)
+      have k2 : |2*⟪y, faceH G B q y⟫| ≤ S3 := by
+        rw [abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)]; linarith
+      have k3 : |(1+2*d)*(2*⟪y, faceH G B q y⟫+1/(2*d)*⟪y, H' y⟫)| ≤
+          (1+2*d)*(S3+(1/(2*d))*(bdF q (2*d)*S3)) := by
+        rw [abs_mul,abs_of_pos (by positivity : (0:ℝ)<1+2*d)]
+        refine mul_le_mul_of_nonneg_left ((abs_add_le _ _).trans (add_le_add k2 ?_)) (by positivity)
+        rw [abs_mul,abs_of_pos (by positivity : (0:ℝ)<1/(2*d))]
+        exact mul_le_mul_of_nonneg_left k1 (by positivity)
+      have := abs_add_le ⟪y, H' y⟫ ((1+2*d)*(2*⟪y, faceH G B q y⟫+1/(2*d)*⟪y, H' y⟫))
+      have e : (bdF q (2*d)+(1+2*d)*(1+1/(2*d)*bdF q (2*d)))*S3=
+          bdF q (2*d)*S3+(1+2*d)*(S3+(1/(2*d))*(bdF q (2*d)*S3)) := by ring
+      rw [e]; linarith
     set A := ‖faceP G B (q+1) y‖^2
     have hS := h' y
     -- `A=⟨D_BH_q⟩-⟨P_q,P_{q+2}⟩`
@@ -168,7 +225,8 @@ local notation "J" => SlabCoord I
 /-- **le:dir-boundary on the slab with the uniform constant** `C_b=bdC q δ`. -/
 theorem slab_boundary_u (hn : 0<n) (U : Matrix I I ℝ) {β : ℝ} (hβ0 : 0 ≤ β)
     (hβ : ‖(energyDriftMatrix U)ᵀ‖ ≤ β) (q : ℕ) {δ : ℝ} (hδ : 0<δ) :
-    ∃ H : Matrix J J ℝ,Hᵀ=H ∧ ‖H‖ ≤ FiniteMin.bdH q δ β ∧ ∀ y : J → ℝ,
+    ∃ H : Matrix J J ℝ,Hᵀ=H ∧ ‖H‖ ≤ FiniteMin.bdH q δ β ∧
+      (∀ y : J → ℝ,|bil H y y| ≤ FiniteMin.bdF q δ*∑ l ∈ range (q+2),faceMom U y l^2) ∧ ∀ y : J → ℝ,
       ∑ l ∈ range (q+1),faceMom U y l^2 ≤ FiniteMin.bdC q δ*faceMom U y 0^2+δ*faceMom U y (q+1)^2+
         bil (((energyDriftMatrix U)ᵀ)ᵀ*H+H*(energyDriftMatrix U)ᵀ) y y := by
   set B := (energyDriftMatrix U)ᵀ
@@ -181,16 +239,30 @@ theorem slab_boundary_u (hn : 0<n) (U : Matrix I I ℝ) {β : ℝ} (hβ0 : 0 ≤
     rw [← ContinuousLinearMap.star_eq_adjoint,hstar,faceGamma_symm]
   have hGG : T faceGamma*T faceGamma=T faceGamma := by rw [← map_mul,faceGamma_idem hn]
   have hTB : ‖T B‖ ≤ β := by rw [Matrix.l2_opNorm_toEuclideanCLM]; exact hβ
-  obtain ⟨Hc,hHc,h⟩ := FiniteMin.dir_boundary_u (T faceGamma) (T B) hG hGG hβ0 hTB q δ hδ
+  obtain ⟨Hc,hHc,hF,h⟩ := FiniteMin.dir_boundary_u (T faceGamma) (T B) hG hGG hβ0 hTB q δ hδ
   set Hm := T.symm Hc
   have hHm : ‖Hm‖ ≤ FiniteMin.bdH q δ β := by
     have e : T Hm=Hc := by simp [Hm]
     rw [← Matrix.l2_opNorm_toEuclideanCLM,e]; exact hHc
-  refine ⟨(1/2:ℝ) • (Hm+Hmᵀ),by rw [transpose_smul,transpose_add,transpose_transpose,add_comm],?_,fun y => ?_⟩
+  have hp0 : ∀ (y : J → ℝ) l,FiniteMin.faceP (T faceGamma) (T B) l (WithLp.toLp 2 y)=
+      WithLp.toLp 2 (faceGamma *ᵥ ((B^l) *ᵥ y)) := fun y l => by
+    simp only [FiniteMin.faceP,← map_pow,Matrix.toEuclideanCLM_toLp,T]
+  refine ⟨(1/2:ℝ) • (Hm+Hmᵀ),by rw [transpose_smul,transpose_add,transpose_transpose,add_comm],?_,fun y => ?_,
+    fun y => ?_⟩
   · rw [norm_smul,Real.norm_of_nonneg (by norm_num)]
     have := norm_add_le Hm Hmᵀ
     rw [transpose_norm192] at this
     linarith
+  · have e1 : bil ((1/2:ℝ) • (Hm+Hmᵀ)) y y=bil Hm y y := by
+      rw [bil_smul,bil_add,bil_transpose Hm]; ring
+    have e2 : bil Hm y y=@inner ℝ _ _ (WithLp.toLp 2 y : EuclideanSpace ℝ J) (Hc (WithLp.toLp 2 y)) := by
+      have e : Hc=T Hm := by simp [Hm]
+      rw [e,Matrix.inner_toEuclideanCLM,bil_dot]
+    rw [e1,e2]
+    have := hF (WithLp.toLp 2 y)
+    simp only [hp0] at this
+    simp only [faceMom_eq]
+    exact this
   have hp : ∀ l,FiniteMin.faceP (T faceGamma) (T B) l (WithLp.toLp 2 y)=
       WithLp.toLp 2 (faceGamma *ᵥ ((B^l) *ᵥ y)) := fun l => by
     simp only [FiniteMin.faceP,← map_pow,Matrix.toEuclideanCLM_toLp,T]
@@ -209,6 +281,29 @@ theorem slab_boundary_u (hn : 0<n) (U : Matrix I I ℝ) {β : ℝ} (hβ0 : 0 ≤
   simp only [faceMom_eq,hs]
   simpa [pow_zero,one_mulVec] using this
 
+theorem opn_bil_gen {X : Type} [Fintype X] [DecidableEq X] (A : Matrix X X ℝ) (a b : X → ℝ) :
+    |bil A a b| ≤ (‖A‖/2)*(∑ x,a x^2+∑ x,b x^2) := by
+  have e : bil A a b=a ⬝ᵥ (A *ᵥ b) := by
+    simp only [bil,dotProduct,mulVec,mul_sum]; exact sum_congr rfl fun x _ => sum_congr rfl fun y _ => by ring
+  have cs := abs_real_inner_le_norm (WithLp.toLp 2 a : EuclideanSpace ℝ X) (WithLp.toLp 2 (A *ᵥ b))
+  have hi : inner ℝ (WithLp.toLp 2 a : EuclideanSpace ℝ X) (WithLp.toLp 2 (A *ᵥ b))=a ⬝ᵥ (A *ᵥ b) := by
+    simp only [PiLp.inner_apply,dotProduct]
+    exact sum_congr rfl fun x _ => by rw [real_inner_eq_re_inner]; simp [mul_comm]
+  rw [hi] at cs
+  have hx : ‖(WithLp.toLp 2 (A *ᵥ b) : EuclideanSpace ℝ X)‖ ≤ ‖A‖*‖(WithLp.toLp 2 b : EuclideanSpace ℝ X)‖ :=
+    A.l2_opNorm_mulVec (WithLp.toLp 2 b)
+  have na : ‖(WithLp.toLp 2 a : EuclideanSpace ℝ X)‖^2=∑ x,a x^2 := by
+    rw [EuclideanSpace.norm_sq_eq]; simp [Real.norm_eq_abs,sq_abs]
+  have nb : ‖(WithLp.toLp 2 b : EuclideanSpace ℝ X)‖^2=∑ x,b x^2 := by
+    rw [EuclideanSpace.norm_sq_eq]; simp [Real.norm_eq_abs,sq_abs]
+  rw [e,← na,← nb]
+  have n0 := norm_nonneg (WithLp.toLp 2 a : EuclideanSpace ℝ X)
+  have n1 := norm_nonneg (WithLp.toLp 2 b : EuclideanSpace ℝ X)
+  have nA := norm_nonneg A
+  have := mul_le_mul_of_nonneg_left hx n0
+  nlinarith [sq_nonneg (‖(WithLp.toLp 2 a : EuclideanSpace ℝ X)‖-‖(WithLp.toLp 2 b : EuclideanSpace ℝ X)‖),
+    mul_nonneg nA (sq_nonneg (‖(WithLp.toLp 2 a : EuclideanSpace ℝ X)‖-‖(WithLp.toLp 2 b : EuclideanSpace ℝ X)‖))]
+
 variable {ι : Type}
 
 set_option maxHeartbeats 4000000 in
@@ -219,13 +314,16 @@ with its uniform constant), leaving `-n‖Γy‖²`:
 theorem leg_transport {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00 : 0 ≤ e0) (S : Finset ι) {T1 : ℝ}
     (T0 : ℝ) {c d : ι → ℝ × ℝ → ℝ} (hc : ∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i)) (A : ℝ) (R : ℕ) :
     ∃ α σ Kt K0 Kf Cn : ℝ,0<α ∧ 0<σ ∧ 0 ≤ Kt ∧ 0 ≤ K0 ∧ 0 ≤ Kf ∧ 0 ≤ Cn ∧
-    ∀ {δb : ℝ},0<δb → ∃ τ1 : ℝ,0<τ1 ∧ ∀ {τ : ℝ},0 ≤ τ → τ ≤ τ1 → ∀ {δ : ℝ},0<δ →
+    ∀ {δb : ℝ},0<δb → ∃ τ1 KH : ℝ,0<τ1 ∧ 0 ≤ KH ∧ ∀ {τ : ℝ},0 ≤ τ → τ ≤ τ1 → ∀ {δ : ℝ},0<δ →
     ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (hε : 0 ≤ ε) (hs : 3*ε<ν^4),ε ≤ e0 → 2*(R+1)<n+1 →
     ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R (fE i) ∧ PtSum A R (fO i) ∧
       (∀ p x,fE i (-p) (-x)=fE i p x) ∧ ∀ p x,fO i (-p) (-x)=-fO i p x) →
     let U := hartreeEnergyRoot n M hν zero_le_one hε hs
     let B := (energyDriftMatrix U)ᵀ
-    ∃ Hb : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,Hbᵀ=Hb ∧ ∀ t ∈ Set.Icc 0 T0,
+    ∃ Hb : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,Hbᵀ=Hb ∧
+    (∀ x z : SlabCoord (Site n M) → ℝ,|bil Hb x z| ≤ (KH/2)*(∑ w,x w^2+∑ w,z w^2)) ∧
+    (∀ y : SlabCoord (Site n M) → ℝ,|bil Hb y y| ≤ KH*∑ l ∈ Finset.range (2*R+5),faceMom U y l^2) ∧
+    ∀ t ∈ Set.Icc 0 T0,
     let Sw := 1+τ • (symA U ν S c d fE fO t-Cn • Hb+δb • ((B^(2*R+4))ᵀ*B^(2*R+4)))
     (∀ y : SlabCoord (Site n M) → ℝ,wsum (fun _ => 1) y/2 ≤ bil Sw y y ∧ bil Sw y y ≤ 3/2*wsum (fun _ => 1) y) ∧
     ∀ y : SlabCoord (Site n M) → ℝ,
@@ -250,7 +348,10 @@ theorem leg_transport {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00
   have hβ00 : 0 ≤ β0 := by rw [hβ0d]; exact zero_le_one.trans (drift_cost_one zero_le_one)
   obtain ⟨KS,hKSd⟩ : ∃ x : ℝ,x=KA+Kb*Cp*max (FiniteMin.bdH (2*R+3) δ' β0) 0+δb*(β0^(2*R+4))^2 := ⟨_,rfl⟩
   have hKS : 0 ≤ KS := by rw [hKSd]; have := le_max_right (FiniteMin.bdH (2*R+3) δ' β0) 0; positivity
-  refine ⟨min (1/(Kb*Cp*FiniteMin.bdC (2*R+3) δ'+1)) (1/(2*KS+1)),lt_min (by positivity) (by positivity),?_⟩
+  have hF0 := FiniteMin.bdF_nonneg (2*R+3) δ' hδ'
+  refine ⟨min (1/(Kb*Cp*FiniteMin.bdC (2*R+3) δ'+1)) (1/(2*KS+1)),max (FiniteMin.bdH (2*R+3) δ' β0) 0+
+    FiniteMin.bdF (2*R+3) δ',lt_min (by positivity) (by positivity),
+    by have := le_max_right (FiniteMin.bdH (2*R+3) δ' β0) 0; positivity,?_⟩
   intro τ hτ hτ1' δ hδ n M _ ε hε hs heε hR fE fO hf
   have hτ1 := hτ1'.trans (min_le_left _ _)
   have hτ2 := hτ1'.trans (min_le_right _ _)
@@ -259,9 +360,20 @@ theorem leg_transport {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00
   have hβ : ‖(energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ‖ ≤ driftCost ν 1 := by
     rw [transpose_norm192]
     exact op192 (zero_le_one.trans (drift_cost_one zero_le_one)) (energy_drift_bound hν zero_le_one hε hs)
-  obtain ⟨Hb,hHb,hHn,hbd⟩ := slab_boundary_u hn (hartreeEnergyRoot n M hν zero_le_one hε hs)
+  obtain ⟨Hb,hHb,hHn,hHF,hbd⟩ := slab_boundary_u hn (hartreeEnergyRoot n M hν zero_le_one hε hs)
     (zero_le_one.trans (drift_cost_one zero_le_one)) hβ (2*R+3) hδ'
-  refine ⟨Hb,hHb,fun t ht => ⟨fun y => ?_,fun y => ?_⟩⟩
+  have hmx := le_max_left (FiniteMin.bdH (2*R+3) δ' β0) 0
+  have hmx0 := le_max_right (FiniteMin.bdH (2*R+3) δ' β0) 0
+  refine ⟨Hb,hHb,fun x z => ?_,fun y => ?_,fun t ht => ⟨fun y => ?_,fun y => ?_⟩⟩
+  · have := opn_bil_gen Hb x z
+    rw [hβ0d] at hmx ⊢
+    have hS : 0 ≤ ∑ w,x w^2+∑ w,z w^2 := by positivity
+    have : ‖Hb‖/2 ≤ (max (FiniteMin.bdH (2*R+3) δ' (driftCost ν 1)) 0+FiniteMin.bdF (2*R+3) δ')/2 := by
+      linarith
+    nlinarith
+  · have := hHF y
+    rw [show 2*R+3+2=2*R+5 by ring] at this
+    refine this.trans (mul_le_mul_of_nonneg_right (by linarith) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
   · -- `I/2≤S≤3I/2`
     rw [← hβ0d] at hβ hHn
     have hAn := hKA n M ε hε hs heε hR (fun i => ⟨(hf i).1,(hf i).2.1⟩) t ht

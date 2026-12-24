@@ -44,13 +44,15 @@ set_option maxHeartbeats 4000000 in
 theorem dir_transport_y {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00 : 0 ≤ e0) (S : Finset ι) {T1 : ℝ}
     (T0 : ℝ) {c d : ι → ℝ × ℝ → ℝ} (hc : ∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i)) (A : ℝ) (R : ℕ) :
     ∃ σ K Cn : ℝ,0<σ ∧ 0 ≤ K ∧ 0 ≤ Cn ∧
-    ∀ {δb : ℝ},0<δb → ∃ τ1 : ℝ,0<τ1 ∧ ∀ {τ : ℝ},0 ≤ τ → τ ≤ τ1 → ∀ {δ : ℝ},0<δ →
+    ∀ {δb : ℝ},0<δb → ∃ τ1 KH : ℝ,0<τ1 ∧ 0 ≤ KH ∧ ∀ {τ : ℝ},0 ≤ τ → τ ≤ τ1 → ∀ {δ : ℝ},0<δ →
     ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (hε : 0 ≤ ε) (hs : 3*ε<ν^4),ε ≤ e0 → 2*(R+1)<n+1 →
     ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R (fE i) ∧ PtSum A R (fO i) ∧
       (∀ p x,fE i (-p) (-x)=fE i p x) ∧ ∀ p x,fO i (-p) (-x)=-fO i p x) →
     let U := hartreeEnergyRoot n M hν zero_le_one hε hs
     let B := (energyDriftMatrix U)ᵀ
     ∃ Hb : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,Hbᵀ=Hb ∧
+    (∀ x z : SlabCoord (Site n M) → ℝ,|bil Hb x z| ≤ (KH/2)*(∑ w,x w^2+∑ w,z w^2)) ∧
+    (∀ y : SlabCoord (Site n M) → ℝ,|bil Hb y y| ≤ KH*∑ l ∈ Finset.range (2*R+5),faceMom U y l^2) ∧
     let Sw := fun t => 1+τ • (symA U ν S c d fE fO t-Cn • Hb+δb • ((B^(2*R+4))ᵀ*B^(2*R+4)))
     let Ss := fun t => (1/2:ℝ) • (Sw t+(Sw t)ᵀ)
     ∀ t ∈ Set.Icc 0 T0,t ≠ T1 →
@@ -72,10 +74,10 @@ theorem dir_transport_y {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he
     have := mul_nonneg (mul_nonneg hKt (by norm_num : (0:ℝ) ≤ 3)) (sq_nonneg (3*(1/ν^2)/(2*ν)))
     have := mul_nonneg hK0 (by positivity : (0:ℝ) ≤ N1^2+2); linarith
   refine ⟨min σ1 σ2,K,Cn,lt_min hσ1 hσ2,hK,hCn,fun {δb} hδb => ?_⟩
-  obtain ⟨τ1,hτ1,dt2⟩ := dt hδb
-  refine ⟨τ1,hτ1,fun {τ} hτ hτ1' {δ} hδ n M _ ε hε hs heε hR fE fO hf => ?_⟩
-  obtain ⟨Hb,hHb,dt3⟩ := dt2 hτ hτ1' hδ n M ε hε hs heε hR hf
-  refine ⟨Hb,hHb,?_⟩
+  obtain ⟨τ1,KH,hτ1,hKH,dt2⟩ := dt hδb
+  refine ⟨τ1,KH,hτ1,hKH,fun {τ} hτ hτ1' {δ} hδ n M _ ε hε hs heε hR fE fO hf => ?_⟩
+  obtain ⟨Hb,hHb,hHo,hHf,dt3⟩ := dt2 hτ hτ1' hδ n M ε hε hs heε hR hf
+  refine ⟨Hb,hHb,hHo,hHf,?_⟩
   intro Sw Ss t ht hT S' Y
   obtain ⟨h1,h2,h3,h4⟩ := dt3 t ht hT
   refine ⟨h1,h2,h3,fun y => (h4 y).trans ?_⟩

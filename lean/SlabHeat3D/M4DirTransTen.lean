@@ -119,7 +119,7 @@ set_option maxHeartbeats 4000000 in
 theorem dir_transport_ten {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00 : 0 ≤ e0) (S : Finset ι) {T1 : ℝ}
     (T0 : ℝ) {c d : ι → ℝ × ℝ → ℝ} (hc : ∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i)) (A : ℝ) (R : ℕ) :
     ∃ K Cn b η₀ Cf : ℝ,0 ≤ K ∧ 0 ≤ Cn ∧ 0<b ∧ 0<η₀ ∧ 0 ≤ Cf ∧
-    ∀ {δb : ℝ},0<δb → ∃ τ1 : ℝ,0<τ1 ∧ ∀ {τ : ℝ},0 ≤ τ → τ ≤ τ1 → ∀ {δ : ℝ},0<δ →
+    ∀ {δb : ℝ},0<δb → ∃ τ1 KH : ℝ,0<τ1 ∧ 0 ≤ KH ∧ ∀ {τ : ℝ},0 ≤ τ → τ ≤ τ1 → ∀ {δ : ℝ},0<δ →
     ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (hε : 0 ≤ ε) (hs : 3*ε<ν^4),ε ≤ e0 → 2*(R+1)<n+1 → 2 ≤ n →
     ∀ (c0 : ℝ),(∀ i,|3*ε*(hartreeProfile n M hν zero_le_one hε hs i-c0)| ≤ η₀) →
     ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R (fE i) ∧ PtSum A R (fO i) ∧
@@ -127,6 +127,8 @@ theorem dir_transport_ten {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (
     let U := hartreeEnergyRoot n M hν zero_le_one hε hs
     let B := (energyDriftMatrix U)ᵀ
     ∃ Hb : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,Hbᵀ=Hb ∧
+    (∀ x z : SlabCoord (Site n M) → ℝ,|bil Hb x z| ≤ (KH/2)*(∑ w,x w^2+∑ w,z w^2)) ∧
+    (∀ y : SlabCoord (Site n M) → ℝ,|bil Hb y y| ≤ KH*∑ l ∈ Finset.range (2*R+5),faceMom U y l^2) ∧
     let Sw := fun t => 1+τ • (symA U ν S c d fE fO t-Cn • Hb+δb • ((B^(2*R+4))ᵀ*B^(2*R+4)))
     let Ss := fun t => (1/2:ℝ) • (Sw t+(Sw t)ᵀ)
     ∀ t ∈ Set.Icc 0 T0,t ≠ T1 →
@@ -144,10 +146,10 @@ theorem dir_transport_ten {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (
   obtain ⟨σ,K,Cn,hσ,hK,hCn,dy⟩ := dir_transport_y hν he0 he00 S T0 hc A R
   obtain ⟨b,hb,η₀,hη₀,Cf,hCf,third⟩ := dir_face_third hν (κ:=σ/2) (by linarith)
   refine ⟨K,Cn,b,η₀,Cf,hK,hCn,hb,hη₀,hCf,fun {δb} hδb => ?_⟩
-  obtain ⟨τ1,hτ1,dy2⟩ := dy hδb
-  refine ⟨τ1,hτ1,fun {τ} hτ hτ1' {δ} hδ n M _ ε hε hs heε hR hn2 c0 hv fE fO hf => ?_⟩
-  obtain ⟨Hb,hHb,dy3⟩ := dy2 hτ hτ1' hδ n M ε hε hs heε hR hf
-  refine ⟨Hb,hHb,?_⟩
+  obtain ⟨τ1,KH,hτ1,hKH,dy2⟩ := dy hδb
+  refine ⟨τ1,KH,hτ1,hKH,fun {τ} hτ hτ1' {δ} hδ n M _ ε hε hs heε hR hn2 c0 hv fE fO hf => ?_⟩
+  obtain ⟨Hb,hHb,hHo,hHf,dy3⟩ := dy2 hτ hτ1' hδ n M ε hε hs heε hR hf
+  refine ⟨Hb,hHb,hHo,hHf,?_⟩
   intro Sw Ss t ht hT S' a s j Z
   obtain ⟨h1,h2,h3,h4⟩ := dy3 t ht hT
   have hn : 0<n := by omega
