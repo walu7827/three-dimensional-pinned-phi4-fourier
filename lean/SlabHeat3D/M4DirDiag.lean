@@ -15,7 +15,7 @@ normal difference of the profile), the value on `e_{k,s}` is
 -/
 
 namespace SlabHeat3D
-open Finset Matrix
+open Finset Matrix EulerSum
 open scoped ComplexConjugate
 noncomputable section
 
@@ -420,6 +420,58 @@ theorem sym_mid_form {c : ℝ → ℝ} {L c0 : ℝ} (hL : 0 ≤ L) (hc : ∀ x y
         have e1 : ∑ l,c0*F1*rhoF t R l*x l^2=c0*F1*∑ l,rhoF t R l*x l^2 := by
           rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
         have e2 : ∑ l,c0*F1*rhoF t R l*z l^2=c0*F1*∑ l,rhoF t R l*z l^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        rw [e1,e2]; ring
+
+/-- **Position factors commute with exponentially local kernels up to `O(L/n)`** with the weight
+`ρ_0=2/t+(n+1)e^{-td/2}` (directional.tex, (P2): "commuting fixed smooth position multipliers
+costs `n^{-1}`…"). -/
+theorem posComm_form (W : Matrix I I ℝ) {Q t : ℝ} (hQ : 0 ≤ Q) (ht : 0<t)
+    (hW : ∀ i j,|W i j| ≤ Q*Real.exp (-t*torusSteps i j)) {c : ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L)
+    (hc : ∀ x y,|c x-c y| ≤ L*|x-y|) (x z : I → ℝ) :
+    |∑ l,∑ l',x l*(W*posMul c-posMul c*W : Matrix I I ℝ) l l'*z l'| ≤
+      L/n*(Q*(2*(1+1/(t/2)))^3)*((1/2)*∑ l,rho0 t l*x l^2+(1/2)*∑ l,rho0 t l*z l^2) := by
+  set Qc := Q*(2*(1+1/(t/2)))^3
+  have hQc : 0 ≤ Qc := by positivity
+  have hLn : 0 ≤ L/n := by positivity
+  set A : I → I → ℝ := fun l l' => L/n*((abs (W l l'))*(abs (((l'.1:ℕ):ℝ)-((l.1:ℕ):ℝ))))
+  have hA0 : ∀ l l',0 ≤ A l l' := fun l l' => by positivity
+  have pt : ∀ l l',|(W*posMul c-posMul c*W : Matrix I I ℝ) l l'| ≤ A l l' := by
+    intro l l'
+    simp only [sub_apply,posMul,Matrix.mul_diagonal,Matrix.diagonal_mul]
+    rw [show W l l'*c (((l'.1:ℕ):ℝ)/n)-c (((l.1:ℕ):ℝ)/n)*W l l'=W l l'*(c (((l'.1:ℕ):ℝ)/n)-c (((l.1:ℕ):ℝ)/n)) by ring,
+      abs_mul]
+    have h := hc (((l'.1:ℕ):ℝ)/n) (((l.1:ℕ):ℝ)/n)
+    have e : |((l'.1:ℕ):ℝ)/n-((l.1:ℕ):ℝ)/n|=(abs (((l'.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))/n := by
+      rw [← sub_div,abs_div,Nat.abs_cast]
+    rw [e] at h
+    have := mul_le_mul_of_nonneg_left h (abs_nonneg (W l l'))
+    simp only [A]
+    calc _ ≤ (abs (W l l'))*(L*((abs (((l'.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))/n)) := this
+      _=_ := by ring
+  have row : ∀ l,∑ l',A l l' ≤ L/n*Qc*rho0 t l := by
+    intro l
+    simp only [A,← mul_sum]
+    have := moment_row W hQ ht hW l
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left this hLn
+  have col : ∀ l',∑ l,A l l' ≤ L/n*Qc*rho0 t l' := by
+    intro l'
+    simp only [A,← mul_sum]
+    have := moment_col W hQ ht hW l'
+    have e : ∑ l,(abs (W l l'))*(abs (((l'.1:ℕ):ℝ)-((l.1:ℕ):ℝ)))=∑ l,(abs (W l l'))*(abs (((l.1:ℕ):ℝ)-((l'.1:ℕ):ℝ))) :=
+      sum_congr rfl fun l _ => by rw [abs_sub_comm]
+    rw [e,mul_assoc]; exact mul_le_mul_of_nonneg_left this hLn
+  calc _ ≤ ∑ l,∑ l',A l l'*(abs (x l))*(abs (z l')) := by
+        refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _ => (abs_sum_le_sum_abs _ _).trans
+          (sum_le_sum fun l' _ => ?_))
+        rw [abs_mul,abs_mul]
+        have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (pt l l') (abs_nonneg (x l))) (abs_nonneg (z l'))
+        linarith
+    _ ≤ (1/2)*∑ l,L/n*Qc*rho0 t l*x l^2+(1/2)*∑ l,L/n*Qc*rho0 t l*z l^2 := wschur_le A hA0 _ _ row col x z
+    _=_ := by
+        have e1 : ∑ l,L/n*Qc*rho0 t l*x l^2=L/n*Qc*∑ l,rho0 t l*x l^2 := by
+          rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+        have e2 : ∑ l,L/n*Qc*rho0 t l*z l^2=L/n*Qc*∑ l,rho0 t l*z l^2 := by
           rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
         rw [e1,e2]; ring
 

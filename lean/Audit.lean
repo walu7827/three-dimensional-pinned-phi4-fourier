@@ -11774,3 +11774,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.diag_half_polMat
 #print axioms SlabHeat3D.first_polMat
 #print axioms SlabHeat3D.sym_mid_form
+#print axioms SlabHeat3D.posComm_form
