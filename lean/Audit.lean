@@ -11770,3 +11770,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.transport_offdiag
 #print axioms SlabHeat3D.diag_first
 #print axioms SlabHeat3D.bareFreq_deriv
+#print axioms SlabHeat3D.mat_of_pairs
+#print axioms SlabHeat3D.diag_half_polMat

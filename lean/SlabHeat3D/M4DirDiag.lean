@@ -116,5 +116,111 @@ theorem bareFreq_deriv {ν : ℝ} (hν : 0<ν) (k : SlabGrid n M) :
   convert h using 1
   field_simp
 
+local notation "J" => SlabCoord I
+
+/-- Different wave numbers do not pair under a translation-invariant block matrix. -/
+theorem blk_off_k (A B C D : Matrix I I ℝ) {k k' : SlabGrid n M} (hk : k' ≠ k) {α b c d : ℂ}
+    (hA : cAct A (slabChar k)=α • slabChar k) (hB : cAct B (slabChar k)=b • slabChar k)
+    (hC : cAct C (slabChar k)=c • slabChar k) (hD : cAct D (slabChar k)=d • slabChar k) (s s' : Bool) :
+    ∑ x,conj (pe (k',s') x)*cAct (fromBlocks A B C D) (pe (k,s)) x=0 := by
+  have pe_eq : ∀ s : Bool,pe (k,s)=Sum.elim ((vc n M*energyPolar s false) • slabChar k)
+      ((vc n M*energyPolar s true) • slabChar k) := fun s => by
+    funext x; rcases x with x|x <;> simp [pe] <;> ring
+  rw [pe_eq s,cAct_fromBlocks]
+  simp only [cAct_smulv,hA,hB,hC,hD,smul_smul]
+  have orth := slab_char_orth (n:=n) (M:=M) k' k
+  rw [if_neg hk] at orth
+  rw [Fintype.sum_sum_type]
+  simp only [pe,Sum.elim_inl,Sum.elim_inr,Pi.add_apply,Pi.smul_apply,smul_eq_mul,map_mul]
+  have e2 : ∀ (u w w' : ℂ),∑ x : I,conj (vc n M)*conj (slabChar k' x)*u*(w*slabChar k x+w'*slabChar k x)=
+      conj (vc n M)*u*(w+w')*∑ x : I,conj (slabChar k' x)*slabChar k x := by
+    intro u w w'; rw [mul_sum]; exact sum_congr rfl fun x _ => by ring
+  rw [e2,e2,orth]; ring
+
+/-- Matrices are determined by their pairings on the basis `e_β`. -/
+theorem mat_of_pairs {A B : Matrix J J ℝ}
+    (h : ∀ β β',∑ x,conj (pe β' x)*cAct A (pe β) x=∑ x,conj (pe β' x)*cAct B (pe β) x) : A=B := by
+  refine mat_ext fun β' y => ?_
+  have hrec : ∀ (C : Matrix J J ℝ),∑ x,conj (pe β' x)*(C x y:ℂ)=
+      ∑ β,(∑ x,conj (pe β' x)*cAct C (pe β) x)*conj (pe β y) := by
+    intro C
+    have hc := pe_compl (n:=n) (M:=M)
+    simp only [cAct,mul_sum,sum_mul]
+    rw [sum_comm]
+    refine sum_congr rfl fun x _ => ?_
+    have : ∀ β z,conj (pe β' x)*((C x z : ℂ)*pe β z)*conj (pe β y)=
+        conj (pe β' x)*(C x z : ℂ)*(pe β z*conj (pe β y)) := fun _ _ => by ring
+    simp only [this]
+    rw [sum_comm]
+    simp only [← mul_sum]
+    have : ∀ z,conj (pe β' x)*(C x z : ℂ)*∑ i,pe i z*conj (pe i y)=if z=y then conj (pe β' x)*(C x z : ℂ) else 0 := by
+      intro z; rw [hc z y]; split_ifs <;> ring
+    rw [sum_congr rfl fun z _ => this z]
+    simp
+  rw [hrec A,hrec B]
+  exact sum_congr rfl fun β _ => by rw [h β β']
+
+/-- **The polarization-diagonal half of a translation-invariant block matrix is the sampled
+multiplier of its diagonal values**: `½(F-SFS)=polMat σ`, `σ_β=⟨e_β,Fe_β⟩`. -/
+theorem diag_half_polMat (A B C D : Matrix I I ℝ) (lA lB lC lD : SlabGrid n M → ℂ)
+    (hA : ∀ k,cAct A (slabChar k)=lA k • slabChar k) (hB : ∀ k,cAct B (slabChar k)=lB k • slabChar k)
+    (hC : ∀ k,cAct C (slabChar k)=lC k • slabChar k) (hD : ∀ k,cAct D (slabChar k)=lD k • slabChar k) :
+    (1/2:ℝ) • (fromBlocks A B C D-rotS*fromBlocks A B C D*rotS)=
+      polMat (fun β => ∑ x,conj (pe β x)*cAct (fromBlocks A B C D) (pe β) x) := by
+  have hG : (1/2:ℝ) • (fromBlocks A B C D-rotS*fromBlocks A B C D*rotS)=
+      fromBlocks ((1/2:ℝ) • (A+D)) ((1/2:ℝ) • (B-C)) ((1/2:ℝ) • (C-B)) ((1/2:ℝ) • (A+D)) := by
+    rw [rotS,fromBlocks_multiply,fromBlocks_multiply]
+    ext (i|i) (j|j) <;> simp <;> ring
+  set F := fromBlocks A B C D
+  set σ : SlabGrid n M × Bool → ℂ := fun β => ∑ x,conj (pe β x)*cAct F (pe β) x
+  have cconj : ∀ (w : J → ℂ) x,cAct F (fun y => conj (w y)) x=conj (cAct F w x) := by
+    intro w x; simp only [cAct,map_sum,map_mul,Complex.conj_ofReal]
+  have hσ : ∀ β,σ (flipB β)=conj (σ β) := by
+    intro β
+    have e : pe (flipB β)=fun x => conj (pe β x) := by funext x; rw [pe_conj]
+    simp only [σ,e,cconj,map_sum,map_mul,Complex.conj_conj]
+  have hP := polMat_left hσ
+  have hO := pe_orth (n:=n) (M:=M)
+  have rhs : ∀ β β',∑ x,conj (pe β' x)*cAct (polMat σ) (pe β) x=σ β'*(if β'=β then 1 else 0) := by
+    intro β β'
+    simp only [cAct,mul_sum]
+    rw [sum_comm]
+    have : ∀ y,∑ x,conj (pe β' x)*((polMat σ x y:ℂ)*pe β y)=(∑ x,conj (pe β' x)*(polMat σ x y:ℂ))*pe β y := by
+      intro y; rw [sum_mul]; exact sum_congr rfl fun x _ => by ring
+    simp only [this,hP β']
+    rw [← hO β' β,mul_sum]; exact sum_congr rfl fun y _ => by ring
+  have eig : ∀ (X Y : Matrix I I ℝ) (lX lY : SlabGrid n M → ℂ) (c : ℝ),
+      (∀ k,cAct X (slabChar k)=lX k • slabChar k) → (∀ k,cAct Y (slabChar k)=lY k • slabChar k) →
+      ∀ k,cAct (c • (X+Y)) (slabChar k)=((c:ℂ)*(lX k+lY k)) • slabChar k := by
+    intro X Y lX lY c hX hY k
+    rw [cAct_smul,cAct_add,hX,hY,← add_smul,smul_smul]
+  have eig' : ∀ (X Y : Matrix I I ℝ) (lX lY : SlabGrid n M → ℂ) (c : ℝ),
+      (∀ k,cAct X (slabChar k)=lX k • slabChar k) → (∀ k,cAct Y (slabChar k)=lY k • slabChar k) →
+      ∀ k,cAct (c • (X-Y)) (slabChar k)=((c:ℂ)*(lX k-lY k)) • slabChar k := by
+    intro X Y lX lY c hX hY k
+    rw [sub_eq_add_neg,cAct_smul,cAct_add,cAct_neg,hX,hY,← neg_smul,← add_smul,smul_smul,← sub_eq_add_neg]
+  have gAD := eig A D lA lD (1/2) hA hD
+  have gBC := eig' B C lB lC (1/2) hB hC
+  have gCB := eig' C B lC lB (1/2) hC hB
+  rw [hG]
+  refine mat_of_pairs fun β β' => ?_
+  rw [rhs]
+  obtain ⟨k,s⟩ := β
+  obtain ⟨k',s'⟩ := β'
+  by_cases hk : k'=k
+  · subst hk
+    rw [blk_entry _ _ _ _ k' (gAD k') (gBC k') (gCB k') (gAD k') s s']
+    simp only [σ]
+    rw [blk_entry _ _ _ _ k' (hA k') (hB k') (hC k') (hD k') s' s']
+    obtain ⟨p1,p2⟩ := polar_vals s
+    obtain ⟨q1,q2⟩ := polar_vals s'
+    have h2 : (Real.sqrt 2:ℂ)^2=2 := by rw [← Complex.ofReal_pow,Real.sq_sqrt (by norm_num)]; norm_num
+    have h2' : (Real.sqrt 2:ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<2)).ne'
+    cases s <;> cases s' <;> simp [p1,p2,q1,q2,waveSign,map_div₀,Complex.conj_ofReal] <;> field_simp <;>
+      ring_nf <;> simp [Complex.I_sq,h2] <;> ring
+  · rw [blk_off_k _ _ _ _ hk (gAD k) (gBC k) (gCB k) (gAD k) s s']
+    have : ((k',s'):SlabGrid n M × Bool) ≠ (k,s) := fun h => hk (congrArg Prod.fst h)
+    rw [if_neg this,mul_zero]
+
 end
 end SlabHeat3D
