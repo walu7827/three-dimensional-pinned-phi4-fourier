@@ -724,3 +724,5 @@ import SlabHeat3D.M4RetLeg3W
 import SlabHeat3D.M4Ret2Leg
 import SlabHeat3D.M4Ret2Read
 import SlabHeat3D.M4Ret2Ten
+import SlabHeat3D.M4RetJFib
+import SlabHeat3D.M4RetJBridge

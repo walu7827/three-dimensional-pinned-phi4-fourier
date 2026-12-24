@@ -12231,3 +12231,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.prodOp_update_leg
 #print axioms SlabHeat3D.wLeg_factor
 #print axioms SlabHeat3D.retG_inner
+#print axioms SlabHeat3D.EulerSum.repH_prod
+#print axioms SlabHeat3D.EulerSum.repH_closed
+#print axioms SlabHeat3D.EulerSum.repH_all
+#print axioms SlabHeat3D.EulerSum.JS_fib
