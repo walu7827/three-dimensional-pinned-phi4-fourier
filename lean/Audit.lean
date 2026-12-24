@@ -12352,3 +12352,13 @@ import SlabHeat3D
 #print axioms SlabHeat3D.width_admittance_record
 #print axioms SlabHeat3D.width_kinetic_limit
 #print axioms SlabHeat3D.intercept_kinetic_identification
+#print axioms SlabHeat3D.crep_vm
+#print axioms SlabHeat3D.kloc_entry
+#print axioms SlabHeat3D.midK_tloc
+#print axioms SlabHeat3D.perK_tloc
+#print axioms SlabHeat3D.midper_corner
+#print axioms SlabHeat3D.kern_floc
+#print axioms SlabHeat3D.kloc_zero
+#print axioms SlabHeat3D.cFar_nonneg
+#print axioms SlabHeat3D.cCut_nonneg
+#print axioms SlabHeat3D.frozen_far
