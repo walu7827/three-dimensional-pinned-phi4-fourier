@@ -12498,3 +12498,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.ray_fiber_ae
 #print axioms SlabHeat3D.ray_laplace_real
 #print axioms SlabHeat3D.ray_int_memLp
+#print axioms SlabHeat3D.real_part_collision
+#print axioms SlabHeat3D.real_collision_pull
