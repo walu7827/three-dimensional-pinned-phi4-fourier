@@ -12465,3 +12465,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.EulerSum.wtOK_swap
 #print axioms SlabHeat3D.EulerSum.jLim_tri_false
 #print axioms SlabHeat3D.gW_false
+#print axioms SlabHeat3D.driven_causal
+#print axioms SlabHeat3D.driven_global_growth
+#print axioms SlabHeat3D.driven_global_bulk
