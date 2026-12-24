@@ -12259,3 +12259,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.comm_JH
 #print axioms SlabHeat3D.form_lift
 #print axioms SlabHeat3D.corr_split
+#print axioms SlabHeat3D.symP_tr
+#print axioms SlabHeat3D.edLin
+#print axioms SlabHeat3D.weight_corr

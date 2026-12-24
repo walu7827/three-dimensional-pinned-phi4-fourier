@@ -734,3 +734,4 @@ import SlabHeat3D.M4Ret2TenS
 import SlabHeat3D.M4Ret2Corr
 import SlabHeat3D.M4Ret2CommE
 import SlabHeat3D.M4Ret2CommJ
+import SlabHeat3D.M4Ret2Wt
