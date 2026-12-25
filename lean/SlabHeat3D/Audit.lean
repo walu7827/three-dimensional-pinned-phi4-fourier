@@ -73,3 +73,6 @@
 #print axioms SlabHeat3D.coarseB_le
 #print axioms SlabHeat3D.mono_le
 #print axioms SlabHeat3D.coarse_coarseB
+#print axioms SlabHeat3D.riseK_le
+#print axioms SlabHeat3D.rise_cost_exp
+#print axioms SlabHeat3D.insert_cost_exp
