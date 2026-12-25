@@ -330,3 +330,5 @@
 #print axioms SlabHeat3D.level_top_pt
 #print axioms SlabHeat3D.facC_pow
 #print axioms SlabHeat3D.slab_levels_pt
+#print axioms SlabHeat3D.new_desc_slab_S
+#print axioms SlabHeat3D.src_work_S

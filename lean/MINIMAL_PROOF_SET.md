@@ -427,6 +427,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **板上全部层在同一时刻**（`M4DirSlabLevels.lean`，已机器验证）：`facC`、`facC_pow`、`slab_levels_pt`。
   - 取 $c_i=(w_i^2)^{1/j_i}$，`dir_interval_slab` 的权为顶层以下 $c_iW_n$、顶层 $c_mW_s$；其中 $W_n$ 是带修正的权（`level_slab` 的 $S_n=S_s+n^{-1}\mathrm{sym}K_c$），$W_s$ 是回返用的权。
   - `slab_levels_pt`：由各层在 $\hat Z_i$ 上的单层不等式（顶层以下用 `level_pt`，顶层用 `level_top_pt`），得 `dir_interval_slab` 对所有 $i\le m$ 的层不等式（`hpt` 的第三项）。升入顶层的读数直接用 $W_s$，不付权差；其下的权差为 $\lVert W_n-W_s\rVert$。
+- **第一层的带权输入功**（`M4SrcWorkS.lean`，已机器验证）：`ret_new_sigma_gen`、`new_desc_slab_S`、`src_alloc_slab_S`、`src_work_S`。
+  - 纸面 le:dir-return 末式 $|\mathrm{Re}\langle\mathcal S_4Z_0,I_0\rangle|\le C\chi^2+\eta_*$，原文 "after inserting one output $S$ between physical columns the integrable maximal entry $C\varrho(t)$ persists"。
+  - `src_work_S`：即 `src_work` 在每条输出腿上加权 $S$：$\langle S^{\otimes}\hat Z_0,\widehat{\rm src}\rangle$ 的界与 `src_work` 相同，常数乘以权的代价 `wS`（$(\max(1,c_S))^4(2C_S(2(1+1/\mu_S))^3)^3$，只依赖 $S$ 的范数与行局域性，与 $n,k$ 无关）。
+  - 证明按 `ins_desc_slab_S` 的路线：第一次下降中每个升次项都经一对含新腿的读数（`read_new_low`、`pairB_new_aff`），这里改用一般列 `offCol`（`ret_new_sigma_gen`）；读位上的权按物理列展开（`ret_S_loc`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
