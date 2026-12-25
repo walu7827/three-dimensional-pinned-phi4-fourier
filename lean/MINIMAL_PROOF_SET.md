@@ -293,6 +293,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 升次项对应 $\langle\mathcal S_{j_{i+1}}Z_{i+1},n\varepsilon\mathsf RZ_i\rangle$，顶层为 $0$。
   - 核对：`dir_transport_tenC` 的面项 $\sum\lVert D_b\mathsf C_jZ\rVert^2$ 与 `dir_face_third` 右端同形，即 $F_h=\lVert(D_b)_h\mathsf C_jZ\rVert^2$。两处的 $b$ 不同，由 `depthFace_mono` 取较小者统一。
 - **同一级的面率与面带统一**（`M4DirLevelSlab.lean` 续，已机器验证）：`faceWt_bil_mono`、`wLeg_face_unify`。各引理的面权 $w_{\sigma_i}$（`ret_weight_ten`、`corr_tensor`）与面带 $E_{R_i}$（`level_hP`、`ret_weight_ten`、`corr_tensor`），在正权下分别被 $w_\sigma$（$\sigma=\min\sigma_i$）与 $E_R$（$R=\max R_i$）控制。这样 `level_full` 只需一个 $\sigma$。
+- **回返的 ζ 误差并入符号**（`M4DirLevelSlab.lean` 续，已机器验证）：`level_hS_shift`、`level_hPP_shift`。
+  - 若第二行误差满足 $E'\le\sum_hW_h(\zeta'I+C'E_R)+E'_r$，则 `level_hS` 的界对符号 $Q'=Q+\zeta'I+C'E_R$ 成立，余项为 $b_0E'_r+E_r+E_{sw}$。
+  - 相应地 `level_hP` 的严格符号：边际降 $2b_0\zeta'$，面带系数增 $2b_0C'$（面带统一到 $E_{\max(R,R_P)}$）。
+  - 这对应纸面 le:dir-return 的 $|\mathcal R_i|\le\zeta jN^S_i+\eta_*$ 与 pr:dir-energy 的"$\zeta$ much smaller than $\xi_0$"。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
