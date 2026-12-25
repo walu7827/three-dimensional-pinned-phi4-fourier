@@ -41,3 +41,5 @@
 #print axioms SlabHeat3D.recSrc_le
 #print axioms SlabHeat3D.window_src_le
 #print axioms SlabHeat3D.rec_read193_size
+#print axioms SlabHeat3D.EulerSum.rowq_all
+#print axioms SlabHeat3D.EulerSum.rowq_exp
