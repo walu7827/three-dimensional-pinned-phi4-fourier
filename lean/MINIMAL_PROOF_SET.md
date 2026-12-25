@@ -546,6 +546,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `rec_slab_Cd`：$\lVert\mathsf CZ\rVert\le F_{i,l}/\sqrt n$（`rec_slab_F`）。
   - 对应纸面 le:gr-coarse："the time derivative falling on $\chi$"。
   - 用途：$C_d=O(n^{-1/2})$，所以窗口 $T'=n^{c}$（$c<1/6$）时，近段误差 $T'^{3/2}\sqrt{C_d}\sim T'^{3/2}n^{-1/4}$ 与 $T'^2C_d\sim T'^2n^{-1/2}$ 对 $n$ 小。
+- **加权新腿误差可略**（`M4NewErrSNegl.lean`，已机器验证）：`newErrS_eq`、`coarse_wpow`、`negl_newErrS`。
+  - `newErrS_eq`：`newErrS` 恰是把核上界及其上限乘以 $c_S^{j-1}$ 后的 `newErr`。
+  - `coarse_wpow`：次数满足 $i+4\le A(m_*+1)$ 时，$\sigma^{2i+d}\le e^{C(i+4)^4}$，是 coarse 因子。
+  - `negl_newErrS`：由已有的 `negl_newErr` 得出。其输入取截断 $T'=U_*=n^{1/10000}$（`negl_cut_inputs`、`negl_cut_tail`），$C_d$ 取 `rec_slab_Cd`。
+  - 对应纸面 le:dir-return："All additive errors of Lemma le:gr-identities therefore cost at most an extra $C^j$"。
+  - 前一条中的窗口 $T'$ 就取这个 $U_*$。无权版 `desc_rec` 的可略性（`negl_newErr`、`negl_oldB`、`negl_insSum`）原已验证，加权版对 `wS` 因子只差一个 coarse 乘子。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

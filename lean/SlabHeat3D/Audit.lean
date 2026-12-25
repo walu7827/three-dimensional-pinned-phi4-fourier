@@ -382,3 +382,6 @@
 #print axioms SlabHeat3D.kerA_le
 #print axioms SlabHeat3D.rec_slab_Zd
 #print axioms SlabHeat3D.rec_slab_Cd
+#print axioms SlabHeat3D.newErrS_eq
+#print axioms SlabHeat3D.coarse_wpow
+#print axioms SlabHeat3D.negl_newErrS
