@@ -298,3 +298,5 @@
 #print axioms SlabHeat3D.sym_sub_le
 #print axioms SlabHeat3D.symA_antisym
 #print axioms SlabHeat3D.S00_frozen
+#print axioms SlabHeat3D.level_weights_alg
+#print axioms SlabHeat3D.level_weights_face
