@@ -270,3 +270,5 @@
 #print axioms SlabHeat3D.hfric_eventually
 #print axioms SlabHeat3D.first_face_pay
 #print axioms SlabHeat3D.level_full
+#print axioms SlabHeat3D.slabA_apply
+#print axioms SlabHeat3D.level_hmain

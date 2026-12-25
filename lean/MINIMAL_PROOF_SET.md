@@ -288,6 +288,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 面项付费：le:dir-face 第三行，经 `level_hpay`。
   - 结论：$\dots\le-\xi jN+(A_2+D_{\rm face}+2b_0D_H)F+2b_0E_{1r}+2E_2+E_{Kr}+E_X$，各余项由 $n$ 承担。
   - 数值条件 `hfric`、`hsmall` 由 `hfric_eventually`、`hsmall_eventually` 最终满足。
+- **一级不等式写成板递推的 `hmain`**（`M4DirLevelSlab.lean`，已机器验证）：`slabA_apply`、`level_hmain`。`level_full` 的结论（生成元 $n\mathsf CZ-sZ$、插入 $P_z$、升次项 $2\,\mathrm{Rise}$），在余项 $\le\eta$ 时，就是 `dir_energy_slab`/`dir_interval_slab` 在第 $i$ 级的假设 `hmain`。
+  - 生成元对应 `slabA`，插入对应 `slabPc`。
+  - 升次项对应 $\langle\mathcal S_{j_{i+1}}Z_{i+1},n\varepsilon\mathsf RZ_i\rangle$，顶层为 $0$。
+  - 核对：`dir_transport_tenC` 的面项 $\sum\lVert D_b\mathsf C_jZ\rVert^2$ 与 `dir_face_third` 右端同形，即 $F_h=\lVert(D_b)_h\mathsf C_jZ\rVert^2$。两处的 $b$ 不同，由 `depthFace_mono` 取较小者统一。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
