@@ -858,6 +858,7 @@ import SlabHeat3D.M4DirEndP1
 import SlabHeat3D.M4DirEndChain
 import SlabHeat3D.M4DirEndFace
 import SlabHeat3D.M4DirSumODE
+import SlabHeat3D.M4DirLevelP
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

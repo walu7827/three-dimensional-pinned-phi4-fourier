@@ -225,3 +225,4 @@
 #print axioms SlabHeat3D.end_upper_eta
 #print axioms SlabHeat3D.slab_sum_deriv0
 #print axioms SlabHeat3D.slab_sum_deriv
+#print axioms SlabHeat3D.level_hP
