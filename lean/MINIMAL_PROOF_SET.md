@@ -419,6 +419,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **重标度张量与每层权重**（`M4DirLevelScale.lean`，已机器验证）：`prodOp_const_smul`、`wLeg_scale`、`wLeg_Zsmul`、`inner_Zsmul`、`level_scale`。
   - 升次功（`rise_weighted`）在重标度张量 $\hat Z_i=w_iZ_i$（$w_i=\sqrt{(2i+4)!}$）上读，而 `dir_interval_slab` 的能量 $\sum_i\langle\mathcal S_i^{\otimes}Z_i,Z_i\rangle$ 用未标度张量、每层一个权。取 $\mathcal S_i=c_iS$、$c_i^{j_i}=w_i^2$，两者相同：$W_h(cS)(cS')=c^jW_h(S)(S')$，$W_h(\cdot)(wZ)=w^2W_h(\cdot)(Z)$。
   - `level_scale`：`level_slab` 在 $\hat Z_i$ 上的单层不等式，即为 `dir_interval_slab` 在第 $i$ 层、权 $c_iS$ 下的 `hmain`（生成元 `slabA`、插入 `slabPc`；$s_i\ge0$ 的移位项是耗散，直接丢掉）。
+- **板上一层与其升次功**（`M4DirLevelPt.lean`，已机器验证）：`sumZ_hat`、`rise_hat`、`level_pt`。
+  - `sumZ_hat`：`rise_weighted` 的重标度递推等于 $w_i$ 乘板递推 `slabSum`（`sumZ_scale`）。
+  - `rise_hat`：权 $c_{i+1}W$、$c_{i+1}^{j_{i+1}}=w_{i+1}^2$ 时，`dir_interval_slab` 的升次项即 $\langle W^{\otimes}\hat Z_{i+1},\hat{\mathsf R}_i\hat Z_i\rangle$。
+  - `level_pt`：升次读数用权 $W_r$，回返用 $S_s$，二者之差由 `pair_sub_weight` 给出 $E_{sw}$；`rise_weighted` 给 $Rs\le b_0\langle\hat Z_i,G\hat Z_i\rangle+E_r$，$E_r=w_i(\sum_le_l)\lVert\hat Z_i\rVert$（$e_l$ 即 `desc_rec_all_S` 的下降误差）。若 `level_slab` 的单层不等式对这样的读数成立，则 `dir_interval_slab` 的第 $i$ 层（$i<m$）不等式对权 $c_iW$、$c_{i+1}W_r$ 成立，余项 $Rem+2(E_r+E_{sw})\le\eta$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
