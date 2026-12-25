@@ -40,6 +40,8 @@ theorem dir_transport_tenC {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) 
       (∀ y,|bil (Kc t) y y| ≤ κ*∑ x,y x^2) → κ/n ≤ 1/4 →
     let Sn := Ss t+(1/(n:ℝ)) • symP (Kc t)
     let Sn' := S'+(1/(n:ℝ)) • symP Kc'
+    ((Ss t)ᵀ=Ss t ∧ (Ss t).PosSemidef ∧ (Ss t-(1/2:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)).PosSemidef ∧
+      ((3/2:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-Ss t).PosSemidef) ∧
     ∀ {j : ℕ} (Z : Ten (SlabCoord (Site n M)) j),
     HasDerivAt (fun t => inner ℝ (prodOp (fun _ => Ss t+(1/(n:ℝ)) • symP (Kc t)) Z) Z) (∑ r,wLeg Sn r Sn' Z) t ∧
     (n:ℝ)*(inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z))-
@@ -55,8 +57,24 @@ theorem dir_transport_tenC {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) 
   refine ⟨τ1,KH,hτ1,hKH,fun {τ} hτ hτ1' {δ} hδ n M _ ε hε hs heε hR hn2 c0 hv fE fO hf => ?_⟩
   obtain ⟨Hb,hHb,hHo,hHf,hHs,dy3⟩ := dy2 hτ hτ1' hδ n M ε hε hs heε hR hf
   refine ⟨Hb,hHb,hHo,hHf,hHs,?_⟩
-  intro Sw Ss t ht hT S' a s Kc Kc' κ hKd hKb hKn Sn Sn' j Z
+  intro Sw Ss t ht hT S' a s Kc Kc' κ hKd hKb hKn Sn Sn'
   obtain ⟨h1,h2,h3,h4⟩ := dy3 t ht hT
+  have hbd0 : ∀ y,(1/2)*bil (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) y y ≤ bil (Ss t) y y ∧
+      bil (Ss t) y y ≤ (3/2)*bil (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) y y := fun y => by
+    rw [bil_one_wsum]; constructor <;> linarith [(h2 y).1,(h2 y).2]
+  have h1T : (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ=1 := transpose_one
+  have h0 : ∀ y,0 ≤ bil (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) y y := fun y => by
+    rw [bil_one_sq]; exact sum_nonneg fun _ _ => sq_nonneg _
+  have sA : ∀ (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (c : ℝ),Aᵀ=A → (A-c • 1)ᵀ=A-c • 1 ∧ (c • 1-A)ᵀ=c • 1-A :=
+    fun A c hA => ⟨by rw [transpose_sub,hA,transpose_smul,h1T],by rw [transpose_sub,hA,transpose_smul,h1T]⟩
+  have q1 : ∀ y,0 ≤ bil (Ss t-(1/2:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)) y y := fun y => by
+    have := (hbd0 y).1
+    rw [bil_sub,bil_smul (1/2:ℝ) 1]; linarith
+  have q2 : ∀ y,0 ≤ bil ((3/2:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-Ss t) y y := fun y => by
+    have := (hbd0 y).2
+    rw [bil_sub,bil_smul (3/2:ℝ) 1]; linarith
+  refine ⟨⟨h1,psd_of_bil h1 fun y => by nlinarith [(hbd0 y).1,h0 y],
+    psd_of_bil (sA _ _ h1).1 q1,psd_of_bil (sA _ _ h1).2 q2⟩,fun {j} Z => ?_⟩
   have hn : 0<n := by omega
   have hn0 : (0:ℝ) ≤ n := Nat.cast_nonneg _
   have hδi : 0 ≤ 1/δ := by positivity
