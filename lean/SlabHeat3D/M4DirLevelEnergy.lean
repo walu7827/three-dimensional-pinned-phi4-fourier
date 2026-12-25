@@ -88,4 +88,26 @@ theorem level_hEK {j : ℕ} {Sn Ss B K K' Cm P Eb Wb : Matrix J J ℝ} (Z : Ten 
   rw [e2] at hK
   nlinarith
 
+/-- **`hpay` of `level_energy`**: the face band of `hP` (weight `S_s`) and the face band and face
+weight of `hK` (weight `S_n`), both `\le\frac74`, are paid by `face_pay_c` with one third-bound right side
+`F=\sum_hF_h`: `CB_s+C_2B_n+C_3B_w\le D_{\rm face}(jG+F)`,
+`D_{\rm face}=(7/4)^{j-1}(Ce^{σR}+C_2e^{σR'}+C_3)C_f`. -/
+theorem level_hpay {j : ℕ} {Ss Sn : Matrix J J ℝ} (hSs : Ss.PosSemidef) (hSn : Sn.PosSemidef)
+    (hSs7 : ((7/4:ℝ) • (1 : Matrix J J ℝ)-Ss).PosSemidef) (hSn7 : ((7/4:ℝ) • (1 : Matrix J J ℝ)-Sn).PosSemidef)
+    {C C2 C3 σ Cf : ℝ} (hC : 0 ≤ C) (hC2 : 0 ≤ C2) (hC3 : 0 ≤ C3) (hσ : 0 ≤ σ) (R R' : ℕ)
+    (Z : Ten J j) (F : Fin j → ℝ)
+    (hD : ∀ h,‖legOp (depthFace (n:=n) (M:=M) (σ/2)) h Z‖^2 ≤
+      Cf*(∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+F h)) :
+    C*∑ h,wLeg Ss h (faceBand R) Z+C2*∑ h,wLeg Sn h (faceBand R') Z+C3*∑ h,wLeg Sn h (wdiag (faceWt σ)) Z ≤
+      (7/4:ℝ)^(j-1)*(C*Real.exp (σ*R)+C2*Real.exp (σ*R')+C3)*Cf*
+        (j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h) := by
+  have a := face_pay_c hSs (by norm_num) hSs7 hC (le_refl 0) hσ R Z F hD
+  have b := face_pay_c hSn (by norm_num) hSn7 hC2 hC3 hσ R' Z F hD
+  simp only [zero_mul,add_zero,sum_add_distrib,← mul_sum] at a b
+  have e : (7/4:ℝ)^(j-1)*(C*Real.exp (σ*R)+C2*Real.exp (σ*R')+C3)*Cf*
+      (j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h)=
+      (7/4:ℝ)^(j-1)*(C*Real.exp (σ*R))*Cf*(j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h)+
+      (7/4:ℝ)^(j-1)*(C2*Real.exp (σ*R')+C3)*Cf*(j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h) := by ring
+  rw [e]; linarith
+
 end SlabHeat3D
