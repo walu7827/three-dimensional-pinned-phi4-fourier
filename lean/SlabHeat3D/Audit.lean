@@ -142,3 +142,4 @@
 #print axioms SlabHeat3D.testF_le
 #print axioms SlabHeat3D.testF_obs
 #print axioms SlabHeat3D.testF_cSum
+#print axioms SlabHeat3D.desc_read
