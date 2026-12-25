@@ -313,3 +313,4 @@
 #print axioms SlabHeat3D.level_hS_ret
 #print axioms SlabHeat3D.level_corr
 #print axioms SlabHeat3D.vec_of_legOp
+#print axioms SlabHeat3D.HmC_c3_vec

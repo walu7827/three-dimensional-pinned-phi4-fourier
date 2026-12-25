@@ -388,6 +388,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 面带 $12b_0|\iota|C$；
     - 面权 $12b_0\lVert\tilde K\rVert(4(L_df_s)^2+8)/\delta$。
 - **单腿界化为向量界**（`M4DirVecLeg.lean`，已机器验证）：`vec_of_legOp`。修正核 $H_r$ 在单腿上有界（`HmC_leg_norm`），`corr_leg` 需要 $|H_rv|\le G_H|v|$。
+- **修正核的界**（`M4DirVecLeg.lean`，已机器验证）：`HmC_c3_vec`。$H=\mathrm{HmC}(c_3)$ 是截断三链回返的非对角部分（`cut3_dec`），有 $|Hv|\le\frac{T(G/\nu^2)^3}{2\nu}|v|$，由 `wave_flip`、`sym3_norm`、`offC_norm`、`HmC_leg_norm` 给出。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
