@@ -23,8 +23,9 @@ theorem ret_weight_ten {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0
     (T0 : ℝ) {c d : ι → ℝ × ℝ → ℝ} (hc : ∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i)) (A : ℝ) (R : ℕ)
     (TE TO : ι → SlabWave → ℝ) (hTE : ∀ i k,TE i (-k)=TE i k) (hTO : ∀ i k,TO i (-k)=-TO i k)
     {BT : ℝ} (hBT : ∀ i k,|TE i k| ≤ BT ∧ |TO i k| ≤ BT)
-    {τ1 Cn KH : ℝ} (hτ1 : 0 ≤ τ1) (hCn : 0 ≤ Cn) (hKH : 0 ≤ KH) (L : ℕ) :
-    ∃ σ K1 Bs G D Bd KA : ℝ,0<σ ∧ 0 ≤ K1 ∧ 0 ≤ D ∧ 0 ≤ Bd ∧ 0 ≤ KA ∧ ∀ {T : ℝ},0 ≤ T → ∀ {ζ : ℝ},0<ζ →
+    {τ1 Cn KH : ℝ} (hτ1 : 0 ≤ τ1) (hCn : 0 ≤ Cn) (hKH : 0 ≤ KH) (L : ℕ) {Bd : ℝ} (hBd0 : 0 ≤ Bd)
+    (hBd : ∀ T : ℝ,0 ≤ T → ∀ k s,‖dT ν T k s‖ ≤ Bd) :
+    ∃ σ K1 Bs G D KA : ℝ,0<σ ∧ 0 ≤ K1 ∧ 0 ≤ D ∧ 0 ≤ KA ∧ ∀ {T : ℝ},0 ≤ T → ∀ {ζ : ℝ},0<ζ →
     ∃ Rr N : ℕ,∃ C C1 α0 : ℝ,0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧
     ∀ n ≥ N,∀ (M : ℕ) [NeZero M] (ε : ℝ) (hε : 0 ≤ ε) (hs : 3*ε<ν^4),ε ≤ e0 → 2*(R+1)<n+1 →
     ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R (fE i) ∧ PtSum A R (fO i)) →
@@ -46,10 +47,10 @@ theorem ret_weight_ten {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0
       2*κ*j*inner ℝ (prodOp (fun _ => Ss) Z) Z+
         (3/2)^(j-1)*∑ h,(C*inner ℝ (legOp (faceBand Rr) h Z) Z+
           C1*(τ*K1*(1+1/δ))*inner ℝ (legOp (wdiag (faceWt σ)) h Z) Z) := by
-  obtain ⟨σ,K1,Bs,G,D,Bd,hσ,hK1,hBs,hD,hBd,leg2⟩ :=
-    ret_weight_leg hν he0 he00 S T0 hc A R TE TO hTE hTO hBT hτ1 hCn hKH L
+  obtain ⟨σ,K1,Bs,G,D,hσ,hK1,hBs,hD,leg2⟩ :=
+    ret_weight_leg hν he0 he00 S T0 hc A R TE TO hTE hTO hBT hτ1 hCn hKH L hBd0 hBd
   obtain ⟨KA,hKA0,hKA⟩ := sym_norm hν he00 S T0 hc A R
-  refine ⟨σ,K1,Bs,G,D,Bd,KA,hσ,hK1,hD,hBd,hKA0,fun {T} hT {ζ} hζ => ?_⟩
+  refine ⟨σ,K1,Bs,G,D,KA,hσ,hK1,hD,hKA0,fun {T} hT {ζ} hζ => ?_⟩
   obtain ⟨Rr,N,C,C1,α0,hC,hC1,hα0,leg⟩ := leg2 hT hζ
   refine ⟨Rr,N,C,C1,α0,hC,hC1,hα0,?_⟩
   intro n hn M _ ε hε hs heε hR fE fO hf hfE hfO Hb E hHb hE hHo hHf eE heE hEo τ δ hτ hττ hδ hα hsm t ht j Z
