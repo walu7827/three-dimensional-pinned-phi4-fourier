@@ -138,3 +138,5 @@
 #print axioms SlabHeat3D.level_split
 #print axioms SlabHeat3D.diag_read
 #print axioms SlabHeat3D.symC_cSum
+#print axioms SlabHeat3D.testF_sym
+#print axioms SlabHeat3D.testF_le
