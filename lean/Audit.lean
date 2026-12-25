@@ -12506,3 +12506,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.real_part_collision
 #print axioms SlabHeat3D.real_collision_pull
 #print axioms SlabHeat3D.rise_weighted
+#print axioms SlabHeat3D.face_absorb

@@ -91,4 +91,29 @@ theorem face_pay {S : Matrix J J ℝ} (hS : S.PosSemidef) (hup : ((3/2:ℝ) • 
   have := mul_le_mul_of_nonneg_left k2 hc
   nlinarith
 
+/-- **The face terms against the face friction**: with le:dir-face (third bound)
+`‖(D_{σ/2})_hZ‖^2≤C_f(\sum_l‖Γ_lZ‖^2+F_h)` and the friction lower bound
+`(\frac14)^{j-1}\sum_l‖Γ_lZ‖^2\le G` of le:dir-transport (`G=\sum_hW_h(Γ)`), the face terms cost
+`(\frac32)^{j-1}(Ce^{σR}+c)C_f(j4^{j-1}G+\sum_hF_h)`. -/
+theorem face_absorb {S : Matrix J J ℝ} (hS : S.PosSemidef) (hup : ((3/2:ℝ) • (1 : Matrix J J ℝ)-S).PosSemidef)
+    {C c σ Cf G : ℝ} (hC : 0 ≤ C) (hc : 0 ≤ c) (hσ : 0 ≤ σ) (hCf : 0 ≤ Cf) (R : ℕ) (Z : Ten J j) (F : Fin j → ℝ)
+    (hD : ∀ h,‖legOp (depthFace (n:=n) (M:=M) (σ/2)) h Z‖^2 ≤
+      Cf*(∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+F h))
+    (hG : (1/4:ℝ)^(j-1)*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2 ≤ G) :
+    ∑ h,(C*wLeg S h (faceBand R) Z+c*wLeg S h (wdiag (faceWt σ)) Z) ≤
+      (3/2)^(j-1)*(C*Real.exp (σ*R)+c)*Cf*(j*4^(j-1)*G+∑ h,F h) := by
+  have h1 := face_pay (n:=n) (M:=M) hS hup hC hc hσ hCf R Z hD
+  have e : ∑ h : Fin j,(∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+F h)=
+      j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h := by
+    rw [sum_add_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  rw [e] at h1
+  have h4 : ∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2 ≤ 4^(j-1)*G := by
+    have hp : (4:ℝ)^(j-1)*(1/4)^(j-1)=1 := by rw [← mul_pow]; norm_num
+    have := mul_le_mul_of_nonneg_left hG (by positivity : (0:ℝ) ≤ 4^(j-1))
+    rw [← mul_assoc,hp,one_mul] at this; exact this
+  have hk : 0 ≤ (3/2:ℝ)^(j-1)*(C*Real.exp (σ*R)+c)*Cf := by positivity
+  refine h1.trans (mul_le_mul_of_nonneg_left ?_ hk)
+  have := mul_le_mul_of_nonneg_left h4 (Nat.cast_nonneg j : (0:ℝ) ≤ j)
+  linarith
+
 end SlabHeat3D
