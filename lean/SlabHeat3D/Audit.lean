@@ -38,3 +38,6 @@
 #print axioms SlabHeat3D.rec_read_cut
 #print axioms SlabHeat3D.read193_of_readML
 #print axioms SlabHeat3D.rec_read193
+#print axioms SlabHeat3D.recSrc_le
+#print axioms SlabHeat3D.window_src_le
+#print axioms SlabHeat3D.rec_read193_size

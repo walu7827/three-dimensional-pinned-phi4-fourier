@@ -785,6 +785,7 @@ import SlabHeat3D.M4DuhSplit
 import SlabHeat3D.M4ReadBridge
 import SlabHeat3D.M4ReadCut
 import SlabHeat3D.M4QRead
+import SlabHeat3D.M4QReadSize
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
