@@ -338,3 +338,5 @@
 #print axioms SlabHeat3D.slab_end_upper
 #print axioms SlabHeat3D.end_level_lower
 #print axioms SlabHeat3D.end_level_upper
+#print axioms SlabHeat3D.slab_ends
+#print axioms SlabHeat3D.bil_psd_nonneg

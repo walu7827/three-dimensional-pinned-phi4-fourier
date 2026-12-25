@@ -446,6 +446,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 这是 `slab_interval` 在第 $i$ 层的端点假设 `h1`、`h0`，取 $z_i=\lVert\hat Z_i\rVert^2$（阶乘范数）。层权为 $c_iW$、$c_i^{j}=w_i^2$，经 `src_scale` 读成 $\langle W^{\otimes}\hat Z,\hat Z\rangle$。
   - 端点比较对回返权 $W_s$ 做（`slab_end_lower/upper`）；带修正的权 $W_n$ 与 $W_s$ 之差由 `pair_sub_weight` 付，误差为 $j\lVert W_n-W_s\rVert c^{j-1}\lVert\hat Z\rVert^2$。
   - 需要 $1+\xi\le q_{\rm low}$、$q_{\rm up}\le1-\xi$。
+- **板权两端点，统一速率**（`M4DirSlabEnds.lean`，已机器验证）：`slab_ends`。
+  - 纸面 pr:dir-energy "Compare the endpoints leg by leg"：`slab_end_lower`、`slab_end_upper` 的常数一次选定，取 $\zeta=\kappa\tau/4$、$\delta=\kappa/(12(K_0+K_0'+1))$、$1/n,\varepsilon\le\delta$。
+  - eq:dir-S 的附加项 $E=\delta_b(B^h)^TB^h$ 由 `hb_bil` 给 $y^TEy\le\delta_bc_D^{2h}|y|^2$，再由 `level_slab` 导出的 $\delta_bc_D^{2h}\le\kappa/432$ 并入 $q$。
+  - 前提：严格符号 $b(0)\ge\kappa$、$b(T_0)\le-\kappa$，$0<\kappa\le1$、$0<\tau\le1$（$\kappa\le1$ 可先把 $\kappa$ 换成 $\min(\kappa,1)$ 再调用 `level_slab`，$H$ 对更小的 $\kappa$ 仍成立）。
+  - 结论：`level_slab` 的 $S_s$ 满足 $N^{S_s(0)}\ge(1+\kappa\tau/4)^j\lVert Z\rVert^2-\mathrm{err}$ 与 $N^{S_s(T_0)}\le(1-\kappa\tau/4)^j\lVert Z\rVert^2+\mathrm{err}$，其中 $\mathrm{err}=j3^j(c_1+|\tau C_n|K_H\sum_{l<L}c_D^{2l})(\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2)$。
+  - 读法：$3^j$ 的损失只乘 $\lVert\mathsf C_jZ\rVert$ 项，由 gr-coarse-in 这些项是 $n^{-1/2}$ 乘粗因子。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
