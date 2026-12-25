@@ -147,3 +147,6 @@
 #print axioms SlabHeat3D.mass_cSum
 #print axioms SlabHeat3D.testF_near
 #print axioms SlabHeat3D.grade_desc
+#print axioms SlabHeat3D.tret_eq
+#print axioms SlabHeat3D.grade_combine
+#print axioms SlabHeat3D.grade_loc_split
