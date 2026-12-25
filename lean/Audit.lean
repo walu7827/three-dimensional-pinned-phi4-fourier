@@ -12506,3 +12506,7 @@ import SlabHeat3D
 #print axioms SlabHeat3D.real_part_collision
 #print axioms SlabHeat3D.real_collision_pull
 #print axioms SlabHeat3D.rise_weighted
+#print axioms SlabHeat3D.leg_primitive
+#print axioms SlabHeat3D.free_stat_split
+#print axioms SlabHeat3D.free_stat_primitive
+#print axioms SlabHeat3D.free_stat_ae
