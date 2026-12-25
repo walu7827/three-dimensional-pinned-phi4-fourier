@@ -504,6 +504,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 这是 `desc_rec_all_S` 的假设 `hg0`、`hC0`。
   - 由 `hSloc` 得 $\mathrm{physL1}(S^Ta_{i'})\le2C_s(2(1+1/\mu_s))^3$。再由 `newKer_S_bound` 得 $\lVert K(SU(t))\rVert\le g_0(t)=L\,c_{\rm mix}(1+|t|)^{-14/13}a^4\sigma^2$，$g_0$ 连续、可积，且 $g_0\le Lc_{\rm mix}a^4\sigma^2$。
   - 对应纸面 le:dir-return："the integrable maximal entry $C\varrho(t)$ persists"。
+- **剩余路线（2026-12-25 记录，按纸面 pr:dir-energy）**：
+  1. 区间步：对具体板序列，在 $[r_1-T_0,r_1]$ 上实例化 `slab_step`。取 $W_n=S_n$、$W_s=S_s$，$G=\int_0^TG_{S_s}$（与 `level_slab` 的层式一致）。各输入的来源：
+     - 层式与顶式由 `level_slab` 给出；端点由 `slab_ends` 给出；
+     - descent 误差由 `desc_slab_S` 给出，其中 `hloc` 用 `flow_hloc`，`hg0` 用 `ker_decay_S`，`hSloc` 用 `sloc_cloc`/`roots_loc`，递推张量的界用 `rec_slab_F`、`rec_slab_deriv`、`rec_twoRd`；
+     - 输入功由 `src_slab_S` 给出。
+  2. η 可略：上述各误差及 `level_slab` 余项都写成 $n^{-c}\cdot\mathrm{poly}(\log n)$ 的形式，乘 $C^{j}$（$j\le2m_*+4$）后仍趋零。对应纸面"$\eta_*$ may be multiplied by $C^{d_*}$"。
+  3. 首段 $r_1<T_0$ 取零初值（纸面 $r_0'=\max(0,r_1-T_0)$），再用 `dir_energy_uniform`/`dir_energy_tail` 迭代。随后做罚项（`penalty_levels`）、试探 $Z_{\rm pol}$、`weakAt_of_test`，得 `WeakEstimate`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
