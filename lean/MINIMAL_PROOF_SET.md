@@ -535,6 +535,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **返回窗口的加长**（`M4RiseTail.lean`，已机器验证）：`ret_window`、`rise_window`。
   - `ret_window` 比较两个返回窗口：$b_0\langle Z,\int_0^{T'}G_{S_s}Z\rangle\le b_0\langle Z,\int_0^TG_{S_s}Z\rangle+12b_0j(\int_T^{T'}g_A)N^{S_s}+b_0(T'-T)(\text{换权误差})\lVert Z\rVert^2$。换权误差为 $O(1/n)$ 乘 $\log n$ 的多项式。
   - `rise_window`：若 $2\theta\le\xi/2$，则 `level_slab` 对 $\int_0^T$ 的单层不等式，换成对 $\int_0^{T'}$ 的升次读数后，以 $\xi/2$ 为余量仍成立，余项增加 $2(E_t+\theta jE_w)$。这一形式正是 `slab_step` 的 `hpt` 所需。
+- **局部权的核尾很小**（`M4KerTail.lean`，已机器验证）：`markDecay_tail_le`、`kerG_tail_le`、`kerA_le`。
+  - 这是 `ret_window` 的输入 $g_A$。
+  - `kerA_le`：$\lVert K_{S_l}(t)U(t)^*\rVert\le\mathrm{kerG}(t)$，因为 $\lVert U(t)^*\rVert\le1$。
+  - `markDecay_tail_le`：$\int_T^{T'}(1+t)^{-14/13}\le13(1+T)^{-1/13}$。
+  - `kerG_tail_le`：于是 $\int_T^{T'}g_A\le13Lc_{\rm mix}a^4\sigma^2(1+T)^{-1/13}$，与 $n$、$j$ 无关。$T$ 大时，$12b_0$ 乘此量 $\le\xi/4$，即 `rise_window` 的条件 $2\theta\le\xi/2$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
