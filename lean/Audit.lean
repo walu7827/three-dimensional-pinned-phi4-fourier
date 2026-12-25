@@ -12532,3 +12532,8 @@ import SlabHeat3D
 #print axioms SlabHeat3D.corr_tensor
 #print axioms SlabHeat3D.FiniteMin.deriv_le_integrate_Ioo
 #print axioms SlabHeat3D.FiniteMin.deriv_le_integrate
+#print axioms SlabHeat3D.FiniteMin.iterate_lower
+#print axioms SlabHeat3D.FiniteMin.iterate_upper
+#print axioms SlabHeat3D.prodOp_ones
+#print axioms SlabHeat3D.chain_lower
+#print axioms SlabHeat3D.chain_upper

@@ -31,4 +31,35 @@ theorem deriv_le_integrate {H H' φ : ℝ → ℝ} {a b c : ℝ} (hab : a ≤ b)
     linarith
   · exact deriv_le_integrate_Ioo hab hc (fun x hx => hd x hx fun h => hm (h ▸ hx)) hφ.integrableOn_Icc
 
+/-- **Iterating the leg-by-leg comparison** ("Iterating `j` times costs `C^jη_*`"): if
+`a_{k+1}\ge qa_k-η` for `k<j` with `q\ge1`, then `a_j\ge q^ja_0-jq^jη`. -/
+theorem iterate_lower {a : ℕ → ℝ} {q η : ℝ} (hq : 1 ≤ q) (hη : 0 ≤ η) :
+    ∀ j,(∀ k < j,q*a k-η ≤ a (k+1)) → q^j*a 0-j*q^j*η ≤ a j
+  | 0,_ => by simp
+  | j+1,h => by
+    have ih := iterate_lower hq hη j fun k hk => h k (by omega)
+    have hj := h j (by omega)
+    have hq0 : 0 ≤ q := by linarith
+    have : q*(q^j*a 0-j*q^j*η) ≤ q*a j := mul_le_mul_of_nonneg_left ih hq0
+    have hp : q^j ≤ q^(j+1) := pow_le_pow_right₀ hq (by omega)
+    have h1 : 0 ≤ η*q^(j+1) := mul_nonneg hη (by positivity)
+    have h2 : 1*η ≤ q^(j+1)*η := mul_le_mul_of_nonneg_right (one_le_pow₀ hq) hη
+    have e : q*(q^j*a 0-j*q^j*η)=q^(j+1)*a 0-j*q^(j+1)*η := by ring
+    push_cast
+    linarith
+
+/-- The same from above: if `a_{k+1}\le qa_k+η` with `0\le q\le1`, then `a_j\le q^ja_0+jη`. -/
+theorem iterate_upper {a : ℕ → ℝ} {q η : ℝ} (hq0 : 0 ≤ q) (hq : q ≤ 1) (hη : 0 ≤ η) :
+    ∀ j,(∀ k < j,a (k+1) ≤ q*a k+η) → a j ≤ q^j*a 0+j*η
+  | 0,_ => by simp
+  | j+1,h => by
+    have ih := iterate_upper hq0 hq hη j fun k hk => h k (by omega)
+    have hj := h j (by omega)
+    have : q*a j ≤ q*(q^j*a 0+j*η) := mul_le_mul_of_nonneg_left ih hq0
+    have h3 : q*(j*η) ≤ j*η := by
+      have : 0 ≤ (j:ℝ)*η := mul_nonneg (Nat.cast_nonneg j) hη
+      nlinarith
+    rw [pow_succ]; push_cast
+    nlinarith
+
 end SlabHeat3D.FiniteMin

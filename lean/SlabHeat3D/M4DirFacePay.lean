@@ -1,4 +1,5 @@
 import SlabHeat3D.M4DirWtCmp
+import SlabHeat3D.M4DirIntegrate
 
 /-!
 # M4, pr:dir-energy: paying the face terms with the friction
@@ -212,5 +213,37 @@ theorem N_sub_norm {S1 S2 : Matrix J J ℝ} {c : ℝ} (hc : 0 ≤ c) (h1 : ‖S1
     _ = _ := by ring
 
 end
+
+theorem prodOp_ones (Z : Ten J j) : prodOp (fun _ => (1 : Matrix J J ℝ)) Z=Z := by
+  ext a
+  rw [prodOp_apply,Finset.sum_eq_single a]
+  · simp
+  · intro b _ hb
+    obtain ⟨h,hh⟩ := Function.ne_iff.mp (Ne.symm hb)
+    rw [Finset.prod_eq_zero (Finset.mem_univ h) (by rw [Matrix.one_apply_ne hh]),zero_mul]
+  · simp
+
+/-- The partial weight `S` on the legs `h<k`, `1` on the others. -/
+def chainW (S : Matrix J J ℝ) (k : ℕ) : Fin j → Matrix J J ℝ := fun h => if h.val<k then S else 1
+
+/-- **The leg-by-leg comparison iterated over the legs** (pr:dir-energy, endpoint comparison): if
+adding the weight on leg `k` gains the factor `q≥1` up to `η`, then `N^S\ge q^j‖Z‖^2-jq^jη`. -/
+theorem chain_lower {S : Matrix J J ℝ} {q η : ℝ} (hq : 1 ≤ q) (hη : 0 ≤ η) (Z : Ten J j)
+    (h : ∀ k < j,q*inner ℝ (prodOp (chainW S k) Z) Z-η ≤ inner ℝ (prodOp (chainW S (k+1)) Z) Z) :
+    q^j*‖Z‖^2-j*q^j*η ≤ inner ℝ (prodOp (fun _ => S) Z) Z := by
+  have h0 : chainW (j:=j) S 0=fun _ => 1 := by funext h; simp [chainW]
+  have hj : chainW (j:=j) S j=fun _ => S := by funext h; simp [chainW,h.2]
+  have := FiniteMin.iterate_lower (a:=fun k => inner ℝ (prodOp (chainW S k) Z) Z) hq hη j h
+  simp only [h0,hj,prodOp_ones,real_inner_self_eq_norm_sq] at this
+  exact this
+
+theorem chain_upper {S : Matrix J J ℝ} {q η : ℝ} (hq0 : 0 ≤ q) (hq : q ≤ 1) (hη : 0 ≤ η) (Z : Ten J j)
+    (h : ∀ k < j,inner ℝ (prodOp (chainW S (k+1)) Z) Z ≤ q*inner ℝ (prodOp (chainW S k) Z) Z+η) :
+    inner ℝ (prodOp (fun _ => S) Z) Z ≤ q^j*‖Z‖^2+j*η := by
+  have h0 : chainW (j:=j) S 0=fun _ => 1 := by funext h; simp [chainW]
+  have hj : chainW (j:=j) S j=fun _ => S := by funext h; simp [chainW,h.2]
+  have := FiniteMin.iterate_upper (a:=fun k => inner ℝ (prodOp (chainW S k) Z) Z) hq0 hq hη j h
+  simp only [h0,hj,prodOp_ones,real_inner_self_eq_norm_sq] at this
+  exact this
 
 end SlabHeat3D
