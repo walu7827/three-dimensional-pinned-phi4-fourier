@@ -210,3 +210,5 @@
 #print axioms SlabHeat3D.end_weight_lower
 #print axioms SlabHeat3D.end_weight_upper
 #print axioms SlabHeat3D.chain_step_up
+#print axioms SlabHeat3D.end_lower_ten
+#print axioms SlabHeat3D.end_upper_ten
