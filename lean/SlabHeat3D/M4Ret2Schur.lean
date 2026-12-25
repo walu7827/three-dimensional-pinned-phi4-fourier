@@ -17,7 +17,7 @@ makes its cost integrable in time instead of proportional to the cut `T`.
 -/
 
 namespace SlabHeat3D
-open Finset Matrix EulerSum
+open Finset Matrix EulerSum Tensor
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -255,6 +255,46 @@ theorem hb_line_entry {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
   have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left p3 (abs_nonneg c)) hm
   calc _ = |c| * physL1 U ((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x))*(mixedCost44 ν C*markDecay t) := by ring
     _ ≤ _ := this.trans_eq (by ring)
+
+/-- **Moving the weight change out of the frozen comparison.** If the return with weight `S_0` is within
+`X` of a target, the return with `S` is within `X+39m_0(a^2σ)^2‖Y‖`, when the entries of
+`\mathrm{line}_{U^{-1}}((S-S_0)U(t))` are at most `m_0(1+t)^{-14/13}`: no factor of the cut `T`. -/
+theorem ret_weight_split {U : Matrix I I ℝ} (hsym : Uᵀ=U) {a σ m0 X T : ℝ} (hσ : 0 ≤ σ) (hm0 : 0 ≤ m0)
+    (hT : 0 ≤ T) (hA : ‖U⁻¹‖ ≤ a) {S S₀ Z : Matrix J J ℝ} (hS : ‖S‖ ≤ σ) (hS₀ : ‖S₀‖ ≤ σ)
+    (hD : ∀ t,0 ≤ t → t ≤ T → ∀ x y,|lineM U⁻¹ ((S-S₀)*oneLegMat U t) x y| ≤ m0*markDecay t)
+    {j : ℕ} (i : Fin j) (Y : Ten J j)
+    (hX : ‖legOp ((∫ t in (0:ℝ)..T,kerM U⁻¹ (S₀*oneLegMat U t)*(oneLegMat U t)ᵀ)-Z) i Y‖ ≤ X) :
+    ‖legOp ((∫ t in (0:ℝ)..T,kerM U⁻¹ (S*oneLegMat U t)*(oneLegMat U t)ᵀ)-Z) i Y‖ ≤
+      X+39*m0*(a^2*σ)^2*‖Y‖ := by
+  set F := fun t => kerM U⁻¹ (S*oneLegMat U t)*(oneLegMat U t)ᵀ
+  set F₀ := fun t => kerM U⁻¹ (S₀*oneLegMat U t)*(oneLegMat U t)ᵀ
+  have cF : Continuous F := mcont_continuous (retW_mcont _ S (oneLeg_mcont U))
+  have cF₀ : Continuous F₀ := mcont_continuous (retW_mcont _ S₀ (oneLeg_mcont U))
+  have hsplit : (∫ t in (0:ℝ)..T,F t)-Z=((∫ t in (0:ℝ)..T,F₀ t)-Z)+∫ t in (0:ℝ)..T,(F t-F₀ t) := by
+    rw [intervalIntegral.integral_sub (cF.intervalIntegrable _ _) (cF₀.intervalIntegrable _ _)]; abel
+  have hpt : ∀ t ∈ Set.uIoc (0:ℝ) T,‖F t-F₀ t‖ ≤ 3*(m0*markDecay t)*(a^2*σ)^2 := by
+    intro t ht
+    rw [Set.uIoc_of_le hT] at ht
+    exact retW_wdiff_entry hσ hA hS hS₀ (oneLeg_norm hsym ht.1.le) (hD t ht.1.le ht.2)
+  set k := 3*m0*(a^2*σ)^2
+  have hk : 0 ≤ k := by positivity
+  set g := fun t:ℝ => k*(1+|t|)^(-((14:ℝ)/13))
+  have cg : Continuous g := continuous_const.mul (Continuous.rpow_const
+    (continuous_const.add continuous_abs) fun x => Or.inl (by positivity))
+  have hint : ‖∫ t in (0:ℝ)..T,(F t-F₀ t)‖ ≤ 39*m0*(a^2*σ)^2 := by
+    refine (intervalIntegral.norm_integral_le_of_norm_le hT
+      (Filter.Eventually.of_forall fun t ht => ?_) (cg.intervalIntegrable _ _)).trans ?_
+    · have := hpt t (by rw [Set.uIoc_of_le hT]; exact ht)
+      refine this.trans_eq ?_
+      simp only [g,k,markDecay,abs_of_nonneg ht.1.le]; ring
+    · simp only [g]
+      rw [intervalIntegral.integral_const_mul]
+      have := mul_le_mul_of_nonneg_left (markDecay_integral_le hT) hk
+      refine this.trans_eq ?_
+      simp only [k]; ring
+  rw [hsplit,legOp_add]
+  refine (norm_add_le _ _).trans (add_le_add hX ((legOp_opn _ _ _).trans ?_))
+  exact mul_le_mul_of_nonneg_right hint (norm_nonneg _)
 
 end
 end SlabHeat3D

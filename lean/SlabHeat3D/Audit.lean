@@ -287,3 +287,4 @@
 #print axioms SlabHeat3D.physL1_posRow
 #print axioms SlabHeat3D.lineM_readAt
 #print axioms SlabHeat3D.hb_line_entry
+#print axioms SlabHeat3D.ret_weight_split

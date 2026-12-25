@@ -315,6 +315,8 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 漂移 $B$ 及其转置作用于物理系数是有限程的：$\mathrm{physL1}(Bw),\mathrm{physL1}(B^Tw)\le(\kappa_K+3)\,\mathrm{physL1}(w)$，其中 $\kappa_K$ 是 $U^2$ 的列绝对和上界。
   - 再用已有的 `readS_decay`（co:mixed），得 $|\mathrm{line}_{U^{-1}}(c(B^h)^TB^hU(t))_{xy}|\le|c|(\kappa_K+3)^{2h}C_{\rm mix}(1+t)^{-14/13}$。
   - 余下：在 `ret2_leg` 中把权差拆为 $\Delta_a+\Delta_b$，$\Delta_b$ 的代价用 `retW_wdiff_entry` 计，与 $T$ 无关；再沿 `ret2_full`…`ret2_concrete` 传递。
+- **修正冻结权偏差，第三步：把换权移出冻结比较**（`M4Ret2Schur.lean`，已机器验证）：`ret_weight_split`。
+  - 若权 $S_0$ 的回返与目标相差至多 $X$，且 $\mathrm{line}_{U^{-1}}((S-S_0)U(t))$ 的元素对 $t\in[0,T]$ 不超过 $m_0(1+t)^{-14/13}$，则权 $S$ 的回返相差至多 $X+39m_0(a^2\sigma)^2\lVert Y\rVert$。不含截断 $T$ 的因子（$\int_0^\infty(1+t)^{-14/13}\,dt=13$）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
