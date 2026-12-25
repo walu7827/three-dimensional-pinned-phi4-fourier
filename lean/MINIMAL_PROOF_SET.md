@@ -259,6 +259,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 对板递推 `slabSum`（经 `slabSum_eq` 写成 `sumZ`，其中生成元 `slabA`$=n\mathsf C-s_i$、插入 `slabPc`$=\mathcal P$、升次 `slabRs`$=n\varepsilon\mathsf R$），取 $\mathcal H(r)=\sum_{i\le m}\langle\mathcal S_i(r_1-r)^{\otimes}Z_i(r),Z_i(r)\rangle$。
   - 若每级成立 `level_energy` 型不等式，并有源项界和末次插入界，则 $\mathcal H$ 可导，且 $\mathcal H'\le-\xi\sum_ij_iN_i+c+(2m+3)\eta$。
   - 由 `wEnergy_deriv`、`sumZ_deriv`、`dir_levels` 组合得到。这正是 `dir_interval` 的 `hd` 输入。
+- **板递推上的单区间**（`M4DirEnergySlab.lean` 续，已机器验证）：`dir_interval_slab`。
+  - 在 $(a,b)$ 上除一点外逐点用 `dir_energy_slab`，再按 `dir_interval` 积分，配端点比较 `h1`、`h0`（由 `end_lower_eta`/`end_upper_eta` 提供），得 $\sum_i(1+\xi)^{j_i}z_{1,i}\le(1-\xi)^4\sum_i(1+\xi)^{j_i}z_{0,i}+\int_a^b(c+(2m+3)\eta)+2\sum_i\varepsilon_i$，其中 $j_i=2i+4$。
+  - 这是纸面 $E(r_1)\le qE(r_1-T_0)+C\int\chi^2+\eta_*$ 在板递推上的形式，可接 `dir_energy_uniform`/`dir_energy_tail`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
