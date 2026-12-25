@@ -540,6 +540,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `kerA_le`：$\lVert K_{S_l}(t)U(t)^*\rVert\le\mathrm{kerG}(t)$，因为 $\lVert U(t)^*\rVert\le1$。
   - `markDecay_tail_le`：$\int_T^{T'}(1+t)^{-14/13}\le13(1+T)^{-1/13}$。
   - `kerG_tail_le`：于是 $\int_T^{T'}g_A\le13Lc_{\rm mix}a^4\sigma^2(1+T)^{-1/13}$，与 $n$、$j$ 无关。$T$ 大时，$12b_0$ 乘此量 $\le\xi/4$，即 `rise_window` 的条件 $2\theta\le\xi/2$。
+- **递推张量的尺寸输入**（`M4RecInputs.lean`，已机器验证）：`rec_slab_Zd`、`rec_slab_Cd`。
+  - 这是 `desc_slab_S` 的假设 `hZd`、`hCd`；`hZs`、`hX` 直接由 `rec_slab_coarse` 给出。
+  - `rec_slab_Zd`：$\lVert Z(u)-Z(r)\rVert\le(r-u)B'_{i,l}$，其中 $B'$ 是对 $\chi'$ 的粗界。理由是 $Z'$ 为以 $\chi'S$ 为源的递推（`rec_slab_deriv`）。
+  - `rec_slab_Cd`：$\lVert\mathsf CZ\rVert\le F_{i,l}/\sqrt n$（`rec_slab_F`）。
+  - 对应纸面 le:gr-coarse："the time derivative falling on $\chi$"。
+  - 用途：$C_d=O(n^{-1/2})$，所以窗口 $T'=n^{c}$（$c<1/3$）时，近段误差 $T'^{3/2}\sqrt{C_d}$ 与 $T'^2C_d$ 对 $n$ 小。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

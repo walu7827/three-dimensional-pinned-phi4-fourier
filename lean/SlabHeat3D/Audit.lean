@@ -380,3 +380,5 @@
 #print axioms SlabHeat3D.markDecay_tail_le
 #print axioms SlabHeat3D.kerG_tail_le
 #print axioms SlabHeat3D.kerA_le
+#print axioms SlabHeat3D.rec_slab_Zd
+#print axioms SlabHeat3D.rec_slab_Cd
