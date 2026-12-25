@@ -867,6 +867,7 @@ import SlabHeat3D.M4GrShiftLeg
 import SlabHeat3D.M4DirSymRDNorm
 import SlabHeat3D.M4DirLevelEnergy
 import SlabHeat3D.M4DirFaceF
+import SlabHeat3D.M4DirEnergySlab
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

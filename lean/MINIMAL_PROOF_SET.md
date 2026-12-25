@@ -255,6 +255,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 每级留下的 $(A_2+D_{\rm face}+2b_0D_H)F$ 中，$F=\sum_r\lVert(D_b)_r\mathsf C_jZ\rVert^2$ 正是 le:dir-face 第三行的右端。
   - 对每条腿用 `dir_face_first`、`face_first_sq`，得 $F\le(d+3)\bigl(2(Q/n)^2+2(\varepsilon c_b b)^2\bigr)$，其中 $Q=\lVert W\rVert+\lvert s\rvert\lVert X\rVert+\lvert b_0\rvert\lVert G\rVert$，$W=Z'$。
   - 总装时还需 $Q$ 的粗因子界（纸面 "costs $n^{-1}$ times a coarse factor"）。
+- **板递推上的能量导数**（`M4DirEnergySlab.lean`，已机器验证）：`dir_energy_slab`。
+  - 对板递推 `slabSum`（经 `slabSum_eq` 写成 `sumZ`，其中生成元 `slabA`$=n\mathsf C-s_i$、插入 `slabPc`$=\mathcal P$、升次 `slabRs`$=n\varepsilon\mathsf R$），取 $\mathcal H(r)=\sum_{i\le m}\langle\mathcal S_i(r_1-r)^{\otimes}Z_i(r),Z_i(r)\rangle$。
+  - 若每级成立 `level_energy` 型不等式，并有源项界和末次插入界，则 $\mathcal H$ 可导，且 $\mathcal H'\le-\xi\sum_ij_iN_i+c+(2m+3)\eta$。
+  - 由 `wEnergy_deriv`、`sumZ_deriv`、`dir_levels` 组合得到。这正是 `dir_interval` 的 `hd` 输入。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

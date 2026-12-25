@@ -258,3 +258,4 @@
 #print axioms SlabHeat3D.level_hX
 #print axioms SlabHeat3D.level_energy
 #print axioms SlabHeat3D.face_F
+#print axioms SlabHeat3D.dir_energy_slab
