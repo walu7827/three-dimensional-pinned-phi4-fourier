@@ -70,3 +70,6 @@
 #print axioms SlabHeat3D.EulerSum.negl_diag
 #print axioms SlabHeat3D.EulerSum.coarse_deg_exp
 #print axioms SlabHeat3D.EulerSum.eventually_small
+#print axioms SlabHeat3D.coarseB_le
+#print axioms SlabHeat3D.mono_le
+#print axioms SlabHeat3D.coarse_coarseB

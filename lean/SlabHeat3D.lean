@@ -797,6 +797,7 @@ import SlabHeat3D.M4ErateNegl
 import SlabHeat3D.M4ReadNegl
 import SlabHeat3D.M4DiagNegl
 import SlabHeat3D.M4DegSmall
+import SlabHeat3D.M4CoarseCount
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

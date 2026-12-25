@@ -88,7 +88,7 @@ theorem mono_le (n : ℕ) {a b : ℕ} (ha : a ≤ 11) (hb : b ≤ 3) :
     nlinarith
 
 /-- The exponent count: `(1+k+k^8u^2)(1+k^2u)≤48(1+k^{11}u^3)`. -/
-theorem count_le (n : ℕ) :
+theorem coarse_count_le (n : ℕ) :
     (1+(cutDegree n:ℝ)+(cutDegree n:ℝ)^8*cutU n^2)*(1+(cutDegree n:ℝ)^2*cutU n) ≤
       48*(1+(cutDegree n:ℝ)^11*cutU n^3) := by
   have m00 := mono_le n (a:=0) (b:=0) (by norm_num) (by norm_num)
@@ -146,7 +146,7 @@ theorem coarse_coarseB (hn : Tendsto nS atTop atTop) (kS : ℕ → ℕ → ℝ) 
       have : 0 ≤ k^8*u^2 := by positivity
       nlinarith
     have hF : 1+C1*(1+k^2*u) ≤ (1+C1)*(1+k^2*u) := by nlinarith [mul_nonneg k0 k0, mul_nonneg (mul_nonneg k0 k0) u0]
-    have c := count_le (nS j)
+    have c := coarse_count_le (nS j)
     have N0 : (0:ℝ) ≤ ((iS j+lS j:ℕ):ℝ) := Nat.cast_nonneg _
     have F0 : 0 ≤ 1+C1*(1+k^2*u) := by positivity
     calc ((iS j+lS j:ℕ):ℝ)*(1+C1*(1+k^2*u)) ≤ ((C2+1)*(1+k+k^8*u^2))*((1+C1)*(1+k^2*u)) :=
