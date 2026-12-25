@@ -36,3 +36,5 @@
 #print axioms SlabHeat3D.read_cut
 #print axioms SlabHeat3D.recSlab_duh
 #print axioms SlabHeat3D.rec_read_cut
+#print axioms SlabHeat3D.read193_of_readML
+#print axioms SlabHeat3D.rec_read193
