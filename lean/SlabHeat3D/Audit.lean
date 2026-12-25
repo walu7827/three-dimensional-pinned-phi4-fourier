@@ -84,3 +84,4 @@
 #print axioms SlabHeat3D.rec_slab_concrete
 #print axioms SlabHeat3D.twoA_le
 #print axioms SlabHeat3D.pow3_exp_le
+#print axioms SlabHeat3D.gr_fourier_sizes
