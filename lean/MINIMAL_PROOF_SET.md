@@ -491,6 +491,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **板权与其局部部分之差**（`M4WeightDiff.lean`，已机器验证）：`ss_sub_sloc`、`ss_sloc_norm`。
   - $S_s-S_{\rm loc}=\tfrac12(Y+Y^T)$，$Y=\tau n^{-1}\sum_{i\in S}\mathrm{hcorr}_i$；若 $\lVert\mathrm{hcorr}_i\rVert\le K_A$，则 $\lVert S_s-S_{\rm loc}\rVert\le|\tau||S|K_A/n$。
   - 同时 `level_slab` 改为也导出 $H_b=\sum_{l<2R_0+3}c_l\,\mathrm{faceHM}(B,l)$，$|c_l|\le K_H$（取自 `dir_transport_tenC`）。这是 `sloc_cloc` 的输入。
+- **板权的 descent 误差**（`M4DescSlabS.lean`，已机器验证）：`desc_slab_S`。
+  - le:dir-return 第二式对能量权 $S_s$ 成立：`desc_rec_all_S` 用于局部部分 $S_{\rm loc}$，其 `hSloc` 由 `phys_loc` 给出，只需 $\Psi$、$\Phi$、$S_{\rm loc}$ 为 `CLoc`。再加 `desc_switch` 的两项权差。
+  - 其余假设仍保留原样：衰减、`hloc`、`g0`、递推张量的界、`TwoRd`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
