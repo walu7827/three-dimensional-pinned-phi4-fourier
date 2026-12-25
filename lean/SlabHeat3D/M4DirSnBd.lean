@@ -153,5 +153,45 @@ theorem sn_bounds {Ss K : Matrix J J ℝ} (hT : Ssᵀ=Ss) (hlo : (Ss-(1/2:ℝ) �
     rw [e]
     exact sym_norm_le (by rw [transpose_smul,symP_tr]) (by positivity) qK
 
+/-- **The weighted norm from below**: if `S\ge q` with `q\ge0`, then `N^S\ge q^j‖Z‖^2`. -/
+theorem N_lower_pow {j : ℕ} {S : Matrix J J ℝ} (hS : S.PosSemidef) {q : ℝ} (hq0 : 0 ≤ q)
+    (hq : (S-q • (1 : Matrix J J ℝ)).PosSemidef) (Z : Tensor.Ten J j) :
+    q^j*‖Z‖^2 ≤ inner ℝ (prodOp (fun _ => S) Z) Z := by
+  have hb : ∀ y,q*bil (1 : Matrix J J ℝ) y y-bil (0 : Matrix J J ℝ) y y ≤ bil S y y := by
+    intro y
+    have a := hq.dotProduct_mulVec_nonneg y
+    rw [star_trivial,← bil_eq_dot,bil_sub,bil_smul] at a
+    have : bil (0 : Matrix J J ℝ) y y=0 := by simp [bil]
+    linarith
+  have step : ∀ k (hk : k < j),q*inner ℝ (prodOp (chainW S k) Z) Z ≤ inner ℝ (prodOp (chainW S (k+1)) Z) Z := by
+    intro k hk
+    have h := chain_step hS hb k hk Z
+    have hT : ∀ h,(chainW (j:=j) S k h).PosSemidef := fun h => by
+      unfold chainW; split_ifs; exacts [hS,PosSemidef.one]
+    obtain ⟨Y,hY⟩ := prod_factor hT ⟨k,hk⟩ Z
+    have z : inner ℝ (prodOp (Function.update (chainW S k) ⟨k,hk⟩ 0) Z) Z=0 := by
+      rw [hY]
+      have : Tensor.legOp (0 : Matrix J J ℝ) ⟨k,hk⟩ Y=0 := by
+        have e : Tensor.legOp (0 : Matrix J J ℝ) ⟨k,hk⟩=0 := by ext K a; simp
+        rw [e]; rfl
+      rw [this,inner_zero_right]
+    linarith
+  have ind : ∀ k ≤ j,q^k*‖Z‖^2 ≤ inner ℝ (prodOp (chainW S k) Z) Z := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      have h0 : chainW (j:=j) S 0=fun _ => 1 := by funext h; simp [chainW]
+      rw [h0,prodOp_ones,real_inner_self_eq_norm_sq]; simp
+    | succ k ih =>
+      intro hk
+      have := ih (by omega)
+      have := step k (by omega)
+      rw [pow_succ]
+      nlinarith
+  have hj : chainW (j:=j) S j=fun _ => S := by funext h; simp [chainW,h.2]
+  have := ind j le_rfl
+  rwa [hj] at this
+
 end
 end SlabHeat3D
