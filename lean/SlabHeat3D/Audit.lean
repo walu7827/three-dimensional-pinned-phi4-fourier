@@ -92,3 +92,6 @@
 #print axioms SlabHeat3D.negl_newErr
 #print axioms SlabHeat3D.negl_cut_inputs
 #print axioms SlabHeat3D.negl_cut_tail
+#print axioms SlabHeat3D.kernel_g0
+#print axioms SlabHeat3D.g0_tail_head
+#print axioms SlabHeat3D.coarse_expB
