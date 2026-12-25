@@ -902,6 +902,7 @@ import SlabHeat3D.M4WeightLoc
 import SlabHeat3D.M4WeightLocU
 import SlabHeat3D.M4WeightLocS
 import SlabHeat3D.M4WeightLocA
+import SlabHeat3D.M4WeightSwitch
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

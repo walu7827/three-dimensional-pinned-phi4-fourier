@@ -357,3 +357,6 @@
 #print axioms SlabHeat3D.roots_loc
 #print axioms SlabHeat3D.sloc_cloc
 #print axioms SlabHeat3D.sloc_phys
+#print axioms SlabHeat3D.retG_sub
+#print axioms SlabHeat3D.descL_le
+#print axioms SlabHeat3D.desc_switch

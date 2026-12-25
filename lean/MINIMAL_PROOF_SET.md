@@ -480,6 +480,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `sloc_cloc`：$S_{\rm loc}=\mathrm{sym}(1+\tau(\mathrm{symAL}-C_nH_b+\delta_b(B^h)^TB^h))$ 的指数行列和不超过显式常数 `slocK`。所需条件：系数有界、$f_E,f_O$ 为 `KLoc`、$H_b=\sum_l c_l H_l$ 且 $|c_l|\le K$。常数只依赖 $|S|,R,q,h,\tau,C_n,\delta_b,K$，与 $n,M,\varepsilon$ 无关。
   - `sloc_phys`：由此推出 `hSloc`。
   - 尚待完成：level_slab 需导出 $H_b$ 的 faceHM 展开；descent 与源项需由 $S_{\rm loc}$ 换回 $S_s$，权差为 $\tau n^{-1}\mathrm{sym}\sum\mathrm{hcorr}$。
+- **descent 中的换权**（`M4WeightSwitch.lean`，已机器验证）：`retG_sub`、`retGK`、`descL_le`、`desc_switch`。
+  - `retG_sub`：$\lVert G_S(t)-G_{S'}(t)\rVert\le$ `retGK`$(i,a,\sigma,\lVert S-S'\rVert)$，与 $\lVert S-S'\rVert$ 成线性。
+    - 核 $K(SE)E^T$ 的改变量不超过 $3a^2\lVert S-S'\rVert(a^2\sigma)^2$（`retW_wdiff_entry`，元素界取算子范数）。
+    - $\lVert E\rVert\le1$。
+  - `desc_switch`：$S_s$ 的 descent 误差 $\lVert n\varepsilon\mathsf D^\downarrow\mathcal S_sY+b_0\int_0^TG_{S_s}X\rVert$ 不超过 $S_{\rm loc}$ 的 descent 误差，加上两项：
+    - $|n\varepsilon|\frac{(d+3)!}{(d+1)!}\,\mathrm{raiseCost}\cdot j\lVert S_s-S_{\rm loc}\rVert\sigma^{j-1}\lVert Y\rVert$；
+    - $|b_0|\,T\,\mathrm{retGK}\,\lVert X\rVert$。
+  - 用途：$S_s-S_{\rm loc}=\tau n^{-1}\mathrm{sym}\sum\mathrm{hcorr}$，故 $n\varepsilon\cdot n^{-1}=\varepsilon$，第二项带 $T/n$，两项都对 $n$ 小（$j\le2m_*+6$，$\sigma^{j}$ 为 $\log n$ 的多项式）。这样 `desc_rec_all_S` 只需对局部权 $S_{\rm loc}$ 使用（`sloc_phys` 给出 `hSloc`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
