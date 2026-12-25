@@ -390,3 +390,5 @@
 #print axioms SlabHeat3D.negl_insSumS
 #print axioms SlabHeat3D.negl_switch_ret
 #print axioms SlabHeat3D.negl_switch_desc
+#print axioms SlabHeat3D.rec_small_r
+#print axioms SlabHeat3D.window_head_le

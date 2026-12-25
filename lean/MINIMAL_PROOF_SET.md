@@ -562,6 +562,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 第一项为 $|n\varepsilon|(d+2)(d+3)\rho_d(d+3)\delta\sigma^{d+2}\lVert Z_{i+1}\rVert$。因 $n\varepsilon\delta\le\varepsilon K$，在 $\varepsilon$ 可略时它可略（`negl_switch_desc`）。
   - 第二项为 $|b_0|T'\,\mathrm{retGK}(\delta)\lVert Z_i\rVert$。有 $\mathrm{retGK}(\delta)=\delta\,\mathrm{retGK}(1)$，且 $T'\delta\le U_*K/n$，故它可略（`negl_switch_ret`）。
   - 至此 `desc_slab_S` 右端各项中，只剩首段窗口项（$r<T'/n$）的可略性未证。
+- **递推在小时间线性起步；返回窗口首段**（`M4RecSmall.lean`，已机器验证）：`riseK_mono`、`riseK_nonneg`、`rec_small_r`、`window_head_le`。
+  - `rec_small_r`：零初值使递推线性起步，在 $[0,B]$ 上 $\lVert Z_{i,l}(r)\rVert\le r\,2^{i+l}K^i(b_0pB)^lX_\chi\lVert S_0\rVert$。证明在 $[0,r]$ 上用 `rec_slab_coarse` 与 `coarseB_le`；升次代价 `riseK` 随区间长度单调。
+  - `window_head_le`：当 $nr<T'$ 时，`desc_rec_all_S` 只缺 $[nr,T']$ 一段，它的贡献 $\le|b_0|(T'^2/n)\,6j\sigma^{j-1}C_0K_Z$，与 $r$ 无关。取 $T'=U_*$ 时可略。
+  - 对应纸面 pr:dir-energy："with zero initial data on the first short interval"。
+  - 至此 `desc_slab_S` 右端每一项都有对 $r$ 一致、对 $n$ 可略的界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
