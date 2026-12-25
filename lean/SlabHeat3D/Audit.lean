@@ -186,3 +186,5 @@
 #print axioms SlabHeat3D.selected_ten
 #print axioms SlabHeat3D.window_selected
 #print axioms SlabHeat3D.sel_re
+#print axioms SlabHeat3D.sel_far_ins
+#print axioms SlabHeat3D.sel_read
