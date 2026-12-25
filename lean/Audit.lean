@@ -12541,3 +12541,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.prod_factor
 #print axioms SlabHeat3D.chain_step
 #print axioms SlabHeat3D.FiniteMin.dir_interval
+#print axioms SlabHeat3D.kinetic_exit
