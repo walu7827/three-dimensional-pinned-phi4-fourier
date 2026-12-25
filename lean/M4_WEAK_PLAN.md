@@ -1,0 +1,44 @@
+# M4 (weak) 余下步骤的计划
+
+依纸面 technical.tex "A growing-degree test and a finite minimization" 与 growing.tex le:gr-identities 的证明。本文件只列机器验证尚缺的步骤与其纸面来源；已验证部分见 [MINIMAL_PROOF_SET.md](MINIMAL_PROOF_SET.md) 的 M4 一节。
+
+## 已有的骨架（机器验证）
+
+- 试探的逐 $r$ 恒等式：`trial_slab`（M4TrialSlab）、`level_split`（M4LevelSplit）。
+- 按检验级重排：`grades_sum`、`levelRd_split`（M4TrialGrades）。
+- 每个检验级 $i<m$：`grade_full` 给出主项 $b_0j!\varphi(\mathcal PZ_i-B_{\rm loc}Z_i)-b_0j!\varphi(\mathcal PZ_{i,P_*})-3n\varepsilon j!\langle h,E\mathsf PZ_i\rangle-3b_0(j+2)!\langle\mathsf Rh,\sum\mathsf DZ_{i+1}\rangle$ 与误差（`grade_same`、`grade_desc`）。$\mathcal P-B_{\rm loc}$ 经 `grade_loc_split` 交给 `gr_shift_second`、`gr_loc_second`。
+
+## 量级（核对后）
+
+两腿读数常数 $A\le n^{-1/2}\cdot$粗因子（`twoA_le`，M4DescNegl 说明）。`rec_read193_size`：$\beta\le A\,\mathrm{brk}(nT)+\mathrm{physRowConst}\,T\,S$，取 $nT=U_*=n^{1/10000}$。
+
+| 项 | 系数 | 用读数界 $\beta$ 的大小 | 结论 |
+|---|---|---|---|
+| Gram 两腿项 $3b_0(j+2)!\langle\mathsf Rh,\sum\mathsf DZ_{i+1}\rangle$ | $3b_0$ | $b_0(\varepsilon\,\mathrm{brk}(U_*)+U_*\varepsilon X)$ | 可忽略：`allPairs_read`+`rec_read193_size` |
+| 选定漂移 $3n\varepsilon j!\langle h,E\mathsf PZ_i\rangle$，远段与窗内插入 | $n\varepsilon$ | $b_0\,\mathrm{brk}(U_*)$、$b_0^2U_*/n$ | 可忽略：`selected_q`+`rec_read193_size` |
+| 选定漂移，窗内最新升次 | $n\varepsilon$ | $n\varepsilon\cdot(U_*/n)\cdot n\varepsilon X=b_0U_*X$ | **不可忽略**，须按纸面用 gr-weak |
+| $E$ 对选定漂移的修正 $-3\varepsilon\,\mathrm{allPairs}$ 与 $O(\varepsilon^2r)$ | $3b_0$、$b_0\varepsilon r$ | 同第一行 | 可忽略 |
+
+## 选定漂移的窗内升次项（纸面 gr-identities 证明第 2–3 段，le:second-order 末段）
+
+纸面："When a same-degree first-order term reads and returns two position legs, at least one remaining new leg sits at a fixed offset from the same base point, and Lemma gr-weak pays $n^{-1/2}$ times a coarse factor." 写 $W=\int_{r-T}^re^{(r-u)(n\mathsf C-s)}n\varepsilon\mathsf RY(u)\,du$（$Y=Z_{i-1}$）。按读的腿对 $s$ 分三种情形：
+
+1. **$s$ 为两条旧腿**：读数移到上一级（`two_old_slab`、M4TwoOld），由 $Y$ 的两腿常数给出 $b_0U_*\varepsilon$ 量级，可忽略。
+2. **一新一旧**：le:twoleg，`two_meet_one`（M4TwoMeet），升次腿与旧腿在上一级读出，得 $n^{-1/2}$。
+3. **两条新腿**：$\langle h,\mathsf D_s(C^T)_qe^{t\mathsf C}E_J w\rangle=\sum_l\sum_im_{il}m'_{il}\langle D_{(s,j_3)}[a_i,a_i,c_l]h,w_l\rangle$，第三条新腿的传播列 $c_l(t)$ 按行展开，$|m_{il}|\le C_le^{t\kappa}e^{-\mu\,\mathrm{dist}}$。截到距离 $R=n^{2/10000}$（$t\le U_*$ 时尾部 $e^{C(1+t)-cR}$），三腿检验 $\le$`dRead`$(h)\le n^{-1/2}$粗因子（`slab_gr_weak` 第一式），枚举偏移 $\le(2R+1)^{O(1)}$。
+
+需要的新引理（依次）：
+- (a) `pairD` 配对化为同点读数：$\langle h,\mathsf D_sW\rangle=\sum_i\langle R_ih,R_iW\rangle$（`pairD_symm` 已有对称性）。
+- (b) 两新腿情形的恒等式：把 $R_i\,(C^T)_q\,e^{t\mathsf C}E_J$ 写成 $h$ 的三腿读数（列 $a_i,a_i,c_l$）与 $w_l$ 的配对。
+- (c) 传播列按读数行展开，截断到有限偏移，配合 `dRead` 的偏移映射 $\tau$（`OptInj`）。
+- (d) 时间窗积分与 $n\varepsilon$ 系数：得 $b_0U_*\,n^{-1/2}(2R+1)^{O(1)}$粗因子。
+- (e) 三种情形合并为 $|n\varepsilon\langle h,\mathsf PW\rangle|$ 的界。
+
+## 其余步骤
+
+- 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
+- 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
+- 人工阻尼 $-s_ij!\langle h,EZ_i\rangle$（纸面 dir-energy，"Summing the damping errors … uses $7/5<2$"）。
+- 最后插入 $b_0\mathcal PZ_{i,P_*}$：gr-sum 第二式 $e^{-cP_*}$，需 gr-sum 的具体形式。
+- gr-sum 第一式与 directional 能量界：$\sup_r\sum_ie^{c_2j_i}\lVert Z_i\rVert^2\le C\lVert F\rVert^2$，端点 $\le Ce^{-c_3k}\lVert F\rVert^2$。
+- 对 $r$ 积分，接 `read_back` 与 `weakAt_of_test`，再沿序列得 `WeakEstimate ℓ`。
