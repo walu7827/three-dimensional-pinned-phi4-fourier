@@ -773,6 +773,7 @@ import SlabHeat3D.M4DirIntegrate
 import SlabHeat3D.M4DirInterval
 import SlabHeat3D.M4WeakTest
 import SlabHeat3D.M4PolGrade
+import SlabHeat3D.M4PolPair
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
