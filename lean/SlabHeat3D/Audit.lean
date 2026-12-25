@@ -206,3 +206,5 @@
 #print axioms SlabHeat3D.top_rise
 #print axioms SlabHeat3D.rise_pair_dRead
 #print axioms SlabHeat3D.end_P1
+#print axioms SlabHeat3D.end_P1_leg
+#print axioms SlabHeat3D.end_weight_lower
