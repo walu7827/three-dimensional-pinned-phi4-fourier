@@ -372,3 +372,6 @@
 #print axioms SlabHeat3D.physL1_of_loc
 #print axioms SlabHeat3D.kerG_cont
 #print axioms SlabHeat3D.ker_decay_S
+#print axioms SlabHeat3D.wLeg_tail
+#print axioms SlabHeat3D.retG_tail_pt
+#print axioms SlabHeat3D.retG_tail_int

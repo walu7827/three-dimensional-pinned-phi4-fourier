@@ -520,6 +520,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 当 $t\le\delta n$ 时，两时刻的权可比，因子为 $(1+L\delta)^j$；当 $t>\delta n$ 时，代价为 $(\delta n)^{-1/13}C^j$，对 $n$ 小。
     - 对 $r$ 积分后，尾部被区间上积分的余量 $\xi_1\int\sum_ijN_i$ 吸收（`dir_interval` 目前丢弃了这一余量），只剩长为 $\delta$ 的边界段。
     - 因此要改两处：`dir_interval`/`slab_step` 的 $g$ 允许含 $-\xi_1\sum jN$ 与历史尾项；还需要 descent 恒等式的带历史形式，在尾部之前停止取范数。
+- **加权核尾在加权腿上计价**（`M4RetTail.lean`，已机器验证）：`bil_le_opn`、`bil_one_le_two`、`wLeg_self`、`wLeg_eq`、`wLeg_tail`、`retG_tail_pt`、`retG_tail_int`。
+  - 单腿：若 $S\ge\tfrac12$，则 $\langle S_{\ne h}A_h\rangle_Z\le2\lVert A\rVert\langle\mathcal SZ,Z\rangle$。
+  - 一个时刻：$\langle\mathrm{retG}(S_l)(t)Z,Z\rangle\le12j\lVert A_t\rVert N^S+6j^2\lVert S_l-S\rVert c^{j-1}\lVert Z\rVert^2$，其中 $A_t=K_{S_l}(t)U(t)^*$。第二项把未标记腿由局部部分换回能量权，量级为 $O(1/n)$。
+  - 在 $[T,T']$ 上积分：第一项为 $12j\bigl(\int_T^{T'}\lVert A_t\rVert\bigr)N^S$，不带 $C^j$。
+  - 对应纸面 le:dir-return："the weighted kernel from $T_*$ to $n$ costs $CT_*^{-1/20}\lVert Y_h\rVert^2$, without a factor $C^j$"。
+  - **修正上一条偏差的方案**（取代该条的"修正方案"）：
+    - descent 用 $T'=n^{c}$ 的 `desc_rec_all_S`。其近段误差含 $\sqrt{T'C_d}$ 与 $T'Z_d/n$；由 `rec_slab_C_le`，$C_d=O(1/n)$（乘 $\log n$ 的多项式），所以近段误差对 $n$ 小。其远尾为 $T'^{-1/13}\sigma^j$，也对 $n$ 小。
+    - 剩下 $b_0\langle Z,\int_T^{T'}\mathrm{retG}(S_s)Z\rangle$：先用 `retG_sub` 换到 $S_l$，代价为 $T'/n$ 乘 $\log n$ 的多项式；再用 `retG_tail_int` 计价，代价为 $24b_0j(\int_T^\infty\lVert K_{S_l}\rVert)N^S\le Cb_0(1+T)^{-1/13}jN^S$，常数与 $j$、$n$ 无关（`ker_decay_S`）。
+    - 最后一项须由余量 $\xi jN^S$ 吸收，所以 `level_slab` 要改为：$\tau,\xi$ 以及 $C_n,\delta_b,K_H$ 先取定，之后对一切足够大的 $T$ 成立。原证明中 $T$ 本就由 `∀ᶠ T in atTop` 选出，且 $\xi$ 在 $T$ 之前取定。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
