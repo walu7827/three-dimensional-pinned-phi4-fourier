@@ -41,7 +41,7 @@ theorem slab_interval (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] 
     {ra rb rc : ℝ} (hab : ra ≤ rb) (cS η : ℝ → ℝ) (hcS : Continuous cS) (hη : Continuous η)
     (hNc : ∀ i ∈ range (m+1),ContinuousOn (fun r => inner ℝ (prodOp (fun _ => facC i • if i < m then Wn (r1-r) else Ws (r1-r))
       (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (Set.Icc ra rb))
-    (hPS : ∀ r ∈ Set.Ioo ra rb,(Wn (r1-r)).PosSemidef ∧ (Ws (r1-r)).PosSemidef)
+    (hPS : ∀ r ∈ Set.Ioo ra rb,r ≠ rc → (Wn (r1-r)).PosSemidef ∧ (Ws (r1-r)).PosSemidef)
     (hpt : ∀ r ∈ Set.Ioo ra rb,r ≠ rc →
       EDeriv Wn (Wn' r) (r1-r) ∧ EDeriv Ws (Ws' r) (r1-r) ∧ (Wn (r1-r))ᵀ=Wn (r1-r) ∧ (Ws (r1-r))ᵀ=Ws (r1-r) ∧
       (∀ i ≤ m,
@@ -71,12 +71,12 @@ theorem slab_interval (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] 
       (∫ r in ra..rb,(cS r+(2*(m+1)+1)*η r))+2*∑ i ∈ range (m+1),e i := by
   refine dir_interval_slab hν hε hs b0 H sc a τ z hχ S0 P m (fun i t => facC i • if i < m then Wn t else Ws t)
     (fun i r => facC i • if i < m then Wn' r else Ws' r) r1 hξ0 hξ1 (rc:=rc) hab cS η hcS hη hNc ?_ ?_ hz0 h1 h0
-  · intro i _ r hr
+  · intro i _ r hr hrc
     refine prodOp_psd (fun _ => ?_) _
     refine PosSemidef.smul ?_ (facC_pos i).le
     split_ifs
-    · exact (hPS r hr).1
-    · exact (hPS r hr).2
+    · exact (hPS r hr hrc).1
+    · exact (hPS r hr hrc).2
   · intro r hr hrc
     obtain ⟨hEn,hEs,hSn,hSs,hlev,hsrc,hlast⟩ := hpt r hr hrc
     refine ⟨fun i => ?_,fun i => ?_,hlev,?_,hlast⟩

@@ -462,6 +462,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 输入（端点）：$W_s$ 的比较（`slab_ends` 的形）$N^{W_s(t_1)}\ge q_1^j\lVert\hat Z\rVert^2-A_1$，$q_1\ge1+\xi$；$N^{W_s(t_0)}\le q_0^j\lVert\hat Z\rVert^2+A_0$，$0\le q_0\le1-\xi$。
   - 结论：$E(r_b)\le(1-\xi)^4E(r_a)+\int_{r_a}^{r_b}(c_S+(2m+3)\eta)+2\sum_ie_i$，其中 $E=\sum_i(1+\xi)^{j_i}\lVert\hat Z_i\rVert^2$。$e_i$ 含 $A_1,A_0$ 与两端的权差 $j_i\lVert W_n-W_s\rVert c_w^{j_i-1}\lVert\hat Z_i\rVert^2$。
   - 尚需：把 `level_slab`、`slab_ends`、`desc_rec_all_S`、`src_work_S` 在同一块板上实例化（$W_n=S_n$、$W_s=S_s$，$r_b=r_1$，$r_a=r_1-T_0$，$r_c=r_1-T_1$），以及各余项对 $n$ 可忽略。
+- `level_slab` 另导出 $t\in[0,T_0]\setminus\{T_1\}$ 处 $S_n(t)=S_s(t)+n^{-1}\mathrm{sym}K_c(t)$ 半正定、$\lVert S_s\rVert,\lVert S_n\rVert\le7/4$、$\lVert S_n-S_s\rVert\le\kappa_e/n$（由 `sn_bounds`），供 `slab_step` 的 $c_w=7/4$ 与端点权差。`slab_step`、`slab_interval`、`dir_interval_slab`、`dir_interval` 的正性假设再收窄为不含断点 $r_c$（端点另设 $r_a,r_b\ne r_c$）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

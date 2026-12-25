@@ -106,6 +106,8 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
       let Cm := fun t => ∑ r,posJ (n:=nS k) (M:=MS k)
           (fun x => phiW τ S c d t (r 0) x*phiW τ S c d t (r 1) x*phiW τ S c d t (r 2) x)*
             (perGen ν (nS k) (MS k)*Hr r-Hr r*perGen ν (nS k) (MS k))
+      (∀ t ∈ Set.Icc 0 T0,t ≠ T1 → (Ss t+(1/(nS k:ℝ)) • symP (Kc t)).PosSemidef ∧ ‖Ss t‖ ≤ 7/4 ∧
+        ‖Ss t+(1/(nS k:ℝ)) • symP (Kc t)‖ ≤ 7/4 ∧ ‖Ss t+(1/(nS k:ℝ)) • symP (Kc t)-Ss t‖ ≤ κe/(nS k:ℝ)) ∧
       ∀ t ∈ Set.Ioo 0 T0,t ≠ T1 →
       let Sn := Ss t+(1/(nS k:ℝ)) • symP (Kc t)
       let Sn' := (1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)+
@@ -381,7 +383,15 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   refine ⟨fun t htI htT => (hrest t htI htT (Kc:=fun _ => (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ))
     (Kc':=0) (κ:=0) (fun i j => by simpa using hasDerivAt_const t (0:ℝ)) (fun y => by simp [bil])
     (by rw [zero_div]; norm_num)).1,?_⟩
-  intro Hr Kc Kc' Cm t ht htT Sn Sn'
+  intro Hr Kc Kc' Cm
+  refine ⟨fun t htI htT => ?_,?_⟩
+  · have hHr : ∀ r,‖Hr r‖ ≤ GH := fun r => mat_norm_of_vec _ hGH (gW_HmC_vec p S TE TO hWg hflg hT0 r)
+    have hKc := hkc (nS k) (MS k) Hr hHr τ hτI t htI htT (12*b0)
+    have hκn : κe/(nS k:ℝ) ≤ 1/4 := by rw [div_eq_mul_one_div]; exact h4
+    obtain ⟨⟨hSsT,hSsP,hlo,hup⟩,-⟩ := hrest t htI htT (Kc:=Kc) (Kc':=Kc' t) (κ:=κe) hKc.1 hKc.2.1 hκn
+    obtain ⟨-,hSnP,-,-,hSs74,hSn74,hSnSs⟩ := sn_bounds hSsT hlo hup hκe hn0 hKc.2.1 hκn
+    exact ⟨hSnP,hSs74,hSn74,hSnSs⟩
+  intro t ht htT Sn Sn'
   have htI : t ∈ Set.Icc 0 T0 := ⟨ht.1.le,ht.2.le⟩
   have hHr : ∀ r,‖Hr r‖ ≤ GH := fun r => mat_norm_of_vec _ hGH (gW_HmC_vec p S TE TO hWg hflg hT0 r)
   have hKc := hkc (nS k) (MS k) Hr hHr τ hτI t htI htT (12*b0)

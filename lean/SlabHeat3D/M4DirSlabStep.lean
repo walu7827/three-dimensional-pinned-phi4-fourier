@@ -41,7 +41,8 @@ theorem slab_step (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a �
     (hsc : ∀ i,0 ≤ sc i)
     (hNc : ∀ i ∈ range (m+1),ContinuousOn (fun r => inner ℝ (prodOp (fun _ => facC i • if i < m then Wn (r1-r) else Ws (r1-r))
       (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (Set.Icc ra rb))
-    (hW : ∀ r ∈ Set.Icc ra rb,(Wn (r1-r)).PosSemidef ∧ (Ws (r1-r)).PosSemidef ∧ ‖Wn (r1-r)‖ ≤ cw ∧ ‖Ws (r1-r)‖ ≤ cw)
+    (hrca : ra ≠ rc) (hrcb : rb ≠ rc)
+    (hW : ∀ r ∈ Set.Icc ra rb,r ≠ rc → (Wn (r1-r)).PosSemidef ∧ (Ws (r1-r)).PosSemidef ∧ ‖Wn (r1-r)‖ ≤ cw ∧ ‖Ws (r1-r)‖ ≤ cw)
     (hpt : ∀ r ∈ Set.Ioo ra rb,r ≠ rc →
       EDeriv Wn (Wn' r) (r1-r) ∧ EDeriv Ws (Ws' r) (r1-r) ∧ (Wn (r1-r))ᵀ=Wn (r1-r) ∧ (Ws (r1-r))ᵀ=Ws (r1-r) ∧
       (∀ i < m,∀ l ∈ range (P+1),‖((n:ℝ)*ε) • descL U⁻¹ (2*i+3)
@@ -103,11 +104,11 @@ theorem slab_step (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a �
     · exact le_rfl
     · rw [sub_self,norm_zero]; simp only [mul_zero,zero_mul]; exact hd i _ _ Y
   refine slab_interval hν hε hs b0 H sc a τ z hχ S0 P m Wn Ws Wn' Ws' r1 hξ0 hξ1 (rc:=rc) hab cS η hcS hη hNc
-    (fun r hr => ⟨(hW r (Set.Ioo_subset_Icc_self hr)).1,(hW r (Set.Ioo_subset_Icc_self hr)).2.1⟩) ?_
+    (fun r hr hrc => ⟨(hW r (Set.Ioo_subset_Icc_self hr) hrc).1,(hW r (Set.Ioo_subset_Icc_self hr) hrc).2.1⟩) ?_
     (z1:=fun i => ‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i rb‖^2)
     (z0:=fun i => ‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i ra‖^2) (fun i _ => sq_nonneg _) ?_ ?_
   · intro r hr hrc
-    obtain ⟨hWnP,hWsP,hWn,hWs⟩ := hW r (Set.Ioo_subset_Icc_self hr)
+    obtain ⟨hWnP,hWsP,hWn,hWs⟩ := hW r (Set.Ioo_subset_Icc_self hr) hrc
     obtain ⟨hEn,hEs,hSn,hSs,hE,hG,hT,hηl,hηm,hsrc,hlast⟩ := hpt r hr hrc
     refine ⟨hEn,hEs,hSn,hSs,?_,hsrc,hlast⟩
     refine slab_levels_pt hν hε hs b0 H sc a τ z χ S0 P m r (Wn (r1-r)) (Wn' r) (Ws (r1-r)) (Ws' r)
@@ -124,7 +125,7 @@ theorem slab_step (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a �
       linarith only [hT,this]
   · intro i hi
     have him : i ≤ m := by simpa [Nat.lt_succ_iff] using hi
-    obtain ⟨-,-,hWnb,hWsb⟩ := hW rb hrb
+    obtain ⟨-,-,hWnb,hWsb⟩ := hW rb hrb hrcb
     have hWb : ‖(if i < m then Wn (r1-rb) else Ws (r1-rb))‖ ≤ cw := by split_ifs <;> assumption
     have h := end_level_lower (facC_pow i) (if i < m then Wn (r1-rb) else Ws (r1-rb)) (Ws (r1-rb))
       (slabSum hν hε hs b0 H sc a τ z χ S0 P i rb) (by linarith) hq1 hcw hWb hWsb (hend1 i him)
@@ -135,7 +136,7 @@ theorem slab_step (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a �
     linarith only [h,h2,h3,h4]
   · intro i hi
     have him : i ≤ m := by simpa [Nat.lt_succ_iff] using hi
-    obtain ⟨-,-,hWna,hWsa⟩ := hW ra hra
+    obtain ⟨-,-,hWna,hWsa⟩ := hW ra hra hrca
     have hWa : ‖(if i < m then Wn (r1-ra) else Ws (r1-ra))‖ ≤ cw := by split_ifs <;> assumption
     have h := end_level_upper (facC_pow i) (if i < m then Wn (r1-ra) else Ws (r1-ra)) (Ws (r1-ra))
       (slabSum hν hε hs b0 H sc a τ z χ S0 P i ra) hq0 hq0' hcw hWa hWsa (hend0 i him)
