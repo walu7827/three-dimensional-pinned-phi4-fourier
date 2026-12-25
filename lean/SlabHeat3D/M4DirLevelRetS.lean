@@ -6,7 +6,7 @@ import SlabHeat3D.M4DirChoice
 
 pr:dir-energy needs `ζ` "much smaller than `ξ_0`". Given `τ` and `ϑ`, the choices `T` (tail
 `D(1+T)^{-1/6}`), `ζ=θ=τϑ/8`, `η` (the face weight), `R_3`, `R_2` (cut depths), the cut-off `N_r`, then
-`n` large and `ε` small make the symbol shift of `ret2_concreteSym` at most `12τϑ`, provided the
+`n` large and `ε` small make (for any `T` with `D(1+T)^{-1/6}\le τϑ/8`, the same `T` as the insertion `grP`) the symbol shift of `ret2_concreteSym` at most `12τϑ`, provided the
 weight change satisfies `39m_0(a^2σ_b)^2\le τϑ` (which `δ_b` small gives) and the frozen comparison is
 `\le τK'(1/n+ε)` (`S00_frozen`). The band coefficient `C_b` and depth `R_b` are fixed before `n`
 (`ret2_small`).
@@ -24,8 +24,9 @@ theorem ret2_small {ν : ℝ} (p : 0<ν) {ι : Type} [DecidableEq ι] (S : Finse
     (hT : ∀ i ∈ S,TE i ∈ trigAlg ∧ TO i ∈ trigAlg ∧ (∀ k,TE i (-k)=TE i k) ∧ ∀ k,TO i (-k)=-TO i k)
     {T1 : ℝ} (T0 : ℝ) {c d : ι → ℝ × ℝ → ℝ} (hc : ∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i))
     (R0 : ℕ) {A : ℝ} (hA : 0 ≤ A) :
+    ∃ D : ℝ,0 ≤ D ∧
     ∀ {K' σb Kc : ℝ},0 ≤ K' → 0 ≤ σb → 0 ≤ Kc → ∀ (Nb : ℕ) {τ : ℝ},0<τ → τ ≤ 1 → ∀ {ϑ : ℝ},0<ϑ →
-    ∃ T : ℝ,0 ≤ T ∧ ∃ Rb N Nr0 : ℕ,∃ Cb ε1 : ℝ,0 ≤ Cb ∧ 0<ε1 ∧
+    ∀ {T : ℝ},0 ≤ T → D*(1+T)^(-(1:ℝ)/6) ≤ τ*ϑ/8 → ∃ Rb N Nr0 : ℕ,∃ Cb ε1 : ℝ,0 ≤ Cb ∧ 0<ε1 ∧
       ∀ n ≥ N,∀ M (_ : NeZero M) {Nr : ℕ},Nr0 ≤ Nr → 2*Nr<n+1 → 2*Nr<M →
       ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R0 (fE i) ∧ PtSum A R0 (fO i)) →
       (∀ i ∈ S,KLoc R0 A (fE i) ∧ KLoc R0 A (fO i)) →
@@ -57,9 +58,9 @@ theorem ret2_small {ν : ℝ} (p : 0<ν) {ι : Type} [DecidableEq ι] (S : Finse
   classical
   obtain ⟨Gw,Lg,D,K,c0,Q,t0,La,mr,Cx,κ,β0,hGw,hLg,hD0,hK,hc0,hQ,ht0,hLa,hm,hCx,hκ,hβ0,L,G,σ,Pφ,hL,hG,hσ,hPφ,hR⟩ :=
     ret2_concreteSym p S TE TO hT T0 hc R0 hA
-  intro K' σb Kc hK' hσb hKc Nb τ hτ hτ1 ϑ hϑ
+  refine ⟨D,hD0,?_⟩
+  intro K' σb Kc hK' hσb hKc Nb τ hτ hτ1 ϑ hϑ T hT0 hTD
   have hx : 0<τ*ϑ/8 := by positivity
-  obtain ⟨T,hT0,hTD⟩ := choose_T (D:=D) hx
   obtain ⟨R,N,C,hC,hRN⟩ := hR hT0 hx
   have ha2' : 0 ≤ (1/ν)^2*σb := by positivity
   have hfc : 0 < faceC (2*mr) := faceC_pos (by linarith)
@@ -97,7 +98,7 @@ theorem ret2_small {ν : ℝ} (p : 0<ν) {ι : Type} [DecidableEq ι] (S : Finse
   have hew : 0 ≤ epsW ν σ := by unfold epsW; positivity
   obtain ⟨cE,hcE⟩ : ∃ y : ℝ,y=cX+(Fintype.card (Option ({i // i ∈ S} × Bool)):ℝ)^3*G^3*T*(epsW ν σ*(3*(1/ν^2)/(2*ν))*(1+T)) := ⟨_,rfl⟩
   have hcE0 : 0 ≤ cE := by rw [hcE]; positivity
-  refine ⟨T,hT0,max R3 (max R (R2+1)),max N (max Nn 1),Nr0,
+  refine ⟨max R3 (max R (R2+1)),max N (max Nn 1),Nr0,
     6*(T*(3*((1/ν)^2*σb)^2/2*(2*Nb*(Kc/2)^2*(2*(2*(Cx*(κ+1)^Nb))^2*faceC (2*mr))/η))+C+
       ((Fintype.card (Option ({i // i ∈ S} × Bool)):ℝ)^3*G^3*T*(2*((1/ν)^2*σ)^3))^2*(2*R2+2)/(4*(τ*ϑ/8))),
     min 1 ((τ*ϑ/8/2)/(cE+1)),by positivity,by positivity,?_⟩

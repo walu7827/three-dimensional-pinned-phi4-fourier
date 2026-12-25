@@ -84,7 +84,8 @@
   1. 先定 $\vartheta$（由 $\kappa$、$b_0$）和 $\sigma_b=5/2+K_A+K'$（取 $\tau\le1/(C_nK_H+1)$，使 $\tau C_nK_H\le1$，$K_c=1$，于是 $\sigma_b$ 与 $\delta_b$ 无关）；
   2. 再取 $\delta_b$ 小，使 $39m_0(a^2\sigma_b)^2\le\tau\vartheta$，其中 $m_0=\tau|\delta_b|(\kappa_K+3)^{4R+8}C_{\rm mix}$；
   3. 然后 $\tau\le\min(\tau_1(\delta_b),1/(C_nK_H+1))$；
-  4. 最后用 `ret2_small` 取 $T,\dots,n$。
+  4. 最后取公共的 $T$：满足第一式的 $D_1(1+T)^{-1/6}$ 小与第二式的 $D(1+T)^{-1/6}\le\tau\vartheta/8$。它同时是插入 `grP` 近似的 $D_T$，并定下 $(H,a,\tau,z)$。再用 `ret2_slab` 取 $R,\dots,n$。
+  5. 第一式的 Young 参数（`ret_weight_ten` 的 $\delta$）与输运的 $\delta$ 无关，在 $T,\zeta$ 之后取，使 $\tau K_1\delta\le\alpha_0(T,\zeta)$。它带来的面项 $C_1\tau K_1(1+1/\delta)$ 由摩擦 $n$ 吸收（`hfric`）。
 - 下一步：一次代入的总定理，按 $h_b\to\delta_b\to\tau\to\delta\to T,\zeta\to R\to n$ 依次取常数，输出 `dir_energy_slab` 的 `hmain`。
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。

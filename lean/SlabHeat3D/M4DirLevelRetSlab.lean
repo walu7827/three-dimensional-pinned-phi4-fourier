@@ -8,7 +8,8 @@ import SlabHeat3D.M4DirLevelFirst
 `S_0=S_s+τC_nH_b`, `S_{00}=\mathrm{sym}(1+τ\,\mathrm{symA})` (`level_weights_alg`), the frozen comparison
 `S00_frozen`, the weight change `hDe_slab` (`S_0-S_{00}=τδ_bX`) and the face form of `S_s-S_0`
 (`level_weights_face`). With `τC_nK_H\le1` the norm bound `σ_b` and `K_c=1` do not depend on `δ_b`,
-so `δ_b` is fixed by `|δ_b|C_δ\le ϑ` before `τ` (`ret2_slab`).
+so `δ_b` is fixed by `|δ_b|C_δ\le ϑ` before `τ`; `T` is that of the insertion, with
+`D(1+T)^{-1/6}\le τϑ/8` (`ret2_slab`).
 -/
 
 namespace SlabHeat3D
@@ -24,8 +25,8 @@ theorem ret2_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0p : 0<e0) {ι : Type} [De
     (hT : ∀ i ∈ S,TE i ∈ trigAlg ∧ TO i ∈ trigAlg ∧ (∀ k,TE i (-k)=TE i k) ∧ ∀ k,TO i (-k)=-TO i k)
     {T1 : ℝ} (T0 : ℝ) {c d : ι → ℝ × ℝ → ℝ} (hc : ∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i))
     (R0 : ℕ) {A : ℝ} (hA : 0 ≤ A) {Am : ℝ} (hAm : 0 ≤ Am) :
-    ∃ Cδ : ℝ,0 ≤ Cδ ∧ ∀ {Cn : ℝ},0 ≤ Cn → ∀ {ϑ : ℝ},0<ϑ → ∀ {δb : ℝ},|δb| * Cδ ≤ ϑ → ∀ {τ : ℝ},0<τ → τ ≤ 1 →
-    ∃ T : ℝ,0 ≤ T ∧ ∃ Rb N Nr0 : ℕ,∃ Cb ε1 : ℝ,0 ≤ Cb ∧ 0<ε1 ∧
+    ∃ Cδ D : ℝ,0 ≤ Cδ ∧ 0 ≤ D ∧ ∀ {Cn : ℝ},0 ≤ Cn → ∀ {ϑ : ℝ},0<ϑ → ∀ {δb : ℝ},|δb| * Cδ ≤ ϑ →
+    ∀ {τ : ℝ},0<τ → τ ≤ 1 → ∀ {T : ℝ},0 ≤ T → D*(1+T)^(-(1:ℝ)/6) ≤ τ*ϑ/8 → ∃ Rb N Nr0 : ℕ,∃ Cb ε1 : ℝ,0 ≤ Cb ∧ 0<ε1 ∧
       ∀ n ≥ N,∀ (M : ℕ) (_ : NeZero M),(n:ℝ) ≤ Am*M → ∀ {Nr : ℕ},Nr0 ≤ Nr → 2*Nr<n+1 → 2*Nr<M →
       ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R0 (fE i) ∧ PtSum A R0 (fO i)) →
       (∀ i p x,fE i (-p) (-x)=fE i p x) → (∀ i p x,fO i (-p) (-x)=-fO i p x) →
@@ -65,10 +66,11 @@ theorem ret2_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0p : 0<e0) {ι : Type} [De
   have hK' : 0 ≤ K' := by positivity
   set σb := 5/2+KA2+K'*(1+e0) with hσbd
   have hσb : 0 ≤ σb := by positivity
-  refine ⟨39*Ch*((1/ν)^2*σb)^2,by positivity,fun {Cn} hCn {ϑ} hϑ {δb} hδb {τ} hτ hτ1 => ?_⟩
-  obtain ⟨T,hT0,Rb,N,Nr0,Cb,ε1,hCb,hε1,hsm⟩ :=
-    ret2_small p S TE TO hT T0 hc R0 hA hK' hσb zero_le_one (2*R0+3) hτ hτ1 hϑ
-  refine ⟨T,hT0,Rb,max N (max ⌈T⌉₊ (2*R0+2)),Nr0,Cb,min ε1 (min E e0),hCb,lt_min hε1 (lt_min hE he0p),?_⟩
+  obtain ⟨D,hD0,hsm0⟩ := ret2_small p S TE TO hT T0 hc R0 hA
+  refine ⟨39*Ch*((1/ν)^2*σb)^2,D,by positivity,hD0,fun {Cn} hCn {ϑ} hϑ {δb} hδb {τ} hτ hτ1 {T} hT0 hTD => ?_⟩
+  obtain ⟨Rb,N,Nr0,Cb,ε1,hCb,hε1,hsm⟩ :=
+    hsm0 hK' hσb zero_le_one (2*R0+3) hτ hτ1 hϑ hT0 hTD
+  refine ⟨Rb,max N (max ⌈T⌉₊ (2*R0+2)),Nr0,Cb,min ε1 (min E e0),hCb,lt_min hε1 (lt_min hE he0p),?_⟩
   intro n hn M _ hnM Nr hNr h1 h2 fE fO hPt hpE hpO hKL hfE hfO t ht ε hε hs hεε U B KH Hb hHT hHb cb hcb hHe hτK
     Sw Ss hlo hup i Z
   have hnN : N ≤ n := le_of_max_le_left hn
