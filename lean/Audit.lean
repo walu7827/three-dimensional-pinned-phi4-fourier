@@ -12512,3 +12512,6 @@ import SlabHeat3D
 #print axioms SlabHeat3D.free_stat_primitive
 #print axioms SlabHeat3D.free_stat_ae
 #print axioms SlabHeat3D.face_first_sq
+#print axioms SlabHeat3D.prodOp_update_smul_one
+#print axioms SlabHeat3D.wLeg_one_N
+#print axioms SlabHeat3D.sum_wLeg_one_N

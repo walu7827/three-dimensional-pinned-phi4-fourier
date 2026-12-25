@@ -129,4 +129,61 @@ theorem face_first_sq {n x Q ε c : ℝ} (hn : 0<n) (hx : 0 ≤ x) (hQ : 0 ≤ Q
   have hq : 0 ≤ Q/n := div_nonneg hQ hn.le
   nlinarith [sq_nonneg (Q/n-ε*c)]
 
+theorem prodOp_update_smul_one (S : Matrix J J ℝ) (h : Fin j) (c : ℝ) :
+    prodOp (update (fun _ => S) h (c • (1 : Matrix J J ℝ)))=c • prodOp (update (fun _ => S) h 1) := by
+  have e : update (fun _ => S) h (c • (1 : Matrix J J ℝ))=fun k => update (fun _ => (1:ℝ)) h c k •
+      update (fun _ => S) h 1 k := by
+    funext k
+    by_cases hk : k=h
+    · subst hk; simp
+    · simp [update_of_ne hk]
+  rw [e,prodOp_smul]
+  congr 1
+  rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ h)]
+  rw [Finset.prod_eq_one fun k hk => by rw [update_of_ne (Finset.ne_of_mem_erase hk)]]
+  simp
+
+/-- **The weighted norm against one leg's reading**: if `c'I≤S≤cI`,
+`c'W_h(1)\le N^S=⟨\mathcal S_jZ,Z⟩\le cW_h(1)`; hence `\sum_hW_h(1)\ge jN^S/c`. -/
+theorem wLeg_one_N {S : Matrix J J ℝ} {c c' : ℝ} (hc' : 0 ≤ c') (hS : S.PosSemidef)
+    (hup : (c • (1 : Matrix J J ℝ)-S).PosSemidef) (hlo : (S-c' • (1 : Matrix J J ℝ)).PosSemidef)
+    (h : Fin j) (Z : Ten J j) :
+    c'*wLeg S h 1 Z ≤ inner ℝ (prodOp (fun _ => S) Z) Z ∧ inner ℝ (prodOp (fun _ => S) Z) Z ≤ c*wLeg S h 1 Z := by
+  have hw : ∀ a : ℝ,a*wLeg S h 1 Z=inner ℝ (prodOp (update (fun _ => S) h (a • (1 : Matrix J J ℝ))) Z) Z := by
+    intro a
+    rw [prodOp_update_smul_one,ContinuousLinearMap.smul_apply,real_inner_smul_left,wLeg,legOp_one]; rfl
+  have hfix : update (fun _ => S) h S=fun _ => S := by
+    funext k; by_cases hk : k=h
+    · subst hk; simp
+    · simp [update_of_ne hk]
+  have hN : inner ℝ (prodOp (fun _ => S) Z) Z=inner ℝ (prodOp (update (fun _ => S) h S) Z) Z := by rw [hfix]
+  rw [hw,hw,hN]
+  have h1 : (c' • (1 : Matrix J J ℝ)).PosSemidef := PosSemidef.one.smul hc'
+  have hz : (S-S).PosSemidef := by rw [sub_self]; exact PosSemidef.zero
+  constructor
+  · refine prodOp_mono (fun k => ?_) (fun k => ?_) Z
+    · by_cases hk : k=h
+      · subst hk; rw [update_self]; exact h1
+      · rw [update_of_ne hk]; exact hS
+    · by_cases hk : k=h
+      · subst hk; simp only [update_self]; exact hlo
+      · simp only [update_of_ne hk]; exact hz
+  · refine prodOp_mono (fun k => ?_) (fun k => ?_) Z
+    · by_cases hk : k=h
+      · subst hk; rw [update_self]; exact hS
+      · simp only [update_of_ne hk]; exact hS
+    · by_cases hk : k=h
+      · subst hk; simp only [update_self]; exact hup
+      · simp only [update_of_ne hk]; exact hz
+
+theorem sum_wLeg_one_N {S : Matrix J J ℝ} {c c' : ℝ} (hc' : 0 ≤ c') (hS : S.PosSemidef)
+    (hup : (c • (1 : Matrix J J ℝ)-S).PosSemidef) (hlo : (S-c' • (1 : Matrix J J ℝ)).PosSemidef) (Z : Ten J j) :
+    c'*∑ h,wLeg S h 1 Z ≤ j*inner ℝ (prodOp (fun _ => S) Z) Z ∧
+      j*inner ℝ (prodOp (fun _ => S) Z) Z ≤ c*∑ h,wLeg S h 1 Z := by
+  have e : (j:ℝ)*inner ℝ (prodOp (fun _ => S) Z) Z=∑ _h : Fin j,inner ℝ (prodOp (fun _ => S) Z) Z := by
+    rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  rw [e,mul_sum,mul_sum]
+  exact ⟨sum_le_sum fun h _ => (wLeg_one_N hc' hS hup hlo h Z).1,
+    sum_le_sum fun h _ => (wLeg_one_N hc' hS hup hlo h Z).2⟩
+
 end SlabHeat3D
