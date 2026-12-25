@@ -189,3 +189,5 @@
 #print axioms SlabHeat3D.sel_far_ins
 #print axioms SlabHeat3D.sel_read
 #print axioms SlabHeat3D.sel_level
+#print axioms SlabHeat3D.sel_E
+#print axioms SlabHeat3D.allPairs_ten
