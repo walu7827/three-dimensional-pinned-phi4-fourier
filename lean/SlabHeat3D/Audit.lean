@@ -194,3 +194,6 @@
 #print axioms SlabHeat3D.sel_grade
 #print axioms SlabHeat3D.sel_sum_level
 #print axioms SlabHeat3D.slabSum_duh
+#print axioms SlabHeat3D.gram_sum_level
+#print axioms SlabHeat3D.gram_read
+#print axioms SlabHeat3D.gram_term_eq
