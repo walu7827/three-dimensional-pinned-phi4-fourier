@@ -601,6 +601,18 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 在 $12b_0\int_T^{T'}g_A\le\theta$、$2\theta\le\xi/2$ 下，尾部放进余量的一半（`rise_window`）。
   - 结论：余量 $\xi$ 降为 $\xi/2$，余项多出 $2b_0(T'-T)(\ldots)\lVert Z\rVert^2+2\theta j\cdot j\kappa_e\sigma^{j-1}\lVert Z\rVert^2$。取 $T'=U_*$、$\kappa_e=O(1/n)$ 时，这些项对 $n$ 可略。
   - 对应纸面 le:dir-return："the weighted kernel from $T_*$ to $n$ costs $CT_*^{-1/20}\lVert Y_h\rVert^2$, without a factor $C^j$"。
+- **一个权区间上的能量步（长返回窗口）**（`M4IntervalEnergy.lean`，已机器验证）：`winErr`、`interval_energy`。
+  - 在 $[r_1-T_0,r_1]$ 上实例化 `slab_step`，取：
+    - $W_n(r_1-r)=\mathcal S_n$、$W_s(r_1-r)=\mathcal S_s$；
+    - 返回 $G=\int_0^{T'}G_{\mathcal S_s}$（长窗口）；
+    - 常数误差 $\eta_0$，源项 $C_{\rm src}\chi^2$。
+  - 层不等式取 `level_slab` 的形式：$\int_0^T$、余量 $\xi_l$、余项 $R_m$。它经 `level_window` 换到长窗口，余量变为 $\xi_l/2$，余项多出 `winErr`。顶层用 $\xi_l\ge\xi_l/2$。
+  - 留作假设、尚需验证的输入：
+    - 各项 $\le\eta_0$：层余项、`winErr`、descent 误差乘层范数、相邻层的权差、顶层余项、源项余项、横向平移插入项；
+    - 端点比较（`slab_ends`）；
+    - 层能量的连续性（`hNc`）；
+    - 核尾 $12b_0\int_T^{T'}g_A\le\theta$、$2\theta\le\xi_l/2$。
+  - descent 一项由 `desc_slab_unif` 给出对 $r$ 一致的常数界 $E_{i,l}$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

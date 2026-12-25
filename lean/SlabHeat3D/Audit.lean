@@ -398,3 +398,4 @@
 #print axioms SlabHeat3D.newErrS_unif
 #print axioms SlabHeat3D.negl_descE
 #print axioms SlabHeat3D.level_window
+#print axioms SlabHeat3D.interval_energy
