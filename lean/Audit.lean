@@ -12515,3 +12515,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.prodOp_update_smul_one
 #print axioms SlabHeat3D.wLeg_one_N
 #print axioms SlabHeat3D.sum_wLeg_one_N
+#print axioms SlabHeat3D.sum_wLeg_sub_norm
+#print axioms SlabHeat3D.N_sub_norm

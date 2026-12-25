@@ -186,4 +186,31 @@ theorem sum_wLeg_one_N {S : Matrix J J ℝ} {c c' : ℝ} (hc' : 0 ≤ c') (hS : 
   exact ⟨sum_le_sum fun h _ => (wLeg_one_N hc' hS hup hlo h Z).1,
     sum_le_sum fun h _ => (wLeg_one_N hc' hS hup hlo h Z).2⟩
 
+section
+open scoped Matrix.Norms.L2Operator
+
+/-- **Changing the weight `S_n↔S_s`** in the one-leg readings, summed over the legs (`hX` of
+`dir_level_combine`). -/
+theorem sum_wLeg_sub_norm {S1 S2 : Matrix J J ℝ} {c : ℝ} (hc : 0 ≤ c) (h1 : ‖S1‖ ≤ c) (h2 : ‖S2‖ ≤ c)
+    (hc1 : 1 ≤ c) (X : Matrix J J ℝ) (Z : Ten J j) :
+    ∑ h,wLeg S1 h X Z ≤ ∑ h,wLeg S2 h X Z+j*(j*c^(j-1)*‖S1-S2‖*‖X‖*‖Z‖^2) := by
+  have : ∑ h,wLeg S1 h X Z-∑ h,wLeg S2 h X Z ≤ ∑ _h : Fin j,j*c^(j-1)*‖S1-S2‖*‖X‖*‖Z‖^2 := by
+    rw [← sum_sub_distrib]
+    exact sum_le_sum fun h _ => (le_abs_self _).trans (wLeg_sub_norm hc h1 h2 hc1 h X Z)
+  rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at this
+  linarith
+
+/-- **Changing the weight in `N^S`**: `|N^{S_1}-N^{S_2}|\le j‖S_1-S_2‖c^{j-1}‖Z‖^2`. -/
+theorem N_sub_norm {S1 S2 : Matrix J J ℝ} {c : ℝ} (hc : 0 ≤ c) (h1 : ‖S1‖ ≤ c) (h2 : ‖S2‖ ≤ c) (Z : Ten J j) :
+    |inner ℝ (prodOp (fun _ => S1) Z) Z-inner ℝ (prodOp (fun _ => S2) Z) Z| ≤ j*‖S1-S2‖*c^(j-1)*‖Z‖^2 := by
+  rw [← inner_sub_left]
+  refine (abs_real_inner_le_norm _ _).trans ?_
+  have := prodOp_sub_norm (fun _ => S1) (fun _ => S2) hc (fun _ => h1) (fun _ => h2) Z
+  rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at this
+  have := mul_le_mul_of_nonneg_right this (norm_nonneg Z)
+  calc _ ≤ _ := this
+    _ = _ := by ring
+
+end
+
 end SlabHeat3D
