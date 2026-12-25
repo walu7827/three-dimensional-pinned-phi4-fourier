@@ -193,6 +193,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `ed_posJ`、`kc_deriv`：逐元导数为 $K_c'=c_0\sum_rP_{\partial_t\varphi_r}H_r$。
   - `bil_abs_le_opn`、`kc_bil_le`：若 $\lvert g_r\rvert\le G$ 且 $\lVert H_r\rVert\le G_H$，则 $\lvert y^TK_cy\rvert$ 与 $\lvert y^T\mathrm{sym}K_cy\rvert$ 都 $\le\lvert c_0\rvert\,\lvert\kappa\rvert GG_H\lvert y\rvert^2$。它供给 `dir_transport_tenC` 的 $\kappa$ 与 `level_hK` 的 $\kappa'$。
   - `phiWt`、`phiW_tderiv`、`phi3_tderiv`：在拐点 $T_1$ 之外，`phiW` 及其三重积对 $t$ 可微，导数由 `cT_deriv` 给出。
+- **修正权 $S_n$ 的界**（`M4DirSnBd.lean`，已机器验证；`dir_transport_tenC` 同时补出 $S_s$ 的界）：
+  - `dir_transport_tenC` 的结论增加：$S_s(t)$ 对称、半正定，且 $\frac12\le S_s(t)\le\frac32$。原先这些只在 `dir_transport_y` 内部。
+  - `bil_polar`、`sym_norm_le`：对称阵若 $\lvert y^TAy\rvert\le c\lvert y\rvert^2$，则 $\lVert A\rVert\le c$（极化恒等式）。
+  - `sn_bounds`：由 $\frac12\le S_s\le\frac32$、$\lvert y^TKy\rvert\le\kappa\lvert y\rvert^2$、$\kappa/N\le\frac14$，得 $S_n=S_s+\frac1N\mathrm{sym}K$ 对称，$\frac14\le S_n\le\frac74$，$\lVert S_s\rVert,\lVert S_n\rVert\le\frac74$，$\lVert S_n-S_s\rVert\le\kappa/N$。
+  - 这些是 `level_hK`、`face_pay_c`、`sum_wLeg_sub_norm`（即 `hX`）、`pair_sub_weight` 所需的权界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

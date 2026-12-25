@@ -236,3 +236,7 @@
 #print axioms SlabHeat3D.kc_bil_le
 #print axioms SlabHeat3D.phiW_tderiv
 #print axioms SlabHeat3D.phi3_tderiv
+#print axioms SlabHeat3D.bil_polar
+#print axioms SlabHeat3D.sym_norm_le
+#print axioms SlabHeat3D.sn_bounds
+#print axioms SlabHeat3D.dir_transport_tenC
