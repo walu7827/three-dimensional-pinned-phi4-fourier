@@ -392,3 +392,4 @@
 #print axioms SlabHeat3D.negl_switch_desc
 #print axioms SlabHeat3D.rec_small_r
 #print axioms SlabHeat3D.window_head_le
+#print axioms SlabHeat3D.newErrS_unif

@@ -567,6 +567,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `window_head_le`：当 $nr<T'$ 时，`desc_rec_all_S` 只缺 $[nr,T']$ 一段，它的贡献 $\le|b_0|(T'^2/n)\,6j\sigma^{j-1}C_0K_Z$，与 $r$ 无关。取 $T'=U_*$ 时可略。
   - 对应纸面 pr:dir-energy："with zero initial data on the first short interval"。
   - 至此 `desc_slab_S` 右端每一项的可略性都已有沿序列的形式。尚需：把各项写成对 $r\in[0,B]$ 一致的上界，即对 $r$ 单调的项取 $r=B$，窗口取 $\min(T',nr)$ 的项分 $nr\ge T'$ 与 $nr<T'$ 两种情形，后者用 `window_head_le`。
+- **加权新腿误差对时间一致**（`M4NewErrSUnif.lean`，已机器验证）：`newErrS_unif`。
+  - `desc_slab_S` 在时刻 $r$ 给出窗口为 $\min(T,nr)$ 的 `newErrS`。若核上界非负，则它不超过时间区间末端 $B$、取满窗口 $T$ 时的值（需 $T\le nB$）。
+  - 理由：近段随窗口单调增；尾段 $\int_{\min(T,nr)}^{nr}g_0$ 在 $nr<T$ 时为空，否则 $\le\int_T^{nB}g_0$。
+  - 因此可用 `negl_newErrS` 在 $r=B$ 处的形式，作为对一切 $r\in[0,B]$ 一致的可略界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

@@ -916,6 +916,7 @@ import SlabHeat3D.M4NewErrSNegl
 import SlabHeat3D.M4OldInsSNegl
 import SlabHeat3D.M4SwitchNegl
 import SlabHeat3D.M4RecSmall
+import SlabHeat3D.M4NewErrSUnif
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
