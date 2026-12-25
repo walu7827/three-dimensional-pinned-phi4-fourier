@@ -474,6 +474,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **板权局部部分的各块**（`M4WeightLocS.lean`，已机器验证）：`SLoc`、`sloc_of_entry`、`cloc_blocks`、`midK_entry`、`midK_sloc`、`realMat_cloc`、`faceGamma_cloc`、`faceHM_cloc`、`faceH_cloc`、`cloc_sym`。
   - 板距离下，各块的指数行列和都有一致的界：有限程的中点核 midK（`KLoc`，系数在 $[0,1]$ 上有界），realMat $U\,E\,O$ 的四块，$\Gamma=\mathrm{diag}(0,\text{friction})$，以及 $H_l=((B^l)^T\Gamma B^{l+1}+(B^{l+1})^T\Gamma B^l)/2$ 的有界系数和。
   - 偏差：hcorr 与 $K_c$ 由周期根 bareRoot 与环面 Fourier 核构成，只在环面距离下局部（层 0 与层 $n$ 相邻），不进入本集合；它们带因子 $n^{-1}$，按 MPS 计划由权差付出。
+- **板权局部部分的组装**（`M4WeightLocA.lean`，已机器验证）：`symA_split`、`roots_loc`、`slocK`、`sloc_cloc`、`sloc_phys`。
+  - `symA_split`：$\mathrm{symA}=\mathrm{symAL}+n^{-1}\sum\mathrm{hcorr}$，其中 $\mathrm{symAL}=\sum\mathrm{realMat}\,U\,E\,O$。
+  - `roots_loc`：$U$（板距离下）、$\Psi$、$\Phi$ 与 $B=D^T$ 在同一速率下都局部，常数对板一致。
+  - `sloc_cloc`：$S_{\rm loc}=\mathrm{sym}(1+\tau(\mathrm{symAL}-C_nH_b+\delta_b(B^h)^TB^h))$ 的指数行列和不超过显式常数 `slocK`。所需条件：系数有界、$f_E,f_O$ 为 `KLoc`、$H_b=\sum_l c_l H_l$ 且 $|c_l|\le K$。常数只依赖 $|S|,R,q,h,\tau,C_n,\delta_b,K$，与 $n,M,\varepsilon$ 无关。
+  - `sloc_phys`：由此推出 `hSloc`。
+  - 尚待完成：level_slab 需导出 $H_b$ 的 faceHM 展开；descent 与源项需由 $S_{\rm loc}$ 换回 $S_s$，权差为 $\tau n^{-1}\mathrm{sym}\sum\mathrm{hcorr}$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
