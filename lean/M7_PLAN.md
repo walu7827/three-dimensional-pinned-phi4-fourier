@@ -21,7 +21,7 @@ M7 的结论（论文 sec:kin 与 th:main、R27 (251)–(259)、(261)–(262)）
 | S6 | 连续性：$G_\ell(0)\le G_\ell(\alpha)+C\alpha$ 且 $\limsup G_\ell(\alpha)\le G_\ell(0)$；合 M6 得 $G^{\rm kin}_\ell(\alpha)\to G_\ell(0)$、$\mathcal G=G_\ell(0)$ | (259) 第二式，R27 §3 末 | 已验证：[zero_width_le_primal](SlabHeat3D/M7Zero.lean)、[slab_width_continuous](SlabHeat3D/M7Zero.lean)、[m7_kinetic_zero_width](SlabHeat3D/M7Assembly.lean)、[m7_intercept_eq](SlabHeat3D/M7Assembly.lean) |
 | S7 | 面权界 $v^2\le Cw$（(255)），$B_*=\int(v\psi)^2/w<\infty$；上界 $\mathcal D_0(1/2-x/\ell)=K/\ell$；下界 $K^2\le(\ell K+2B_*)\mathcal D_0(E)$；正性 | (255)、(261) | 已验证：[velocity_sq_le_weight](SlabHeat3D/M7Face.lean)、[face_dual](SlabHeat3D/M7Face.lean)、[linear_zero_form](SlabHeat3D/M7Thick.lean)、[zero_form_lower](SlabHeat3D/M7Thick.lean)、[m7_r27_261](SlabHeat3D/M7Thick.lean)、[zero_width_pos](SlabHeat3D/M7Thick.lean) |
 | S8 | $\ell G_\ell(0)\to K$ | (262) | 已验证：[m7_r27_262](SlabHeat3D/M7Thick.lean) |
-| S9 | 唯一性：$\lVert f\rVert^2\le C(\lVert vf\rVert^2+\langle f,\mathfrak Af\rangle)$，$\alpha\in[0,1]$ 上闭图空间的一致强制，唯一极小元 | (256) 的适定性，(253) 第二式 | 待证 |
+| S9 | 唯一性：$\lVert f\rVert^2\le C(\lVert vf\rVert^2+\langle f,\mathfrak Af\rangle)$，$\alpha\in[0,1]$ 上闭图空间的一致强制，唯一极小元 | (256) 的适定性，(253) 第二式 | 已验证：[slice_coercive](SlabHeat3D/M7Coercive.lean)、[joint_coercive](SlabHeat3D/M7Coercive.lean)、[vel_energy_trace](SlabHeat3D/M7Coercive.lean)、[state_coercive](SlabHeat3D/M7Coercive.lean)、[zero_block_lower](SlabHeat3D/M7Unique.lean)、[m7_zero_unique_minimizer](SlabHeat3D/M7Unique.lean) |
 
 每完成一步即在本表改状态并推送到 `main`。
 
@@ -30,3 +30,4 @@ M7 的结论（论文 sec:kin 与 th:main、R27 (251)–(259)、(261)–(262)）
 - S3 不在奇子空间上另建 Hilbert 空间：$P_+=(1+\vartheta)/2$ 与 $\mathfrak A$ 对易，$\langle f,(\mathfrak A+P_+)f\rangle=\langle f_+,(\mathfrak A+1)f_+\rangle+\langle f_-,\mathfrak Af_-\rangle\ge\min(1,\delta)\lVert f\rVert^2$。在奇向量上它就是 $A_-^{-1}$。
 - S6 只需奇部谱隙：$\mathcal D_\alpha(E)-\mathcal D_0(E)=\ell\alpha\lVert E\rVert^2-\ell\alpha\langle C_\alpha^{-1}G,C_0^{-1}G\rangle$，而近极小元的 $\lVert G\rVert^2\le(\lVert\mathfrak A\rVert+2)(c+1)/\ell$。
 - S7 的下界照 R27 (261)：$K=\int v\psi(t_L-E_L)-\int_0^\ell\langle\psi,v\partial_xE\rangle+\int v\psi(E_R-t_R)$，三项分别对偶于左端面、导数、右端面，再用三项 Cauchy–Schwarz。
+- S9 照论文：$\mathcal N$ 上乘 $v$ 单射（$v\neq0$ 几乎处处），有限维给 $\lVert n\rVert\le c\lVert vn\rVert$；与 (253) 合得每格 $\lVert g\rVert^2\le C(\lVert vg\rVert^2+\mathrm{Re}\langle g,Ag\rangle)$；左迹与 $vD$ 控制 $vE$。于是 $M_0$ 在闭图空间上强制，$\mathcal D_0$ 有唯一极小元，极小值即 $G_\ell(0)$。
