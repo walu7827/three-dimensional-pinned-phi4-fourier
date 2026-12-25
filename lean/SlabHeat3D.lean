@@ -850,6 +850,7 @@ import SlabHeat3D.M4SelLevel
 import SlabHeat3D.M4SelE
 import SlabHeat3D.M4SelSum
 import SlabHeat3D.M4GramPair
+import SlabHeat3D.M4GradeLocB
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
