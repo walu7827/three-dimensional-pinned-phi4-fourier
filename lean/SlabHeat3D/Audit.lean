@@ -44,3 +44,5 @@
 #print axioms SlabHeat3D.EulerSum.rowq_all
 #print axioms SlabHeat3D.EulerSum.rowq_exp
 #print axioms SlabHeat3D.EulerSum.diag_qB
+#print axioms SlabHeat3D.EulerSum.mass_shift_symmetric
+#print axioms SlabHeat3D.EulerSum.pair_second_q

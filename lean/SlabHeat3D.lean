@@ -788,6 +788,7 @@ import SlabHeat3D.M4QRead
 import SlabHeat3D.M4QReadSize
 import SlabHeat3D.M4QRowAll
 import SlabHeat3D.M4QDiagB
+import SlabHeat3D.M4QPair
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
