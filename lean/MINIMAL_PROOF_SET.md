@@ -571,6 +571,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `desc_slab_S` 在时刻 $r$ 给出窗口为 $\min(T,nr)$ 的 `newErrS`。若核上界非负，则它不超过时间区间末端 $B$、取满窗口 $T$ 时的值（需 $T\le nB$）。
   - 理由：近段随窗口单调增；尾段 $\int_{\min(T,nr)}^{nr}g_0$ 在 $nr<T$ 时为空，否则 $\le\int_T^{nB}g_0$。
   - 因此可用 `negl_newErrS` 在 $r=B$ 处的形式，作为对一切 $r\in[0,B]$ 一致的可略界。
+- **旧腿误差对时间一致**（`M4OldBUnif.lean`，已机器验证）：`oldB_split`、`oldB0_mono`、`oldB_unif`。
+  - `desc_slab_S` 在近截断 $\min(U_*,nr)$ 处取旧腿误差 `oldB`。其中近时间部分 $Ue^{U\kappa}e^{-\mu R/2}$ 随截断增大，延迟部分 $X\,\mathrm{delay}(U)$ 随截断减小，所以先把延迟部分分出（`oldB_split`）。
+  - 当 $nr\ge U_*$ 时，延迟部分为 $X\,\mathrm{delay}(U_*)$，且 $X\le X_b$。
+  - 当 $nr<U_*$ 时，递推仍小，$X\le rK\le(U_*/n)K$（`rec_small_r`），且 $\mathrm{delay}\le1$。
+  - 结论（`oldB_unif`）：$\mathrm{oldB}(\min(U_*,nr),X)\le\mathrm{oldB}(U_*,0)+F\sqrt{P}\sqrt{P^3}M\cdot13(X_b\,\mathrm{delay}(U_*)+U_*K/n)$，对 $r$ 一致。两项都对 $n$ 可略：前者由 `negl_oldB`，后者由 $\mathrm{delay}(U_*)=U_*^{-1/13}$ 与 $U_*/n$。
+  - 需要 $A\,\mathrm{brk}_n\ge0$（$A$ 为范数界）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
