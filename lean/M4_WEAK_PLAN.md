@@ -80,6 +80,11 @@
   - 符号形：`ret2_concreteSym`。
   - 范数取 $\sigma_1=3/2+\tau(C_nK_H+K_A+K(1+e_0)+|S|K_A)$：$\lVert S_s\rVert\le3/2$，$\lVert S_0\rVert\le3/2+\tau C_nK_H$，$\lVert S_{00}\rVert\le1+\tau K_A$，$\lVert\sum\varphi_rP_r\rVert\le\lVert S_{00}\rVert+\lVert S_{00}-\sum\rVert$。
   - 下一步把这些合成 `level_ret_slab`（板上一级的第二式），再与 `level_hS`、`rise_weighted` 接成 `level_full` 的 `hS`。
+- **第二式的参数已选定（`ret2_small`，2026-12-25）**。代入时的次序：
+  1. 先定 $\vartheta$（由 $\kappa$、$b_0$）和 $\sigma_b=5/2+K_A+K'$（取 $\tau\le1/(C_nK_H+1)$，使 $\tau C_nK_H\le1$，$K_c=1$，于是 $\sigma_b$ 与 $\delta_b$ 无关）；
+  2. 再取 $\delta_b$ 小，使 $39m_0(a^2\sigma_b)^2\le\tau\vartheta$，其中 $m_0=\tau|\delta_b|(\kappa_K+3)^{4R+8}C_{\rm mix}$；
+  3. 然后 $\tau\le\min(\tau_1(\delta_b),1/(C_nK_H+1))$；
+  4. 最后用 `ret2_small` 取 $T,\dots,n$。
 - 下一步：一次代入的总定理，按 $h_b\to\delta_b\to\tau\to\delta\to T,\zeta\to R\to n$ 依次取常数，输出 `dir_energy_slab` 的 `hmain`。
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
