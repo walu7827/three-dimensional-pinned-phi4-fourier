@@ -170,3 +170,5 @@
 #print axioms SlabHeat3D.drift_off
 #print axioms SlabHeat3D.qRead_new_old
 #print axioms SlabHeat3D.one_old_off
+#print axioms SlabHeat3D.one_old_slab
+#print axioms SlabHeat3D.one_old_rise

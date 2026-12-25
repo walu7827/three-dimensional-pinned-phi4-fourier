@@ -837,6 +837,7 @@ import SlabHeat3D.M4OffMul
 import SlabHeat3D.M4SelNewBd
 import SlabHeat3D.M4SelNewSlab
 import SlabHeat3D.M4SelOneOld
+import SlabHeat3D.M4SelOneOldSlab
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
