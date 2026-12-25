@@ -32,3 +32,7 @@
 #print axioms SlabHeat3D.FiniteMin.duh_split
 #print axioms SlabHeat3D.FiniteMin.duh_split_le
 #print axioms SlabHeat3D.read193_eq_readML
+#print axioms SlabHeat3D.read0_le
+#print axioms SlabHeat3D.read_cut
+#print axioms SlabHeat3D.recSlab_duh
+#print axioms SlabHeat3D.rec_read_cut
