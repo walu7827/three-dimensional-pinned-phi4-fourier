@@ -811,6 +811,8 @@ import SlabHeat3D.M4NewErrNegl
 import SlabHeat3D.M4KernelG0
 import SlabHeat3D.M4Grade2
 import SlabHeat3D.M4DFDecomp
+import SlabHeat3D.M4HartreeSym
+import SlabHeat3D.M4DnSector
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

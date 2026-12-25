@@ -99,3 +99,9 @@
 #print axioms SlabHeat3D.grade2_sector
 #print axioms SlabHeat3D.kP2_mem
 #print axioms SlabHeat3D.dF_eq
+#print axioms SlabHeat3D.EulerSum.hroot_refl
+#print axioms SlabHeat3D.EulerSum.hroot_mirror
+#print axioms SlabHeat3D.EulerSum.dn_perm
+#print axioms SlabHeat3D.EulerSum.physO2_inSector
+#print axioms SlabHeat3D.EulerSum.dn_sector
+#print axioms SlabHeat3D.EulerSum.dF_paper
