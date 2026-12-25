@@ -67,6 +67,13 @@
     - `face_F` 的 $Q=\lVert Z'\rVert+|s|\lVert Z\rVert+|b_0|\lVert G\rVert$ 为粗因子，于是 $A_2F\lesssim\sqrt n\cdot(\text{粗}/n^2+\varepsilon^2b^2)$ 为 $n$-小。
   - 注意 $s_i\le e^{Ck^8}$ 本身是粗因子（纸面 $\eta_*$ 可乘 $s_m$、$e^{Ck^8}$）。
 - **已修偏差（参数次序）**：冻结权比较的代价含 $T$。已用可积最大元的 Schur 检验修正：`retW_wdiff_entry`、`hb_line_entry`、`ret_weight_split`、`ret2_fullS`、`ret2_concreteS`、`hDe_boundary`。下游一律用 `ret2_concreteS`，取 $S_0=1+\tau(\mathrm{symA}+\delta_bX)$（$S_w-S_0=-\tau C_nH_b$ 为面形），$S_{00}=1+\tau\,\mathrm{symA}$，$S_0-S_{00}=\tau\delta_bX$。
+- **第二式链已接通（2026-12-25）**：`ret2_concreteS` → `ret2_symbol`（`hE`：$\sum_hW_h(\zeta'I+C'E_{R_m})$）与 `level_hS`（`hS`）→ `level_hS_shift` → `level_hPP_shift`。$\zeta'$ 的各项按次序 $\tau\to T,\zeta,\theta,\eta\to R_2\to n$ 可小于 $\kappa\tau/(4b_0)$：
+  - $T\lVert S_{00}-\sum\varphi_rP_r\rVert\le T\tau K(1/n+\varepsilon)$；
+  - $T\cdot L/n$；
+  - $K_3Te_1$（含 $\varepsilon(1+T)$ 与 $e^{TK-cR_2}$）；
+  - $E=39m_0(a^2\sigma_1)^2\propto\tau|\delta_b|(\kappa_K+3)^{4R+8}$（$\delta_b$ 在 $h_b$ 之后取）；
+  - 以及 $\zeta$、$D(1+T)^{-1/6}$、$\theta$、$\eta c_W$。
+- 下一步：一次代入的总定理，按 $h_b\to\delta_b\to\tau\to\delta\to T,\zeta\to R\to n$ 依次取常数，输出 `dir_energy_slab` 的 `hmain`。
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
 - 人工阻尼 $-s_ij!\langle h,EZ_i\rangle$（纸面 dir-energy，"Summing the damping errors … uses $7/5<2$"）。
