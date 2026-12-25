@@ -364,3 +364,5 @@
 #print axioms SlabHeat3D.ss_sloc_norm
 #print axioms SlabHeat3D.level_slab
 #print axioms SlabHeat3D.desc_slab_S
+#print axioms SlabHeat3D.inner_prodOp_switch
+#print axioms SlabHeat3D.src_slab_S

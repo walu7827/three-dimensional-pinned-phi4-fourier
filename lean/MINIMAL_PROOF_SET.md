@@ -494,6 +494,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **板权的 descent 误差**（`M4DescSlabS.lean`，已机器验证）：`desc_slab_S`。
   - le:dir-return 第二式对能量权 $S_s$ 成立：`desc_rec_all_S` 用于局部部分 $S_{\rm loc}$，其 `hSloc` 由 `phys_loc` 给出，只需 $\Psi$、$\Phi$、$S_{\rm loc}$ 为 `CLoc`。再加 `desc_switch` 的两项权差。
   - 其余假设仍保留原样：衰减、`hloc`、`g0`、递推张量的界、`TwoRd`。
+- **以能量权计的输入功**（`M4SrcSlabS.lean`，已机器验证）：`inner_prodOp_switch`、`src_slab_S`。
+  - 第一级输入功用能量权 $W$（$S_n$ 或 $S_s$）读，而 $W$ 在板距离下不局部。故 `src_work_S` 用于 $S_{\rm loc}$，换权代价为 $4\lVert W-S_{\rm loc}\rVert\sigma^3\lVert Z_0\rVert\lVert S_0\rVert$。
+  - 对 $W=S_n$，$\lVert W-S_{\rm loc}\rVert\le\kappa_e/n+|\tau||S|K_A/n$，此代价对 $n$ 小。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
