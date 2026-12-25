@@ -375,3 +375,5 @@
 #print axioms SlabHeat3D.wLeg_tail
 #print axioms SlabHeat3D.retG_tail_pt
 #print axioms SlabHeat3D.retG_tail_int
+#print axioms SlabHeat3D.ret_window
+#print axioms SlabHeat3D.rise_window

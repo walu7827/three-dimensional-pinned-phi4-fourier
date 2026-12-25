@@ -48,7 +48,8 @@ theorem ed_drop0 {n M : ℕ} {F : ℝ → Matrix (SlabCoord (Site n M)) (SlabCoo
 
 set_option maxHeartbeats 8000000 in
 /-- **One level of the slab energy, all constants chosen** (pr:dir-energy). Along `n_k→∞` with
-`n_kε_k^2` bounded and `ε_k→0`: there are `τ`, the common `T`, a margin `ξ>0` and constants such that
+`n_kε_k^2` bounded and `ε_k→0`: there are `τ`, a margin `ξ>0` and the boundary constants, and then for
+every large enough common `T` (so that the weighted kernel tail beyond `T` fits in the margin) constants such that
 for every insertion `(H,a,τ,z)` approximating `D_T` to `T^{-2}`, eventually in `k`, for the weight
 `\mathcal S_n=\mathcal S_s+n^{-1}\mathrm{sym}K_c` (its time derivative given) and every level `i\le m_*`,
 the energy of level `i` is `\le-ξj\langle\mathcal S_nZ,Z\rangle` plus the face term `F`, the insertion
@@ -72,9 +73,10 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
     (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ) (hn : Tendsto nS atTop atTop) {Am : ℝ} (hAm : 0 ≤ Am)
     (hM : ∀ k,(nS k:ℝ) ≤ Am*MS k) (hε0 : ∀ k,0 ≤ εS k) (hs : ∀ k,3*εS k<ν^4) (hε : Tendsto εS atTop (𝓝 0))
     {ℓ1 : ℝ} (hnε : ∀ k,(nS k:ℝ)*εS k^2 ≤ ℓ1) :
-    ∃ τ T ξ : ℝ,0<τ ∧ τ ≤ 1 ∧ 0 ≤ T ∧ 0<ξ ∧
-    ∃ K δ Cf D0 κe KX bF Bd κg τ₀ Qg Cn δb KH : ℝ,0 ≤ K ∧ 0<δ ∧ 0 ≤ Cf ∧ 0 ≤ D0 ∧ 0 ≤ κe ∧ 0 ≤ KX ∧ 0<bF ∧
-      0 ≤ Bd ∧ 0 ≤ κg ∧ 0<τ₀ ∧ 0 ≤ Qg ∧ 0 ≤ KH ∧ 0<δb ∧ δb*driftCost ν 1^(2*(2*R0+4)) ≤ κ/432 ∧
+    ∃ τ ξ : ℝ,0<τ ∧ τ ≤ 1 ∧ 0<ξ ∧ ∃ Cn δb KH : ℝ,0 ≤ KH ∧ 0<δb ∧ δb*driftCost ν 1^(2*(2*R0+4)) ≤ κ/432 ∧
+    ∀ᶠ T in atTop,0 ≤ T ∧
+    ∃ K δ Cf D0 κe KX bF Bd κg τ₀ Qg : ℝ,0 ≤ K ∧ 0<δ ∧ 0 ≤ Cf ∧ 0 ≤ D0 ∧ 0 ≤ κe ∧ 0 ≤ KX ∧ 0<bF ∧
+      0 ≤ Bd ∧ 0 ≤ κg ∧ 0<τ₀ ∧ 0 ≤ Qg ∧
     ∀ {ι' : Type} [Fintype ι'] (Hh : ℝ) (a τi : ι' → ℝ) (z : ι' → ℤ × ℤ),
       (∀ (s : Bool) (k : SlabWave),‖dT ν T k s-∑ i,(a i:ℂ)*Complex.exp (Complex.I*(τi i*(waveSign s*om ν k)))*
         (fourier (z i).1 k.2.1*fourier (z i).2 k.2.2)‖ ≤ T^(-2:ℝ)) →
@@ -238,7 +240,24 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
     have a3 := (h2.const_mul (Real.sqrt 3)).eventually (ge_mem_nhds (by rw [mul_zero]; linarith : Real.sqrt 3*0<k1/2))
     filter_upwards [a1,a2,a3,eventually_ge_atTop 0] with T b1 b2 b3 b4
     exact ⟨b4,b1,b2,b3⟩
-  obtain ⟨T,hT0,hTD2,hTDr,hT2⟩ := hTt.exists
+  -- the margin
+  set ζ' := 12*(τ*ϑ) with hζ'd
+  set mP := (κ*τ-κ*τ/4)-2*b0*ζ' with hmPd
+  have hϑe : ϑ*(96*(bp+1))=κ := by rw [hϑd]; field_simp
+  have hmP : κ*τ/2 ≤ mP := by
+    have h1 : b0*ϑ ≤ (bp+1)*ϑ := mul_le_mul_of_nonneg_right (by linarith [hb0.2]) hϑ.le
+    have h2 : 2*b0*ζ'=24*τ*(b0*ϑ) := by rw [hζ'd]; ring
+    have h3 : 24*τ*((bp+1)*ϑ)=κ*τ/4 := by rw [← hϑe]; ring
+    have h4 : 24*τ*(b0*ϑ) ≤ 24*τ*((bp+1)*ϑ) := mul_le_mul_of_nonneg_left h1 (by linarith)
+    rw [hmPd]; linarith
+  have hmP0 : 0 ≤ mP := by have := mul_pos hκ hτ0; linarith
+  set ξf := mP/3 with hξfd
+  have hξf : κ*τ/6 ≤ ξf := by rw [hξfd]; linarith
+  have hκτ : 0<κ*τ := mul_pos hκ hτ0
+  refine ⟨τ,ξf/2,hτ0,hτ1',by linarith,Cn,δb,KH,hKH,hδb,hδb432,?_⟩
+  filter_upwards [hTt] with T hTT
+  obtain ⟨hT0,hTD2,hTDr,hT2⟩ := hTT
+  refine ⟨hT0,?_⟩
   -- the first line at `T`, `ζ`
   have hζr : 0<k1/12 := by linarith
   obtain ⟨Rr,Nr,Cr,C1,α0,hCr,hC1,hα0,hRW2⟩ := hRW hT0 hζr
@@ -291,22 +310,8 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
     (mul_nonneg hC2 (Real.exp_pos _).le)) hC3B) hCF) (mul_nonneg (by linarith)
       (mul_nonneg (add_nonneg (mul_nonneg hCr (Real.exp_pos _).le) hC1') hCF))
   have hD0 : 0 ≤ D0 := add_nonneg hD0a (mul_nonneg (mul_nonneg hCPt (Real.exp_pos _).le) hCF)
-  -- the margin
-  set ζ' := 12*(τ*ϑ) with hζ'd
-  set mP := (κ*τ-κ*τ/4)-2*b0*ζ' with hmPd
-  have hϑe : ϑ*(96*(bp+1))=κ := by rw [hϑd]; field_simp
-  have hmP : κ*τ/2 ≤ mP := by
-    have h1 : b0*ϑ ≤ (bp+1)*ϑ := mul_le_mul_of_nonneg_right (by linarith [hb0.2]) hϑ.le
-    have h2 : 2*b0*ζ'=24*τ*(b0*ϑ) := by rw [hζ'd]; ring
-    have h3 : 24*τ*((bp+1)*ϑ)=κ*τ/4 := by rw [← hϑe]; ring
-    have h4 : 24*τ*(b0*ϑ) ≤ 24*τ*((bp+1)*ϑ) := mul_le_mul_of_nonneg_left h1 (by linarith)
-    rw [hmPd]; linarith
-  have hmP0 : 0 ≤ mP := by have := mul_pos hκ hτ0; linarith
-  set ξf := mP/3 with hξfd
-  have hξf : κ*τ/6 ≤ ξf := by rw [hξfd]; linarith
-  have hκτ : 0<κ*τ := mul_pos hκ hτ0
-  refine ⟨τ,T,ξf/2,hτ0,hτ1',hT0,by linarith,Kt0,δ,CfT,D0,κe,τ*KR,min bF0 bT,Bd,κg,τ₀,Qg,Cn,δb,KH,hKt0,hδ,hCfT,hD0,hκe,
-    mul_nonneg hτ0.le hKR,lt_min hbF0 hbT,hBd0,hκg,hτ₀,hQg,hKH,hδb,hδb432,?_⟩
+  refine ⟨Kt0,δ,CfT,D0,κe,τ*KR,min bF0 bT,Bd,κg,τ₀,Qg,hKt0,hδ,hCfT,hD0,hκe,
+    mul_nonneg hτ0.le hKR,lt_min hbF0 hbT,hBd0,hκg,hτ₀,hQg,?_⟩
   intro ι' _ Hh a τi z happ fl1 fl2 hHh hτi
   -- the conditions along the sequence
   have hnR : Tendsto (fun k => (nS k:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp hn

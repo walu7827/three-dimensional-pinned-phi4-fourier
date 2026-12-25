@@ -529,6 +529,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - descent 用 $T'=n^{c}$ 的 `desc_rec_all_S`。其近段误差含 $\sqrt{T'C_d}$ 与 $T'Z_d/n$；由 `rec_slab_C_le`，$C_d=O(1/n)$（乘 $\log n$ 的多项式），所以近段误差对 $n$ 小。其远尾为 $T'^{-1/13}\sigma^j$，也对 $n$ 小。
     - 剩下 $b_0\langle Z,\int_T^{T'}\mathrm{retG}(S_s)Z\rangle$：先用 `retG_sub` 换到 $S_l$，代价为 $T'/n$ 乘 $\log n$ 的多项式；再用 `retG_tail_int` 计价，代价为 $24b_0j(\int_T^\infty\lVert K_{S_l}\rVert)N^S\le Cb_0(1+T)^{-1/13}jN^S$，常数与 $j$、$n$ 无关（`ker_decay_S`）。
     - 最后一项须由余量 $\xi jN^S$ 吸收，所以 `level_slab` 要改为：$\tau,\xi$ 以及 $C_n,\delta_b,K_H$ 先取定，之后对一切足够大的 $T$ 成立。原证明中 $T$ 本就由 `∀ᶠ T in atTop` 选出，且 $\xi$ 在 $T$ 之前取定。
+- **`level_slab` 改为对一切大的 $T$ 成立**（`M4DirLevelConc.lean`，已机器验证）。
+  - 结论改为：$\exists\,\tau,\xi$，$\exists\,C_n,\delta_b,K_H$，使得 `∀ᶠ T in atTop`，$\exists\,K,\delta,\dots$ 后续诸常数。$\xi$ 与边界常数不依赖 $T$。
+  - 用途：加权核尾 $Cb_0(1+T)^{-1/13}jN^S$ 的常数只依赖 $\tau,C_n,\delta_b,K_H$、根的局部常数与衰减常数，因此可以在这些取定之后再取 $T$，把它放进一半余量。
+- **返回窗口的加长**（`M4RiseTail.lean`，已机器验证）：`ret_window`、`rise_window`。
+  - `ret_window` 比较两个返回窗口：$b_0\langle Z,\int_0^{T'}G_{S_s}Z\rangle\le b_0\langle Z,\int_0^TG_{S_s}Z\rangle+12b_0j(\int_T^{T'}g_A)N^{S_s}+b_0(T'-T)(\text{换权误差})\lVert Z\rVert^2$。换权误差为 $O(1/n)$ 乘 $\log n$ 的多项式。
+  - `rise_window`：若 $2\theta\le\xi/2$，则 `level_slab` 对 $\int_0^T$ 的单层不等式，换成对 $\int_0^{T'}$ 的升次读数后，以 $\xi/2$ 为余量仍成立，余项增加 $2(E_t+\theta jE_w)$。这一形式正是 `slab_step` 的 `hpt` 所需。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
