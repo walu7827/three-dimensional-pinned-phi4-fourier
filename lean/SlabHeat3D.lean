@@ -875,6 +875,7 @@ import SlabHeat3D.M4Ret2Schur
 import SlabHeat3D.M4Ret2FaceS
 import SlabHeat3D.M4Ret2ConcS
 import SlabHeat3D.M4DirLevelRet
+import SlabHeat3D.M4DirLevelRetC
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

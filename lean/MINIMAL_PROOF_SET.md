@@ -334,6 +334,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 接 `level_hS_shift` 的 `hE`。$\zeta'$ 中各项的大小：
     - 与 $n$ 无关的有 $\zeta$、$D(1+T)^{-1/6}$、$\theta$、$\eta c_W$ 类与 $E\propto\tau|\delta_b|$；
     - $T\cdot n^{-1}$、$T\varepsilon$、$Te^{TK-cR_2}$ 类在 $n$ 大、$R_2$ 大时小。
+- **具体权的回返第二式作为符号平移**（`M4DirLevelRetC.lean`，已机器验证）：`ret2_concreteSym`。
+  - 即 `ret2_concreteS` 后接 `ret2_symbol`：误差 $\le\sum_hW_h(\zeta'I+C'E_{\max(R_3,R,R_2+1)})$，$\zeta'$、$C'$ 显式。
+  - 位置因子积的界 $P_\varphi=G'^3$ 来自 `phiW_ok`。新参数 $\theta>0$（近层交叉项的分配）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
