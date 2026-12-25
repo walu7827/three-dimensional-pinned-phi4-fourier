@@ -797,3 +797,4 @@ import SlabHeat3D.M6Stationary
 import SlabHeat3D.M6StatGraph
 import SlabHeat3D.M6ExitLaplace
 import SlabHeat3D.M6Readout
+import SlabHeat3D.M6Width259
