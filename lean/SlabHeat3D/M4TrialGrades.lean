@@ -12,7 +12,9 @@ quadratic part of `D_F`, the grade of level `i<m` collects `s_i+d_{i+1}` (`grade
 -/
 
 namespace SlabHeat3D
-open Finset
+open Finset MeasureTheory FiniteMin Matrix Tensor EulerSum
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 variable {n M : ℕ} [NeZero M]
 local notation "I" => Site n M
@@ -42,4 +44,44 @@ theorem levelRd_split {ε : ℝ} (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ
       ((n:ℝ)*ε)*(((2*(i+1)+2).factorial:ℝ)*∑ t,slotRaise A (h i) t*((Eg (i+1) (symC (Z i) (hZ i))).val t).re) := by
   unfold levelRd; ring
 
+/-- **One test grade, all parts**: the same-degree part of level `i` and the descent of level
+`i+1`, read at the grade of level `i`, are `b_0j!\,φ(𝒫Z-B_{\rm loc}Z)-b_0j!\,φ(𝒫Z_{P_*})` minus the
+selected-drift and two-leg readings, up to the errors of `grade_same` and `grade_desc`. -/
+theorem grade_full (U : Matrix I I ℝ) {T : ℝ} (hT : 0 ≤ T) {ν g ε r r' b0 : ℝ} (hεr : 0 ≤ ε*r)
+    (hb0 : b0=n*ε^2) {d : ℕ} {W1 A : Matrix I I ℝ}
+    {O : symmetricTensors J (d+1) →ₗ[ℂ] (Phase n M → ℂ)} {E Q}
+    (hD : DiagonalGradeEstimate U ν g ε r O E Q)
+    {O' : symmetricTensors J (d+2+1) →ₗ[ℂ] (Phase n M → ℂ)} {E' Q'}
+    (hD' : DiagonalGradeEstimate W1 ν g ε r' O' E' Q')
+    {h : SlotArray J (d+1)} (hh : SlotSymmetric h) (Dmm : Matrix J J ℝ)
+    (Pc : Ten J (d+1) →L[ℝ] Ten J (d+1)) (Z ZP : Ten J (d+1)) (hZ : SlotSymmetric Z.ofLp)
+    (hCZ : SlotSymmetric (cSum (j:=d+1) (energyDriftMatrix U)ᵀ Z).ofLp)
+    (hG : SlotSymmetric (Pc (Z-ZP)).ofLp) (hM : SlotSymmetric (cSum (j:=d+1) (-(Dmm*(energyDriftMatrix U)ᵀ)) Z).ofLp)
+    (hsel : ∀ p t,selectedDrift U U⁻¹ (symC _ hZ).val (slotPerm p t)=selectedDrift U U⁻¹ (symC _ hZ).val t)
+    (Zh : Ten J (d+3)) (hZh : SlotSymmetric Zh.ofLp) {eD : ℝ}
+    (hdesc : ‖((n:ℝ)*ε) • descL A d Zh+b0 • (∫ t in (0)..T,((6:ℝ) • (cSum (j:=d+1) (returnMatrix203 U t) :
+      Ten J (d+1) →L[ℝ] Ten J (d+1)))) Z‖ ≤ eD) :
+    let jf : ℝ := ((d+1).factorial:ℝ)
+    let K := symC _ hZ
+    let ys : symmetricTensors J (d+1) := ⟨selectedDrift U U⁻¹ K.val,hsel⟩
+    let ym := symC _ hM
+    let Tr := ∫ t in (0)..T,((6:ℝ) • (cSum (j:=d+1) (returnMatrix203 U t) : Ten J (d+1) →L[ℝ] Ten J (d+1)))
+    |(jf*((n:ℝ)*((∑ t,h t*((E (symC _ hCZ)).val t).re)-∑ t,h t*((E (Q K)).val t).re))+
+        jf*(b0*∑ t,h t*((E (symC _ hG)).val t).re))+
+      ((n:ℝ)*ε)*(((d+3).factorial:ℝ)*∑ t,slotRaise A h t*((E' (symC _ hZh)).val t).re)-
+      (b0*jf*testF E h (Pc Z-cSum (j:=d+1) (Bloc U T) Z)-b0*jf*testF E h (Pc ZP)-
+        3*(n:ℝ)*ε*(jf*∑ t,h t*((E ys).val t).re)-
+        3*ε*(((n:ℝ)*ε)*(((d+3).factorial:ℝ)*∑ t,slotRaise A h t*((allPairs W1⁻¹ (symC _ hZh).val) t).re)))| ≤
+      (jf*((n:ℝ)*(Real.sqrt (∑ t,h t^2)*((1+ε*r)*cLength ((Q K).val-harmonicAction U K.val-
+          ((3*ε:ℝ):ℂ) • ys.val-((ε^2:ℝ):ℂ) • ym.val))))+
+        |b0| *jf*(Real.sqrt (∑ t,h t^2)*(1+ε*r)*‖cSum (j:=d+1) (-(Dmm*(energyDriftMatrix U)ᵀ)-(6:ℝ) • kernel197 U 0 false) Z‖))+
+      (|(n:ℝ)*ε| *(((d+3).factorial:ℝ)*(Real.sqrt (∑ t,slotRaise A h t^2)*(ε^2*r'*cLength (symC _ hZh).val)))+
+        jf*(Real.sqrt (∑ t,h t^2)*eD)+|b0| *jf*(Real.sqrt (∑ t,h t^2)*(ε*r*‖Tr Z‖))) := by
+  intro jf K ys ym Tr
+  have hs := grade_same hεr hb0 hD h Dmm ((6:ℝ) • kernel197 U 0 false) Pc Z ZP hZ hCZ hG hM hsel
+  have hd := grade_desc (c:=(n:ℝ)*ε) (A:=A) hεr hD hD' hh Zh hZh Z Tr hdesc
+  exact grade_combine U hT (testF E h) Pc Z ZP (Xs:=_) (Xd:=_) (b0:=b0) (jf:=jf) hs (by
+    convert hd using 3)
+
+end
 end SlabHeat3D

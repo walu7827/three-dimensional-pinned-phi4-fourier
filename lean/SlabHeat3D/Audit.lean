@@ -152,3 +152,4 @@
 #print axioms SlabHeat3D.grade_loc_split
 #print axioms SlabHeat3D.grades_sum
 #print axioms SlabHeat3D.levelRd_split
+#print axioms SlabHeat3D.grade_full
