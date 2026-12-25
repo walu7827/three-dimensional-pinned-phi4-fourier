@@ -268,3 +268,4 @@
 #print axioms SlabHeat3D.level_hpay
 #print axioms SlabHeat3D.pow28_le
 #print axioms SlabHeat3D.hfric_eventually
+#print axioms SlabHeat3D.first_face_pay

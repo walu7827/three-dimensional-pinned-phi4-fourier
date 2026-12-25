@@ -1,6 +1,7 @@
 import SlabHeat3D.M4DirLevelAbs
 import SlabHeat3D.M4DirWtCmp
 import SlabHeat3D.M4DirLevelK
+import SlabHeat3D.M4DirFacePay
 
 /-!
 # M4, pr:dir-energy: the energy inequality on one level
@@ -109,5 +110,29 @@ theorem level_hpay {j : ℕ} {Ss Sn : Matrix J J ℝ} (hSs : Ss.PosSemidef) (hSn
       (7/4:ℝ)^(j-1)*(C*Real.exp (σ*R))*Cf*(j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h)+
       (7/4:ℝ)^(j-1)*(C2*Real.exp (σ*R')+C3)*Cf*(j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h) := by ring
   rw [e]; linarith
+
+/-- **The face terms of the first-line reading** (`ret_weight_ten`) in the form `D_H(jG+F)` of `hE1`:
+with the third bound `‖(D_{σ/2})_hZ‖^2\le C_f(G+F_h)`,
+`\sum_h(C⟨(E_R)_hZ,Z⟩+C'⟨(w_σ)_hZ,Z⟩)\le(Ce^{σR}+C')C_f(jG+\sum_hF_h)`. -/
+theorem first_face_pay {j : ℕ} {C C' σ Cf : ℝ} (hC : 0 ≤ C) (hC' : 0 ≤ C') (hσ : 0 ≤ σ) (R : ℕ)
+    (Z : Ten J j) (F : Fin j → ℝ)
+    (hD : ∀ h,‖legOp (depthFace (n:=n) (M:=M) (σ/2)) h Z‖^2 ≤
+      Cf*(∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+F h)) :
+    ∑ h,(C*inner ℝ (legOp (faceBand (n:=n) (M:=M) R) h Z) Z+C'*inner ℝ (legOp (wdiag (n:=n) (M:=M) (faceWt σ)) h Z) Z) ≤
+      (C*Real.exp (σ*R)+C')*Cf*(j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h) := by
+  have each : ∀ h,C*inner ℝ (legOp (faceBand (n:=n) (M:=M) R) h Z) Z+
+      C'*inner ℝ (legOp (wdiag (n:=n) (M:=M) (faceWt σ)) h Z) Z ≤
+      (C*Real.exp (σ*R)+C')*Cf*(∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+F h) := by
+    intro h
+    have b1 := band_le_depth (n:=n) (M:=M) R (κ:=σ/2) (by linarith) h Z
+    have e : Real.exp (2*(σ/2)*R)=Real.exp (σ*R) := by congr 1; ring
+    rw [e] at b1
+    rw [faceWt_eq_depth]
+    have k1 := mul_le_mul_of_nonneg_left b1 hC
+    have k2 := mul_le_mul_of_nonneg_left (hD h) (by positivity : 0 ≤ C*Real.exp (σ*R))
+    have k3 := mul_le_mul_of_nonneg_left (hD h) hC'
+    nlinarith
+  refine (sum_le_sum fun h _ => each h).trans (le_of_eq ?_)
+  rw [← mul_sum,sum_add_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
 
 end SlabHeat3D
