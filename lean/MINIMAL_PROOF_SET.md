@@ -545,7 +545,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `rec_slab_Zd`：$\lVert Z(u)-Z(r)\rVert\le(r-u)B'_{i,l}$，其中 $B'$ 是对 $\chi'$ 的粗界。理由是 $Z'$ 为以 $\chi'S$ 为源的递推（`rec_slab_deriv`）。
   - `rec_slab_Cd`：$\lVert\mathsf CZ\rVert\le F_{i,l}/\sqrt n$（`rec_slab_F`）。
   - 对应纸面 le:gr-coarse："the time derivative falling on $\chi$"。
-  - 用途：$C_d=O(n^{-1/2})$，所以窗口 $T'=n^{c}$（$c<1/3$）时，近段误差 $T'^{3/2}\sqrt{C_d}$ 与 $T'^2C_d$ 对 $n$ 小。
+  - 用途：$C_d=O(n^{-1/2})$，所以窗口 $T'=n^{c}$（$c<1/6$）时，近段误差 $T'^{3/2}\sqrt{C_d}\sim T'^{3/2}n^{-1/4}$ 与 $T'^2C_d\sim T'^2n^{-1/2}$ 对 $n$ 小。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
