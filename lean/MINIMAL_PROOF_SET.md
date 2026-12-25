@@ -367,6 +367,16 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `ret_weight_ten` 的权含 $E=\delta_bX_h$，其中 $X_h=(B^h)^TB^h$；$E$ 经 $\tau e_E(1+B_d^2)/2$ 进入 margin。
   - 本引理给出 $e_E=|\delta_b|c_B^{2h}$，$c_B=\mathrm{driftCost}(\nu,1)$。
   - 已核对 $B_d$ 来自 `dT_uniform`，只依赖 $\nu$。因此第一式的 margin 项随 $\delta_b$ 变小，不需要别的参数次序。
+- **板上一级的第二式**（`M4DirLevelRetSlab.lean`，已机器验证）：`ret2_slab`。
+  - 把 `ret2_small` 接到 `dir_transport_tenC` 的具体权上：$S_w=1+\tau(\mathrm{symA}-C_nH_b+\delta_bX)$，$X=(B^{2R+4})^TB^{2R+4}$，按对称化权 $S_s$ 读取。
+  - 输入：
+    - 权的代数 `level_weights_alg`：$S_0=S_s+\tau C_nH_b$，$S_{00}=\mathrm{sym}(1+\tau\,\mathrm{symA})$；
+    - 冻结比较 `S00_frozen`，取 $K'=K+|S|K_A$；
+    - 换权 `hDe_slab`，$S_0-S_{00}=\tau\delta_bX$，所需 $T\le n$ 由 $N\ge\lceil T\rceil$ 给出；
+    - 面形 `level_weights_face`，$|\tau C_nc_b|\le1$。
+  - 在 $\tau C_nK_H\le1$ 下，$\sigma_b=5/2+K_A+K'(1+e_0)$ 与 $K_c=1$ 都不依赖 $\delta_b$。参数次序为 $\vartheta\to\delta_b$（$|\delta_b|C_\delta\le\vartheta$）$\to\tau\to T,\dots,n$，结论为符号平移 $\le12\tau\vartheta$。
+  - 中间引理带假设 $e_0>0$（使 $\varepsilon_1>0$）。
+- **第一式常数的次序**（修改 `ret_one`、`ret_split`、`ret_weight_leg`、`ret_weight_ten`，只交换量词，结论更强）：$D$、$B_d$、$\sigma$、$K_1$、$B_s$、$G$、$K_A$ 在 $T$、$\zeta$ 之前取定。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
