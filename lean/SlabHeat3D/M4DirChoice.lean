@@ -1,4 +1,5 @@
 import SlabHeat3D.M4DirLevelW
+import SlabHeat3D.M4DirSnBd
 
 /-!
 # M4, pr:dir-energy: choosing the parameters of one level
@@ -53,6 +54,21 @@ theorem choose_n {a x : ℝ} (ha : 0 ≤ a) (hx : 0<x) : ∃ N : ℕ,∀ n ≥ N
   rw [div_le_iff₀ hnp]
   rw [div_lt_iff₀ hx] at hn'
   linarith
+
+open Finset Matrix EulerSum Tensor in
+/-- **The symbol coefficients are monotone**: `a\le a'`, `b\le b'` give
+`W_h(aI+bE_R)\le W_h(a'I+b'E_R)`. -/
+theorem wLeg_coef_mono {n M : ℕ} [NeZero M] {j : ℕ} {S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    (hS : S.PosSemidef) {a a' b b' : ℝ} (ha : a ≤ a') (hb : b ≤ b') (R : ℕ) (h : Fin j)
+    (Z : Ten (SlabCoord (Site n M)) j) :
+    wLeg S h (a • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)+b • faceBand (n:=n) (M:=M) R) Z ≤
+      wLeg S h (a' • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)+b' • faceBand (n:=n) (M:=M) R) Z := by
+  refine wLeg_mono_bil hS (fun y => ?_) h Z
+  rw [bil_add,bil_add,bil_smul,bil_smul,bil_smul,bil_smul,bil_one_eq]
+  have h1 : 0 ≤ ∑ x,y x^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have h2 : 0 ≤ bil (faceBand (n:=n) (M:=M) R) y y := by
+    rw [faceBand_bil]; exact sum_nonneg fun x _ => by split_ifs <;> positivity
+  nlinarith [mul_le_mul_of_nonneg_right ha h1,mul_le_mul_of_nonneg_right hb h2]
 
 end
 end SlabHeat3D

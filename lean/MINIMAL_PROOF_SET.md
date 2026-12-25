@@ -352,6 +352,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **一级参数的初等选取**（`M4DirChoice.lean`，已机器验证）：`choose_T`、`choose_R`、`choose_N`、`choose_n`。
   - $T$ 大使 $D(1+T)^{-1/6}\le x$；$R$ 大使 $Ae^{-cR}\le x$；截断 $N$ 大使 $A(12/(N+1))^{1/4}\le x$；$n$ 大使 $a/n\le x$。
   - 依纸面次序使用：$T$，再截断深度 $R$，截断 $N_r$，最后 $n$。
+- **符号系数的单调性**（`M4DirChoice.lean`，已机器验证）：`wLeg_coef_mono`，$a\le a'$、$b\le b'$ 推出 $W_h(aI+bE_R)\le W_h(a'I+b'E_R)$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
