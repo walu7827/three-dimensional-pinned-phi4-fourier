@@ -44,6 +44,10 @@
 
 ## 其余步骤
 
+**进度（2026-12-25）**：
+- 已验证：检验级四项合并 `grade_total`；末次插入的检验读数 `last_ins_test`；第一行的 slot 形式 `first_grade`，含 $E_2\approx1$ 与插入 $l\ge1$；顶层升次 `top_rise`，经 $d(h)$ 给界。
+- 余下：方向能量（pr:dir-energy 三式）、人工阻尼、$\int\lVert Z_m\rVert$ 的具体界，以及总装。
+
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
 - 人工阻尼 $-s_ij!\langle h,EZ_i\rangle$（纸面 dir-energy，"Summing the damping errors … uses $7/5<2$"）。
