@@ -192,3 +192,5 @@
 #print axioms SlabHeat3D.sel_E
 #print axioms SlabHeat3D.allPairs_ten
 #print axioms SlabHeat3D.sel_grade
+#print axioms SlabHeat3D.sel_sum_level
+#print axioms SlabHeat3D.slabSum_duh
