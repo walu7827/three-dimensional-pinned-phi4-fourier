@@ -1,5 +1,6 @@
 import SlabHeat3D.M4QRows
 import SlabHeat3D.Sep194Transfer
+import SlabHeat3D.Same220Read
 
 /-!
 # M4: quantitative two-leg transfer
@@ -43,6 +44,93 @@ theorem transfer_q (H : Mat) (e : MarkLayout k d) (K : X) {A B L P : R} {r : ℕ
   rw [box192_card] at loc
   exact (replace194 e eA eB hc hB u v K).trans (add_le_add_left loc _ |>.trans_eq' rfl |>.trans
     (by linarith))
+
+local notation "G" => Matrix J J ℝ
+
+/-- **Quantitative row approximation** of every pick of `A`: `r`-near physical rows, all norms
+`≤c`, error `≤δ` (the conclusion of `rows_q`). -/
+def RowQ (H : Mat) (A : G) (r : ℕ) (c δ : ℝ) : Prop :=
+  ∀ b,∃ L : R,near192 id site192 r L ∧ ‖L‖ ≤ c ∧ ‖pick194 A b‖ ≤ c ∧ ‖oldRow192 H L‖ ≤ c ∧
+    ‖pick194 A b-oldRow192 H L‖ ≤ δ
+
+/-- The explicit bound of `transfer_q`. -/
+def tq (r : ℕ) (c δ b l : ℝ) : ℝ := Real.sqrt (c^2*((2*r+1)^3*(2*(c^2*((2*r+1)^3*2)))))*b+(δ*c+c*δ)*l
+
+theorem transfer_rowq (H : Mat) (e : MarkLayout k d) (K : X) {A B : G} {r : ℕ} {c δ b : ℝ}
+    (ha : RowQ H A r c δ) (hb : RowQ H B r c δ) (bp : 0 ≤ b)
+    (read : ∀ (u v : Sh) (i j : Bool),cLength (read193 ![u,v] H 0 e ![i,j] K) ≤ b) (u v : Sh) (i j : Bool) :
+    cLength (test194 e (pick194 A i) (pick194 B j) u v K) ≤ tq r c δ b (cLength K) := by
+  obtain ⟨L,nl,hL,_,hc,eA⟩ := ha i
+  obtain ⟨P,np,hP,hB,_,eB⟩ := hb j
+  exact transfer_q H e K nl np hL hP hB hc bp eA eB read u v
+
+theorem tq_nonneg {r : ℕ} {c δ b l : ℝ} (bp : 0 ≤ b) (hc : 0 ≤ c) (hδ : 0 ≤ δ) (hl : 0 ≤ l) :
+    0 ≤ tq r c δ b l := by unfold tq; positivity
+
+/-- **Quantitative `reads_same220`** at one slab: the two-leg readings of `x` and of `x` after the
+drift on any leg are bounded by the explicit transfer bound (times `‖C^T‖` on a free leg). -/
+theorem reads_q (H : Mat) {A : G} {r : ℕ} {c δ b CL : ℝ} (ha : RowQ H A r c δ)
+    (hal : RowQ H (A*(energyDriftMatrix H)ᵀ) r c δ) (hL : ‖(energyDriftMatrix H)ᵀ‖ ≤ CL) (h1 : 1 ≤ CL)
+    (bp : 0 ≤ b) (hc : 0 ≤ c) (hδ : 0 ≤ δ) (x : X) (e : MarkLayout k d)
+    (read : ∀ (u v : Sh) (i j : Bool),cLength (read193 ![u,v] H 0 e ![i,j] x) ≤ b)
+    (h : Fin k) (u v : Sh) (i j : Bool) :
+    cLength (test194 e (pick194 A i) (pick194 A j) u v x) ≤ tq r c δ b (cLength x) ∧
+      cLength (test194 e (pick194 A i) (pick194 A j) u v (leg194 (energyDriftMatrix H)ᵀ h x)) ≤
+        CL*tq r c δ b (cLength x) := by
+  have y := transfer_rowq H e x ha ha bp read u v i j
+  have tn := tq_nonneg (r:=r) (c:=c) (δ:=δ) (l:=cLength x) bp hc hδ (coeff_nonneg _)
+  refine ⟨y,?_⟩
+  obtain ⟨q,rfl⟩ := e.surjective h
+  cases q with
+  | inl f =>
+    rcases (show f=0 ∨ f=1 by omega) with rfl | rfl
+    · rw [first194]
+      exact (transfer_rowq H e x hal ha bp read u v i j).trans (le_mul_of_one_le_left tn h1)
+    · rw [last194]
+      exact (transfer_rowq H e x ha hal bp read u v i j).trans (le_mul_of_one_le_left tn h1)
+  | inr f =>
+    exact (free194 _ _ _ _ _ _ _ _).trans (mul_le_mul hL y (coeff_nonneg _) (by linarith))
+
+section rows
+variable {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
+
+/-- The norm constant of `rowq_of_cut`. -/
+def rowC (ν cA δA δC : ℝ) : ℝ := (cA+δA)*(forwardCost ν 1+δC)*(1+1/ν)+cA
+
+include p a s in
+/-- **Cut matrices give `RowQ`.** -/
+theorem rowq_of_cut (A Ar Cr : G) {r : ℕ} (nA : near192 site192 site192 r Ar)
+    (nC : near192 site192 site192 r Cr) {cA δA δC : ℝ} (hA : ‖A‖ ≤ cA) (eA : ‖A-Ar‖ ≤ δA)
+    (eC : ‖shortChart U-Cr‖ ≤ δC) :
+    RowQ U A (r+r) (rowC ν cA δA δC) ((δA*forwardCost ν 1+(cA+δA)*δC)*(1+1/ν)) := by
+  intro b
+  obtain ⟨nl,el⟩ := rows_q p a s A Ar Cr nA nC hA eA eC b
+  have fp : 0 ≤ forwardCost ν 1 := zero_le_one.trans (forward_cost_one zero_le_one)
+  have hc0 : 0 ≤ cA := (norm_nonneg _).trans hA
+  have hd0 : 0 ≤ δA := (norm_nonneg _).trans eA
+  have he0 : 0 ≤ δC := (norm_nonneg _).trans eC
+  have hAr : ‖Ar‖ ≤ cA+δA := by
+    have := norm_sub_le A (A-Ar); rw [sub_sub_cancel] at this; linarith
+  have hCr : ‖Cr‖ ≤ forwardCost ν 1+δC := by
+    have := norm_sub_le (shortChart U) (shortChart U-Cr); rw [sub_sub_cancel] at this
+    linarith [chart_norm192 p a s]
+  have hL : ‖pick194 (Ar*Cr) b‖ ≤ (cA+δA)*(forwardCost ν 1+δC) :=
+    (pick_norm194 _ _).trans ((l2_opNorm_mul _ _).trans
+      (mul_le_mul hAr hCr (norm_nonneg _) (by positivity)))
+  have one : 1 ≤ 1+1/ν := by have : 0 ≤ 1/ν := by positivity
+                                linarith
+  have big : (cA+δA)*(forwardCost ν 1+δC) ≤ (cA+δA)*(forwardCost ν 1+δC)*(1+1/ν) :=
+    le_mul_of_one_le_right (by positivity) one
+  refine ⟨_,nl,?_,?_,?_,el⟩
+  · unfold rowC; linarith
+  · exact (pick_norm194 _ _).trans (hA.trans (by unfold rowC; have : 0 ≤ (cA+δA)*(forwardCost ν 1+δC)*(1+1/ν) := by positivity
+                                                                 linarith))
+  · refine ((l2_opNorm_mul _ _).trans (mul_le_mul hL (chart_inverse_norm192 p a s) (norm_nonneg _)
+      (by positivity))).trans ?_
+    unfold rowC; linarith
+
+end rows
 
 end
 end SlabHeat3D.EulerSum
