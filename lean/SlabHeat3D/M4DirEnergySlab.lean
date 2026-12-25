@@ -87,7 +87,7 @@ theorem dir_interval_slab (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype 
     {ra rb rc : ℝ} (hab : ra ≤ rb) (cS η : ℝ → ℝ) (hcS : Continuous cS) (hη : Continuous η)
     (hNc : ∀ i ∈ range (m+1),ContinuousOn (fun r => inner ℝ (prodOp (fun _ => Sw i (r1-r))
       (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (Set.Icc ra rb))
-    (hN0 : ∀ i ∈ range (m+1),∀ r,0 ≤ inner ℝ (prodOp (fun _ => Sw i (r1-r))
+    (hN0 : ∀ i ∈ range (m+1),∀ r ∈ Set.Ioo ra rb,0 ≤ inner ℝ (prodOp (fun _ => Sw i (r1-r))
       (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
     (hpt : ∀ r ∈ Set.Ioo ra rb,r ≠ rc →
       (∀ i,EDeriv (Sw i) (S' i r) (r1-r)) ∧ (∀ i,(Sw i (r1-r))ᵀ=Sw i (r1-r)) ∧

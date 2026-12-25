@@ -452,6 +452,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 前提：严格符号 $b(0)\ge\kappa$、$b(T_0)\le-\kappa$，$0<\kappa\le1$、$0<\tau\le1$（$\kappa\le1$ 可先把 $\kappa$ 换成 $\min(\kappa,1)$ 再调用 `level_slab`，$H$ 对更小的 $\kappa$ 仍成立）。
   - 结论：`level_slab` 的 $S_s$ 满足 $N^{S_s(0)}\ge(1+\kappa\tau/4)^j\lVert Z\rVert^2-\mathrm{err}$ 与 $N^{S_s(T_0)}\le(1-\kappa\tau/4)^j\lVert Z\rVert^2+\mathrm{err}$，其中 $\mathrm{err}=j3^j(c_1+|\tau C_n|K_H\sum_{l<L}c_D^{2l})(\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2)$。
   - 读法：$3^j$ 的损失只乘 $\lVert\mathsf C_jZ\rVert$ 项，由 gr-coarse-in 这些项是 $n^{-1/2}$ 乘粗因子。
+- `dir_interval`、`dir_interval_slab`、`slab_interval` 的非负性/半正定假设由"对所有 $r$"收窄为"$r$ 在区间内部"（纸面只在区间内用到；`level_slab` 只在 $t\in[0,T_0]$ 给出 $S_s$ 的界）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

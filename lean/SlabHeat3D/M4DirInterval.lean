@@ -18,7 +18,7 @@ namespace SlabHeat3D.FiniteMin
 /-- **One interval of the product energy.** -/
 theorem dir_interval {ι : Type*} (s : Finset ι) {j : ι → ℕ} (hj : ∀ i ∈ s,4 ≤ j i) {ξ ξ1 : ℝ}
     (hξ0 : 0 ≤ ξ) (hξ1 : ξ < 1) (hξ1' : 0 ≤ ξ1) {N : ι → ℝ → ℝ} {H' g : ℝ → ℝ} {a b c : ℝ} (hab : a ≤ b)
-    (hNc : ∀ i ∈ s,ContinuousOn (N i) (Icc a b)) (hN0 : ∀ i ∈ s,∀ r,0 ≤ N i r) (hg : Continuous g)
+    (hNc : ∀ i ∈ s,ContinuousOn (N i) (Icc a b)) (hN0 : ∀ i ∈ s,∀ r ∈ Ioo a b,0 ≤ N i r) (hg : Continuous g)
     (hd : ∀ r ∈ Ioo a b,r ≠ c → HasDerivAt (fun r => ∑ i ∈ s,N i r) (H' r) r ∧
       H' r+ξ1*∑ i ∈ s,(j i:ℝ)*N i r ≤ g r)
     {z1 z0 ε : ι → ℝ} (hz0 : ∀ i ∈ s,0 ≤ z0 i)
@@ -29,7 +29,7 @@ theorem dir_interval {ι : Type*} (s : Finset ι) {j : ι → ℕ} (hj : ∀ i �
     obtain ⟨d1,d2⟩ := hd r hr hrc
     refine ⟨d1,?_⟩
     have : 0 ≤ ξ1*∑ i ∈ s,(j i:ℝ)*N i r :=
-      mul_nonneg hξ1' (sum_nonneg fun i hi => mul_nonneg (Nat.cast_nonneg _) (hN0 i hi r))
+      mul_nonneg hξ1' (sum_nonneg fun i hi => mul_nonneg (Nat.cast_nonneg _) (hN0 i hi r hr))
     linarith) hg
   exact dir_energy_compare s hj hξ0 hξ1 hz0 h1 h0 (by linarith)
 
