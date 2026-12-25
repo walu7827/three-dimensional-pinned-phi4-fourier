@@ -230,3 +230,9 @@
 #print axioms SlabHeat3D.face_pay_c
 #print axioms SlabHeat3D.pair_sub_weight
 #print axioms SlabHeat3D.level_hS
+#print axioms SlabHeat3D.ed_posJ
+#print axioms SlabHeat3D.kc_deriv
+#print axioms SlabHeat3D.bil_abs_le_opn
+#print axioms SlabHeat3D.kc_bil_le
+#print axioms SlabHeat3D.phiW_tderiv
+#print axioms SlabHeat3D.phi3_tderiv
