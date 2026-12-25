@@ -114,3 +114,10 @@
 #print axioms SlabHeat3D.gram_near_pair
 #print axioms SlabHeat3D.descent0
 #print axioms SlabHeat3D.first_line0
+#print axioms SlabHeat3D.sym_of_adj
+#print axioms SlabHeat3D.rise_r2
+#print axioms SlabHeat3D.raise_desc
+#print axioms SlabHeat3D.read_desc
+#print axioms SlabHeat3D.rec0_alloc
+#print axioms SlabHeat3D.first_line_rec
+#print axioms SlabHeat3D.first_line_ins
