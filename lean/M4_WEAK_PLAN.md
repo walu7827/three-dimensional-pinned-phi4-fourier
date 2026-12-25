@@ -51,7 +51,11 @@
   - 端点比较已完成：`end_weight_lower`/`end_weight_upper`、`end_lower_eta`/`end_upper_eta`。误差 $\eta$ 由 $\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2$ 控制。
   - eq:dir-sum 已有机器形式 `slab_sum_deriv`。
   - 逐级合成已完成 `hP`（`level_hP`）、`hK`（`level_hK`），面项一般付费 `face_pay_c`。
-  - 余下：`hT`（`dir_transport_tenC` 代入）、`hF`（`ret_weight_ten` 加 gr-shift）、`hS`（`ret2_concrete` 加 `rise_weighted`）的具体代入，逐级不等式 → `dir_levels` → `dir_interval` → 迭代。
+  - 逐级吸收骨架：`level_absorb_full`（实数形）、`level_weights`（权事实）、`sn_bounds`、`N_lower_pow`。
+  - **对 $j$ 的一致性**（`WeakEstimate` 要求常数与 $k$ 无关，而 $j\le m_*(n)$ 随 $n$ 增长）：
+    - 进入边际 $\xi jN$ 的项必须与 $j$ 无关。为此把输运的 $\delta$ 项保留为 $s\sum_hW_h(1)$（`tensor_absorbW` 修改），并把第一行的符号误差 $T^{-2}$ 按腿读取（`grPper_DT_leg`、`pair_leg_cs`、`first_line_leg`）。
+    - 带 $C^j$ 的项只能乘 $n$-小量（$\kappa/n$、$\lVert\mathsf J_jZ\rVert$、$\varepsilon$、面项对摩擦 $n$），总装时用 $C^{m_*(n)}\ll n^{\delta}$。
+  - 余下：具体代入（`dir_transport_tenC`、`ret_weight_ten`+`gr_shift`、`ret2_concrete`+`rise_weighted`、`corr_leg`、`level_hP`），逐级不等式 → `dir_levels` → `dir_interval` → 迭代。
 
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
