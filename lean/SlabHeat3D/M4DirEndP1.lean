@@ -154,5 +154,41 @@ theorem end_weight_lower (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00 : 0 ≤ e
   have hKf' : 0 ≤ Kf*(1+1/δ) := by positivity
   nlinarith [mul_le_mul_of_nonneg_left ab hτ,mul_nonneg hτ hE0]
 
+/-- **The weight at remaining time `T_0`, one leg.** With `1+τb(T_0)\le1-κτ`:
+`y^TSy\le q|y|^2+y^TE_{\rm err}y`, `q=1-κτ+ζ+τK_0(1/n+ε+δ)`,
+`E_{\rm err}=CE_R+τK_f(1+1/δ)w_σ-τC_nH_b+τE`. -/
+theorem end_weight_upper (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he00 : 0 ≤ e0) (S : Finset ι)
+    {TE TO : ι → C(SlabWave,ℝ)} (hT : ∀ i,(∀ k,TE i (-k)=TE i k) ∧ ∀ k,TO i (-k)=-TO i k)
+    {T1 : ℝ} (T0 : ℝ) (hT0 : 0 ≤ T0) {c d : ι → ℝ × ℝ → ℝ} (hc : ∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i))
+    {b : ℝ → ℝ → SlabWave → ℝ}
+    (hbe : ∀ t x k,b t x k=∑ i ∈ S,(c i (t,x)*(Om ν k^2*TE i k)+d i (t,x)*(Om ν k*TO i k)))
+    (A : ℝ) (R0 : ℕ) {τ κ : ℝ} (hτ : 0 ≤ τ) (hbT : ∀ x,0 ≤ x → x ≤ 1 → ∀ k,τ*b T0 x k ≤ -(κ*τ))
+    {ζ : ℝ} (hζ : 0<ζ) :
+    ∃ σ K0 Kf : ℝ,0<σ ∧ 0 ≤ K0 ∧ 0 ≤ Kf ∧ ∃ R N : ℕ,∃ C : ℝ,0 ≤ C ∧
+    ∀ {δ : ℝ},0<δ → ∀ n ≥ N,∀ (M : ℕ) [NeZero M] (ε : ℝ) (hε : 0 ≤ ε) (hs : 3*ε<ν^4),ε ≤ e0 → 2*(R0+1)<n+1 →
+    ∀ {fE fO : ι → ℤ → Face M → ℝ},(∀ i,PtSum A R0 (fE i) ∧ PtSum A R0 (fO i)) →
+    (∀ i,∀ k : SlabGrid n M,perHat (wrapP (fE i)) k=TE i (gwv k)) →
+    (∀ i,∀ k : SlabGrid n M,perHat (wrapP (fO i)) k=-Complex.I*TO i (gwv k)) →
+    ∀ (Cn : ℝ) (Hb E : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ),
+    ∀ y : SlabCoord (Site n M) → ℝ,
+      bil ((1/2:ℝ) • ((1+τ • (symA (hartreeEnergyRoot n M p zero_le_one hε hs) ν S c d fE fO T0-Cn • Hb+E))+
+        (1+τ • (symA (hartreeEnergyRoot n M p zero_le_one hε hs) ν S c d fE fO T0-Cn • Hb+E))ᵀ)) y y ≤
+      (1-κ*τ+ζ+τ*(K0*(1/n+ε+δ)))*bil (1 : Matrix _ _ ℝ) y y+
+        bil (C • faceBand R+(τ*(Kf*(1+1/δ))) • wdiag (faceWt σ)+(-(τ*Cn)) • Hb+τ • E) y y := by
+  obtain ⟨σ,K0,Kf,hσ,hK0,hKf,rd⟩ := symA_read p he0 he00 S T0 hc A R0 (fun i => ⇑(TE i)) (fun i => ⇑(TO i))
+  obtain ⟨R,N,C,hC,hP⟩ := end_P1_leg S hT T0 hc hbe τ κ (-1) hζ
+  refine ⟨σ,K0,Kf,hσ,hK0,hKf,R,N,C,hC,fun {δ} hδ n hn M _ ε hε hs heε hR fE fO hf hfE hfO Cn Hb E y => ?_⟩
+  have hT0' : T0 ∈ Set.Icc 0 T0 := ⟨hT0,le_rfl⟩
+  have r1 := rd hδ n M ε hε hs heε hR hf hfE hfO T0 hT0' y
+  have p1 := hP T0 hT0' (fun x hx hx1 k => by have := hbT x hx hx1 k; linarith) n hn M ‹_› y
+  have w1 : wsum (fun _ => (1:ℝ)) y=∑ x,y x^2 := by simp [wsum,Fintype.sum_sum_type]
+  rw [w1,wsum_bil] at r1
+  rw [bil_symm_part]
+  simp only [bil_add,bil_sub,bil_smul,bil_one_sq]
+  have ab := (abs_le.mp r1).2
+  have hn0 : (0:ℝ) ≤ 1/n := by positivity
+  have hK : 0 ≤ K0*(1/n+ε+δ) := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left ab hτ]
+
 end
 end SlabHeat3D
