@@ -76,3 +76,5 @@
 #print axioms SlabHeat3D.riseK_le
 #print axioms SlabHeat3D.rise_cost_exp
 #print axioms SlabHeat3D.insert_cost_exp
+#print axioms SlabHeat3D.riseQ_le
+#print axioms SlabHeat3D.rise_cost_quant
