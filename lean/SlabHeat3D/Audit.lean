@@ -67,3 +67,4 @@
 #print axioms SlabHeat3D.EulerSum.negl_cut_err
 #print axioms SlabHeat3D.EulerSum.rowAllC_le
 #print axioms SlabHeat3D.EulerSum.rowAllD_le
+#print axioms SlabHeat3D.EulerSum.negl_diag
