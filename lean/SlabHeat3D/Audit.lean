@@ -87,3 +87,5 @@
 #print axioms SlabHeat3D.gr_fourier_sizes
 #print axioms SlabHeat3D.negl_oldB
 #print axioms SlabHeat3D.coarse_mixed
+#print axioms SlabHeat3D.insB_le
+#print axioms SlabHeat3D.negl_insSum

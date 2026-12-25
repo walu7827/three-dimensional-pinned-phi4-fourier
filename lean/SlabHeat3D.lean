@@ -806,6 +806,7 @@ import SlabHeat3D.M4RecConcrete
 import SlabHeat3D.M4TwoACoarse
 import SlabHeat3D.M4FourierSizes
 import SlabHeat3D.M4DescNegl
+import SlabHeat3D.M4InsNegl
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
