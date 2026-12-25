@@ -781,6 +781,7 @@ import SlabHeat3D.M4QRows
 import SlabHeat3D.M4QTransfer
 import SlabHeat3D.M4QMulti
 import SlabHeat3D.M4QDiag
+import SlabHeat3D.M4DuhSplit
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
