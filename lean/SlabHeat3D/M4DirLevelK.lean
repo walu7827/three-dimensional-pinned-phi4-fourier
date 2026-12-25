@@ -52,5 +52,47 @@ theorem level_hK {j : ℕ} {Sn Ss B K K' Cm P : Matrix (SlabCoord (Site n M)) (S
   have k3' := mul_le_mul_of_nonneg_left s3 hn'
   linarith
 
+/-- **The face terms paid by the friction, for a weight `0\le S\le c`** (`face_pay` has `c=\frac32`):
+with le:dir-face (third bound) `‖(D_{σ/2})_hZ‖^2\le C_f(\sum_l‖Γ_lZ‖^2+F_h)`,
+`\sum_h(C_1W_h(E_R)+C_2W_h(w_σ))\le c^{j-1}(C_1e^{σR}+C_2)C_f(j\sum_l‖Γ_lZ‖^2+\sum_hF_h)`. -/
+theorem face_pay_c {j : ℕ} {S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} (hS : S.PosSemidef) {c : ℝ}
+    (hc : 0 ≤ c) (hSc : (c • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-S).PosSemidef)
+    {C1 C2 σ Cf : ℝ} (hC1 : 0 ≤ C1) (hC2 : 0 ≤ C2) (hσ : 0 ≤ σ) (R : ℕ)
+    (Z : Ten (SlabCoord (Site n M)) j) (F : Fin j → ℝ)
+    (hD : ∀ h,‖legOp (depthFace (n:=n) (M:=M) (σ/2)) h Z‖^2 ≤
+      Cf*(∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+F h)) :
+    ∑ h,(C1*wLeg S h (faceBand R) Z+C2*wLeg S h (wdiag (faceWt σ)) Z) ≤
+      c^(j-1)*(C1*Real.exp (σ*R)+C2)*Cf*(j*∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2+∑ h,F h) := by
+  set G := ∑ l,‖legOp (faceGamma (n:=n) (M:=M)) l Z‖^2
+  have rd : ∀ (X : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ),X.PosSemidef → ∀ h,
+      wLeg S h X Z ≤ c^(j-1)*inner ℝ (legOp X h Z) Z := by
+    intro X hX h
+    have e : wLeg S h X Z=inner ℝ (prodOp (Function.update (fun _ => S) h X) Z) Z := by
+      unfold wLeg; rw [prodOp_update_eq (fun _ => S) h X]; rfl
+    rw [e]
+    exact chain_err_psd (fun _ => hS) (fun _ => hSc) hX h Z
+  have e2 : Real.exp (2*(σ/2)*R)=Real.exp (σ*R) := by congr 1; ring
+  have hp : 0 ≤ c^(j-1) := pow_nonneg hc _
+  have hE0 : 0 ≤ Real.exp (σ*R) := (Real.exp_pos _).le
+  have per : ∀ h,C1*wLeg S h (faceBand R) Z+C2*wLeg S h (wdiag (faceWt σ)) Z ≤
+      c^(j-1)*(C1*Real.exp (σ*R)+C2)*(Cf*(G+F h)) := by
+    intro h
+    have a1 := rd _ (faceBand_psd R) h
+    have a2 := rd _ (wdiag_psd σ) h
+    have b1 := band_le_depth (n:=n) (M:=M) R (κ:=σ/2) (by linarith) h Z
+    rw [e2] at b1
+    rw [faceWt_eq_depth] at a2
+    have hd := hD h
+    have k1 : wLeg S h (faceBand R) Z ≤ c^(j-1)*(Real.exp (σ*R)*(Cf*(G+F h))) :=
+      a1.trans (mul_le_mul_of_nonneg_left (b1.trans (mul_le_mul_of_nonneg_left hd hE0)) hp)
+    have k2 : wLeg S h (wdiag (faceWt σ)) Z ≤ c^(j-1)*(Cf*(G+F h)) :=
+      a2.trans (mul_le_mul_of_nonneg_left hd hp)
+    have := mul_le_mul_of_nonneg_left k1 hC1
+    have := mul_le_mul_of_nonneg_left k2 hC2
+    nlinarith
+  refine (sum_le_sum fun h _ => per h).trans (le_of_eq ?_)
+  rw [← mul_sum,← mul_sum,sum_add_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  ring
+
 end
 end SlabHeat3D

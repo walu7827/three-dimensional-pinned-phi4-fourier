@@ -227,3 +227,4 @@
 #print axioms SlabHeat3D.slab_sum_deriv
 #print axioms SlabHeat3D.level_hP
 #print axioms SlabHeat3D.level_hK
+#print axioms SlabHeat3D.face_pay_c
