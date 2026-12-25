@@ -15,3 +15,5 @@
 #print axioms SlabHeat3D.root_trunc
 #print axioms SlabHeat3D.trunc_coord
 #print axioms SlabHeat3D.drift_trunc
+#print axioms SlabHeat3D.rows_q
+#print axioms SlabHeat3D.chart_trunc
