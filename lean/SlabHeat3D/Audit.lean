@@ -166,3 +166,5 @@
 #print axioms SlabHeat3D.chart_off
 #print axioms SlabHeat3D.two_new_read
 #print axioms SlabHeat3D.offNorm_hadamard
+#print axioms SlabHeat3D.slab_two_new
+#print axioms SlabHeat3D.drift_off
