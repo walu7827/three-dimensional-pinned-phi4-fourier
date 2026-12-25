@@ -105,3 +105,8 @@
 #print axioms SlabHeat3D.EulerSum.physO2_inSector
 #print axioms SlabHeat3D.EulerSum.dn_sector
 #print axioms SlabHeat3D.EulerSum.dF_paper
+#print axioms SlabHeat3D.exp_inter
+#print axioms SlabHeat3D.toF_exp
+#print axioms SlabHeat3D.pair_level0
+#print axioms SlabHeat3D.ibp_tail
+#print axioms SlabHeat3D.level0_dn
