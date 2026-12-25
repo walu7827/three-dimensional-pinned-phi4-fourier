@@ -228,3 +228,5 @@
 #print axioms SlabHeat3D.level_hP
 #print axioms SlabHeat3D.level_hK
 #print axioms SlabHeat3D.face_pay_c
+#print axioms SlabHeat3D.pair_sub_weight
+#print axioms SlabHeat3D.level_hS

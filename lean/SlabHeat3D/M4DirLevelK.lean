@@ -94,5 +94,34 @@ theorem face_pay_c {j : ℕ} {S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site
   rw [← mul_sum,← mul_sum,sum_add_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
   ring
 
+/-- **Changing the weight in a pairing**: `|⟨\mathcal S_1Y,X⟩-⟨\mathcal S_2Y,X⟩|\le j‖S_1-S_2‖c^{j-1}‖Y‖‖X‖`. -/
+theorem pair_sub_weight {j : ℕ} {S1 S2 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} {c : ℝ} (hc : 0 ≤ c)
+    (h1 : ‖S1‖ ≤ c) (h2 : ‖S2‖ ≤ c) (Y X : Ten (SlabCoord (Site n M)) j) :
+    |inner ℝ (prodOp (fun _ => S1) Y) X-inner ℝ (prodOp (fun _ => S2) Y) X| ≤ j*‖S1-S2‖*c^(j-1)*‖Y‖*‖X‖ := by
+  rw [← inner_sub_left]
+  refine (abs_real_inner_le_norm _ _).trans ?_
+  have := prodOp_sub_norm (fun _ => S1) (fun _ => S2) hc (fun _ => h1) (fun _ => h2) Y
+  rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at this
+  have := mul_le_mul_of_nonneg_right this (norm_nonneg X)
+  calc _ ≤ _ := this
+    _ = _ := by ring
+
+/-- **`hS` of `dir_level_combine`**: the rise work with the corrected weight `S_n` is the rise work with
+`S_s` (`pair_sub_weight`), which `rise_weighted` bounds by `b_0⟨x,Gx⟩+E_r`; the reading of `⟨Gx,x⟩` by
+`ret2_concrete` (with `Y_h`) is `\sum_h(W_h(6\sum_rq_r)+W_h(6C_m))` (`ret2_readW`). -/
+theorem level_hS {j : ℕ} {Ss : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    (x : Ten (SlabCoord (Site n M)) j) (G : Ten (SlabCoord (Site n M)) j →L[ℝ] Ten (SlabCoord (Site n M)) j)
+    (Y : Fin j → Ten (SlabCoord (Site n M)) j) (hY : ∀ h W,wLeg Ss h W x=inner ℝ (Y h) (legOp W h (Y h)))
+    {κ : Type} [Fintype κ] (q : κ → Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)
+    (Cm : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)
+    {Rn Rs b0 Er E' Esw : ℝ} (hb0 : 0 ≤ b0) (hsw : |Rn-Rs| ≤ Esw) (h1 : Rs ≤ b0*inner ℝ x (G x)+Er)
+    (h2 : |inner ℝ (G x) x-6*∑ h,(∑ r,inner ℝ (legOp (q r) h (Y h)) (Y h)+inner ℝ (Y h) (legOp Cm h (Y h)))| ≤ E') :
+    Rn ≤ b0*∑ h,(wLeg Ss h ((6:ℝ) • ∑ r,q r) x+wLeg Ss h ((6:ℝ) • Cm) x)+(b0*E'+Er+Esw) := by
+  rw [ret2_readW x Y hY q Cm,sum_add_distrib] at h2
+  have := second_line_hS G x hb0 h1 h2
+  have := (abs_le.mp hsw).2
+  rw [sum_add_distrib]
+  linarith
+
 end
 end SlabHeat3D
