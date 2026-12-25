@@ -40,6 +40,8 @@
 - (d) 时间窗积分与 $n\varepsilon$ 系数：得 $b_0U_*\,n^{-1/2}(2R+1)^{O(1)}$粗因子。
 - (e) 三种情形合并为 $|n\varepsilon\langle h,\mathsf PW\rangle|$ 的界。
 
+**机器验证进度（2026-12-25）**：(a)–(e) 已完成。逐点三种情形：`rise_two_new`、`rise_one_old`、`rise_two_old`，合并为 `rise_any_pair`。对读对、漂移腿、$\sigma$ 求和得 `rise_selected`，窗口积分得 `window_selected`。远段与插入窗经零时读数（`sel_read`、`sel_far_ins`）。升次层 `sel_level`、求和层 `sel_sum_level`（`slabSum_duh`）。$E$ 修正 `sel_E`，检验级的选定漂移项 `sel_grade`。余下只是代入各 `TwoRd` 常数、范数界与 `slab_gr_weak` 的 $d(h)$ 界（总装时做）。
+
 ## 其余步骤
 
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
