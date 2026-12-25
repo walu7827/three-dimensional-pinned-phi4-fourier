@@ -1,0 +1,57 @@
+import SlabHeat3D.M4DirLevelAbs
+import SlabHeat3D.M4DirWtCmp
+
+/-!
+# M4, pr:dir-energy: the energy inequality on one level
+
+directional.tex, proof of pr:dir-energy: "Differentiate with eq:dir-sum. Lemma dir-transport [...],
+Lemma dir-return [...], Lemma dir-strict [...]; the face terms are paid by the friction. Hence
+`\mathcal H'+ξ_1\sum_ij_iN_i\le Cχ^2+η_*`."
+
+`level_energy` composes the six one-level inputs of `dir_level_combine` (transport `hT`, first line
+`hF`, second line `hS`, correction `hK`, weight change `hX`, strict symbol `hP`) with the real-number
+absorption `level_absorb_full`, using the weight facts of `level_weights`. The margin `ξ` is uniform in
+the degree `j` when `hsmall` holds; the terms carrying `(7/4)^j` sit in `ew=e(7/4)^{j-1}` (`e=κ/n`)
+and in the remainders.
+-/
+
+namespace SlabHeat3D
+open Finset Matrix Tensor
+open scoped Matrix.Norms.L2Operator
+
+variable {n M : ℕ} [NeZero M]
+local notation "J" => SlabCoord (Site n M)
+
+/-- **The energy inequality on one level.** -/
+theorem level_energy {j : ℕ} {Sn Ss Sn' B X1 Q Λ Kt Cm : Matrix J J ℝ} (Z Pz : Ten J j)
+    (hSnT : Snᵀ=Sn) (hSs : Ss.PosSemidef) (hSs2 : ((3/2:ℝ) • (1 : Matrix J J ℝ)-Ss).PosSemidef)
+    (hSn : Sn.PosSemidef) (hSn4 : (Sn-(1/4:ℝ) • (1 : Matrix J J ℝ)).PosSemidef)
+    (hSn7 : ((7/4:ℝ) • (1 : Matrix J J ℝ)-Sn).PosSemidef)
+    (h1 : ‖Ss‖ ≤ 7/4) (h2 : ‖Sn‖ ≤ 7/4) {e : ℝ} (he : ‖Sn-Ss‖ ≤ e)
+    {nn s b0 Rise Et E1 E2 EK EX EKr E1r G F WG Bs Bn Bw : ℝ}
+    {m C C2 C3 Dn A1 A2 A3 c Dface DH k1 ξ : ℝ}
+    (hT : nn*(inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z))-
+      ∑ h,wLeg Sn h Sn' Z ≤ ∑ h,wLeg Sn h (X1+Kt) Z-(Dn-A1)*WG+Et)
+    (hEt : Et ≤ A2*F+A3*∑ h,wLeg Sn h 1 Z) (hGW : (1/4:ℝ)^(j-1)*G ≤ WG)
+    (hF : |inner ℝ (prodOp (fun _ => Sn) Z) Pz+∑ h,wLeg Ss h Λ Z| ≤ E1)
+    (hE1 : E1 ≤ k1*j*inner ℝ (prodOp (fun _ => Ss) Z) Z+DH*(j*G+F)+E1r)
+    (hS : Rise ≤ b0*∑ h,(wLeg Ss h Q Z+wLeg Ss h Cm Z)+E2)
+    (hK : ∑ h,wLeg Sn h Kt Z+2*b0*∑ h,wLeg Ss h Cm Z ≤ EK)
+    (hEK : EK ≤ c*∑ h,wLeg Sn h 1 Z+C2*Bn+C3*Bw+EKr)
+    (hX : ∑ h,wLeg Sn h X1 Z ≤ ∑ h,wLeg Ss h X1 Z+EX)
+    (hP : ∑ h,wLeg Ss h (X1+(2*b0) • (Q-Λ)) Z ≤ -m*∑ h,wLeg Ss h 1 Z+C*Bs)
+    (hs : 0 ≤ s) (hm : 0 ≤ m) (hc : 0 ≤ c) (hG : 0 ≤ G) (hb0 : 0 ≤ b0) (hk1 : 0 ≤ k1) (hA3 : 0 ≤ A3)
+    (he0 : 0 ≤ e)
+    (hpay : C*Bs+C2*Bn+C3*Bw ≤ Dface*(j*G+F)) (hDn : 0 ≤ Dn-A1)
+    (hfric : j*(Dface+2*b0*DH) ≤ (Dn-A1)*(1/4:ℝ)^(j-1))
+    (hsmall : m*(2/3)*j*(j*(e*(7/4:ℝ)^(j-1))*4^j)+A3*(4*j)+c*(4*j)+
+      2*b0*k1*j*(1+j*(e*(7/4:ℝ)^(j-1))*4^j) ≤ (m*(2/3)-ξ)*j) :
+    -∑ h,wLeg Sn h Sn' Z+2*inner ℝ (prodOp (fun _ => Sn) Z) (nn • cSum B Z-s • Z)+
+        2*b0*inner ℝ (prodOp (fun _ => Sn) Z) Pz+2*Rise ≤
+      -ξ*j*inner ℝ (prodOp (fun _ => Sn) Z) Z+(A2+Dface+2*b0*DH)*F+2*b0*E1r+2*E2+EKr+EX := by
+  obtain ⟨w1,w2,w3,w4,w5,w6⟩ := level_weights hSs hSs2 hSn hSn4 hSn7 h1 h2 he Z
+  have hcomb := dir_level_combine (n:=nn) (s:=s) (Fr:=(Dn-A1)*WG) hSnT Z Pz hb0 hT hF hS hK hX hP
+  exact level_absorb_full hcomb hs w6 hm hc hG hb0 hk1 rfl rfl hEt hEK hE1 hpay hGW hDn hfric w1 w2 w3 w4 w5
+    hsmall (by positivity) hA3
+
+end SlabHeat3D

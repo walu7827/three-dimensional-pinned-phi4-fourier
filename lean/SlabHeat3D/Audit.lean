@@ -256,3 +256,4 @@
 #print axioms SlabHeat3D.quantSymC_norm
 #print axioms SlabHeat3D.symRD_norm
 #print axioms SlabHeat3D.level_hX
+#print axioms SlabHeat3D.level_energy

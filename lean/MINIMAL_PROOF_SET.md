@@ -245,6 +245,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `quantSymC_norm`：由 `quantSymC_bil_le` 与对称性 `quantSymC_tr`（经 `sym_norm_le`）得量子化符号的算子范数界。
   - `symRD_norm`：$\lVert\mathrm{RD}(t)\rVert\le K_R$，对板与 $t\in[0,T_0]$ 一致（`symRD_quant` 加分片光滑系数的界）。
   - `level_hX`：$\sum_hW^{S_n}_h(X)\le\sum_hW^{S_s}_h(X)+j\cdot j(7/4)^{j-1}eK\lVert Z\rVert^2$。取 $X=\tau\,\mathrm{RD}$、$e=\kappa/n$，误差由 $n$ 承担。
+- **一级上的能量不等式**（`M4DirLevelEnergy.lean`，已机器验证）：`level_energy` 把 `dir_level_combine` 的六个一级输入与实数吸收 `level_absorb_full` 接在一起，权的事实取自 `level_weights`。
+  - 六个输入：输运 `hT`、第一行 `hF`、第二行 `hS`、修正 `hK`、换权 `hX`、严格符号 `hP`。
+  - 结论：$-\sum_hW_h(S_n')+2\langle S_nZ,nBZ-sZ\rangle+2b_0\langle S_nZ,\mathcal PZ\rangle+2\,\mathrm{Rise}\le-\xi jN+(A_2+D_{\rm face}+2b_0D_H)F+2b_0E_{1r}+2E_2+E_{Kr}+E_X$。
+  - 边际 $\xi$ 只经 `hsmall` 依赖 $j$；带 $(7/4)^j$ 的量都在 $e(7/4)^{j-1}$（$e=\kappa/n$）与余项中。
+  - 六个输入分别由 `dir_transport_tenC`、`hF_leg`（配 `ret_weight_ten`、`gr_shift_leg`）、`level_hS`、`level_hK`（配 `corr_tensor`）、`level_hX`（配 `symRD_norm`）、`level_hP` 提供。
+  - 尚未做：在具体板上一次性代入，以及面项 $F$ 由 le:dir-face 第一行（`dir_face_first`、`face_first_sq`）付费。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
