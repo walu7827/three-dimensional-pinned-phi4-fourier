@@ -323,6 +323,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 于是 $T$ 只乘 $\lVert S_{00}-\sum\varphi_rP_r\rVert\le\tau K(1/n+\varepsilon)$（`S0_frozen` 取 $\delta_b=0$），后者对 $n$ 小。参数次序 $h_b\to\delta_b\to\tau\to\delta\to T,\zeta\to R\to n$ 不再循环。
   - 代价 $39m_0(a^2\sigma_1)^2$ 与 $\tau|\delta_b|$ 成正比：$\delta_b$ 小时它小于 $\tau$ 乘任意给定常数，这正是 pr:dir-energy 的 margin 所允许的。
   - 偏差条目"冻结权比较的代价含 $T$"据此关闭。
+- **回返第二式误差的符号形**（`M4DirLevelRet.lean`，已机器验证）：`ret2_term_leS`、`ret2_sum`。
+  - `ret2_concreteS` 的逐腿误差为 $y(T(A+B)y+K_3T(e_1y+c_2N)+Ey)+\dots$。近层交叉项按 `near_cross_le` 拆开后，它至多为 $c\,y^2+B\,b$。
+  - 对腿求和，$y_h^2=W_h(1)$，$b_h=W_h(E_R)$，得 $\sum_hW_h(6c\,I+6B\,E_R)$。这正是 `level_hS_shift` 放入符号 $Q'$ 的形状。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
