@@ -369,3 +369,6 @@
 #print axioms SlabHeat3D.flow_read_eq
 #print axioms SlabHeat3D.flowE_cloc
 #print axioms SlabHeat3D.flow_hloc
+#print axioms SlabHeat3D.physL1_of_loc
+#print axioms SlabHeat3D.kerG_cont
+#print axioms SlabHeat3D.ker_decay_S

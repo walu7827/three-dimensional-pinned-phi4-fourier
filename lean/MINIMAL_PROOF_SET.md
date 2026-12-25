@@ -500,6 +500,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **传播行读数的局部性**（`M4FlowLoc.lean`，已机器验证）：`flowE`、`mflow_eq_mulVec`、`flow_read_eq`、`flowE_cloc`、`flow_hloc`。
   - 即 `desc_rec_all_S`、`src_work_S` 的假设 `hloc`：$|a_l\cdot e^{tD}r_{q,i}|\le C_le^{t\kappa}e^{-\mu\,\mathrm{dist}(l,i)}$，常数对板一致。
   - 证明：值为 $(\Psi E_t\Phi'^T)_{l,(q,i)}$。其中 $E_t=e^{tD}$ 由 `exp_entry_le` 局部，常数为 $e^{t\kappa}$；$\Psi$ 与 $\Phi'=\mathrm{diag}(U^{-1},1)$ 由 `roots_loc` 局部。
+- **局部权的核可积衰减**（`M4KerDecay.lean`，已机器验证）：`physL1_of_loc`、`kerG`、`kerG_cont`、`kerG_le`、`ker_decay_S`。
+  - 这是 `desc_rec_all_S` 的假设 `hg0`、`hC0`。
+  - 由 `hSloc` 得 $\mathrm{physL1}(S^Ta_{i'})\le2C_s(2(1+1/\mu_s))^3$。再由 `newKer_S_bound` 得 $\lVert K(SU(t))\rVert\le g_0(t)=L\,c_{\rm mix}(1+|t|)^{-14/13}a^4\sigma^2$，$g_0$ 连续、可积，且 $g_0\le Lc_{\rm mix}a^4\sigma^2$。
+  - 对应纸面 le:dir-return："the integrable maximal entry $C\varrho(t)$ persists"。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
