@@ -404,3 +404,4 @@
 #print axioms SlabHeat3D.mTest_le
 #print axioms SlabHeat3D.scTest_le
 #print axioms SlabHeat3D.coarse_scTest
+#print axioms SlabHeat3D.energy_iterate

@@ -629,6 +629,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 已证：
     - $h_*\le\lceil\log(k^8+1)/\log(7/5)\rceil+1$，从而 $m+4\le m_*$（`mTest_le`），即纸面的"$m=k+O(\log k)$"；检验的所有层、其 rise 及 $j\pm2$ 都落在 $d_*=2(m_*+1)$ 之内。
     - $0\le s_i\le(2m+4)e^{3(k^8+1)}$（`scTest_le`，即"$\log s_m\le Ck^8$"），且该界 coarse（`coarse_scTest`）。
+- **区间能量步在整段板上的迭代**（`M4EnergyIterate.lean`，已机器验证）：`energy_iterate`。
+  - 对应 pr:dir-energy 与 technical.tex "The final time value"。
+  - 输入：
+    - 各固定区间上 $E(r_1)\le qE(r_1-T_0)+C\int_{r_1-T_0}^{r_1}\chi^2+\eta$（$r_1\in[T_0,B]$）；
+    - 首区间零初值：$E(0)=0$，且当 $r_1\in[0,T_0)$、$r_1\ne T_1$ 时 $E(r_1)\le qE(0)+C\int_0^{r_1}\chi^2+\eta$；
+    - 强迫在 $R-T_0$ 之后为零。
+  - 结论：一致界 $\sup_{[0,B]}E\le(CXT_0+\eta)/(1-q)$；当 $R<r-MT_0$ 时衰减 $E(r)\le q^M(\cdots)+\eta/(1-q)$。
+  - 首区间权重切换点 $T_1$ 由 $E$ 在 $[0,T_0]$ 上的连续性补上。这就是此前记下的"$r_1=T_1$ 的连续性点"。
+  - 由 `dir_energy_uniform`、`dir_energy_tail` 组装。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
