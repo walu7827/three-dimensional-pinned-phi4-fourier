@@ -12515,3 +12515,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.prodOp_update_smul_one
 #print axioms SlabHeat3D.wLeg_one_N
 #print axioms SlabHeat3D.sum_wLeg_one_N
+#print axioms SlabHeat3D.crossing_bath_global
+#print axioms SlabHeat3D.field_laplace_ae
