@@ -846,6 +846,7 @@ import SlabHeat3D.M4SelRiseAll
 import SlabHeat3D.M4SelRiseSum
 import SlabHeat3D.M4SelWindow
 import SlabHeat3D.M4SelRead
+import SlabHeat3D.M4SelLevel
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
