@@ -297,6 +297,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 若第二行误差满足 $E'\le\sum_hW_h(\zeta'I+C'E_R)+E'_r$，则 `level_hS` 的界对符号 $Q'=Q+\zeta'I+C'E_R$ 成立，余项为 $b_0E'_r+E_r+E_{sw}$。
   - 相应地 `level_hP` 的严格符号：边际降 $2b_0\zeta'$，面带系数增 $2b_0C'$（面带统一到 $E_{\max(R,R_P)}$）。
   - 这对应纸面 le:dir-return 的 $|\mathcal R_i|\le\zeta jN^S_i+\eta_*$ 与 pr:dir-energy 的"$\zeta$ much smaller than $\xi_0$"。
+- **第二行误差的逐腿整理**（`M4DirLevelSlab.lean` 续，已机器验证）：`near_layers_band`、`near_cross_le`、`ret2_term_le`。
+  - 近面层在面带内：$\sum_{l\in\mathrm{near}(R)}\lVert(\mathsf L_l)_hY\rVert^2\le\langle(E_{R+1})_hY,Y\rangle$。
+  - 近层交叉项：$c\,y\sum\lVert(\mathsf L_l)_hY\rVert\le\theta y^2+\frac{c^2(2R+2)}{4\theta}\langle(E_{R+1})_hY,Y\rangle$。
+  - 于是 `ret2_concrete` 每条腿的误差（按其括号结构抽象）$\le\zeta'y^2+C'b$，其中 $y=\lVert Y_h\rVert$，$b$ 为统一面带。这是 `level_hS_shift` 所需的形状，没有剩余的 $n$-小项。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

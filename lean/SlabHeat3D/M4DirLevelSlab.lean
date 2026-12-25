@@ -88,5 +88,76 @@ theorem level_hPP_shift {j : ℕ} {Ss RD Q Λ : Matrix J J ℝ} (hSs : Ss.PosSem
   have := mul_le_mul_of_nonneg_left b2 hC
   nlinarith
 
+/-- **The near layers lie in the face band**: `\sum_{l\in\mathrm{near}(R)}‖(\mathsf L_l)_hY‖^2\le⟨(E_{R+1})_hY,Y⟩`. -/
+theorem near_layers_band {j : ℕ} (R : ℕ) (h : Fin j) (Y : Ten J j) :
+    ∑ l ∈ nearSet (n:=n) R,‖legOp (layerP (n:=n) (M:=M) l) h Y‖^2 ≤
+      inner ℝ (legOp (faceBand (n:=n) (M:=M) (R+1)) h Y) Y := by
+  unfold layerP faceBand
+  rw [inner_diag_leg]
+  simp only [norm_legOp_diag_sq]
+  rw [Finset.sum_comm]
+  refine sum_le_sum fun a _ => ?_
+  rw [← Finset.sum_mul]
+  refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+  by_cases hb : faceDepth (jSite (a h))<R+1
+  · rw [if_pos hb]
+    calc ∑ l ∈ nearSet (n:=n) R,(if (jSite (a h)).1=l then (1:ℝ) else 0)^2
+        ≤ ∑ l : Fin (n+1),(if (jSite (a h)).1=l then (1:ℝ) else 0)^2 :=
+          sum_le_sum_of_subset_of_nonneg (subset_univ _) fun _ _ _ => sq_nonneg _
+      _ = 1 := by simp
+  · rw [if_neg hb]
+    refine le_of_eq (sum_eq_zero fun l hl => ?_)
+    have hl' : min l.val (n-l.val) ≤ R := (mem_filter.1 hl).2
+    have : (jSite (a h)).1 ≠ l := by
+      intro e; apply hb; unfold faceDepth; rw [e]; omega
+    simp [this]
+
+/-- **A near-layer cross term is paid by the margin and the band**: for `θ>0`,
+`c\,y\sum_{\mathrm{near}(R)}‖(\mathsf L_l)_hY‖\le θy^2+\frac{c^2(2R+2)}{4θ}⟨(E_{R+1})_hY,Y⟩`. -/
+theorem near_cross_le {j : ℕ} (R : ℕ) (h : Fin j) (Y : Ten J j) {c y θ : ℝ}
+    (hθ : 0<θ) :
+    c*y*∑ l ∈ nearSet (n:=n) R,‖legOp (layerP (n:=n) (M:=M) l) h Y‖ ≤
+      θ*y^2+c^2*(2*R+2)/(4*θ)*inner ℝ (legOp (faceBand (n:=n) (M:=M) (R+1)) h Y) Y := by
+  set N := ∑ l ∈ nearSet (n:=n) R,‖legOp (layerP (n:=n) (M:=M) l) h Y‖
+  have hN0 : 0 ≤ N := sum_nonneg fun _ _ => norm_nonneg _
+  have cs : N^2 ≤ (nearSet (n:=n) R).card*∑ l ∈ nearSet (n:=n) R,‖legOp (layerP (n:=n) (M:=M) l) h Y‖^2 :=
+    sq_sum_le_card_mul_sum_sq
+  have hc' : ((nearSet (n:=n) R).card:ℝ) ≤ 2*R+2 := by exact_mod_cast nearSet_card (n:=n) R
+  have hb := near_layers_band (M:=M) R h Y
+  have hs0 : 0 ≤ ∑ l ∈ nearSet (n:=n) R,‖legOp (layerP (n:=n) (M:=M) l) h Y‖^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have hN2 : N^2 ≤ (2*R+2)*inner ℝ (legOp (faceBand (n:=n) (M:=M) (R+1)) h Y) Y :=
+    cs.trans (mul_le_mul hc' hb hs0 (by positivity))
+  -- cyN ≤ θy² + c²N²/(4θ)
+  have amgm : c*y*N ≤ θ*y^2+c^2*N^2/(4*θ) := by
+    have : 0 ≤ (2*θ*y-c*N)^2 := sq_nonneg _
+    have e : θ*y^2+c^2*N^2/(4*θ)=(4*θ^2*y^2+c^2*N^2)/(4*θ) := by field_simp
+    rw [e,le_div_iff₀ (by positivity)]; nlinarith
+  have : c^2*N^2/(4*θ) ≤ c^2*(2*R+2)/(4*θ)*inner ℝ (legOp (faceBand (n:=n) (M:=M) (R+1)) h Y) Y := by
+    rw [div_mul_eq_mul_div,mul_assoc]
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hN2 (sq_nonneg c)) (by positivity)
+  linarith
+
+/-- **One leg of the second-line error of `ret2_concrete`** as `ζ'y^2+C'b`: all its terms are
+`(\text{coefficient})\,y^2` with `y=‖Y_h‖`, band forms `b_3,b_R,b_N\le b`, the posJ readings
+`p_r\le Py`, and the near-layer cross term paid by `near_cross_le`. -/
+theorem ret2_term_le {κ : Type*} [Fintype κ] {y T A B K3 e1 c2 N A2 A3 b3 ρ ζ C bR D θ Kb bN b P : ℝ}
+    (p : κ → ℝ) (hy : 0 ≤ y) (hT : 0 ≤ T) (hA3 : 0 ≤ A3) (hC : 0 ≤ C) (hKb : 0 ≤ Kb) (hρ : 0 ≤ ρ)
+    (hp : ∀ r,p r ≤ P*y) (hb3 : b3 ≤ b) (hbR : bR ≤ b) (hbN : bN ≤ b)
+    (hN : K3*T*c2*y*N ≤ θ*y^2+Kb*bN) :
+    y*(T*(A+B)*y+K3*(T*(e1*y+c2*N)))+(T*A2*y^2+T*A3*b3)+∑ r,(1/2)*(T*ρ)*(p r*y)+(ζ*y^2+C*bR)+
+        D*(1+T)^(-(1:ℝ)/6)*y^2 ≤
+      (T*(A+B)+K3*T*e1+T*A2+Fintype.card κ*((1/2)*(T*ρ)*P)+ζ+D*(1+T)^(-(1:ℝ)/6)+θ)*y^2+(T*A3+C+Kb)*b := by
+  have hs : ∑ r,(1/2)*(T*ρ)*(p r*y) ≤ Fintype.card κ*((1/2)*(T*ρ)*P)*y^2 := by
+    have : ∀ r,(1/2)*(T*ρ)*(p r*y) ≤ (1/2)*(T*ρ)*P*y^2 := fun r => by
+      have := mul_le_mul_of_nonneg_right (hp r) hy
+      have h0 : 0 ≤ (1/2)*(T*ρ) := by positivity
+      nlinarith [mul_le_mul_of_nonneg_left this h0]
+    calc ∑ r,(1/2)*(T*ρ)*(p r*y) ≤ ∑ _r : κ,(1/2)*(T*ρ)*P*y^2 := sum_le_sum fun r _ => this r
+      _ = _ := by rw [sum_const,card_univ,nsmul_eq_mul]; ring
+  have k1 := mul_le_mul_of_nonneg_left hb3 (mul_nonneg hT hA3)
+  have k2 := mul_le_mul_of_nonneg_left hbR hC
+  have k3 := mul_le_mul_of_nonneg_left hbN hKb
+  nlinarith
+
 end
 end SlabHeat3D

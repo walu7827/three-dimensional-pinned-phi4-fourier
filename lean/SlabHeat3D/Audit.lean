@@ -276,3 +276,6 @@
 #print axioms SlabHeat3D.wLeg_face_unify
 #print axioms SlabHeat3D.level_hS_shift
 #print axioms SlabHeat3D.level_hPP_shift
+#print axioms SlabHeat3D.near_layers_band
+#print axioms SlabHeat3D.near_cross_le
+#print axioms SlabHeat3D.ret2_term_le
