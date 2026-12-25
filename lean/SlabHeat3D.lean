@@ -805,3 +805,11 @@ import SlabHeat3D.M6StatGraph
 import SlabHeat3D.M6ExitLaplace
 import SlabHeat3D.M6Readout
 import SlabHeat3D.M6Width259
+import SlabHeat3D.M7Gap
+import SlabHeat3D.M7OddResolvent
+import SlabHeat3D.M7Cell
+import SlabHeat3D.M7Parity
+import SlabHeat3D.M7Zero
+import SlabHeat3D.M7Face
+import SlabHeat3D.M7Thick
+import SlabHeat3D.M7Assembly

@@ -14,13 +14,13 @@ M7 的结论（论文 sec:kin 与 th:main、R27 (251)–(259)、(261)–(262)）
 | 步 | 内容 | 原式 | 状态 |
 |---|---|---|---|
 | S1 | $A$ 有界、半正定、与法向反演对易；$\ker A=\mathrm{span}\{1,\Omega^{-1}\}$；$A\ge c(I-\Pi)$ | (251)–(253)，pr:gap | 已验证（M3）：[collision_null_eq](SlabHeat3D/NullSpan.lean)、[collision_gap](SlabHeat3D/NullSpan.lean)、[bare_collision_isPositive](SlabHeat3D/CollisionPositive.lean)、[real_collision_pull](SlabHeat3D/M6CollisionReal.lean) |
-| S2 | 提升到 $L^2(dXdk)$：法向奇的 $f$ 满足 $\delta\lVert f\rVert^2\le\langle f,\mathfrak Af\rangle$（核全偶，奇函数在每个位置都与核正交） | (253)、(254) 前一句 | 待证 |
-| S3 | $B_0=A_-^{-1}$：$C_\alpha=\mathfrak A+\alpha+P_+$（$P_+$ 为偶部投影）对 $\alpha\ge0$ 一致强制；对奇 $b$，$C_\alpha^{-1}b=(\mathfrak A+\alpha)^{-1}b$（$\alpha>0$），$\mathfrak AC_0^{-1}b=b$ 且 $C_0^{-1}b$ 奇；$\alpha\mapsto C_\alpha^{-1}$ 在 $[0,\infty)$ 范数连续 | (256) 中 $B_\alpha$，$\alpha\ge0$ | 待证 |
-| S4 | 单位置算子：$\mathfrak A(c\otimes g)=c\otimes(ag)$；$K=\langle v,A_-^{-1}v\rangle_{L^2(dk)}\in(0,\infty)$ | (254) | 待证 |
-| S5 | 图空间态的导数项为奇：$E$ 偶 $\Rightarrow vD$ 奇；零宽泛函 $\mathcal D_0$ 与 $G_\ell(0)=\inf\mathcal D_0$；对 $\alpha>0$，$\mathcal D_\alpha$ 可用 $C_\alpha^{-1}$ 改写 | (256)，$\alpha=0$ | 待证 |
-| S6 | 连续性：$G_\ell(0)\le G_\ell(\alpha)+C\alpha$ 且 $\limsup G_\ell(\alpha)\le G_\ell(0)$；合 M6 得 $G^{\rm kin}_\ell(\alpha)\to G_\ell(0)$、$\mathcal G=G_\ell(0)$ | (259) 第二式，R27 §3 末 | 待证 |
-| S7 | 面权界 $v^2\le Cw$（(255)），$B_*=\int(v\psi)^2/w<\infty$；上界 $\mathcal D_0(1/2-x/\ell)=K/\ell$；下界 $K^2\le(\ell K+2B_*)\mathcal D_0(E)$；正性 | (255)、(261) | 待证 |
-| S8 | $\ell G_\ell(0)\to K$ | (262) | 待证 |
+| S2 | 提升到 $L^2(dXdk)$：法向奇的 $f$ 满足 $\delta\lVert f\rVert^2\le\langle f,\mathfrak Af\rangle$（核全偶，奇函数在每个位置都与核正交） | (253)、(254) 前一句 | 已验证：[real_odd_gap](SlabHeat3D/M7Gap.lean) |
+| S3 | $B_0=A_-^{-1}$：$C_\alpha=\mathfrak A+\alpha+P_+$（$P_+$ 为偶部投影）对 $\alpha\ge0$ 一致强制；对奇 $b$，$C_\alpha^{-1}b=(\mathfrak A+\alpha)^{-1}b$（$\alpha>0$），$\mathfrak AC_0^{-1}b=b$ 且 $C_0^{-1}b$ 奇；$\alpha\mapsto C_\alpha^{-1}$ 在 $[0,\infty)$ 范数连续 | (256) 中 $B_\alpha$，$\alpha\ge0$ | 已验证：[zero_shift_isUnit](SlabHeat3D/M7OddResolvent.lean)、[odd_resolvent_eq](SlabHeat3D/M7OddResolvent.lean)、[odd_resolvent_inverts](SlabHeat3D/M7OddResolvent.lean)、[odd_resolvent_close](SlabHeat3D/M7OddResolvent.lean) |
+| S4 | 单位置算子：$\mathfrak A(c\otimes g)=c\otimes(ag)$；$K=\langle v,A_-^{-1}v\rangle_{L^2(dk)}\in(0,\infty)$ | (254) | 已验证：[real_collision_lift](SlabHeat3D/M7Cell.lean)、[odd_moment_unique](SlabHeat3D/M7Cell.lean)、[odd_conductivity_pos](SlabHeat3D/M7Cell.lean) |
+| S5 | 图空间态的导数项为奇：$E$ 偶 $\Rightarrow vD$ 奇；零宽泛函 $\mathcal D_0$ 与 $G_\ell(0)=\inf\mathcal D_0$；对 $\alpha>0$，$\mathcal D_\alpha$ 可用 $C_\alpha^{-1}$ 改写 | (256)，$\alpha=0$ | 已验证：[GraphState.vgrad_odd](SlabHeat3D/M7Parity.lean)、[zeroForm/zeroWidth](SlabHeat3D/M7Zero.lean)、[zero_form_inverse](SlabHeat3D/M7Zero.lean) |
+| S6 | 连续性：$G_\ell(0)\le G_\ell(\alpha)+C\alpha$ 且 $\limsup G_\ell(\alpha)\le G_\ell(0)$；合 M6 得 $G^{\rm kin}_\ell(\alpha)\to G_\ell(0)$、$\mathcal G=G_\ell(0)$ | (259) 第二式，R27 §3 末 | 已验证：[zero_width_le_primal](SlabHeat3D/M7Zero.lean)、[slab_width_continuous](SlabHeat3D/M7Zero.lean)、[m7_kinetic_zero_width](SlabHeat3D/M7Assembly.lean)、[m7_intercept_eq](SlabHeat3D/M7Assembly.lean) |
+| S7 | 面权界 $v^2\le Cw$（(255)），$B_*=\int(v\psi)^2/w<\infty$；上界 $\mathcal D_0(1/2-x/\ell)=K/\ell$；下界 $K^2\le(\ell K+2B_*)\mathcal D_0(E)$；正性 | (255)、(261) | 已验证：[velocity_sq_le_weight](SlabHeat3D/M7Face.lean)、[face_dual](SlabHeat3D/M7Face.lean)、[linear_zero_form](SlabHeat3D/M7Thick.lean)、[zero_form_lower](SlabHeat3D/M7Thick.lean)、[m7_r27_261](SlabHeat3D/M7Thick.lean)、[zero_width_pos](SlabHeat3D/M7Thick.lean) |
+| S8 | $\ell G_\ell(0)\to K$ | (262) | 已验证：[m7_r27_262](SlabHeat3D/M7Thick.lean) |
 | S9 | 唯一性：$\lVert f\rVert^2\le C(\lVert vf\rVert^2+\langle f,\mathfrak Af\rangle)$，$\alpha\in[0,1]$ 上闭图空间的一致强制，唯一极小元 | (256) 的适定性，(253) 第二式 | 待证 |
 
 每完成一步即在本表改状态并推送到 `main`。
