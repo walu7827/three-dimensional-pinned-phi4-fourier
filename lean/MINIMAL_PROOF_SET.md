@@ -345,6 +345,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - $S_w=1+\tau(A-C_nH_b+\delta_bX)$，$H_b$、$X$ 对称。取 $S_s=\tfrac12(S_w+S_w^T)$（能量权）、$S_0=S_s+\tau C_nH_b$、$S_{00}=\tfrac12((1+\tau A)+(1+\tau A)^T)$。
   - 则 $S_0-S_{00}=\tau\delta_bX$（接 `hDe_boundary`），$S_s-S_0=-\tau C_nH_b=\sum_l(-\tau C_nc_l)\mathrm{faceHM}_l$（接 `ret2_concreteS` 的面形假设）。
 - **$U^2$ 的列和**（`M4DirLevelW.lean`，已机器验证）：`root_sq_col`，$\sum_l|(U^2)_{lu}|\le\nu^2+3e_0/\nu^2+12$（$\varepsilon\le e_0$），给出 `hDe_boundary` 的 $\kappa_K$。
+- **板上的换权假设**（`M4DirLevelW.lean`，已机器验证）：`hDe_slab`。
+  - `hDe_boundary` 用 `slab_position_decay_q` 取 $B=1$，加上 `root_sq_col`。
+  - 对 $T\le n$，$\mathrm{line}_{U^{-1}}(cX_hU(t))$ 的元素 $\le|c|(\kappa_K+3)^{2h}C_{\rm mix}(e^{2c_0})(1+t)^{-14/13}$，常数与 $T$ 无关。
+  - 所以 $\delta_b$ 可在 $T$ 之前取：取 $B=1$ 只要求 $n\ge T$，这在最后取 $n$ 大时成立。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

@@ -1,5 +1,6 @@
 import SlabHeat3D.M4DirLevelRetC
 import SlabHeat3D.M4Ret2FrzSym
+import SlabHeat3D.QuantPeak
 
 /-!
 # M4, pr:dir-energy: the three weights of one level
@@ -61,6 +62,24 @@ theorem root_sq_col {n M : ℕ} [NeZero M] {ν ε e0 : ℝ} (hν : 0<ν) (hε : 
   have : 3*ε*v u ≤ 3*e0*(1/ν^2) :=
     mul_le_mul (by linarith) (hvb u).2 (le_of_lt (hvb u).1) (by linarith)
   linarith
+
+/-- **The weight-change hypothesis on the slab** (`hDe_boundary` with `slab_position_decay_q` at `B=1`,
+`root_sq_col`): for `T\le n` the entries of `\mathrm{line}_{U^{-1}}(cX_hU(t))` are at most
+`|c|(κ_K+3)^{2h}C_{\rm mix}(e^{2c_0})(1+t)^{-14/13}`, a constant independent of `T`. -/
+theorem hDe_slab {ν A e0 : ℝ} (hν : 0<ν) (hA : 0 ≤ A) :
+    ∃ E : ℝ,0<E ∧ ∃ Cd : ℝ,0<Cd ∧ ∀ (n M : ℕ) [NeZero M],(n:ℝ) ≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ε) (hs : 3*ε<ν^4),ε ≤ E → ε ≤ e0 → ∀ {T : ℝ},T ≤ n →
+    ∀ (c : ℝ) (h : ℕ) {S0 S00 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ},
+    S0-S00=c • ((((energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ)^h)ᵀ*
+      ((energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ)^h) →
+    ∀ t,0 ≤ t → t ≤ T → ∀ x y,|lineM (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ((S0-S00)*
+        oneLegMat (hartreeEnergyRoot n M hν zero_le_one hε hs) t) x y| ≤
+      (|c| * (((ν^2+3*e0*(1/ν^2)+12)+3)^(2*h)*mixedCost44 ν Cd))*markDecay t := by
+  obtain ⟨E,c0,hE,hE4,hc0,hd⟩ := slab_position_decay_q hν hA
+  refine ⟨E,hE,Real.exp (c0*(1+1)),Real.exp_pos _,fun n M _ hnA ε hε hs hεE he T hTn c h S0 S00 hS => ?_⟩
+  refine hDe_boundary hν hε hs (Real.exp_pos _) (T:=T) (fun u hu => ?_) (by have : 0 ≤ e0 := hε.trans he; positivity)
+    (root_sq_col hν hε hs he) c h hS
+  exact hd 1 zero_le_one n M hnA ε hε hεE hs u hu.1 (by rw [one_mul]; exact hu.2.trans hTn)
 
 end
 end SlabHeat3D
