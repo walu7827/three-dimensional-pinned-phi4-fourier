@@ -511,6 +511,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
      - 输入功由 `src_slab_S` 给出。
   2. η 可略：上述各误差及 `level_slab` 余项都写成 $n^{-c}\cdot\mathrm{poly}(\log n)$ 的形式，乘 $C^{j}$（$j\le2m_*+4$）后仍趋零。对应纸面"$\eta_*$ may be multiplied by $C^{d_*}$"。
   3. 首段 $r_1<T_0$ 取零初值（纸面 $r_0'=\max(0,r_1-T_0)$），再用 `dir_energy_uniform`/`dir_energy_tail` 迭代。随后做罚项（`penalty_levels`）、试探 $Z_{\rm pol}$、`weakAt_of_test`，得 `WeakEstimate`。
+- **偏差（2026-12-25 核对 η 可略时发现）：加权核尾不能按 descent 误差的范数计价。**
+  - 现状：`desc_rec_all_S` 的 `newErrS` 含尾项 $3(\int_T^{nr}6j\sigma^{j-1}g_0)Z_s$。在 `slab_step` 中，它以 $e\cdot\lVert Z_i\rVert$ 进入，于是得到 $\sigma^jT^{-1/13}\lVert Z_i\rVert^2$，其中 $\sigma=7/4$。
+  - 问题：余量只有 $\xi jN^S_i\ge\xi j2^{-j}\lVert Z_i\rVert^2$，两者之比是 $(2\sigma)^j$。这一项只对 $T$ 小，不对 $n$ 小，所以不能乘 $C^j$。原计划在此不成立。
+  - 纸面做法（le:dir-return 证明）："the weighted kernel from $T_*$ to $n$ costs $CT_*^{-1/20}\lVert Y_h\rVert^2$, without a factor $C^j$"，其中 $Y_h=S_{\ne h}^{1/2}Z_i$，即在 $Y_h$ 上按二次型计价。
+  - 修正方案：
+    - 尾部保留为带历史的配对 $b_0\int_T^{nr}\langle G_S(t)Z_i(r-t/n),Z_i(r)\rangle dt$。对 PSD 的权，它至多 $b_0\sum_h\int_Tg(t)\lVert Y_h(r)\rVert\lVert Y'_h(r-t/n)\rVert dt$。
+    - 当 $t\le\delta n$ 时，两时刻的权可比，因子为 $(1+L\delta)^j$；当 $t>\delta n$ 时，代价为 $(\delta n)^{-1/13}C^j$，对 $n$ 小。
+    - 对 $r$ 积分后，尾部被区间上积分的余量 $\xi_1\int\sum_ijN_i$ 吸收（`dir_interval` 目前丢弃了这一余量），只剩长为 $\delta$ 的边界段。
+    - 因此要改两处：`dir_interval`/`slab_step` 的 $g$ 允许含 $-\xi_1\sum jN$ 与历史尾项；还需要 descent 恒等式的带历史形式，在尾部之前停止取范数。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
