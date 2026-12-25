@@ -377,6 +377,8 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 在 $\tau C_nK_H\le1$ 下，$\sigma_b=5/2+K_A+K'(1+e_0)$ 与 $K_c=1$ 都不依赖 $\delta_b$。参数次序为 $\vartheta\to\delta_b$（$|\delta_b|C_\delta\le\vartheta$）$\to\tau\to T,\dots,n$，结论为符号平移 $\le12\tau\vartheta$。
   - 中间引理带假设 $e_0>0$（使 $\varepsilon_1>0$）。
 - **第一式常数的次序**（修改 `ret_one`、`ret_split`、`ret_weight_leg`、`ret_weight_ten`，只交换量词，结论更强）：$D$、$B_d$、$\sigma$、$K_1$、$B_s$、$G$、$K_A$ 在 $T$、$\zeta$ 之前取定。
+- **第二式作 `level_full` 的 `hS`**（`M4DirLevelHS.lean`，已机器验证）：`level_hS_ret`。
+  - `level_hS` 与 `level_hS_shift` 合成：读取误差本身是符号 $\sum_hW_h(\zeta'I+C'E_R)$（`ret2_slab` 的输出），移入回返符号 $Q'=Q+\zeta'I+C'E_R$，由严格符号吸收（`level_hPP_shift`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
