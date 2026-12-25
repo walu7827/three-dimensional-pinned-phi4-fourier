@@ -385,3 +385,6 @@
 #print axioms SlabHeat3D.newErrS_eq
 #print axioms SlabHeat3D.coarse_wpow
 #print axioms SlabHeat3D.negl_newErrS
+#print axioms SlabHeat3D.coarse_wS
+#print axioms SlabHeat3D.negl_oldBS
+#print axioms SlabHeat3D.negl_insSumS

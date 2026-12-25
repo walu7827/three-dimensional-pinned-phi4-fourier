@@ -552,6 +552,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `negl_newErrS`：由已有的 `negl_newErr` 得出。其输入取截断 $T'=U_*=n^{1/10000}$（`negl_cut_inputs`、`negl_cut_tail`），$C_d$ 取 `rec_slab_Cd`。
   - 对应纸面 le:dir-return："All additive errors of Lemma le:gr-identities therefore cost at most an extra $C^j$"。
   - 前一条中的窗口 $T'$ 就取这个 $U_*$。无权版 `desc_rec` 的可略性（`negl_newErr`、`negl_oldB`、`negl_insSum`）原已验证，加权版对 `wS` 因子只差一个 coarse 乘子。
+- **加权旧腿与插入误差可略**（`M4OldInsSNegl.lean`，已机器验证）：`coarse_wS`、`negl_oldBS`、`negl_insSumS`。
+  - 在 `desc_rec_all_S` 中，`desc_rec` 的旧腿误差与插入误差带权因子 `wS`。其来源是把输出权按物理行展开并对偏移求和。
+  - `coarse_wS`：在 $d=2i+3$、$i+4\le A(m_*+1)$ 时，`wS` 是 coarse 因子。
+  - 于是由已有的 `negl_oldB`、`negl_insSum` 得到 `negl_oldBS`、`negl_insSumS`，即两项误差仍可略。
+  - 至此 `desc_slab_S` 右端只剩三项未证可略：首段窗口项 $\lVert\int_{nr}^{T'}\rVert$（仅当 $r<T'/n$），以及两项换权误差（$\propto\lVert S_s-S_l\rVert=O(1/n)$）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
