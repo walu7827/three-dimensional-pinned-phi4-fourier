@@ -397,6 +397,16 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `gW_HmC_vec`：第二式算子 $H_r=\mathrm{HmC}(c_3(g_r))$ 满足 $\lVert H_r\rVert\le G_H=T(G/\nu^2)^3/(2\nu)$，由 `HmC_c3_vec` 配 `gW_ok` 得到。
   - `phi3_ok`：$\varphi_r=\varphi_{r_0}\varphi_{r_1}\varphi_{r_2}$ 为 $3G^2L$-Lipschitz，且 $|\varphi_r|\le G^3$。
   - `wLeg_nonneg`、`wLeg_smul_mono`、`wLeg_one_eq`、`inner_legOp_mono`：腿形式对系数、对矩阵的单调性。
+- **一级代入的总定理**（`M4DirLevelConc.lean`，已机器验证）：`level_slab`，辅助 `ed_weight`、`c0_le`。
+  - 按纸面次序一次代入 `level_full`：$\vartheta\to\delta_b\to\tau\to T\to\zeta\to R\to\delta$，然后沿序列取 $n_k$ 大、$\varepsilon_k$ 小（`hsmall_eventually`、`hfric_eventually`）。
+  - 输出：$\tau$、公共的 $T$、边际 $\xi>0$ 与常数。对任意以 $T^{-2}$ 近似 $D_T$ 的插入 $(H,a,\tau,z)$，当 $k$ 充分大时，对权 $\mathcal S_n=\mathcal S_s+n^{-1}\mathrm{sym}K_c$（含其时间导数）与每级 $i\le m_*$，该级能量 $\le-\xi j\langle\mathcal S_nZ,Z\rangle$ 加上以下各项：面项 $F$、插入误差 $\rho$、升次误差 $E_r+E_{sw}$ 与 $n^{-1}$ 项。
+  - 用到的引理：`dir_transport_tenC`、`ret_weight_ten`+`hb_bil`、`gr_shift_leg`+`gd_vec_norm`、`ret2_slab`+`level_hS_ret`、`level_corr`（$H_r=\mathrm{HmC}(c_3)$）+`kc_slab`、`level_hP`+`level_hPP_shift`、`dir_face_third`+`depthFace_mono`，以及面权统一 $\sigma=\min$。
+  - 移位：输运误差 $s$ 并入边际（$\xi\to\xi/2$），结论不含人工阻尼。
+  - 暂留为输入，后续步骤解除：
+    - 严格符号（对每个 $\tau\le1$ 成立；纸面上关于 $\tau$ 线性）；
+    - 三角因子的上界 $B_T$；
+    - 升次 `Rs`（来自 `rise_weighted`）；
+    - $0\le A_m$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

@@ -319,3 +319,4 @@
 #print axioms SlabHeat3D.phi3_ok
 #print axioms SlabHeat3D.wLeg_smul_mono
 #print axioms SlabHeat3D.inner_legOp_mono
+#print axioms SlabHeat3D.level_slab
