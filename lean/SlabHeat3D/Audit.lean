@@ -199,3 +199,5 @@
 #print axioms SlabHeat3D.gram_term_eq
 #print axioms SlabHeat3D.twoRd_slabSum
 #print axioms SlabHeat3D.grade_loc_bound
+#print axioms SlabHeat3D.grade_total
+#print axioms SlabHeat3D.last_ins_test
