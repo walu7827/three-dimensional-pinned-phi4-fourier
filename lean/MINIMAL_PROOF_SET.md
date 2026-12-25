@@ -442,6 +442,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - $\eta=(\frac32)^{j-1}c_\eta(\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2)$，$c_\eta$ 由面带、面权与 $H_b$ 的界确定。这补上了此前"$T_0$ 端 $\delta_b$ 项并入 $q$"的缺口。
   - 尚需：从 `level_slab` 导出同一 $H_b$ 的面矩界、$S_s(0),S_s(T_0)$ 的半正定与 $\le\frac32$；$W_n$ 与 $W_s$ 在端点之差 $\lVert n^{-1}\mathrm{sym}K_c\rVert$ 用 `pair_sub_weight` 付；$\lVert\mathsf C_jZ_i\rVert$ 接到粗残差。
 - `level_slab` 的结论另导出端点比较所需的数据（同文件）：$H_b$ 的面矩界 $|y^TH_by|\le K_H\sum_{l<2R_0+5}\lVert P_l(y)\rVert^2$（$K_H$ 列入常数）；$t\in[0,T_0]\setminus\{T_1\}$ 处 $S_s(t)$ 对称、半正定、$\frac12\le S_s(t)\le\frac32$；$\delta_b>0$ 且 $\delta_b\,c_D^{2(2R_0+4)}\le\kappa/432$（$c_D$=`driftCost ν 1`），供 `slab_end_upper` 把 $\delta_b(B^h)^TB^h$ 并入 $q$。
+- **一层的端点不等式**（`M4DirSlabEndLevel.lean`，已机器验证）：`end_level_lower`、`end_level_upper`。
+  - 这是 `slab_interval` 在第 $i$ 层的端点假设 `h1`、`h0`，取 $z_i=\lVert\hat Z_i\rVert^2$（阶乘范数）。层权为 $c_iW$、$c_i^{j}=w_i^2$，经 `src_scale` 读成 $\langle W^{\otimes}\hat Z,\hat Z\rangle$。
+  - 端点比较对回返权 $W_s$ 做（`slab_end_lower/upper`）；带修正的权 $W_n$ 与 $W_s$ 之差由 `pair_sub_weight` 付，误差为 $j\lVert W_n-W_s\rVert c^{j-1}\lVert\hat Z\rVert^2$。
+  - 需要 $1+\xi\le q_{\rm low}$、$q_{\rm up}\le1-\xi$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

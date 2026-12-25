@@ -336,3 +336,5 @@
 #print axioms SlabHeat3D.slab_interval
 #print axioms SlabHeat3D.slab_end_lower
 #print axioms SlabHeat3D.slab_end_upper
+#print axioms SlabHeat3D.end_level_lower
+#print axioms SlabHeat3D.end_level_upper
