@@ -125,3 +125,6 @@
 #print axioms SlabHeat3D.pair_polar_low
 #print axioms SlabHeat3D.pair_gram_k
 #print axioms SlabHeat3D.trial_read
+#print axioms SlabHeat3D.o4_slot
+#print axioms SlabHeat3D.o2_slot
+#print axioms SlabHeat3D.dF_read

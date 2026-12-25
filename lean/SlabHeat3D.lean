@@ -817,6 +817,7 @@ import SlabHeat3D.M4FirstLine
 import SlabHeat3D.M4FirstSrc
 import SlabHeat3D.M4PolLow
 import SlabHeat3D.M4TrialPair
+import SlabHeat3D.M4DFRead
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
