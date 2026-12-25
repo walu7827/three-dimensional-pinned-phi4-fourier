@@ -90,6 +90,7 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
       let B := (energyDriftMatrix U)ᵀ
       ∃ Hb : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ,Hbᵀ=Hb ∧
       (∀ y : SlabCoord (Site (nS k) (MS k)) → ℝ,|bil Hb y y| ≤ KH*∑ l ∈ Finset.range (2*R0+5),faceMom U y l^2) ∧
+      (∃ cb : ℕ → ℝ,(∀ l,|cb l| ≤ KH) ∧ Hb=∑ l ∈ Finset.range (2*R0+3),cb l • faceHM B l) ∧
       let Sw := fun t => 1+τ • (symA U ν S c d fE fO t-Cn • Hb+δb • ((B^(2*R0+4))ᵀ*B^(2*R0+4)))
       let Ss := fun t => (1/2:ℝ) • (Sw t+(Sw t)ᵀ)
       (∀ t ∈ Set.Icc 0 T0,t ≠ T1 → (Ss t)ᵀ=Ss t ∧ (Ss t).PosSemidef ∧
@@ -378,7 +379,7 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   -- transport
   obtain ⟨Hb,hHbT,hHb1,hHb2,⟨cb,hcb1,hcb2⟩,hrest⟩ := hTr2 hτ0.le hττ1 hδ (nS k) (MS k) (εS k) (hε0 k) (hs k) hεe0 hR h2n 0
     (fun i => (hprof i).trans (min_le_left _ _)) (fun i => ⟨(hPt i).1,(hPt i).2,hpE i,hpO i⟩)
-  refine ⟨Hb,hHbT,hHb2,?_⟩
+  refine ⟨Hb,hHbT,hHb2,⟨cb,hcb1,hcb2⟩,?_⟩
   intro Sw Ss
   refine ⟨fun t htI htT => (hrest t htI htT (Kc:=fun _ => (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ))
     (Kc':=0) (κ:=0) (fun i j => by simpa using hasDerivAt_const t (0:ℝ)) (fun y => by simp [bil])

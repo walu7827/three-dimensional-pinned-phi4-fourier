@@ -360,3 +360,6 @@
 #print axioms SlabHeat3D.retG_sub
 #print axioms SlabHeat3D.descL_le
 #print axioms SlabHeat3D.desc_switch
+#print axioms SlabHeat3D.ss_sub_sloc
+#print axioms SlabHeat3D.ss_sloc_norm
+#print axioms SlabHeat3D.level_slab

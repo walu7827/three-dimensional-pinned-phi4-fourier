@@ -488,6 +488,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - $|n\varepsilon|\frac{(d+3)!}{(d+1)!}\,\mathrm{raiseCost}\cdot j\lVert S_s-S_{\rm loc}\rVert\sigma^{j-1}\lVert Y\rVert$；
     - $|b_0|\,T\,\mathrm{retGK}\,\lVert X\rVert$。
   - 用途：$S_s-S_{\rm loc}=\tau n^{-1}\mathrm{sym}\sum\mathrm{hcorr}$，故 $n\varepsilon\cdot n^{-1}=\varepsilon$，第二项带 $T/n$，两项都对 $n$ 小（$j\le2m_*+6$，$\sigma^{j}$ 为 $\log n$ 的多项式）。这样 `desc_rec_all_S` 只需对局部权 $S_{\rm loc}$ 使用（`sloc_phys` 给出 `hSloc`）。
+- **板权与其局部部分之差**（`M4WeightDiff.lean`，已机器验证）：`ss_sub_sloc`、`ss_sloc_norm`。
+  - $S_s-S_{\rm loc}=\tfrac12(Y+Y^T)$，$Y=\tau n^{-1}\sum_{i\in S}\mathrm{hcorr}_i$；若 $\lVert\mathrm{hcorr}_i\rVert\le K_A$，则 $\lVert S_s-S_{\rm loc}\rVert\le|\tau||S|K_A/n$。
+  - 同时 `level_slab` 改为也导出 $H_b=\sum_{l<2R_0+3}c_l\,\mathrm{faceHM}(B,l)$，$|c_l|\le K_H$（取自 `dir_transport_tenC`）。这是 `sloc_cloc` 的输入。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
