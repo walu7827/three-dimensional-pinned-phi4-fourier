@@ -172,6 +172,6 @@
 #print axioms SlabHeat3D.one_old_off
 #print axioms SlabHeat3D.one_old_slab
 #print axioms SlabHeat3D.one_old_rise
-#print axioms SlabHeat3D.pairD_read_cs
+#print axioms SlabHeat3D.Tensor.pairD_read_cs
 #print axioms SlabHeat3D.two_old_pt
 #print axioms SlabHeat3D.two_old_rd
