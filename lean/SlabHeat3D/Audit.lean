@@ -136,3 +136,5 @@
 #print axioms SlabHeat3D.dTTr_fixed
 #print axioms SlabHeat3D.trial_slab
 #print axioms SlabHeat3D.level_split
+#print axioms SlabHeat3D.diag_read
+#print axioms SlabHeat3D.symC_cSum

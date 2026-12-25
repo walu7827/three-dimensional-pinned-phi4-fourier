@@ -822,6 +822,7 @@ import SlabHeat3D.M4SlabDeriv
 import SlabHeat3D.M4TrialDF
 import SlabHeat3D.M4TrialSlab
 import SlabHeat3D.M4LevelSplit
+import SlabHeat3D.M4DiagRead
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

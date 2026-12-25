@@ -1,5 +1,6 @@
 import SlabHeat3D.M4LevelSplit
 import SlabHeat3D.M4QDiag
+import SlabHeat3D.M4QPair
 
 /-!
 # M4: the diagonal reading of le:gr-identities line 4
@@ -8,8 +9,9 @@ growing.tex, le:gr-identities, fourth line: `n(𝖫_{jj}-𝖢_j)Z=nε𝖯_jZ+6b_
 With the true Gram operator `E`, the diagonal part `n[⟨h,E𝖢Z⟩-⟨h,EQZ⟩]` of a level
 (`level_split`) equals `-3nε⟨h,E𝖯Z⟩-nε²⟨h,E𝖬Z⟩` up to `n√(∑h²)(1+εr)` times the coefficient
 length of the second-order error `QK-𝖢K-3ε𝖯K-ε²𝖬K` that `diag_q` bounds (`diag_read`).
-The harmonic action of the complexified level is the complexified `𝖢Z` (`symC_cSum`), and the
-selected drift and the mass shift of a symmetric tensor are symmetric (`mass_symmetric`).
+The harmonic action of the complexified level is the complexified `𝖢Z` (`symC_cSum`), (the selected
+drift and the mass shift of a symmetric tensor are symmetric: `selected_drift_symmetric`,
+`mass_shift_symmetric`).
 -/
 
 namespace SlabHeat3D
@@ -65,29 +67,6 @@ section slab
 variable {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
 local notation "U" => hartreeEnergyRoot n M one_pos zero_le_one hε hs
 local notation "D" => energyDriftMatrix (hartreeEnergyRoot n M one_pos zero_le_one hε hs)
-
-theorem leg194_perm {k : ℕ} (A : Matrix J J ℝ) (p : Equiv.Perm (Fin k)) (h : Fin k)
-    {K : (Fin k → J) → ℂ} (hk : ∀ q t,K (slotPerm q t)=K t) (a : Fin k → J) :
-    leg194 A h K (slotPerm p a)=leg194 A (p h) K a := by
-  apply sum_congr rfl; intro r _
-  have e : Function.update (slotPerm p a) h r=slotPerm p (Function.update a (p h) r) := by
-    funext j
-    change Function.update (slotPerm p a) h r j=Function.update a (p h) r (p j)
-    by_cases eq : j=h
-    · subst j; simp
-    rw [Function.update_of_ne eq,Function.update_of_ne (p.injective.ne eq)]
-    rfl
-  rw [e,hk]; rfl
-
-/-- The mass shift of a symmetric tensor is symmetric. -/
-theorem mass_symmetric {k : ℕ} (Dm : Matrix J J ℝ) (B : Matrix I I ℝ) {K : (Fin (k+1) → J) → ℂ}
-    (hk : ∀ q t,K (slotPerm q t)=K t) (p : Equiv.Perm (Fin (k+1))) (a : Fin (k+1) → J) :
-    massShift194 Dm B K (slotPerm p a)=massShift194 Dm B K a := by
-  unfold massShift194
-  simp only [Pi.neg_apply,Finset.sum_apply]
-  congr 1
-  simp only [leg194_perm _ p _ hk]
-  exact Equiv.sum_comp p (fun h => leg194 (Dm*(energyDriftMatrix B)ᵀ) h K a)
 
 /-- **The harmonic action of the complexified level is the complexified `𝖢Z`.** -/
 theorem symC_cSum {k : ℕ} (Z : Ten J (k+1)) (hZ : SlotSymmetric Z.ofLp)
