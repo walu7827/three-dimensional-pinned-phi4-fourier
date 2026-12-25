@@ -423,6 +423,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `sumZ_hat`：`rise_weighted` 的重标度递推等于 $w_i$ 乘板递推 `slabSum`（`sumZ_scale`）。
   - `rise_hat`：权 $c_{i+1}W$、$c_{i+1}^{j_{i+1}}=w_{i+1}^2$ 时，`dir_interval_slab` 的升次项即 $\langle W^{\otimes}\hat Z_{i+1},\hat{\mathsf R}_i\hat Z_i\rangle$。
   - `level_pt`：升次读数用权 $W_r$，回返用 $S_s$，二者之差由 `pair_sub_weight` 给出 $E_{sw}$；`rise_weighted` 给 $Rs\le b_0\langle\hat Z_i,G\hat Z_i\rangle+E_r$，$E_r=w_i(\sum_le_l)\lVert\hat Z_i\rVert$（$e_l$ 即 `desc_rec_all_S` 的下降误差）。若 `level_slab` 的单层不等式对这样的读数成立，则 `dir_interval_slab` 的第 $i$ 层（$i<m$）不等式对权 $c_iW$、$c_{i+1}W_r$ 成立，余项 $Rem+2(E_r+E_{sw})\le\eta$。
+- `level_top_pt`（同文件）：顶层 $i=m$ 没有升次项。`level_slab` 最后一层（$\mathcal J(a)\ge0$）在 $\hat Z_m$ 上的不等式，即为 `dir_interval_slab` 第 $m$ 层、权 $c_mS_s$ 下的不等式。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

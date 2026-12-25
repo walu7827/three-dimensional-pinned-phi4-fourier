@@ -97,5 +97,34 @@ theorem level_pt (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ
   have hsc' := level_scale (V0:=U) sc H b0 a τ z i W W' (slabSum hν hε hs b0 H sc a τ z χ S0 P i r) hci hsc hW hL
   linarith only [hsc',hη]
 
+/-- **The top level.** There is no rise: the one-level inequality of `level_slab` at the last level, on
+`\hat Z_m`, is the level-`m` inequality of `dir_interval_slab` for the weight `c_mS_s`. -/
+theorem level_top_pt (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
+    (χ : ℝ → ℝ) (S0 : Ten J 4) (P i : ℕ) (r : ℝ) (W W' : Matrix J J ℝ) {ci ξ Rem η : ℝ}
+    (hci : ci^(2*i+4)=facW i^2) (hsc : 0 ≤ sc i) (hW : W.PosSemidef)
+    (hG : -∑ h,wLeg W h W' (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+
+        2*inner ℝ (prodOp (fun _ => W) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          ((n:ℝ) • cSum (D)ᵀ (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))+
+        2*b0*inner ℝ (prodOp (fun _ => W) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          (grP U H a τ z (2*i+4) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) ≤
+      -ξ*((2*i+4:ℕ):ℝ)*inner ℝ (prodOp (fun _ => W) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+Rem) (hη : Rem ≤ η) :
+    -∑ h,wLeg (ci • W) h (ci • W') (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+
+      (2*inner ℝ (prodOp (fun _ => ci • W) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          (slabA U sc i (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))+
+        2*b0*inner ℝ (prodOp (fun _ => ci • W) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          (slabPc U H a τ z i (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)))+0 ≤
+      -ξ*((2*i+4:ℕ)*inner ℝ (prodOp (fun _ => ci • W) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))+η := by
+  have hG' : -∑ h,wLeg W h W' (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+
+        2*inner ℝ (prodOp (fun _ => W) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          ((n:ℝ) • cSum (D)ᵀ (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))+
+        2*b0*inner ℝ (prodOp (fun _ => W) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          (grP U H a τ z (2*i+4) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))+2*0 ≤
+      -ξ*((2*i+4:ℕ):ℝ)*inner ℝ (prodOp (fun _ => W) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
+          (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+Rem := by linarith only [hG]
+  have hsc' := level_scale (V0:=U) sc H b0 a τ z i W W' (slabSum hν hε hs b0 H sc a τ z χ S0 P i r) hci hsc hW hG'
+  linarith only [hsc',hη]
+
 end
 end SlabHeat3D

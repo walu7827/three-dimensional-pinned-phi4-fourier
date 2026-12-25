@@ -327,3 +327,4 @@
 #print axioms SlabHeat3D.level_scale
 #print axioms SlabHeat3D.rise_hat
 #print axioms SlabHeat3D.level_pt
+#print axioms SlabHeat3D.level_top_pt
