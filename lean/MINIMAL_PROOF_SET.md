@@ -497,6 +497,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **以能量权计的输入功**（`M4SrcSlabS.lean`，已机器验证）：`inner_prodOp_switch`、`src_slab_S`。
   - 第一级输入功用能量权 $W$（$S_n$ 或 $S_s$）读，而 $W$ 在板距离下不局部。故 `src_work_S` 用于 $S_{\rm loc}$，换权代价为 $4\lVert W-S_{\rm loc}\rVert\sigma^3\lVert Z_0\rVert\lVert S_0\rVert$。
   - 对 $W=S_n$，$\lVert W-S_{\rm loc}\rVert\le\kappa_e/n+|\tau||S|K_A/n$，此代价对 $n$ 小。
+- **传播行读数的局部性**（`M4FlowLoc.lean`，已机器验证）：`flowE`、`mflow_eq_mulVec`、`flow_read_eq`、`flowE_cloc`、`flow_hloc`。
+  - 即 `desc_rec_all_S`、`src_work_S` 的假设 `hloc`：$|a_l\cdot e^{tD}r_{q,i}|\le C_le^{t\kappa}e^{-\mu\,\mathrm{dist}(l,i)}$，常数对板一致。
+  - 证明：值为 $(\Psi E_t\Phi'^T)_{l,(q,i)}$。其中 $E_t=e^{tD}$ 由 `exp_entry_le` 局部，常数为 $e^{t\kappa}$；$\Psi$ 与 $\Phi'=\mathrm{diag}(U^{-1},1)$ 由 `roots_loc` 局部。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

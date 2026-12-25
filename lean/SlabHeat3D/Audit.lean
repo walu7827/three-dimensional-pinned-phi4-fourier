@@ -366,3 +366,6 @@
 #print axioms SlabHeat3D.desc_slab_S
 #print axioms SlabHeat3D.inner_prodOp_switch
 #print axioms SlabHeat3D.src_slab_S
+#print axioms SlabHeat3D.flow_read_eq
+#print axioms SlabHeat3D.flowE_cloc
+#print axioms SlabHeat3D.flow_hloc
