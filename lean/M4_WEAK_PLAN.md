@@ -66,7 +66,7 @@
     - $Z'$ 是以 $\chi'$ 为源的同一递推（`rec_slab_deriv`），故也有粗界；
     - `face_F` 的 $Q=\lVert Z'\rVert+|s|\lVert Z\rVert+|b_0|\lVert G\rVert$ 为粗因子，于是 $A_2F\lesssim\sqrt n\cdot(\text{粗}/n^2+\varepsilon^2b^2)$ 为 $n$-小。
   - 注意 $s_i\le e^{Ck^8}$ 本身是粗因子（纸面 $\eta_*$ 可乘 $s_m$、$e^{Ck^8}$）。
-- **待修偏差（参数次序）**：冻结权比较的代价含 $T$，见 MPS 同日条目。须先把 `retW_wdiff`/`ret2_leg` 的权差代价改为可积最大元的 Schur 检验，否则 $\delta_b\to\tau\to T$ 循环。
+- **已修偏差（参数次序）**：冻结权比较的代价含 $T$。已用可积最大元的 Schur 检验修正：`retW_wdiff_entry`、`hb_line_entry`、`ret_weight_split`、`ret2_fullS`、`ret2_concreteS`、`hDe_boundary`。下游一律用 `ret2_concreteS`，取 $S_{00}=1+\tau(\mathrm{symA}-C_nH_b)$ 的冻结形（$\delta_b=0$）。
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
 - 人工阻尼 $-s_ij!\langle h,EZ_i\rangle$（纸面 dir-energy，"Summing the damping errors … uses $7/5<2$"）。

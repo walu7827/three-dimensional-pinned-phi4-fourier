@@ -301,7 +301,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 近面层在面带内：$\sum_{l\in\mathrm{near}(R)}\lVert(\mathsf L_l)_hY\rVert^2\le\langle(E_{R+1})_hY,Y\rangle$。
   - 近层交叉项：$c\,y\sum\lVert(\mathsf L_l)_hY\rVert\le\theta y^2+\frac{c^2(2R+2)}{4\theta}\langle(E_{R+1})_hY,Y\rangle$。
   - 于是 `ret2_concrete` 每条腿的误差（按其括号结构抽象）$\le\zeta'y^2+C'b$，其中 $y=\lVert Y_h\rVert$，$b$ 为统一面带。这是 `level_hS_shift` 所需的形状，没有剩余的 $n$-小项。
-- **偏差（核对参数次序时发现，2026-12-25）：冻结权比较的代价含 $T$。**
+- **偏差（核对参数次序时发现，2026-12-25；同日已修正，见 `ret2_concreteS`）：冻结权比较的代价含 $T$。**
   - `ret2_leg` 把权差的核差逐时刻按算子范数估计，再对 $[0,T]$ 积分，得 $T\cdot3(a^2\sigma_1)^2a^2\lVert S-\sum\varphi_rP_r\rVert$。
   - `S0_frozen` 给 $\lVert S_0-\sum\varphi_rP_r\rVert\le\tau K(1/n+\varepsilon)+\tau\delta_b\lVert X\rVert$。
   - 两者合起来，二次回返误差含 $T\tau\delta_b\lVert X\rVert$。纸面次序是 $h_b\to\delta_b\to\tau$（`dir_transport_tenC` 中 $\tau_1$ 依赖 $\delta_b$），而 $T$ 须在 $\tau$ 之后取：尾项 $D(1+T)^{-1/6}$ 要远小于边际 $\kappa\tau$。纸面取 $T=T_*\to\infty$。因此这一项无法变小。
