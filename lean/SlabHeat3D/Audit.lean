@@ -7,3 +7,4 @@
 #print axioms SlabHeat3D.pair_polar_three
 #print axioms SlabHeat3D.pair_grade_proj
 #print axioms SlabHeat3D.pair_polar_gram
+#print axioms SlabHeat3D.FiniteMin.regroup_levels
