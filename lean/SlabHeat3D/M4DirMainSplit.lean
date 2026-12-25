@@ -1,5 +1,6 @@
 import SlabHeat3D.M4DirMainP1
 import SlabHeat3D.M4DirSymRD
+import SlabHeat3D.M4DirFacePay
 
 /-!
 # M4, pr:dir-energy: the one-leg main operator split into the pieces of the energy
@@ -111,6 +112,61 @@ theorem corr_tensor {j : ℕ} {S X : Matrix (SlabCoord (Site n M)) (SlabCoord (S
   have := hX y
   rw [e1,e2] at this
   linarith
+
+
+/-- **`Y=P^{1/2}Z` for a general PSD product on the other legs**: for PSD `T_h`,
+`⟨\prod_{h\ne r}T_h\,W_rZ,Z⟩=⟨Y,W_rY⟩` for every one-leg `W`. -/
+theorem prod_factor {J : Type*} [Fintype J] [DecidableEq J] {j : ℕ} {T : Fin j → Matrix J J ℝ}
+    (hT : ∀ h,(T h).PosSemidef) (r : Fin j) (Z : Ten J j) :
+    ∃ Y : Ten J j,∀ W : Matrix J J ℝ,inner ℝ (prodOp (Function.update T r W) Z) Z=inner ℝ Y (legOp W r Y) := by
+  choose F hF using fun h => psd_factor (hT h)
+  set T' := Function.update F r 1
+  have hS' : Function.update T r 1=fun h => (T' h)ᵀ*T' h := by
+    funext h
+    by_cases hh : h=r
+    · subst hh; simp [T']
+    · simp only [T',Function.update_of_ne hh]; exact hF h
+  refine ⟨prodOp T' Z,fun W => ?_⟩
+  rw [prodOp_update_leg,ContinuousLinearMap.comp_apply,hS',← prodOp_comp (fun h => (T' h)ᵀ) T',
+    ContinuousLinearMap.comp_apply]
+  have hc := congrArg (fun F => F Z) (prodOp_comm_leg T' r (by simp [T']) W)
+  simp only [ContinuousLinearMap.comp_apply] at hc
+  rw [inner_prodOp]
+  simp only [transpose_transpose]
+  rw [hc,real_inner_comm]
+
+/-- **One step of the endpoint comparison**: a one-leg lower bound `y^TSy\ge q|y|^2-y^TEy` gives
+`⟨T_{k+1}⟩_Z\ge q⟨T_k⟩_Z-⟨\prod_{h\ne k}T_hE_k⟩_Z` along the chain `chainW`. -/
+theorem chain_step {j : ℕ} {S E : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} (hS : S.PosSemidef)
+    {q : ℝ} (hq : ∀ y,q*bil (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) y y-bil E y y ≤ bil S y y)
+    (k : ℕ) (hk : k < j) (Z : Ten (SlabCoord (Site n M)) j) :
+    q*inner ℝ (prodOp (chainW S k) Z) Z-inner ℝ (prodOp (Function.update (chainW S k) ⟨k,hk⟩ E) Z) Z ≤
+      inner ℝ (prodOp (chainW S (k+1)) Z) Z := by
+  have hT : ∀ h,(chainW (j:=j) S k h).PosSemidef := fun h => by
+    unfold chainW; split_ifs; exacts [hS,PosSemidef.one]
+  obtain ⟨Y,hY⟩ := prod_factor hT ⟨k,hk⟩ Z
+  have e1 : chainW (j:=j) S (k+1)=Function.update (chainW S k) ⟨k,hk⟩ S := by
+    funext h
+    by_cases hh : h=⟨k,hk⟩
+    · subst hh; simp [chainW]
+    · rw [Function.update_of_ne hh]; unfold chainW
+      have : h.val ≠ k := fun e => hh (Fin.ext e)
+      by_cases hl : h.val<k
+      · simp [hl,show h.val<k+1 by omega]
+      · simp [hl,show ¬ h.val<k+1 by omega]
+  have e0 : chainW (j:=j) S k=Function.update (chainW S k) ⟨k,hk⟩ 1 := by
+    funext h
+    by_cases hh : h=⟨k,hk⟩
+    · subst hh; simp [chainW]
+    · rw [Function.update_of_ne hh]
+  rw [e1]; conv_lhs => rw [e0]
+  rw [hY,hY,Function.update_idem,hY,legOp_one,ContinuousLinearMap.one_apply]
+  have key : ∀ X : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,inner ℝ Y (legOp X ⟨k,hk⟩ Y)=∑ ρ,bil X (fibre ⟨k,hk⟩ Y ρ) (fibre ⟨k,hk⟩ Y ρ) := by
+    intro X; rw [real_inner_comm,inner_legOp_fibre]; rfl
+  have k1 := key 1
+  rw [legOp_one,ContinuousLinearMap.one_apply] at k1
+  rw [k1,key,key,mul_sum,← sum_sub_distrib]
+  exact sum_le_sum fun ρ _ => hq _
 
 end
 end SlabHeat3D

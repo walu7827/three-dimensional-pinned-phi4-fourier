@@ -12538,3 +12538,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.chain_lower
 #print axioms SlabHeat3D.chain_upper
 #print axioms SlabHeat3D.delay_psi_integrable
+#print axioms SlabHeat3D.prod_factor
+#print axioms SlabHeat3D.chain_step
