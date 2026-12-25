@@ -349,3 +349,7 @@
 #print axioms SlabHeat3D.physCoef_eq
 #print axioms SlabHeat3D.phys_loc
 #print axioms SlabHeat3D.root_cloc
+#print axioms SlabHeat3D.midK_sloc
+#print axioms SlabHeat3D.realMat_cloc
+#print axioms SlabHeat3D.faceH_cloc
+#print axioms SlabHeat3D.cloc_blocks

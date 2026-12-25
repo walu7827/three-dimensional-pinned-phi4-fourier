@@ -471,6 +471,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `physCoef_eq`：$\mathrm{physCoef}_U(S^Ta_i)_{q,l}=(\Psi S\Phi)_{i,(q,l)}$，其中 $\Psi=\mathrm{diag}(U^{-1},0)$、$\Phi=\mathrm{diag}(U^T,1)$。
   - `root_cloc`：由 `roots_decay215` 推出，$\Psi$、$\Phi$、漂移矩阵 $D$ 及 $D^T$ 都是 `CLoc`，速率与常数对板尺寸和 $\varepsilon$ 一致。
   - `phys_loc`：若 $S$ 是 `CLoc`，则 $|\mathrm{physCoef}|\le\kappa_\Psi\kappa_S\kappa_\Phi e^{-\mu\,\mathrm{dist}(i,l)}$。这正是 `ret_S_loc`、`src_work_S`、`desc_rec_all_S` 的假设 `hSloc`。
+- **板权局部部分的各块**（`M4WeightLocS.lean`，已机器验证）：`SLoc`、`sloc_of_entry`、`cloc_blocks`、`midK_entry`、`midK_sloc`、`realMat_cloc`、`faceGamma_cloc`、`faceHM_cloc`、`faceH_cloc`、`cloc_sym`。
+  - 板距离下，各块的指数行列和都有一致的界：有限程的中点核 midK（`KLoc`，系数在 $[0,1]$ 上有界），realMat $U\,E\,O$ 的四块，$\Gamma=\mathrm{diag}(0,\text{friction})$，以及 $H_l=((B^l)^T\Gamma B^{l+1}+(B^{l+1})^T\Gamma B^l)/2$ 的有界系数和。
+  - 偏差：hcorr 与 $K_c$ 由周期根 bareRoot 与环面 Fourier 核构成，只在环面距离下局部（层 0 与层 $n$ 相邻），不进入本集合；它们带因子 $n^{-1}$，按 MPS 计划由权差付出。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
