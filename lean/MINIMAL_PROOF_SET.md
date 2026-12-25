@@ -233,6 +233,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `first_line_leg`：设 $\lVert\mathcal PZ-D_{[j]}Z-\mathsf X_{[j]}Z\rVert\le\rho$、$\frac12\le S_s\le\frac32$、$\lvert\langle S_sZ,D_{[j]}Z\rangle+L\rvert\le A_1$、$\lVert S_nZ-S_sZ\rVert\le A_3$。
     - 则 $\lvert\langle S_nZ,\mathcal PZ\rangle+L\rvert\le A_1+\sqrt3\,\varepsilon jN^{S_s}+\lVert S_sZ\rVert\rho+A_3\lVert\mathcal PZ\rVert$。
   - 逐腿符号误差 $\varepsilon=T^{-2}$ 进入与 $j$ 无关的边际。$\rho$ 只含 $\lVert\mathsf J_jZ\rVert$ 等随 $n$ 变小的量，可以承担 $(3/2)^j$。这取代 `first_line_hF` 的范数读法。
+- **`gr_shift_leg`**（`M4GrShiftLeg.lean` 续，已机器验证）：le:gr-shift 第二式的逐腿版。
+  - $\lVert\mathcal P_jZ-(D_T)_{[j]}Z-\mathsf X_{[j]}Z\rVert\le j\sum\lvert a\rvert\,j[(3\varepsilon/(2\nu^3)+Qe^{2\kappa H-\tau R})2H\lVert Z\rVert+2(2R+2)m]+j(B_T+T^{-2})H\lVert\mathsf J_jZ\rVert$，其中 $\mathsf X=\mathrm{eigMat}(g-d^T)$。
+  - 由 `grP_per_compare` 与 `grPper_DT_leg` 用三角不等式得到。右端各项都随 $n$ 变小（$\varepsilon$、$e^{-\tau R}$、层项 $m$、$\mathsf J_jZ$），可以与 `first_line_leg` 的 $\rho$ 对接。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

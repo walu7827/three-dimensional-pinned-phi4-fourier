@@ -251,3 +251,4 @@
 #print axioms SlabHeat3D.gd_vec_norm
 #print axioms SlabHeat3D.pair_leg_cs
 #print axioms SlabHeat3D.first_line_leg
+#print axioms SlabHeat3D.gr_shift_leg

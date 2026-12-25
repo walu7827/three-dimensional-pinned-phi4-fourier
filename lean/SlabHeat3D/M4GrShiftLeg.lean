@@ -286,5 +286,34 @@ theorem first_line_leg {j : ℕ} {Ss : Matrix J J ℝ} (hS : Ss.PosSemidef)
   refine (add_le_add (add_le_add (abs_add_le _ _) le_rfl) le_rfl).trans ?_
   nlinarith
 
+/-- **le:gr-shift, second bound, leg by leg**: the same comparison as `gr_shift_second`, with the
+symbol error `g-d^T` kept as the one-leg operator `𝖷=eigMat(g-d^T)` (`|𝖷v|\le T^{-2}|v|`,
+`gd_vec_norm`) instead of the bound `jT^{-2}‖Z‖`. -/
+theorem gr_shift_leg {ν : ℝ} (hν : 0<ν) :
+    ∃ κ τ₀ Q : ℝ,0 ≤ κ ∧ 0<τ₀ ∧ 0 ≤ Q ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4)
+      {T : ℝ},0 ≤ T → ∀ {ι : Type} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ),
+      (∀ (s : Bool) (k : SlabWave),‖dT ν T k s-∑ i,(a i:ℂ)*Complex.exp (Complex.I*(τ i*(waveSign s*om ν k)))*
+        (fourier (z i).1 k.2.1*fourier (z i).2 k.2.2)‖ ≤ T^(-2:ℝ)) →
+      (∃ ρ : ι ≃ ι,∀ i,a (ρ i)=a i ∧ τ (ρ i)=τ i ∧ z (ρ i)=(-(z i).1,(z i).2)) →
+      (∃ ρ : ι ≃ ι,∀ i,a (ρ i)=a i ∧ τ (ρ i)=τ i ∧ z (ρ i)=((z i).1,-(z i).2)) →
+      ∀ {Bd : ℝ},(∀ k s,‖dT ν T k s‖ ≤ Bd) → ∀ {H : ℝ},0 ≤ H → (∀ i,|τ i| ≤ H) →
+      ∀ (R j : ℕ) (Z : Ten (SlabCoord (Site n M)) j) {m : ℝ},(∀ k l,‖legOp (layerP (M:=M) l) k Z‖ ≤ m) →
+      ‖grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z j Z-cSum (DT (n:=n) (M:=M) ν T) Z-
+          cSum (eigMat (gdsym (n:=n) (M:=M) ν T a τ z)) Z‖ ≤
+        j*(∑ i,|a i|)*(j*((rootShiftC ν ε+Q*Real.exp (2*H*κ)*Real.exp (-τ₀*R))*(2*H)*‖Z‖+2*(2*R+2)*m))+
+          j*(Bd+T^(-2:ℝ))*H*‖cSum (perGen ν n M) Z‖ := by
+  obtain ⟨κ,τ₀,Q,hκ,hτ₀,hQ,hc⟩ := grP_per_compare hν
+  refine ⟨κ,τ₀,Q,hκ,hτ₀,hQ,?_⟩
+  intro n M _ ε hε hs T hT ι _ a τ z happ hρ1 hρ2 Bd hBd H hH hτ R j Z m hm
+  have h1 := hc n M hε hs a τ z hH hτ R j Z hm
+  have h2 := grPper_DT_leg hν hT a τ z happ hρ1 hρ2 hBd hH Z
+  have e : grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z j Z-cSum (DT (n:=n) (M:=M) ν T) Z-
+      cSum (eigMat (gdsym (n:=n) (M:=M) ν T a τ z)) Z=
+      (grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z j Z-grPper (n:=n) (M:=M) ν H a τ z j Z)+
+      (grPper (n:=n) (M:=M) ν H a τ z j Z-cSum (DT (n:=n) (M:=M) ν T) Z-
+        cSum (eigMat (gdsym (n:=n) (M:=M) ν T a τ z)) Z) := by abel
+  rw [e]
+  exact (norm_add_le _ _).trans (add_le_add h1 h2)
+
 end
 end SlabHeat3D
