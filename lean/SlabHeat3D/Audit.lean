@@ -58,3 +58,6 @@
 #print axioms SlabHeat3D.EulerSum.testCost_le
 #print axioms SlabHeat3D.EulerSum.Gq_le_exp
 #print axioms SlabHeat3D.EulerSum.coarse_Gq
+#print axioms SlabHeat3D.EulerSum.coarse_logpow
+#print axioms SlabHeat3D.EulerSum.coarse_sqrt_count
+#print axioms SlabHeat3D.EulerSum.negl_erate
