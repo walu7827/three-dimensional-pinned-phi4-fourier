@@ -67,7 +67,7 @@ theorem one_le_count194 (rb : ℕ) : (1:ℝ) ≤ count194 rb := by
   exact_mod_cast this
 
 include p in
-theorem mB_le {j l rb N N' : ℕ} (hj : j ≤ N) (hl : l+1 ≤ N) (hN : j+(l+1) ≤ N') {T X : ℝ}
+theorem mB194_le {j l rb N N' : ℕ} (hj : j ≤ N) (hl : l+1 ≤ N) (hN : j+(l+1) ≤ N') {T X : ℝ}
     (T0 : 0 ≤ T) (X0 : 0 ≤ X) :
     mB ν 1 j l rb T X ≤ costM ν N*forwardCost ν 1^N*(Real.sqrt (count194 rb)*T+erate ν N' rb*X) := by
   have f1 := forward_cost_one (ν:=ν) (zero_le_one (α:=ℝ))
@@ -92,7 +92,7 @@ theorem mB_le {j l rb N N' : ℕ} (hj : j ≤ N) (hl : l+1 ≤ N) (hN : j+(l+1) 
   nlinarith
 
 include p in
-theorem sB_le {j l rb N N' : ℕ} (hj : j ≤ N) (hl : l ≤ N) (hN : j+l ≤ N') {T X : ℝ}
+theorem sB194_le {j l rb N N' : ℕ} (hj : j ≤ N) (hl : l ≤ N) (hN : j+l ≤ N') {T X : ℝ}
     (T0 : 0 ≤ T) (X0 : 0 ≤ X) :
     sB' ν 1 j l rb T X ≤ costM ν N*forwardCost ν 1^N*(Real.sqrt (count194 rb)*T+erate ν N' rb*X) := by
   have f1 := forward_cost_one (ν:=ν) (zero_le_one (α:=ℝ))
@@ -148,22 +148,22 @@ theorem diagQ_le {ε ρ : ℝ} (e0 : 0 ≤ ε) (e1 : ε ≤ 1) (ρ0 : 0 ≤ ρ) 
   have m0 : (0:ℝ) ≤ m := by rw [hm]; positivity
   -- the two sums
   have sm : ∑ j : Fin (k+3),mB ν 1 j (k+2) rb T X ≤ m*(W*A) := by
-    refine (sum_le_sum fun j _ => (mB_le p (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0)).trans
+    refine (sum_le_sum fun j _ => (mB194_le p (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0)).trans
       (le_of_eq ?_)
     rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,hm,hW,hA]; push_cast; ring
   have ss : ∑ j : Fin (k+2),sB' ν 1 j (k+2) rb T X ≤ m*(W*A) := by
-    refine (sum_le_sum fun j _ => (sB_le p (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0)).trans ?_
+    refine (sum_le_sum fun j _ => (sB194_le p (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0)).trans ?_
     rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,← hW,← hA]
     have : ((k+2:ℕ):ℝ) ≤ m := by rw [hm]; push_cast; linarith
     exact mul_le_mul_of_nonneg_right this (mul_nonneg W0 A0)
   -- the remaining cost194 terms
   have c2 : cost194 ν (k+2) (k+2)*(Real.sqrt (count194 rb)*(forwardCost ν 1^(k+2-2)*T)+
       Real.exp (-rate194 ν (k+2+(k+2))*rb)*(forwardCost ν 1^(k+2)*X)) ≤ W*A := by
-    have h := sB_le p (j:=k+2) (l:=k+2) (rb:=rb) (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0
+    have h := sB194_le p (j:=k+2) (l:=k+2) (rb:=rb) (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0
     unfold sB' at h; rw [one_mul] at h; rw [hW,hA]; exact h
   have c3 : cost194 ν (k+3) (k+2+1)*(Real.sqrt (count194 rb)*(forwardCost ν 1^(k+2+1-2)*(CL*T))+
       Real.exp (-rate194 ν (k+3+(k+2+1))*rb)*(forwardCost ν 1^(k+2+1)*(CL*X))) ≤ CL*(W*A) := by
-    have h := sB_le p (j:=k+3) (l:=k+2+1) (rb:=rb) (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0
+    have h := sB194_le p (j:=k+3) (l:=k+2+1) (rb:=rb) (N:=k+3) (N':=2*k+6) (by omega) (by omega) (by omega) T0 X0
     unfold sB' at h; rw [one_mul] at h
     have e : cost194 ν (k+3) (k+2+1)*(Real.sqrt (count194 rb)*(forwardCost ν 1^(k+2+1-2)*(CL*T))+
       Real.exp (-rate194 ν (k+3+(k+2+1))*rb)*(forwardCost ν 1^(k+2+1)*(CL*X))) =

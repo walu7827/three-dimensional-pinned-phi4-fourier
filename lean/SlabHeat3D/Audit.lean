@@ -52,3 +52,6 @@
 #print axioms SlabHeat3D.EulerSum.card_finpartition_le
 #print axioms SlabHeat3D.EulerSum.block_le_exp
 #print axioms SlabHeat3D.EulerSum.budget194_le_exp
+#print axioms SlabHeat3D.EulerSum.cost194_le
+#print axioms SlabHeat3D.EulerSum.erate_mono
+#print axioms SlabHeat3D.EulerSum.diagQ_le
