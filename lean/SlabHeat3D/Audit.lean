@@ -49,3 +49,6 @@
 #print axioms SlabHeat3D.mStar_le
 #print axioms SlabHeat3D.coarse_mStar_exp
 #print axioms SlabHeat3D.coarse_mStar_fact
+#print axioms SlabHeat3D.EulerSum.card_finpartition_le
+#print axioms SlabHeat3D.EulerSum.block_le_exp
+#print axioms SlabHeat3D.EulerSum.budget194_le_exp
