@@ -23,3 +23,6 @@
 #print axioms SlabHeat3D.EulerSum.selected_q
 #print axioms SlabHeat3D.EulerSum.multi_q
 #print axioms SlabHeat3D.EulerSum.slices_q
+#print axioms SlabHeat3D.EulerSum.lower_q
+#print axioms SlabHeat3D.EulerSum.projection_q
+#print axioms SlabHeat3D.EulerSum.slice_projection_q
