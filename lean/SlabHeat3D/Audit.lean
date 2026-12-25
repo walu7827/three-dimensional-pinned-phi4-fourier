@@ -244,3 +244,8 @@
 #print axioms SlabHeat3D.level_absorb
 #print axioms SlabHeat3D.level_weights
 #print axioms SlabHeat3D.level_absorb_full
+#print axioms SlabHeat3D.eigMat_left
+#print axioms SlabHeat3D.left_vec_norm
+#print axioms SlabHeat3D.gsym_flip
+#print axioms SlabHeat3D.grPper_DT_leg
+#print axioms SlabHeat3D.gd_vec_norm

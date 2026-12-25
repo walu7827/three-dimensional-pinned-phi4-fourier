@@ -221,6 +221,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `tensor_absorbW`、`tensor_corr`、`dir_transport_tenC` 的 $s$ 项由 $s\,hi^{j-1}(j\lVert Z\rVert^2)$ 改为 $s\sum_rW_r(1)$。这是纸面 le:dir-transport 的形式。
   - 原形式在吸收时要求 $\delta\lesssim7^{-j}$，与纸面"这些选择不依赖于 $k$ 或 $n$"不符；现在经 `wLeg_one_N` 得 $\le4sjN$，$\delta$ 可固定。
   - 面项的 $a(7/4)^{j-1}$ 仍在，由摩擦 $n$ 支付。$j\le m_*(n)$ 只随 $\log$ 的幂增长，所以 $C^j\ll n$。
+- **le:gr-shift 第二式的逐腿形式**（`M4GrShiftLeg.lean`，已机器验证）：
+  - 原 `grPper_DT` 的 $jT^{-2}\lVert Z\rVert$ 若按范数配上权 $S^{\otimes j}$，代价为 $(3/2)^j$，不能被与 $j$ 无关的边际吸收。纸面按腿读取，这里给出相应形式。
+  - `eigMat`、`eigMat_real`、`eigMat_left`：共轭对称符号 $\sigma$ 的实矩阵，以 $\sigma$ 为左特征值。
+  - `coef_left`、`left_vec_norm`：若 $\lvert\sigma\rvert\le\varepsilon$，则 $\lvert(\mathrm{eigMat}\,\sigma)v\rvert^2\le\varepsilon^2\lvert v\rvert^2$。
+  - `slab_char_negk`、`zPhase_flip`、`gsym_flip`、`gdsym_flip`：展开符号 $g$ 共轭对称（不需反射族 $\rho$）。
+  - `grPper_DT_leg`：$\lVert\mathcal P^{\rm per}_jZ-(D_T)_{[j]}Z-\mathsf X_{[j]}Z\rVert\le j(B_T+T^{-2})H\lVert\mathsf J_jZ\rVert$，其中 $X=\mathrm{eigMat}(g-d^T)$。
+  - `gd_vec_norm`：$\lvert Xv\rvert\le T^{-2}\lvert v\rvert$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
