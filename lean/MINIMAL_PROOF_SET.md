@@ -267,6 +267,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 由 `coarse_mStar_exp`（$e^{C(m_*+1)^4}$ 是粗因子）与 `deg_factor_le`（$j(7/4)^{j-1}4^j\le e^{3J}$）得：最终对所有这样的 $j$，有 $j(\kappa/n)(7/4)^{j-1}4^j\le\kappa n^{-1/2}$。
   - 因此只要与 $j$ 无关的项满足 $4A_3+4c+2b_0k_1\le(\frac23m-\xi)/2$，`hsmall` 就以边际 $\xi<\frac23m$ 最终成立。
 - **`depthFace_mono`**（`M4DirFaceF.lean` 续，已机器验证）：$b'\le b$ 时 $\lVert(D_b)_rx\rVert\le\lVert(D_{b'})_rx\rVert$。hT、hF、hK 三处面权各经 le:dir-face 第三行得到的深度权 $D_b$，可借此统一成同一个 $F$（取最小的 $b$）。
+- **`level_hT`**（`M4DirLevelEnergy.lean` 续，已机器验证）：把 `dir_transport_tenC` 的输运不等式整理成 `level_energy` 的 `hT` 形状，其中 $X_1=\tau\,\mathrm{RD}$、$K_t=B^TK+KB-\frac1n\mathrm{sym}K'$、$D_n=n$、$E_t=A_2F+s\sum_hW_h(1)$。$K_t$ 正是 `level_hK` 的左端。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

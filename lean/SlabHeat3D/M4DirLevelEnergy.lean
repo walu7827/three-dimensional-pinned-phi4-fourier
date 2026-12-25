@@ -54,4 +54,18 @@ theorem level_energy {j : ℕ} {Sn Ss Sn' B X1 Q Λ Kt Cm : Matrix J J ℝ} (Z P
   exact level_absorb_full hcomb hs w6 hm hc hG hb0 hk1 rfl rfl hEt hEK hE1 hpay hGW hDn hfric w1 w2 w3 w4 w5
     hsmall (by positivity) hA3
 
+/-- **`hT` of `level_energy` from the transport inequality** (`dir_transport_tenC`): its right side
+`\sum_hW_h(τ\mathrm{RD}+(B^TK+KB)-\frac1n\mathrm{sym}K')-(n-A_1)\sum_hW_h(Γ)+A_2F+s\sum_hW_h(1)` is the
+`hT` shape with `X_1=τ\mathrm{RD}`, `K_t=B^TK+KB-\frac1n\mathrm{sym}K'`, `D_n=n`. -/
+theorem level_hT {j : ℕ} {Sn Sn' B RD Kc Kc' Γ : Matrix J J ℝ} (Z : Ten J j) {nn τ A1 A2 s F : ℝ}
+    (h : nn*(inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z))-
+      ∑ h,wLeg Sn h Sn' Z ≤
+      ∑ h,wLeg Sn h (τ • RD+(Bᵀ*Kc+Kc*B)-(1/nn) • symP Kc') Z-(nn-A1)*∑ h,wLeg Sn h Γ Z+A2*F+
+        s*∑ h,wLeg Sn h 1 Z) :
+    nn*(inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z))-
+      ∑ h,wLeg Sn h Sn' Z ≤
+      ∑ h,wLeg Sn h (τ • RD+(Bᵀ*Kc+Kc*B-(1/nn) • symP Kc')) Z-(nn-A1)*∑ h,wLeg Sn h Γ Z+
+        (A2*F+s*∑ h,wLeg Sn h 1 Z) := by
+  rw [← add_sub_assoc]; linarith
+
 end SlabHeat3D

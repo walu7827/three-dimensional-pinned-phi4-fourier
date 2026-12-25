@@ -263,3 +263,4 @@
 #print axioms SlabHeat3D.deg_factor_le
 #print axioms SlabHeat3D.hsmall_eventually
 #print axioms SlabHeat3D.depthFace_mono
+#print axioms SlabHeat3D.level_hT
