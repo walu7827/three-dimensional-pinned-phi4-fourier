@@ -43,3 +43,4 @@
 #print axioms SlabHeat3D.rec_read193_size
 #print axioms SlabHeat3D.EulerSum.rowq_all
 #print axioms SlabHeat3D.EulerSum.rowq_exp
+#print axioms SlabHeat3D.EulerSum.diag_qB
