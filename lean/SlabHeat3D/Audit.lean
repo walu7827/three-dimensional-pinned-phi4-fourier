@@ -153,3 +153,5 @@
 #print axioms SlabHeat3D.grades_sum
 #print axioms SlabHeat3D.levelRd_split
 #print axioms SlabHeat3D.grade_full
+#print axioms SlabHeat3D.read193_same
+#print axioms SlabHeat3D.allPairs_read
