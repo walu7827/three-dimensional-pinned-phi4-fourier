@@ -337,6 +337,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **具体权的回返第二式作为符号平移**（`M4DirLevelRetC.lean`，已机器验证）：`ret2_concreteSym`。
   - 即 `ret2_concreteS` 后接 `ret2_symbol`：误差 $\le\sum_hW_h(\zeta'I+C'E_{\max(R_3,R,R_2+1)})$，$\zeta'$、$C'$ 显式。
   - 位置因子积的界 $P_\varphi=G'^3$ 来自 `phiW_ok`。新参数 $\theta>0$（近层交叉项的分配）。
+- **对称化权的冻结比较**（`M4Ret2FrzSym.lean`，已机器验证）：`sym_sub_le`、`symA_antisym`、`S00_frozen`。
+  - 能量中的权是 $S_s=\tfrac12(S_w+S_w^T)$，故 `ret2_concreteS` 的 $S_0=S_s+\tau C_nH_b$，$S_{00}=1+\tau\,\mathrm{sym}(\mathrm{symA})$，$S_0-S_{00}=\tau\delta_b(B^{2R+4})^TB^{2R+4}$。
+  - 由 $f_E$ 偶、$f_O$ 奇，`symA` 的实现块对称，只有 $\tfrac1n$hcorr 不对称：$\lVert\mathrm{symA}-\mathrm{symA}^T\rVert\le\tfrac2n|S|K_A$。
+  - 于是 $\lVert S_{00}-\sum_r\varphi_rP_r\rVert\le\tau(K(1/n+\varepsilon)+|S|K_A/n)$，对 $n$ 小。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

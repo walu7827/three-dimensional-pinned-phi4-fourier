@@ -295,3 +295,6 @@
 #print axioms SlabHeat3D.ret2_sum
 #print axioms SlabHeat3D.ret2_symbol
 #print axioms SlabHeat3D.ret2_concreteSym
+#print axioms SlabHeat3D.sym_sub_le
+#print axioms SlabHeat3D.symA_antisym
+#print axioms SlabHeat3D.S00_frozen
