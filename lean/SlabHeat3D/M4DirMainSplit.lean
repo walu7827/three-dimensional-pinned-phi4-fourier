@@ -168,5 +168,38 @@ theorem chain_step {j : ℕ} {S E : Matrix (SlabCoord (Site n M)) (SlabCoord (Si
   rw [k1,key,key,mul_sum,← sum_sub_distrib]
   exact sum_le_sum fun ρ _ => hq _
 
+/-- **One step of the endpoint comparison, upper form**: `y^TSy\le q|y|^2+y^TEy` gives
+`⟨T_{k+1}⟩_Z\le q⟨T_k⟩_Z+⟨\prod_{h\ne k}T_hE_k⟩_Z` along the chain `chainW`. -/
+theorem chain_step_up {j : ℕ} {S E : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} (hS : S.PosSemidef)
+    {q : ℝ} (hq : ∀ y,bil S y y ≤ q*bil (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) y y+bil E y y)
+    (k : ℕ) (hk : k < j) (Z : Ten (SlabCoord (Site n M)) j) :
+    inner ℝ (prodOp (chainW S (k+1)) Z) Z ≤
+      q*inner ℝ (prodOp (chainW S k) Z) Z+inner ℝ (prodOp (Function.update (chainW S k) ⟨k,hk⟩ E) Z) Z := by
+  have hT : ∀ h,(chainW (j:=j) S k h).PosSemidef := fun h => by
+    unfold chainW; split_ifs; exacts [hS,PosSemidef.one]
+  obtain ⟨Y,hY⟩ := prod_factor hT ⟨k,hk⟩ Z
+  have e1 : chainW (j:=j) S (k+1)=Function.update (chainW S k) ⟨k,hk⟩ S := by
+    funext h
+    by_cases hh : h=⟨k,hk⟩
+    · subst hh; simp [chainW]
+    · rw [Function.update_of_ne hh]; unfold chainW
+      have : h.val ≠ k := fun e => hh (Fin.ext e)
+      by_cases hl : h.val<k
+      · simp [hl,show h.val<k+1 by omega]
+      · simp [hl,show ¬ h.val<k+1 by omega]
+  have e0 : chainW (j:=j) S k=Function.update (chainW S k) ⟨k,hk⟩ 1 := by
+    funext h
+    by_cases hh : h=⟨k,hk⟩
+    · subst hh; simp [chainW]
+    · rw [Function.update_of_ne hh]
+  rw [e1]; conv_rhs => rw [e0]
+  rw [hY,hY,Function.update_idem,hY,legOp_one,ContinuousLinearMap.one_apply]
+  have key : ∀ X : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,inner ℝ Y (legOp X ⟨k,hk⟩ Y)=∑ ρ,bil X (fibre ⟨k,hk⟩ Y ρ) (fibre ⟨k,hk⟩ Y ρ) := by
+    intro X; rw [real_inner_comm,inner_legOp_fibre]; rfl
+  have k1 := key 1
+  rw [legOp_one,ContinuousLinearMap.one_apply] at k1
+  rw [k1,key,key,mul_sum,← sum_add_distrib]
+  exact sum_le_sum fun ρ _ => hq _
+
 end
 end SlabHeat3D
