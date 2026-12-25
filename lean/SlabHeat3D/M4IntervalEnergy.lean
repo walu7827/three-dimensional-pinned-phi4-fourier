@@ -4,7 +4,7 @@ import SlabHeat3D.M4LevelWindow
 /-!
 # M4, pr:dir-energy: the energy step over one weight interval, long return window
 
-`slab_step` on `[r_1-T_0,r_1]` with the weights `W_n(r_1-r)=\mathcal S_n`, `W_s(r_1-r)=\mathcal S_s`, the
+`slab_step` on `[r_a,r_1]`, `r_1-T_0\le r_a<r_1`, with the weights `W_n(r_1-r)=\mathcal S_n`, `W_s(r_1-r)=\mathcal S_s`, the
 return `G=∫_0^{T'}G_{\mathcal S_s}` over the long window `T'` and a constant error `η_0`
 (`interval_energy`). The level inequalities are those of `level_slab` (with `∫_0^T`, margin `ξ_l`),
 passed to the long window by `level_window` (margin `ξ_l/2`); at the last level the margin is kept as
@@ -35,12 +35,12 @@ set_option maxHeartbeats 1600000 in
 theorem interval_energy (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
     {χ : ℝ → ℝ} (hχ : Continuous χ) (S0 : Ten J 4) (P m : ℕ)
     (Ss Sn Ss' Sn' Sl : ℝ → Matrix J J ℝ) (Rm Rt : ℝ → ∀ i : ℕ,Ten J (2*i+4) → ℝ) (Ed : ℕ → ℕ → ℝ)
-    {r1 T0 T1 ξ ξl σ c T T' θ κe Csrc η0 : ℝ} (hT1 : 0<T1) (hT10 : T1<T0)
+    {r1 ra T0 T1 ξ ξl σ c T T' θ κe Csrc η0 : ℝ} (hT1 : 0<T1) (hT10 : T1<T0) (hra : r1-T0 ≤ ra) (hrb : ra ≤ r1) (hrc : ra ≠ r1-T1)
     (hξ0 : 0 ≤ ξ) (hξ1 : ξ < 1) (hξL : ξ ≤ ξl/2) (hb0 : 0 ≤ b0) (hT : 0 ≤ T) (hTT : T ≤ T')
     (hσ : 0 ≤ σ) (hσc : σ ≤ c) (hsc : ∀ i,0 ≤ sc i)
     (hNc : ∀ i ∈ range (m+1),ContinuousOn (fun r => inner ℝ (prodOp (fun _ => facC i • if i < m then Sn (r1-r) else
       Ss (r1-r)) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r)) (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
-      (Set.Icc (r1-T0) r1))
+      (Set.Icc ra r1))
     (hW : ∀ t ∈ Set.Icc 0 T0,t ≠ T1 → (Sn t).PosSemidef ∧ (Ss t).PosSemidef ∧
       (Ss t-(1/2:ℝ) • (1 : Matrix J J ℝ)).PosSemidef ∧ ‖Sn t‖ ≤ σ ∧ ‖Ss t‖ ≤ σ ∧ ‖Sl t‖ ≤ σ ∧ ‖Sn t-Ss t‖ ≤ κe)
     (hD : ∀ t ∈ Set.Ioo 0 T0,t ≠ T1 → EDeriv Sn (Sn' t) t ∧ EDeriv Ss (Ss' t) t ∧ (Sn t)ᵀ=Sn t ∧ (Ss t)ᵀ=Ss t)
@@ -57,20 +57,20 @@ theorem interval_energy (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι
       -∑ h,wLeg (Ss t) h (Ss' t) Z+2*inner ℝ (prodOp (fun _ => Ss t) Z) ((n:ℝ) • cSum (D)ᵀ Z)+
         2*b0*inner ℝ (prodOp (fun _ => Ss t) Z) (grP U H a τ z (2*m+4) Z) ≤
       -ξl*((2*m+4:ℕ):ℝ)*inner ℝ (prodOp (fun _ => Ss t) Z) Z+Rt t m Z)
-    (hdesc : ∀ r ∈ Set.Ioo (r1-T0) r1,r ≠ r1-T1 → ∀ i < m,∀ l ∈ range (P+1),
+    (hdesc : ∀ r ∈ Set.Ioo ra r1,r ≠ r1-T1 → ∀ i < m,∀ l ∈ range (P+1),
       ‖((n:ℝ)*ε) • descL U⁻¹ (2*i+3) (prodOp (fun _ => Ss (r1-r)) (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 (i+1) l r))+
         b0 • (∫ s in (0)..T',retG (Ss (r1-r)) (D)ᵀ U i s) (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l r)‖ ≤ Ed i l)
-    (hη1 : ∀ r ∈ Set.Ioo (r1-T0) r1,r ≠ r1-T1 → ∀ i < m,
+    (hη1 : ∀ r ∈ Set.Ioo ra r1,r ≠ r1-T1 → ∀ i < m,
       Rm (r1-r) i (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+
         winErr i (Sl (r1-r)) (Ss (r1-r)) ‖(U)⁻¹‖ σ c b0 T T' θ κe (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+
         2*(facW i*((∑ l ∈ range (P+1),Ed i l)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r‖)+
         (2*(i+1)+4:ℕ)*‖Sn (r1-r)-Ss (r1-r)‖*σ^(2*(i+1)+4-1)*‖facW (i+1) • slabSum hν hε hs b0 H sc a τ z χ S0 P (i+1) r‖*
           ‖((facW (i+1)/facW i) • (((n:ℝ)*ε) • riseL U⁻¹ (2*i+3))) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)‖) ≤ η0)
-    (hη2 : ∀ r ∈ Set.Ioo (r1-T0) r1,r ≠ r1-T1 → Rt (r1-r) m (facW m • slabSum hν hε hs b0 H sc a τ z χ S0 P m r) ≤ η0)
-    (hη3 : ∀ r ∈ Set.Ioo (r1-T0) r1,r ≠ r1-T1 →
+    (hη2 : ∀ r ∈ Set.Ioo ra r1,r ≠ r1-T1 → Rt (r1-r) m (facW m • slabSum hν hε hs b0 H sc a τ z χ S0 P m r) ≤ η0)
+    (hη3 : ∀ r ∈ Set.Ioo ra r1,r ≠ r1-T1 →
       2*inner ℝ (prodOp (fun _ => if 0 < m then Sn (r1-r) else Ss (r1-r)) (facW 0 • slabSum hν hε hs b0 H sc a τ z χ S0 P 0 r))
         (facW 0 • (χ r • S0)) ≤ Csrc*χ r^2+η0)
-    (hη4 : ∀ r ∈ Set.Ioo (r1-T0) r1,r ≠ r1-T1 → ∀ i ≤ m,
+    (hη4 : ∀ r ∈ Set.Ioo ra r1,r ≠ r1-T1 → ∀ i ≤ m,
       |2*b0*inner ℝ (prodOp (fun _ => facC i • if i < m then Sn (r1-r) else Ss (r1-r))
           (slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
         (slabPc U H a τ z i (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i P r))| ≤ η0)
@@ -79,40 +79,40 @@ theorem interval_energy (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι
     (hend1 : ∀ i ≤ m,q1^(2*i+4)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r1‖^2-A1 i ≤
       inner ℝ (prodOp (fun _ => Ss (r1-r1)) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r1))
         (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r1))
-    (hend0 : ∀ i ≤ m,inner ℝ (prodOp (fun _ => Ss (r1-(r1-T0))) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i (r1-T0)))
-        (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i (r1-T0)) ≤
-      q0^(2*i+4)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i (r1-T0)‖^2+A0 i) :
+    (hend0 : ∀ i ≤ m,inner ℝ (prodOp (fun _ => Ss (r1-ra)) (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i ra))
+        (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i ra) ≤
+      q0^(2*i+4)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i ra‖^2+A0 i) :
     ∑ i ∈ range (m+1),(1+ξ)^(2*i+4)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r1‖^2 ≤
-      (1-ξ)^4*∑ i ∈ range (m+1),(1+ξ)^(2*i+4)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i (r1-T0)‖^2+
-      (∫ r in (r1-T0)..r1,(Csrc*χ r^2+(2*(m+1)+1)*η0))+
+      (1-ξ)^4*∑ i ∈ range (m+1),(1+ξ)^(2*i+4)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i ra‖^2+
+      (∫ r in ra..r1,(Csrc*χ r^2+(2*(m+1)+1)*η0))+
       2*∑ i ∈ range (m+1),(A1 i+A0 i+
         ((2*i+4:ℕ)*‖Sn (r1-r1)-Ss (r1-r1)‖*σ^(2*i+4-1)*‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r1‖*
           ‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r1‖+
-         (2*i+4:ℕ)*‖Sn (r1-(r1-T0))-Ss (r1-(r1-T0))‖*σ^(2*i+4-1)*
-          ‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i (r1-T0)‖*
-          ‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i (r1-T0)‖)) := by
+         (2*i+4:ℕ)*‖Sn (r1-ra)-Ss (r1-ra)‖*σ^(2*i+4-1)*
+          ‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i ra‖*
+          ‖facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i ra‖)) := by
   have hξl : 0 ≤ ξl := by linarith
-  have ht : ∀ r ∈ Set.Icc (r1-T0) r1,r ≠ r1-T1 → r1-r ∈ Set.Icc 0 T0 ∧ r1-r ≠ T1 := fun r hr hrc =>
-    ⟨⟨by linarith [hr.2],by linarith [hr.1]⟩,fun h => hrc (by linarith)⟩
-  have ht' : ∀ r ∈ Set.Ioo (r1-T0) r1,r ≠ r1-T1 → r1-r ∈ Set.Ioo 0 T0 ∧ r1-r ≠ T1 := fun r hr hrc =>
-    ⟨⟨by linarith [hr.2],by linarith [hr.1]⟩,fun h => hrc (by linarith)⟩
+  have ht : ∀ r ∈ Set.Icc ra r1,r ≠ r1-T1 → r1-r ∈ Set.Icc 0 T0 ∧ r1-r ≠ T1 := fun r hr hrc' =>
+    ⟨⟨by linarith [hr.2],by linarith [hr.1]⟩,fun h => hrc' (by linarith)⟩
+  have ht' : ∀ r ∈ Set.Ioo ra r1,r ≠ r1-T1 → r1-r ∈ Set.Ioo 0 T0 ∧ r1-r ≠ T1 := fun r hr hrc' =>
+    ⟨⟨by linarith [hr.2],by linarith [hr.1]⟩,fun h => hrc' (by linarith)⟩
   refine slab_step hν hε hs b0 H sc a τ z hχ S0 P m Sn Ss (fun r => Sn' (r1-r)) (fun r => Ss' (r1-r))
     (fun r i => ∫ s in (0)..T',retG (Ss (r1-r)) (D)ᵀ U i s) (fun _ i l => Ed i l)
     (fun r i => if i < m then Rm (r1-r) i (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)+
         winErr i (Sl (r1-r)) (Ss (r1-r)) ‖(U)⁻¹‖ σ c b0 T T' θ κe (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r)
       else Rt (r1-r) i (facW i • slabSum hν hε hs b0 H sc a τ z χ S0 P i r))
-    r1 hξ0 hξ1 hξL hσ (ra:=r1-T0) (rb:=r1) (rc:=r1-T1) (by linarith) (fun r => Csrc*χ r^2) (fun _ => η0)
-    (by fun_prop) continuous_const hsc hNc (by intro h; linarith) (by intro h; linarith) ?_ ?_ hq1 hq0 hq0' hA1 hA0
+    r1 hξ0 hξ1 hξL hσ (ra:=ra) (rb:=r1) (rc:=r1-T1) hrb (fun r => Csrc*χ r^2) (fun _ => η0)
+    (by fun_prop) continuous_const hsc hNc hrc (by intro h; linarith) ?_ ?_ hq1 hq0 hq0' hA1 hA0
     hend1 hend0
-  · intro r hr hrc
-    obtain ⟨h1,h2⟩ := ht r hr hrc
+  · intro r hr hrc'
+    obtain ⟨h1,h2⟩ := ht r hr hrc'
     obtain ⟨a1,a2,-,a4,a5,-,-⟩ := hW _ h1 h2
     exact ⟨a1,a2,a4,a5⟩
-  · intro r hr hrc
-    obtain ⟨h1,h2⟩ := ht' r hr hrc
+  · intro r hr hrc'
+    obtain ⟨h1,h2⟩ := ht' r hr hrc'
     obtain ⟨d1,d2,d3,d4⟩ := hD _ h1 h2
     obtain ⟨a1,a2,a3,a4,a5,a6,a7⟩ := hW _ (Set.Ioo_subset_Icc_self h1) h2
-    refine ⟨d1,d2,d3,d4,fun i hi l hl => hdesc r hr hrc i hi l hl,?_,?_,?_,?_,hη3 r hr hrc,hη4 r hr hrc⟩
+    refine ⟨d1,d2,d3,d4,fun i hi l hl => hdesc r hr hrc' i hi l hl,?_,?_,?_,?_,hη3 r hr hrc',hη4 r hr hrc'⟩
     · intro i hi Rise Rs Er Esw e1 e2
       simp only [if_pos hi]
       exact level_window hν hε hs i
@@ -136,9 +136,9 @@ theorem interval_energy (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι
       linarith
     · intro i hi
       simp only [if_pos hi]
-      exact hη1 r hr hrc i hi
+      exact hη1 r hr hrc' i hi
     · simp only [if_neg (lt_irrefl m)]
-      exact hη2 r hr hrc
+      exact hη2 r hr hrc'
 
 end
 end SlabHeat3D

@@ -602,7 +602,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 结论：余量 $\xi$ 降为 $\xi/2$，余项多出 $2b_0(T'-T)(\ldots)\lVert Z\rVert^2+2\theta j\cdot j\kappa_e\sigma^{j-1}\lVert Z\rVert^2$。取 $T'=U_*$、$\kappa_e=O(1/n)$ 时，这些项对 $n$ 可略。
   - 对应纸面 le:dir-return："the weighted kernel from $T_*$ to $n$ costs $CT_*^{-1/20}\lVert Y_h\rVert^2$, without a factor $C^j$"。
 - **一个权区间上的能量步（长返回窗口）**（`M4IntervalEnergy.lean`，已机器验证）：`winErr`、`interval_energy`。
-  - 在 $[r_1-T_0,r_1]$ 上实例化 `slab_step`，取：
+  - 在 $[r_a,r_1]$（$r_1-T_0\le r_a<r_1$，$r_a\ne r_1-T_1$）上实例化 `slab_step`。首段取 $r_a=0$（零初值，纸面 $r_0'=\max(0,r_1-T_0)$）。取：
     - $W_n(r_1-r)=\mathcal S_n$、$W_s(r_1-r)=\mathcal S_s$；
     - 返回 $G=\int_0^{T'}G_{\mathcal S_s}$（长窗口）；
     - 常数误差 $\eta_0$，源项 $C_{\rm src}\chi^2$。
