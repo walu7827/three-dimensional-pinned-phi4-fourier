@@ -613,6 +613,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 层能量的连续性（`hNc`）；
     - 核尾 $12b_0\int_T^{T'}g_A\le\theta$、$2\theta\le\xi_l/2$。
   - descent 一项由 `desc_slab_unif` 给出对 $r$ 一致的常数界 $E_{i,l}$。
+- **对有限层范围一致的可略性**（`M4NeglSup.lean`，已机器验证）：`negl_sup`、`le_sup'_of`。
+  - pr:dir-energy 的 $\eta_*$ 须同时界住所有层 $i\le m_*$、所有插入数 $l\le P$ 的误差。
+  - 沿板序列，有限最大值在某一层取到。所以只要误差沿每个层指标序列都可略，其最大值就可略（`negl_sup`）。
+  - "对 $i\le m_*$ 一致"由此读出：每个逐层的界（`negl_descE` 等）都沿任意满足 $i_k\le m_*(n_k)$ 的序列 $i_k$、$l_k$ 陈述。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
