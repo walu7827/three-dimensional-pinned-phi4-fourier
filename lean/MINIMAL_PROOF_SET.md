@@ -583,6 +583,16 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 输入是递推在整段 $[0,B]$ 上的界，含线性起步 $\lVert Z_{i,l'}(u)\rVert\le uK_{l'}$（`rec_small_r`）。
   - `newErrS_unif` 的假设已放宽：核上界只需在 $[0,nB]$ 上非负。
   - $E$ 的每一项都已有沿序列的可略性：`negl_newErrS`、`negl_oldBS`、`negl_insSumS`、`negl_switch_desc`、`negl_switch_ret`。延迟项 $X_b\,\mathrm{delay}(U_*)$、$U_*K/n$ 和首段项 $|b_0|(T^2/n)\cdots$ 只含 $U_*^{-1/13}$ 或 $U_*^2/n$，因而可略。尚需把它们合成为 $E$ 的一条可略性结论。
+- **一致 descent 误差可略**（`M4DescENegl.lean`，已机器验证）：`negl_Ustar_sq`、`negl_delay_Ustar`、`retGK_mono_a`、`negl_descE`。
+  - `desc_slab_unif` 的误差 $E$ 取两窗口 $T=U_t=U_*=n^{1/10000}$ 时，沿序列可略（`negl_descE`）。
+  - $E$ 的六部分逐一可略：
+    - 新腿误差：`negl_newErrS`；输入来自 `negl_cut_inputs`，要求 $C_d\le Kn^{-1/2}$；
+    - 无延迟部分的旧腿误差：`negl_oldBS`；
+    - 延迟部分：coarse 因子乘 $\mathrm{delay}(U_*)\le n^{-1/130000}$（`negl_delay_Ustar`），或乘 $U_*/n$；
+    - 插入：`negl_insSumS`；
+    - 首段：coarse 因子乘 $U_*^2/n=n^{-4999/5000}$（`negl_Ustar_sq`）；
+    - 两项换权：`negl_switch_desc`、`negl_switch_ret`。$\lVert U^{-1}\rVert\le a_0$ 由 `retGK` 对 $a$ 的单调性（`retGK_mono_a`）处理。
+  - 尚需的输入：核尾 $\int_{U_*}^{nB}g_0$ 可略、核头 $\int_0^{U_*}g_0$ coarse（`g0_tail_head` 给出）；近时间局部性项 $U_*Cl\,e^{U_*\kappa}e^{-\mu R/2}$ 可略；以及递推的各个 coarse 界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
