@@ -786,3 +786,4 @@ import SlabHeat3D.M6CollisionReal
 import SlabHeat3D.M6LegPrimitive
 import SlabHeat3D.M6FreeStationary
 import SlabHeat3D.M6Field
+import SlabHeat3D.M6Stationary
