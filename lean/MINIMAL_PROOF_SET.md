@@ -557,6 +557,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `coarse_wS`：在 $d=2i+3$、$i+4\le A(m_*+1)$ 时，`wS` 是 coarse 因子。
   - 于是由已有的 `negl_oldB`、`negl_insSum` 得到 `negl_oldBS`、`negl_insSumS`，即两项误差仍可略。
   - 至此 `desc_slab_S` 右端只剩三项未证可略：首段窗口项 $\lVert\int_{nr}^{T'}\rVert$（仅当 $r<T'/n$），以及两项换权误差（$\propto\lVert S_s-S_l\rVert=O(1/n)$）。
+- **换权误差可略**（`M4SwitchNegl.lean`，已机器验证）：`retGK_eq`、`coarse_retGK1`、`coarse_raiseCost`、`negl_switch_ret`、`negl_switch_desc`。
+  - `desc_slab_S` 中把返回权由 $S_s$ 换为局部部分 $S_l$ 的两项误差，都对 $\delta=\lVert S_s-S_l\rVert$ 线性，且 $\delta\le K/n$（`ss_sloc_norm`）。
+  - 第一项为 $|n\varepsilon|(d+2)(d+3)\rho_d(d+3)\delta\sigma^{d+2}\lVert Z_{i+1}\rVert$。因 $n\varepsilon\delta\le\varepsilon K$，在 $\varepsilon$ 可略时它可略（`negl_switch_desc`）。
+  - 第二项为 $|b_0|T'\,\mathrm{retGK}(\delta)\lVert Z_i\rVert$。有 $\mathrm{retGK}(\delta)=\delta\,\mathrm{retGK}(1)$，且 $T'\delta\le U_*K/n$，故它可略（`negl_switch_ret`）。
+  - 至此 `desc_slab_S` 右端各项中，只剩首段窗口项（$r<T'/n$）的可略性未证。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
