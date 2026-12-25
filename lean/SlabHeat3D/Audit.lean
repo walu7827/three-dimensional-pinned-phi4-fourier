@@ -5,3 +5,5 @@
 #print axioms SlabHeat3D.pair_below
 #print axioms SlabHeat3D.pair_test_three
 #print axioms SlabHeat3D.pair_polar_three
+#print axioms SlabHeat3D.pair_grade_proj
+#print axioms SlabHeat3D.pair_polar_gram

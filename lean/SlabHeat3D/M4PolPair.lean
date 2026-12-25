@@ -160,6 +160,32 @@ theorem pair_polar_three (hn : 0<n) (m : ℕ) (hm : i+5 ≤ m+1) {U A : Matrix I
     Finset.sum_const_zero]
   ring
 
+
+include hν hg hε in
+/-- A grade is read only by the same grade of the test: `⟨x,w⟩=⟨Π_{2l}x,w⟩`. -/
+theorem pair_grade_proj (m : ℕ) {l : ℕ} (hl : 1 ≤ l) (hlm : l ≤ m+1) (w : PS (2*(m+1)))
+    (hw : (w : H) ∈ gibbsNextGrade (n:=n) (M:=M) hν hg hε (2*(l-1))) (x : PS (2*(m+1))) :
+    ⟪(x : H),(w : H)⟫_ℝ=⟪((GR m ⟨l,by omega⟩ x : PS (2*(m+1))) : H),(w : H)⟫_ℝ := by
+  have ew : GR m ⟨l,by omega⟩ w=w := by rw [grV_of_grade hν hg hε m w hw hl ⟨l,by omega⟩,if_pos rfl]
+  have e1 : ⟪x,w⟫_ℝ=⟪GR m ⟨l,by omega⟩ x,w⟫_ℝ := by
+    conv_lhs => rw [← ew]
+    rw [← ContinuousLinearMap.adjoint_inner_left,grV_adj hν hg hε m]
+  exact e1
+
+include hν hg hε in
+/-- **`⟨x,O_jZ⟩=j!⟨x_j,E_jZ⟩`** with the true Gram operator at degree `j=2(i+2)`. -/
+theorem pair_polar_gram (m : ℕ) (hm : i+3 ≤ m+1) {U : Matrix I I ℝ} {r : ℝ}
+    {O₂ : symmetricTensors J (2*(i+2)+1+1) →ₗ[ℂ] (Ph → ℂ)} {E₂ Q₂}
+    (hD₂ : DiagonalGradeEstimate U ν g ε r O₂ E₂ Q₂)
+    {Z : SlotArray J (2*(i+2)+2)} (hZ : SlotSymmetric Z) (w : PS (2*(m+1))) (ew : (w : H)=(O U Z).val)
+    (x : PS (2*(m+1))) {h₂ : SlotArray J (2*(i+2)+2)} (hh₂ : SlotSymmetric h₂)
+    (e₂ : (O U h₂).val=((GR m ⟨i+3,by omega⟩ x : PS (2*(m+1))) : H)) :
+    ⟪(x : H),(w : H)⟫_ℝ=((2*(i+2)+2).factorial:ℝ)*∑ t,h₂ t*((E₂ (symC Z hZ)).val t).re := by
+  have hw : (w : H) ∈ gibbsNextGrade (n:=n) (M:=M) hν hg hε (2*((i+3)-1)) := by
+    rw [ew]; exact (O U Z).property
+  rw [pair_grade_proj hν hg hε m (l:=i+3) (by omega) (by omega) w hw x,← e₂,ew]
+  exact real_gram_pair hν hg hε hD₂ hh₂ hZ
+
 end
 
 end SlabHeat3D
