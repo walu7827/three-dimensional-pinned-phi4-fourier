@@ -363,6 +363,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 最后 $n$ 大、$\varepsilon$ 小。
   - 于是 `ret2_concreteSym` 的符号平移 $\le12\tau\vartheta$，带系数 $C_b$ 与深度 $R_b$ 在 $n$ 之前确定。
   - 所需输入：换权 $39m_0(a^2\sigma_b)^2\le\tau\vartheta$（由 $\delta_b$ 小给出，$m_0\propto\tau|\delta_b|$），以及冻结比较 $\le\tau K'(1/n+\varepsilon)$（`S00_frozen`）。
+- **第一式中的边界换权**（`M4DirLevelFirst.lean`，已机器验证）：`hb_bil`。
+  - `ret_weight_ten` 的权含 $E=\delta_bX_h$，其中 $X_h=(B^h)^TB^h$；$E$ 经 $\tau e_E(1+B_d^2)/2$ 进入 margin。
+  - 本引理给出 $e_E=|\delta_b|c_B^{2h}$，$c_B=\mathrm{driftCost}(\nu,1)$。
+  - 已核对 $B_d$ 来自 `dT_uniform`，只依赖 $\nu$。因此第一式的 margin 项随 $\delta_b$ 变小，不需要别的参数次序。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
