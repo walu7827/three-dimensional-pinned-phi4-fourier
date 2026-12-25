@@ -25,7 +25,7 @@ variable {ν ℓ α : ℝ} (p : 0<ν)
 
 theorem step_integrable (hα : 0<α) (s : ℝ) :
     IntegrableOn (fun t => Real.exp (-α*t)*(if s ≤ t then (1:ℝ) else 0)) (Ioi 0) := by
-  refine (decay_integrable hα).mono' ?_ (Eventually.of_forall fun t => ?_)
+  refine (exp_decay_integrable hα).mono' ?_ (Eventually.of_forall fun t => ?_)
   · exact ((Real.measurable_exp.comp (measurable_id.const_mul _)).mul
       (Measurable.ite measurableSet_Ici measurable_const measurable_const)).aestronglyMeasurable
   · rw [norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le]
@@ -152,7 +152,7 @@ include p in
 theorem free_part_integrable (hα : 0<α) :
     Integrable (fun q : ℝ × SlabWave => decay α q.1*bathDensity ν (freeExit ν ℓ) q) Q := by
   have bd : Integrable (fun q : ℝ × SlabWave => Real.exp (-α*q.1)*(1/ν)) Q :=
-    (decay_integrable hα).mul_prod (integrable_const (1/ν))
+    (exp_decay_integrable hα).mul_prod (integrable_const (1/ν))
   refine bd.mono' (((decay_cont α).measurable.comp measurable_fst).mul (free_bath_meas p)).aestronglyMeasurable
     (Eventually.of_forall fun q => ?_)
   rw [norm_mul, decay_norm]
@@ -197,7 +197,7 @@ theorem free_value (hα : 0<α) :
       have h : Measurable fun s : ℝ => ((s,exitPoint w) : ℝ × PacketPoint) := measurable_id.prodMk measurable_const
       Complex.measurable_re.comp ((zero_collision_meas p ℓ).comp h)
     have fi : IntegrableOn (fun s => Real.exp (-α*s)*(freeExit ν ℓ (s,w)).re) (Ioi 0) := by
-      refine ((decay_integrable hα).mul_const (1/2)).mono'
+      refine ((exp_decay_integrable hα).mul_const (1/2)).mono'
         ((Real.measurable_exp.comp (measurable_id.const_mul _)).mul fm).aestronglyMeasurable
         (Eventually.of_forall fun s => ?_)
       rw [norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le]
@@ -206,7 +206,7 @@ theorem free_value (hα : 0<α) :
     have e : (fun s => Real.exp (-α*s)*(exitFactorR ν w*(impactSignR (exitSide w)/2-(freeExit ν ℓ (s,w)).re)))=
         fun s => exitFactorR ν w*(impactSignR (exitSide w)/2)*Real.exp (-α*s)-
           exitFactorR ν w*(Real.exp (-α*s)*(freeExit ν ℓ (s,w)).re) := by funext s; ring
-    rw [e, integral_sub ((decay_integrable hα).const_mul _) (fi.const_mul _), integral_const_mul,
+    rw [e, integral_sub ((exp_decay_integrable hα).const_mul _) (fi.const_mul _), integral_const_mul,
       integral_const_mul, exp_ioi hα]
     have fs : freeStat ν ℓ α (exitPoint w)=α*∫ s in Ioi 0, Real.exp (-α*s)*(freeExit ν ℓ (s,w)).re := rfl
     rw [fs]; field_simp
