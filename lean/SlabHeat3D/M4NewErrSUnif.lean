@@ -14,7 +14,7 @@ open Set
 noncomputable section
 
 theorem newErrS_unif (n i : ℕ) {b0 s r B T Zs Zd Cd C0 σ : ℝ} (g0 : ℝ → ℝ) (hg : Continuous g0)
-    (hg0 : ∀ t,0 ≤ g0 t) (hn : 0<n) (hs : 0 ≤ s) (hr : 0 ≤ r) (hrB : r ≤ B) (hT : 0 ≤ T) (hTB : T ≤ n*B)
+    (hg0 : ∀ t ∈ Set.Icc 0 (n*B),0 ≤ g0 t) (hn : 0<n) (hs : 0 ≤ s) (hr : 0 ≤ r) (hrB : r ≤ B) (hT : 0 ≤ T) (hTB : T ≤ n*B)
     (hZs : 0 ≤ Zs) (hZd : 0 ≤ Zd) (hCd : 0 ≤ Cd) (hC0 : 0 ≤ C0) (hσ : 0 ≤ σ) :
     newErrS n i b0 s r (min T (n*r)) Zs Zd Cd C0 g0 σ ≤ newErrS n i b0 s B T Zs Zd Cd C0 g0 σ := by
   have hn' : (0:ℝ)<n := by exact_mod_cast hn
@@ -23,7 +23,7 @@ theorem newErrS_unif (n i : ℕ) {b0 s r B T Zs Zd Cd C0 σ : ℝ} (g0 : ℝ →
   have hT1T : T1 ≤ T := min_le_left _ _
   set w := 6*((2*i+4:ℕ):ℝ)*σ^(2*i+4-1)
   have hw : 0 ≤ w := by positivity
-  have hG : ∀ t,0 ≤ 6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)) := fun t => by have := hg0 t; positivity
+  have hG : ∀ t ∈ Set.Icc 0 (n*B),0 ≤ 6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)) := fun t ht => by have := hg0 t ht; positivity
   have cG : Continuous fun t => 6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)) := by fun_prop
   have ii : ∀ a b,IntervalIntegrable (fun t => 6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t))) MeasureTheory.volume a b :=
     fun a b => cG.intervalIntegrable _ _
@@ -43,19 +43,19 @@ theorem newErrS_unif (n i : ℕ) {b0 s r B T Zs Zd Cd C0 σ : ℝ} (g0 : ℝ →
       rw [e]
       have hrB' : n*r ≤ n*B := mul_le_mul_of_nonneg_left hrB hn'.le
       rw [← intervalIntegral.integral_add_adjacent_intervals (ii T (n*r)) (ii (n*r) (n*B))]
-      have := intervalIntegral.integral_nonneg (μ:=MeasureTheory.volume) hrB' (fun t _ => hG t)
+      have := intervalIntegral.integral_nonneg (μ:=MeasureTheory.volume) hrB' (fun t ht => hG t ⟨(mul_nonneg hn'.le hr).trans ht.1,ht.2⟩)
       linarith
     · have e : T1=n*r := min_eq_right h.le
       rw [e,intervalIntegral.integral_same]
-      exact intervalIntegral.integral_nonneg hTB (fun t _ => hG t)
+      exact intervalIntegral.integral_nonneg hTB (fun t ht => hG t ⟨hT.trans ht.1,ht.2⟩)
   -- the shift
   have a3 : (∫ t in (0)..T1,6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)))*(s*T1/n*Zs+T1/n*Zd) ≤
       (∫ t in (0)..T,6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)))*(s*T/n*Zs+T/n*Zd) := by
     have i1 : (∫ t in (0)..T1,6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t))) ≤ ∫ t in (0)..T,6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)) := by
       rw [← intervalIntegral.integral_add_adjacent_intervals (ii 0 T1) (ii T1 T)]
-      have := intervalIntegral.integral_nonneg (μ:=MeasureTheory.volume) hT1T (fun t _ => hG t)
+      have := intervalIntegral.integral_nonneg (μ:=MeasureTheory.volume) hT1T (fun t ht => hG t ⟨hT1.trans ht.1,ht.2.trans hTB⟩)
       linarith
-    have i0 : 0 ≤ ∫ t in (0)..T1,6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)) := intervalIntegral.integral_nonneg hT1 (fun t _ => hG t)
+    have i0 : 0 ≤ ∫ t in (0)..T1,6*((2*i+4:ℕ)*(σ^(2*i+4-1)*g0 t)) := intervalIntegral.integral_nonneg hT1 (fun t ht => hG t ⟨ht.1,ht.2.trans (hT1T.trans hTB)⟩)
     have s1 : s*T1/n*Zs+T1/n*Zd ≤ s*T/n*Zs+T/n*Zd := by gcongr
     have : 0 ≤ s*T1/n*Zs+T1/n*Zd := by positivity
     exact mul_le_mul i1 s1 this (i0.trans i1)

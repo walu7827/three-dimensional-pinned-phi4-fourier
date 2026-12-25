@@ -577,6 +577,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 当 $nr<U_*$ 时，递推仍小，$X\le rK\le(U_*/n)K$（`rec_small_r`），且 $\mathrm{delay}\le1$。
   - 结论（`oldB_unif`）：$\mathrm{oldB}(\min(U_*,nr),X)\le\mathrm{oldB}(U_*,0)+F\sqrt{P}\sqrt{P^3}M\cdot13(X_b\,\mathrm{delay}(U_*)+U_*K/n)$，对 $r$ 一致。两项都对 $n$ 可略：前者由 `negl_oldB`，后者由 $\mathrm{delay}(U_*)=U_*^{-1/13}$ 与 $U_*/n$。
   - 需要 $A\,\mathrm{brk}_n\ge0$（$A$ 为范数界）。
+- **descent 误差对时间一致**（`M4DescUnif.lean`，已机器验证）：`insB_mono`、`retGK_nonneg`、`desc_slab_unif`。
+  - 把 `desc_slab_S` 在各时刻 $r$ 的误差合成为一个不依赖 $r$ 的上界 $E$，对一切 $r\in[0,B]$ 成立。
+  - 用到的结果：`newErrS_unif`、`oldB_unif`、插入界对 $X$ 与 $N=nr$ 的单调性（`insB_mono`）、返回窗口首段（`window_head_le`），以及两项换权误差（$\lVert S_s-S_l\rVert\le\delta$）。
+  - 输入是递推在整段 $[0,B]$ 上的界，含线性起步 $\lVert Z_{i,l'}(u)\rVert\le uK_{l'}$（`rec_small_r`）。
+  - `newErrS_unif` 的假设已放宽：核上界只需在 $[0,nB]$ 上非负。
+  - $E$ 的每一项都已有沿序列的可略性：`negl_newErrS`、`negl_oldBS`、`negl_insSumS`、`negl_switch_desc`、`negl_switch_ret`。延迟项 $X_b\,\mathrm{delay}(U_*)$、$U_*K/n$ 和首段项 $|b_0|(T^2/n)\cdots$ 只含 $U_*^{-1/13}$ 或 $U_*^2/n$，因而可略。尚需把它们合成为 $E$ 的一条可略性结论。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
