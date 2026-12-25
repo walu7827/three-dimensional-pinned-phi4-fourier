@@ -12525,3 +12525,5 @@ import SlabHeat3D
 #print axioms SlabHeat3D.field_collision
 #print axioms SlabHeat3D.stat_fiber
 #print axioms SlabHeat3D.stat_incoming
+#print axioms SlabHeat3D.ret2_readW
+#print axioms SlabHeat3D.second_line_hS

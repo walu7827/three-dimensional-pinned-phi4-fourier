@@ -57,5 +57,32 @@ theorem first_line_hF {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ 
   refine (add_le_add (abs_add_le _ _) le_rfl).trans ?_
   linarith
 
+
+/-- The readings `⟨Y_h,(\cdot)_hY_h⟩` of `ret2_concrete` as one-leg weighted readings: with
+`W_h(X)=⟨Y_h,X_hY_h⟩`, the main term `6\sum_h(\sum_r⟨q_r\rangle_{Y_h}+⟨C\rangle_{Y_h})` is
+`\sum_h(W_h(6\sum_rq_r)+W_h(6C))`. -/
+theorem ret2_readW {j : ℕ} {S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    (Z : Ten (SlabCoord (Site n M)) j) (Y : Fin j → Ten (SlabCoord (Site n M)) j)
+    (hY : ∀ h W,wLeg S h W Z=inner ℝ (Y h) (legOp W h (Y h))) {κ : Type} [Fintype κ]
+    (q : κ → Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (Cm : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) :
+    6*∑ h,(∑ r,inner ℝ (legOp (q r) h (Y h)) (Y h)+inner ℝ (Y h) (legOp Cm h (Y h)))=
+      ∑ h,(wLeg S h ((6:ℝ) • ∑ r,q r) Z+wLeg S h ((6:ℝ) • Cm) Z) := by
+  rw [mul_sum]
+  refine sum_congr rfl fun h _ => ?_
+  rw [hY,hY,legOp_smul,legOp_smul,legOp_sum]
+  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.coe_sum',Finset.sum_apply,inner_smul_right,
+    inner_sum,real_inner_comm (Y h)]
+  ring
+
+/-- **The second line in the form `hS` of `dir_level_combine`**: the rise work is
+`b_0⟨Z,GZ⟩` up to `E` (`rise_weighted`), and `⟨GZ,Z⟩` is the weighted reading of
+`\mathcal Q` and of the commutator `C_m` up to `E'` (`ret2_concrete` with `ret2_readW`). -/
+theorem second_line_hS {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (G : E →L[ℝ] E) (x : E)
+    {Rise b0 Er E' MQ MC : ℝ} (hb0 : 0 ≤ b0) (h1 : Rise ≤ b0*inner ℝ x (G x)+Er)
+    (h2 : |inner ℝ (G x) x-(MQ+MC)| ≤ E') : Rise ≤ b0*(MQ+MC)+(b0*E'+Er) := by
+  rw [real_inner_comm] at h1
+  have := (abs_le.mp h2).2
+  nlinarith
+
 end
 end SlabHeat3D
