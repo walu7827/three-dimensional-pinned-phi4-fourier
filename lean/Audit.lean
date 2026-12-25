@@ -12560,3 +12560,11 @@ import SlabHeat3D
 #print axioms SlabHeat3D.m7_r27_262
 #print axioms SlabHeat3D.m7_kinetic_zero_width
 #print axioms SlabHeat3D.m7_intercept_eq
+#print axioms SlabHeat3D.slice_coercive
+#print axioms SlabHeat3D.joint_coercive
+#print axioms SlabHeat3D.vel_energy_trace
+#print axioms SlabHeat3D.state_coercive
+#print axioms SlabHeat3D.zero_block_lower
+#print axioms SlabHeat3D.zero_form_embed
+#print axioms SlabHeat3D.zero_closure_minimum
+#print axioms SlabHeat3D.m7_zero_unique_minimizer

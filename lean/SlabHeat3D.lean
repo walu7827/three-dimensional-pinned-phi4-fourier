@@ -818,3 +818,5 @@ import SlabHeat3D.M7Zero
 import SlabHeat3D.M7Face
 import SlabHeat3D.M7Thick
 import SlabHeat3D.M7Assembly
+import SlabHeat3D.M7Coercive
+import SlabHeat3D.M7Unique
