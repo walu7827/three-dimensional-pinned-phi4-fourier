@@ -260,3 +260,5 @@
 #print axioms SlabHeat3D.face_F
 #print axioms SlabHeat3D.dir_energy_slab
 #print axioms SlabHeat3D.dir_interval_slab
+#print axioms SlabHeat3D.deg_factor_le
+#print axioms SlabHeat3D.hsmall_eventually

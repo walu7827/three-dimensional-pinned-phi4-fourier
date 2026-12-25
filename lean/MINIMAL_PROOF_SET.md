@@ -262,6 +262,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **板递推上的单区间**（`M4DirEnergySlab.lean` 续，已机器验证）：`dir_interval_slab`。
   - 在 $(a,b)$ 上除一点外逐点用 `dir_energy_slab`，再按 `dir_interval` 积分，配端点比较 `h1`、`h0`（由 `end_lower_eta`/`end_upper_eta` 提供），得 $\sum_i(1+\xi)^{j_i}z_{1,i}\le(1-\xi)^4\sum_i(1+\xi)^{j_i}z_{0,i}+\int_a^b(c+(2m+3)\eta)+2\sum_i\varepsilon_i$，其中 $j_i=2i+4$。
   - 这是纸面 $E(r_1)\le qE(r_1-T_0)+C\int\chi^2+\eta_*$ 在板递推上的形式，可接 `dir_energy_uniform`/`dir_energy_tail`。
+- **边际对增长次数一致**（`M4DirSmall.lean`，已机器验证）：`hsmall_eventually`。
+  - `level_absorb_full` 的条件 `hsmall` 中，带 $(7/4)^{j-1}4^j$ 的项都乘权修正的 $e=\kappa/n$，而 $j\le2m_*(n)+4$ 随 $n$ 增长。
+  - 由 `coarse_mStar_exp`（$e^{C(m_*+1)^4}$ 是粗因子）与 `deg_factor_le`（$j(7/4)^{j-1}4^j\le e^{3J}$）得：最终对所有这样的 $j$，有 $j(\kappa/n)(7/4)^{j-1}4^j\le\kappa n^{-1/2}$。
+  - 因此只要与 $j$ 无关的项满足 $4A_3+4c+2b_0k_1\le(\frac23m-\xi)/2$，`hsmall` 就以边际 $\xi<\frac23m$ 最终成立。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
