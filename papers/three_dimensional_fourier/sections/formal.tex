@@ -63,8 +63,26 @@ $\int_0^\infty ye^{-y}\bar J(y/\alpha)\,dy$, with $\bar J$ the limit in
 $\alpha\downarrow0$. For the variational value \eqref{eq:primal}, an even
 state solving the stationary problem minimizes $\mathcal D_\alpha$ with
 minimum $J(H)$ (\texttt{primal\_minimum}). The equality of the two values
-in Proposition~\ref{pr:cross} is not yet verified.\\[3pt]
-The remaining parts of Estimate~\ref{est:p} and Section~\ref{sec:kin}
+in Proposition~\ref{pr:cross}, so that the positive-width limit equals
+$G_\ell(\alpha)$ of \eqref{eq:primal}, is verified for every $\alpha>0$
+in \texttt{m6\_r27\_259}.\\[3pt]
+The slab coefficient of Section~\ref{sec:kin} and the first limit in
+\eqref{eq:intercept}
+& Verified: the odd part of the gap in Proposition~\ref{pr:gap}
+(\texttt{real\_odd\_gap}); $0<K<\infty$ for $K=\ip{v}{\A_-^{-1}v}$
+(\texttt{odd\_conductivity\_pos}); at $\alpha=0$ a unique minimizer of
+\eqref{eq:primal} on the graph space, with minimum $G_\ell(0)$
+(\texttt{m7\_zero\_unique\_minimizer}); continuity of $G_\ell$ at
+$\alpha=0$ (\texttt{slab\_width\_continuous},
+\texttt{m7\_kinetic\_zero\_width}); $\G=G_\ell(0)>0$
+(\texttt{m7\_intercept\_eq}), with Estimate~\ref{est:p} entering as the
+same explicit hypothesis as above; the two-sided bound
+$K^2/(\ell K+2B)\le G_\ell(0)\le K/\ell$ with a face constant $B\ge0$
+(\texttt{m7\_r27\_261}); and $\ell G_\ell(0)\to K$
+(\texttt{m7\_r27\_262}). Continuity of $G_\ell$ at zero is proved
+directly; continuous dependence of the minimizer on $\alpha$ is not
+formalized separately.\\[3pt]
+The trial and residual bounds of Estimate~\ref{est:p}
 & The Lean proofs remain incomplete.\\
 \bottomrule
 \end{tabular}
