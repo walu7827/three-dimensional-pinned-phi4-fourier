@@ -172,5 +172,39 @@ theorem diag_q {k : ℕ} {ρ : ℝ} {o : symmetricTensors J (k+3) →ₗ[ℂ] (P
     rw [ec]; ring
   · exact selected_q p a s hi hil hL h1 βp hc hδ x.val (fun e => read e)
 
+/-- Cauchy–Schwarz for a real test against real parts. -/
+theorem re_pair_le {ι : Type*} [Fintype ι] (h : ι → ℝ) (v : ι → ℂ) :
+    |∑ t,h t*(v t).re| ≤ Real.sqrt (∑ t,h t^2)*cLength v := by
+  have cs := Finset.sum_mul_sq_le_sq_mul_sq univ h (fun t => (v t).re)
+  have hv : ∑ t,(v t).re^2 ≤ cMass v := sum_le_sum fun t _ => by
+    rw [Complex.sq_norm, Complex.normSq_apply]; nlinarith [sq_nonneg (v t).im]
+  rw [cLength,← Real.sqrt_mul (sum_nonneg fun t _ => sq_nonneg (h t))]
+  apply Real.abs_le_sqrt
+  exact cs.trans (mul_le_mul_of_nonneg_left hv (sum_nonneg fun t _ => sq_nonneg _))
+
+/-- **The Gram pairing of the diagonal output, to second order.** With `R` the second-order
+diagonal approximation `HZ+3εZ_sel+ε²MZ`, the pairing `Σ h·Re E(QZ)` is that of `R` up to
+`√Σh²·(1+ερ)·|QZ-R|`; the last factor is the bound of `diag_q` times `√V`. -/
+theorem gram_pair_second {k : ℕ} {W : Matrix I I ℝ} {v g' e ρ : ℝ}
+    {O : symmetricTensors J (k+1) →ₗ[ℂ] (Phase n M → ℂ)}
+    {E : symmetricTensors J (k+1) ≃ₗ[ℂ] symmetricTensors J (k+1)}
+    {Q : symmetricTensors J (k+1) →ₗ[ℂ] symmetricTensors J (k+1)}
+    (diag : DiagonalGradeEstimate W v g' e ρ O E Q) (h : (Fin (k+1) → J) → ℝ)
+    (K R : symmetricTensors J (k+1)) :
+    |∑ t,h t*((E (Q K)).val t).re-∑ t,h t*((E R).val t).re| ≤
+      Real.sqrt (∑ t,h t^2)*((1+e*ρ)*cLength ((Q K).val-R.val)) := by
+  rw [← sum_sub_distrib]
+  have eq : ∀ t,h t*((E (Q K)).val t).re-h t*((E R).val t).re=h t*((E (Q K-R)).val t).re := by
+    intro t; rw [map_sub]; simp [mul_sub]
+  simp only [eq]
+  refine (re_pair_le h _).trans (mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _))
+  have nr := diag.near (Q K-R)
+  have tri : cLength (E (Q K-R)).val ≤ cLength ((E (Q K-R)).val-(Q K-R).val)+cLength (Q K-R).val := by
+    have := coeff_add ((E (Q K-R)).val-(Q K-R).val) (Q K-R).val
+    simpa using this
+  have e2 : (Q K-R).val=(Q K).val-R.val := rfl
+  rw [e2] at nr tri
+  nlinarith [coeff_nonneg ((Q K).val-R.val)]
+
 end
 end SlabHeat3D.EulerSum
