@@ -179,3 +179,4 @@
 #print axioms SlabHeat3D.km_entry
 #print axioms SlabHeat3D.drift_offT
 #print axioms SlabHeat3D.pair_h_read
+#print axioms SlabHeat3D.rise_one_old
