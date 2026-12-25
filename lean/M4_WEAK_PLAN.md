@@ -47,6 +47,11 @@
 **进度（2026-12-25）**：
 - 已验证：检验级四项合并 `grade_total`；末次插入的检验读数 `last_ins_test`；第一行的 slot 形式 `first_grade`，含 $E_2\approx1$ 与插入 $l\ge1$；顶层升次 `top_rise`，经 $d(h)$ 给界。
 - 余下：方向能量（pr:dir-energy 三式）、人工阻尼、$\int\lVert Z_m\rVert$ 的具体界，以及总装。
+- 方向能量进度（2026-12-25）：
+  - 端点比较已完成：`end_weight_lower`/`end_weight_upper`、`end_lower_eta`/`end_upper_eta`。误差 $\eta$ 由 $\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2$ 控制。
+  - eq:dir-sum 已有机器形式 `slab_sum_deriv`。
+  - 逐级合成已完成 `hP`（`level_hP`）、`hK`（`level_hK`），面项一般付费 `face_pay_c`。
+  - 余下：`hT`（`dir_transport_tenC` 代入）、`hF`（`ret_weight_ten` 加 gr-shift）、`hS`（`ret2_concrete` 加 `rise_weighted`）的具体代入，逐级不等式 → `dir_levels` → `dir_interval` → 迭代。
 
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
