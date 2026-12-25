@@ -128,3 +128,6 @@
 #print axioms SlabHeat3D.o4_slot
 #print axioms SlabHeat3D.o2_slot
 #print axioms SlabHeat3D.dF_read
+#print axioms SlabHeat3D.chain_sum_deriv
+#print axioms SlabHeat3D.slab_sum_first
+#print axioms SlabHeat3D.slab_sum_next
