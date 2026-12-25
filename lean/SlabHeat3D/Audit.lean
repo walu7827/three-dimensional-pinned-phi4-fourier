@@ -89,3 +89,6 @@
 #print axioms SlabHeat3D.coarse_mixed
 #print axioms SlabHeat3D.insB_le
 #print axioms SlabHeat3D.negl_insSum
+#print axioms SlabHeat3D.negl_newErr
+#print axioms SlabHeat3D.negl_cut_inputs
+#print axioms SlabHeat3D.negl_cut_tail
