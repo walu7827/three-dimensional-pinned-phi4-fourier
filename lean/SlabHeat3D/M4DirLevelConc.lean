@@ -73,8 +73,8 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
     (hM : ∀ k,(nS k:ℝ) ≤ Am*MS k) (hε0 : ∀ k,0 ≤ εS k) (hs : ∀ k,3*εS k<ν^4) (hε : Tendsto εS atTop (𝓝 0))
     {ℓ1 : ℝ} (hnε : ∀ k,(nS k:ℝ)*εS k^2 ≤ ℓ1) :
     ∃ τ T ξ : ℝ,0<τ ∧ τ ≤ 1 ∧ 0 ≤ T ∧ 0<ξ ∧
-    ∃ K δ Cf D0 κe KX bF Bd κg τ₀ Qg Cn δb : ℝ,0 ≤ K ∧ 0<δ ∧ 0 ≤ Cf ∧ 0 ≤ D0 ∧ 0 ≤ κe ∧ 0 ≤ KX ∧ 0<bF ∧
-      0 ≤ Bd ∧ 0 ≤ κg ∧ 0<τ₀ ∧ 0 ≤ Qg ∧
+    ∃ K δ Cf D0 κe KX bF Bd κg τ₀ Qg Cn δb KH : ℝ,0 ≤ K ∧ 0<δ ∧ 0 ≤ Cf ∧ 0 ≤ D0 ∧ 0 ≤ κe ∧ 0 ≤ KX ∧ 0<bF ∧
+      0 ≤ Bd ∧ 0 ≤ κg ∧ 0<τ₀ ∧ 0 ≤ Qg ∧ 0 ≤ KH ∧ 0<δb ∧ δb*driftCost ν 1^(2*(2*R0+4)) ≤ κ/432 ∧
     ∀ {ι' : Type} [Fintype ι'] (Hh : ℝ) (a τi : ι' → ℝ) (z : ι' → ℤ × ℤ),
       (∀ (s : Bool) (k : SlabWave),‖dT ν T k s-∑ i,(a i:ℂ)*Complex.exp (Complex.I*(τi i*(waveSign s*om ν k)))*
         (fourier (z i).1 k.2.1*fourier (z i).2 k.2.2)‖ ≤ T^(-2:ℝ)) →
@@ -89,8 +89,12 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
       let U := hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k)
       let B := (energyDriftMatrix U)ᵀ
       ∃ Hb : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ,Hbᵀ=Hb ∧
+      (∀ y : SlabCoord (Site (nS k) (MS k)) → ℝ,|bil Hb y y| ≤ KH*∑ l ∈ Finset.range (2*R0+5),faceMom U y l^2) ∧
       let Sw := fun t => 1+τ • (symA U ν S c d fE fO t-Cn • Hb+δb • ((B^(2*R0+4))ᵀ*B^(2*R0+4)))
       let Ss := fun t => (1/2:ℝ) • (Sw t+(Sw t)ᵀ)
+      (∀ t ∈ Set.Icc 0 T0,t ≠ T1 → (Ss t)ᵀ=Ss t ∧ (Ss t).PosSemidef ∧
+        (Ss t-(1/2:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)).PosSemidef ∧
+        ((3/2:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)-Ss t).PosSemidef) ∧
       let Hr := fun r : Fin 3 → Option ({i // i ∈ S} × Bool) =>
         HmC (n:=nS k) (M:=MS k) ν (c3 ν (fun l b => rcw (gW ν S (fun i => TE i) (fun i => TO i) (r l) b)) T)
       let Kc := fun t => (12*b0) • ∑ r,posJ (n:=nS k) (M:=MS k)
@@ -168,6 +172,13 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
     have e : δb*eB*(1+Bd^2)/2=δb*(eB*(1+Bd^2)/2+1)-δb := by ring
     rw [e]; linarith
   obtain ⟨τ1,KH,hτ1,hKH,hTr2⟩ := hTr hδb
+  have hδb432' : δb*eB ≤ κ/432 := by
+    have hq1 : δb*eB ≤ δb*eB*(1+Bd^2) := le_mul_of_one_le_right (mul_nonneg hδb.le heB0) (by nlinarith [sq_nonneg Bd])
+    have hq2 : κ/(864*(bp+1)) ≤ κ/864 := div_le_div_of_nonneg_left hκ.le (by norm_num) (by linarith)
+    have e : κ/432=2*(κ/864) := by ring
+    have e2 : δb*eB*(1+Bd^2)=2*(δb*eB*(1+Bd^2)/2) := by ring
+    linarith only [hq1,hq2,hδbE,e,e2]
+  have hδb432 : δb*driftCost ν 1^(2*(2*R0+4)) ≤ κ/432 := hδb432'
   obtain ⟨σr,K1,Bs,Gr,Dr,KA,hσr,hK1,hDr,hKA,hRW⟩ := ret_weight_ten p he0 he0p.le S T0 hc A R0
     (fun i => ⇑(TE i)) (fun i => ⇑(TO i)) (fun i => (hT i).2.2.1) (fun i => (hT i).2.2.2) hBT hτ1.le hCn hKH
     (2*R0+5) hBd0 hBd
@@ -291,8 +302,8 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   set ξf := mP/3 with hξfd
   have hξf : κ*τ/6 ≤ ξf := by rw [hξfd]; linarith
   have hκτ : 0<κ*τ := mul_pos hκ hτ0
-  refine ⟨τ,T,ξf/2,hτ0,hτ1',hT0,by linarith,Kt0,δ,CfT,D0,κe,τ*KR,min bF0 bT,Bd,κg,τ₀,Qg,Cn,δb,hKt0,hδ,hCfT,hD0,hκe,
-    mul_nonneg hτ0.le hKR,lt_min hbF0 hbT,hBd0,hκg,hτ₀,hQg,?_⟩
+  refine ⟨τ,T,ξf/2,hτ0,hτ1',hT0,by linarith,Kt0,δ,CfT,D0,κe,τ*KR,min bF0 bT,Bd,κg,τ₀,Qg,Cn,δb,KH,hKt0,hδ,hCfT,hD0,hκe,
+    mul_nonneg hτ0.le hKR,lt_min hbF0 hbT,hBd0,hκg,hτ₀,hQg,hKH,hδb,hδb432,?_⟩
   intro ι' _ Hh a τi z happ fl1 fl2 hHh hτi
   -- the conditions along the sequence
   have hnR : Tendsto (fun k => (nS k:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp hn
@@ -365,8 +376,12 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   -- transport
   obtain ⟨Hb,hHbT,hHb1,hHb2,⟨cb,hcb1,hcb2⟩,hrest⟩ := hTr2 hτ0.le hττ1 hδ (nS k) (MS k) (εS k) (hε0 k) (hs k) hεe0 hR h2n 0
     (fun i => (hprof i).trans (min_le_left _ _)) (fun i => ⟨(hPt i).1,(hPt i).2,hpE i,hpO i⟩)
-  refine ⟨Hb,hHbT,?_⟩
-  intro Sw Ss Hr Kc Kc' Cm t ht htT Sn Sn'
+  refine ⟨Hb,hHbT,hHb2,?_⟩
+  intro Sw Ss
+  refine ⟨fun t htI htT => (hrest t htI htT (Kc:=fun _ => (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ))
+    (Kc':=0) (κ:=0) (fun i j => by simpa using hasDerivAt_const t (0:ℝ)) (fun y => by simp [bil])
+    (by rw [zero_div]; norm_num)).1,?_⟩
+  intro Hr Kc Kc' Cm t ht htT Sn Sn'
   have htI : t ∈ Set.Icc 0 T0 := ⟨ht.1.le,ht.2.le⟩
   have hHr : ∀ r,‖Hr r‖ ≤ GH := fun r => mat_norm_of_vec _ hGH (gW_HmC_vec p S TE TO hWg hflg hT0 r)
   have hKc := hkc (nS k) (MS k) Hr hHr τ hτI t htI htT (12*b0)

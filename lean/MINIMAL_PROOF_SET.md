@@ -441,6 +441,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - `slab_end_upper`：剩余时间 $T_0$ 处 $N^{S(T_0)}\le q^j\lVert Z\rVert^2+j\eta$，$q=1-\kappa\tau+\zeta+\tau K_0(\dots)+\tau e_E$，其中 $y^TEy\le e_E|y|^2$ 界住 eq:dir-S 的附加符号 $E=\delta_b(B^h)^TB^h$，端点符号输入 $b(T_0)\le-\kappa$。
   - $\eta=(\frac32)^{j-1}c_\eta(\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2)$，$c_\eta$ 由面带、面权与 $H_b$ 的界确定。这补上了此前"$T_0$ 端 $\delta_b$ 项并入 $q$"的缺口。
   - 尚需：从 `level_slab` 导出同一 $H_b$ 的面矩界、$S_s(0),S_s(T_0)$ 的半正定与 $\le\frac32$；$W_n$ 与 $W_s$ 在端点之差 $\lVert n^{-1}\mathrm{sym}K_c\rVert$ 用 `pair_sub_weight` 付；$\lVert\mathsf C_jZ_i\rVert$ 接到粗残差。
+- `level_slab` 的结论另导出端点比较所需的数据（同文件）：$H_b$ 的面矩界 $|y^TH_by|\le K_H\sum_{l<2R_0+5}\lVert P_l(y)\rVert^2$（$K_H$ 列入常数）；$t\in[0,T_0]\setminus\{T_1\}$ 处 $S_s(t)$ 对称、半正定、$\frac12\le S_s(t)\le\frac32$；$\delta_b>0$ 且 $\delta_b\,c_D^{2(2R_0+4)}\le\kappa/432$（$c_D$=`driftCost ν 1`），供 `slab_end_upper` 把 $\delta_b(B^h)^TB^h$ 并入 $q$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
