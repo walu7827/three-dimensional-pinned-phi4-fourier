@@ -106,7 +106,7 @@ theorem rowq_of_cut (A Ar Cr : G) {r : ℕ} (nA : near192 site192 site192 r Ar)
     RowQ U A (r+r) (rowC ν cA δA δC) ((δA*forwardCost ν 1+(cA+δA)*δC)*(1+1/ν)) := by
   intro b
   obtain ⟨nl,el⟩ := rows_q p a s A Ar Cr nA nC hA eA eC b
-  have fp : 0 ≤ forwardCost ν 1 := zero_le_one.trans (forward_cost_one zero_le_one)
+  have fp : 0 ≤ forwardCost ν 1 := (norm_nonneg (shortChart U)).trans (chart_norm192 p a s)
   have hc0 : 0 ≤ cA := (norm_nonneg _).trans hA
   have hd0 : 0 ≤ δA := (norm_nonneg _).trans eA
   have he0 : 0 ≤ δC := (norm_nonneg _).trans eC
@@ -114,18 +114,18 @@ theorem rowq_of_cut (A Ar Cr : G) {r : ℕ} (nA : near192 site192 site192 r Ar)
     have := norm_sub_le A (A-Ar); rw [sub_sub_cancel] at this; linarith
   have hCr : ‖Cr‖ ≤ forwardCost ν 1+δC := by
     have := norm_sub_le (shortChart U) (shortChart U-Cr); rw [sub_sub_cancel] at this
-    linarith [chart_norm192 p a s]
+    have := chart_norm192 (n:=n) (M:=M) p a s
+    linarith
   have hL : ‖pick194 (Ar*Cr) b‖ ≤ (cA+δA)*(forwardCost ν 1+δC) :=
     (pick_norm194 _ _).trans ((l2_opNorm_mul _ _).trans
       (mul_le_mul hAr hCr (norm_nonneg _) (by positivity)))
-  have one : 1 ≤ 1+1/ν := by have : 0 ≤ 1/ν := by positivity
-                                linarith
+  have one : 1 ≤ 1+1/ν := le_add_of_nonneg_right (by positivity)
   have big : (cA+δA)*(forwardCost ν 1+δC) ≤ (cA+δA)*(forwardCost ν 1+δC)*(1+1/ν) :=
     le_mul_of_one_le_right (by positivity) one
   refine ⟨_,nl,?_,?_,?_,el⟩
   · unfold rowC; linarith
-  · exact (pick_norm194 _ _).trans (hA.trans (by unfold rowC; have : 0 ≤ (cA+δA)*(forwardCost ν 1+δC)*(1+1/ν) := by positivity
-                                                                 linarith))
+  · have : 0 ≤ (cA+δA)*(forwardCost ν 1+δC)*(1+1/ν) := by positivity
+    exact (pick_norm194 _ _).trans (hA.trans (by unfold rowC; linarith))
   · refine ((l2_opNorm_mul _ _).trans (mul_le_mul hL (chart_inverse_norm192 p a s) (norm_nonneg _)
       (by positivity))).trans ?_
     unfold rowC; linarith
