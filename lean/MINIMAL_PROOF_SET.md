@@ -240,6 +240,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 输入：读取式 $\lvert\langle S_sZ,D_{[j]}Z\rangle+L\rvert\le k_0jN^{S_s}+F$（`ret_weight_ten`）、比较式 $\lVert\mathcal PZ-D_{[j]}Z-\mathsf X_{[j]}Z\rVert\le\rho$（`gr_shift_leg`）、$\lVert S_n-S_s\rVert\le e$。
   - 结论：$\lvert\langle S_n^{\otimes j}Z,\mathcal PZ\rangle+L\rvert\le(k_0+\sqrt3\varepsilon)jN^{S_s}+F+(7/4)^j\lVert Z\rVert\rho+je(7/4)^{j-1}\lVert Z\rVert\lVert\mathcal PZ\rVert$。
   - 对应 `level_absorb_full` 的 $E_1\le k_1jN_s+\dots+E_{1r}$：$k_1=k_0+\sqrt3T^{-2}$ 与 $j$ 无关；带 $(7/4)^j$ 的两项进入 $E_{1r}$，分别由 $\rho$ 与 $e=\kappa/n$ 承担。
+- **输运读出的一致界与 `hX`**（`M4DirSymRDNorm.lean`，已机器验证）：
+  - `nvel_abs`（$\lvert\partial_k\omega\rvert\le1/\nu$）、`om_abs`、`aB_abs`：符号系数有界。
+  - `quantSymC_norm`：由 `quantSymC_bil_le` 与对称性 `quantSymC_tr`（经 `sym_norm_le`）得量子化符号的算子范数界。
+  - `symRD_norm`：$\lVert\mathrm{RD}(t)\rVert\le K_R$，对板与 $t\in[0,T_0]$ 一致（`symRD_quant` 加分片光滑系数的界）。
+  - `level_hX`：$\sum_hW^{S_n}_h(X)\le\sum_hW^{S_s}_h(X)+j\cdot j(7/4)^{j-1}eK\lVert Z\rVert^2$。取 $X=\tau\,\mathrm{RD}$、$e=\kappa/n$，误差由 $n$ 承担。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

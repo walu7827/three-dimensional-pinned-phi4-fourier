@@ -253,3 +253,6 @@
 #print axioms SlabHeat3D.first_line_leg
 #print axioms SlabHeat3D.gr_shift_leg
 #print axioms SlabHeat3D.hF_leg
+#print axioms SlabHeat3D.quantSymC_norm
+#print axioms SlabHeat3D.symRD_norm
+#print axioms SlabHeat3D.level_hX
