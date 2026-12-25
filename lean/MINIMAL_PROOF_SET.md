@@ -277,6 +277,17 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 则最终对所有 $j\le2m_*(n)+4$，有 $jD\le(n-A_1)4^{1-j}$ 且 $n-A_1\ge0$。
   - 证明：$j28^j\le e^{5J}\le n^{1/4}$（`coarse_mStar_exp`），故左端 $\lesssim n^{3/4}\ll n$。
 - **`first_face_pay`**（`M4DirLevelEnergy.lean` 续，已机器验证）：`ret_weight_ten` 中第一行读数的不加权面项，经 `band_le_depth`、`faceWt_eq_depth` 与第三行界 $\lVert(D_{\sigma/2})_hZ\rVert^2\le C_f(G+F_h)$，化成 `hE1` 的形式 $D_H(jG+F)$，其中 $D_H=(3/2)^{j-1}(Ce^{\sigma R}+C')C_f$。
+- **一级不等式取各引理的原始输出**（`M4DirLevelFull.lean`，已机器验证）：`level_full`。
+  - 这是 `level_energy`，但每个输入都直接取其引理给出的形式：
+    - 输运：`dir_transport_tenC`，经 `level_hT`。
+    - 第一行：`ret_weight_ten` 与 `gr_shift_leg`，经 `hF_leg`、`first_face_pay`。
+    - 第二行：`level_hS`。
+    - 修正：`level_hK` 与 `corr_tensor`，经 `level_hEK`。
+    - 读出界：`symRD_norm`，经 `level_hX`。
+    - 严格符号：`level_hP`。
+    - 面项付费：le:dir-face 第三行，经 `level_hpay`。
+  - 结论：$\dots\le-\xi jN+(A_2+D_{\rm face}+2b_0D_H)F+2b_0E_{1r}+2E_2+E_{Kr}+E_X$，各余项由 $n$ 承担。
+  - 数值条件 `hfric`、`hsmall` 由 `hfric_eventually`、`hsmall_eventually` 最终满足。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
