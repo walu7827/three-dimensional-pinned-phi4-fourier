@@ -203,3 +203,5 @@
 #print axioms SlabHeat3D.last_ins_test
 #print axioms SlabHeat3D.first_grade
 #print axioms SlabHeat3D.matSlot_pair
+#print axioms SlabHeat3D.top_rise
+#print axioms SlabHeat3D.rise_pair_dRead
