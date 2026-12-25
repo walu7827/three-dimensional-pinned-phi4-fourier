@@ -180,5 +180,80 @@ theorem end_err_read (hn : 0<n) {U : Matrix (Site n M) (Site n M) ℝ} (hu : U�
   rw [e]
   nlinarith
 
+/-- **The face form is the squared face moment**: `y^T\,\mathrm{faceForm}((B_1^*)^l)\,y=‖P_l(y)‖^2`. -/
+theorem faceForm_faceMom (U : Matrix (Site n M) (Site n M) ℝ) (y : SlabCoord (Site n M) → ℝ) (l : ℕ) :
+    bil (faceForm (((energyDriftMatrix U)ᵀ)^l)) y y=faceMom U y l^2 := by
+  set X := ((energyDriftMatrix U)ᵀ)^l
+  have e1 : bil (faceForm X) y y=∑ x,((faceGamma (n:=n) (M:=M)*X) *ᵥ y) x^2 := by
+    rw [faceForm,bil_dot,← mulVec_mulVec,dotProduct_mulVec,vecMul_transpose]
+    simp only [dotProduct,sq]
+  rw [e1,faceMom,EuclideanSpace.norm_eq,Real.sq_sqrt (sum_nonneg fun _ _ => sq_nonneg _),← mulVec_mulVec,
+    Fintype.sum_sum_type]
+  simp only [faceGamma,fromBlocks_mulVec,zero_mulVec,add_zero,zero_add,Sum.elim_inl,Sum.elim_inr,
+    Pi.zero_apply,mulVec_diagonal,Real.norm_eq_abs,sq_abs,momL]
+  simp [X,sq]
+
+/-- **The boundary form inside the error form**: with `|y^TH_by|\le K_H\sum_{l<L}‖P_l(y)‖^2`
+(le:dir-boundary, `dir_trans_ten`), `A+sH_b\le A+|s|K_H\sum_{l<L}\mathrm{faceForm}((B_1^*)^l)`. -/
+theorem err_Hb_le {U : Matrix (Site n M) (Site n M) ℝ} {Hb A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    {KH : ℝ} {L : ℕ} (hH : ∀ y,|bil Hb y y| ≤ KH*∑ l ∈ range L,faceMom U y l^2) (s : ℝ) (y : SlabCoord (Site n M) → ℝ) :
+    bil (A+s • Hb) y y ≤ bil (A+(|s| *KH) • ∑ l ∈ range L,faceForm (((energyDriftMatrix U)ᵀ)^l)) y y := by
+  have hs : ∀ L' : ℕ,bil (∑ l ∈ range L',faceForm (((energyDriftMatrix U)ᵀ)^l)) y y=∑ l ∈ range L',faceMom U y l^2 := by
+    intro L'
+    induction L' with
+    | zero => simp [bil]
+    | succ L' ih => rw [sum_range_succ,bil_add,ih,faceForm_faceMom,sum_range_succ]
+  rw [bil_add,bil_add,bil_smul,bil_smul,hs]
+  have h1 := hH y
+  have h2 : s*bil Hb y y ≤ |s| *|bil Hb y y| := by rw [← abs_mul]; exact le_abs_self _
+  have h3 := mul_le_mul_of_nonneg_left h1 (abs_nonneg s)
+  linarith
+
+/-- **The endpoint at remaining time `0`, with its errors read**: the one-leg bound of
+`end_weight_lower` and the face reading give `N^S\ge q^j‖Z‖^2-jq^jη` with
+`η=(\frac32)^{j-1}((Ce^{σR}+c')C_f+|s_H|K_H\sum_{l<L}β^{2l})(‖Z‖‖\mathsf C_jZ‖+‖\mathsf C_jZ‖^2)`. -/
+theorem end_lower_eta (hn : 0<n) {U : Matrix (Site n M) (Site n M) ℝ} (hu : Uᵀ=U) {β : ℝ} (hβ : 0 ≤ β)
+    (hB : ‖(energyDriftMatrix U)ᵀ‖ ≤ β) {j : ℕ} {S Hb : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    (hS : S.PosSemidef) (hSc : ((3/2:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-S).PosSemidef)
+    {KH : ℝ} {L : ℕ} (hH : ∀ y,|bil Hb y y| ≤ KH*∑ l ∈ range L,faceMom U y l^2)
+    {C c' σ Cf sH : ℝ} (hC : 0 ≤ C) (hc' : 0 ≤ c') (hσ : 0 ≤ σ) (hKH : 0 ≤ KH) (R : ℕ)
+    (Z : Ten (SlabCoord (Site n M)) j)
+    (hD : ∀ r,‖legOp (depthFace (n:=n) (M:=M) (σ/2)) r Z‖^2 ≤
+      Cf*(‖Z‖*‖cSum (energyDriftMatrix U)ᵀ Z‖+‖cSum (energyDriftMatrix U)ᵀ Z‖^2))
+    {q : ℝ} (hq1 : 1 ≤ q)
+    (hq : ∀ y,q*bil (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) y y-
+      bil (C • faceBand R+c' • wdiag (faceWt σ)+sH • Hb) y y ≤ bil S y y)
+    (hCf : 0 ≤ Cf) :
+    q^j*‖Z‖^2-j*q^j*((3/2:ℝ)^(j-1)*(((C*Real.exp (σ*R)+c')*Cf+(|sH| *KH)*∑ l ∈ range L,β^(2*l))*
+        (‖Z‖*‖cSum (energyDriftMatrix U)ᵀ Z‖+‖cSum (energyDriftMatrix U)ᵀ Z‖^2))) ≤ inner ℝ (prodOp (fun _ => S) Z) Z := by
+  have hK : 0 ≤ |sH| *KH := mul_nonneg (abs_nonneg _) hKH
+  have hQ : 0 ≤ ‖Z‖*‖cSum (energyDriftMatrix U)ᵀ Z‖+‖cSum (energyDriftMatrix U)ᵀ Z‖^2 := by positivity
+  refine end_lower_ten hS hq1 (by positivity) hq Z fun k hk => ?_
+  have hc := chainW_le (j:=j) hS hSc (by norm_num) k
+  exact end_err_read hn hu hβ hB (fun h => (hc h).1) (by norm_num) (fun h => (hc h).2) ⟨k,hk⟩ Z hC hc' hσ hK R L
+    (fun y => err_Hb_le hH sH y) (hD _)
+
+/-- **The endpoint at remaining time `T_0`, with its errors read**: `N^S\le q^j‖Z‖^2+jη`. -/
+theorem end_upper_eta (hn : 0<n) {U : Matrix (Site n M) (Site n M) ℝ} (hu : Uᵀ=U) {β : ℝ} (hβ : 0 ≤ β)
+    (hB : ‖(energyDriftMatrix U)ᵀ‖ ≤ β) {j : ℕ} {S Hb : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    (hS : S.PosSemidef) (hSc : ((3/2:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-S).PosSemidef)
+    {KH : ℝ} {L : ℕ} (hH : ∀ y,|bil Hb y y| ≤ KH*∑ l ∈ range L,faceMom U y l^2)
+    {C c' σ Cf sH : ℝ} (hC : 0 ≤ C) (hc' : 0 ≤ c') (hσ : 0 ≤ σ) (hKH : 0 ≤ KH) (R : ℕ)
+    (Z : Ten (SlabCoord (Site n M)) j)
+    (hD : ∀ r,‖legOp (depthFace (n:=n) (M:=M) (σ/2)) r Z‖^2 ≤
+      Cf*(‖Z‖*‖cSum (energyDriftMatrix U)ᵀ Z‖+‖cSum (energyDriftMatrix U)ᵀ Z‖^2))
+    {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+    (hq : ∀ y,bil S y y ≤ q*bil (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) y y+
+      bil (C • faceBand R+c' • wdiag (faceWt σ)+sH • Hb) y y)
+    (hCf : 0 ≤ Cf) :
+    inner ℝ (prodOp (fun _ => S) Z) Z ≤ q^j*‖Z‖^2+j*((3/2:ℝ)^(j-1)*(((C*Real.exp (σ*R)+c')*Cf+(|sH| *KH)*∑ l ∈ range L,β^(2*l))*
+        (‖Z‖*‖cSum (energyDriftMatrix U)ᵀ Z‖+‖cSum (energyDriftMatrix U)ᵀ Z‖^2))) := by
+  have hK : 0 ≤ |sH| *KH := mul_nonneg (abs_nonneg _) hKH
+  have hQ : 0 ≤ ‖Z‖*‖cSum (energyDriftMatrix U)ᵀ Z‖+‖cSum (energyDriftMatrix U)ᵀ Z‖^2 := by positivity
+  refine end_upper_ten hS hq0 hq1 (by positivity) hq Z fun k hk => ?_
+  have hc := chainW_le (j:=j) hS hSc (by norm_num) k
+  exact end_err_read hn hu hβ hB (fun h => (hc h).1) (by norm_num) (fun h => (hc h).2) ⟨k,hk⟩ Z hC hc' hσ hK R L
+    (fun y => err_Hb_le hH sH y) (hD _)
+
 end
 end SlabHeat3D
