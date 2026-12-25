@@ -1,4 +1,4 @@
-import SlabHeat3D.M4DirLevelAux
+import SlabHeat3D.M4DirLevelTop
 
 /-!
 # M4, pr:dir-energy: the bound of one level on the slab, all constants chosen
@@ -40,14 +40,23 @@ theorem c0_le {b0 card ζc nK KtB δ1 r κ' n cc : ℝ} (hb0 : 0 ≤ b0) (hnK : 
   have e : 12*b0*KtB*(δ1+δ1⁻¹*(4*r^2))=12*b0*KtB*δ1+12*b0*KtB*δ1⁻¹*(4*r^2) := by ring
   linarith
 
-set_option maxHeartbeats 4000000 in
+theorem ed_drop0 {n M : ℕ} {F : ℝ → Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    {F' : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} {c t : ℝ}
+    (h : EDeriv (fun t => F t+c • symP (0 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)) (F'+c • symP 0) t) :
+    EDeriv F F' t := by
+  simpa [symP] using h
+
+set_option maxHeartbeats 8000000 in
 /-- **One level of the slab energy, all constants chosen** (pr:dir-energy). Along `n_k→∞` with
 `n_kε_k^2` bounded and `ε_k→0`: there are `τ`, the common `T`, a margin `ξ>0` and constants such that
 for every insertion `(H,a,τ,z)` approximating `D_T` to `T^{-2}`, eventually in `k`, for the weight
 `\mathcal S_n=\mathcal S_s+n^{-1}\mathrm{sym}K_c` (its time derivative given) and every level `i\le m_*`,
 the energy of level `i` is `\le-ξj\langle\mathcal S_nZ,Z\rangle` plus the face term `F`, the insertion
-error `ρ`, the rise error `E_r+E_{sw}` and `n^{-1}`-terms. Inputs kept: the strict symbol (for every
-`τ\le1`), the bound of the trigonometric factors, and the rise (`Rs`, from `rise_weighted`). -/
+error `ρ`, the rise error `E_r+E_{sw}` and `n^{-1}`-terms. At the last level ("`\mathcal J(a)\ge0` allows
+the main term of the second line to be added to the upper bound") the weight is `\mathcal S_s` itself, with
+no rise and no correction: there the second line is the lower bound `W_h(\mathcal Q)\ge-ζ'W_h(1)-CW_h(E_R)`
+(`mainJ_P1`), which needs `a=1+τb\ge0` (`aW_nonneg`, one more smallness of `τ`). Inputs kept: the strict
+symbol (for every `τ\le1`), the bound of the trigonometric factors, and the rise (`Rs`, from `rise_weighted`). -/
 theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<e0) {ι : Type} [DecidableEq ι]
     (S : Finset ι) (TE TO : ι → C(SlabWave,ℝ))
     (hT : ∀ i,TE i ∈ trigAlg ∧ TO i ∈ trigAlg ∧ (∀ k,TE i (-k)=TE i k) ∧ ∀ k,TO i (-k)=-TO i k)
@@ -98,7 +107,7 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
       let Sn' := (1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)+
         (1/(nS k:ℝ)) • symP (Kc' t)
       EDeriv (fun t => Ss t+(1/(nS k:ℝ)) • symP (Kc t)) Sn' t ∧ Snᵀ=Sn ∧
-      ∀ i ≤ mStar (nS k),∀ (Z : Ten (SlabCoord (Site (nS k) (MS k))) (2*i+4)),
+      (∀ i ≤ mStar (nS k),∀ (Z : Ten (SlabCoord (Site (nS k) (MS k))) (2*i+4)),
       ∀ (Rise Rs Er Esw : ℝ),|Rise-Rs| ≤ Esw →
         Rs ≤ b0*inner ℝ Z ((∫ t' in (0)..T,retG (Ss t) (energyDriftMatrix U)ᵀ U i t') Z)+Er →
       ∀ (Rg : ℕ) {mL : ℝ},(∀ h l,‖legOp (layerP (M:=MS k) l) h Z‖ ≤ mL) →
@@ -113,7 +122,21 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
           (τ*K*(nS k*εS k+1+1/δ)*(7/4:ℝ)^(j-1)*Cf+D0*(7/4:ℝ)^(j-1))*
             (∑ h,‖legOp (depthFace (n:=nS k) (M:=MS k) bF) h (cSum B Z)‖^2)+
           2*b0*((7/4:ℝ)^j * ‖Z‖ * ρ+j*e*(7/4:ℝ)^(j-1) * ‖Z‖ * ‖Pz‖)+2*(Er+Esw)+
-          2*b0*(j*(j*(7/4:ℝ)^(j-1)*e * ‖(6:ℝ) • (Cm t)‖ * ‖Z‖^2))+j*(j*(7/4:ℝ)^(j-1)*e*KX * ‖Z‖^2) := by
+          2*b0*(j*(j*(7/4:ℝ)^(j-1)*e * ‖(6:ℝ) • (Cm t)‖ * ‖Z‖^2))+j*(j*(7/4:ℝ)^(j-1)*e*KX * ‖Z‖^2)) ∧
+      (EDeriv Ss ((1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)) t ∧
+      ∀ i ≤ mStar (nS k),∀ (Z : Ten (SlabCoord (Site (nS k) (MS k))) (2*i+4)),
+      ∀ (Rg : ℕ) {mL : ℝ},(∀ h l,‖legOp (layerP (M:=MS k) l) h Z‖ ≤ mL) →
+      let j := 2*i+4
+      let Pz := grP U Hh a τi z j Z
+      let ρ := j*(∑ i,|a i|)*(j*((rootShiftC ν (εS k)+Qg*Real.exp (2*Hh*κg)*Real.exp (-τ₀*Rg))*(2*Hh) * ‖Z‖+
+          2*(2*Rg+2)*mL))+j*(Bd+T^(-2:ℝ))*Hh * ‖cSum (perGen ν (nS k) (MS k)) Z‖;
+      -∑ h,wLeg (Ss t) h ((1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)) Z+
+          2*inner ℝ (prodOp (fun _ => Ss t) Z) ((nS k:ℝ) • cSum B Z)+
+          2*b0*inner ℝ (prodOp (fun _ => Ss t) Z) Pz ≤
+        -ξ*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z+
+          (τ*K*(nS k*εS k+1+1/δ)*(7/4:ℝ)^(j-1)*Cf+D0*(7/4:ℝ)^(j-1))*
+            (∑ h,‖legOp (depthFace (n:=nS k) (M:=MS k) bF) h (cSum B Z)‖^2)+
+          2*b0*((7/4:ℝ)^j * ‖Z‖ * ρ)) := by
   classical
   -- the constants fixed by the data
   obtain ⟨Kt0,Cn,bT,η₀T,CfT,hKt0,hCn,hbT,hη₀T,hCfT,hTr⟩ := dir_transport_tenC p he0 he0p.le S T0 hc A R0
@@ -151,13 +174,21 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   set σ := min σr sf with hσd
   have hσ : 0<σ := lt_min hσr hsf
   obtain ⟨bF0,hbF0,η₀F,hη₀F,CF,hCF,hface⟩ := dir_face_third p (half_pos hσ)
+  obtain ⟨Aw,hAw,haW⟩ := aW_nonneg p S TE TO (fun i _ => hT i) T0 hc
   -- `τ`
   set eE := |δb| * eB with heEd
   have heE : 0 ≤ eE := by positivity
-  set τ := min (min τ1 1) (min (1/(Cn*KH+1)) ((1/2)/(KA+Cn*KH+eE+1))) with hτd
-  have hτ0 : 0<τ := lt_min (lt_min hτ1 one_pos) (lt_min (by positivity) (by positivity))
+  set τ := min (min τ1 (min 1 (1/(Aw+1)))) (min (1/(Cn*KH+1)) ((1/2)/(KA+Cn*KH+eE+1))) with hτd
+  have hτ0 : 0<τ := lt_min (lt_min hτ1 (lt_min one_pos (by positivity))) (lt_min (by positivity) (by positivity))
   have hττ1 : τ ≤ τ1 := (min_le_left _ _).trans (min_le_left _ _)
-  have hτ1' : τ ≤ 1 := (min_le_left _ _).trans (min_le_right _ _)
+  have hτ1' : τ ≤ 1 := (min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have hτA : τ*Aw ≤ 1 := by
+    have h1 : τ ≤ 1/(Aw+1) := (min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
+    have h2 : τ*(Aw+1) ≤ 1 := by
+      calc τ*(Aw+1) ≤ 1/(Aw+1)*(Aw+1) := mul_le_mul_of_nonneg_right h1 (by positivity)
+        _ = 1 := by field_simp
+    have e : τ*Aw=τ*(Aw+1)-τ := by ring
+    rw [e]; linarith
   have hτCK : τ*Cn*KH ≤ 1 := by
     have h1 : τ ≤ 1/(Cn*KH+1) := (min_le_right _ _).trans (min_le_left _ _)
     have h2 : τ*(Cn*KH+1) ≤ 1 := by
@@ -176,6 +207,7 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   have hτI : τ ∈ Set.Icc (0:ℝ) 1 := ⟨hτ0.le,hτ1'⟩
   -- the strict symbol at this `τ`
   obtain ⟨RP,NP,CP,hCP,hPP⟩ := level_hP p S hT T0 hc hbe hτI hbm hbmp (H τ hτI) (ζ:=κ*τ/4) (by positivity)
+  obtain ⟨RJ,NJ,CJ,hCJ,hJ⟩ := mainJ_P1 p S TE TO (fun i _ => hT i) T0 hc (ζ:=12*(τ*ϑ)) (by positivity)
   -- the common `T`
   set k1 := κ*τ/(72*(bp+1)) with hk1d
   have hk1 : 0<k1 := by positivity
@@ -237,10 +269,14 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   have hC2 : 0 ≤ C2 := mul_nonneg hcb hCc
   set C3B := 12*b0*KtB*δ1⁻¹*(4*(Lf*faceC sf)^2+8) with hC3Bd
   have hC3B : 0 ≤ C3B := mul_nonneg (mul_nonneg hcK (inv_nonneg.2 hδ1.le)) (by positivity)
-  set D0 := (CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF+2*b0*((Cr*Real.exp (σ*Rr)+C1')*CF) with hD0d
-  have hD0 : 0 ≤ D0 := add_nonneg (mul_nonneg (add_nonneg (add_nonneg (mul_nonneg hCPu (Real.exp_pos _).le)
+  set D0a := (CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF+2*b0*((Cr*Real.exp (σ*Rr)+C1')*CF) with hD0ad
+  set CPt := CP+2*b0*CJ with hCPtd
+  have hCPt : 0 ≤ CPt := add_nonneg hCP (mul_nonneg (by linarith) hCJ)
+  set D0 := D0a+CPt*Real.exp (σ*(max RJ RP))*CF with hD0d
+  have hD0a : 0 ≤ D0a := add_nonneg (mul_nonneg (add_nonneg (add_nonneg (mul_nonneg hCPu (Real.exp_pos _).le)
     (mul_nonneg hC2 (Real.exp_pos _).le)) hC3B) hCF) (mul_nonneg (by linarith)
       (mul_nonneg (add_nonneg (mul_nonneg hCr (Real.exp_pos _).le) hC1') hCF))
+  have hD0 : 0 ≤ D0 := add_nonneg hD0a (mul_nonneg (mul_nonneg hCPt (Real.exp_pos _).le) hCF)
   -- the margin
   set ζ' := 12*(τ*ϑ) with hζ'd
   set mP := (κ*τ-κ*τ/4)-2*b0*ζ' with hmPd
@@ -293,7 +329,8 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
     exact Real.sqrt_le_sqrt h1
   have hAa : 0 ≤ τ*Kt0*(1+1/δ)*CfT := mul_nonneg (mul_nonneg hτK (by have := hδ.le; positivity)) hCfT
   have F10 := hfric_eventually nS hn εS hε0 (Real.sqrt_nonneg ℓ1) hD0 hAa hεc
-  filter_upwards [F1,F2,F3,F4,F5,F6,F7,F8,F9,F10] with k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  have F11 := hn.eventually_ge_atTop NJ
+  filter_upwards [F1,F2,F3,F4,F5,F6,F7,F8,F9,F10,F11] with k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
   intro fE fO hPt hpE hpO hKL hTEk hTOk U B
   -- the numbers of this `k`
   have hNr : Nr ≤ nS k := le_trans (le_trans (le_max_left _ _) (le_trans (le_max_left _ _) (le_max_left _ _))) h1
@@ -336,7 +373,12 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
   have hκn : κe/(nS k:ℝ) ≤ 1/4 := by rw [div_eq_mul_one_div]; exact h4
   obtain ⟨⟨hSsT,hSsP,hlo,hup⟩,hZ⟩ := hrest t htI htT (Kc:=Kc) (Kc':=Kc' t) (κ:=κe) hKc.1 hKc.2.1 hκn
   obtain ⟨hSnT,hSnP,hSn4,hSn7,hSs74,hSn74,hSnSs⟩ := sn_bounds hSsT hlo hup hκe hn0 hKc.2.1 hκn
-  refine ⟨ed_weight hc U ν S fE fO Hb ((B^(2*R0+4))ᵀ*B^(2*R0+4)) τ Cn δb (nS k) htT hKc.1,hSnT,?_⟩
+  have hK0 : EDeriv (fun _ : ℝ => (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) 0 t := fun i j => by
+    simpa using hasDerivAt_const t (0:ℝ)
+  have hed0 := ed_weight hc U ν S fE fO Hb ((B^(2*R0+4))ᵀ*B^(2*R0+4)) τ Cn δb (nS k) htT hK0
+  obtain ⟨-,hZ0⟩ := hrest t htI htT (Kc:=fun _ => (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) (Kc':=0) (κ:=0) hK0
+    (fun y => by simp [bil]) (by rw [zero_div]; norm_num)
+  refine ⟨ed_weight hc U ν S fE fO Hb ((B^(2*R0+4))ᵀ*B^(2*R0+4)) τ Cn δb (nS k) htT hKc.1,hSnT,?_,?_⟩
   intro i hi Z Rise Rs Er Esw hsw hrise Rg mL hmL j Pz ρ e
   have hj : j ≤ 2*mStar (nS k)+4 := by omega
   have hj4 : (4:ℝ) ≤ j := by exact_mod_cast (show 4 ≤ j by omega)
@@ -498,17 +540,19 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
       2*b0*(k1/2+Real.sqrt 3*T^(-2:ℝ))*j*(1+j*(e*(7/4:ℝ)^(j-1))*4^j) ≤ (mP*(2/3)-ξf)*j := by
     linarith only [hsm,m3,m4]
   -- `hfric`
-  have hD0e : D0*(7/4:ℝ)^(j-1)=(7/4:ℝ)^(j-1)*(CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF+
-      2*b0*((7/4:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF)) := by rw [hD0d]; ring
+  have hD0e : D0a*(7/4:ℝ)^(j-1)=(7/4:ℝ)^(j-1)*(CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF+
+      2*b0*((7/4:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF)) := by rw [hD0ad]; ring
   have hP1 : 0 ≤ (CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF :=
     mul_nonneg (add_nonneg (add_nonneg (mul_nonneg hCPu (Real.exp_pos _).le) (mul_nonneg hC2 (Real.exp_pos _).le)) hC3B) hCF
   have hP2 : 0 ≤ (Cr*Real.exp (σ*Rr)+C1')*CF := mul_nonneg (add_nonneg (mul_nonneg hCr (Real.exp_pos _).le) hC1') hCF
   have h32 : (3/2:ℝ)^(j-1) ≤ (7/4:ℝ)^(j-1) := pow_le_pow_left₀ (by norm_num) (by norm_num) _
   have hDle : (7/4:ℝ)^(j-1)*(CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF+
       2*b0*((3/2:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF)) ≤ D0*(7/4:ℝ)^(j-1) := by
-    rw [hD0e]
+    have hm : D0a*(7/4:ℝ)^(j-1) ≤ D0*(7/4:ℝ)^(j-1) := mul_le_mul_of_nonneg_right
+      (le_add_of_nonneg_right (mul_nonneg (mul_nonneg hCPt (Real.exp_pos _).le) hCF)) (pow_nonneg (by norm_num) _)
+    rw [hD0e] at hm
     have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h32 hP2) (by linarith only [hb00] : (0:ℝ) ≤ 2*b0)
-    linarith only [this]
+    linarith only [this,hm]
   have hDn0 : 0 ≤ (7/4:ℝ)^(j-1)*(CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF+
       2*b0*((3/2:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF)) := by
     have a1 : 0 ≤ (7/4:ℝ)^(j-1)*(CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF := by
@@ -561,5 +605,221 @@ theorem level_slab {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0<
       -(ξf/2)*j*inner ℝ (prodOp (fun _ => Sn) Z) Z := by ring
   rw [eqL]
   linarith only [hL,hFle,hsI,hξe]
+  -- the last level: the weight `S_s` (no correction), no rise, `\mathcal J(a)\ge0`
+  refine ⟨ed_drop0 (F:=Ss) hed0,?_⟩
+  intro i hi Z Rg mL hmL j Pz ρ
+  have hj : j ≤ 2*mStar (nS k)+4 := by omega
+  have hj4 : (4:ℝ) ≤ j := by exact_mod_cast (show 4 ≤ j by omega)
+  have hj0 : (0:ℝ) ≤ j := Nat.cast_nonneg _
+  have hIs : 0 ≤ inner ℝ (prodOp (fun _ => Ss t) Z) Z := prodOp_psd (fun _ => hSsP) Z
+  -- the first line
+  have hET : (δb • ((B^(2*R0+4))ᵀ*B^(2*R0+4)))ᵀ=δb • ((B^(2*R0+4))ᵀ*B^(2*R0+4)) := by
+    rw [transpose_smul,transpose_mul,transpose_transpose]
+  have hτK1δ : τ*K1*δr ≤ α0/2 := by
+    have e1 : (τ*K1+1)*δr=α0/2 := by rw [hδrd]; field_simp
+    have e2 : τ*K1*δr ≤ (τ*K1+1)*δr := by have e : (τ*K1+1)*δr=τ*K1*δr+δr := (by ring); linarith only [e,hδr]
+    linarith only [e1,e2]
+  have hRWc : τ*K1*(1/(nS k:ℝ)+εS k+δr+εS k^2) ≤ α0 := by
+    have e : τ*K1*(1/(nS k:ℝ)+εS k+δr+εS k^2)=τ*K1*(1/(nS k:ℝ)+εS k+εS k^2)+τ*K1*δr := by ring
+    rw [e]; linarith only [h6,hτK1δ]
+  have hFL := hRW2 (nS k) hNr (MS k) (εS k) (hε0 k) (hs k) hεe0 hR hPt hTEk hTOk Hb _ hHbT hET hHb1 hHb2 heE
+    (fun x z => hb_bil p (hε0 k) (hs k) δb (2*R0+4) x z) hτ0.le hττ1 hδr hRWc hτKA t htI Z
+  dsimp only at hFL
+  have hκrw : k1/12+(1+2*(S.card:ℝ))*((Bs*(Dr*(1+T)^(-(1:ℝ)/6))/2)*(1+Gr^2))+(τ*eE/2)*(1+Bd^2) ≤ k1/4 := by
+    have e1 : τ*eE/2*(1+Bd^2)=τ*(δb*eB*(1+Bd^2)/2) := by rw [heEd,abs_of_pos hδb]; ring
+    have e2 : τ*(κ/(864*(bp+1)))=k1/12 := by rw [hk1d]; field_simp; ring
+    have e3 : τ*(δb*eB*(1+Bd^2)/2) ≤ τ*(κ/(864*(bp+1))) := mul_le_mul_of_nonneg_left hδbE hτ0.le
+    linarith only [e1,e2,e3,hTDr]
+  have h1F : |inner ℝ (prodOp (fun _ => Ss t) Z) (cSum (DT ν T) Z)+
+      ∑ h,wLeg (Ss t) h (mainL ν τ S c d (fun i => ⇑(TE i)) (fun i => ⇑(TO i)) t) Z| ≤
+      (k1/2)*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z+
+        (3/2:ℝ)^(j-1)*∑ h,(Cr*inner ℝ (legOp (faceBand (n:=nS k) (M:=MS k) Rr) h Z) Z+
+          C1'*inner ℝ (legOp (wdiag (n:=nS k) (M:=MS k) (faceWt σ)) h Z) Z) := by
+    refine hFL.trans (add_le_add ?_ ?_)
+    · have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hκrw (by norm_num : (0:ℝ) ≤ 2))
+        (by linarith only [hj4] : (0:ℝ) ≤ j)) hIs
+      have e : 2*(k1/4)*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z=(k1/2)*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z := by ring
+      linarith only [this,e]
+    · refine mul_le_mul_of_nonneg_left (sum_le_sum fun h _ => add_le_add le_rfl
+        (mul_le_mul_of_nonneg_left (inner_legOp_mono (fun y => faceWt_bil_mono (min_le_left σr sf) y) h Z) hC1'))
+        (pow_nonneg (by norm_num) _)
+  -- the insertion
+  have hρ0 := hgr (nS k) (MS k) (hε0 k) (hs k) hT0 a τi z happ fl1 fl2 (hBd T hT0) hHh hτi Rg j Z hmL
+  have hXv := gd_vec_norm (n:=nS k) (M:=MS k) p T a τi z happ fl1 fl2
+  have hρ' : ‖Pz-cSum (DT ν T) Z-cSum (eigMat (gdsym (n:=nS k) (M:=MS k) ν T a τi z)) Z‖ ≤ ρ := hρ0
+  -- the readout
+  have hRD : ‖τ • symRD (n:=nS k) (M:=MS k) ν T1 S c d fE fO t‖ ≤ τ*KR := by
+    rw [norm_smul,Real.norm_of_nonneg hτ0.le]
+    exact mul_le_mul_of_nonneg_left (hRDn (nS k) (MS k) (fun i _ => hTEk i) (fun i _ => hTOk i) t htI) hτ0.le
+  -- the strict symbol, with the `ζ'`-shift of `\mathcal J(a)\ge0`
+  have hP0 := hPP t ht htT b0 hb0 (nS k) hNP (MS k) inferInstance (fun i _ => hTEk i) (fun i _ => hTOk i) j (Ss t) hSsP Z
+  have hPPs := level_hPP_shift hSsP Z (ζ':=ζ') (C':=CJ) (R:=RJ) hb00 hCP hCJ hP0
+  -- the second line at the last level
+  have hw0 : ∀ (W : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ) (h : Fin j),wLeg W h 0 Z=0 := fun W h => by
+    simpa using wLeg_smul W h 0 0 Z
+  have hJt := hJ t htI τ hτI (fun x hx y => haW t htI τ hτI hτA x hx y) (nS k) h11 (MS k) inferInstance j (Ss t) hSsP
+  have hStop : (0:ℝ) ≤ b0*∑ h,(wLeg (Ss t) h (mainJ (n:=nS k) (M:=MS k) ν τ S c d (fun i => ⇑(TE i)) (fun i => ⇑(TO i)) t+
+      (ζ' • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)+CJ • faceBand (n:=nS k) (M:=MS k) RJ)) Z+wLeg (Ss t) h 0 Z)+0 := by
+    rw [add_zero]
+    refine mul_nonneg hb00 (sum_nonneg fun h _ => ?_)
+    rw [hw0,add_zero,wLeg_add,wLeg_add,wLeg_smul,wLeg_smul]
+    have := hJt h Z
+    linarith only [this]
+  -- the weight
+  have hS0 : Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)=Ss t := by simp [symP]
+  have hS0' : (1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)=
+      (1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ) := by simp [symP]
+  have hSs7 : ((7/4:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)-Ss t).PosSemidef := by
+    have h := hup.add (Matrix.PosSemidef.one.smul (by norm_num : (0:ℝ) ≤ 1/4))
+    have e : (3/2:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)-Ss t+(1/4:ℝ) • 1=(7/4:ℝ) • 1-Ss t := by
+      rw [sub_add_eq_add_sub,← add_smul]; norm_num
+    rwa [e] at h
+  have hSs4 : (Ss t-(1/4:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)).PosSemidef := by
+    have h := hlo.add (Matrix.PosSemidef.one.smul (by norm_num : (0:ℝ) ≤ 1/4))
+    have e : Ss t-(1/2:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)+(1/4:ℝ) • 1=Ss t-(1/4:ℝ) • 1 := by
+      rw [sub_add,← sub_smul]; norm_num
+    rwa [e] at h
+  have hW1 : (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ))ᵀ=Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ) := by rw [hS0]; exact hSsT
+  have hW2 : (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)).PosSemidef := by rw [hS0]; exact hSsP
+  have hW3 : (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)-(1/4:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)).PosSemidef := by rw [hS0]; exact hSs4
+  have hW4 : ((7/4:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)-(Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ))).PosSemidef := by rw [hS0]; exact hSs7
+  have hW5 : ‖Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)‖ ≤ 7/4 := by rw [hS0]; exact hSs74
+  have hW6 : ‖Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)-Ss t‖ ≤ 0 := by rw [hS0,sub_self,norm_zero]
+  -- the faces
+  have hD : ∀ h,‖legOp (depthFace (n:=nS k) (M:=MS k) (σ/2)) h Z‖^2 ≤
+      CF*(∑ l,‖legOp (faceGamma (n:=nS k) (M:=MS k)) l Z‖^2+
+        ‖legOp (depthFace (n:=nS k) (M:=MS k) (min bF0 bT)) h (cSum B Z)‖^2) := fun h =>
+    (hface (nS k) (MS k) (hε0 k) (hs k) 0 h2n (fun i => (hprof i).trans (min_le_right _ _)) h Z).trans
+      (mul_le_mul_of_nonneg_left (add_le_add le_rfl (depthFace_mono (min_le_left _ _) h _)) hCF)
+  have hFT : ∑ r,‖legOp (depthFace (n:=nS k) (M:=MS k) bT) r (cSum B Z)‖^2 ≤
+      ∑ h,‖legOp (depthFace (n:=nS k) (M:=MS k) (min bF0 bT)) h (cSum B Z)‖^2 :=
+    sum_le_sum fun h _ => depthFace_mono (min_le_right _ _) h _
+  have hSF : 0 ≤ ∑ h,‖legOp (depthFace (n:=nS k) (M:=MS k) (min bF0 bT)) h (cSum B Z)‖^2 :=
+    sum_nonneg fun _ _ => sq_nonneg _
+  -- the numbers
+  have hsT0 : 0 ≤ τ*Kt0*(1/(nS k:ℝ)+εS k+δ+εS k^2/δ+(nS k:ℝ)*εS k^3) :=
+    mul_nonneg hτK (by have := hε0 k; have := hδ.le; have := hn0.le; positivity)
+  have hsT : τ*Kt0*(1/(nS k:ℝ)+εS k+δ+εS k^2/δ+(nS k:ℝ)*εS k^3) ≤ a3 := by
+    have e3 : (nS k:ℝ)*εS k^3 ≤ ℓ1*εS k := by
+      have := mul_le_mul_of_nonneg_right (hnε k) (hε0 k)
+      have e : (nS k:ℝ)*εS k^3=(nS k:ℝ)*εS k^2*εS k := by ring
+      rw [e]; exact this
+    have eδ : τ*Kt0*δ ≤ a3/2 := by
+      have e1 : (τ*Kt0+1)*δ=a3/2 := by rw [hδd]; field_simp
+      have e2 : τ*Kt0*δ ≤ (τ*Kt0+1)*δ := by have e : (τ*Kt0+1)*δ=τ*Kt0*δ+δ := (by ring); linarith only [e,hδ]
+      linarith only [e1,e2]
+    have m1 := mul_le_mul_of_nonneg_left (show 1/(nS k:ℝ)+εS k+εS k^2/δ+(nS k:ℝ)*εS k^3 ≤
+      1/(nS k:ℝ)+εS k+εS k^2/δ+ℓ1*εS k by linarith only [e3]) hτK
+    have e : τ*Kt0*(1/(nS k:ℝ)+εS k+δ+εS k^2/δ+(nS k:ℝ)*εS k^3)=
+      τ*Kt0*(1/(nS k:ℝ)+εS k+εS k^2/δ+(nS k:ℝ)*εS k^3)+τ*Kt0*δ := by ring
+    rw [e]; linarith only [m1,eδ,h5]
+  have hT2n : 0 ≤ Real.sqrt 3*T^(-2:ℝ) := mul_nonneg (Real.sqrt_nonneg _) (Real.rpow_nonneg hT0 _)
+  have hk0 : k1/2+Real.sqrt 3*T^(-2:ℝ) ≤ k1 := (add_le_add le_rfl hT2).trans_eq (add_halves k1)
+  have hk0n : 0 ≤ k1/2+Real.sqrt 3*T^(-2:ℝ) := add_nonneg (div_nonneg hk1.le zero_le_two) hT2n
+  -- `hsmall` with `e=0` and no correction
+  have hsm := h9 j hj _ hsT
+  have hq1 : 0 ≤ mP*(2/3)*j*(j*(κe/(nS k:ℝ)*(7/4:ℝ)^(j-1))*4^j) :=
+    mul_nonneg (mul_nonneg (mul_nonneg hmP0 (by norm_num)) hj0) (mul_nonneg (mul_nonneg hj0
+      (mul_nonneg (div_nonneg hκe hn0.le) (pow_nonneg (by norm_num) _))) (pow_nonneg (by norm_num) _))
+  have hq2 : 0 ≤ cc*(4*j) := mul_nonneg hcc.le (by linarith only [hj4])
+  have hq3 : 2*b0*(k1/2+Real.sqrt 3*T^(-2:ℝ))*j ≤ 2*b0*k1*j*(1+j*(κe/(nS k:ℝ)*(7/4:ℝ)^(j-1))*4^j) := by
+    have a1 : 2*b0*(k1/2+Real.sqrt 3*T^(-2:ℝ))*j ≤ 2*b0*k1*j :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hk0 (by linarith only [hb00])) hj0
+    have a2 : 0 ≤ 2*b0*k1*j*(j*(κe/(nS k:ℝ)*(7/4:ℝ)^(j-1))*4^j) :=
+      mul_nonneg (mul_nonneg (mul_nonneg (by linarith only [hb00]) hk1.le) hj0) (mul_nonneg (mul_nonneg hj0
+        (mul_nonneg (div_nonneg hκe hn0.le) (pow_nonneg (by norm_num) _))) (pow_nonneg (by norm_num) _))
+    have e : 2*b0*k1*j*(1+j*(κe/(nS k:ℝ)*(7/4:ℝ)^(j-1))*4^j)=2*b0*k1*j+2*b0*k1*j*(j*(κe/(nS k:ℝ)*(7/4:ℝ)^(j-1))*4^j) := by ring
+    rw [e]; linarith only [a1,a2]
+  have hsmall : mP*(2/3)*j*(j*(0*(7/4:ℝ)^(j-1))*4^j)+τ*Kt0*(1/(nS k:ℝ)+εS k+δ+εS k^2/δ+(nS k:ℝ)*εS k^3)*(4*j)+
+      (0+0/(nS k:ℝ))*(4*j)+2*b0*(k1/2+Real.sqrt 3*T^(-2:ℝ))*j*(1+j*(0*(7/4:ℝ)^(j-1))*4^j) ≤ (mP*(2/3)-ξf)*j := by
+    have e1 : mP*(2/3)*j*(j*(0*(7/4:ℝ)^(j-1))*4^j)=0 := by ring
+    have e2 : (0+0/(nS k:ℝ))*(4*j)=0 := by simp
+    have e3 : 2*b0*(k1/2+Real.sqrt 3*T^(-2:ℝ))*j*(1+j*(0*(7/4:ℝ)^(j-1))*4^j)=2*b0*(k1/2+Real.sqrt 3*T^(-2:ℝ))*j := by ring
+    rw [e1,e2,e3]; linarith only [hsm,hq1,hq2,hq3]
+  -- `hfric`
+  have hP1 : 0 ≤ (CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF :=
+    mul_nonneg (add_nonneg (add_nonneg (mul_nonneg hCPu (Real.exp_pos _).le) (mul_nonneg hC2 (Real.exp_pos _).le)) hC3B) hCF
+  have hP2 : 0 ≤ (Cr*Real.exp (σ*Rr)+C1')*CF := mul_nonneg (add_nonneg (mul_nonneg hCr (Real.exp_pos _).le) hC1') hCF
+  have hPt : 0 ≤ (CPt*Real.exp (σ*(max RJ RP))+0*Real.exp (σ*Rc)+0)*CF :=
+    mul_nonneg (by have := mul_nonneg hCPt (Real.exp_pos (σ*(max RJ RP))).le; linarith only [this,
+      (by ring : (0:ℝ)*Real.exp (σ*Rc)=0)]) hCF
+  have h32 : (3/2:ℝ)^(j-1) ≤ (7/4:ℝ)^(j-1) := pow_le_pow_left₀ (by norm_num) (by norm_num) _
+  have h74 : (0:ℝ) ≤ (7/4:ℝ)^(j-1) := pow_nonneg (by norm_num) _
+  have hDle : (7/4:ℝ)^(j-1)*(CPt*Real.exp (σ*(max RJ RP))+0*Real.exp (σ*Rc)+0)*CF+
+      2*b0*((3/2:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF)) ≤ D0*(7/4:ℝ)^(j-1) := by
+    have e : D0*(7/4:ℝ)^(j-1)=(7/4:ℝ)^(j-1)*((CPu*Real.exp (σ*(max Rb RP))+C2*Real.exp (σ*Rc)+C3B)*CF)+
+        2*b0*((7/4:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF))+
+        (7/4:ℝ)^(j-1)*(CPt*Real.exp (σ*(max RJ RP))+0*Real.exp (σ*Rc)+0)*CF := by rw [hD0d,hD0ad]; ring
+    have a1 := mul_nonneg h74 hP1
+    have a2 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h32 hP2) (by linarith only [hb00] : (0:ℝ) ≤ 2*b0)
+    rw [e]; linarith only [a1,a2]
+  have hDn0 : 0 ≤ (7/4:ℝ)^(j-1)*(CPt*Real.exp (σ*(max RJ RP))+0*Real.exp (σ*Rc)+0)*CF+
+      2*b0*((3/2:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF)) := by
+    have a1 : 0 ≤ (7/4:ℝ)^(j-1)*(CPt*Real.exp (σ*(max RJ RP))+0*Real.exp (σ*Rc)+0)*CF := by
+      rw [mul_assoc]; exact mul_nonneg h74 hPt
+    have a2 : 0 ≤ 2*b0*((3/2:ℝ)^(j-1)*((Cr*Real.exp (σ*Rr)+C1')*CF)) :=
+      mul_nonneg (by linarith only [hb00]) (mul_nonneg (pow_nonneg (by norm_num) _) hP2)
+    linarith only [a1,a2]
+  have hA1 : τ*Kt0*((nS k:ℝ)*εS k+1+1/δ)*(7/4:ℝ)^(j-1)*CfT*j*4^(j-1) ≤
+      τ*Kt0*(1+1/δ)*CfT*((nS k:ℝ)*εS k+1)*(7/4:ℝ)^(j-1)*j*4^(j-1) := by
+    have hq : 0 ≤ (7/4:ℝ)^(j-1)*j*4^(j-1) := mul_nonneg (mul_nonneg h74 hj0) (pow_nonneg (by norm_num) _)
+    have hne : 0 ≤ (nS k:ℝ)*εS k := mul_nonneg hn0.le (hε0 k)
+    have h1d : 0 ≤ 1/δ := by have := hδ.le; positivity
+    have a1 : (nS k:ℝ)*εS k+1+1/δ ≤ (1+1/δ)*((nS k:ℝ)*εS k+1) := by
+      have h := mul_nonneg h1d hne
+      have e : (1+1/δ)*((nS k:ℝ)*εS k+1)=(nS k:ℝ)*εS k+1+1/δ+1/δ*((nS k:ℝ)*εS k) := by ring
+      linarith only [h,e]
+    have a2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left a1 hτK) (mul_nonneg hCfT hq)
+    have e1 : τ*Kt0*((nS k:ℝ)*εS k+1+1/δ)*(7/4:ℝ)^(j-1)*CfT*j*4^(j-1)=
+      τ*Kt0*((nS k:ℝ)*εS k+1+1/δ)*(CfT*((7/4:ℝ)^(j-1)*j*4^(j-1))) := by ring
+    have e2 : τ*Kt0*(1+1/δ)*CfT*((nS k:ℝ)*εS k+1)*(7/4:ℝ)^(j-1)*j*4^(j-1)=
+      τ*Kt0*((1+1/δ)*((nS k:ℝ)*εS k+1))*(CfT*((7/4:ℝ)^(j-1)*j*4^(j-1))) := by ring
+    rw [e1,e2]; exact a2
+  obtain ⟨hfric,hDn⟩ := h10 j hj _ _ hDn0 hDle hA1
+  -- `level_full` with `K_c=C_m=0`
+  have hne : 0 ≤ (nS k:ℝ)*εS k := mul_nonneg hn0.le (hε0 k)
+  have hA2 : 0 ≤ τ*Kt0*((nS k:ℝ)*εS k+1+1/δ)*(7/4:ℝ)^(j-1)*CfT :=
+    mul_nonneg (mul_nonneg (mul_nonneg hτK (by have := hδ.le; positivity)) h74) hCfT
+  have hKk : ∑ h,wLeg (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) h (Bᵀ*(0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)+0*B-(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) Z+
+      2*b0*∑ h,wLeg (Ss t) h (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ) Z ≤
+      ∑ h,wLeg (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) h (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ) Z+(1/(nS k:ℝ))*0*∑ h,wLeg (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) h 1 Z+
+        2*b0*(j*(j*(7/4:ℝ)^(j-1)*0*‖(0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)‖*‖Z‖^2)) := by
+    have em : Bᵀ*(0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)+0*B-(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)=0 := by simp [symP]
+    rw [em]; simp only [hw0,sum_const_zero,mul_zero,zero_mul,add_zero,le_refl]
+  have hPc : ∑ h,wLeg (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) h (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ) Z ≤
+      ∑ h,wLeg (Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)) h ((0:ℝ) • (1 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)+(0:ℝ) • faceBand (n:=nS k) (M:=MS k) Rc+
+        (0:ℝ) • wdiag (n:=nS k) (M:=MS k) (faceWt σ)) Z := by
+    simp only [zero_smul,add_zero,le_refl]
+  have hL := level_full (j:=j) (Ss:=Ss t) (Sn:=Ss t+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ))
+    (Sn':=(1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)+(1/(nS k:ℝ)) • symP (0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ))
+    (B:=B) (Kc:=0) (Kc':=0) (Cm:=0) (P:=0) (Rise:=0) (E2:=0) (κ':=0) (c0:=0) (C2:=0) (C3:=0) (R2:=Rc)
+    Z Pz hW1 hSsP hlo hup hSs7 hW2 hW3 hW4
+    hSs74 hW5 hW6 (fun h => ‖legOp (depthFace (n:=nS k) (M:=MS k) (min bF0 bT)) h (cSum B Z)‖^2) hσ.le hD
+    (hZ0 Z).2.1 (hZ0 Z).2.2 hFT hA2 hCr hC1' h1F hρ' (Real.rpow_nonneg hT0 _) hXv
+    hb00 hStop le_rfl le_rfl hKk hPc hRD hCPt hPPs hsT0 hmP0 (by simp) hk0n le_rfl hDn hfric hsmall
+  rw [hS0,hS0'] at hL
+  have eqL : -∑ h,wLeg (Ss t) h ((1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)) Z+
+        2*inner ℝ (prodOp (fun _ => Ss t) Z) ((nS k:ℝ) • cSum B Z)+2*b0*inner ℝ (prodOp (fun _ => Ss t) Z) Pz=
+      (-∑ h,wLeg (Ss t) h ((1/2:ℝ) • (τ • symAt U ν T1 S c d fE fO t+(τ • symAt U ν T1 S c d fE fO t)ᵀ)) Z+
+        2*inner ℝ (prodOp (fun _ => Ss t) Z) ((nS k:ℝ) • cSum B Z-
+        (τ*Kt0*(1/(nS k:ℝ)+εS k+δ+εS k^2/δ+(nS k:ℝ)*εS k^3)) • Z)+
+        2*b0*inner ℝ (prodOp (fun _ => Ss t) Z) Pz+2*0)+
+      2*(τ*Kt0*(1/(nS k:ℝ)+εS k+δ+εS k^2/δ+(nS k:ℝ)*εS k^3))*inner ℝ (prodOp (fun _ => Ss t) Z) Z := by
+    rw [inner_sub_right,real_inner_smul_right _ Z]; ring
+  have hFle := mul_le_mul_of_nonneg_right (add_le_add_left hDle (τ*Kt0*((nS k:ℝ)*εS k+1+1/δ)*(7/4:ℝ)^(j-1)*CfT)) hSF
+  have hsI : 2*(τ*Kt0*(1/(nS k:ℝ)+εS k+δ+εS k^2/δ+(nS k:ℝ)*εS k^3))*inner ℝ (prodOp (fun _ => Ss t) Z) Z ≤
+      ξf/2*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z := by
+    refine mul_le_mul_of_nonneg_right ?_ hIs
+    have hq : κ*τ/12 ≤ ξf/2 := by linarith only [hξf]
+    have h4 := mul_le_mul hq hj4 (by norm_num) (by linarith only [hq,hκτ])
+    have e4 : κ*τ/12*4=κ*τ/3 := by ring
+    have e3 : a3=κ*τ/144 := ha3d
+    linarith only [h4,e4,e3,hsT,hκτ]
+  have hξe : -ξf*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z+ξf/2*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z=
+      -(ξf/2)*j*inner ℝ (prodOp (fun _ => Ss t) Z) Z := by ring
+  have hz : 2*b0*((7/4:ℝ)^j*‖Z‖*ρ+j*0*(7/4:ℝ)^(j-1)*‖Z‖*‖Pz‖)+2*0+2*b0*(j*(j*(7/4:ℝ)^(j-1)*0*‖(0 : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)‖*‖Z‖^2))+
+      j*(j*(7/4:ℝ)^(j-1)*0*(τ*KR)*‖Z‖^2)=2*b0*((7/4:ℝ)^j*‖Z‖*ρ) := by ring
+  rw [eqL]
+  linarith only [hL,hFle,hsI,hξe,hz]
 
 end SlabHeat3D

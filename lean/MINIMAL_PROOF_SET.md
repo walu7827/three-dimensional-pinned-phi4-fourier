@@ -402,11 +402,20 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 输出：$\tau$、公共的 $T$、边际 $\xi>0$ 与常数。对任意以 $T^{-2}$ 近似 $D_T$ 的插入 $(H,a,\tau,z)$，当 $k$ 充分大时，对权 $\mathcal S_n=\mathcal S_s+n^{-1}\mathrm{sym}K_c$（含其时间导数）与每级 $i\le m_*$，该级能量 $\le-\xi j\langle\mathcal S_nZ,Z\rangle$ 加上以下各项：面项 $F$、插入误差 $\rho$、升次误差 $E_r+E_{sw}$ 与 $n^{-1}$ 项。
   - 用到的引理：`dir_transport_tenC`、`ret_weight_ten`+`hb_bil`、`gr_shift_leg`+`gd_vec_norm`、`ret2_slab`+`level_hS_ret`、`level_corr`（$H_r=\mathrm{HmC}(c_3)$）+`kc_slab`、`level_hP`+`level_hPP_shift`、`dir_face_third`+`depthFace_mono`，以及面权统一 $\sigma=\min$。
   - 移位：输运误差 $s$ 并入边际（$\xi\to\xi/2$），结论不含人工阻尼。
+  - 最高一级（纸面 "at the last level $\mathcal J(a)\ge0$ allows the main term of the second line to be added to the upper bound"）另列一个结论：
+    - 权取 $\mathcal S_s$ 本身，不加修正 $K_c$，也没有升次项。
+    - 原因：$K_c$ 的输运 $B^TK_c+K_cB$ 是用来抵消升次读数里的对易子 $C_m$ 的；最高一级没有升次，$C_m$ 也就不出现。
+    - 第二行改用下界 $W_h(\mathcal Q)\ge-\zeta'W_h(1)-CW_h(E_R)$（`mainJ_P1`），把 $b_0\sum_hW_h(\mathcal Q+\zeta'+CE_R)\ge0$ 加进上界。
+    - 由此严格符号仍用 le:dir-strict 的原形式，面带常数并入 $D_0$。
   - 暂留为输入，后续步骤解除：
     - 严格符号（对每个 $\tau\le1$ 成立；纸面上关于 $\tau$ 线性）；
     - 三角因子的上界 $B_T$；
     - 升次 `Rs`（来自 `rise_weighted`）；
     - $0\le A_m$。
+- **最高一级的 $\mathcal J(a)\ge0$**（`M4DirLevelTop.lean`，已机器验证）：`aW_nonneg`、`jsym_nonneg`、`mainJ_P1`。
+  - `aW_nonneg`：$\tau$ 小时，权 $a=1+\tau b=\sum_r\varphi_rg_r$ 非负，对 $t\in[0,T_0]$、$x\in[0,1]$ 与波数一致成立（由 $|\varphi|\le G$、$|g|\le G_w$）。纸面 eq:dir-J 只对正符号定义 $\mathcal J(a)$，这正是那里的正性。
+  - `jsym_nonneg`：于是 $\mathcal Q$ 的符号逐点满足 $6\sum_r\varphi\varphi\varphi\,\mathrm{jLim}=\mathcal J(a)=\int a\,a\,a\,d\mu\ge0$（`jLim_tri_false`，$\mu$ 非负）。
+  - `mainJ_P1`：经 (P1)（`p1_ten_U`），每条腿上 $W_h(\mathcal Q)\ge-\zeta W_h(1)-CW_h(E_R)$，常数对 $t,\tau$ 一致。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
