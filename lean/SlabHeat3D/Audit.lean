@@ -346,3 +346,6 @@
 #print axioms SlabHeat3D.rloc_of_entry
 #print axioms SlabHeat3D.cloc_fromBlocks
 #print axioms SlabHeat3D.cloc_diagonal
+#print axioms SlabHeat3D.physCoef_eq
+#print axioms SlabHeat3D.phys_loc
+#print axioms SlabHeat3D.root_cloc

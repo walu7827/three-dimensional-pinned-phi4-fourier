@@ -467,6 +467,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 纸面 le:dir-return 证明："Every output leg now carries a factor $S$, each with exponential row and column sums bounded by a fixed constant"。这是 `src_work_S`、`desc_rec_all_S` 的假设 `hSloc` 的来源。
   - `RLoc d A μ κ`：$\sum_j|A_{ij}|e^{\mu d(i,j)}\le\kappa$ 且 $\sum_i|A_{ij}|e^{\mu d(i,j)}\le\kappa$。对度量 $d$，此类在和、数乘、转置、乘积下封闭（$\kappa$ 相乘，速率 $\mu$ 不变），给出 $|A_{ij}|\le\kappa e^{-\mu d(i,j)}$；更大速率的元素界给回此类。
   - **计划（尚未完成）**：$S_s=S_{\rm loc}+\tau n^{-1}\mathrm{sym}(\text{hcorr})$、$S_n=S_s+n^{-1}\mathrm{sym}K_c$，其中 $S_{\rm loc}=\mathrm{sym}(1+\tau(\sum\mathrm{realMat}\,U\,E\,O-C_nH_b+\delta_b(B^h)^TB^h))$ 在板距离下局部（$U,U^{-1}$ 由 `roots_decay215`，midK 有限程，$H_b=\sum_lc_l\,\mathrm{faceHM}(B,l)$，$B$ 为漂移）；hcorr 与 $K_c$ 含周期根与 Fourier 核，只在环面距离下局部，但带 $n^{-1}$。故输入功与下降误差先对 $S_{\rm loc}$ 做（`hSloc` 由 `CLoc` 给出），再由 `pair_sub_weight` 付 $j\,n^{-1}C\,c_w^{j-1}$ 的权差。
+- **局部板权的物理系数**（`M4WeightLocU.lean`，已机器验证）：`physCoef_eq`、`phys_loc`、`root_cloc`。
+  - `physCoef_eq`：$\mathrm{physCoef}_U(S^Ta_i)_{q,l}=(\Psi S\Phi)_{i,(q,l)}$，其中 $\Psi=\mathrm{diag}(U^{-1},0)$、$\Phi=\mathrm{diag}(U^T,1)$。
+  - `root_cloc`：由 `roots_decay215` 推出，$\Psi$、$\Phi$、漂移矩阵 $D$ 及 $D^T$ 都是 `CLoc`，速率与常数对板尺寸和 $\varepsilon$ 一致。
+  - `phys_loc`：若 $S$ 是 `CLoc`，则 $|\mathrm{physCoef}|\le\kappa_\Psi\kappa_S\kappa_\Phi e^{-\mu\,\mathrm{dist}(i,l)}$。这正是 `ret_S_loc`、`src_work_S`、`desc_rec_all_S` 的假设 `hSloc`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
