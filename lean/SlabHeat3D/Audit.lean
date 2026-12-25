@@ -400,3 +400,4 @@
 #print axioms SlabHeat3D.level_window
 #print axioms SlabHeat3D.interval_energy
 #print axioms SlabHeat3D.negl_sup
+#print axioms SlabHeat3D.coarse_cut11
