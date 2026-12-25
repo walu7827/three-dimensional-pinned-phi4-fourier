@@ -453,6 +453,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 结论：`level_slab` 的 $S_s$ 满足 $N^{S_s(0)}\ge(1+\kappa\tau/4)^j\lVert Z\rVert^2-\mathrm{err}$ 与 $N^{S_s(T_0)}\le(1-\kappa\tau/4)^j\lVert Z\rVert^2+\mathrm{err}$，其中 $\mathrm{err}=j3^j(c_1+|\tau C_n|K_H\sum_{l<L}c_D^{2l})(\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2)$。
   - 读法：$3^j$ 的损失只乘 $\lVert\mathsf C_jZ\rVert$ 项，由 gr-coarse-in 这些项是 $n^{-1/2}$ 乘粗因子。
 - `dir_interval`、`dir_interval_slab`、`slab_interval` 的非负性/半正定假设由"对所有 $r$"收窄为"$r$ 在区间内部"（纸面只在区间内用到；`level_slab` 只在 $t\in[0,T_0]$ 给出 $S_s$ 的界）。
+- **板能量的一步**（`M4DirSlabStep.lean`，已机器验证）：`slab_step`。
+  - 纸面 pr:dir-energy 的区间比较 $E(r_1)\le qE(r_1-T_0)+C\int\chi^2+\eta_*$，组装 `slab_interval`：层不等式由 `slab_levels_pt` 提供，端点由 `end_level_lower/upper` 提供。
+  - 权：顶层以下为 $c_iW_n(t)$，顶层为 $c_mW_s(t)$，在剩余时间 $t=r_1-r$ 读。
+  - 输入（区间内部各点）：
+    - `level_slab` 的单层不等式，速率 $\xi_L\ge\xi$，降到 $\xi$ 用 $N^{W}\ge0$；
+    - 回返权的下降误差 $e_l$（`desc_rec_all_S` 的形）、输入功、末次插入。
+  - 输入（端点）：$W_s$ 的比较（`slab_ends` 的形）$N^{W_s(t_1)}\ge q_1^j\lVert\hat Z\rVert^2-A_1$，$q_1\ge1+\xi$；$N^{W_s(t_0)}\le q_0^j\lVert\hat Z\rVert^2+A_0$，$0\le q_0\le1-\xi$。
+  - 结论：$E(r_b)\le(1-\xi)^4E(r_a)+\int_{r_a}^{r_b}(c_S+(2m+3)\eta)+2\sum_ie_i$，其中 $E=\sum_i(1+\xi)^{j_i}\lVert\hat Z_i\rVert^2$。$e_i$ 含 $A_1,A_0$ 与两端的权差 $j_i\lVert W_n-W_s\rVert c_w^{j_i-1}\lVert\hat Z_i\rVert^2$。
+  - 尚需：把 `level_slab`、`slab_ends`、`desc_rec_all_S`、`src_work_S` 在同一块板上实例化（$W_n=S_n$、$W_s=S_s$，$r_b=r_1$，$r_a=r_1-T_0$，$r_c=r_1-T_1$），以及各余项对 $n$ 可忽略。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
