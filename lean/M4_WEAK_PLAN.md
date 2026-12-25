@@ -59,6 +59,13 @@
   - 六个输入的机器形式：hT `dir_transport_tenC`；hF `hF_leg`（`ret_weight_ten`+`gr_shift_leg`）；hS `level_hS`（`ret2_concrete`+`rise_weighted`）；hK `level_hK`+`corr_tensor`；hX `level_hX`+`symRD_norm`；hP `level_hP`。面项 $F$：`face_F`。
   - 余下：(i) 在具体板上一次代入，按纸面次序选参数：$h_b$ → $\delta_b$ → $\tau$ → $\delta$ → $T$、$\zeta$ → $R$ → $n$ 大。核对 `hsmall`（$\kappa/n\cdot j^2(7/4)^j4^j$ 由 `coarse_mStar_exp` 承担）。(ii) 源项、末次插入（gr-sum 第二式）、端点误差的 $\eta$ 具体界（粗因子）。代入时注意：hT、hF、hK 三处面项各用自己的面权 $w_\sigma$（`dir_transport_y`、`ret_weight_ten`、`corr_leg` 的 $\sigma$ 不同），各经 `dir_face_third` 得到深度权 $D_b$；$\lVert D_bx\rVert$ 随 $b$ 递减，取最小的 $b$ 统一成同一个 $F$。`hsmall` 已由 `hsmall_eventually` 处理。(iii) 罚项求和（`penalty_levels`，$7/5<2$）。(iv) 试探 $Z_{\rm pol}$ 的四个界，接 `weakAt_of_test`。
 
+- **余项的去向（核对纸面 pr:dir-energy、le:dir-return、le:gr-sum 后，2026-12-25）**：
+  - $\zeta$ 型误差（`ret2_concrete` 的 $\zeta\lVert Y_h\rVert^2$、$D(1+T)^{-1/6}\lVert Y_h\rVert^2$、$\eta c_W\lVert Y_h\rVert^2$ 等）与面带项，并入回返符号 $Q'=Q+\zeta'I+C'E_R$（`level_hS_shift`）。由严格符号吸收：边际降为 $\kappa\tau-\zeta-2b_0\zeta'$（`level_hPP_shift`），即纸面"$\zeta$ much smaller than $\xi_0$"。
+  - 其余余项都是确定的 $n$-小量，即 $n^{-c}$ 乘粗因子，进入 $\eta(r)$：$E_{Kr}$、$E_X$、$\lVert Z\rVert\rho$、$2b_0E_{1r}$、$A_2F$、$D_{\rm face}F$。用到的粗界：
+    - $\lVert Z_{i,l}\rVert\le$ `coarseB`（`rec_slab_coarse`、`coarse_coarseB`）；
+    - $Z'$ 是以 $\chi'$ 为源的同一递推（`rec_slab_deriv`），故也有粗界；
+    - `face_F` 的 $Q=\lVert Z'\rVert+|s|\lVert Z\rVert+|b_0|\lVert G\rVert$ 为粗因子，于是 $A_2F\lesssim\sqrt n\cdot(\text{粗}/n^2+\varepsilon^2b^2)$ 为 $n$-小。
+  - 注意 $s_i\le e^{Ck^8}$ 本身是粗因子（纸面 $\eta_*$ 可乘 $s_m$、$e^{Ck^8}$）。
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
 - 人工阻尼 $-s_ij!\langle h,EZ_i\rangle$（纸面 dir-energy，"Summing the damping errors … uses $7/5<2$"）。
