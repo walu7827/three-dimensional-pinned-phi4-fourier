@@ -307,6 +307,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 两者合起来，二次回返误差含 $T\tau\delta_b\lVert X\rVert$。纸面次序是 $h_b\to\delta_b\to\tau$（`dir_transport_tenC` 中 $\tau_1$ 依赖 $\delta_b$），而 $T$ 须在 $\tau$ 之后取：尾项 $D(1+T)^{-1/6}$ 要远小于边际 $\kappa\tau$。纸面取 $T=T_*\to\infty$。因此这一项无法变小。
   - 纸面不付这个 $T$：le:dir-return 证明称"after inserting one output $S$ between physical columns the integrable maximal entry $C\varrho(t)$ persists by Lemma le:gr-read"，即权差在核中的代价是可积的。
   - 修正：Hadamard 立方差用 Schur 检验估计。$\lVert(X-Y)\circ W\rVert\le3m(t)\lVert X-Y\rVert\sigma'$，其中 $m(t)$ 为最大元，可积。这样代价变为 $C\lVert\Delta S\rVert$，与 $T$ 无关，$\delta_b\ll\kappa/(C\lVert X\rVert)$ 可在 $\tau$ 之前取。须重做 `retW_wdiff`/`ret2_leg`，并沿 ret2 链传到 `ret2_concrete`。
+- **修正冻结权偏差，第一步：核内换权按最大元计价**（`M4Ret2Schur.lean`，已机器验证）：`row_sq_le`、`cube_diff_entry`、`retW_wdiff_entry`。
+  - $L^{\circ3}-L'^{\circ3}=(L-L')\circ(L\circ L+L\circ L'+L'\circ L')$。由 Schur 检验，行、列平方和 $\le\lVert L\rVert^2$，得 $\lVert L^{\circ3}-L'^{\circ3}\rVert\le\frac32m(\lVert L\rVert^2+\lVert L'\rVert^2)$，其中 $m$ 为 $L-L'$ 的最大元。
+  - 于是 $\lVert K(SE)E^T-K(S_1E)E^T\rVert\le3m(a^2\sigma)^2$。只有一个因子是元素，可积最大元使换权代价与截断 $T$ 无关（对应纸面 le:dir-return"the integrable maximal entry persists"）。
+  - 余下：$\tau\delta_b(B^h)^TB^h$ 的物理系数有限程，读数衰减（`positionMaximum`、`momentum_decay44` 等），再改 `ret2_leg` 并沿链传到 `ret2_concrete`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

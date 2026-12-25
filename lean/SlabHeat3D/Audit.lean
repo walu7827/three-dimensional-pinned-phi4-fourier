@@ -279,3 +279,6 @@
 #print axioms SlabHeat3D.near_layers_band
 #print axioms SlabHeat3D.near_cross_le
 #print axioms SlabHeat3D.ret2_term_le
+#print axioms SlabHeat3D.row_sq_le
+#print axioms SlabHeat3D.cube_diff_entry
+#print axioms SlabHeat3D.retW_wdiff_entry

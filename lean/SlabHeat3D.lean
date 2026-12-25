@@ -871,6 +871,7 @@ import SlabHeat3D.M4DirEnergySlab
 import SlabHeat3D.M4DirSmall
 import SlabHeat3D.M4DirLevelFull
 import SlabHeat3D.M4DirLevelSlab
+import SlabHeat3D.M4Ret2Schur
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
