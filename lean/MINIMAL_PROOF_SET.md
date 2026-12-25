@@ -349,6 +349,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `hDe_boundary` 用 `slab_position_decay_q` 取 $B=1$，加上 `root_sq_col`。
   - 对 $T\le n$，$\mathrm{line}_{U^{-1}}(cX_hU(t))$ 的元素 $\le|c|(\kappa_K+3)^{2h}C_{\rm mix}(e^{2c_0})(1+t)^{-14/13}$，常数与 $T$ 无关。
   - 所以 $\delta_b$ 可在 $T$ 之前取：取 $B=1$ 只要求 $n\ge T$，这在最后取 $n$ 大时成立。
+- **一级参数的初等选取**（`M4DirChoice.lean`，已机器验证）：`choose_T`、`choose_R`、`choose_N`、`choose_n`。
+  - $T$ 大使 $D(1+T)^{-1/6}\le x$；$R$ 大使 $Ae^{-cR}\le x$；截断 $N$ 大使 $A(12/(N+1))^{1/4}\le x$；$n$ 大使 $a/n\le x$。
+  - 依纸面次序使用：$T$，再截断深度 $R$，截断 $N_r$，最后 $n$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

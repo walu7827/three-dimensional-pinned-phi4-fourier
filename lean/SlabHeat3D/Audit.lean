@@ -302,3 +302,7 @@
 #print axioms SlabHeat3D.level_weights_face
 #print axioms SlabHeat3D.root_sq_col
 #print axioms SlabHeat3D.hDe_slab
+#print axioms SlabHeat3D.choose_T
+#print axioms SlabHeat3D.choose_R
+#print axioms SlabHeat3D.choose_N
+#print axioms SlabHeat3D.choose_n
