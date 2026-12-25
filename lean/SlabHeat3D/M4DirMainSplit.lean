@@ -94,5 +94,23 @@ theorem wLeg_mono_bil {J : Type*} [Fintype J] [DecidableEq J] {j : ℕ} {S X P :
   rw [hY,hY,real_inner_comm (legOp X h Y) Y,real_inner_comm (legOp P h Y) Y,inner_legOp_fibre,inner_legOp_fibre]
   exact sum_le_sum fun ρ _ => hXP _
 
+
+/-- **`corr_leg` on the tensor**: its one-leg right side is the quadratic form of
+`P=c_1(ζ+C E_R)+k((δ+a/δ)+(b/δ)w_s)`, so `\sum_hW_h(X)\le\sum_hW_h(P)`. -/
+theorem corr_tensor {j : ℕ} {S X : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} (hS : S.PosSemidef)
+    {c1 ζ C k δ a b sw : ℝ} (R : ℕ)
+    (hX : ∀ y,bil X y y ≤ c1*(ζ*∑ x,y x^2+C*bil (faceBand R) y y)+
+      k*(δ*wsum (fun _ => 1) y+δ⁻¹*(a*wsum (fun _ => 1) y+b*wsum (fun x => Real.exp (-sw*faceDepth x)) y)))
+    (Z : Ten (SlabCoord (Site n M)) j) :
+    ∑ h,wLeg S h X Z ≤ ∑ h,wLeg S h ((c1*ζ+k*(δ+δ⁻¹*a)) • (1 : Matrix _ _ ℝ)+(c1*C) • faceBand R+
+      (k*δ⁻¹*b) • wdiag (faceWt sw)) Z := by
+  refine sum_le_sum fun h _ => wLeg_mono_bil hS (fun y => ?_) h Z
+  rw [bil_add,bil_add,bil_smul,bil_smul,bil_smul,bil_one_sq,← wsum_bil]
+  have e1 : wsum (fun _ => (1:ℝ)) y=∑ x,y x^2 := by rw [← bil_one_wsum,bil_one_sq]
+  have e2 : wsum (fun x => Real.exp (-sw*faceDepth x)) y=wsum (faceWt sw) y := rfl
+  have := hX y
+  rw [e1,e2] at this
+  linarith
+
 end
 end SlabHeat3D

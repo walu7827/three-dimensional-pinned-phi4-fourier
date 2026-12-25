@@ -12529,3 +12529,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.second_line_hS
 #print axioms SlabHeat3D.wLeg_mono_bil
 #print axioms SlabHeat3D.stat_primal_value
+#print axioms SlabHeat3D.corr_tensor
