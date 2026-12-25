@@ -809,6 +809,8 @@ import SlabHeat3D.M4DescNegl
 import SlabHeat3D.M4InsNegl
 import SlabHeat3D.M4NewErrNegl
 import SlabHeat3D.M4KernelG0
+import SlabHeat3D.M4Grade2
+import SlabHeat3D.M4DFDecomp
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

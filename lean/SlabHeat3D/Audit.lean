@@ -95,3 +95,7 @@
 #print axioms SlabHeat3D.kernel_g0
 #print axioms SlabHeat3D.g0_tail_head
 #print axioms SlabHeat3D.coarse_expB
+#print axioms SlabHeat3D.grade2_exTrial
+#print axioms SlabHeat3D.grade2_sector
+#print axioms SlabHeat3D.kP2_mem
+#print axioms SlabHeat3D.dF_eq
