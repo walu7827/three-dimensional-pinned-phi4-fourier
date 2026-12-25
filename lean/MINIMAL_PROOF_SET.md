@@ -380,6 +380,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **第一式常数的次序**（修改 `ret_one`、`ret_split`、`ret_weight_leg`、`ret_weight_ten`，只交换量词，结论更强）：$D$、$B_d$、$\sigma$、$K_1$、$B_s$、$G$、$K_A$ 在 $T$、$\zeta$ 之前取定。
 - **第二式作 `level_full` 的 `hS`**（`M4DirLevelHS.lean`，已机器验证）：`level_hS_ret`。
   - `level_hS` 与 `level_hS_shift` 合成：读取误差本身是符号 $\sum_hW_h(\zeta'I+C'E_R)$（`ret2_slab` 的输出），移入回返符号 $Q'=Q+\zeta'I+C'E_R$，由严格符号吸收（`level_hPP_shift`）。
+- **一级的修正 $K_c$**（`M4DirLevelCorr.lean`，已机器验证）：`level_corr`。
+  - 第二式保留交换子 $6C_m$，$C_m=\sum_rP_{\varphi_r}[J,H_r]$（`ret2_slab`、`level_hS_ret`）。
+  - 取 $K_c=12b_0\sum_rP_{\varphi_r}H_r$，则 $B^TK_c+K_cB+2b_0\cdot6C_m=12b_0(B^T\tilde K+\tilde KB+C_m)$。由 `corr_leg`，它除 $[P_\varphi,J]H_r$ 与根扰动外抵消。
+  - 于是 `level_full` 的 `hKk` 在 $P$ 取此矩阵时成立（`level_hK`），`hPc` 由 `corr_tensor` 给出。系数为：
+    - $12b_0|\iota|\zeta+12b_0\lVert\tilde K\rVert(\delta+4e^2/\delta)$；
+    - 面带 $12b_0|\iota|C$；
+    - 面权 $12b_0\lVert\tilde K\rVert(4(L_df_s)^2+8)/\delta$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
