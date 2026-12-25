@@ -121,3 +121,5 @@
 #print axioms SlabHeat3D.rec0_alloc
 #print axioms SlabHeat3D.first_line_rec
 #print axioms SlabHeat3D.first_line_ins
+#print axioms SlabHeat3D.pair_low_desc
+#print axioms SlabHeat3D.pair_polar_low
