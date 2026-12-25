@@ -164,3 +164,5 @@
 #print axioms SlabHeat3D.offNorm_mul
 #print axioms SlabHeat3D.offNorm_decay
 #print axioms SlabHeat3D.chart_off
+#print axioms SlabHeat3D.two_new_read
+#print axioms SlabHeat3D.offNorm_hadamard
