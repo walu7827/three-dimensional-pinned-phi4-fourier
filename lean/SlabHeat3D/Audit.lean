@@ -272,3 +272,5 @@
 #print axioms SlabHeat3D.level_full
 #print axioms SlabHeat3D.slabA_apply
 #print axioms SlabHeat3D.level_hmain
+#print axioms SlabHeat3D.faceWt_bil_mono
+#print axioms SlabHeat3D.wLeg_face_unify

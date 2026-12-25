@@ -292,6 +292,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 生成元对应 `slabA`，插入对应 `slabPc`。
   - 升次项对应 $\langle\mathcal S_{j_{i+1}}Z_{i+1},n\varepsilon\mathsf RZ_i\rangle$，顶层为 $0$。
   - 核对：`dir_transport_tenC` 的面项 $\sum\lVert D_b\mathsf C_jZ\rVert^2$ 与 `dir_face_third` 右端同形，即 $F_h=\lVert(D_b)_h\mathsf C_jZ\rVert^2$。两处的 $b$ 不同，由 `depthFace_mono` 取较小者统一。
+- **同一级的面率与面带统一**（`M4DirLevelSlab.lean` 续，已机器验证）：`faceWt_bil_mono`、`wLeg_face_unify`。各引理的面权 $w_{\sigma_i}$（`ret_weight_ten`、`corr_tensor`）与面带 $E_{R_i}$（`level_hP`、`ret_weight_ten`、`corr_tensor`），在正权下分别被 $w_\sigma$（$\sigma=\min\sigma_i$）与 $E_R$（$R=\max R_i$）控制。这样 `level_full` 只需一个 $\sigma$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
