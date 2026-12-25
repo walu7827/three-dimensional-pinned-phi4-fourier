@@ -593,6 +593,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 首段：coarse 因子乘 $U_*^2/n=n^{-4999/5000}$（`negl_Ustar_sq`）；
     - 两项换权：`negl_switch_desc`、`negl_switch_ret`。$\lVert U^{-1}\rVert\le a_0$ 由 `retGK` 对 $a$ 的单调性（`retGK_mono_a`）处理。
   - 尚需的输入：核尾 $\int_{U_*}^{nB}g_0$ 可略、核头 $\int_0^{U_*}g_0$ coarse（`g0_tail_head` 给出）；近时间局部性项 $U_*Cl\,e^{U_*\kappa}e^{-\mu R/2}$ 可略；以及递推的各个 coarse 界。
+- **长返回窗口下的层不等式**（`M4LevelWindow.lean`，已机器验证）：`level_window`。
+  - `level_slab` 的层不等式用固定的大 $T$，返回为 $b_0\int_0^TG_{S_s}$；descent 则按长窗口 $T'=U_*$ 计价。
+  - 由 $T$ 过渡到 $T'$：
+    - `ret_window` 把两者之差界为 $12b_0j(\int_T^{T'}g_A)\langle\mathcal S_sZ,Z\rangle$ 加换权误差；
+    - 再用 `pair_sub_weight` 把 $\mathcal S_s$ 换成 $\mathcal S_n$（$\lVert\mathcal S_n-\mathcal S_s\rVert\le\kappa_e$）；
+    - 在 $12b_0\int_T^{T'}g_A\le\theta$、$2\theta\le\xi/2$ 下，尾部放进余量的一半（`rise_window`）。
+  - 结论：余量 $\xi$ 降为 $\xi/2$，余项多出 $2b_0(T'-T)(\ldots)\lVert Z\rVert^2+2\theta j\cdot j\kappa_e\sigma^{j-1}\lVert Z\rVert^2$。取 $T'=U_*$、$\kappa_e=O(1/n)$ 时，这些项对 $n$ 可略。
+  - 对应纸面 le:dir-return："the weighted kernel from $T_*$ to $n$ costs $CT_*^{-1/20}\lVert Y_h\rVert^2$, without a factor $C^j$"。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
