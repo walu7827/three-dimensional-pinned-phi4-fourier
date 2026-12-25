@@ -353,6 +353,16 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - $T$ 大使 $D(1+T)^{-1/6}\le x$；$R$ 大使 $Ae^{-cR}\le x$；截断 $N$ 大使 $A(12/(N+1))^{1/4}\le x$；$n$ 大使 $a/n\le x$。
   - 依纸面次序使用：$T$，再截断深度 $R$，截断 $N_r$，最后 $n$。
 - **符号系数的单调性**（`M4DirChoice.lean`，已机器验证）：`wLeg_coef_mono`，$a\le a'$、$b\le b'$ 推出 $W_h(aI+bE_R)\le W_h(a'I+b'E_R)$。
+- **一级第二式的参数选取**（`M4DirLevelRetS.lean`，已机器验证）：`ret2_small`。
+  - 对应纸面 pr:dir-energy 的"$\zeta$ much smaller than $\xi_0$"。给定 $\tau\in(0,1]$ 与 $\vartheta>0$，依次取：
+    - $T$（尾项 $D(1+T)^{-1/6}$）；
+    - $\zeta=\theta=\tau\vartheta/8$；
+    - 面权 $\eta$；
+    - 截断深度 $R_3$、$R_2$；
+    - 截断 $N_r$；
+    - 最后 $n$ 大、$\varepsilon$ 小。
+  - 于是 `ret2_concreteSym` 的符号平移 $\le12\tau\vartheta$，带系数 $C_b$ 与深度 $R_b$ 在 $n$ 之前确定。
+  - 所需输入：换权 $39m_0(a^2\sigma_b)^2\le\tau\vartheta$（由 $\delta_b$ 小给出，$m_0\propto\tau|\delta_b|$），以及冻结比较 $\le\tau K'(1/n+\varepsilon)$（`S00_frozen`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

@@ -307,3 +307,4 @@
 #print axioms SlabHeat3D.choose_N
 #print axioms SlabHeat3D.choose_n
 #print axioms SlabHeat3D.wLeg_coef_mono
+#print axioms SlabHeat3D.ret2_small
