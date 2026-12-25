@@ -130,6 +130,21 @@ theorem rowq_of_cut (A Ar Cr : G) {r : ℕ} (nA : near192 site192 site192 r Ar)
       (by positivity))).trans ?_
     unfold rowC; linarith
 
+include p a s in
+/-- **Quantitative `selected_small220`** at one slab and any degree `k+3`. -/
+theorem selected_q {j : ℕ} {r : ℕ} {c δ b CL : ℝ}
+    (ha : RowQ U (shortChart U⁻¹) r c δ) (hal : RowQ U (shortChart U⁻¹*(energyDriftMatrix U)ᵀ) r c δ)
+    (hL : ‖(energyDriftMatrix U)ᵀ‖ ≤ CL) (h1 : 1 ≤ CL) (bp : 0 ≤ b) (hc : 0 ≤ c) (hδ : 0 ≤ δ)
+    (x : ComplexSlots J (j+3))
+    (read : ∀ e : MarkLayout (j+3) (j+1),∀ (u v : Sh) (i c : Bool),cLength (read193 ![u,v] U 0 e ![i,c] x) ≤ b) :
+    layerSize (selectedDrift U U⁻¹ x) ≤
+      (j+3:ℕ)^2*((1+1/ν)^2*(2*(CL*tq r c δ b (cLength x)/Real.sqrt (slabVolume n M)))) := by
+  have vp : 0 ≤ Real.sqrt (slabVolume n M) := Real.sqrt_nonneg _
+  have tn := tq_nonneg (r:=r) (c:=c) (δ:=δ) (l:=cLength x) bp hc hδ (coeff_nonneg _)
+  refine selected194 (k:=j+2) p a s x (by positivity) (fun i e => displaced194 U e (driftLeg U i x)
+    (fun u v b' c' => div_le_div_of_nonneg_right ?_ vp) _ _)
+  exact (reads_q U ha hal hL h1 bp hc hδ x e (read e) i u v b' c').2
+
 end rows
 
 end
