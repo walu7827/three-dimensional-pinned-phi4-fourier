@@ -40,5 +40,22 @@ theorem mainQ_split (ν τ b' T1 : ℝ) (S : Finset ι) (c d : ι → ℝ × ℝ
   rw [symRD_quant ν T1 S c d hTE hTO t]
   rfl
 
+
+/-- **The first line in the form `hF` of `dir_level_combine`**: the first line of le:dir-return
+is read with the weight `\mathcal S_s` and the periodic kernel `D_T` (`ret_weight_ten`); changing
+`D_T` to the insertion `\mathcal P` (`gr_shift_second`) and `\mathcal S_s` to `\mathcal S_n`
+costs `‖\mathcal S_sZ‖A_2+A_3‖\mathcal PZ‖`. -/
+theorem first_line_hF {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (SnZ SsZ DZ PZ : E) {L A1 A2 A3 : ℝ}
+    (h1 : |inner ℝ SsZ DZ+L| ≤ A1) (h2 : ‖PZ-DZ‖ ≤ A2) (h3 : ‖SnZ-SsZ‖ ≤ A3) :
+    |inner ℝ SnZ PZ+L| ≤ A1+‖SsZ‖*A2+A3*‖PZ‖ := by
+  have e : inner ℝ SnZ PZ+L=(inner ℝ SsZ DZ+L)+inner ℝ SsZ (PZ-DZ)+inner ℝ (SnZ-SsZ) PZ := by
+    rw [inner_sub_right,inner_sub_left]; ring
+  rw [e]
+  have k2 := (abs_real_inner_le_norm SsZ (PZ-DZ)).trans (mul_le_mul_of_nonneg_left h2 (norm_nonneg _))
+  have k3 := (abs_real_inner_le_norm (SnZ-SsZ) PZ).trans (mul_le_mul_of_nonneg_right h3 (norm_nonneg _))
+  refine (abs_add_le _ _).trans ?_
+  refine (add_le_add (abs_add_le _ _) le_rfl).trans ?_
+  linarith
+
 end
 end SlabHeat3D

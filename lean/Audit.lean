@@ -12520,3 +12520,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.crossing_bath_global
 #print axioms SlabHeat3D.field_laplace_ae
 #print axioms SlabHeat3D.mainQ_split
+#print axioms SlabHeat3D.first_line_hF
