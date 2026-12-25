@@ -1,5 +1,6 @@
 import SlabHeat3D.M4GrLoc2
 import SlabHeat3D.M4DirLevelAbs
+import SlabHeat3D.M4RetNewest
 
 /-!
 # M4, le:gr-shift second bound, leg by leg
@@ -14,7 +15,7 @@ matrix `X` with symbol `g-d`, `|g-d|\le T^{-2}`. Here: the real matrix of a conj
 
 namespace SlabHeat3D
 open Finset Matrix Tensor EulerSum FiniteMin ProdBasis
-open scoped ComplexConjugate
+open scoped ComplexConjugate Matrix.Norms.L2Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
@@ -314,6 +315,35 @@ theorem gr_shift_leg {ν : ℝ} (hν : 0<ν) :
         cSum (eigMat (gdsym (n:=n) (M:=M) ν T a τ z)) Z) := by abel
   rw [e]
   exact (norm_add_le _ _).trans (add_le_add h1 h2)
+
+/-- **`hF` of `dir_level_combine`, leg by leg.** With the reading `ret_weight_ten`
+(`|⟨S_sZ,D_{[j]}Z⟩+L|\le k_0jN^{S_s}+F`), the insertion comparison `gr_shift_leg`
+(`‖𝒫Z-D_{[j]}Z-𝖷_{[j]}Z‖\le ρ`, `|𝖷v|\le ε|v|`) and `‖S_n-S_s‖\le e`:
+`|⟨S_n^{⊗j}Z,𝒫Z⟩+L|\le(k_0+\sqrt3ε)jN^{S_s}+F+(7/4)^j‖Z‖ρ+je(7/4)^{j-1}‖Z‖‖𝒫Z‖`.
+Only the last two terms carry `(7/4)^j`; they are paid by `n` (`ρ`, `e=κ/n`). -/
+theorem hF_leg {j : ℕ} {Ss Sn : Matrix J J ℝ} (hS : Ss.PosSemidef)
+    (hlo : (Ss-(1/2:ℝ) • (1 : Matrix J J ℝ)).PosSemidef) (hup : ((3/2:ℝ) • (1 : Matrix J J ℝ)-Ss).PosSemidef)
+    (hSs : ‖Ss‖ ≤ 7/4) (hSn : ‖Sn‖ ≤ 7/4) {e : ℝ} (hd : ‖Sn-Ss‖ ≤ e)
+    {X D : Matrix J J ℝ} {ε : ℝ} (hε : 0 ≤ ε) (hX : ∀ v : J → ℝ,∑ x,(X *ᵥ v) x^2 ≤ ε^2*∑ x,v x^2)
+    (Z PZ : Ten J j) {ρ L k0 F : ℝ}
+    (h1 : |inner ℝ (prodOp (fun _ => Ss) Z) (cSum D Z)+L| ≤ k0*j*inner ℝ (prodOp (fun _ => Ss) Z) Z+F)
+    (hP : ‖PZ-cSum D Z-cSum X Z‖ ≤ ρ) :
+    |inner ℝ (prodOp (fun _ => Sn) Z) PZ+L| ≤
+      (k0+Real.sqrt 3*ε)*j*inner ℝ (prodOp (fun _ => Ss) Z) Z+F+(7/4:ℝ)^j*‖Z‖*ρ+
+        j*e*(7/4:ℝ)^(j-1)*‖Z‖*‖PZ‖ := by
+  have h3 : ‖prodOp (fun _ => Sn) Z-prodOp (fun _ => Ss) Z‖ ≤ j*e*(7/4:ℝ)^(j-1)*‖Z‖ := by
+    refine (prodOp_sub_norm _ _ (by norm_num) (fun _ => hSn) (fun _ => hSs) Z).trans ?_
+    simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+    have : (j:ℝ)*‖Sn-Ss‖ ≤ j*e := mul_le_mul_of_nonneg_left hd (Nat.cast_nonneg j)
+    have h0 : (0:ℝ) ≤ (7/4:ℝ)^(j-1)*‖Z‖ := by positivity
+    nlinarith
+  have hSZ : ‖prodOp (fun _ => Ss) Z‖ ≤ (7/4:ℝ)^j*‖Z‖ := by
+    have := prodOp_norm_le (fun _ => Ss) (c:=fun _ => (7/4:ℝ)) (fun _ => by norm_num) (fun _ => hSs) Z
+    rwa [prod_const,card_univ,Fintype.card_fin] at this
+  have key := first_line_leg hS hlo hup hε hX Z PZ (prodOp (fun _ => Sn) Z) hP h1 h3
+  have hρ : 0 ≤ ρ := (norm_nonneg _).trans hP
+  have k2 := mul_le_mul_of_nonneg_right hSZ hρ
+  nlinarith
 
 end
 end SlabHeat3D

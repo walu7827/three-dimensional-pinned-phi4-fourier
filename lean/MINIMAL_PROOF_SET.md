@@ -236,6 +236,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **`gr_shift_leg`**（`M4GrShiftLeg.lean` 续，已机器验证）：le:gr-shift 第二式的逐腿版。
   - $\lVert\mathcal P_jZ-(D_T)_{[j]}Z-\mathsf X_{[j]}Z\rVert\le j\sum\lvert a\rvert\,j[(3\varepsilon/(2\nu^3)+Qe^{2\kappa H-\tau R})2H\lVert Z\rVert+2(2R+2)m]+j(B_T+T^{-2})H\lVert\mathsf J_jZ\rVert$，其中 $\mathsf X=\mathrm{eigMat}(g-d^T)$。
   - 由 `grP_per_compare` 与 `grPper_DT_leg` 用三角不等式得到。右端各项都随 $n$ 变小（$\varepsilon$、$e^{-\tau R}$、层项 $m$、$\mathsf J_jZ$），可以与 `first_line_leg` 的 $\rho$ 对接。
+- **`hF_leg`**（`M4GrShiftLeg.lean` 续，已机器验证）：`dir_level_combine` 的 `hF`，按腿读取。
+  - 输入：读取式 $\lvert\langle S_sZ,D_{[j]}Z\rangle+L\rvert\le k_0jN^{S_s}+F$（`ret_weight_ten`）、比较式 $\lVert\mathcal PZ-D_{[j]}Z-\mathsf X_{[j]}Z\rVert\le\rho$（`gr_shift_leg`）、$\lVert S_n-S_s\rVert\le e$。
+  - 结论：$\lvert\langle S_n^{\otimes j}Z,\mathcal PZ\rangle+L\rvert\le(k_0+\sqrt3\varepsilon)jN^{S_s}+F+(7/4)^j\lVert Z\rVert\rho+je(7/4)^{j-1}\lVert Z\rVert\lVert\mathcal PZ\rVert$。
+  - 对应 `level_absorb_full` 的 $E_1\le k_1jN_s+\dots+E_{1r}$：$k_1=k_0+\sqrt3T^{-2}$ 与 $j$ 无关；带 $(7/4)^j$ 的两项进入 $E_{1r}$，分别由 $\rho$ 与 $e=\kappa/n$ 承担。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
