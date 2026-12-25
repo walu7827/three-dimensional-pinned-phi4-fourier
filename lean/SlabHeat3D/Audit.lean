@@ -223,3 +223,5 @@
 #print axioms SlabHeat3D.err_Hb_le
 #print axioms SlabHeat3D.end_lower_eta
 #print axioms SlabHeat3D.end_upper_eta
+#print axioms SlabHeat3D.slab_sum_deriv0
+#print axioms SlabHeat3D.slab_sum_deriv
