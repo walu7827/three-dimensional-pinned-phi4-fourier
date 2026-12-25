@@ -90,5 +90,87 @@ theorem diag_combine {k : ℕ} {ρ : ℝ} {o : symmetricTensors J (k+3) →ₗ[�
   gcongr
 
 
+theorem mB_eps (ν ε : ℝ) (j l rb : ℕ) (T X : ℝ) : mB ν ε j l rb T X=ε*mB ν 1 j l rb T X := by
+  unfold mB; ring
+
+theorem sB_eps (ν ε : ℝ) (j l rb : ℕ) (T X : ℝ) : sB' ν ε j l rb T X=ε*sB' ν 1 j l rb T X := by
+  unfold sB'; ring
+
+theorem mB_nonneg (hν : 0<ν) (j l rb : ℕ) {T X : ℝ} (hT : 0 ≤ T) (hX : 0 ≤ X) : 0 ≤ mB ν 1 j l rb T X := by
+  have := cost_pos194 (k:=j) (l:=l+1) hν
+  have := zero_le_one.trans (forward_cost_one (ν:=ν) (g:=1) zero_le_one)
+  unfold mB; positivity
+
+theorem sB_nonneg (hν : 0<ν) (j l rb : ℕ) {T X : ℝ} (hT : 0 ≤ T) (hX : 0 ≤ X) : 0 ≤ sB' ν 1 j l rb T X := by
+  have := cost_pos194 (k:=j) (l:=l) hν
+  have := zero_le_one.trans (forward_cost_one (ν:=ν) (g:=1) zero_le_one)
+  unfold sB'; positivity
+
+include p a s in
+/-- **The second-order diagonal estimate from row approximations and physical readings**
+(`diag_combine` with every input supplied by the quantitative lemmas). -/
+theorem diag_q {k : ℕ} {ρ : ℝ} {o : symmetricTensors J (k+3) →ₗ[ℂ] (Phase n M → ℂ)}
+    {E : symmetricTensors J (k+3) ≃ₗ[ℂ] symmetricTensors J (k+3)}
+    {q : symmetricTensors J (k+3) →ₗ[ℂ] symmetricTensors J (k+3)}
+    (diag : DiagonalGradeEstimate (k:=k+2) U ν 1 ε ρ o E q) (ρp : 0 ≤ ρ)
+    (sm : ε*Real.exp (2*gradeExponent ν 1*((((k+1+1+1):ℕ):ℝ)+1)^4) ≤ 1/10)
+    (sm2 : forceGapCost ν*ε^2 ≤ 1)
+    (sm3 : ε*Real.exp (max 0 (degreeExponent ν 1)*(((k+2:ℕ):ℝ)+1)^4) ≤ 1/10)
+    (sm4 : ε*Real.exp (max 0 (degreeExponent ν 1)*(((k+1:ℕ):ℝ)+1)^4) ≤ 1/10)
+    (x : symmetricTensors J (k+3)) (rb : ℕ) {r : ℕ} {c δ β CL : ℝ}
+    (ha : RowQ U (shortChart U) r c δ) (hal : RowQ U (shortChart U*(energyDriftMatrix U)ᵀ) r c δ)
+    (hi : RowQ U (shortChart U⁻¹) r c δ) (hil : RowQ U (shortChart U⁻¹*(energyDriftMatrix U)ᵀ) r c δ)
+    (hL : ‖(energyDriftMatrix U)ᵀ‖ ≤ CL) (h1 : 1 ≤ CL) (βp : 0 ≤ β) (hc : 0 ≤ c) (hδ : 0 ≤ δ)
+    (read : ∀ {d : ℕ} (e : MarkLayout (k+3) d) (u v : Equiv.Perm I) (i c : Bool),
+      cLength (read193 ![u,v] U 0 e ![i,c] x.val) ≤ β) :
+    let T := tq r c δ β (cLength x.val)/Real.sqrt (slabVolume n M)
+    let X := layerSize x.val
+    let C := forwardCost ν 1
+    layerSize ((q x).val-harmonicAction U x.val-(3*(ε:ℂ)) • selectedDrift U U⁻¹ x.val-
+        (ε:ℂ)^2 • massShift194 (star194 U ν ε) U x.val) ≤
+      2*(ε^2*(crossCost194 ν (k+1)*((∑ j : Fin (k+3),mB ν 1 j (k+2) rb T X)+
+            ∑ j : Fin (k+2),sB' ν 1 j (k+2) rb T X)+
+          ((k+3:ℕ):ℝ)^2*F*(cost194 ν (k+2) (k+2)*(Real.sqrt (count194 rb)*(C^(k+2-2)*T)+
+            Real.exp (-rate194 ν (k+2+(k+2))*rb)*(C^(k+2)*X))))+
+        (((k+3:ℕ):ℝ)*(3^(k+2)*(forceGapCost ν*ε^2)^2*(F*X))+
+          ((k+3:ℕ):ℝ)*(ε^2*(cost194 ν (k+3) (k+2+1)*(Real.sqrt (count194 rb)*(C^(k+2+1-2)*(CL*T))+
+            Real.exp (-rate194 ν (k+3+(k+2+1))*rb)*(C^(k+2+1)*(CL*X)))))+
+          ε^2*(2*Real.exp (chartExponent ν 1 (variationExponent ν 1)*(((k+2+1:ℕ):ℝ)+1)^2)*
+            ∑ j : Fin (k+3),((k+2:ℕ)+1)*(CL*mB ν 1 j (k+2) rb T X))+
+          3*ε*(ε*ρ*((k+3:ℕ)^2*((1+1/ν)^2*(2*(CL*tq r c δ β (cLength x.val)/
+            Real.sqrt (slabVolume n M))))))+
+          ε^2*(ε*ρ*(((k+2+1:ℕ):ℝ)*forceGapCost ν*F*X)))) := by
+  intro T X C
+  have vp : 0 ≤ Real.sqrt (slabVolume n M) := Real.sqrt_nonneg _
+  have Tn : 0 ≤ T := div_nonneg (tq_nonneg βp hc hδ (coeff_nonneg _)) vp
+  have Xn : 0 ≤ X := layer_size_nonneg _
+  obtain ⟨proj,cor⟩ := projection_q p a s rb (l:=k+2) sm3 x.val ha hal hL h1 βp hc hδ (fun e => read e)
+  have sl := slice_projection_q p a s rb (L:=k+1) sm4 x.val ha hal hL h1 βp hc hδ (fun e => read e)
+  have es : (∑ j : Fin (k+1+1),sB' ν ε j (k+1+1) rb T X)=ε*∑ j : Fin (k+1+1),sB' ν 1 j (k+1+1) rb T X := by
+    rw [mul_sum]; exact sum_congr rfl fun j _ => sB_eps _ _ _ _ _ _ _
+  have em : (∑ j : Fin (k+2+1),mB ν ε j (k+2) rb T X)=ε*∑ j : Fin (k+2+1),mB ν 1 j (k+2) rb T X := by
+    rw [mul_sum]; exact sum_congr rfl fun j _ => mB_eps _ _ _ _ _ _ _
+  have sl' : (∑ i,∫ z,‖lowSlice194 p a s x.val i z‖^2 ∂γ)/slabVolume n M ≤
+      8*(ε*∑ j : Fin (k+1+1),sB' ν 1 j (k+1+1) rb T X)^2 := by rw [← es]; exact sl
+  have proj' : projection194 p a s x.val (ε*∑ j : Fin (k+2+1),mB ν 1 j (k+2) rb T X) := by
+    rw [← em]; exact proj
+  refine diag_combine p a s diag ρp sm sm2 x (sum_nonneg fun j _ => mB_nonneg p _ _ _ Tn Xn)
+    (sum_nonneg fun j _ => sB_nonneg p _ _ _ Tn Xn) ?_ proj' sl' ?_ ?_ ?_ ?_
+  · have := cost_pos194 (k:=k+2) (l:=k+2) p
+    have := zero_le_one.trans (forward_cost_one (ν:=ν) (g:=1) zero_le_one)
+    positivity
+  · have st := slices_q p a s (k+2) true rb (l:=k+2) x.val ha hal hL h1 βp hc hδ (fun e => read e)
+    simpa only [power194,if_true] using st
+  · intro h
+    have mt := (multi_q p a s (k+3) true rb (l:=k+2) x.val ha hal hL h1 βp hc hδ (fun e => read e) h).2
+    simpa only [power194,if_true] using mt
+  · intro y hy
+    refine (cor ρ o E q diag y hy).trans (le_of_eq ?_)
+    have ec : (∑ j : Fin (k+2+1),((k+2:ℕ)+1:ℝ)*(CL*mB ν ε j (k+2) rb T X))=
+        ε*∑ j : Fin (k+2+1),((k+2:ℕ)+1:ℝ)*(CL*mB ν 1 j (k+2) rb T X) := by
+      rw [mul_sum]; exact sum_congr rfl fun j _ => by rw [mB_eps]; ring
+    rw [ec]; ring
+  · exact selected_q p a s hi hil hL h1 βp hc hδ x.val (fun e => read e)
+
 end
 end SlabHeat3D.EulerSum
