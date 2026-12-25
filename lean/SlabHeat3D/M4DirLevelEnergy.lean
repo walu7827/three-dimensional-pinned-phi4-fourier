@@ -1,5 +1,6 @@
 import SlabHeat3D.M4DirLevelAbs
 import SlabHeat3D.M4DirWtCmp
+import SlabHeat3D.M4DirLevelK
 
 /-!
 # M4, pr:dir-energy: the energy inequality on one level
@@ -67,5 +68,24 @@ theorem level_hT {j : ℕ} {Sn Sn' B RD Kc Kc' Γ : Matrix J J ℝ} (Z : Ten J j
       ∑ h,wLeg Sn h (τ • RD+(Bᵀ*Kc+Kc*B-(1/nn) • symP Kc')) Z-(nn-A1)*∑ h,wLeg Sn h Γ Z+
         (A2*F+s*∑ h,wLeg Sn h 1 Z) := by
   rw [← add_sub_assoc]; linarith
+
+/-- **`hEK` of `level_energy`** from `level_hK` and the one-leg correction bound `corr_tensor`
+(`\sum_hW_h(P)\le\sum_hW_h(c_0I+C_2E_R+C_3w_σ)`): `EK\le cW(1)+C_2W(E_R)+C_3W(w_σ)+E_{Kr}` with
+`c=c_0+κ'/n` and `E_{Kr}=2b_0j(jc^{j-1}e‖C_m‖‖Z‖^2)`. -/
+theorem level_hEK {j : ℕ} {Sn Ss B K K' Cm P Eb Wb : Matrix J J ℝ} (Z : Ten J j)
+    {c e κ' b0 c0 C2 C3 : ℝ}
+    (hK : ∑ h,wLeg Sn h (Bᵀ*K+K*B-(1/(n:ℝ)) • symP K') Z+2*b0*∑ h,wLeg Ss h Cm Z ≤
+      ∑ h,wLeg Sn h P Z+(1/(n:ℝ))*κ'*∑ h,wLeg Sn h 1 Z+2*b0*(j*(j*c^(j-1)*e*‖Cm‖*‖Z‖^2)))
+    (hP : ∑ h,wLeg Sn h P Z ≤ ∑ h,wLeg Sn h (c0 • (1 : Matrix J J ℝ)+C2 • Eb+C3 • Wb) Z) :
+    ∑ h,wLeg Sn h (Bᵀ*K+K*B-(1/(n:ℝ)) • symP K') Z+2*b0*∑ h,wLeg Ss h Cm Z ≤
+      (c0+κ'/n)*∑ h,wLeg Sn h 1 Z+C2*∑ h,wLeg Sn h Eb Z+C3*∑ h,wLeg Sn h Wb Z+
+        2*b0*(j*(j*c^(j-1)*e*‖Cm‖*‖Z‖^2)) := by
+  have e1 : ∑ h,wLeg Sn h (c0 • (1 : Matrix J J ℝ)+C2 • Eb+C3 • Wb) Z=
+      c0*∑ h,wLeg Sn h 1 Z+C2*∑ h,wLeg Sn h Eb Z+C3*∑ h,wLeg Sn h Wb Z := by
+    simp only [wLeg_add,wLeg_smul,sum_add_distrib,← mul_sum]
+  rw [e1] at hP
+  have e2 : (1/(n:ℝ))*κ'=κ'/n := by ring
+  rw [e2] at hK
+  nlinarith
 
 end SlabHeat3D
