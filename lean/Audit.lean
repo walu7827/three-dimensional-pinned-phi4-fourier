@@ -12511,3 +12511,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.free_stat_split
 #print axioms SlabHeat3D.free_stat_primitive
 #print axioms SlabHeat3D.free_stat_ae
+#print axioms SlabHeat3D.face_first_sq

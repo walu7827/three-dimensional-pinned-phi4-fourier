@@ -116,4 +116,17 @@ theorem face_absorb {S : Matrix J J ℝ} (hS : S.PosSemidef) (hup : ((3/2:ℝ) �
   have := mul_le_mul_of_nonneg_left h4 (Nat.cast_nonneg j : (0:ℝ) ≤ j)
   linarith
 
+/-- **le:dir-face, first line, squared**: from `\sqrt n\,x\le Q/\sqrt n+\sqrt n\,εc` (`dir_face_first`)
+follows `x^2\le2Q^2/n^2+2ε^2c^2`. -/
+theorem face_first_sq {n x Q ε c : ℝ} (hn : 0<n) (hx : 0 ≤ x) (hQ : 0 ≤ Q) (hεc : 0 ≤ ε*c)
+    (h : Real.sqrt n*x ≤ Q/Real.sqrt n+Real.sqrt n*ε*c) : x^2 ≤ 2*(Q/n)^2+2*(ε*c)^2 := by
+  have hs : 0<Real.sqrt n := Real.sqrt_pos.2 hn
+  have hx' : x ≤ Q/n+ε*c := by
+    have e : Q/Real.sqrt n+Real.sqrt n*ε*c=Real.sqrt n*(Q/n+ε*c) := by
+      have : Real.sqrt n*Real.sqrt n=n := Real.mul_self_sqrt hn.le
+      field_simp; nlinarith [this]
+    rw [e] at h; exact le_of_mul_le_mul_left h hs
+  have hq : 0 ≤ Q/n := div_nonneg hQ hn.le
+  nlinarith [sq_nonneg (Q/n-ε*c)]
+
 end SlabHeat3D
