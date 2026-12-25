@@ -13,3 +13,5 @@
 #print axioms SlabHeat3D.res_grade
 #print axioms SlabHeat3D.trunc_slab
 #print axioms SlabHeat3D.root_trunc
+#print axioms SlabHeat3D.trunc_coord
+#print axioms SlabHeat3D.drift_trunc
