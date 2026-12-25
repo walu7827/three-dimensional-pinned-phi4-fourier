@@ -12532,3 +12532,4 @@ import SlabHeat3D
 #print axioms SlabHeat3D.corr_tensor
 #print axioms SlabHeat3D.FiniteMin.deriv_le_integrate_Ioo
 #print axioms SlabHeat3D.FiniteMin.deriv_le_integrate
+#print axioms SlabHeat3D.delay_psi_integrable
