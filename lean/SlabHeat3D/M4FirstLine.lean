@@ -2,6 +2,8 @@ import SlabHeat3D.M4ReadCut
 import SlabHeat3D.M4RiseAdj
 import SlabHeat3D.SlabReturnTail
 import SlabHeat3D.FiniteFourthReturn
+import SlabHeat3D.M4GradedIdentity
+import SlabHeat3D.M4QDiag
 
 /-!
 # M4: the first line of le:gr-identities, the level-zero descent as `D_n`
@@ -186,6 +188,70 @@ theorem pair_level0 (U : Matrix I I ℝ) (nn s : ℝ) {χ : ℝ → ℝ} (hχ : 
   rw [show toF (NormedSpace.exp ((r-u) • A) S)=_ from toF_exp U (r-u) nn s S,map_smul,smul_eq_mul]
   rfl
 
+
+/-! ### `𝖱_2` in slot form -/
+
+/-- A quadratic coefficient as a slot array. -/
+def matSlot (X : Matrix J J ℝ) : SlotArray J 2 := fun t => X (t 0) (t 1)
+
+omit [NeZero M] in
+theorem matSlot_symm {X : Matrix J J ℝ} (hX : ∀ a b,X a b=X b a) : SlotSymmetric (matSlot X) := by
+  intro p t
+  have h01 : p 0 ≠ p 1 := fun e => absurd (p.injective e) (by decide)
+  simp only [matSlot,slotPerm,Equiv.coe_fn_mk,Function.comp_apply]
+  have e0 : p 0=0 ∨ p 0=1 := by omega
+  have e1 : p 1=0 ∨ p 1=1 := by omega
+  rcases e0 with h0|h0 <;> rcases e1 with h1|h1
+  · exact (h01 (h0.trans h1.symm)).elim
+  · rw [h0,h1]
+  · rw [h0,h1]; exact hX _ _
+  · exact (h01 (h0.trans h1.symm)).elim
+
+omit [NeZero M] in
+/-- The rotations of the four slots are slot permutations. -/
+theorem rot_slot {Z : SlotArray J 4} (hZ : SlotSymmetric Z) (s : FourSlots J) :
+    Z (flat.symm (rotateFour.symm s))=Z (flat.symm s) := by
+  have := hZ (finRotate 4).symm (flat.symm s)
+  rw [← this]
+  congr 1
+  funext k; fin_cases k <;> rfl
+
+/-- **`𝖱_2` read through a symmetric four-tensor is the slot rise**:
+`⟨slotRaise_A(X),Z⟩=∑_s𝖱_2X(s)Z(s)` for symmetric `X` and `Z`. -/
+theorem raise_pair (A : Matrix I I ℝ) {X : Matrix J J ℝ} (hX : ∀ a b,X a b=X b a)
+    {Z : SlotArray J 4} (hZ : SlotSymmetric Z) :
+    slotPair (slotRaise A (matSlot X)) Z=∑ s,energyR2 A X s*Z (flat.symm s) := by
+  have hh := matSlot_symm hX
+  have l1 : slotPair (slotRaise A (matSlot X)) Z=-2*slotPair (slotInsert A (matSlot X)) Z := by
+    have : slotPair (slotRaise A (matSlot X)) Z=(-2)*slotPair (slotSym (slotInsert A (slotSym (matSlot X)))) Z := by
+      simp only [slotPair,slotRaise,Finset.mul_sum]
+      refine sum_congr rfl fun _ _ => ?_
+      push_cast; ring
+    rw [this,slot_pair_sym _ hZ,slot_sym_fixed hh]
+  have cub (t : Fin 4 → J) : cubicTensorSlot A X (flat t)=slotInsert A (matSlot X) t := by
+    simp only [cubicTensorSlot,slotInsert,slotCubic,flat,Equiv.coe_fn_mk,matSlot,slotTail,slotCons]
+    refine sum_congr rfl fun i _ => ?_
+    rw [hX]; rfl
+  have rot (k : FourSlots J → FourSlots J) (hk : ∀ s,Z (flat.symm s)=Z (flat.symm (k s)))
+      (e : FourSlots J ≃ FourSlots J) (he : ∀ s,e.symm s=k s) :
+      (∑ s,cubicTensorSlot A X (e s)*Z (flat.symm s))=∑ s,cubicTensorSlot A X s*Z (flat.symm s) := by
+    rw [← e.symm.sum_comp]
+    refine sum_congr rfl fun s _ => ?_
+    rw [Equiv.apply_symm_apply,he,← hk]
+  have k1 : ∀ s,Z (flat.symm s)=Z (flat.symm (rotateFour.symm s)) := fun s => (rot_slot hZ s).symm
+  have k2 : ∀ s,Z (flat.symm s)=Z (flat.symm (rotateFour.symm (rotateFour.symm s))) := fun s => by
+    rw [rot_slot hZ,rot_slot hZ]
+  have k3 : ∀ s,Z (flat.symm s)=Z (flat.symm (rotateFour.symm (rotateFour.symm (rotateFour.symm s)))) :=
+    fun s => by rw [rot_slot hZ,rot_slot hZ,rot_slot hZ]
+  have r1 := rot _ k1 rotateFour (fun s => rfl)
+  have r2 := rot _ k2 (rotateFour.trans rotateFour) (fun s => rfl)
+  have r3 := rot _ k3 ((rotateFour.trans rotateFour).trans rotateFour) (fun s => rfl)
+  simp only [Equiv.trans_apply] at r2 r3
+  have e0 : (∑ s,cubicTensorSlot A X s*Z (flat.symm s))=slotPair (slotInsert A (matSlot X)) Z := by
+    rw [← flat.sum_comp]; simp only [Equiv.symm_apply_apply,cub]; rfl
+  simp only [energyR2,add_mul,mul_assoc,← Finset.mul_sum,Finset.sum_add_distrib,r1,r2,r3,e0]
+  rw [l1]; ring
+
 section level0
 open Set
 variable {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
@@ -304,6 +370,117 @@ theorem level0_dn (hn : 0<n) {χ χ' : ℝ → ℝ} (hχ : ∀ x,HasDerivAt χ (
       exact tail n (n*r) (by positivity) (by nlinarith) (by nlinarith)
 
 end level0
+
+/-! ### The true Gibbs pairing at the lowest level -/
+
+section gibbs
+open scoped InnerProductSpace
+variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+local notation "Ph" => Phase n M
+local notation "Pol" => ParityPolynomial (Phase n M)
+local notation "v" => realTrial hν hg he
+local notation "O" => slotObservable hν hg he
+
+/-- The Gram operator moves a real reading by at most `εr`. -/
+theorem gram_near_pair {k : ℕ} {W : Matrix I I ℝ} {r : ℝ}
+    {O' : symmetricTensors J (k+1) →ₗ[ℂ] (Ph → ℂ)} {E Q}
+    (hD : DiagonalGradeEstimate W ν g ε r O' E Q) (h : (Fin (k+1) → J) → ℝ)
+    (K : symmetricTensors J (k+1)) :
+    |∑ t,h t*((E K).val t).re-∑ t,h t*(K.val t).re| ≤ Real.sqrt (∑ t,h t^2)*(ε*r*cLength K.val) := by
+  rw [← sum_sub_distrib]
+  have eq : ∀ t,h t*((E K).val t).re-h t*(K.val t).re=h t*(((E K).val-K.val) t).re := by
+    intro t; simp [mul_sub]
+  simp only [eq]
+  exact (EulerSum.re_pair_le h _).trans (mul_le_mul_of_nonneg_left (hD.near K) (Real.sqrt_nonneg _))
+
+include hν hg he in
+/-- **The first descent with the true Gram operator**: a quadratic test grade `O_2X` reads the
+generator on a quartic grade `O_4b` as `-ε⟨𝖱_2X,b⟩` (four-slot pairing), up to `E_4-1`. -/
+theorem descent0 (hn : 0<n) {U A : Matrix I I ℝ} (inv : A*U=1) {r : ℝ}
+    {O₄ : symmetricTensors J (2*(0+1)+1+1) →ₗ[ℂ] (Ph → ℂ)} {E₄ Q₄}
+    (hD : DiagonalGradeEstimate U ν g ε r O₄ E₄ Q₄)
+    {X : Matrix J J ℝ} (hX : ∀ a b,X a b=X b a) {b : SlotArray J 4} (hb : SlotSymmetric b)
+    {p : Ph → ℝ} (hp : Pol 4 p) (e : v hp.temperate=(O U b).val) :
+    |⟪(O U (matSlot X)).val,v (physical_trial_generator_temperate ν g ε 0 hp.temperate)⟫_ℝ+
+        ε*fourthTensorPair (energyR2 A X) (fun s => b (flat.symm s))| ≤
+      ε*(24*(Real.sqrt (∑ t,slotRaise A (matSlot X) t^2)*(ε*r*cLength (symC b hb).val))) := by
+  have d := real_descent_pair (i:=0) hν hg he hn inv hD (matSlot X) hb hp e
+  rw [d]
+  have f24 : ((2*(0+1)+2).factorial:ℝ)=24 := by norm_num [Nat.factorial]
+  rw [f24]
+  have rp := raise_pair A hX hb
+  have re : ∀ t,((symC b hb).val t).re=b t := fun t => by simp [symC,cSlots]
+  have gn := gram_near_pair hD (slotRaise A (matSlot X)) (symC b hb)
+  simp only [re] at gn
+  have ep : fourthTensorPair (energyR2 A X) (fun s => b (flat.symm s))=24*slotPair (slotRaise A (matSlot X)) b := by
+    rw [rp]; simp only [fourthTensorPair]; norm_num [Nat.factorial]
+  rw [ep]
+  unfold slotPair
+  rw [show -ε*(24*∑ t,slotRaise A (matSlot X) t*((E₄ (symC b hb)).val t).re)+
+      ε*(24*∑ t,slotRaise A (matSlot X) t*b t)=
+      -(ε*24*((∑ t,slotRaise A (matSlot X) t*((E₄ (symC b hb)).val t).re)-
+        ∑ t,slotRaise A (matSlot X) t*b t)) by ring,abs_neg,abs_mul,abs_mul,abs_of_nonneg he]
+  rw [show |(24:ℝ)|=24 by norm_num]
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left gn (by norm_num)) he
+
+end gibbs
+
+/-! ### The first line at one slab -/
+
+section first
+open scoped InnerProductSpace
+variable {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
+local notation "U" => hartreeEnergyRoot n M one_pos zero_le_one hε hs
+local notation "Pol" => ParityPolynomial (Phase n M)
+local notation "v" => realTrial one_pos zero_le_one hε
+local notation "O" => slotObservable one_pos zero_le_one hε
+
+/-- **le:gr-identities, first line, `l=0`, at one slab.** For the level-`(0,0)` tensor
+`Z(r)=∫_0^re^{(r-u)(n𝖢_4-s)}χ(u)\,cS\,du` with `S` flattening to `𝖱_2C`, a quadratic test grade
+`O_2X` reads the generator on `O_4Z(r)` as `-εcχ(r)n^{-1}⟨X,D_nC⟩`, up to the time shift, the
+damping, the window and `E_4-1`. -/
+theorem first_line0 (hn : 0<n) {χ χ' : ℝ → ℝ} (hχ : ∀ x,HasDerivAt χ (χ' x) x) (hχ' : Continuous χ')
+    {L0 L1 sd K B r ρ c : ℝ} (hL0 : ∀ x,|χ x| ≤ L0) (hL1 : ∀ x,|χ' x| ≤ L1) (hsd : 0 ≤ sd) (hK : 0 ≤ K)
+    (hB : 1 ≤ B) (hr : 0 ≤ r) (hrB : r ≤ B)
+    {O₄ : symmetricTensors J (2*(0+1)+1+1) →ₗ[ℂ] (Phase n M → ℂ)} {E₄ Q₄}
+    (hD : DiagonalGradeEstimate U 1 1 ε ρ O₄ E₄ Q₄)
+    (X C : Matrix J J ℝ) (hX : ∀ a b,X a b=X b a) (S : Ten J 4) (hS : toF S=energyR2 U⁻¹ C)
+    (tail : ∀ a b,0 ≤ a → a ≤ b → b ≤ B*n → |∫ t in a..b,dnP hε hs X C t| ≤ K*(1+a)^(-((1:ℝ)/6)))
+    (hb : SlotSymmetric (duh ((n:ℝ) • cSum (j:=4) (energyDriftMatrix U)ᵀ-sd • 1) (fun u => χ u • (c • S)) r).ofLp)
+    {p : Phase n M → ℝ} (hp : Pol 4 p)
+    (e : v hp.temperate=(O U (duh ((n:ℝ) • cSum (j:=4) (energyDriftMatrix U)ᵀ-sd • 1) (fun u => χ u • (c • S)) r).ofLp).val) :
+    |⟪(O U (matSlot X)).val,v (physical_trial_generator_temperate 1 1 ε 0 hp.temperate)⟫_ℝ+
+        ε*c*(χ r/n*quadraticTensorPair X (physicalFourthReturn one_pos zero_le_one hε hs C))| ≤
+      ε*|c| *((6/5*((L1+sd*L0)/n*K)*(1+n*r)^((5:ℝ)/6)+L0*K*(1+n*min r 1)^(-((1:ℝ)/6)))/n)+
+      ε*(24*(Real.sqrt (∑ t,slotRaise U⁻¹ (matSlot X) t^2)*(ε*ρ*cLength (symC _ hb).val))) := by
+  have inv : U⁻¹*U=1 := (physical_energy_root_inverse (n:=n) (M:=M) one_pos zero_le_one hε hs).1
+  have d := descent0 one_pos zero_le_one hε hn inv hD hX hb hp e
+  set A := (n:ℝ) • cSum (j:=4) (energyDriftMatrix U)ᵀ-sd • 1
+  have lin : duh A (fun u => χ u • (c • S)) r=c • duh A (fun u => χ u • S) r := by
+    unfold duh
+    rw [show (fun u => NormedSpace.exp ((-u) • A) (χ u • (c • S)))=
+      fun u => c • NormedSpace.exp ((-u) • A) (χ u • S) from funext fun u => by rw [smul_comm,map_smul],
+      intervalIntegral.integral_smul,map_smul]
+  have ft : fourthTensorPair (energyR2 U⁻¹ X) (fun s => (duh A (fun u => χ u • (c • S)) r).ofLp (flat.symm s))=
+      c*fourthTensorPair (energyR2 U⁻¹ X) (toF (duh A (fun u => χ u • S) r)) := by
+    rw [lin]
+    simp only [fourthTensorPair,toF_apply,WithLp.ofLp_smul,Pi.smul_apply,smul_eq_mul,mul_sum]
+    exact sum_congr rfl fun _ _ => by ring
+  rw [ft] at d
+  have l0 := level0_dn hε hs hn hχ hχ' hL0 hL1 hsd hK hB hr hrB X C hX S hS tail
+  set Lv := fourthTensorPair (energyR2 U⁻¹ X) (toF (duh A (fun u => χ u • S) r))
+  set Dv := χ r/n*quadraticTensorPair X (physicalFourthReturn one_pos zero_le_one hε hs C)
+  set G := ⟪(O U (matSlot X)).val,v (physical_trial_generator_temperate 1 1 ε 0 hp.temperate)⟫_ℝ
+  have : G+ε*c*Dv=(G+ε*(c*Lv))-ε*c*(Lv-Dv) := by ring
+  rw [this]
+  refine (abs_sub _ _).trans ?_
+  rw [add_comm (ε*|c| *_)]
+  refine add_le_add d ?_
+  rw [abs_mul,abs_mul,abs_of_nonneg hε]
+  exact mul_le_mul_of_nonneg_left l0 (mul_nonneg hε (abs_nonneg _))
+
+end first
 
 end
 end SlabHeat3D

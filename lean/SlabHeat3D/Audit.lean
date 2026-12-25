@@ -110,3 +110,7 @@
 #print axioms SlabHeat3D.pair_level0
 #print axioms SlabHeat3D.ibp_tail
 #print axioms SlabHeat3D.level0_dn
+#print axioms SlabHeat3D.raise_pair
+#print axioms SlabHeat3D.gram_near_pair
+#print axioms SlabHeat3D.descent0
+#print axioms SlabHeat3D.first_line0
