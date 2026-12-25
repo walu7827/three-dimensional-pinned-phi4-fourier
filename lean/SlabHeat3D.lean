@@ -802,6 +802,7 @@ import SlabHeat3D.M4CoarseInst
 import SlabHeat3D.M4RiseQuant
 import SlabHeat3D.M4RecBounded
 import SlabHeat3D.M4RecExp
+import SlabHeat3D.M4RecConcrete
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
