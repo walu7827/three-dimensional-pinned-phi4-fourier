@@ -84,5 +84,15 @@ theorem second_line_hS {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ
   have := (abs_le.mp h2).2
   nlinarith
 
+
+/-- **One-leg bilinear bounds lift to the weighted readings**: if `y^TXy\le y^TPy` for every `y`, then
+`W_h(X)\le W_h(P)` for a PSD weight (on `Y_h=S_{\ne h}^{1/2}Z`, fibre by fibre). This lifts the
+one-leg bound `corr_leg` to `hK` of `dir_level_combine`. -/
+theorem wLeg_mono_bil {J : Type*} [Fintype J] [DecidableEq J] {j : ℕ} {S X P : Matrix J J ℝ} (hS : S.PosSemidef)
+    (hXP : ∀ y,bil X y y ≤ bil P y y) (h : Fin j) (Z : Ten J j) : wLeg S h X Z ≤ wLeg S h P Z := by
+  obtain ⟨Y,hY,-⟩ := wLeg_factor hS h Z
+  rw [hY,hY,real_inner_comm (legOp X h Y) Y,real_inner_comm (legOp P h Y) Y,inner_legOp_fibre,inner_legOp_fibre]
+  exact sum_le_sum fun ρ _ => hXP _
+
 end
 end SlabHeat3D
