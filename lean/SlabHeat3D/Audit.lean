@@ -145,3 +145,5 @@
 #print axioms SlabHeat3D.desc_read
 #print axioms SlabHeat3D.grade_same
 #print axioms SlabHeat3D.mass_cSum
+#print axioms SlabHeat3D.testF_near
+#print axioms SlabHeat3D.grade_desc
