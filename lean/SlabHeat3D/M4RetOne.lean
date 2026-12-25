@@ -86,9 +86,9 @@ theorem quantSymC_zero {ι : Type} [Fintype ι] (g : ι → ℝ → ℝ) :
 `(ζ+\text{tail})‖v‖^2` plus a face band and a face weight, for every weight `S` whose difference from
 `[a]` is a form `≤α‖y‖^2+β‖y‖^2_w` with `α≤α_0` and bounded in operator norm by `E_b`. -/
 theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] {L G : ℝ} (hL : 0 ≤ L) (hG0 : 0 ≤ G)
-    {B : ℝ} (hB : 0 ≤ B) {T : ℝ} (hT : 0 ≤ T) {σ : ℝ} (hσ : 0 ≤ σ) {Eb : ℝ} (hEb0 : 0 ≤ Eb)
-    {ζ : ℝ} (hζ : 0<ζ) :
-    ∃ D : ℝ,∃ R N : ℕ,∃ C C1 α0 : ℝ,0 ≤ D ∧ 0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧ ∀ (g : ι → ℝ → ℝ),
+    {B : ℝ} (hB : 0 ≤ B) {σ : ℝ} (hσ : 0 ≤ σ) {Eb : ℝ} (hEb0 : 0 ≤ Eb) :
+    ∃ D : ℝ,0 ≤ D ∧ ∀ {T : ℝ},0 ≤ T → ∀ {ζ : ℝ},0<ζ →
+    ∃ R N : ℕ,∃ C C1 α0 : ℝ,0 ≤ C ∧ 0 ≤ C1 ∧ 0<α0 ∧ ∀ (g : ι → ℝ → ℝ),
     (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,∀ y ∈ Set.Icc (0:ℝ) 1,|g i x-g i y| ≤ L*|x-y|) →
     (∀ i,∀ x ∈ Set.Icc (0:ℝ) 1,|g i x| ≤ G) →
     ∀ (A : ι → Bool → SlabWave → ℝ),(∀ i s k,A i (!s) (-k)=A i s k) → (∀ i s k,|A i s k| ≤ B) →
@@ -101,6 +101,7 @@ theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] {L G : ℝ} (hL
         C1*β*∑ x,faceWt σ (jSite x)*v x^2 := by
   classical
   obtain ⟨D,hD0,hD⟩ := dT_tail hν
+  refine ⟨D,hD0,fun {T} hT {ζ} hζ => ?_⟩
   set ρ : Bool → SlabWave → ℂ := fun s k => dT ν T k s
   have hρc : ∀ s,Continuous (ρ s) := fun s => dT_cont hν T s
   have hρf : ∀ s k,ρ (!s) (-k)=conj (ρ s k) := fun s k => dT_flip hν T s k
@@ -114,7 +115,7 @@ theorem ret_one {ν : ℝ} (hν : 0<ν) {ι : Type} [Fintype ι] {L G : ℝ} (hL
     rw [Int.abs_eq_natAbs]; exact_mod_cast Finset.le_sup (f:=fun e : ℤ × ℤ × ℤ => e.1.natAbs) e.2
   set m : ℝ := (Fintype.card ι:ℝ)
   set α0 := (2*ζ/3)/(1+4*Cs^2)
-  refine ⟨D,R1,max N1 (2*R2+1),C1',(1/2)*(1+4*Cs^2*Real.exp (σ*R2)),α0,hD0,hC1',by positivity,by positivity,?_⟩
+  refine ⟨R1,max N1 (2*R2+1),C1',(1/2)*(1+4*Cs^2*Real.exp (σ*R2)),α0,hC1',by positivity,by positivity,?_⟩
   intro g hgL hG A hA hAB n hn M _ S hS α β hα hαα hβ hQ hEb v
   have hR2 : 2*R2<n+1 := by have := le_max_right N1 (2*R2+1); omega
   set Q := quantSymC (n:=n) (M:=M) g A
