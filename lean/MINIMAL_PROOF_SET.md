@@ -272,6 +272,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **`level_hpay`**（`M4DirLevelEnergy.lean` 续，已机器验证）：`level_energy` 的 `hpay`。
   - `hP` 的面带（权 $S_s$）与 `hK` 的面带和面权（权 $S_n$）都由 `face_pay_c` 用同一个第三行右端 $F=\sum_hF_h$ 付费：$CB_s+C_2B_n+C_3B_w\le D_{\rm face}(jG+F)$，其中 $D_{\rm face}=(7/4)^{j-1}(Ce^{\sigma R}+C_2e^{\sigma R'}+C_3)C_f$。
   - `hfric` 要求 $jD_{\rm face}\lesssim n4^{1-j}$，由 $n$ 承担（`deg_factor_le` 型估计）。
+- **摩擦对增长次数一致地付面项**（`M4DirSmall.lean` 续，已机器验证）：`pow28_le`、`hfric_eventually`。
+  - 设 $n\varepsilon\le C_\varepsilon\sqrt n$（由 $n\varepsilon^2\to\ell$），$D\le D_0(7/4)^{j-1}$，且输运面损失 $A_1\le A(n\varepsilon+1)(7/4)^{j-1}j4^{j-1}$。
+  - 则最终对所有 $j\le2m_*(n)+4$，有 $jD\le(n-A_1)4^{1-j}$ 且 $n-A_1\ge0$。
+  - 证明：$j28^j\le e^{5J}\le n^{1/4}$（`coarse_mStar_exp`），故左端 $\lesssim n^{3/4}\ll n$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

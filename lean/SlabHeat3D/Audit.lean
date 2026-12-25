@@ -266,3 +266,5 @@
 #print axioms SlabHeat3D.level_hT
 #print axioms SlabHeat3D.level_hEK
 #print axioms SlabHeat3D.level_hpay
+#print axioms SlabHeat3D.pow28_le
+#print axioms SlabHeat3D.hfric_eventually
