@@ -341,3 +341,8 @@
 #print axioms SlabHeat3D.slab_ends
 #print axioms SlabHeat3D.bil_psd_nonneg
 #print axioms SlabHeat3D.slab_step
+#print axioms SlabHeat3D.rloc_mul
+#print axioms SlabHeat3D.rloc_entry
+#print axioms SlabHeat3D.rloc_of_entry
+#print axioms SlabHeat3D.cloc_fromBlocks
+#print axioms SlabHeat3D.cloc_diagonal

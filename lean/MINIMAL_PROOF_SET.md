@@ -463,6 +463,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 结论：$E(r_b)\le(1-\xi)^4E(r_a)+\int_{r_a}^{r_b}(c_S+(2m+3)\eta)+2\sum_ie_i$，其中 $E=\sum_i(1+\xi)^{j_i}\lVert\hat Z_i\rVert^2$。$e_i$ 含 $A_1,A_0$ 与两端的权差 $j_i\lVert W_n-W_s\rVert c_w^{j_i-1}\lVert\hat Z_i\rVert^2$。
   - 尚需：把 `level_slab`、`slab_ends`、`desc_rec_all_S`、`src_work_S` 在同一块板上实例化（$W_n=S_n$、$W_s=S_s$，$r_b=r_1$，$r_a=r_1-T_0$，$r_c=r_1-T_1$），以及各余项对 $n$ 可忽略。
 - `level_slab` 另导出 $t\in[0,T_0]\setminus\{T_1\}$ 处 $S_n(t)=S_s(t)+n^{-1}\mathrm{sym}K_c(t)$ 半正定、$\lVert S_s\rVert,\lVert S_n\rVert\le7/4$、$\lVert S_n-S_s\rVert\le\kappa_e/n$（由 `sn_bounds`），供 `slab_step` 的 $c_w=7/4$ 与端点权差。`slab_step`、`slab_interval`、`dir_interval_slab`、`dir_interval` 的正性假设再收窄为不含断点 $r_c$（端点另设 $r_a,r_b\ne r_c$）。
+- **板权的指数行列和**（`M4WeightLoc.lean`，已机器验证）：`RLoc`、`rloc_entry`、`rloc_add/sub/smul/neg/transpose/one/mul/pow/sum`、`rloc_of_entry`；板上 `CLoc`（距离 `coordDist`）、`cloc_of_entry`、`cloc_fromBlocks`、`cloc_diagonal`。
+  - 纸面 le:dir-return 证明："Every output leg now carries a factor $S$, each with exponential row and column sums bounded by a fixed constant"。这是 `src_work_S`、`desc_rec_all_S` 的假设 `hSloc` 的来源。
+  - `RLoc d A μ κ`：$\sum_j|A_{ij}|e^{\mu d(i,j)}\le\kappa$ 且 $\sum_i|A_{ij}|e^{\mu d(i,j)}\le\kappa$。对度量 $d$，此类在和、数乘、转置、乘积下封闭（$\kappa$ 相乘，速率 $\mu$ 不变），给出 $|A_{ij}|\le\kappa e^{-\mu d(i,j)}$；更大速率的元素界给回此类。
+  - **计划（尚未完成）**：$S_s=S_{\rm loc}+\tau n^{-1}\mathrm{sym}(\text{hcorr})$、$S_n=S_s+n^{-1}\mathrm{sym}K_c$，其中 $S_{\rm loc}=\mathrm{sym}(1+\tau(\sum\mathrm{realMat}\,U\,E\,O-C_nH_b+\delta_b(B^h)^TB^h))$ 在板距离下局部（$U,U^{-1}$ 由 `roots_decay215`，midK 有限程，$H_b=\sum_lc_l\,\mathrm{faceHM}(B,l)$，$B$ 为漂移）；hcorr 与 $K_c$ 含周期根与 Fourier 核，只在环面距离下局部，但带 $n^{-1}$。故输入功与下降误差先对 $S_{\rm loc}$ 做（`hSloc` 由 `CLoc` 给出），再由 `pair_sub_weight` 付 $j\,n^{-1}C\,c_w^{j-1}$ 的权差。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
