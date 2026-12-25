@@ -323,3 +323,5 @@
 #print axioms SlabHeat3D.aW_nonneg
 #print axioms SlabHeat3D.mainJ_P1
 #print axioms SlabHeat3D.level_slab
+#print axioms SlabHeat3D.wLeg_scale
+#print axioms SlabHeat3D.level_scale

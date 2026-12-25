@@ -416,6 +416,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `aW_nonneg`：$\tau$ 小时，权 $a=1+\tau b=\sum_r\varphi_rg_r$ 非负，对 $t\in[0,T_0]$、$x\in[0,1]$ 与波数一致成立（由 $|\varphi|\le G$、$|g|\le G_w$）。纸面 eq:dir-J 只对正符号定义 $\mathcal J(a)$，这正是那里的正性。
   - `jsym_nonneg`：于是 $\mathcal Q$ 的符号逐点满足 $6\sum_r\varphi\varphi\varphi\,\mathrm{jLim}=\mathcal J(a)=\int a\,a\,a\,d\mu\ge0$（`jLim_tri_false`，$\mu$ 非负）。
   - `mainJ_P1`：经 (P1)（`p1_ten_U`），每条腿上 $W_h(\mathcal Q)\ge-\zeta W_h(1)-CW_h(E_R)$，常数对 $t,\tau$ 一致。
+- **重标度张量与每层权重**（`M4DirLevelScale.lean`，已机器验证）：`prodOp_const_smul`、`wLeg_scale`、`wLeg_Zsmul`、`inner_Zsmul`、`level_scale`。
+  - 升次功（`rise_weighted`）在重标度张量 $\hat Z_i=w_iZ_i$（$w_i=\sqrt{(2i+4)!}$）上读，而 `dir_interval_slab` 的能量 $\sum_i\langle\mathcal S_i^{\otimes}Z_i,Z_i\rangle$ 用未标度张量、每层一个权。取 $\mathcal S_i=c_iS$、$c_i^{j_i}=w_i^2$，两者相同：$W_h(cS)(cS')=c^jW_h(S)(S')$，$W_h(\cdot)(wZ)=w^2W_h(\cdot)(Z)$。
+  - `level_scale`：`level_slab` 在 $\hat Z_i$ 上的单层不等式，即为 `dir_interval_slab` 在第 $i$ 层、权 $c_iS$ 下的 `hmain`（生成元 `slabA`、插入 `slabPc`；$s_i\ge0$ 的移位项是耗散，直接丢掉）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
