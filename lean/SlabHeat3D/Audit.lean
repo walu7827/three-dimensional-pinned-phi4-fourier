@@ -315,3 +315,7 @@
 #print axioms SlabHeat3D.vec_of_legOp
 #print axioms SlabHeat3D.HmC_c3_vec
 #print axioms SlabHeat3D.kc_slab
+#print axioms SlabHeat3D.gW_HmC_vec
+#print axioms SlabHeat3D.phi3_ok
+#print axioms SlabHeat3D.wLeg_smul_mono
+#print axioms SlabHeat3D.inner_legOp_mono

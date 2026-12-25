@@ -886,6 +886,7 @@ import SlabHeat3D.M4DirLevelHS
 import SlabHeat3D.M4DirLevelCorr
 import SlabHeat3D.M4DirVecLeg
 import SlabHeat3D.M4DirLevelKc
+import SlabHeat3D.M4DirLevelAux
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

@@ -393,6 +393,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - $K_c(t)=c_0\sum_rP_{\varphi_r(t)}H_r$，$\varphi_r$ 为第二式的位置因子之积，$H_r$ 有界。
   - 在角点 $T_1$ 之外逐元可导，$K_c'=c_0\sum_rP_{\partial_t\varphi_r}H_r$。
   - 两个界 $|y^TK_cy|$、$|y^T\mathrm{sym}K_c'y|\le|c_0||R|G_\cdot G_H|y|^2$，其中 $G_\varphi=G^3$，$G_t=3C_tG^2$，来自 `phiW_ok` 及 `gB_reg_gen` 配 `cT_slice`。
+- **一级代入的小引理**（`M4DirLevelAux.lean`，已机器验证）：
+  - `gW_HmC_vec`：第二式算子 $H_r=\mathrm{HmC}(c_3(g_r))$ 满足 $\lVert H_r\rVert\le G_H=T(G/\nu^2)^3/(2\nu)$，由 `HmC_c3_vec` 配 `gW_ok` 得到。
+  - `phi3_ok`：$\varphi_r=\varphi_{r_0}\varphi_{r_1}\varphi_{r_2}$ 为 $3G^2L$-Lipschitz，且 $|\varphi_r|\le G^3$。
+  - `wLeg_nonneg`、`wLeg_smul_mono`、`wLeg_one_eq`、`inner_legOp_mono`：腿形式对系数、对矩阵的单调性。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
