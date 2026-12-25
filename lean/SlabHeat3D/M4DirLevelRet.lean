@@ -43,5 +43,35 @@ theorem ret2_sum {j : ℕ} {Sw : Matrix J J ℝ} (Z : Ten J j) (Y : Fin j → Te
   have := hE h
   nlinarith
 
+/-- **The second line of the return as a symbol shift** (le:dir-return, "`|\mathcal R_i|\le ζjN^S_i+η_*`"):
+the summed per-leg error of `ret2_concreteS` is `\le\sum_hW_h(ζ'I+C'E_{R_m})` with
+`ζ'=6(T(A+B)+K_3Te_1+E+TA_2+|κ|\frac12Tρ P+ζ+D(1+T)^{-1/6}+θ)`, `C'=6(TA_3+C+K_b)`,
+`K_b=(K_3Tc_2)^2(2R_2+2)/(4θ)`, and `R_m\ge R_3,R,R_2+1`. -/
+theorem ret2_symbol {j : ℕ} {Sw : Matrix J J ℝ} (hSw : Sw.PosSemidef) (Z : Ten J j) (Y : Fin j → Ten J j)
+    (hY : ∀ h W,wLeg Sw h W Z=inner ℝ (Y h) (legOp W h (Y h))) (hY2 : ∀ h,‖Y h‖^2=wLeg Sw h 1 Z)
+    {κ : Type*} [Fintype κ] (pp : κ → Fin j → ℝ)
+    {T A B K3 e1 c2 E A2 A3 ρ ζ C D θ P X : ℝ} (R2 R3 R Rm : ℕ) (hR3 : R3 ≤ Rm) (hR : R ≤ Rm) (hR2 : R2+1 ≤ Rm)
+    (hT : 0 ≤ T) (hA3 : 0 ≤ A3) (hC : 0 ≤ C) (hρ : 0 ≤ ρ) (hθ : 0<θ)
+    (hp : ∀ r h,pp r h ≤ P*‖Y h‖)
+    (hX : X ≤ 6*∑ h,(‖Y h‖*(T*(A+B)*‖Y h‖+K3*(T*(e1*‖Y h‖+c2*∑ l ∈ nearSet (n:=n) R2,
+          ‖legOp (layerP (M:=M) l) h (Y h)‖))+E*‖Y h‖)+
+        (T*A2*‖Y h‖^2+T*A3*inner ℝ (legOp (faceBand (n:=n) (M:=M) R3) h (Y h)) (Y h))+
+        ∑ r,(1/2)*(T*ρ)*(pp r h*‖Y h‖)+
+        (ζ*‖Y h‖^2+C*inner ℝ (legOp (faceBand (n:=n) (M:=M) R) h (Y h)) (Y h))+D*(1+T)^(-(1:ℝ)/6)*‖Y h‖^2)) :
+    X ≤ ∑ h,wLeg Sw h ((6*(T*(A+B)+K3*T*e1+E+T*A2+Fintype.card κ*((1/2)*(T*ρ)*P)+ζ+D*(1+T)^(-(1:ℝ)/6)+θ)) •
+      (1 : Matrix J J ℝ)+(6*(T*A3+C+(K3*T*c2)^2*(2*R2+2)/(4*θ))) • faceBand (n:=n) (M:=M) Rm) Z := by
+  have band : ∀ (R' : ℕ),R' ≤ Rm → ∀ h,inner ℝ (legOp (faceBand (n:=n) (M:=M) R') h (Y h)) (Y h) ≤
+      inner ℝ (legOp (faceBand (n:=n) (M:=M) Rm) h (Y h)) (Y h) := fun R' hR' h => by
+    rw [real_inner_comm,← hY,real_inner_comm,← hY]
+    exact (wLeg_face_unify (σ:=0) hSw le_rfl hR' h Z).2
+  refine hX.trans (ret2_sum Z Y hY hY2 _ Rm fun h => ?_)
+  have hN := near_cross_le (n:=n) (M:=M) R2 h (Y h) (c:=K3*T*c2) (y:=‖Y h‖) hθ
+  refine (ret2_term_leS (fun r => pp r h) (norm_nonneg _) hT hA3 hC (by positivity) hρ (fun r => hp r h)
+    (band R3 hR3 h) (band R hR h) (band (R2+1) hR2 h) (b:=inner ℝ (legOp (faceBand (n:=n) (M:=M) Rm) h (Y h)) (Y h))
+    (N:=∑ l ∈ nearSet (n:=n) R2,‖legOp (layerP (M:=M) l) h (Y h)‖) ?_).trans_eq rfl
+  refine le_of_le_of_eq ?_ (by ring : θ*‖Y h‖^2+(K3*T*c2)^2*(2*R2+2)/(4*θ)*
+    inner ℝ (legOp (faceBand (n:=n) (M:=M) (R2+1)) h (Y h)) (Y h)=_)
+  convert hN using 2
+
 end
 end SlabHeat3D

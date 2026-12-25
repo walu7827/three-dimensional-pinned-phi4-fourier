@@ -293,3 +293,4 @@
 #print axioms SlabHeat3D.hDe_boundary
 #print axioms SlabHeat3D.ret2_term_leS
 #print axioms SlabHeat3D.ret2_sum
+#print axioms SlabHeat3D.ret2_symbol

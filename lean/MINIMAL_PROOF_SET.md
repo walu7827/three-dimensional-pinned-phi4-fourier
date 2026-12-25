@@ -326,6 +326,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **回返第二式误差的符号形**（`M4DirLevelRet.lean`，已机器验证）：`ret2_term_leS`、`ret2_sum`。
   - `ret2_concreteS` 的逐腿误差为 $y(T(A+B)y+K_3T(e_1y+c_2N)+Ey)+\dots$。近层交叉项按 `near_cross_le` 拆开后，它至多为 $c\,y^2+B\,b$。
   - 对腿求和，$y_h^2=W_h(1)$，$b_h=W_h(E_R)$，得 $\sum_hW_h(6c\,I+6B\,E_R)$。这正是 `level_hS_shift` 放入符号 $Q'$ 的形状。
+- **回返第二式作为符号平移**（`M4DirLevelRet.lean`，已机器验证）：`ret2_symbol`。
+  - 对应纸面 le:dir-return 的"$|\mathcal R_i|\le\zeta jN^S_i+\eta_*$"。`ret2_concreteS` 的总误差 $\le\sum_hW_h(\zeta'I+C'E_{R_m})$，其中：
+    - $\zeta'=6(T(A+B)+K_3Te_1+E+TA_2+|\kappa|\tfrac12T\rho P+\zeta+D(1+T)^{-1/6}+\theta)$；
+    - $C'=6(TA_3+C+(K_3Tc_2)^2(2R_2+2)/(4\theta))$；
+    - $R_m\ge R_3,R,R_2+1$。
+  - 接 `level_hS_shift` 的 `hE`。$\zeta'$ 中各项的大小：
+    - 与 $n$ 无关的有 $\zeta$、$D(1+T)^{-1/6}$、$\theta$、$\eta c_W$ 类与 $E\propto\tau|\delta_b|$；
+    - $T\cdot n^{-1}$、$T\varepsilon$、$Te^{TK-cR_2}$ 类在 $n$ 大、$R_2$ 大时小。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
