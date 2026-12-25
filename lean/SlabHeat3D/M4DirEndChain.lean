@@ -40,5 +40,35 @@ theorem end_upper_ten {j : ℕ} {S E : Matrix (SlabCoord (Site n M)) (SlabCoord 
     have := chain_step_up hS hq k hk Z
     linarith [hE k hk]
 
+/-- **A PSD error read along the chain**: if every other leg carries a PSD factor `T_h\le c`, a PSD error
+`P` on leg `r` reads at most `c^{j-1}⟨P_r⟩_Z`. -/
+theorem chain_err_psd {J : Type*} [Fintype J] [DecidableEq J] {j : ℕ} {T : Fin j → Matrix J J ℝ} {c : ℝ}
+    (hT : ∀ h,(T h).PosSemidef) (hTc : ∀ h,(c • (1 : Matrix J J ℝ)-T h).PosSemidef)
+    {P : Matrix J J ℝ} (hP : P.PosSemidef) (r : Fin j) (Z : Ten J j) :
+    inner ℝ (prodOp (Function.update T r P) Z) Z ≤ c^(j-1)*inner ℝ (legOp P r Z) Z := by
+  rw [← prodOp_scalar]
+  have hz : (P-P).PosSemidef := by rw [sub_self]; exact PosSemidef.zero
+  refine prodOp_mono (fun h => ?_) (fun h => ?_) Z
+  · by_cases hh : h=r
+    · subst hh; rw [Function.update_self]; exact hP
+    · rw [Function.update_of_ne hh]; exact hT h
+  · by_cases hh : h=r
+    · subst hh; simp only [Function.update_self]; exact hz
+    · simp only [Function.update_of_ne hh]; exact hTc h
+
+omit [NeZero M] in
+/-- The chain factors are PSD and at most `c` when `S` is and `1\le c`. -/
+theorem chainW_le {j : ℕ} {S : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ} {c : ℝ}
+    (hS : S.PosSemidef) (hSc : (c • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-S).PosSemidef)
+    (hc1 : 1 ≤ c) (k : ℕ) (h : Fin j) :
+    (chainW S k h).PosSemidef ∧ (c • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-chainW S k h).PosSemidef := by
+  unfold chainW
+  split_ifs
+  · exact ⟨hS,hSc⟩
+  · refine ⟨PosSemidef.one,?_⟩
+    rw [show c • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-1=
+      (c-1) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) by rw [sub_smul,one_smul]]
+    exact PosSemidef.one.smul (by linarith)
+
 end
 end SlabHeat3D

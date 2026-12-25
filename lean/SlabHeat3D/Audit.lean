@@ -212,3 +212,5 @@
 #print axioms SlabHeat3D.chain_step_up
 #print axioms SlabHeat3D.end_lower_ten
 #print axioms SlabHeat3D.end_upper_ten
+#print axioms SlabHeat3D.chain_err_psd
+#print axioms SlabHeat3D.chainW_le
