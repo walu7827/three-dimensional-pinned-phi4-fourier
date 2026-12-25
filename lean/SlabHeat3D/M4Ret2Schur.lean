@@ -2,6 +2,8 @@ import SlabHeat3D.M4Ret2Leg
 import SlabHeat3D.M4GrShiftLayer
 import SlabHeat3D.M4Ret2FrzS
 import SlabHeat3D.M4Ret2Face
+import SlabHeat3D.M4RetOldS
+import SlabHeat3D.MixedLagBound
 
 /-!
 # M4, le:dir-return second line: a weight change inside the kernel costs its maximal entry
@@ -88,6 +90,171 @@ theorem retW_wdiff_entry {A : Matrix I I ℝ} {S S₁ E : Matrix J J ℝ} {a σ 
   have h1 := pow_le_pow_left₀ (norm_nonneg _) hL 2
   have h2 := pow_le_pow_left₀ (norm_nonneg _) hL' 2
   nlinarith [mul_le_mul_of_nonneg_left (add_le_add h1 h2) (by positivity : (0:ℝ) ≤ (3/2)*m)]
+
+theorem physL1_nonneg' (U : Matrix I I ℝ) (w : J → ℝ) : 0 ≤ physL1 U w := by
+  unfold physL1; positivity
+
+theorem driftT_mulVec_inl (U : Matrix I I ℝ) (hU : Uᵀ=U) (w : J → ℝ) (l : I) :
+    ((energyDriftMatrix U)ᵀ *ᵥ w) (Sum.inl l)=-(U *ᵥ fun u => w (Sum.inr u)) l := by
+  simp only [energyDriftMatrix,fromBlocks_transpose,transpose_zero,transpose_neg,hU,diagonal_transpose,
+    mulVec,dotProduct,Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₁₂,zero_apply,zero_mul,
+    sum_const_zero,zero_add,neg_apply,neg_mul,sum_neg_distrib]
+
+theorem driftT_mulVec_inr (U : Matrix I I ℝ) (hU : Uᵀ=U) (w : J → ℝ) (l : I) :
+    ((energyDriftMatrix U)ᵀ *ᵥ w) (Sum.inr l)=(U *ᵥ fun u => w (Sum.inl u)) l-friction l*w (Sum.inr l) := by
+  simp only [energyDriftMatrix,fromBlocks_transpose,transpose_zero,transpose_neg,hU,diagonal_transpose,
+    mulVec,dotProduct,Fintype.sum_sum_type,fromBlocks_apply₂₁,fromBlocks_apply₂₂,neg_apply,diagonal_apply,
+    neg_mul,ite_mul,zero_mul,sum_neg_distrib,sum_ite_eq,mem_univ,if_true]
+  ring
+
+theorem drift_mulVec_inl (U : Matrix I I ℝ) (w : J → ℝ) (l : I) :
+    (energyDriftMatrix U *ᵥ w) (Sum.inl l)=(U *ᵥ fun u => w (Sum.inr u)) l := by
+  simp only [energyDriftMatrix,mulVec,dotProduct,Fintype.sum_sum_type,fromBlocks_apply₁₁,fromBlocks_apply₁₂,
+    zero_apply,zero_mul,sum_const_zero,zero_add]
+
+theorem drift_mulVec_inr (U : Matrix I I ℝ) (w : J → ℝ) (l : I) :
+    (energyDriftMatrix U *ᵥ w) (Sum.inr l)=-(U *ᵥ fun u => w (Sum.inl u)) l-friction l*w (Sum.inr l) := by
+  simp only [energyDriftMatrix,mulVec,dotProduct,Fintype.sum_sum_type,fromBlocks_apply₂₁,fromBlocks_apply₂₂,
+    neg_apply,diagonal_apply,neg_mul,ite_mul,zero_mul,sum_neg_distrib,sum_ite_eq,mem_univ,if_true]
+  ring
+
+theorem sum_abs_mulVec_le (K : Matrix I I ℝ) {κ : ℝ} (hK : ∀ u,∑ l,|K l u| ≤ κ) (v : I → ℝ) :
+    ∑ l,|(K *ᵥ v) l| ≤ κ*∑ u,|v u| := by
+  calc ∑ l,|(K *ᵥ v) l| ≤ ∑ l,∑ u,|K l u| * |v u| := sum_le_sum fun l _ =>
+        (abs_sum_le_sum_abs _ _).trans (le_of_eq (sum_congr rfl fun u _ => abs_mul _ _))
+    _ = ∑ u,(∑ l,|K l u|) * |v u| := by rw [sum_comm]; exact sum_congr rfl fun u _ => by rw [sum_mul]
+    _ ≤ ∑ u,κ * |v u| := sum_le_sum fun u _ => mul_le_mul_of_nonneg_right (hK u) (abs_nonneg _)
+    _ = κ*∑ u,|v u| := by rw [mul_sum]
+
+/-- **The drift and its transpose act on physical coefficients with finite range**:
+`physL1(Bw),physL1(B^Tw)\le(κ_K+3)\,physL1(w)` when the columns of `U^2` have absolute sums `\le κ_K`. -/
+theorem physL1_drift (U : Matrix I I ℝ) (hU : Uᵀ=U) {κK : ℝ} (hκ : 0 ≤ κK) (hK : ∀ u,∑ l,|(U*U) l u| ≤ κK)
+    (w : J → ℝ) :
+    physL1 U ((energyDriftMatrix U)ᵀ *ᵥ w) ≤ (κK+3)*physL1 U w ∧
+      physL1 U (energyDriftMatrix U *ᵥ w) ≤ (κK+3)*physL1 U w := by
+  set c := U *ᵥ fun u => w (Sum.inl u)
+  set d := fun l => w (Sum.inr l)
+  have hf : ∀ l,|friction (n:=n) (M:=M) l| ≤ 2 := fun l => by
+    have := friction_le_two (n:=n) (M:=M) l; rw [abs_of_nonneg this.1]; exact this.2
+  have Sc : ∑ l,|c l|+∑ l,|d l|=physL1 U w := rfl
+  have hd0 : 0 ≤ ∑ l,|d l| := by positivity
+  have hc0 : 0 ≤ ∑ l,|c l| := by positivity
+  have fric : ∀ l,|friction (n:=n) (M:=M) l*d l| ≤ 2*|d l| := fun l => by
+    rw [abs_mul]; exact mul_le_mul_of_nonneg_right (hf l) (abs_nonneg _)
+  have a1 : ∑ l,|((U*U) *ᵥ d) l| ≤ κK*∑ l,|d l| := sum_abs_mulVec_le (U*U) hK d
+  constructor
+  · have e1 : (U *ᵥ fun u => ((energyDriftMatrix U)ᵀ *ᵥ w) (Sum.inl u))=-((U*U) *ᵥ d) := by
+      have : (fun u => ((energyDriftMatrix U)ᵀ *ᵥ w) (Sum.inl u))=-(U *ᵥ d) := by
+        funext u; rw [driftT_mulVec_inl U hU]; rfl
+      rw [this,mulVec_neg,mulVec_mulVec]
+    have e2 : ∀ l,((energyDriftMatrix U)ᵀ *ᵥ w) (Sum.inr l)=c l-friction l*d l := fun l => driftT_mulVec_inr U hU w l
+    unfold physL1
+    rw [e1]
+    simp only [e2,Pi.neg_apply,abs_neg]
+    have a2 : ∑ l,|c l-friction l*d l| ≤ ∑ l,|c l|+2*∑ l,|d l| := by
+      calc ∑ l,|c l-friction l*d l| ≤ ∑ l,(|c l|+2*|d l|) := sum_le_sum fun l _ =>
+            (abs_sub _ _).trans (add_le_add le_rfl (fric l))
+        _ = _ := by rw [sum_add_distrib,mul_sum]
+    have Sc' : ∑ l,|(U *ᵥ fun u => w (Sum.inl u)) l|+∑ l,|w (Sum.inr l)|=∑ l,|c l|+∑ l,|d l| := rfl
+    rw [Sc']; nlinarith
+  · have e1 : (U *ᵥ fun u => (energyDriftMatrix U *ᵥ w) (Sum.inl u))=(U*U) *ᵥ d := by
+      have : (fun u => (energyDriftMatrix U *ᵥ w) (Sum.inl u))=U *ᵥ d := by
+        funext u; rw [drift_mulVec_inl U]
+      rw [this,mulVec_mulVec]
+    have e2 : ∀ l,(energyDriftMatrix U *ᵥ w) (Sum.inr l)=-c l-friction l*d l := fun l => drift_mulVec_inr U w l
+    unfold physL1
+    rw [e1]
+    simp only [e2]
+    have a2 : ∑ l,|-c l-friction l*d l| ≤ ∑ l,|c l|+2*∑ l,|d l| := by
+      calc ∑ l,|-c l-friction l*d l| ≤ ∑ l,(|c l|+2*|d l|) := sum_le_sum fun l _ =>
+            (abs_sub _ _).trans (add_le_add (by rw [abs_neg]) (fric l))
+        _ = _ := by rw [sum_add_distrib,mul_sum]
+    have Sc' : ∑ l,|(U *ᵥ fun u => w (Sum.inl u)) l|+∑ l,|w (Sum.inr l)|=∑ l,|c l|+∑ l,|d l| := rfl
+    rw [Sc']; nlinarith
+
+theorem physL1_pow (U : Matrix I I ℝ) (hU : Uᵀ=U) {κK : ℝ} (hκ : 0 ≤ κK) (hK : ∀ u,∑ l,|(U*U) l u| ≤ κK)
+    (w : J → ℝ) : ∀ h : ℕ,
+    physL1 U (((energyDriftMatrix U)ᵀ)^h *ᵥ w) ≤ (κK+3)^h*physL1 U w ∧
+      physL1 U ((energyDriftMatrix U)^h *ᵥ w) ≤ (κK+3)^h*physL1 U w
+  | 0 => by simp
+  | h+1 => by
+      obtain ⟨i1,i2⟩ := physL1_pow U hU hκ hK w h
+      have hb : 0 ≤ κK+3 := by linarith
+      constructor
+      · rw [pow_succ',← mulVec_mulVec]
+        refine ((physL1_drift U hU hκ hK _).1).trans ?_
+        rw [pow_succ',mul_assoc]; exact mul_le_mul_of_nonneg_left i1 hb
+      · rw [pow_succ',← mulVec_mulVec]
+        refine ((physL1_drift U hU hκ hK _).2).trans ?_
+        rw [pow_succ',mul_assoc]; exact mul_le_mul_of_nonneg_left i2 hb
+
+theorem physL1_posRow (U : Matrix I I ℝ) (hU : Uᵀ=U) (hinv : U*U⁻¹=1) (x : I) :
+    physL1 U (energyPositionRow U⁻¹ x)=1 := by
+  have hi : U⁻¹ᵀ=U⁻¹ := by rw [transpose_nonsing_inv,hU]
+  unfold physL1 energyPositionRow
+  simp only [Sum.elim_inl,Sum.elim_inr,abs_zero,sum_const_zero,add_zero]
+  have e : ∀ l,(U *ᵥ U⁻¹ x) l=if l=x then 1 else 0 := by
+    intro l
+    have : (U *ᵥ U⁻¹ x) l=(U*U⁻¹) l x := by
+      simp only [mulVec,dotProduct,mul_apply]
+      refine sum_congr rfl fun u _ => ?_
+      rw [← transpose_apply U⁻¹ u x,hi]
+    rw [this,hinv,one_apply]
+  simp only [e]
+  rw [sum_eq_single x (fun l _ hl => by simp [hl]) (by simp)]
+  simp
+
+theorem lineM_readAt (A : Matrix I I ℝ) (E : Matrix J J ℝ) (x y : I) : lineM A E x y=readAt A E x y := by
+  simp only [lineM,readAt,mul_apply,rowsF,transpose_apply,sum_mul]
+  rw [sum_comm]
+
+/-- **The weight change `τδ_b(B^h)^TB^h` inside the kernel has an integrable maximal entry**:
+`|\mathrm{line}_{U^{-1}}(τδ_b(B^h)^TB^hU(t))_{xy}|\le|τδ_b|(κ_K+3)^{2h}C_{\rm mix}(1+t)^{-14/13}` (`readS_decay`,
+`physL1_pow`). -/
+theorem hb_line_entry {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4) {C t : ℝ} (hc : 0<C) (ht : 0≤t)
+    (decay : ∀ u ∈ Set.Icc (0:ℝ) t,positionMaximum (hartreeEnergyRoot n M hν zero_le_one hε hs)
+      (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+    {κK : ℝ} (hκ : 0 ≤ κK)
+    (hK : ∀ u,∑ l,|(hartreeEnergyRoot n M hν zero_le_one hε hs*hartreeEnergyRoot n M hν zero_le_one hε hs) l u| ≤ κK)
+    (c : ℝ) (h : ℕ) (x y : I) :
+    let U := hartreeEnergyRoot n M hν zero_le_one hε hs
+    let B := (energyDriftMatrix U)ᵀ
+    |lineM U⁻¹ ((c • ((B^h)ᵀ*B^h))*oneLegMat U t) x y| ≤ |c| * ((κK+3)^(2*h)*(mixedCost44 ν C*markDecay t)) := by
+  intro U B
+  have hU : Uᵀ=U := energy_root_symm hν hε hs
+  have hinv : U*U⁻¹=1 :=
+    mul_nonsing_inv _ ((U).isUnit_iff_isUnit_det.mp (physical_energy_root_posDef hν zero_le_one hε hs).isUnit)
+  rw [lineM_readAt,← flowMat_eq]
+  refine (readS_decay hν hε hs hc ht decay _ x y).trans ?_
+  have eX : (c • ((B^h)ᵀ*B^h))ᵀ *ᵥ energyPositionRow U⁻¹ x=
+      c • ((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x)) := by
+    rw [transpose_smul,transpose_mul,transpose_transpose,smul_mulVec,← mulVec_mulVec]
+    congr 2
+    simp only [B,transpose_pow,transpose_transpose]
+  rw [eX]
+  have hsm : physL1 U (c • ((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x)))=
+      |c| * physL1 U ((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x)) := by
+    unfold physL1
+    simp only [Pi.smul_apply,smul_eq_mul]
+    have : (U *ᵥ fun u => c*((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x)) (Sum.inl u))=
+        c • (U *ᵥ fun u => ((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x)) (Sum.inl u)) := by
+      rw [← mulVec_smul]; rfl
+    rw [this]
+    simp only [Pi.smul_apply,smul_eq_mul,abs_mul,← mul_sum,mul_add]
+  rw [hsm]
+  have p1 := (physL1_pow U hU hκ hK (B^h *ᵥ energyPositionRow U⁻¹ x) h).2
+  have p2 := (physL1_pow U hU hκ hK (energyPositionRow U⁻¹ x) h).1
+  rw [physL1_posRow U hU hinv,mul_one] at p2
+  have hb : 0 ≤ (κK+3)^h := by positivity
+  have p3 : physL1 U ((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x)) ≤ (κK+3)^(2*h) := by
+    calc _ ≤ (κK+3)^h*physL1 U (B^h *ᵥ energyPositionRow U⁻¹ x) := p1
+      _ ≤ (κK+3)^h*(κK+3)^h := mul_le_mul_of_nonneg_left p2 hb
+      _ = _ := by rw [← pow_add]; ring_nf
+  have hm : 0 ≤ mixedCost44 ν C*markDecay t :=
+    mul_nonneg (mixed_cost_pos hc).le (mark_decay_pos ht).le
+  have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left p3 (abs_nonneg c)) hm
+  calc _ = |c| * physL1 U ((energyDriftMatrix U)^h *ᵥ (B^h *ᵥ energyPositionRow U⁻¹ x))*(mixedCost44 ν C*markDecay t) := by ring
+    _ ≤ _ := this.trans_eq (by ring)
 
 end
 end SlabHeat3D

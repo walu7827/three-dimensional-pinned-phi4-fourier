@@ -311,6 +311,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - $L^{\circ3}-L'^{\circ3}=(L-L')\circ(L\circ L+L\circ L'+L'\circ L')$。由 Schur 检验，行、列平方和 $\le\lVert L\rVert^2$，得 $\lVert L^{\circ3}-L'^{\circ3}\rVert\le\frac32m(\lVert L\rVert^2+\lVert L'\rVert^2)$，其中 $m$ 为 $L-L'$ 的最大元。
   - 于是 $\lVert K(SE)E^T-K(S_1E)E^T\rVert\le3m(a^2\sigma)^2$。只有一个因子是元素，可积最大元使换权代价与截断 $T$ 无关（对应纸面 le:dir-return"the integrable maximal entry persists"）。
   - 余下：$\tau\delta_b(B^h)^TB^h$ 的物理系数有限程，读数衰减（`positionMaximum`、`momentum_decay44` 等），再改 `ret2_leg` 并沿链传到 `ret2_concrete`。
+- **修正冻结权偏差，第二步：$\tau\delta_b(B^h)^TB^h$ 在核内的最大元可积**（`M4Ret2Schur.lean`，已机器验证）：`physL1_drift`、`physL1_pow`、`physL1_posRow`、`lineM_readAt`、`hb_line_entry`。
+  - 漂移 $B$ 及其转置作用于物理系数是有限程的：$\mathrm{physL1}(Bw),\mathrm{physL1}(B^Tw)\le(\kappa_K+3)\,\mathrm{physL1}(w)$，其中 $\kappa_K$ 是 $U^2$ 的列绝对和上界。
+  - 再用已有的 `readS_decay`（co:mixed），得 $|\mathrm{line}_{U^{-1}}(c(B^h)^TB^hU(t))_{xy}|\le|c|(\kappa_K+3)^{2h}C_{\rm mix}(1+t)^{-14/13}$。
+  - 余下：在 `ret2_leg` 中把权差拆为 $\Delta_a+\Delta_b$，$\Delta_b$ 的代价用 `retW_wdiff_entry` 计，与 $T$ 无关；再沿 `ret2_full`…`ret2_concrete` 传递。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

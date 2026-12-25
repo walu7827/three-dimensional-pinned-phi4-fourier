@@ -282,3 +282,8 @@
 #print axioms SlabHeat3D.row_sq_le
 #print axioms SlabHeat3D.cube_diff_entry
 #print axioms SlabHeat3D.retW_wdiff_entry
+#print axioms SlabHeat3D.physL1_drift
+#print axioms SlabHeat3D.physL1_pow
+#print axioms SlabHeat3D.physL1_posRow
+#print axioms SlabHeat3D.lineM_readAt
+#print axioms SlabHeat3D.hb_line_entry
