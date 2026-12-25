@@ -161,3 +161,6 @@
 #print axioms SlabHeat3D.Tensor.inner_insJ_read
 #print axioms SlabHeat3D.Tensor.pair_new_read
 #print axioms SlabHeat3D.Tensor.read3_col2_sum
+#print axioms SlabHeat3D.offNorm_mul
+#print axioms SlabHeat3D.offNorm_decay
+#print axioms SlabHeat3D.chart_off
