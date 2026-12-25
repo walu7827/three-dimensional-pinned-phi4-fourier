@@ -257,3 +257,4 @@
 #print axioms SlabHeat3D.symRD_norm
 #print axioms SlabHeat3D.level_hX
 #print axioms SlabHeat3D.level_energy
+#print axioms SlabHeat3D.face_F

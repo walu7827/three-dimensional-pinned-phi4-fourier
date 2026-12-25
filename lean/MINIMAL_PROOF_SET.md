@@ -251,6 +251,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 边际 $\xi$ 只经 `hsmall` 依赖 $j$；带 $(7/4)^j$ 的量都在 $e(7/4)^{j-1}$（$e=\kappa/n$）与余项中。
   - 六个输入分别由 `dir_transport_tenC`、`hF_leg`（配 `ret_weight_ten`、`gr_shift_leg`）、`level_hS`、`level_hK`（配 `corr_tensor`）、`level_hX`（配 `symRD_norm`）、`level_hP` 提供。
   - 尚未做：在具体板上一次性代入，以及面项 $F$ 由 le:dir-face 第一行（`dir_face_first`、`face_first_sq`）付费。
+- **面项 $F$ 经 le:dir-face 第一行**（`M4DirFaceF.lean`，已机器验证）：`face_F`。
+  - 每级留下的 $(A_2+D_{\rm face}+2b_0D_H)F$ 中，$F=\sum_r\lVert(D_b)_r\mathsf C_jZ\rVert^2$ 正是 le:dir-face 第三行的右端。
+  - 对每条腿用 `dir_face_first`、`face_first_sq`，得 $F\le(d+3)\bigl(2(Q/n)^2+2(\varepsilon c_b b)^2\bigr)$，其中 $Q=\lVert W\rVert+\lvert s\rvert\lVert X\rVert+\lvert b_0\rvert\lVert G\rVert$，$W=Z'$。
+  - 总装时还需 $Q$ 的粗因子界（纸面 "costs $n^{-1}$ times a coarse factor"）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
