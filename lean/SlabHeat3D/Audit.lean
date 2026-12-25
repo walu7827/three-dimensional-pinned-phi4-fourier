@@ -182,3 +182,5 @@
 #print axioms SlabHeat3D.rise_one_old
 #print axioms SlabHeat3D.rise_any_pair
 #print axioms SlabHeat3D.rise_two_old
+#print axioms SlabHeat3D.rise_selected
+#print axioms SlabHeat3D.selected_ten
