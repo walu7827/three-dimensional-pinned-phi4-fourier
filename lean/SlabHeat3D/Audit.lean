@@ -401,3 +401,6 @@
 #print axioms SlabHeat3D.interval_energy
 #print axioms SlabHeat3D.negl_sup
 #print axioms SlabHeat3D.coarse_cut11
+#print axioms SlabHeat3D.mTest_le
+#print axioms SlabHeat3D.scTest_le
+#print axioms SlabHeat3D.coarse_scTest

@@ -621,6 +621,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 由 $k^{11}\le\log n/\log(2+\log n)^{11}$（$k=$ `cutDegree`），得 $\exp(C(k+1)^{11})$ coarse。
   - 它与已有的 `coarse_exp`（$\exp(Ck^{11}u_*^3)$）互补，覆盖随总插入数增长的因子，例如 $(2b_0pB)^{P_*}$。其中 $P_*=\lceil k^8u_*^2\rceil\le(k+1)^{11}$，$\log s_m\le Ck^8$。
   - 对应纸面 technical.tex："the logarithm of the expansion cost … $\le C'k^{11}u_*^3=o(\log n)$"。
+- **检验多项式的尺度**（`M4TestParams.lean`，已机器验证）：`Pstar`、`scTest`、`hStar`、`mTest`、`mTest_le`、`scTest_le`、`coarse_scTest`。
+  - 按 technical.tex 定义：
+    - $P_*=\lceil k^8u_*^2\rceil$；
+    - 罚项 $s_i$：$i\le k$ 时为 $0$，此后 $s_{k+h}=j_{k+h}e^{2(7/5)^{h-1}}$（即 pr:dir-energy 的 `penS`）；
+    - 末层 $m=k+h_*$，$h_*$ 为首个使 $s_{k+h}\ge e^{k^8}$ 的 $h\ge1$。
+  - 已证：
+    - $h_*\le\lceil\log(k^8+1)/\log(7/5)\rceil+1$，从而 $m+4\le m_*$（`mTest_le`），即纸面的"$m=k+O(\log k)$"；检验的所有层、其 rise 及 $j\pm2$ 都落在 $d_*=2(m_*+1)$ 之内。
+    - $0\le s_i\le(2m+4)e^{3(k^8+1)}$（`scTest_le`，即"$\log s_m\le Ck^8$"），且该界 coarse（`coarse_scTest`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
