@@ -240,3 +240,5 @@
 #print axioms SlabHeat3D.sym_norm_le
 #print axioms SlabHeat3D.sn_bounds
 #print axioms SlabHeat3D.dir_transport_tenC
+#print axioms SlabHeat3D.N_lower_pow
+#print axioms SlabHeat3D.level_absorb

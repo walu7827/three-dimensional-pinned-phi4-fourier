@@ -198,6 +198,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `bil_polar`、`sym_norm_le`：对称阵若 $\lvert y^TAy\rvert\le c\lvert y\rvert^2$，则 $\lVert A\rVert\le c$（极化恒等式）。
   - `sn_bounds`：由 $\frac12\le S_s\le\frac32$、$\lvert y^TKy\rvert\le\kappa\lvert y\rvert^2$、$\kappa/N\le\frac14$，得 $S_n=S_s+\frac1N\mathrm{sym}K$ 对称，$\frac14\le S_n\le\frac74$，$\lVert S_s\rVert,\lVert S_n\rVert\le\frac74$，$\lVert S_n-S_s\rVert\le\kappa/N$。
   - 这些是 `level_hK`、`face_pay_c`、`sum_wLeg_sub_norm`（即 `hX`）、`pair_sub_weight` 所需的权界。
+- **一级的吸收**（`M4DirLevelAbs.lean`、`M4DirSnBd.lean` 续，已机器验证）：
+  - `N_lower_pow`：若 $S\ge q\ge0$，则 $N^S\ge q^j\lVert Z\rVert^2$（逐腿 `chain_step`，$E=0$）。
+  - `level_absorb`（实数形）：设 `dir_level_combine` 右端各项具体为
+    - $P_B=-m\sum_hW^{S_s}_h(1)+C\sum_hW^{S_s}_h(E_R)$（`level_hP`）；
+    - $F_r=(n-A_1)\sum_hW^{S_n}_h(\Gamma)$，$E_t\le A_2F+A_3\lVert Z\rVert^2$（`dir_transport_tenC`）；
+    - $E_K\le c\sum_hW^{S_n}_h(1)+(\text{面带、面权项})+E_{Kr}$（`level_hK` 加 `corr_tensor`）。
+  - 面项付费 $\le D(jG+F)$（`face_pay_c`），摩擦 $j D\le(n-A_1)4^{1-j}$，且 $(1/4)^{j-1}G\le\sum_hW^{S_n}_h(\Gamma)$。
+  - 再用 $\frac23jN^{S_s}\le\sum_hW^{S_s}_h(1)$、$\sum_hW^{S_n}_h(1)\le4jN$、$N-N^{S_s}\le j\varepsilon_w\lVert Z\rVert^2$、$\lVert Z\rVert^2\le4^jN$，以及小量条件。
+  - 结论：一级 $\le-\xi jN+(A_2+D)F+2b_0E_1+2E_2+E_{Kr}+E_X$，其中 $F=\sum_h\lVert(D_b)_h\mathsf C_jZ\rVert^2$。这是纸面 $\mathcal H'+\xi_1\sum_ij_iN_i\le C\chi^2+\eta_*$ 在单级上的形式。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
