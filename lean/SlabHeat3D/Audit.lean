@@ -197,3 +197,4 @@
 #print axioms SlabHeat3D.gram_sum_level
 #print axioms SlabHeat3D.gram_read
 #print axioms SlabHeat3D.gram_term_eq
+#print axioms SlabHeat3D.twoRd_slabSum

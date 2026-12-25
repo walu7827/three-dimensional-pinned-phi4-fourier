@@ -85,5 +85,26 @@ theorem gram_sum_level (hn : 0<n) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [
   rw [eZ] at htw ⊢
   exact read_cut hν hε hs hn hsc cf hT hTh htw s2 hs2 _ _ (fun _ => optInj_some (n:=n) (M:=M))
 
+theorem twoRd_zero {j : ℕ} (T : ℝ) : TwoRd hν hε hs (0 : Ten J j) T 0 := fun s2 hs2 h0 hh hh0 hlo hhi p τm hτm => by
+  simp
+
+theorem twoRd_finsum {j : ℕ} {κ : Type*} (S : Finset κ) (W : κ → Ten J j) {T : ℝ} (A : κ → ℝ)
+    (h : ∀ l ∈ S,TwoRd hν hε hs (W l) T (A l)) : TwoRd hν hε hs (∑ l ∈ S,W l) T (∑ l ∈ S,A l) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simpa using twoRd_zero hν hε hs (j:=j) T
+  | insert x S hx ih =>
+    rw [sum_insert hx,sum_insert hx]
+    exact twoRd_add hν hε hs (h x (mem_insert_self x S)) (ih fun l hl => h l (mem_insert_of_mem hl))
+
+/-- **The two-leg constant of a summed level** from those of its insertion counts
+(`rec_twoRd`, read up to the shortest of their times). -/
+theorem twoRd_slabSum (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
+    (χ : ℝ → ℝ) (S0 : Ten J 4) (P i : ℕ) (r : ℝ) {T : ℝ} (Tl Al : ℕ → ℝ) (hT : ∀ l ≤ P,T ≤ Tl l)
+    (h : ∀ l ≤ P,TwoRd hν hε hs (recSlab (U) (U)⁻¹ ε b0 H sc a τ z χ S0 i l r) (Tl l) (Al l)) :
+    TwoRd hν hε hs (slabSum hν hε hs b0 H sc a τ z χ S0 P i r) T (∑ l ∈ range (P+1),Al l) :=
+  twoRd_finsum hν hε hs _ _ _ fun l hl => twoRd_mono hν hε hs (hT l (Nat.lt_succ_iff.1 (mem_range.1 hl))) le_rfl
+    (h l (Nat.lt_succ_iff.1 (mem_range.1 hl)))
+
 end
 end SlabHeat3D
