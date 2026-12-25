@@ -214,3 +214,8 @@
 #print axioms SlabHeat3D.end_upper_ten
 #print axioms SlabHeat3D.chain_err_psd
 #print axioms SlabHeat3D.chainW_le
+#print axioms SlabHeat3D.chain_read_mono
+#print axioms SlabHeat3D.chain_read_add
+#print axioms SlabHeat3D.face_mom_leg
+#print axioms SlabHeat3D.depth_eta
+#print axioms SlabHeat3D.end_err_read
