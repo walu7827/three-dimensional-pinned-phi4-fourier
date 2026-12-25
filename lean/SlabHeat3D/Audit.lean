@@ -332,3 +332,5 @@
 #print axioms SlabHeat3D.slab_levels_pt
 #print axioms SlabHeat3D.new_desc_slab_S
 #print axioms SlabHeat3D.src_work_S
+#print axioms SlabHeat3D.src_scale
+#print axioms SlabHeat3D.slab_interval

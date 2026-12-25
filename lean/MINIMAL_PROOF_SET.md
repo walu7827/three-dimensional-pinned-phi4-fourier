@@ -431,6 +431,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 纸面 le:dir-return 末式 $|\mathrm{Re}\langle\mathcal S_4Z_0,I_0\rangle|\le C\chi^2+\eta_*$，原文 "after inserting one output $S$ between physical columns the integrable maximal entry $C\varrho(t)$ persists"。
   - `src_work_S`：即 `src_work` 在每条输出腿上加权 $S$：$\langle S^{\otimes}\hat Z_0,\widehat{\rm src}\rangle$ 的界与 `src_work` 相同，常数乘以权的代价 `wS`（$(\max(1,c_S))^4(2C_S(2(1+1/\mu_S))^3)^3$，只依赖 $S$ 的范数与行局域性，与 $n,k$ 无关）。
   - 证明按 `ins_desc_slab_S` 的路线：第一次下降中每个升次项都经一对含新腿的读数（`read_new_low`、`pairB_new_aff`），这里改用一般列 `offCol`（`ret_new_sigma_gen`）；读位上的权按物理列展开（`ret_S_loc`）。
+- **板上一个区间的端点比较，带每层权重**（`M4DirSlabInterval.lean`，已机器验证）：`src_scale`、`slab_interval`。
+  - `dir_interval_slab` 取权 $\mathcal S_i(t)=c_iW_n(t)$（$i<m$）、$\mathcal S_m(t)=c_mW_s(t)$，在剩余时间 $t=r_1-r$ 读。层不等式即 `slab_levels_pt` 的结论；第一层输入功在重标度张量上读（`src_scale`：$c^j=w^2$ 时 $\langle(cW)^{\otimes}Z,Y\rangle=\langle W^{\otimes}wZ,wY\rangle$），那里由 `src_work_S` 控制；权的导数是 $c_i$ 乘 $W_n,W_s$ 的导数。
+  - 仍作为假设留给调用处：能量的连续性、$W_n,W_s$ 半正定、末次插入界、各层余项 $\le\eta(r)$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
