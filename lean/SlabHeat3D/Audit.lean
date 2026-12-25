@@ -243,3 +243,4 @@
 #print axioms SlabHeat3D.N_lower_pow
 #print axioms SlabHeat3D.level_absorb
 #print axioms SlabHeat3D.level_weights
+#print axioms SlabHeat3D.level_absorb_full

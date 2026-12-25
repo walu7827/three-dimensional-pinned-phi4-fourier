@@ -212,6 +212,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - $\frac23jN^{S_s}\le\sum_hW^{S_s}_h(1)$，$\sum_hW^{S_n}_h(1)\le4jN$；
     - $N-N^{S_s}\le j(e(7/4)^{j-1})\lVert Z\rVert^2$，$\lVert Z\rVert^2\le4^jN$，$N\ge0$。
   - 它们正是 `level_absorb` 的 `h1s`、`h1n`、`hsw`、`hZ`、`hN`。
+- **一级吸收含第一行读数**（`M4DirLevelAbs.lean` 续，已机器验证）：
+  - `level_absorb_full`：在 `level_absorb` 上加第一行谐振误差 $E_1\le k_1jN^{S_s}+D_H(jG+F)+E_{1r}$（`ret_weight_ten` 加 `first_line_hF`）。
+    - 它经 $2b_0E_1$ 进入：$N^{S_s}$ 部分并入边际，面项并入摩擦预算 $j(D+2b_0D_H)\le(n-A_1)4^{1-j}$。
+  - 结论：$\le-\xi jN+(A_2+D+2b_0D_H)F+2b_0E_{1r}+2E_2+E_{Kr}+E_X$。
+  - `level_weights` 同时给出 $N^{S_s}-N\le j(e(7/4)^{j-1})\lVert Z\rVert^2$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
