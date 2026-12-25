@@ -27,6 +27,12 @@
 2. **一新一旧**：le:twoleg，`two_meet_one`（M4TwoMeet），升次腿与旧腿在上一级读出，得 $n^{-1/2}$。
 3. **两条新腿**：$\langle h,\mathsf D_s(C^T)_qe^{t\mathsf C}E_J w\rangle=\sum_l\sum_im_{il}m'_{il}\langle D_{(s,j_3)}[a_i,a_i,c_l]h,w_l\rangle$，第三条新腿的传播列 $c_l(t)$ 按行展开，$|m_{il}|\le C_le^{t\kappa}e^{-\mu\,\mathrm{dist}}$。截到距离 $R=n^{2/10000}$（$t\le U_*$ 时尾部 $e^{C(1+t)-cR}$），三腿检验 $\le$`dRead`$(h)\le n^{-1/2}$粗因子（`slab_gr_weak` 第一式），枚举偏移 $\le(2R+1)^{O(1)}$。
 
+**核对后的量级（2026-12-25）**：两个 $n\varepsilon$（选定漂移与升次）配合 $du=d\tau/n$ 合成 $b_0\int_0^{U_*}\langle h,\mathsf P e^{\tau\mathsf C}\mathsf RY\rangle d\tau$，逐点按腿对分：
+- 两新腿：`two_new_read`，$(1+\tau)^{O(1)}d(h)\|Y\|$，$d(h)\le n^{-1/2}$粗因子。
+- 一新一旧：纸面 "reading the rise leg and the old leg at the previous level gains $n^{-1/2}$"：新腿列经 $m_{il}$ 接回 $Y$ 在 $l$ 处的动量槽，与旧腿合成 $Y$ 的两腿读数（上一级常数 $A_{i-1}$，`TwoRd`）。现有 `two_meet_one`/`twoRd_rise` 的新腿项只给 $arepsilon X$（乘 $n\varepsilon$ 后 $b_0X$，不小），不能代替，须新写。
+- 两旧腿：$Y$ 传播 $\tau$ 后在旧腿的读数，`TwoRd`$(Y)$ 给 $A_{i-1}$。
+- 漂移腿 $D^T$ 移到读数列上：位置行经漂移成动量行（`PositionDriftSign`），仍是 `rdCol` 形式。
+
 需要的新引理（依次）：
 - (a) `pairD` 配对化为同点读数：$\langle h,\mathsf D_sW\rangle=\sum_i\langle R_ih,R_iW\rangle$（`pairD_symm` 已有对称性）。
 - (b) 两新腿情形的恒等式：把 $R_i\,(C^T)_q\,e^{t\mathsf C}E_J$ 写成 $h$ 的三腿读数（列 $a_i,a_i,c_l$）与 $w_l$ 的配对。
