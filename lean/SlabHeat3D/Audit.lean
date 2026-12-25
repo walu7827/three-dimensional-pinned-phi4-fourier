@@ -201,3 +201,5 @@
 #print axioms SlabHeat3D.grade_loc_bound
 #print axioms SlabHeat3D.grade_total
 #print axioms SlabHeat3D.last_ins_test
+#print axioms SlabHeat3D.first_grade
+#print axioms SlabHeat3D.matSlot_pair
