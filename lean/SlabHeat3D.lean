@@ -840,6 +840,7 @@ import SlabHeat3D.M4SelOneOld
 import SlabHeat3D.M4SelOneOldSlab
 import SlabHeat3D.M4SelPair
 import SlabHeat3D.M4SelTwoOld
+import SlabHeat3D.M4SelRisePair
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

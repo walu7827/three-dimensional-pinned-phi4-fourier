@@ -175,3 +175,7 @@
 #print axioms SlabHeat3D.Tensor.pairD_read_cs
 #print axioms SlabHeat3D.two_old_pt
 #print axioms SlabHeat3D.two_old_rd
+#print axioms SlabHeat3D.rise_two_new
+#print axioms SlabHeat3D.km_entry
+#print axioms SlabHeat3D.drift_offT
+#print axioms SlabHeat3D.pair_h_read
