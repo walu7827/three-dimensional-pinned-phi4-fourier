@@ -289,3 +289,5 @@
 #print axioms SlabHeat3D.hb_line_entry
 #print axioms SlabHeat3D.ret_weight_split
 #print axioms SlabHeat3D.ret2_fullS
+#print axioms SlabHeat3D.ret2_concreteS
+#print axioms SlabHeat3D.hDe_boundary

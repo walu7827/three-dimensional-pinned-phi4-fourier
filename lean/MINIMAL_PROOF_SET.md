@@ -318,6 +318,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **修正冻结权偏差，第三步：把换权移出冻结比较**（`M4Ret2Schur.lean`，已机器验证）：`ret_weight_split`。
   - 若权 $S_0$ 的回返与目标相差至多 $X$，且 $\mathrm{line}_{U^{-1}}((S-S_0)U(t))$ 的元素对 $t\in[0,T]$ 不超过 $m_0(1+t)^{-14/13}$，则权 $S$ 的回返相差至多 $X+39m_0(a^2\sigma)^2\lVert Y\rVert$。不含截断 $T$ 的因子（$\int_0^\infty(1+t)^{-14/13}\,dt=13$）。
 - **`ret2_fullS`**（`M4Ret2FaceS.lean`，已机器验证）：即 `ret2_fullF`，只是 $T$ 项中的 $\lVert S_0-\sum_r\varphi_rP_r\rVert$ 换为 $\lVert S_{00}-\sum_r\varphi_rP_r\rVert$，另加 $39m_0(a^2\sigma_1)^2\lVert Y_h\rVert^2$；$S_{00}$ 为不含 $\tau\delta_b\Omega^{2h_b}$ 的冻结权。
+- **冻结权偏差已修正**（`M4Ret2ConcS.lean`，已机器验证）：`ret2_concreteS`、`hDe_boundary`。
+  - 对 eq:dir-S 的具体权，取 $S_0-S_{00}=\tau\delta_b(B^{2R+4})^TB^{2R+4}$。`hDe_boundary` 给出所需的元素界，$m_0=\tau|\delta_b|(\kappa_K+3)^{4R+8}C_{\rm mix}$。
+  - 于是 $T$ 只乘 $\lVert S_{00}-\sum\varphi_rP_r\rVert\le\tau K(1/n+\varepsilon)$（`S0_frozen` 取 $\delta_b=0$），后者对 $n$ 小。参数次序 $h_b\to\delta_b\to\tau\to\delta\to T,\zeta\to R\to n$ 不再循环。
+  - 代价 $39m_0(a^2\sigma_1)^2$ 与 $\tau|\delta_b|$ 成正比：$\delta_b$ 小时它小于 $\tau$ 乘任意给定常数，这正是 pr:dir-energy 的 margin 所允许的。
+  - 偏差条目"冻结权比较的代价含 $T$"据此关闭。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
