@@ -158,3 +158,6 @@
 #print axioms SlabHeat3D.sum_off
 #print axioms SlabHeat3D.off_read_pair
 #print axioms SlabHeat3D.off_pair_all
+#print axioms SlabHeat3D.Tensor.inner_insJ_read
+#print axioms SlabHeat3D.Tensor.pair_new_read
+#print axioms SlabHeat3D.Tensor.read3_col2_sum
