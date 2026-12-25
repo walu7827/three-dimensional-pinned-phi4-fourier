@@ -11,3 +11,5 @@
 #print axioms SlabHeat3D.gpair_add
 #print axioms SlabHeat3D.gpair_smul
 #print axioms SlabHeat3D.res_grade
+#print axioms SlabHeat3D.trunc_slab
+#print axioms SlabHeat3D.root_trunc
