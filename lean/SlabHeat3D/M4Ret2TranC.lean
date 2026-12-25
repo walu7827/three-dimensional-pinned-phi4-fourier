@@ -48,7 +48,7 @@ theorem dir_transport_tenC {ν : ℝ} (hν : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) 
       ∑ r,wLeg Sn r Sn' Z ≤
       ∑ r,wLeg Sn r (τ • symRD ν T1 S c d fE fO t+(Bᵀ*Kc t+Kc t*B)-(1/(n:ℝ)) • symP Kc') Z-
         (n-a*(7/4)^(j-1)*Cf*j*4^(j-1))*∑ r,wLeg Sn r faceGamma Z+
-        a*(7/4)^(j-1)*Cf*∑ r,‖legOp (depthFace (n:=n) (M:=M) b) r (cSum B Z)‖^2+s*(7/4)^(j-1)*(j*‖Z‖^2) ∧
+        a*(7/4)^(j-1)*Cf*∑ r,‖legOp (depthFace (n:=n) (M:=M) b) r (cSum B Z)‖^2+s*∑ r,wLeg Sn r 1 Z ∧
     (1/4)^(j-1)*∑ r,‖legOp (faceGamma (n:=n) (M:=M)) r Z‖^2 ≤ ∑ r,wLeg Sn r faceGamma Z := by
   obtain ⟨σ,K,Cn,hσ,hK,hCn,dy⟩ := dir_transport_y hν he0 he00 S T0 hc A R
   obtain ⟨b,hb,η₀,hη₀,Cf,hCf,third⟩ := dir_face_third hν (κ:=σ/2) (by linarith)

@@ -24,7 +24,7 @@ theorem tensor_absorbW {S : ℝ → Matrix J J ℝ} {S' : Matrix J J ℝ} {t : �
     HasDerivAt (fun t => inner ℝ (prodOp (fun _ => S t) Z) Z) (∑ r,wLeg (S t) r S' Z) t ∧
     c*(inner ℝ (prodOp (fun _ => S t) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => S t) Z) (cSum B Z))-
       ∑ r,wLeg (S t) r S' Z ≤
-      ∑ r,wLeg (S t) r R0 Z+a*hi^(j-1)*∑ r,‖legOp D r Z‖^2+s*hi^(j-1)*(j*‖Z‖^2)-
+      ∑ r,wLeg (S t) r R0 Z+a*hi^(j-1)*∑ r,‖legOp D r Z‖^2+s*∑ r,wLeg (S t) r 1 Z-
         c*∑ r,wLeg (S t) r G Z ∧
     lo^(j-1)*∑ r,inner ℝ (legOp G r Z) Z ≤ ∑ r,wLeg (S t) r G Z := by
   have hpos : ∀ y,0 ≤ bil (S t) y y := fun y =>
@@ -50,15 +50,7 @@ theorem tensor_absorbW {S : ℝ → Matrix J J ℝ} {S' : Matrix J J ℝ} {t : �
       rw [mul_sum]; refine sum_le_sum fun r _ => ?_
       have := (cmp _ (psd_mulSelf hD) r).2
       rw [inner_legOp_sq hD] at this; exact this
-    have f1 : ∑ r,wLeg (S t) r 1 Z ≤ hi^(j-1)*(j*‖Z‖^2) := by
-      have : ∀ r : Fin j,wLeg (S t) r 1 Z ≤ hi^(j-1)*‖Z‖^2 := fun r => by
-        have := (cmp _ PosSemidef.one r).2
-        unfold wLeg; rw [legOp_one,ContinuousLinearMap.one_apply]
-        rwa [legOp_one,ContinuousLinearMap.one_apply,real_inner_self_eq_norm_sq] at this
-      calc _ ≤ ∑ _r : Fin j,hi^(j-1)*‖Z‖^2 := sum_le_sum fun r _ => this r
-        _=_ := by rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]; ring
     have := mul_le_mul_of_nonneg_left fD ha
-    have := mul_le_mul_of_nonneg_left f1 hs
     linarith
   · rw [mul_sum]; exact sum_le_sum fun r _ => (cmp G hG r).1
 
@@ -80,7 +72,7 @@ theorem tensor_corr {S : ℝ → Matrix J J ℝ} {S' : Matrix J J ℝ} {K : ℝ 
     m*(inner ℝ (prodOp (fun _ => Sn) (cSum B Z)) Z+inner ℝ (prodOp (fun _ => Sn) Z) (cSum B Z))-
       ∑ r,wLeg Sn r Sn' Z ≤
       ∑ r,wLeg Sn r (R0+(Bᵀ*K t+K t*B)-(1/m) • symP K') Z+a*(7/4)^(j-1)*∑ r,‖legOp D r Z‖^2+
-        s*(7/4)^(j-1)*(j*‖Z‖^2)-m*∑ r,wLeg Sn r G Z ∧
+        s*∑ r,wLeg Sn r 1 Z-m*∑ r,wLeg Sn r G Z ∧
     (1/4)^(j-1)*∑ r,inner ℝ (legOp G r Z) Z ≤ ∑ r,wLeg Sn r G Z := by
   intro Sn Sn'
   obtain ⟨c1,c2,c3,c4⟩ := weight_corr hS hK hsym B _ hm hκ hleg

@@ -202,7 +202,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `N_lower_pow`：若 $S\ge q\ge0$，则 $N^S\ge q^j\lVert Z\rVert^2$（逐腿 `chain_step`，$E=0$）。
   - `level_absorb`（实数形）：设 `dir_level_combine` 右端各项具体为
     - $P_B=-m\sum_hW^{S_s}_h(1)+C\sum_hW^{S_s}_h(E_R)$（`level_hP`）；
-    - $F_r=(n-A_1)\sum_hW^{S_n}_h(\Gamma)$，$E_t\le A_2F+A_3\lVert Z\rVert^2$（`dir_transport_tenC`）；
+    - $F_r=(n-A_1)\sum_hW^{S_n}_h(\Gamma)$，$E_t\le A_2F+A_3\sum_hW^{S_n}_h(1)$（`dir_transport_tenC`）；
     - $E_K\le c\sum_hW^{S_n}_h(1)+(\text{面带、面权项})+E_{Kr}$（`level_hK` 加 `corr_tensor`）。
   - 面项付费 $\le D(jG+F)$（`face_pay_c`），摩擦 $j D\le(n-A_1)4^{1-j}$，且 $(1/4)^{j-1}G\le\sum_hW^{S_n}_h(\Gamma)$。
   - 再用 $\frac23jN^{S_s}\le\sum_hW^{S_s}_h(1)$、$\sum_hW^{S_n}_h(1)\le4jN$、$N-N^{S_s}\le j\varepsilon_w\lVert Z\rVert^2$、$\lVert Z\rVert^2\le4^jN$，以及小量条件。
@@ -217,6 +217,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 它经 $2b_0E_1$ 进入：$N^{S_s}$ 部分并入边际，面项并入摩擦预算 $j(D+2b_0D_H)\le(n-A_1)4^{1-j}$。
   - 结论：$\le-\xi jN+(A_2+D+2b_0D_H)F+2b_0E_{1r}+2E_2+E_{Kr}+E_X$。
   - `level_weights` 同时给出 $N^{S_s}-N\le j(e(7/4)^{j-1})\lVert Z\rVert^2$。
+- **输运的 $\delta$ 项保留为单腿读数**（`M4Ret2TenW.lean`、`M4Ret2TranC.lean` 修改，已机器验证）：
+  - `tensor_absorbW`、`tensor_corr`、`dir_transport_tenC` 的 $s$ 项由 $s\,hi^{j-1}(j\lVert Z\rVert^2)$ 改为 $s\sum_rW_r(1)$。这是纸面 le:dir-transport 的形式。
+  - 原形式在吸收时要求 $\delta\lesssim7^{-j}$，与纸面"这些选择不依赖于 $k$ 或 $n$"不符；现在经 `wLeg_one_N` 得 $\le4sjN$，$\delta$ 可固定。
+  - 面项的 $a(7/4)^{j-1}$ 仍在，由摩擦 $n$ 支付。$j\le m_*(n)$ 只随 $\log$ 的幂增长，所以 $C^j\ll n$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

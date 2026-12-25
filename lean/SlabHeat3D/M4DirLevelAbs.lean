@@ -5,7 +5,7 @@ import SlabHeat3D.M4DirSnBd
 
 The right side of `dir_level_combine` at one level, with
 * `P_B=-(κτ-ζ)\sum_hW^{S_s}_h(1)+C\sum_hW^{S_s}_h(E_R)` (`level_hP`),
-* `F_r=(n-A_1)\sum_hW^{S_n}_h(Γ)`, `E_t=A_2F+A_3‖Z‖^2` (`dir_transport_tenC`),
+* `F_r=(n-A_1)\sum_hW^{S_n}_h(Γ)`, `E_t=A_2F+A_3\sum_hW^{S_n}_h(1)` (`dir_transport_tenC`),
 * `E_K\le c\sum_hW^{S_n}_h(1)+\sum_h(C_2W^{S_n}_h(E_R)+C_3W^{S_n}_h(w_σ))+E_{Kr}` (`level_hK`, `corr_tensor`),
 
 is bounded by `-ξjN^{S_n}+` terms in `F=\sum_h‖(D_b)_h\mathsf C_jZ‖^2` and the given errors. The face terms
@@ -28,12 +28,12 @@ theorem level_absorb {j : ℕ} {LHS PB Fr Et EK EX E1 E2 EKr b0 s : ℝ}
     {m C C2 C3 Dn A1 A2 A3 c Dface ew ξ : ℝ}
     (hcomb : LHS ≤ PB-Fr+Et+2*b0*E1+2*E2+EK+EX-2*s*N)
     (hs : 0 ≤ s) (hN : 0 ≤ N) (hm : 0 ≤ m) (hc : 0 ≤ c) (hG : 0 ≤ G)
-    (hPB : PB=-m*W1s+C*Bs) (hFr : Fr=(Dn-A1)*WG) (hEt : Et ≤ A2*F+A3*Z2)
+    (hPB : PB=-m*W1s+C*Bs) (hFr : Fr=(Dn-A1)*WG) (hEt : Et ≤ A2*F+A3*W1n)
     (hEK : EK ≤ c*W1n+C2*Bn+C3*Bw+EKr)
     (hpay : C*Bs+C2*Bn+C3*Bw ≤ Dface*(j*G+F))
     (hGW : (1/4:ℝ)^(j-1)*G ≤ WG) (hDn : 0 ≤ Dn-A1) (hfric : j*Dface ≤ (Dn-A1)*(1/4:ℝ)^(j-1))
     (h1s : (2/3:ℝ)*j*Ns ≤ W1s) (h1n : W1n ≤ 4*j*N) (hsw : N-Ns ≤ j*ew*Z2) (hZ : Z2 ≤ 4^j*N)
-    (hsmall : m*(2/3)*j*(j*ew*4^j)+A3*4^j+c*(4*j) ≤ (m*(2/3)-ξ)*j) (hew : 0 ≤ ew) (hA3 : 0 ≤ A3) :
+    (hsmall : m*(2/3)*j*(j*ew*4^j)+A3*(4*j)+c*(4*j) ≤ (m*(2/3)-ξ)*j) (hew : 0 ≤ ew) (hA3 : 0 ≤ A3) :
     LHS ≤ -ξ*j*N+(A2+Dface)*F+2*b0*E1+2*E2+EKr+EX := by
   have hj0 : (0:ℝ) ≤ j := Nat.cast_nonneg j
   -- the face terms against the friction
@@ -46,8 +46,8 @@ theorem level_absorb {j : ℕ} {LHS PB Fr Et EK EX E1 E2 EKr b0 s : ℝ}
   have p3 : c*W1n ≤ c*(4*j*N) := mul_le_mul_of_nonneg_left h1n hc
   have hk : 0 ≤ m*(2/3)*j*(j*ew) := by positivity
   have p4 : m*(2/3)*j*(j*ew)*Z2 ≤ m*(2/3)*j*(j*ew)*(4^j*N) := mul_le_mul_of_nonneg_left hZ hk
-  have p5 : A3*Z2 ≤ A3*(4^j*N) := mul_le_mul_of_nonneg_left hZ hA3
-  have p6 : (m*(2/3)*j*(j*ew*4^j)+A3*4^j+c*(4*j))*N ≤ (m*(2/3)-ξ)*j*N := mul_le_mul_of_nonneg_right hsmall hN
+  have p5 : A3*W1n ≤ A3*(4*j*N) := mul_le_mul_of_nonneg_left h1n hA3
+  have p6 : (m*(2/3)*j*(j*ew*4^j)+A3*(4*j)+c*(4*j))*N ≤ (m*(2/3)-ξ)*j*N := mul_le_mul_of_nonneg_right hsmall hN
   have p7 : 0 ≤ 2*s*N := by positivity
   nlinarith
 
@@ -94,13 +94,13 @@ theorem level_absorb_full {j : ℕ} {LHS PB Fr Et EK EX E1 E2 EKr E1r b0 s : ℝ
     {m C C2 C3 Dn A1 A2 A3 c Dface DH k1 ew ξ : ℝ}
     (hcomb : LHS ≤ PB-Fr+Et+2*b0*E1+2*E2+EK+EX-2*s*N)
     (hs : 0 ≤ s) (hN : 0 ≤ N) (hm : 0 ≤ m) (hc : 0 ≤ c) (hG : 0 ≤ G) (hb0 : 0 ≤ b0) (hk1 : 0 ≤ k1)
-    (hPB : PB=-m*W1s+C*Bs) (hFr : Fr=(Dn-A1)*WG) (hEt : Et ≤ A2*F+A3*Z2)
+    (hPB : PB=-m*W1s+C*Bs) (hFr : Fr=(Dn-A1)*WG) (hEt : Et ≤ A2*F+A3*W1n)
     (hEK : EK ≤ c*W1n+C2*Bn+C3*Bw+EKr) (hE1 : E1 ≤ k1*j*Ns+DH*(j*G+F)+E1r)
     (hpay : C*Bs+C2*Bn+C3*Bw ≤ Dface*(j*G+F))
     (hGW : (1/4:ℝ)^(j-1)*G ≤ WG) (hDn : 0 ≤ Dn-A1) (hfric : j*(Dface+2*b0*DH) ≤ (Dn-A1)*(1/4:ℝ)^(j-1))
     (h1s : (2/3:ℝ)*j*Ns ≤ W1s) (h1n : W1n ≤ 4*j*N) (hsw : N-Ns ≤ j*ew*Z2) (hsw' : Ns-N ≤ j*ew*Z2)
     (hZ : Z2 ≤ 4^j*N)
-    (hsmall : m*(2/3)*j*(j*ew*4^j)+A3*4^j+c*(4*j)+2*b0*k1*j*(1+j*ew*4^j) ≤ (m*(2/3)-ξ)*j)
+    (hsmall : m*(2/3)*j*(j*ew*4^j)+A3*(4*j)+c*(4*j)+2*b0*k1*j*(1+j*ew*4^j) ≤ (m*(2/3)-ξ)*j)
     (hew : 0 ≤ ew) (hA3 : 0 ≤ A3) :
     LHS ≤ -ξ*j*N+(A2+Dface+2*b0*DH)*F+2*b0*E1r+2*E2+EKr+EX := by
   have hj0 : (0:ℝ) ≤ j := Nat.cast_nonneg j
@@ -112,13 +112,13 @@ theorem level_absorb_full {j : ℕ} {LHS PB Fr Et EK EX E1 E2 EKr E1r b0 s : ℝ
   have p3 : c*W1n ≤ c*(4*j*N) := mul_le_mul_of_nonneg_left h1n hc
   have hk : 0 ≤ m*(2/3)*j*(j*ew) := by positivity
   have p4 : m*(2/3)*j*(j*ew)*Z2 ≤ m*(2/3)*j*(j*ew)*(4^j*N) := mul_le_mul_of_nonneg_left hZ hk
-  have p5 : A3*Z2 ≤ A3*(4^j*N) := mul_le_mul_of_nonneg_left hZ hA3
+  have p5 : A3*W1n ≤ A3*(4*j*N) := mul_le_mul_of_nonneg_left h1n hA3
   have q1 : 2*b0*E1 ≤ 2*b0*(k1*j*Ns+DH*(j*G+F)+E1r) := mul_le_mul_of_nonneg_left hE1 (by positivity)
   have hbk : 0 ≤ 2*b0*k1*j := by positivity
   have q2 : 2*b0*k1*j*(Ns-N) ≤ 2*b0*k1*j*(j*ew*Z2) := mul_le_mul_of_nonneg_left hsw' hbk
   have q3 : 2*b0*k1*j*(j*ew)*Z2 ≤ 2*b0*k1*j*(j*ew)*(4^j*N) :=
     mul_le_mul_of_nonneg_left hZ (by positivity)
-  have p6 : (m*(2/3)*j*(j*ew*4^j)+A3*4^j+c*(4*j)+2*b0*k1*j*(1+j*ew*4^j))*N ≤ (m*(2/3)-ξ)*j*N :=
+  have p6 : (m*(2/3)*j*(j*ew*4^j)+A3*(4*j)+c*(4*j)+2*b0*k1*j*(1+j*ew*4^j))*N ≤ (m*(2/3)-ξ)*j*N :=
     mul_le_mul_of_nonneg_right hsmall hN
   have p7 : 0 ≤ 2*s*N := by positivity
   nlinarith
