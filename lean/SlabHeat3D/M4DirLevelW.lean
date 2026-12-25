@@ -41,5 +41,26 @@ theorem level_weights_face {Hb : Matrix J J ℝ} (F : ℕ → Matrix J J ℝ) {N
   refine sum_congr rfl fun l _ => ?_
   rw [smul_smul,neg_smul]
 
+/-- **The column sums of `U^2` are bounded**: `\sum_l|(U^2)_{lu}|\le ν^2+3e_0/ν^2+12` for `ε\le e_0`
+(`hartree_row`, symmetry of `U^2`). -/
+theorem root_sq_col {n M : ℕ} [NeZero M] {ν ε e0 : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4) (he : ε ≤ e0)
+    (u : Site n M) :
+    ∑ l,|(hartreeEnergyRoot n M hν zero_le_one hε hs*hartreeEnergyRoot n M hν zero_le_one hε hs) l u| ≤
+      ν^2+3*e0*(1/ν^2)+12 := by
+  set U := hartreeEnergyRoot n M hν zero_le_one hε hs
+  set v := hartreeProfile n M hν zero_le_one hε hs
+  have hU : Uᵀ=U := hroot_symm hν zero_le_one hε hs
+  have hK : U*U=hartreeMatrix ν 1 ε v := physical_energy_root_square hν zero_le_one hε hs
+  have hvb : ∀ l,0<v l ∧ v l ≤ 1/ν^2 := (physical_hartree_self_consistent (n:=n) (M:=M) hν zero_le_one hε hs).1
+  have hsym : ∀ l,(U*U) l u=(U*U) u l := fun l => by
+    rw [← transpose_apply (U*U) u l,transpose_mul,hU]
+  simp only [hsym]
+  rw [hK]
+  refine (hartree_row ν 1 ε zero_le_one v u).trans ?_
+  rw [abs_of_pos (by have := (hvb u).1; positivity)]
+  have : 3*ε*v u ≤ 3*e0*(1/ν^2) :=
+    mul_le_mul (by linarith) (hvb u).2 (le_of_lt (hvb u).1) (by linarith)
+  linarith
+
 end
 end SlabHeat3D

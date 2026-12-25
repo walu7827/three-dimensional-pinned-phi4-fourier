@@ -300,3 +300,4 @@
 #print axioms SlabHeat3D.S00_frozen
 #print axioms SlabHeat3D.level_weights_alg
 #print axioms SlabHeat3D.level_weights_face
+#print axioms SlabHeat3D.root_sq_col

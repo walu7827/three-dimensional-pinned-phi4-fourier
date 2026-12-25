@@ -344,6 +344,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **一级的三个权**（`M4DirLevelW.lean`，已机器验证）：`level_weights_alg`、`level_weights_face`。
   - $S_w=1+\tau(A-C_nH_b+\delta_bX)$，$H_b$、$X$ 对称。取 $S_s=\tfrac12(S_w+S_w^T)$（能量权）、$S_0=S_s+\tau C_nH_b$、$S_{00}=\tfrac12((1+\tau A)+(1+\tau A)^T)$。
   - 则 $S_0-S_{00}=\tau\delta_bX$（接 `hDe_boundary`），$S_s-S_0=-\tau C_nH_b=\sum_l(-\tau C_nc_l)\mathrm{faceHM}_l$（接 `ret2_concreteS` 的面形假设）。
+- **$U^2$ 的列和**（`M4DirLevelW.lean`，已机器验证）：`root_sq_col`，$\sum_l|(U^2)_{lu}|\le\nu^2+3e_0/\nu^2+12$（$\varepsilon\le e_0$），给出 `hDe_boundary` 的 $\kappa_K$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
