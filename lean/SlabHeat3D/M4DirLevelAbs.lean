@@ -17,7 +17,10 @@ paper before summing over the levels.
 -/
 
 namespace SlabHeat3D
+open Finset Matrix Tensor
+open scoped Matrix.Norms.L2Operator
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 /-- **One level absorbed** (real-number form). -/
 theorem level_absorb {j : ℕ} {LHS PB Fr Et EK EX E1 E2 EKr b0 s : ℝ}
@@ -47,6 +50,39 @@ theorem level_absorb {j : ℕ} {LHS PB Fr Et EK EX E1 E2 EKr b0 s : ℝ}
   have p6 : (m*(2/3)*j*(j*ew*4^j)+A3*4^j+c*(4*j))*N ≤ (m*(2/3)-ξ)*j*N := mul_le_mul_of_nonneg_right hsmall hN
   have p7 : 0 ≤ 2*s*N := by positivity
   nlinarith
+
+variable {n M : ℕ} [NeZero M]
+
+/-- **The weight facts of `level_absorb`** from the bounds of `S_s,S_n` (`dir_transport_tenC`, `sn_bounds`). -/
+theorem level_weights {j : ℕ} {Ss Sn : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ}
+    (hSs : Ss.PosSemidef) (hSs2 : ((3/2:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-Ss).PosSemidef)
+    (hSn : Sn.PosSemidef) (hSn4 : (Sn-(1/4:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)).PosSemidef)
+    (hSn7 : ((7/4:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)-Sn).PosSemidef)
+    (h1 : ‖Ss‖ ≤ 7/4) (h2 : ‖Sn‖ ≤ 7/4) {e : ℝ} (he : ‖Sn-Ss‖ ≤ e) (Z : Ten (SlabCoord (Site n M)) j) :
+    let N := inner ℝ (prodOp (fun _ => Sn) Z) Z
+    let Ns := inner ℝ (prodOp (fun _ => Ss) Z) Z
+    (2/3:ℝ)*j*Ns ≤ ∑ h,wLeg Ss h 1 Z ∧ ∑ h,wLeg Sn h 1 Z ≤ 4*j*N ∧
+      N-Ns ≤ j*(e*(7/4:ℝ)^(j-1))*‖Z‖^2 ∧ ‖Z‖^2 ≤ 4^j*N ∧ 0 ≤ N := by
+  intro N Ns
+  have hz : (Ss-(0:ℝ) • (1 : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)).PosSemidef := by
+    rw [zero_smul,sub_zero]; exact hSs
+  have a := (sum_wLeg_one_N (le_refl 0) hSs hSs2 hz Z).2
+  have b := (sum_wLeg_one_N (by norm_num) hSn hSn7 hSn4 Z).1
+  have c := N_sub_norm (by norm_num) h2 h1 Z
+  have d := N_lower_pow hSn (by norm_num) hSn4 Z
+  have hp : (0:ℝ) ≤ (7/4)^(j-1) := by positivity
+  have hZ : (0:ℝ) ≤ ‖Z‖^2 := sq_nonneg _
+  have hj : (0:ℝ) ≤ j := Nat.cast_nonneg j
+  have e4 : ((4:ℝ)^j)*((1/4:ℝ)^j)=1 := by rw [← mul_pow]; norm_num
+  have hpow : (0:ℝ) ≤ (1/4:ℝ)^j := by positivity
+  refine ⟨by linarith,by linarith,?_,?_,?_⟩
+  · have := (abs_le.mp c).2
+    have k : j*‖Sn-Ss‖*(7/4:ℝ)^(j-1)*‖Z‖^2 ≤ j*e*(7/4:ℝ)^(j-1)*‖Z‖^2 := by gcongr
+    linarith
+  · have := mul_le_mul_of_nonneg_left d (by positivity : (0:ℝ) ≤ 4^j)
+    rw [← mul_assoc,e4,one_mul] at this; exact this
+  · have : 0 ≤ (1/4:ℝ)^j*‖Z‖^2 := mul_nonneg hpow hZ
+    linarith
 
 end
 end SlabHeat3D

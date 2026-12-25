@@ -207,6 +207,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 面项付费 $\le D(jG+F)$（`face_pay_c`），摩擦 $j D\le(n-A_1)4^{1-j}$，且 $(1/4)^{j-1}G\le\sum_hW^{S_n}_h(\Gamma)$。
   - 再用 $\frac23jN^{S_s}\le\sum_hW^{S_s}_h(1)$、$\sum_hW^{S_n}_h(1)\le4jN$、$N-N^{S_s}\le j\varepsilon_w\lVert Z\rVert^2$、$\lVert Z\rVert^2\le4^jN$，以及小量条件。
   - 结论：一级 $\le-\xi jN+(A_2+D)F+2b_0E_1+2E_2+E_{Kr}+E_X$，其中 $F=\sum_h\lVert(D_b)_h\mathsf C_jZ\rVert^2$。这是纸面 $\mathcal H'+\xi_1\sum_ij_iN_i\le C\chi^2+\eta_*$ 在单级上的形式。
+- **吸收所需的权事实**（`M4DirLevelAbs.lean` 续，已机器验证）：
+  - `level_weights`：由 $0\le S_s\le\frac32$、$\frac14\le S_n\le\frac74$、$\lVert S_s\rVert,\lVert S_n\rVert\le\frac74$、$\lVert S_n-S_s\rVert\le e$，得
+    - $\frac23jN^{S_s}\le\sum_hW^{S_s}_h(1)$，$\sum_hW^{S_n}_h(1)\le4jN$；
+    - $N-N^{S_s}\le j(e(7/4)^{j-1})\lVert Z\rVert^2$，$\lVert Z\rVert^2\le4^jN$，$N\ge0$。
+  - 它们正是 `level_absorb` 的 `h1s`、`h1n`、`hsw`、`hZ`、`hN`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
