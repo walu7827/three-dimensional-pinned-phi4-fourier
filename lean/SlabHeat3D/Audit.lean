@@ -132,6 +132,6 @@
 #print axioms SlabHeat3D.slab_sum_first
 #print axioms SlabHeat3D.slab_sum_next
 #print axioms SlabHeat3D.trial_dF
-#print axioms SlabHeat3D.dT_deriv
-#print axioms SlabHeat3D.dT_fixed
+#print axioms SlabHeat3D.dTTr_deriv
+#print axioms SlabHeat3D.dTTr_fixed
 #print axioms SlabHeat3D.trial_slab

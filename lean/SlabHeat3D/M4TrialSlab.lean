@@ -36,66 +36,66 @@ theorem sym_of_fixed {m : ℕ} {x : Ten J m} (hx : ∀ p,permL p x=x) : SlotSymm
 
 
 /-- The first source `S_0=nε𝖱_2C`. -/
-def src0 (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) : Ten (SlabCoord (Site n M)) 4 := (((n:ℝ)*ε) • riseL (U)⁻¹ 1) (WithLp.toLp 2 (matSlot C))
+def src0Tr (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) : Ten (SlabCoord (Site n M)) 4 := (((n:ℝ)*ε) • riseL (U)⁻¹ 1) (WithLp.toLp 2 (matSlot C))
 
 /-- The summed level `Z_i(r)`. -/
-def zT (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (P i : ℕ) (r : ℝ) : Ten J (2*i+4) :=
-  slabSum one_pos hε hs b0 Hh sc a τ z χ (src0 hε hs C) P i r
+def zTTr (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (P i : ℕ) (r : ℝ) : Ten J (2*i+4) :=
+  slabSum one_pos hε hs b0 Hh sc a τ z χ (src0Tr hε hs C) P i r
 
 /-- The level remainder `Y_i=(n𝖢-s_i)Z_i+b_0𝒫(Z_i-Z_{i,P})`. -/
-def yT (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (P i : ℕ) (r : ℝ) : Ten J (2*i+4) :=
-  (n:ℝ) • cSum (D)ᵀ (zT hε hs b0 Hh sc a τ z χ C P i r)-sc i • zT hε hs b0 Hh sc a τ z χ C P i r+
-    b0 • grP (U) Hh a τ z (2*i+4) (zT hε hs b0 Hh sc a τ z χ C P i r-
-      recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0 hε hs C) i P r)
+def yTTr (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (P i : ℕ) (r : ℝ) : Ten J (2*i+4) :=
+  (n:ℝ) • cSum (D)ᵀ (zTTr hε hs b0 Hh sc a τ z χ C P i r)-sc i • zTTr hε hs b0 Hh sc a τ z χ C P i r+
+    b0 • grP (U) Hh a τ z (2*i+4) (zTTr hε hs b0 Hh sc a τ z χ C P i r-
+      recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0Tr hε hs C) i P r)
 
 /-- The derivative of level `i`. -/
-def dT (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (P : ℕ) (r : ℝ) : (i : ℕ) → Ten J (2*i+4)
-  | 0 => yT hε hs b0 Hh sc a τ z χ C P 0 r+χ r • src0 hε hs C
-  | i+1 => yT hε hs b0 Hh sc a τ z χ C P (i+1) r+((n:ℝ)*ε) • riseL (U)⁻¹ (2*i+3) (zT hε hs b0 Hh sc a τ z χ C P i r)
+def dTTr (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (P : ℕ) (r : ℝ) : (i : ℕ) → Ten J (2*i+4)
+  | 0 => yTTr hε hs b0 Hh sc a τ z χ C P 0 r+χ r • src0Tr hε hs C
+  | i+1 => yTTr hε hs b0 Hh sc a τ z χ C P (i+1) r+((n:ℝ)*ε) • riseL (U)⁻¹ (2*i+3) (zTTr hε hs b0 Hh sc a τ z χ C P i r)
 
-theorem dT_deriv (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P i : ℕ) (r : ℝ) :
-    HasDerivAt (fun u => zT hε hs b0 Hh sc a τ z χ C P i u) (dT hε hs b0 Hh sc a τ z χ C P r i) r := by
+theorem dTTr_deriv (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P i : ℕ) (r : ℝ) :
+    HasDerivAt (fun u => zTTr hε hs b0 Hh sc a τ z χ C P i u) (dTTr hε hs b0 Hh sc a τ z χ C P r i) r := by
   cases i with
   | zero =>
-      have := slab_sum_first one_pos hε hs b0 Hh sc a τ z (src0 hε hs C) hχ P r
+      have := slab_sum_first one_pos hε hs b0 Hh sc a τ z (src0Tr hε hs C) hχ P r
       convert this using 1
-      simp only [dT,yT,zT]; abel
+      simp only [dTTr,yTTr,zTTr]; abel
   | succ i =>
-      have := slab_sum_next one_pos hε hs b0 Hh sc a τ z (src0 hε hs C) hχ P i r
+      have := slab_sum_next one_pos hε hs b0 Hh sc a τ z (src0Tr hε hs C) hχ P i r
       convert this using 1
-      simp only [dT,yT,zT]; abel
+      simp only [dTTr,yTTr,zTTr]; abel
 
 
-theorem src0_fixed (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (p : Equiv.Perm (Fin 4)) : permL p (src0 hε hs C)=src0 hε hs C := by
-  simp only [src0,ContinuousLinearMap.smul_apply,map_smul]
+theorem src0Tr_fixed (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (p : Equiv.Perm (Fin 4)) : permL p (src0Tr hε hs C)=src0Tr hε hs C := by
+  simp only [src0Tr,ContinuousLinearMap.smul_apply,map_smul]
   rw [permL_rise]
 
-theorem zT_fixed (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P i : ℕ) (r : ℝ) (p : Equiv.Perm (Fin (2*i+4))) :
-    permL p (zT hε hs b0 Hh sc a τ z χ C P i r)=zT hε hs b0 Hh sc a τ z χ C P i r := by
-  simp only [zT,slabSum,map_sum]
-  exact sum_congr rfl fun l _ => rec_slab_symm _ _ _ _ _ _ _ _ _ hχ _ (src0_fixed hε hs C) i l r p
+theorem zTTr_fixed (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P i : ℕ) (r : ℝ) (p : Equiv.Perm (Fin (2*i+4))) :
+    permL p (zTTr hε hs b0 Hh sc a τ z χ C P i r)=zTTr hε hs b0 Hh sc a τ z χ C P i r := by
+  simp only [zTTr,slabSum,map_sum]
+  exact sum_congr rfl fun l _ => rec_slab_symm _ _ _ _ _ _ _ _ _ hχ _ (src0Tr_fixed hε hs C) i l r p
 
-theorem yT_fixed (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P i : ℕ) (r : ℝ) (p : Equiv.Perm (Fin (2*i+4))) :
-    permL p (yT hε hs b0 Hh sc a τ z χ C P i r)=yT hε hs b0 Hh sc a τ z χ C P i r := by
-  have hc : permL p (cSum (j:=2*i+4) (D)ᵀ (zT hε hs b0 Hh sc a τ z χ C P i r))=
-      cSum (D)ᵀ (zT hε hs b0 Hh sc a τ z χ C P i r) := by
+theorem yTTr_fixed (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P i : ℕ) (r : ℝ) (p : Equiv.Perm (Fin (2*i+4))) :
+    permL p (yTTr hε hs b0 Hh sc a τ z χ C P i r)=yTTr hε hs b0 Hh sc a τ z χ C P i r := by
+  have hc : permL p (cSum (j:=2*i+4) (D)ᵀ (zTTr hε hs b0 Hh sc a τ z χ C P i r))=
+      cSum (D)ᵀ (zTTr hε hs b0 Hh sc a τ z χ C P i r) := by
     rw [← ContinuousLinearMap.mul_apply,(permL_cSum _ p).eq,ContinuousLinearMap.mul_apply,
-      zT_fixed hε hs b0 Hh sc a τ z χ C hχ]
-  have hg : permL p (grP (U) Hh a τ z (2*i+4) (zT hε hs b0 Hh sc a τ z χ C P i r-
-      recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0 hε hs C) i P r))=
-      grP (U) Hh a τ z (2*i+4) (zT hε hs b0 Hh sc a τ z χ C P i r-
-      recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0 hε hs C) i P r) := by
+      zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ]
+  have hg : permL p (grP (U) Hh a τ z (2*i+4) (zTTr hε hs b0 Hh sc a τ z χ C P i r-
+      recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0Tr hε hs C) i P r))=
+      grP (U) Hh a τ z (2*i+4) (zTTr hε hs b0 Hh sc a τ z χ C P i r-
+      recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0Tr hε hs C) i P r) := by
     rw [← ContinuousLinearMap.mul_apply,(permL_grP _ _ _ _ _ p).eq,ContinuousLinearMap.mul_apply,map_sub,
-      zT_fixed hε hs b0 Hh sc a τ z χ C hχ,rec_slab_symm _ _ _ _ _ _ _ _ _ hχ _ (src0_fixed hε hs C) i P r p]
-  unfold yT
-  rw [map_add,map_sub,map_smul,map_smul,map_smul,hc,hg,zT_fixed hε hs b0 Hh sc a τ z χ C hχ]
+      zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ,rec_slab_symm _ _ _ _ _ _ _ _ _ hχ _ (src0Tr_fixed hε hs C) i P r p]
+  unfold yTTr
+  rw [map_add,map_sub,map_smul,map_smul,map_smul,hc,hg,zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ]
 
-theorem dT_fixed (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P : ℕ) (r : ℝ) (i : ℕ) (p : Equiv.Perm (Fin (2*i+4))) :
-    permL p (dT hε hs b0 Hh sc a τ z χ C P r i)=dT hε hs b0 Hh sc a τ z χ C P r i := by
+theorem dTTr_fixed (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ) (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hχ : Continuous χ) (P : ℕ) (r : ℝ) (i : ℕ) (p : Equiv.Perm (Fin (2*i+4))) :
+    permL p (dTTr hε hs b0 Hh sc a τ z χ C P r i)=dTTr hε hs b0 Hh sc a τ z χ C P r i := by
   cases i with
-  | zero => simp only [dT,map_add,map_smul,yT_fixed hε hs b0 Hh sc a τ z χ C hχ,src0_fixed hε hs C]
+  | zero => simp only [dTTr,map_add,map_smul,yTTr_fixed hε hs b0 Hh sc a τ z χ C hχ,src0Tr_fixed hε hs C]
   | succ i =>
-      simp only [dT,map_add,map_smul,yT_fixed hε hs b0 Hh sc a τ z χ C hχ]
+      simp only [dTTr,map_add,map_smul,yTTr_fixed hε hs b0 Hh sc a τ z χ C hχ]
       congr 2
       exact permL_rise _ (2*i+3) p _
 
@@ -106,9 +106,9 @@ theorem levelRd_congr (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symme
     levelRd (ε:=ε) Eg Qg A Z Y1 hZ h1 h i=levelRd (ε:=ε) Eg Qg A Z Y2 hZ h2 h i := by
   subst e; rfl
 
-theorem src0_ofLp (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hC : ∀ a b,C a b=C b a) :
-    (src0 hε hs C).ofLp=((n:ℝ)*ε) • (fun t : Fin 4 → J => energyR2 (U)⁻¹ C (flat t)) := by
-  simp only [src0,ContinuousLinearMap.smul_apply]
+theorem src0Tr_ofLp (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hC : ∀ a b,C a b=C b a) :
+    (src0Tr hε hs C).ofLp=((n:ℝ)*ε) • (fun t : Fin 4 → J => energyR2 (U)⁻¹ C (flat t)) := by
+  simp only [src0Tr,ContinuousLinearMap.smul_apply]
   rw [rise_r2 _ hC]; rfl
 
 set_option maxHeartbeats 4000000 in
@@ -120,36 +120,36 @@ theorem trial_slab (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (w w' : ℕ → PS (2*(m+1)))
-    (ew : ∀ i,(w i : H)=(O (U) (zT hε hs b0 Hh sc a τ z χ C P i r).ofLp).val)
-    (ew' : ∀ i,(w' i : H)=(O (U) (dT hε hs b0 Hh sc a τ z χ C P r i).ofLp).val)
+    (ew : ∀ i,(w i : H)=(O (U) (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp).val)
+    (ew' : ∀ i,(w' i : H)=(O (U) (dTTr hε hs b0 Hh sc a τ z χ C P r i).ofLp).val)
     (x : PS (2*(m+1))) (h : ∀ k,SlotArray J (2*k+2)) (hh : ∀ k,SlotSymmetric (h k))
     (eh : ∀ k (hk : k ≤ m),(O (U) (h k)).val=((GR m ⟨k+1,by omega⟩ x : PS (2*(m+1))) : H)) :
     ∑ i ∈ range (mm+1),(⟪(x : H),(KP (2*(m+1)) (w i) : H)⟫_ℝ+⟪(x : H),(w' i : H)⟫_ℝ)+
       χ r*⟪(x : H),(-(n:ℝ)*ε) • physicalO4 one_pos zero_le_one hε hs (energyR2 (U)⁻¹ C)-
         ((n:ℝ)*ε^2) • o2Lin one_pos zero_le_one hε hs (dnLin one_pos zero_le_one hε hs C)⟫_ℝ=
-      (∑ i ∈ range (mm+1),levelRd (ε:=ε) Eg Qg (U)⁻¹ (fun i => (zT hε hs b0 Hh sc a τ z χ C P i r).ofLp)
-          (fun i => (yT hε hs b0 Hh sc a τ z χ C P i r).ofLp)
-          (fun i => sym_of_fixed (zT_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))
-          (fun i => sym_of_fixed (yT_fixed hε hs b0 Hh sc a τ z χ C hχ P i r)) h i)-
-        riseRd (ε:=ε) Eg (U)⁻¹ (fun i => (zT hε hs b0 Hh sc a τ z χ C P i r).ofLp) h mm-
+      (∑ i ∈ range (mm+1),levelRd (ε:=ε) Eg Qg (U)⁻¹ (fun i => (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp)
+          (fun i => (yTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp)
+          (fun i => sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))
+          (fun i => sym_of_fixed (yTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r)) h i)-
+        riseRd (ε:=ε) Eg (U)⁻¹ (fun i => (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp) h mm-
       χ r*((n:ℝ)*ε^2*(((2*0+2).factorial:ℝ)*∑ t,h 0 t*((Eg 0 (symC (matSlot (dnLin one_pos zero_le_one hε hs C))
         (matSlot_symm (physical_fourth_return_symmetric one_pos zero_le_one hε hs C)))).val t).re)) := by
-  set Yf : ∀ i,SlotArray J (2*(i+1)+2) := fun i => (yT hε hs b0 Hh sc a τ z χ C P i r).ofLp with hYf
-  set Y : ∀ i,SlotArray J (2*(i+1)+2) := Function.update Yf 0 (dT hε hs b0 Hh sc a τ z χ C P r 0).ofLp with hYd
+  set Yf : ∀ i,SlotArray J (2*(i+1)+2) := fun i => (yTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp with hYf
+  set Y : ∀ i,SlotArray J (2*(i+1)+2) := Function.update Yf 0 (dTTr hε hs b0 Hh sc a τ z χ C P r 0).ofLp with hYd
   have hYs : ∀ i,SlotSymmetric (Y i) := fun i => by
     rcases i with _|i
-    · simp only [Y,Function.update_self]; exact sym_of_fixed (dT_fixed hε hs b0 Hh sc a τ z χ C hχ P r 0)
+    · simp only [Y,Function.update_self]; exact sym_of_fixed (dTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P r 0)
     · simp only [Y,Function.update_of_ne (Nat.succ_ne_zero i)]
-      exact sym_of_fixed (yT_fixed hε hs b0 Hh sc a τ z χ C hχ P (i+1) r)
+      exact sym_of_fixed (yTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P (i+1) r)
   have hsplit : Y 0=Yf 0+(χ r*((n:ℝ)*ε)) • (fun t : Fin (2*(0+1)+2) → J => energyR2 (U)⁻¹ C (flat t)) := by
-    simp only [Y,Function.update_self,dT,WithLp.ofLp_add,WithLp.ofLp_smul,src0_ofLp hε hs C hC,Yf,smul_smul]
+    simp only [Y,Function.update_self,dTTr,WithLp.ofLp_add,WithLp.ofLp_smul,src0Tr_ofLp hε hs C hC,Yf,smul_smul]
   have key := trial_dF hε hs hn m mm hmm rg Og Eg Qg hD
-    (fun i => (zT hε hs b0 Hh sc a τ z χ C P i r).ofLp) (fun i => (dT hε hs b0 Hh sc a τ z χ C P r i).ofLp) Y
-    (fun i => sym_of_fixed (zT_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))
-    (fun i => sym_of_fixed (dT_fixed hε hs b0 Hh sc a τ z χ C hχ P r i)) hYs
+    (fun i => (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp) (fun i => (dTTr hε hs b0 Hh sc a τ z χ C P r i).ofLp) Y
+    (fun i => sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))
+    (fun i => sym_of_fixed (dTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P r i)) hYs
     (by simp only [Y,Function.update_self])
-    (fun i => by simp only [Y,Function.update_of_ne (Nat.succ_ne_zero i),Yf,dT,WithLp.ofLp_add,WithLp.ofLp_smul]; rfl)
-    C (χ r) (Yf 0) (sym_of_fixed (yT_fixed hε hs b0 Hh sc a τ z χ C hχ P 0 r)) hsplit w w' ew ew' x h hh eh
+    (fun i => by simp only [Y,Function.update_of_ne (Nat.succ_ne_zero i),Yf,dTTr,WithLp.ofLp_add,WithLp.ofLp_smul]; rfl)
+    C (χ r) (Yf 0) (sym_of_fixed (yTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P 0 r)) hsplit w w' ew ew' x h hh eh
   rw [key]
   have eu : Function.update Y 0 (Yf 0)=Yf := by
     simp only [Y,Function.update_idem,Function.update_eq_self]
