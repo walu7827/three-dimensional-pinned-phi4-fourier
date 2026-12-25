@@ -73,6 +73,13 @@
   - $K_3Te_1$（含 $\varepsilon(1+T)$ 与 $e^{TK-cR_2}$）；
   - $E=39m_0(a^2\sigma_1)^2\propto\tau|\delta_b|(\kappa_K+3)^{4R+8}$（$\delta_b$ 在 $h_b$ 之后取）；
   - 以及 $\zeta$、$D(1+T)^{-1/6}$、$\theta$、$\eta c_W$。
+- **第二式的具体输入已备齐（2026-12-25）**：
+  - 权的代数：`level_weights_alg`/`level_weights_face`；
+  - 对称化冻结比较：`S00_frozen`（$\tau(K(1/n+\varepsilon)+|S|K_A/n)$）；
+  - 换权假设：`hDe_slab`（$T\le n$，常数与 $T$ 无关）；
+  - 符号形：`ret2_concreteSym`。
+  - 范数取 $\sigma_1=3/2+\tau(C_nK_H+K_A+K(1+e_0)+|S|K_A)$：$\lVert S_s\rVert\le3/2$，$\lVert S_0\rVert\le3/2+\tau C_nK_H$，$\lVert S_{00}\rVert\le1+\tau K_A$，$\lVert\sum\varphi_rP_r\rVert\le\lVert S_{00}\rVert+\lVert S_{00}-\sum\rVert$。
+  - 下一步把这些合成 `level_ret_slab`（板上一级的第二式），再与 `level_hS`、`rise_weighted` 接成 `level_full` 的 `hS`。
 - 下一步：一次代入的总定理，按 $h_b\to\delta_b\to\tau\to\delta\to T,\zeta\to R\to n$ 依次取常数，输出 `dir_energy_slab` 的 `hmain`。
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
