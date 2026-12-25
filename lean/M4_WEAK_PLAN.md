@@ -57,7 +57,7 @@
     - 带 $C^j$ 的项只能乘 $n$-小量（$\kappa/n$、$\lVert\mathsf J_jZ\rVert$、$\varepsilon$、面项对摩擦 $n$），总装时用 $C^{m_*(n)}\ll n^{\delta}$。
   - 逐级与区间的骨架已完成：`level_energy`（六输入合成）、`dir_energy_slab`（板递推上 $\mathcal H'$ 的界）、`dir_interval_slab`（单区间，接 `dir_energy_uniform`/`dir_energy_tail`，取 $z_i=\lVert Z_i\rVert^2$、$c_2=\log(1+\xi)$）。
   - 六个输入的机器形式：hT `dir_transport_tenC`；hF `hF_leg`（`ret_weight_ten`+`gr_shift_leg`）；hS `level_hS`（`ret2_concrete`+`rise_weighted`）；hK `level_hK`+`corr_tensor`；hX `level_hX`+`symRD_norm`；hP `level_hP`。面项 $F$：`face_F`。
-  - 余下：(i) 在具体板上一次代入，按纸面次序选参数：$h_b$ → $\delta_b$ → $\tau$ → $\delta$ → $T$、$\zeta$ → $R$ → $n$ 大。核对 `hsmall`（$\kappa/n\cdot j^2(7/4)^j4^j$ 由 `coarse_mStar_exp` 承担）。(ii) 源项、末次插入（gr-sum 第二式）、端点误差的 $\eta$ 具体界（粗因子）。(iii) 罚项求和（`penalty_levels`，$7/5<2$）。(iv) 试探 $Z_{\rm pol}$ 的四个界，接 `weakAt_of_test`。
+  - 余下：(i) 在具体板上一次代入，按纸面次序选参数：$h_b$ → $\delta_b$ → $\tau$ → $\delta$ → $T$、$\zeta$ → $R$ → $n$ 大。核对 `hsmall`（$\kappa/n\cdot j^2(7/4)^j4^j$ 由 `coarse_mStar_exp` 承担）。(ii) 源项、末次插入（gr-sum 第二式）、端点误差的 $\eta$ 具体界（粗因子）。代入时注意：hT、hF、hK 三处面项各用自己的面权 $w_\sigma$（`dir_transport_y`、`ret_weight_ten`、`corr_leg` 的 $\sigma$ 不同），各经 `dir_face_third` 得到深度权 $D_b$；$\lVert D_bx\rVert$ 随 $b$ 递减，取最小的 $b$ 统一成同一个 $F$。`hsmall` 已由 `hsmall_eventually` 处理。(iii) 罚项求和（`penalty_levels`，$7/5<2$）。(iv) 试探 $Z_{\rm pol}$ 的四个界，接 `weakAt_of_test`。
 
 - 第一行与末行（$i=0$ 的下降对 $-\chi b_0\,2!\langle h_0,E_0D_nC\rangle$）：`first_line_rec`、`first_line_ins`（已有），接到 `grades_sum` 的 $d_0$。
 - 顶层：$s_m$ 与最后一次升次 `riseRd`（纸面 "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"），靠 $s_m\ge e^{k^8}$ 的阻尼。
