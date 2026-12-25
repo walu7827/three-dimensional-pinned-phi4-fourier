@@ -434,6 +434,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **板上一个区间的端点比较，带每层权重**（`M4DirSlabInterval.lean`，已机器验证）：`src_scale`、`slab_interval`。
   - `dir_interval_slab` 取权 $\mathcal S_i(t)=c_iW_n(t)$（$i<m$）、$\mathcal S_m(t)=c_mW_s(t)$，在剩余时间 $t=r_1-r$ 读。层不等式即 `slab_levels_pt` 的结论；第一层输入功在重标度张量上读（`src_scale`：$c^j=w^2$ 时 $\langle(cW)^{\otimes}Z,Y\rangle=\langle W^{\otimes}wZ,wY\rangle$），那里由 `src_work_S` 控制；权的导数是 $c_i$ 乘 $W_n,W_s$ 的导数。
   - 仍作为假设留给调用处：能量的连续性、$W_n,W_s$ 半正定、末次插入界、各层余项 $\le\eta(r)$。
+- **板上的端点比较**（`M4DirSlabEnd.lean`，已机器验证）：`slab_end_lower`、`slab_end_upper`。
+  - 纸面 "Compare the endpoints leg by leg … the boundary correction $H_b$ costs only additive face terms … Iterating $j$ times costs $C^j\eta_*$"。
+  - 组合 `end_weight_lower/upper`（单腿 (P1)）、`dir_face_third`（深度读数，经 `depth_eta`）与 `end_lower_eta/end_upper_eta`（链迭代与误差读数），常数一次选定：
+    - `slab_end_lower`：剩余时间 $0$ 处 $N^{S(0)}\ge q^j\lVert Z\rVert^2-jq^j\eta$，$q=1+\kappa\tau-\zeta-\tau K_0(1/n+\varepsilon+\delta)$，端点符号输入 $b(0)\ge\kappa$；
+    - `slab_end_upper`：剩余时间 $T_0$ 处 $N^{S(T_0)}\le q^j\lVert Z\rVert^2+j\eta$，$q=1-\kappa\tau+\zeta+\tau K_0(\dots)+\tau e_E$，其中 $y^TEy\le e_E|y|^2$ 界住 eq:dir-S 的附加符号 $E=\delta_b(B^h)^TB^h$，端点符号输入 $b(T_0)\le-\kappa$。
+  - $\eta=(\frac32)^{j-1}c_\eta(\lVert Z\rVert\lVert\mathsf C_jZ\rVert+\lVert\mathsf C_jZ\rVert^2)$，$c_\eta$ 由面带、面权与 $H_b$ 的界确定。这补上了此前"$T_0$ 端 $\delta_b$ 项并入 $q$"的缺口。
+  - 尚需：从 `level_slab` 导出同一 $H_b$ 的面矩界、$S_s(0),S_s(T_0)$ 的半正定与 $\le\frac32$；$W_n$ 与 $W_s$ 在端点之差 $\lVert n^{-1}\mathrm{sym}K_c\rVert$ 用 `pair_sub_weight` 付；$\lVert\mathsf C_jZ_i\rVert$ 接到粗残差。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
