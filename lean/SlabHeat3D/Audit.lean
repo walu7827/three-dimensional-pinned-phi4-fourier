@@ -31,3 +31,4 @@
 #print axioms SlabHeat3D.EulerSum.gram_pair_second
 #print axioms SlabHeat3D.FiniteMin.duh_split
 #print axioms SlabHeat3D.FiniteMin.duh_split_le
+#print axioms SlabHeat3D.read193_eq_readML
