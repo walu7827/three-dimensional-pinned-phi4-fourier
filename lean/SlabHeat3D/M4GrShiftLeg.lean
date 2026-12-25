@@ -1,4 +1,5 @@
 import SlabHeat3D.M4GrLoc2
+import SlabHeat3D.M4DirLevelAbs
 
 /-!
 # M4, le:gr-shift second bound, leg by leg
@@ -176,6 +177,114 @@ theorem gd_vec_norm {ν : ℝ} (hν : 0<ν) (T : ℝ) {ι : Type*} [Fintype ι] 
     ∑ x,(eigMat (gdsym (n:=n) (M:=M) ν T a τ z) *ᵥ v) x^2 ≤ (T^(-2:ℝ))^2*∑ x,v x^2 :=
   left_vec_norm (eigMat_left (gdsym_flip hν T a τ z))
     (fun β => by rw [gdsym]; exact gsym_approx T a τ z happ hρ1 hρ2 β) v
+
+/-- **The weighted reading of a one-leg operator** (pr:dir-energy, first line): for `0\le S\le c` and
+`|Xv|\le ε|v|`, `|⟨S^{⊗j}Z,X_hZ⟩|\le\sqrt c\,ε\sqrt{W_h(1)}\sqrt{N^S}`. -/
+theorem pair_leg_cs {j : ℕ} {S X : Matrix J J ℝ} (hS : S.PosSemidef) {c ε : ℝ} (hc : 0 ≤ c) (hε : 0 ≤ ε)
+    (hSc : (c • (1 : Matrix J J ℝ)-S).PosSemidef) (hX : ∀ v : J → ℝ,∑ x,(X *ᵥ v) x^2 ≤ ε^2*∑ x,v x^2)
+    (h : Fin j) (Z : Ten J j) :
+    |inner ℝ (prodOp (fun _ => S) Z) (legOp X h Z)| ≤
+      Real.sqrt c*ε*Real.sqrt (wLeg S h 1 Z)*Real.sqrt (inner ℝ (prodOp (fun _ => S) Z) Z) := by
+  obtain ⟨Y,hY⟩ := prod_factor (T:=fun _ => S) (fun _ => hS) h Z
+  obtain ⟨F,hF⟩ := psd_factor hS
+  have e0 : Function.update (fun _ => S) h S=fun _ => S := by funext l; by_cases hl : l=h <;> simp [hl]
+  have hN : inner ℝ (prodOp (fun _ => S) Z) Z=inner ℝ Y (legOp S h Y) := by rw [← hY S,e0]
+  have hW : wLeg S h 1 Z=‖Y‖^2 := by
+    unfold wLeg; rw [legOp_one,ContinuousLinearMap.one_apply,hY 1,legOp_one,ContinuousLinearMap.one_apply,
+      real_inner_self_eq_norm_sq]
+  -- the pairing as a one-leg reading
+  have e1 : inner ℝ (prodOp (fun _ => S) Z) (legOp X h Z)=inner ℝ (prodOp (Function.update (fun _ => S) h (Xᵀ*S)) Z) Z := by
+    rw [real_inner_comm,inner_legOp,real_inner_comm]
+    congr 1
+    have : (legOp Xᵀ h).comp (prodOp (fun _ => S))=prodOp (Function.update (fun _ => S) h (Xᵀ*S)) := by
+      rw [legOp_eq_prodOp,prodOp_comp]
+      congr 1; funext l
+      by_cases hl : l=h
+      · subst hl; simp
+      · simp [hl]
+    rw [← this]; rfl
+  rw [e1,hY]
+  -- `⟨Y,(X^TF^TF)_hY⟩=⟨(FX)_hY,F_hY⟩`
+  have e2 : inner ℝ Y (legOp (Xᵀ*S) h Y)=inner ℝ (legOp (F*X) h Y) (legOp F h Y) := by
+    have : Xᵀ*S=(F*X)ᵀ*F := by rw [hF,transpose_mul,Matrix.mul_assoc]
+    rw [this,← legOp_mul,ContinuousLinearMap.comp_apply,inner_legOp (F*X)]
+  have e3 : inner ℝ Y (legOp S h Y)=‖legOp F h Y‖^2 := by
+    rw [hF,← legOp_mul,ContinuousLinearMap.comp_apply,← inner_legOp F,real_inner_self_eq_norm_sq]
+  -- the vector bound of `FX`
+  have hFX : ∀ v : J → ℝ,∑ a,(∑ b,(F*X) a b*v b)^2 ≤ (Real.sqrt c*ε)^2*∑ a,v a^2 := by
+    intro v
+    have hw : ∀ a,(∑ b,(F*X) a b*v b)=(F *ᵥ (X *ᵥ v)) a := fun a => by
+      rw [mulVec_mulVec]; rfl
+    simp only [hw]
+    set w := X *ᵥ v
+    have k1 : ∑ a,(F *ᵥ w) a^2=bil S w w := by
+      rw [bil_eq_dot,hF,← mulVec_mulVec,dotProduct_mulVec,vecMul_transpose]
+      simp only [dotProduct,sq]
+    have k2 : bil S w w ≤ c*∑ a,w a^2 := by
+      have := hSc.dotProduct_mulVec_nonneg w
+      rw [star_trivial,← bil_eq_dot,bil_sub,bil_smul,bil_one_eq] at this
+      linarith
+    have k3 := hX v
+    rw [mul_pow,Real.sq_sqrt hc,k1]
+    have := mul_le_mul_of_nonneg_left k3 hc
+    linarith
+  have hn := norm_legOp_le (F*X) h (by positivity) hFX Y
+  rw [e2]
+  refine (abs_real_inner_le_norm _ _).trans ?_
+  rw [hW,Real.sqrt_sq (norm_nonneg _),hN,e3,Real.sqrt_sq (norm_nonneg _)]
+  exact mul_le_mul_of_nonneg_right hn (norm_nonneg _)
+
+
+/-- **The first line read leg by leg**: with `‖𝒫Z-D_{[j]}Z-𝖷_{[j]}Z‖\le ρ`, `|Xv|\le ε|v|`,
+`\frac12\le S_s\le\frac32`, the reading `|⟨S_sZ,D_{[j]}Z⟩+L|\le A_1` (`ret_weight_ten`) and
+`‖S_nZ-S_sZ‖\le A_3`, `|⟨S_nZ,𝒫Z⟩+L|\le A_1+\sqrt3εjN^{S_s}+‖S_sZ‖ρ+A_3‖𝒫Z‖`. -/
+theorem first_line_leg {j : ℕ} {Ss : Matrix J J ℝ} (hS : Ss.PosSemidef)
+    (hlo : (Ss-(1/2:ℝ) • (1 : Matrix J J ℝ)).PosSemidef) (hup : ((3/2:ℝ) • (1 : Matrix J J ℝ)-Ss).PosSemidef)
+    {X D : Matrix J J ℝ} {ε : ℝ} (hε : 0 ≤ ε) (hX : ∀ v : J → ℝ,∑ x,(X *ᵥ v) x^2 ≤ ε^2*∑ x,v x^2)
+    (Z PZ SnZ : Ten J j) {ρ L A1 A3 : ℝ}
+    (hP : ‖PZ-cSum D Z-cSum X Z‖ ≤ ρ) (h1 : |inner ℝ (prodOp (fun _ => Ss) Z) (cSum D Z)+L| ≤ A1)
+    (h3 : ‖SnZ-prodOp (fun _ => Ss) Z‖ ≤ A3) :
+    |inner ℝ SnZ PZ+L| ≤
+      A1+Real.sqrt 3*ε*j*inner ℝ (prodOp (fun _ => Ss) Z) Z+‖prodOp (fun _ => Ss) Z‖*ρ+A3*‖PZ‖ := by
+  set SZ := prodOp (fun _ => Ss) Z
+  set Ns := inner ℝ SZ Z
+  have hNs : 0 ≤ Ns := by
+    have := N_lower_pow hS (by norm_num) hlo Z
+    have : 0 ≤ (1/2:ℝ)^j*‖Z‖^2 := by positivity
+    linarith
+  -- each leg
+  have hz : (Ss-(0:ℝ) • (1 : Matrix J J ℝ)).PosSemidef := by rw [zero_smul,sub_zero]; exact hS
+  have leg : ∀ h,|inner ℝ SZ (legOp X h Z)| ≤ Real.sqrt 3*ε*Ns := by
+    intro h
+    have c := pair_leg_cs hS (by norm_num) hε hup hX h Z
+    have w := (wLeg_one_N (by norm_num) hS hup hlo h Z).1
+    have hw0 : 0 ≤ wLeg Ss h 1 Z := by
+      have := (wLeg_one_N (le_refl 0) hS hup hz h Z).2
+      nlinarith
+    have hw : Real.sqrt (wLeg Ss h 1 Z) ≤ Real.sqrt 2*Real.sqrt Ns := by
+      rw [← Real.sqrt_mul (by norm_num)]
+      exact Real.sqrt_le_sqrt (by linarith)
+    have e : Real.sqrt (3/2)*Real.sqrt 2=Real.sqrt 3 := by
+      rw [← Real.sqrt_mul (by norm_num)]; norm_num
+    have hsN : Real.sqrt Ns*Real.sqrt Ns=Ns := Real.mul_self_sqrt hNs
+    calc _ ≤ Real.sqrt (3/2)*ε*Real.sqrt (wLeg Ss h 1 Z)*Real.sqrt Ns := c
+      _ ≤ Real.sqrt (3/2)*ε*(Real.sqrt 2*Real.sqrt Ns)*Real.sqrt Ns := by gcongr
+      _ = (Real.sqrt (3/2)*Real.sqrt 2)*ε*(Real.sqrt Ns*Real.sqrt Ns) := by ring
+      _ = _ := by rw [e,hsN]
+  have hsum : |inner ℝ SZ (cSum X Z)| ≤ j*(Real.sqrt 3*ε*Ns) := by
+    rw [cSum,ContinuousLinearMap.sum_apply,inner_sum]
+    refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun h _ => leg h).trans (le_of_eq ?_))
+    rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have e : inner ℝ SnZ PZ+L=(inner ℝ SZ (cSum D Z)+L)+inner ℝ SZ (cSum X Z)+
+      inner ℝ SZ (PZ-cSum D Z-cSum X Z)+inner ℝ (SnZ-SZ) PZ := by
+    rw [inner_sub_right,inner_sub_right,inner_sub_left]; ring
+  rw [e]
+  have k2 := (abs_real_inner_le_norm SZ (PZ-cSum D Z-cSum X Z)).trans (mul_le_mul_of_nonneg_left hP (norm_nonneg _))
+  have k3 := (abs_real_inner_le_norm (SnZ-SZ) PZ).trans (mul_le_mul_of_nonneg_right h3 (norm_nonneg _))
+  refine (abs_add_le _ _).trans ?_
+  refine (add_le_add (abs_add_le _ _) le_rfl).trans ?_
+  refine (add_le_add (add_le_add (abs_add_le _ _) le_rfl) le_rfl).trans ?_
+  nlinarith
 
 end
 end SlabHeat3D

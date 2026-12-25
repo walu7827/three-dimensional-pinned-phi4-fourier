@@ -228,6 +228,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `slab_char_negk`、`zPhase_flip`、`gsym_flip`、`gdsym_flip`：展开符号 $g$ 共轭对称（不需反射族 $\rho$）。
   - `grPper_DT_leg`：$\lVert\mathcal P^{\rm per}_jZ-(D_T)_{[j]}Z-\mathsf X_{[j]}Z\rVert\le j(B_T+T^{-2})H\lVert\mathsf J_jZ\rVert$，其中 $X=\mathrm{eigMat}(g-d^T)$。
   - `gd_vec_norm`：$\lvert Xv\rvert\le T^{-2}\lvert v\rvert$。
+- **第一行按腿读取**（`M4GrShiftLeg.lean` 续，已机器验证）：
+  - `pair_leg_cs`（加权 Cauchy–Schwarz）：若 $0\le S\le c$ 且 $\lvert Xv\rvert\le\varepsilon\lvert v\rvert$，则 $\lvert\langle S^{\otimes j}Z,X_hZ\rangle\rvert\le\sqrt c\,\varepsilon\sqrt{W_h(1)}\sqrt{N^S}$。
+  - `first_line_leg`：设 $\lVert\mathcal PZ-D_{[j]}Z-\mathsf X_{[j]}Z\rVert\le\rho$、$\frac12\le S_s\le\frac32$、$\lvert\langle S_sZ,D_{[j]}Z\rangle+L\rvert\le A_1$、$\lVert S_nZ-S_sZ\rVert\le A_3$。
+    - 则 $\lvert\langle S_nZ,\mathcal PZ\rangle+L\rvert\le A_1+\sqrt3\,\varepsilon jN^{S_s}+\lVert S_sZ\rVert\rho+A_3\lVert\mathcal PZ\rVert$。
+  - 逐腿符号误差 $\varepsilon=T^{-2}$ 进入与 $j$ 无关的边际。$\rho$ 只含 $\lVert\mathsf J_jZ\rVert$ 等随 $n$ 变小的量，可以承担 $(3/2)^j$。这取代 `first_line_hF` 的范数读法。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
