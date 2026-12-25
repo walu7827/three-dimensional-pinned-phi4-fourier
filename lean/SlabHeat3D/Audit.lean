@@ -17,3 +17,4 @@
 #print axioms SlabHeat3D.drift_trunc
 #print axioms SlabHeat3D.rows_q
 #print axioms SlabHeat3D.chart_trunc
+#print axioms SlabHeat3D.EulerSum.transfer_q
