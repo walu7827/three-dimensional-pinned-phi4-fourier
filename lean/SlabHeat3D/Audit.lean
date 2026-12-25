@@ -262,3 +262,4 @@
 #print axioms SlabHeat3D.dir_interval_slab
 #print axioms SlabHeat3D.deg_factor_le
 #print axioms SlabHeat3D.hsmall_eventually
+#print axioms SlabHeat3D.depthFace_mono

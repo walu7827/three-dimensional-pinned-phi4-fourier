@@ -41,4 +41,17 @@ theorem face_F {ν : ℝ} (hν : 0<ν) :
   refine (sum_le_sum fun r _ => each r).trans (le_of_eq ?_)
   rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]; push_cast; ring
 
+/-- **The depth weight decreases in its rate**: for `b'\le b`, `‖(D_b)_rx‖\le‖(D_{b'})_rx‖`. This unifies
+the depth weights `D_b` that the different face weights produce through le:dir-face (third line). -/
+theorem depthFace_mono {n M : ℕ} [NeZero M] {j : ℕ} {b b' : ℝ} (hb : b' ≤ b) (r : Fin j)
+    (x : Ten (SlabCoord (Site n M)) j) :
+    ‖legOp (depthFace (n:=n) (M:=M) b) r x‖^2 ≤ ‖legOp (depthFace (n:=n) (M:=M) b') r x‖^2 := by
+  unfold depthFace
+  rw [norm_legOp_diag_sq,norm_legOp_diag_sq]
+  refine Finset.sum_le_sum fun a _ => mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+  have hd : (0:ℝ) ≤ endDepth (jSite (a r)).1 := Nat.cast_nonneg _
+  have : Real.exp (-b*(endDepth (jSite (a r)).1:ℝ)) ≤ Real.exp (-b'*(endDepth (jSite (a r)).1:ℝ)) :=
+    Real.exp_le_exp.2 (by nlinarith)
+  exact pow_le_pow_left₀ (Real.exp_pos _).le this 2
+
 end SlabHeat3D
