@@ -124,13 +124,13 @@ theorem free_stat_series {ℓ α X k : ℝ} {y z : WaveCircle} (hl : 0<ℓ) (hα
     (Real.measurable_exp.comp (measurable_id.const_mul _)).mul (measurable_const.mul
       (Measurable.ite (measurableSet_le measurable_const measurable_id) measurable_const measurable_const))
   have iF : ∀ i, Integrable (F i) (volume.restrict (Ioi 0)) := fun i =>
-    Integrable.mono' ((decay_integrable hα).const_mul (R^i)) (mF i).aestronglyMeasurable
+    Integrable.mono' ((exp_decay_integrable hα).const_mul (R^i)) (mF i).aestronglyMeasurable
       (Eventually.of_forall fun r => bF i r)
   have sF : Summable fun i => ∫ r in Ioi 0, ‖F i r‖ := by
     refine Summable.of_nonneg_of_le (fun i => integral_nonneg fun _ => norm_nonneg _) (fun i => ?_)
       ((summable_geometric_of_lt_one hR0 hR1).mul_right (1/α))
     calc (∫ r in Ioi 0, ‖F i r‖) ≤ ∫ r in Ioi 0, R^i*Real.exp (-α*r) :=
-          integral_mono (iF i).norm ((decay_integrable hα).const_mul _) (fun r => bF i r)
+          integral_mono (iF i).norm ((exp_decay_integrable hα).const_mul _) (fun r => bF i r)
       _ = R^i*(1/α) := by rw [integral_const_mul, decay_integral hα]
   have eF : ∀ i, (∫ r in Ioi 0, F i r)=a i*Real.exp (-α*T i)/α := by
     intro i
@@ -253,7 +253,7 @@ theorem free_field_integrable {α : ℝ} (hα : 0<α) {ℓ : ℝ} :
     Integrable (fun q : PacketPoint × ℝ => decay α q.2*zeroCollisionStep ν ℓ (ℓ*q.1.1) q.2 q.1.2)
       (Measure.prod μ P) := by
   have hb : Integrable (fun q : PacketPoint × ℝ => (1/2:ℝ)*Real.exp (-α*q.2)) (Measure.prod μ P) :=
-    (integrable_const (1/2:ℝ)).mul_prod (decay_integrable hα)
+    (integrable_const (1/2:ℝ)).mul_prod (exp_decay_integrable hα)
   refine hb.mono' ?_ (Eventually.of_forall fun q => ?_)
   · exact ((decay_cont α).comp continuous_snd).aestronglyMeasurable.mul
       ((zero_collision_meas p ℓ).comp (measurable_snd.prodMk measurable_fst)).aestronglyMeasurable

@@ -25,7 +25,7 @@ local notation "H" => Lp ℂ 2 (cellLaw.prod waveLaw)
 local notation "HR" => Lp ℝ 2 (cellLaw.prod waveLaw)
 variable {ν ℓ α : ℝ} (p : 0<ν)
 
-theorem l1_le_l2 (f : H) : (∫ x, ‖f x‖ ∂μ) ≤ ‖f‖ := by
+theorem cell_l1_le_l2 (f : H) : (∫ x, ‖f x‖ ∂μ) ≤ ‖f‖ := by
   rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable f), ← eLpNorm_one_eq_lintegral_enorm,
     Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f)
@@ -71,7 +71,7 @@ theorem global_field_slice (hl : 0<ℓ) :
   have hn : (fun x => ‖globalField p ℓ (b,x)‖) =ᵐ[μ]
       fun x => ‖jointCollision p (drivenGlobal p ℓ b) x‖ := hb.mono fun x hx => congrArg norm hx
   rw [integral_congr_ae hn]
-  exact (l1_le_l2 _).trans ((ContinuousLinearMap.le_opNorm _ _).trans
+  exact (cell_l1_le_l2 _).trans ((ContinuousLinearMap.le_opNorm _ _).trans
     (mul_le_mul_of_nonneg_left hg (norm_nonneg _)))
 
 theorem global_field_window (hl : 0<ℓ) (T : ℝ) :

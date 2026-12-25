@@ -31,7 +31,7 @@ theorem decay_cont (α : ℝ) : Continuous (decay α) := by unfold decay; fun_pr
 theorem decay_add (α s b : ℝ) : decay α (s+b)=decay α b*decay α s := by
   unfold decay; rw [← Complex.ofReal_mul, ← Real.exp_add]; congr 2; ring
 
-theorem decay_integrable (hα : 0<α) : IntegrableOn (fun t => Real.exp (-α*t)) (Ioi 0) :=
+theorem exp_decay_integrable (hα : 0<α) : IntegrableOn (fun t => Real.exp (-α*t)) (Ioi 0) :=
   exp_neg_integrableOn_Ioi 0 hα
 
 theorem decay_integral (hα : 0<α) : (∫ t in Ioi (0:ℝ), Real.exp (-α*t))=1/α := by
@@ -55,7 +55,7 @@ theorem ray_laplace_integrable (p : 0<ν) (ℓ : ℝ) (hα : 0<α) (g : H) :
       (ray_transport_joint p false).comp ((continuous_id.div_const ℓ).prodMk continuous_const)
     have : Continuous (fun s : ℝ => rayTransport p false (s/ℓ) g) := h2
     exact (decay_cont α).smul this
-  refine ((decay_integrable hα).mul_const ‖g‖).mono' c.aestronglyMeasurable
+  refine ((exp_decay_integrable hα).mul_const ‖g‖).mono' c.aestronglyMeasurable
     (ae_of_all _ fun s => ?_)
   rw [norm_smul, decay_norm]
   exact mul_le_mul_of_nonneg_left (((rayTransport p false _).le_opNorm g).trans
@@ -70,7 +70,7 @@ theorem ray_laplace_bound (p : 0<ν) (ℓ : ℝ) (hα : 0<α) (g : H) :
     ‖rayLaplaceFun p ℓ α g‖ ≤ (1/α)*‖g‖ := by
   unfold rayLaplaceFun
   rw [← decay_integral hα, ← integral_mul_const]
-  refine norm_integral_le_of_norm_le ((decay_integrable hα).mul_const _) (ae_of_all _ fun s => ?_)
+  refine norm_integral_le_of_norm_le ((exp_decay_integrable hα).mul_const _) (ae_of_all _ fun s => ?_)
   rw [norm_smul, decay_norm]
   exact mul_le_mul_of_nonneg_left (((rayTransport p false _).le_opNorm g).trans
     (by simpa using mul_le_mul_of_nonneg_right (ray_transport_norm p false (s/ℓ)) (norm_nonneg g)))
@@ -106,7 +106,7 @@ theorem zero_collision_meas_time (p : 0<ν) (hl : 0<ℓ) :
 
 theorem free_laplace_integrable (p : 0<ν) (hl : 0<ℓ) (hα : 0<α) :
     IntegrableOn (fun t => decay α t • zeroCollisionVector ν ℓ t) (Ioi 0) := by
-  refine ((decay_integrable hα).mul_const (1/2)).mono'
+  refine ((exp_decay_integrable hα).mul_const (1/2)).mono'
     ((decay_cont α).aestronglyMeasurable.smul (zero_collision_meas_time p hl))
     (ae_of_all _ fun t => ?_)
   rw [norm_smul, decay_norm]
@@ -209,7 +209,7 @@ theorem driven_laplace_eq (p : 0<ν) (hl : 0<ℓ) (hα : ‖jointCollision p‖<
     constructor
     · filter_upwards [ae_restrict_mem measurableSet_Ioi] with b hb
       rw [Φsec b hb]
-      exact ((decay_integrable hα0).mul_const _).indicator measurableSet_Ici
+      exact ((exp_decay_integrable hα0).mul_const _).indicator measurableSet_Ici
     · have e : (fun b => ∫ t, ‖Φ (t,b)‖ ∂P) =ᵐ[P] fun b => (K/(2*α))*Real.exp (-(α-K)*b) := by
         filter_upwards [ae_restrict_mem measurableSet_Ioi] with b hb
         rw [← Φint b hb]
