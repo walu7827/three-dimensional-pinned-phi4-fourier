@@ -30,3 +30,4 @@
 #print axioms SlabHeat3D.EulerSum.diag_q
 #print axioms SlabHeat3D.EulerSum.gram_pair_second
 #print axioms SlabHeat3D.FiniteMin.duh_split
+#print axioms SlabHeat3D.FiniteMin.duh_split_le

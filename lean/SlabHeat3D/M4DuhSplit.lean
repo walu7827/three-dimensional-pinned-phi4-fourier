@@ -1,4 +1,5 @@
 import SlabHeat3D.M4Recursion
+import SlabHeat3D.M4RecNorm
 
 /-!
 # M4: splitting the Duhamel solution at a time window (growing.tex, proof of le:gr-identities)
@@ -37,5 +38,31 @@ theorem duh_split (A : V →L[ℝ] V) {f : ℝ → V} (hf : Continuous f) (r T :
   · rw [← ContinuousLinearMap.intervalIntegral_comp_comm _ (cg.intervalIntegrable _ _)]
     refine integral_congr fun u _ => ?_
     rw [← ContinuousLinearMap.mul_apply,← exp_smul_add]; congr 3
+
+section diss
+open scoped InnerProductSpace
+variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
+
+/-- **The window part is small**: for a dissipative generator the sources born in the last
+window of length `T` contribute at most `∫_{r-T}^r‖f‖` (`≤T·sup‖f‖`). -/
+theorem window_le (B : W →L[ℝ] W) (hB : ∀ v,⟪B v,v⟫_ℝ ≤ 0) {f : ℝ → W} (hf : Continuous f) {r T : ℝ}
+    (hT : 0 ≤ T) :
+    ‖∫ u in (r-T)..r,NormedSpace.exp ((r-u) • B) (f u)‖ ≤ ∫ u in (r-T)..r,‖f u‖ := by
+  have cf : Continuous fun u => NormedSpace.exp ((r-u) • B) (f u) :=
+    ((exp_cont B).comp (continuous_const.sub continuous_id)).clm_apply hf
+  have hle : r-T ≤ r := by linarith
+  refine (intervalIntegral.norm_integral_le_integral_norm hle).trans ?_
+  exact integral_mono_on hle (cf.norm.intervalIntegrable _ _) (hf.norm.intervalIntegrable _ _)
+    fun u hu => exp_contr B hB _ (by linarith [hu.2])
+
+/-- **Duhamel splitting with the window bound**: `Y(r)` is the full-window propagation of
+`Y(r-T)` up to `∫_{r-T}^r‖f‖`. -/
+theorem duh_split_le (B : W →L[ℝ] W) (hB : ∀ v,⟪B v,v⟫_ℝ ≤ 0) {f : ℝ → W} (hf : Continuous f) {r T : ℝ}
+    (hT : 0 ≤ T) :
+    ‖duh B f r-NormedSpace.exp (T • B) (duh B f (r-T))‖ ≤ ∫ u in (r-T)..r,‖f u‖ := by
+  rw [duh_split B hf r T,add_sub_cancel_left]
+  exact window_le B hB hf hT
+
+end diss
 
 end SlabHeat3D.FiniteMin
