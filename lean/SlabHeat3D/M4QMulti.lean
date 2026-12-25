@@ -65,5 +65,21 @@ theorem multi_q (j : ℕ) (second : Bool) (rb : ℕ) {l : ℕ} (x : ComplexSlots
   gcongr
   exact drift_size p a s x h hL
 
+include p a s in
+/-- **Quantitative `slices_same220`**: the differentiated leg kept in the square sum. -/
+theorem slices_q (j : ℕ) (second : Bool) (rb : ℕ) {l : ℕ} (x : ComplexSlots J (l+1)) {r : ℕ} {c δ b CL : ℝ}
+    (ha : RowQ U (shortChart U) r c δ) (hal : RowQ U (shortChart U*(energyDriftMatrix U)ᵀ) r c δ)
+    (hL : ‖(energyDriftMatrix U)ᵀ‖ ≤ CL) (h1 : 1 ≤ CL) (bp : 0 ≤ b) (hc : 0 ≤ c) (hδ : 0 ≤ δ)
+    (read : ∀ e : MarkLayout (l+1) (l-2+1),∀ (u v : Equiv.Perm I) (i c : Bool),
+      cLength (read193 ![u,v] U 0 e ![i,c] x) ≤ b) :
+    stack194 (fun i => layerSize (multi194 p a s j second (headSlices x i))) ≤
+      power194 second ε*(cost194 ν j l*(Real.sqrt (count194 rb)*
+        (C^(l-2)*(tq r c δ b (cLength x)/Real.sqrt (slabVolume n M)))+
+          Real.exp (-rate194 ν (j+l)*rb)*(C^l*layerSize x))) := by
+  have vp : 0 ≤ Real.sqrt (slabVolume n M) := Real.sqrt_nonneg _
+  have tn := tq_nonneg (r:=r) (c:=c) (δ:=δ) (l:=cLength x) bp hc hδ (coeff_nonneg _)
+  exact slice_board194 p a s j second rb x (div_nonneg tn vp) (fun e z i c' =>
+    div_le_div_of_nonneg_right (reads_q U ha hal hL h1 bp hc hδ x e (read e) 0 _ _ i c').1 vp)
+
 end
 end SlabHeat3D.EulerSum

@@ -22,3 +22,4 @@
 #print axioms SlabHeat3D.EulerSum.rowq_of_cut
 #print axioms SlabHeat3D.EulerSum.selected_q
 #print axioms SlabHeat3D.EulerSum.multi_q
+#print axioms SlabHeat3D.EulerSum.slices_q
