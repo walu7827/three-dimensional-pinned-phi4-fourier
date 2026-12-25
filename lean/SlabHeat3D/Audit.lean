@@ -55,3 +55,6 @@
 #print axioms SlabHeat3D.EulerSum.cost194_le
 #print axioms SlabHeat3D.EulerSum.erate_mono
 #print axioms SlabHeat3D.EulerSum.diagQ_le
+#print axioms SlabHeat3D.EulerSum.testCost_le
+#print axioms SlabHeat3D.EulerSum.Gq_le_exp
+#print axioms SlabHeat3D.EulerSum.coarse_Gq

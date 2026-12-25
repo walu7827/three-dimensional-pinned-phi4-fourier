@@ -792,6 +792,7 @@ import SlabHeat3D.M4QPair
 import SlabHeat3D.M4AsympDeg
 import SlabHeat3D.M4BudgetExp
 import SlabHeat3D.M4DiagQBound
+import SlabHeat3D.M4GqCoarse
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
