@@ -908,6 +908,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **测试截断 $\chi=\chi_0(r/B)$**（[M4TestChi](SlabHeat3D/M4TestChi.lean)）：$\chi_0$ 取 Mathlib 光滑鼓包，中心 $1/4$，半径 $1/8$、$1/4$。$0\le\chi_0\le1$；$\chi_0$ 在 $[1/8,3/8]$ 上为 $1$，在 $(0,1/2)$ 外为 $0$；$C^1$ 且导数有界，Lipschitz；$\int_0^1\chi_0\ge1/4$。`testChi`：$\chi(0)=0$；$r\ge B/2$ 时 $\chi=0$；$|\chi|\le1$；$|\chi'|\le D/B$；$\int_0^B\chi\ge B/4$（纸面"除以 $B_*\int_0^1\chi_0$"）。
 - **跨层求和的 $e^{-ck}$ 小量**（[M4ExpSmallSum](SlabHeat3D/M4ExpSmallSum.lean)）：`ExpSmall.mul_lin`：$k$ 的线性因子乘 `ExpSmall` 量仍为 `ExpSmall`，代价是速率减半。`expSmall_sum_range`：$m_k\le C(1+k)$ 时，若对层的每种选取都是 `ExpSmall`，则 $\sum_{i\le m_k}$ 也是（最大项在某层取到）。用于把 $\eta_*$ 的各层误差合并。
 - **最后插入的核率改用固定窗**（修订 [M4LastInsSlab](SlabHeat3D/M4LastInsSlab.lean)、[M4TestEnergy3](SlabHeat3D/M4TestEnergy3.lean)）：$\gamma=6j\int_0^{U_*}g$ 中的混合代价改取固定窗常数 $C_1$（新增假设 $U_*\le T_{st,1}$）。长窗常数 $C$ 会随 $k$ 增长，这样 $e^{\gamma B}$ 就不是 $k$ 的多项式指数，`expSmall_lastInsB` 要求的 $\gamma\le C_\gamma j$ 不成立。核只用到 $s\le U_*\le n$，与纸面一致。
+- **最后插入下降项的核常数取 $1/\nu$**（修订 [M4LastInsSlab](SlabHeat3D/M4LastInsSlab.lean)、[M4TestEnergy3](SlabHeat3D/M4TestEnergy3.lean)）：`descTestB` 的 $a_0$ 由 $\lVert U^{-1}\rVert$ 改为 $1/\nu$。依据是 `hinv_norm` 和 `kerG_mono_a`（`kerG` 对 $a$ 单调），由此 `negl_descTest` 可以用固定的 $a_0$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

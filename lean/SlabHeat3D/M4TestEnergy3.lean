@@ -158,7 +158,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
     (hη4 : ∀ i ≤ m,lastInsB b0 2 (lastSrcC n b0 ‖G‖ (wS 1 (κR*1*κR) μs 1) (srcK ν C1 G) (srcK ν C G) Lχ Xχ B N1)
         (6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C1) ‖(U)⁻¹‖ 1 s))
         (∑ i' ∈ range i,∑ l ∈ range (P+1),descTestB ν n i' l ε b0 B C p Xχ Xχ' S0b
-          ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖
+          ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) (1/ν)
           ‖(U)⁻¹‖ 0 Kr0 sc)
         (((2*i+4:ℕ):ℝ)*Bd') (testRho ν (2*i+4) n ε (∑ ν',|a ν'|) H Qi κi τi Bd' Tw F 0 (cperB ν n (2*i+4) ε Ac F)+
           ((2*i+4:ℕ):ℝ)*Tw^(-2:ℝ)*F) B i P ≤ η0) :
@@ -178,6 +178,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
   have hXχ : 0 ≤ Xχ := (abs_nonneg _).trans (hX 0 ⟨le_rfl,hB⟩)
   have hXχ' : 0 ≤ Xχ' := (abs_nonneg _).trans (hX' 0 ⟨le_rfl,hB⟩)
   have hS00 : 0 ≤ ‖S0‖ := norm_nonneg _
+  have hUi : ‖(U)⁻¹‖ ≤ 1/ν := hinv_norm hν hε hs
   have hrS : 0 ≤ rootShiftC ν ε := by unfold rootShiftC; positivity
   have hnB : (n:ℝ)*B ≤ Tst := by
     have : (0:ℝ) ≤ ((m:ℝ)+2*P+2)*(n*B+2*H) := by positivity
@@ -334,15 +335,16 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
           unfold kerG; exact mul_nonneg (mul_nonneg hLk1 (mul_nonneg this (by positivity))) (by positivity)
       positivity
     have hdn : ∀ i' ∈ range i,∀ l ∈ range (P+1),0 ≤ descTestB ν n i' l ε b0 B C p Xχ Xχ' ‖S0‖
-        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖
+        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) (1/ν)
         ‖(U)⁻¹‖ 0 Kr0 sc := by
       intro i' hi' l hl
       have hd := desc_test_pt hν hε hs hn dd b0 H sc a τ z hχd hχ' hχ0 G hG i P (σ:=1) (mc:=mixedCost44 ν C)
-        (a0:=‖(U)⁻¹‖) (Ss:=1) (Sl:=1) (κS:=1) (δ:=0) (Lk:=2*((κR*1*κR)*(2*(1+1/μs))^3)) hb0 hH hτH hsc hc hB hp
+        (a0:=1/ν) (Ss:=1) (Sl:=1) (κS:=1) (δ:=0) (Lk:=2*((κR*1*κR)*(2*(1+1/μs))^3)) hb0 hH hτH hsc hc hB hp
         (fun i'' hi'' => hP i'' (hi''.trans hi)) hX hX' hTi decay hUB hRd hCl hμ hκ hloc zero_le_one
         mat_norm_one_le mat_norm_one_le hμs hκR zero_le_one hΨ hΦ (cloc_one μs) hLk1 hmcC
-        (fun t ht => ker_decay_S hν hε hs hc decay zero_le_one mat_norm_one_le (by positivity) hμs
-          (fun i0 q0 l0 => phys_loc U hμs.le hΨ (cloc_one μs) hΦ hκR zero_le_one hκR i0 q0 l0) ht.1 (ht.2.trans hnB))
+        (fun t ht => (ker_decay_S hν hε hs hc decay zero_le_one mat_norm_one_le (by positivity) hμs
+          (fun i0 q0 l0 => phys_loc U hμs.le hΨ (cloc_one μs) hΦ hκR zero_le_one hκR i0 q0 l0) ht.1 (ht.2.trans hnB)).trans
+          (kerG_mono_a hLk1 hmcC (norm_nonneg ((U)⁻¹)) hUi t))
         (by simp) hKr0 (fun i'' hi'' => hKr i'' (hi''.trans hi)) i' (mem_range.1 hi') l
         (Nat.lt_succ_iff.1 (mem_range.1 hl)) 0 ⟨le_rfl,hB⟩
       exact (norm_nonneg _).trans hd
@@ -350,7 +352,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
       hdn i' hi' l hl) ?_
     exact sum_le_sum fun i' _ => sum_le_sum fun l _ => descTestB_mono_S0 ν n i' l (Xχ:=Xχ) (Xχ':=Xχ')
       (Gn:=‖G‖) (Sa:=∑ ν',|a ν'|) (σ:=1) (Cs:=κR*1*κR) (μs:=μs) (R:=Rd) (Cl:=Cl) (κ:=κ) (μ:=μ)
-      (Lk:=2*((κR*1*κR)*(2*(1+1/μs))^3)) (mc:=mixedCost44 ν C) (a0:=‖(U)⁻¹‖) (ai:=‖(U)⁻¹‖) (δ:=0) (Kr0:=Kr0) sc
+      (Lk:=2*((κR*1*κR)*(2*(1+1/μs))^3)) (mc:=mixedCost44 ν C) (a0:=1/ν) (ai:=‖(U)⁻¹‖) (δ:=0) (Kr0:=Kr0) sc
       hε hb00 hB hc hp hXχ hXχ' (norm_nonneg _) zero_le_one hLk1 hmcC hKr0 hC10 hμs hS00 hS0b
   exact test_energy2 hν hε hs hn dd H sc a τ z hχd hχ' hχ0 G hG m P hb0 hH hτH hsc hc1 hN1 hc hp hP hX hX' hχX hχR
     hL hLip hTst decay hTst1 decay1 hUB hRd hCl hμ hκ hloc hμs hκR hκS hKW hLk hKr0 hKr hT1 hT10 hTB hTR hξp hξ1

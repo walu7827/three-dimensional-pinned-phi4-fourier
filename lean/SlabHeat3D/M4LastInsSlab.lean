@@ -1,3 +1,4 @@
+import SlabHeat3D.M4RetEps
 import SlabHeat3D.M4TestLastIns
 import SlabHeat3D.M4DescTest
 import SlabHeat3D.M4SrcEta2
@@ -49,6 +50,13 @@ variable {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
 local notation "U" => hartreeEnergyRoot n M hν zero_le_one hε hs
 local notation "D" => energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs)
 
+theorem kerG_mono_a {L mc a a' σ : ℝ} (hL : 0 ≤ L) (hmc : 0 ≤ mc) (ha : 0 ≤ a) (h : a ≤ a') (t : ℝ) :
+    kerG L mc a σ t ≤ kerG L mc a' σ t := by
+  unfold kerG
+  have : a^4 ≤ a'^4 := pow_le_pow_left₀ ha h 4
+  have : 0 ≤ L*(mc*(1+|t|)^(-((14:ℝ)/13))) := by positivity
+  gcongr
+
 include hν hε hs in
 set_option maxHeartbeats 4000000 in
 /-- **The last insertion of the test on one slab.** -/
@@ -80,7 +88,7 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
         (lastSrcC n b0 ‖G‖ (wS 1 (κR*1*κR) μs 1) (srcK ν C1 G) (srcK ν C G) Lχ Xχ B N1)
         (6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C1) ‖(U)⁻¹‖ 1 s))
         (∑ i' ∈ range i,∑ l ∈ range (P+1),descTestB ν n i' l ε b0 B C pg Xχ Xχ' ‖(((n:ℝ)*ε) • riseL U⁻¹ 1) G‖
-          ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖
+          ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) (1/ν)
           ‖(U)⁻¹‖ 0 Kr0 sc)
         p q B i P := by
   set S0 := (((n:ℝ)*ε) • riseL U⁻¹ 1) G with hS0d
@@ -91,6 +99,7 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
   have hXχ : 0 ≤ Xχ := (abs_nonneg _).trans (hX 0 ⟨le_rfl,hB⟩)
   set Lk := 2*((κR*1*κR)*(2*(1+1/μs))^3) with hLkd
   set mc := mixedCost44 ν C with hmcd
+  have hUi : ‖(U)⁻¹‖ ≤ 1/ν := hinv_norm hν hε hs
   have hmc : 0 ≤ mc := (mixed_cost_pos hc).le
   have hLk : 0 ≤ Lk := by simp only [Lk]; positivity
   have hnB : (n:ℝ)*B ≤ Tst := by
@@ -131,10 +140,10 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
     simp only [γ]; gcongr
   -- the plain descent
   set Ed := ∑ i' ∈ range i,∑ l ∈ range (P+1),descTestB ν n i' l ε b0 B C pg Xχ Xχ' ‖S0‖
-    ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc ‖(U)⁻¹‖ ‖(U)⁻¹‖ 0 Kr0 sc with hEdd
-  have hdesc := desc_test_pt hν hε hs hn dd b0 H sc a τ z hχd hχ' hχ0 G hG i P (σ:=1) (mc:=mc) (a0:=‖(U)⁻¹‖)
+    ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc (1/ν) ‖(U)⁻¹‖ 0 Kr0 sc with hEdd
+  have hdesc := desc_test_pt hν hε hs hn dd b0 H sc a τ z hχd hχ' hχ0 G hG i P (σ:=1) (mc:=mc) (a0:=1/ν)
     (Ss:=1) (Sl:=1) (κS:=1) (δ:=0) (Lk:=Lk) hb0 hH hτH hsc hc hB hpg hPg hX hX' hTst decay hUB hRd hCl hμ hκ hloc
-    zero_le_one mat_norm_one_le mat_norm_one_le hμs hκR zero_le_one hΨ hΦ (cloc_one μs) hLk hmc hker
+    zero_le_one mat_norm_one_le mat_norm_one_le hμs hκR zero_le_one hΨ hΦ (cloc_one μs) hLk hmc (fun t ht => (hker t ht).trans (kerG_mono_a hLk hmc (norm_nonneg ((U)⁻¹)) hUi t))
     (by simp) hKr0 hKr
   have hdterm : ∀ i' < i,∀ l ≤ P,∀ r ∈ Icc 0 B,
       ‖((n:ℝ)*ε) • descL U⁻¹ (2*i'+3) (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 (i'+1) l r)+
@@ -144,15 +153,15 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
     rw [prodOp_ones] at h
     refine h.trans ?_
     have hnn : ∀ i0 ∈ range i,∀ l0 ∈ range (P+1),0 ≤ descTestB ν n i0 l0 ε b0 B C pg Xχ Xχ' ‖S0‖
-        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc ‖(U)⁻¹‖ ‖(U)⁻¹‖ 0 Kr0 sc := fun i0 hi0 l0 hl0 =>
+        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc (1/ν) ‖(U)⁻¹‖ 0 Kr0 sc := fun i0 hi0 l0 hl0 =>
       (norm_nonneg _).trans (by
         have := hdesc i0 (mem_range.1 hi0) l0 (Nat.lt_succ_iff.1 (mem_range.1 hl0)) 0 ⟨le_rfl,hB⟩
         rw [prodOp_ones] at this; exact this)
     have h1 := single_le_sum (f:=fun l0 => descTestB ν n i' l0 ε b0 B C pg Xχ Xχ' ‖S0‖
-        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc ‖(U)⁻¹‖ ‖(U)⁻¹‖ 0 Kr0 sc)
+        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc (1/ν) ‖(U)⁻¹‖ 0 Kr0 sc)
       (fun l0 hl0 => hnn i' (mem_range.2 hi') l0 hl0) (mem_range.2 (Nat.lt_succ_of_le hl))
     have h2 := single_le_sum (f:=fun i0 => ∑ l0 ∈ range (P+1),descTestB ν n i0 l0 ε b0 B C pg Xχ Xχ' ‖S0‖
-        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc ‖(U)⁻¹‖ ‖(U)⁻¹‖ 0 Kr0 sc)
+        ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ Lk mc (1/ν) ‖(U)⁻¹‖ 0 Kr0 sc)
       (fun i0 hi0 => sum_nonneg fun l0 hl0 => hnn i0 hi0 l0 hl0) (mem_range.2 hi')
     exact h1.trans h2
   -- the source work
@@ -177,7 +186,7 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
       rw [prodOp_ones]; simp [scRec,slabSum]
     rw [e]
     refine h.trans ?_
-    simp only [range_zero,sum_empty,mul_zero,add_zero]
+    simp only [Finset.range_zero,sum_empty,mul_zero,add_zero]
     have hR1 := src_rem_le (n:=n) (b0:=b0) (G:=‖G‖) (w:=w) (K:=K1) (L:=Lχ) (Cχ:=Xχ) (B:=B) (Sg:=0) (r:=r)
       (χr:=χ r) hb00 (norm_nonneg _) hw0 hK10 hL le_rfl hr.1 hr.2 hχr
     have hd := (EulerSum.delay193_pos hN1).le
