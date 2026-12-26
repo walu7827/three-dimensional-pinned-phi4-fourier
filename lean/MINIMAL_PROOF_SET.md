@@ -778,6 +778,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 来源：growing.tex le:gr-sum。粗界 $Y'\le C(1+(m+1)Y)$ 用的是无权返回生成元 $G=\int_0^{T'}6\sum_h(K\Phi^T)_h$ 的下降恒等式。
   - $G$ 的范数 $\le6j\int\|K\Phi^T\|$，关于次数 $j$ 线性，没有权的幂。若 $\|K(s)\Phi(s)^T\|\le g(s)$，即得 `retG_one_int`。这就是 `slab_coarse_Y` 的输入 $\gamma\le C_\gamma j$。
   - 带权版本的 $\gamma$ 是 $j\sigma^{j}$ 级，会使 $e^{b'B_*}$ 超出 PolyExp 量级。所以 `slab_coarse_Y` 必须取无权的 $G$，此时 $E$ 是 $S=1$ 的下降误差（`desc_slab_S` 取 $S=1$）。
+- **区间步接入能量迭代**（`M4IntervalIter.lean`，已机器验证）：`integral_split_le`、`interval_iter`。
+  - `interval_energy` 在长度 $\le T_0$ 的区间 $[r_a,r_1]$ 上给出 $E(r_1)\le(1-\xi)^4E(r_a)+\int_{r_a}^{r_1}(C_{\rm src}\chi^2+K)+\eta_1$，其中 $K=(2(m+1)+1)\eta_0$。
+  - 因为 $r_1-r_a\le T_0$，这正是 `energy_iterate` 的单步，取 $\eta=KT_0+\eta_1$（`interval_iter`）。
+  - 结论有两条：上确界界 $E\le(C_{\rm src}XT_0+\eta)/(1-q)$；源项关闭后衰减为 $q^M(\dots)+\eta/(1-q)$。
+  - 求和张量的能量 $E(r)=\sum_i(1+\xi)^{2i+4}\|w_iZ_i(r)\|^2$ 在 $r=0$ 为零（`recZ_zero`），且连续（`slabSum_cont`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
