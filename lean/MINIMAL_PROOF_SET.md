@@ -1146,6 +1146,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **M4 下降截断从 `U_*` 移到 `T_*`（`desc_cut_change`，M4DescCut.lean）。** le:gr-identities 把下降核补到 `U_*`，而 `grade_full` 的插入乘子与回返项截在 `T_*<U_*`。本引理：截断 `T` 处的下降误差 ≤ 截断 `T_d` 处的误差 + `|b_0|·6j(∫_T^{T_d}‖K‖)‖Z_i‖`（`cSum_ret_le`）。与 `ret_tail_le` 同一估计，改为范数形式。配合 `kernel_tail`（`≤C_k(1+T_*)^{-1/6}`，`T_*=e^{k\log(2+k)}`）沿序列为指数小。
 - **M4 回返积分作为算子的界（`ret_seg_le`，M4DescCut.lean）。** `‖(∫_T^{T_d}6(KU^*)_{[j]})W‖≤6j(∫_T^{T_d}‖K‖)‖W‖`。取 `T=0,T_d=T_*` 并用 `kernel_tail` 得 `grade_trial` 第 5 项所需的 `K_T=6jC_k`（与 `k` 无关的常数乘 `j`）。
 - **M4 试探窗口与求和层沿序列的粗尺寸（`slab_coarse_seq`、`slabSum_coarse_seq`，M4SlabCoarseSeq.lean）。** growing.tex le:gr-coarse：每个窗口 `Z_{i,l}` 满足 `‖Z‖+\sqrt n‖𝖢Z‖≤F_{i,l}`（`rec_slab_F0_le`），且在 `i≤m`、`l≤P_*` 上一致为粗因子（`recF_test`）。沿测试序列、对每个归一对称源一致成立；求和层的界为 `(P_*+1)·Y_k`，仍为粗因子。这是读回第 2 项中局部化、末插入等误差所需的尺寸输入。
+- **M4 求和层读数沿序列可忽略（`zread_seq`，M4ZReadSeq.lean）。** 对角二阶项（`diag_qB` 的 `read` 假设）与 Gram 项（`allPairs_read`）所需：沿测试序列、对每个归一对称源、`i≤m`、`r∈[0,B_*]` 及全部标记布局，`cLength(read193 … symOf(Z_i(r)))≤β_k`，`β` 可忽略。每个窗口用 `rec_read193_size'`，读窗 `T=\min(r,U_*/n)`：`r≥U_*/n` 时两腿读数由 `rec_twoRd_face` 给出（读时 `≥U_*`）；`r<U_*/n` 时从 `Z(0)=0` 读（`twoRd_zero`），`brk` 项消失。窗口和用 `coeff_sum`；可忽略性仿 `negl_descTest`（`twoA_le`、`pow3_exp_le2`、`U_*/\sqrt n`）。`recSrc_le'`、`rec_read193_size'` 把插入算子界只要求在本级次数 `2i+4`（测试序列只在这些次数给出 `gr_P_cost`），证明不变。无新增假设。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
