@@ -535,3 +535,8 @@
 #print axioms SlabHeat3D.test_scale_facts
 #print axioms SlabHeat3D.negl_desc_test
 #print axioms SlabHeat3D.negl_desc_sums
+#print axioms SlabHeat3D.test_eta_small
+#print axioms SlabHeat3D.srcK_one
+#print axioms SlabHeat3D.srcK1_nonneg
+#print axioms SlabHeat3D.max_zero_abs_le
+#print axioms SlabHeat3D.coarse_srcK1

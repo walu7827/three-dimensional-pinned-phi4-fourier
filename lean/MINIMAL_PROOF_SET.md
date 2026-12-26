@@ -917,6 +917,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **试探尺度事实（M4EnergyScales）**：`test_scale_facts` 汇总沿序列的尺度事实：`testCL`$=e^{c(1+T_L/n)}\ge1$ 且粗，`testp` 粗，$B_*$ 粗，两个种子 `x00` 粗，$S_0/\sqrt n$ 有界；升层界 `testKr0`$\le e^{C(1+k^9u_*^2)}$，$n\varepsilon^2pB_*\le e^{C(1+k^2u_*)}$；且最终 $H\le n/2$。`recF_test` 与误差的 Negl 证明共用这些事实。
 - **试探的下降界沿序列可忽略（M4EnergyDesc）**：`negl_desc_test`：在试探尺度（`test_scale_facts`）上实例化 `negl_descTest`，对一般的 $\sigma,C_s,L_k$、粗的 $mc$、$a_i\le1/\nu$、$\delta\le K_\delta/n$ 成立，因而同时覆盖 `test_energy3` 的层界（$\sigma=2$）与末插入界（$\sigma=1,\delta=0$）。`negl_desc_sums`：配合 `descTestB_nonneg`，层 $i<m$ 上 $\sum_{l\le P}$ 与层 $i\le m$ 上 $\sum_{i'<i}\sum_{l\le P}$ 均可忽略（$\le m(P+1)\sup$）。
 - **末插入的 $T^{-2}$ 误差改为相对项（test_energy3）**：原先把 `ins_coarse` 中的 $j\,T_w^{-2}\lVert Z\rVert$ 用 $\lVert Z\rVert\le F$ 放进加性误差 $q_i$；但 $T_*^{-2}F=e^{-2ku_*}F$ 不是 $n$ 的负幂，而 $F$ 含 $\sqrt{(2m+4)!}\approx e^{ku_*}$，沿序列不小，`expSmall_lastInsB` 要求的 $q$ 可忽略不成立。按纸面（"The tail bound … is a relative estimate on the actual tensor"），此项是相对误差，现并入 $p_i=j_i(B_d'+T_w^{-2})$，$q_i$ 只剩 `testRho`（可忽略）。`last_ins_slab` 对任意 $p\ge0$ 成立，故只改 `test_energy3` 的 `hη4` 形式。
+- **`test_eta_small`（M4EnergyErr）**：试验张量能量迭代的误差 $\eta=((2(m+1)+1)\eta_0)T_0+(\text{端点})$ 沿序列 $e^{-ck}$-小，其中 $\eta_0=\sum_{i<m}(\eta_1)_++\sum_{i\le m}((R_1)_++(\text{末插入})_+)+(\text{源})_+$。各项按纸面逐层处理：
+  - $R_1$ 用 `testRem_mono_b0`（$b_0\le\ell_1$）与 `negl_testRem`；
+  - $\eta_1$ 用 `eta1B_mono` 与 `negl_eta1`，下降和由 `negl_desc_sums` 给出；
+  - 末插入用 `expSmall_lastInsB`。其中 $p_i=j_i(B_d'+T^{-2})\le j_i(B_d'+1)$，$q_i=$`testRho` 可忽略（`negl_rhoB`），$\gamma\le C j_i$（`kerG_tail_le`）；
+  - 源项：$\delta_W S_0=(\kappa_e+K_W)r_c\,\varepsilon\sim n^{-1/2}$（`negl_eps`），因为 $S_0\sim\sqrt n$ 本身不是 Coarse，所以不直接套 `negl_srcEta`；
+  - 端点项用 `negl_endErrB`，另一项 $j\kappa_e n^{-1}2^{2i+3}F^2$ 中 $2^{2i+3}\le e^{71(1+K^{11}u^3)}$ 为 Coarse；
+  - 层数为 $O(k)$，由 `expSmall_sum_range` 求和。
+
+  中间引理，所有序列以定义等式作为假设传入。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
