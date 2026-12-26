@@ -516,3 +516,5 @@
 #print axioms SlabHeat3D.newErrS_mono_Cd
 #print axioms SlabHeat3D.descTestB_mono_S0
 #print axioms SlabHeat3D.srcEtaB_mono_S0
+#print axioms SlabHeat3D.pairB_two_win
+#print axioms SlabHeat3D.src_work_S2
