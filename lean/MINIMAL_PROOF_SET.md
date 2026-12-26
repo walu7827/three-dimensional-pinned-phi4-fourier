@@ -981,6 +981,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `read_integrand_eq`：把 $D_F$ 写成 `dF_paper` 的形式后，`WeakTestFor2` 的被积式 $\langle x,Z_{\rm pol}'+\chi D_F+\mathcal KZ_{\rm pol}\rangle$ 等于 $\sum_i$`levelRd`$-$`riseRd`$-\chi b_02!\langle h_0,ED_nC\rangle$（`trial_slab`）。
   - `regroup_read_levels`：由 `level_split`，每层写成 $A_i-S_i+G_i+L_i$（同次部分、人工阻尼、插入、低一级读出的 descent）。重组为 $L_0+\sum_{i<m'}(A_i+G_i+L_{i+1})+(A_{m'}+G_{m'})-\sum_iS_i$。中间各组正是 `grade_full` 所读的分级。剩下首行 $L_0$（`first_grade`）、顶层、人工阻尼与末次升次（`top_rise`），即纸面列出的未抵消项。
   - 配套修改：`trial_read`、`trial_dF`、`trial_slab` 的 `ew`、`ew'` 只要求 $i\le m'$（原为对所有 $i$）。这是放宽假设，各证明只在 $i\le m'$ 处使用它们。
+- **读回第 2 步的逐项清单（2026-12-26，按 `read_integrand_eq` 与 `regroup_read_levels` 的分组）**。每项用 `read_grade_le` 计价，检验取纸面归一（`WeakTestFor2`），然后对 $r\in[0,B_*]$ 积分、对层求和，要求结果为 ExpSmall：
+  1. 首行 $L_0-\chi b_02!\langle h_0,ED_nC\rangle$：`first_grade`。输入为 $E_4-1$、$E_2-1$、`level0_dn` 的窗误差、`src_alloc_slab`。待接：具体参数。
+  2. 中间分级 $A_i+G_i+L_{i+1}$：`grade_full` 与 `grade_total`。输入为对角误差、$D_{mm}$ 项、$n\varepsilon^3$ 项、$e_D$（`desc_slab_S`）、$b_0\varepsilon r\lVert T_rZ\rVert$、`grade_loc_bound`、`last_ins_test`、`sel_grade`、`gram_sum_level`。待接：具体参数与渐近。
+  3. 顶层 $A_{m'}+G_{m'}$：`grade_full` 取 $Z_h=0$。返回项 $b_0\lVert T_rZ_{m'}\rVert$ 由 $\int\lVert Z_{m'}\rVert$ 的罚项界控制。
+  4. 人工阻尼 $\sum_iS_i$：纸面 pr:dir-energy 末段。$s_{k+h}\int\lVert Z_{k+h}\rVert\le\sqrt{B_*}\,s_{k+h}\sqrt{V_{k+h}}$ 由 `penalty_levels` 给出，其逐层输入为 gr-sum 的积分形式 $s_iV_i+(1-\delta_1)L_i\le(1+\delta_1)L_{i-1}+B_*\eta$（`gr_sum_level_at` 对 $r$ 积分）与 $L_i\le Cj_iV_i$；起点 $L_k\le CB_*j_ke^{-c_2j_k}$ 来自 `energy_seq` 的一致界。gr-sum 的板上输入（`gr_sum_slab` 的 hloc、hins、hrise）尚未在具体参数下给出。
+  5. 末次升次：`top_rise`，配合 `slab_gr_weak` 与 $\int\lVert Z_m\rVert$ 的罚项界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
