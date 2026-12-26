@@ -964,6 +964,7 @@ import SlabHeat3D.M4LastInsSlab
 import SlabHeat3D.M4LastInsSeq
 import SlabHeat3D.M4TestEnergy3
 import SlabHeat3D.M4TestChi
+import SlabHeat3D.M4ExpSmallSum
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale
