@@ -497,3 +497,9 @@
 #print axioms SlabHeat3D.slab_energy_iter
 #print axioms SlabHeat3D.weights_seq
 #print axioms SlabHeat3D.norm_le_at_corner
+#print axioms SlabHeat3D.rec_slab_coarse0_le
+#print axioms SlabHeat3D.rec_slab_F0_le
+#print axioms SlabHeat3D.rec_slab_Zd0_le
+#print axioms SlabHeat3D.rec_slab_Cd0_le
+#print axioms SlabHeat3D.rec_small_r_le
+#print axioms SlabHeat3D.rec_slab_C_le_at

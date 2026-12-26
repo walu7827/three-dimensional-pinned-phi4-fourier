@@ -891,6 +891,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 端点比较由 `slab_ends` 给出（$q_{1,0}=1\pm\kappa\tau/4$，$\xi=\min(\kappa\tau/4,\xi_t/4)$；Hartree 剖面 $0<v_i\le1/\nu^2$，取 $c_0=0$）。
   - 拐点 $T_1$ 处的范数界由连续性得到（`norm_le_at_corner`）。
   - $\|\mathcal S_l\|\le\|\mathcal S_s\|+|\tau||S|K_A/n\le2$。
+- **M4RecLevelM**（递推粗界只到末层）：纸面 le:gr-coarse 只用于 `i≤m`，而 `gr_P_cost` 给的 `‖𝒫_{2i+4}‖` 随 `i` 增长。`rec_slab_coarse0_le`、`rec_slab_F0_le`、`rec_slab_Zd0_le`、`rec_slab_Cd0_le`、`rec_small_r_le` 是 M4RecF0/rec_small_r 的同一估计，只要求 `i≤m` 的插入界、只对 `i≤m` 下结论；`rec_slab_C_le_at` 只用本层插入界。无新增假设。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
