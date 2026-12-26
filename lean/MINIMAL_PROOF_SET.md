@@ -916,6 +916,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **descTestB 非负（M4DescNonneg）**：`descTestB_nonneg`：参数非负（$C>0$、$\mu,\mu_s>0$、$U_*\le nB$）时 `descTestB≥0`，逐项展开（`newErrS` 的两段核积分、`oldB`、`insB`、`twoA`、`retGK`）。用途：沿序列 `lastInsA` 含 $E^2$，$E=\sum$`descTestB`，需双侧控制；上界来自 `negl_descTest`，下界由此。纯代数，无新假设。
 - **试探尺度事实（M4EnergyScales）**：`test_scale_facts` 汇总沿序列的尺度事实：`testCL`$=e^{c(1+T_L/n)}\ge1$ 且粗，`testp` 粗，$B_*$ 粗，两个种子 `x00` 粗，$S_0/\sqrt n$ 有界；升层界 `testKr0`$\le e^{C(1+k^9u_*^2)}$，$n\varepsilon^2pB_*\le e^{C(1+k^2u_*)}$；且最终 $H\le n/2$。`recF_test` 与误差的 Negl 证明共用这些事实。
 - **试探的下降界沿序列可忽略（M4EnergyDesc）**：`negl_desc_test`：在试探尺度（`test_scale_facts`）上实例化 `negl_descTest`，对一般的 $\sigma,C_s,L_k$、粗的 $mc$、$a_i\le1/\nu$、$\delta\le K_\delta/n$ 成立，因而同时覆盖 `test_energy3` 的层界（$\sigma=2$）与末插入界（$\sigma=1,\delta=0$）。`negl_desc_sums`：配合 `descTestB_nonneg`，层 $i<m$ 上 $\sum_{l\le P}$ 与层 $i\le m$ 上 $\sum_{i'<i}\sum_{l\le P}$ 均可忽略（$\le m(P+1)\sup$）。
+- **末插入的 $T^{-2}$ 误差改为相对项（test_energy3）**：原先把 `ins_coarse` 中的 $j\,T_w^{-2}\lVert Z\rVert$ 用 $\lVert Z\rVert\le F$ 放进加性误差 $q_i$；但 $T_*^{-2}F=e^{-2ku_*}F$ 不是 $n$ 的负幂，而 $F$ 含 $\sqrt{(2m+4)!}\approx e^{ku_*}$，沿序列不小，`expSmall_lastInsB` 要求的 $q$ 可忽略不成立。按纸面（"The tail bound … is a relative estimate on the actual tensor"），此项是相对误差，现并入 $p_i=j_i(B_d'+T_w^{-2})$，$q_i$ 只剩 `testRho`（可忽略）。`last_ins_slab` 对任意 $p\ge0$ 成立，故只改 `test_energy3` 的 `hη4` 形式。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

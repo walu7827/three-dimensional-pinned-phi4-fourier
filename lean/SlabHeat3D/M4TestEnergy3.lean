@@ -8,7 +8,7 @@ import SlabHeat3D.M4MonoS0
 
 `test_energy2` asks for the last insertion `hη4` as a hypothesis. Here it is supplied by
 `last_ins_slab` at each level `i\le m`, with the insertion bound `‖𝒫Z_{i',l}‖\le p_i‖Z_{i',l}‖+q_i`
-along the recursion from `ins_coarse` (`hins`, `p_i=j_iB_d`, `q_i=` `testRho` plus `j_iT^{-2}F`,
+along the recursion from `ins_coarse` (`hins`, `p_i=j_i(B_d+T^{-2})` (the `T^{-2}` error is relative), `q_i=` `testRho`,
 with `‖𝖢^{per}Z‖` from `cper_le`, `hcper`), and the sizes `‖Z_{i',l}‖+\sqrt n‖𝖢Z_{i',l}‖\le F`
 from `rec_slab_F0_le`. The source size `‖S_0‖` is replaced by any bound `S_{0b}` (the bounds are
 monotone in it: `M4MonoS0`), so that the error inputs do not depend on the test `G` beyond `‖G‖`.
@@ -160,8 +160,8 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
         (∑ i' ∈ range i,∑ l ∈ range (P+1),descTestB ν n i' l ε b0 B C p Xχ Xχ' S0b
           ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) (1/ν)
           ‖(U)⁻¹‖ 0 Kr0 sc)
-        (((2*i+4:ℕ):ℝ)*Bd') (testRho ν (2*i+4) n ε (∑ ν',|a ν'|) H Qi κi τi Bd' Tw F 0 (cperB ν n (2*i+4) ε Ac F)+
-          ((2*i+4:ℕ):ℝ)*Tw^(-2:ℝ)*F) B i P ≤ η0) :
+        (((2*i+4:ℕ):ℝ)*(Bd'+Tw^(-2:ℝ))) (testRho ν (2*i+4) n ε (∑ ν',|a ν'|) H Qi κi τi Bd' Tw F 0
+          (cperB ν n (2*i+4) ε Ac F)) B i P ≤ η0) :
     let Csrc := 2*(2*‖G‖*(abs b0*(wS 2 (κR*κS*κR) μs 1*srcK ν C1 G)*13))
     let E := fun r => ∑ i ∈ range (m+1),(1+ξ)^(2*i+4)*
       ‖(facW i • slabSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i r)‖^2
@@ -254,8 +254,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
       split_ifs
       · exact hW'.2.2.2.1
       · exact hW'.2.2.2.2.1
-    set qi := testRho ν (2*i+4) n ε (∑ ν',|a ν'|) H Qi κi τi Bd' Tw F 0 (cperB ν n (2*i+4) ε Ac F)+
-      ((2*i+4:ℕ):ℝ)*Tw^(-2:ℝ)*F with hqid
+    set qi := testRho ν (2*i+4) n ε (∑ ν',|a ν'|) H Qi κi τi Bd' Tw F 0 (cperB ν n (2*i+4) ε Ac F) with hqid
     have hsa : 0 ≤ ∑ ν',|a ν'| := sum_nonneg fun _ _ => abs_nonneg _
     have hTw2 : 0 ≤ Tw^(-2:ℝ) := Real.rpow_nonneg hTw _
     have hδn : (0:ℝ) < (n:ℝ)^(-(1/8:ℝ)) := Real.rpow_pos_of_pos hnr _
@@ -268,7 +267,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
       simp only [qi,testRho]; positivity
     have hPq : ∀ r ∈ Icc 0 B,∀ i' ≤ i,∀ l ≤ P,
         ‖grP U H a τ z (2*i'+4) (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i' l r)‖ ≤
-          ((2*i+4:ℕ):ℝ)*Bd'*‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i' l r‖+qi := by
+          ((2*i+4:ℕ):ℝ)*(Bd'+Tw^(-2:ℝ))*‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i' l r‖+qi := by
       intro r' hr' i' hi' l hl
       set Z := recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i' l r'
       have hZ := hZF r' hr' i' (hi'.trans hi) l hl
@@ -302,8 +301,9 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
         unfold testRho; rw [mul_zero,add_zero]
       have t1 : ((2*i'+4:ℕ):ℝ)*Bd'*‖Z‖ ≤ ((2*i+4:ℕ):ℝ)*Bd'*‖Z‖ :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hj hBd') (norm_nonneg _)
-      have t2 : ((2*i'+4:ℕ):ℝ)*Tw^(-2:ℝ)*‖Z‖ ≤ ((2*i+4:ℕ):ℝ)*Tw^(-2:ℝ)*F :=
-        mul_le_mul (mul_le_mul_of_nonneg_right hj hTw2) hZn (norm_nonneg _) (by positivity)
+      have t2 : ((2*i'+4:ℕ):ℝ)*Tw^(-2:ℝ)*‖Z‖ ≤ ((2*i+4:ℕ):ℝ)*Tw^(-2:ℝ)*‖Z‖ :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hj hTw2) (norm_nonneg _)
+      have t3 : ((2*i+4:ℕ):ℝ)*(Bd'+Tw^(-2:ℝ))*‖Z‖=((2*i+4:ℕ):ℝ)*Bd'*‖Z‖+((2*i+4:ℕ):ℝ)*Tw^(-2:ℝ)*‖Z‖ := by ring
       simp only [qi]
       rw [eq]
       have := hI
@@ -321,8 +321,8 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
       have : (0:ℝ) ≤ n*B+2*H := by positivity
       nlinarith
     have hL := last_ins_slab hν hε hs hn dd b0 H sc a τ z hχd hχ' hχ0 G hG i P (Tst1:=Tst1) (pg:=p)
-      (p:=((2*i+4:ℕ):ℝ)*Bd') (q:=qi) (Tst:=Tst) (Rd:=Rd) (Kr0:=Kr0) (σ:=2)
-      hb0 hH hτH hsc hc1 hN1 hc hB hp (by positivity) hq0 (fun i' hi' => hP i' (hi'.trans hi)) hX hX' hL
+      (p:=((2*i+4:ℕ):ℝ)*(Bd'+Tw^(-2:ℝ))) (q:=qi) (Tst:=Tst) (Rd:=Rd) (Kr0:=Kr0) (σ:=2)
+      hb0 hH hτH hsc hc1 hN1 hc hB hp (mul_nonneg (Nat.cast_nonneg _) (add_nonneg hBd' hTw2)) hq0 (fun i' hi' => hP i' (hi'.trans hi)) hX hX' hL
       hLip hTi decay hTst1 decay1 hUB hU1 hRd hCl hμ hκ hloc hμs hκR hΨ hΦ hKr0 (fun i' hi' => hKr i' (hi'.trans hi))
       hσ2 hPq r hrB _ hWn
     refine hL.trans (le_trans ?_ (hη4 i hi))
@@ -348,7 +348,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
         (by simp) hKr0 (fun i'' hi'' => hKr i'' (hi''.trans hi)) i' (mem_range.1 hi') l
         (Nat.lt_succ_iff.1 (mem_range.1 hl)) 0 ⟨le_rfl,hB⟩
       exact (norm_nonneg _).trans hd
-    refine lastInsB_mono_E hb00 hσ2 hγ0 (by positivity) hq0 hB (sum_nonneg fun i' hi' => sum_nonneg fun l hl =>
+    refine lastInsB_mono_E hb00 hσ2 hγ0 (mul_nonneg (Nat.cast_nonneg _) (add_nonneg hBd' hTw2)) hq0 hB (sum_nonneg fun i' hi' => sum_nonneg fun l hl =>
       hdn i' hi' l hl) ?_
     exact sum_le_sum fun i' _ => sum_le_sum fun l _ => descTestB_mono_S0 ν n i' l (Xχ:=Xχ) (Xχ':=Xχ')
       (Gn:=‖G‖) (Sa:=∑ ν',|a ν'|) (σ:=1) (Cs:=κR*1*κR) (μs:=μs) (R:=Rd) (Cl:=Cl) (κ:=κ) (μ:=μ)
