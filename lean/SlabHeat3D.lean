@@ -968,6 +968,7 @@ import SlabHeat3D.M4ExpSmallSum
 import SlabHeat3D.M4TstarFun
 import SlabHeat3D.M4TestScales
 import SlabHeat3D.M4EnergyScales
+import SlabHeat3D.M4DescNonneg
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

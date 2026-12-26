@@ -531,3 +531,4 @@
 #print axioms SlabHeat3D.window_poly
 #print axioms SlabHeat3D.mTest_lin
 #print axioms SlabHeat3D.recF_test
+#print axioms SlabHeat3D.descTestB_nonneg

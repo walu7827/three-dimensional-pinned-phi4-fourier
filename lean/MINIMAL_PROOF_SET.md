@@ -913,6 +913,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **权重的读出时间取 $T\ge1$**（修订 [M4WeightsSeq](SlabHeat3D/M4WeightsSeq.lean)）：$T$ 本来就是在 $T\to\infty$ 上最终成立的性质中取的，现在额外要求 $T\ge1$，`negl_testRem` 需要这一点。
 - **测试的尺度**（[M4TestScales](SlabHeat3D/M4TestScales.lean)）：$m\le34(1+k)$（`mTest_lin`）；$\log(2+T_*)\le2+ku$；长窗 $(m+2P_*+3)(k+2)\le225(1+k^9u^2)$（`window_poly`）；$(1+k)(2+ku)\le6(1+k^2u)$。由此长窗衰减常数 $e^{c(1+T/n)}$ 和插入界 $e^{C(j+1)\log(2+T_*)}$ 分别化为 $e^{C(1+k^9u^2)}$ 与 $e^{C(1+k^2u)}$。
 - **试探的尺度（M4EnergyScales）**：窗 $B_*=\max(1,k)$（`testB`，$B_*\le k+1$）；插入界指数 `pk_exponent`：$(2m+5)\log(2+T_*)\le438(1+k^2u_*)$；衰减窗 `window_div`：$H\le n/2$ 时 $T_L/n\le225(1+k^9u_*^2)$；`recF_test`：用试探的全部参数（$C=e^{c(1+T_L/n)}$、$p=e^{C_g(2m+5)\log(2+T_*)}$、$\chi=\chi_0(r/B_*)$、$S_0=\lvert n\varepsilon\rvert\,\mathrm{raiseCost}$、$H=T_*^{C_0}$ 粗）实例化 `recF_unif`，给出递推全部生成元的一个粗尺寸 $Y$。纯渐近整理，无新假设。
+- **descTestB 非负（M4DescNonneg）**：`descTestB_nonneg`：参数非负（$C>0$、$\mu,\mu_s>0$、$U_*\le nB$）时 `descTestB≥0`，逐项展开（`newErrS` 的两段核积分、`oldB`、`insB`、`twoA`、`retGK`）。用途：沿序列 `lastInsA` 含 $E^2$，$E=\sum$`descTestB`，需双侧控制；上界来自 `negl_descTest`，下界由此。纯代数，无新假设。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
