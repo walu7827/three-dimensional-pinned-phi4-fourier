@@ -987,6 +987,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   3. 顶层 $A_{m'}+G_{m'}$：`grade_full` 取 $Z_h=0$。返回项 $b_0\lVert T_rZ_{m'}\rVert$ 由 $\int\lVert Z_{m'}\rVert$ 的罚项界控制。
   4. 人工阻尼 $\sum_iS_i$：纸面 pr:dir-energy 末段。$s_{k+h}\int\lVert Z_{k+h}\rVert\le\sqrt{B_*}\,s_{k+h}\sqrt{V_{k+h}}$ 由 `penalty_levels` 给出，其逐层输入为 gr-sum 的积分形式 $s_iV_i+(1-\delta_1)L_i\le(1+\delta_1)L_{i-1}+B_*\eta$（`gr_sum_level_at` 对 $r$ 积分）与 $L_i\le Cj_iV_i$；起点 $L_k\le CB_*j_ke^{-c_2j_k}$ 来自 `energy_seq` 的一致界。gr-sum 的板上输入（`gr_sum_slab` 的 hloc、hins、hrise）尚未在具体参数下给出。
   5. 末次升次：`top_rise`，配合 `slab_gr_weak` 与 $\int\lVert Z_m\rVert$ 的罚项界。
+- **人工阻尼的读回（M4DampRead）**：纸面 pr:dir-energy 末段 "passing to $s_{k+h}\int\|Z_{k+h}\|$ costs a further $C\sqrt{B_*s_{k+h}}$"。
+  - `integral_sq_le`、`integral_le_sqrt`：时间上的 Cauchy–Schwarz，$\int_0^Bg\le\sqrt{B\int_0^Bg^2}$。
+  - `damp_levels`：在 gr-sum 两式（积分形式）之下，$s_h\int_0^Bg_h$ 的界与 `penalty_levels` 相同，其中 $v_h=\int g_h^2$。
+
+  读回第 2 步清单第 4 项由此只剩：gr-sum 逐层不等式在板上的具体输入，以及起点 $L_k$ 的界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
