@@ -1053,6 +1053,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 源项化为 `srcRemB`（`src_rem_le`）。
   - 插入界 `hPq` 由 `ins_coarse` 推出，取 $p_i=j_i(B_d+T^{-2})$，$q_i=$`testRho`，做法同 `test_energy3`。
   - `gr_slab_test` 的结论同时导出其常数 $A_c$ 的 cper 界，使 $q_i$ 与局部化误差共用同一个 $A_c$。
+- **沿序列的 gr-sum 逐层式（M4GrSumSeq，`grsum_seq`）**：纸面 pr:dir-energy 对 $i>k$ 用 le:gr-sum 的逐层式 $s_iV_i+(1-\delta_1)L_i\le(1+\delta_1)L_{i-1}+B_*\eta_*$。
+  - 设定：沿测试序列，尺度同 `energy_seq`（$B=$`testB`、$s=$`scTest`、$m=$`mTest`、$P=$`Pstar`、$\chi=$`testChi`、$H=T_*^{C_0}$）。
+  - 截断：$T=T_*$，下降在 $U_*$ 处截断，核尾取 $C_k(1+T_*)^{-1/6}$（`kernel_tail`），行截断与立方截断按 M4CutChoice。
+  - 结论（对每个 $\lVert G\rVert=1$ 的对称 $G$ 和 $1\le i\le m$，最终成立）：$0\le\delta<1$，逐层式成立，加性误差为 $e=3B_*\eta_0$，满足 $e\ge0$。
+  - $e$ 属于 `K8Small`（`gr_eta_small` 乘以 $3B_*\le e^{8(k^8+1)}$）。这就是 `damp_total` 的输入 `hrec`，所需的 $e$ 压过阻尼链的 $e^{Ck^8}$。
+  - 未作额外假设：序列条件与 `energy_seq` 相同。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
