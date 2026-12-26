@@ -655,3 +655,4 @@
 #print axioms SlabHeat3D.toprise_seq
 #print axioms SlabHeat3D.damp_at
 #print axioms SlabHeat3D.damp_item_seq
+#print axioms SlabHeat3D.WeakAt.mono

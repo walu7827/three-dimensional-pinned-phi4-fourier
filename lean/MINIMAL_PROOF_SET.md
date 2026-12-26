@@ -1110,6 +1110,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `damp_at`：把 `damp_read_le` 对各层 $i\le m'$ 求和，再在板上积分，得 $\int_0^B\sum_i|S_i|\le3I_0\lVert x\rVert_-$。前提是 $\int_0^B\sum_ie^{c(i+2)}|s_i|\lVert\sqrt{j!}Z_i\rVert\le I_0$ 且 $\varepsilon\rho_{i+1}\le1/2$；常数用了 $\sqrt2(1+\varepsilon\rho)\le3$。
   - `damp_item_seq`：取 $I_0=e_D(k)$（来自 `damp_seq`，$G$ 取规范化的二次型），沿测试序列对 $c<c_2$ 得 $e_4=3e_D$ 为 ExpSmall。
   - 读回清单第 4 项至此完成，形式与残差界 hR 所需一致。
+- **`WeakAt` 对常数单调（M4WeakMono）**：`WeakAt.mono`：若 $0\le\delta\le\delta'$，$0\le C_0\le C_0'$，则 `WeakAt … δ C_0` 推出 `WeakAt … δ' C_0'`。最终组装得到 $\delta=(a+e)/(B_*s+e)$、$C_0=(B_*s+e)/\iota$，纸面 (weak) 要求 $\delta\le e^{-ck}$ 且 $C$ 与 $k$ 无关，由此过渡。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
