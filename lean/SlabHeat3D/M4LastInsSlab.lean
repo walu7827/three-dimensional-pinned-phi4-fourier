@@ -64,7 +64,7 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
     (hTst : ((i:ℝ)+2*P+3)*(n*B+2*H) ≤ Tst)
     (decay : ∀ u ∈ Icc (0:ℝ) Tst,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
     (hTst1 : N1 ≤ Tst1) (decay1 : ∀ u ∈ Icc (0:ℝ) Tst1,positionMaximum U U⁻¹ u≤C1*(1+u)^(-((7:ℝ)/6)))
-    (hUB : Ustar n ≤ n*B) (hRd : 0<Rd) (hCl : 0 ≤ Cl) (hμ : 0<μ) (hκ : 0 ≤ κ)
+    (hUB : Ustar n ≤ n*B) (hU1 : Ustar n ≤ Tst1) (hRd : 0<Rd) (hCl : 0 ≤ Cl) (hμ : 0<μ) (hκ : 0 ≤ κ)
     (hloc : ∀ t,0 ≤ t → ∀ (q : Bool) (l i : I),|energyPositionRow (U)⁻¹ l ⬝ᵥ mflow (D) t (siteReadingRow (U)⁻¹ q i)| ≤
       Cl*Real.exp (t*κ)*Real.exp (-(μ*slabDistance l i)))
     (hμs : 0<μs) (hκR : 0 ≤ κR)
@@ -78,7 +78,7 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
         (slabPc U H a τ z i (recSlab U U⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) i P r))| ≤
       lastInsB b0 σ
         (lastSrcC n b0 ‖G‖ (wS 1 (κR*1*κR) μs 1) (srcK ν C1 G) (srcK ν C G) Lχ Xχ B N1)
-        (6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖ 1 s))
+        (6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C1) ‖(U)⁻¹‖ 1 s))
         (∑ i' ∈ range i,∑ l ∈ range (P+1),descTestB ν n i' l ε b0 B C pg Xχ Xχ' ‖(((n:ℝ)*ε) • riseL U⁻¹ 1) G‖
           ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖
           ‖(U)⁻¹‖ 0 Kr0 sc)
@@ -103,24 +103,29 @@ theorem last_ins_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : 
   have hker : ∀ t ∈ Icc (0:ℝ) (n*B),‖(Matrix.of fun x y => newKer U⁻¹ (1*flowMat (D)ᵀ t) x y : Matrix J J ℝ)‖ ≤
       kerG Lk mc ‖(U)⁻¹‖ 1 t := fun t ht =>
     ker_decay_S hν hε hs hc decay zero_le_one mat_norm_one_le (by positivity) hμs hS1 ht.1 (ht.2.trans hnB)
+  set mc1 := mixedCost44 ν C1 with hmc1d
+  have hmc1 : 0 ≤ mc1 := (mixed_cost_pos hc1).le
+  have hker1 : ∀ t ∈ Icc (0:ℝ) (Ustar n),‖(Matrix.of fun x y => newKer U⁻¹ (1*flowMat (D)ᵀ t) x y : Matrix J J ℝ)‖ ≤
+      kerG Lk mc1 ‖(U)⁻¹‖ 1 t := fun t ht =>
+    ker_decay_S hν hε hs hc1 decay1 zero_le_one mat_norm_one_le (by positivity) hμs hS1 ht.1 (ht.2.trans hU1)
   -- the plain return generator
-  set γ := 6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG Lk mc ‖(U)⁻¹‖ 1 s) with hγd
+  set γ := 6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG Lk mc1 ‖(U)⁻¹‖ 1 s) with hγd
   have hU0 : 0 ≤ Ustar n := by unfold Ustar; positivity
   have hγ0 : 0 ≤ γ := by
-    have : 0 ≤ ∫ s in (0)..Ustar n,kerG Lk mc ‖(U)⁻¹‖ 1 s :=
+    have : 0 ≤ ∫ s in (0)..Ustar n,kerG Lk mc1 ‖(U)⁻¹‖ 1 s :=
       intervalIntegral.integral_nonneg hU0 fun s _ => by unfold kerG; positivity
     positivity
   have hG1 : ∀ i' ≤ i,∀ v : Ten J (2*i'+4),‖(∫ s in (0)..Ustar n,retG 1 (D)ᵀ U i' s) v‖ ≤ γ*‖v‖ := by
     intro i' hi' v
-    have h := retG_one_int (D)ᵀ U i' hU0 ((kerG_cont Lk mc ‖(U)⁻¹‖ 1).intervalIntegrable _ _) (fun s hs => by
+    have h := retG_one_int (D)ᵀ U i' hU0 ((kerG_cont Lk mc1 ‖(U)⁻¹‖ 1).intervalIntegrable _ _) (fun s hs => by
       have hf : ‖flowMat (D)ᵀ s‖ ≤ 1 := by rw [flowMat_eq]; exact oneLeg_norm hU hs.1
       have hft : ‖(flowMat (D)ᵀ s)ᵀ‖ ≤ 1 := by rw [norm_transpose_real]; exact hf
       refine (norm_mul_le _ _).trans ?_
-      have hk := hker s ⟨hs.1,hs.2.trans hUB⟩
+      have hk := hker1 s ⟨hs.1,hs.2⟩
       have : 0 ≤ ‖(Matrix.of fun x y => newKer U⁻¹ (1*flowMat (D)ᵀ s) x y : Matrix J J ℝ)‖ := norm_nonneg _
       nlinarith [norm_nonneg ((flowMat (D)ᵀ s)ᵀ)]) v
     refine h.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-    have hI : 0 ≤ ∫ s in (0)..Ustar n,kerG Lk mc ‖(U)⁻¹‖ 1 s :=
+    have hI : 0 ≤ ∫ s in (0)..Ustar n,kerG Lk mc1 ‖(U)⁻¹‖ 1 s :=
       intervalIntegral.integral_nonneg hU0 fun s _ => by unfold kerG; positivity
     have : ((2*i'+4:ℕ):ℝ) ≤ ((2*i+4:ℕ):ℝ) := by exact_mod_cast (by omega : 2*i'+4 ≤ 2*i+4)
     simp only [γ]; gcongr

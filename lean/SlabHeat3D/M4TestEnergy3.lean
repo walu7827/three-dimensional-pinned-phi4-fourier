@@ -100,7 +100,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
     (hTst : ((m:ℝ)+2*P+3)*(n*B+2*H) ≤ Tst)
     (decay : ∀ u ∈ Icc (0:ℝ) Tst,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
     (hTst1 : N1 ≤ Tst1) (decay1 : ∀ u ∈ Icc (0:ℝ) Tst1,positionMaximum U U⁻¹ u≤C1*(1+u)^(-((7:ℝ)/6)))
-    (hUB : Ustar n ≤ n*B) (hRd : 0<Rd) (hCl : 0 ≤ Cl) (hμ : 0<μ) (hκ : 0 ≤ κ)
+    (hUB : Ustar n ≤ n*B) (hU1 : Ustar n ≤ Tst1) (hRd : 0<Rd) (hCl : 0 ≤ Cl) (hμ : 0<μ) (hκ : 0 ≤ κ)
     (hloc : ∀ t,0 ≤ t → ∀ (q : Bool) (l i : I),|energyPositionRow (U)⁻¹ l ⬝ᵥ mflow (D) t (siteReadingRow (U)⁻¹ q i)| ≤
       Cl*Real.exp (t*κ)*Real.exp (-(μ*slabDistance l i)))
     (hμs : 0<μs) (hκR : 0 ≤ κR) (hκS : 0 ≤ κS) (hKW : 0 ≤ KW) (hLk : 0 ≤ Lk) (hKr0 : 0 ≤ Kr0)
@@ -156,7 +156,7 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
       ‖cSum (perGen ν n M) Z‖ ≤ F'/Real.sqrt n+j*rootShiftC ν ε*F'+j*(Ac*layerB ν ε n δ j F')+
         Real.sqrt j*Real.sqrt (F'*(F'/Real.sqrt n)))
     (hη4 : ∀ i ≤ m,lastInsB b0 2 (lastSrcC n b0 ‖G‖ (wS 1 (κR*1*κR) μs 1) (srcK ν C1 G) (srcK ν C G) Lχ Xχ B N1)
-        (6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖ 1 s))
+        (6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C1) ‖(U)⁻¹‖ 1 s))
         (∑ i' ∈ range i,∑ l ∈ range (P+1),descTestB ν n i' l ε b0 B C p Xχ Xχ' S0b
           ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖
           ‖(U)⁻¹‖ 0 Kr0 sc)
@@ -322,14 +322,16 @@ theorem test_energy3 (hn : 0<n) (dd : J) (H : ℝ) (sc : ℕ → ℝ) {ι : Type
     have hL := last_ins_slab hν hε hs hn dd b0 H sc a τ z hχd hχ' hχ0 G hG i P (Tst1:=Tst1) (pg:=p)
       (p:=((2*i+4:ℕ):ℝ)*Bd') (q:=qi) (Tst:=Tst) (Rd:=Rd) (Kr0:=Kr0) (σ:=2)
       hb0 hH hτH hsc hc1 hN1 hc hB hp (by positivity) hq0 (fun i' hi' => hP i' (hi'.trans hi)) hX hX' hL
-      hLip hTi decay hTst1 decay1 hUB hRd hCl hμ hκ hloc hμs hκR hΨ hΦ hKr0 (fun i' hi' => hKr i' (hi'.trans hi))
+      hLip hTi decay hTst1 decay1 hUB hU1 hRd hCl hμ hκ hloc hμs hκR hΨ hΦ hKr0 (fun i' hi' => hKr i' (hi'.trans hi))
       hσ2 hPq r hrB _ hWn
     refine hL.trans (le_trans ?_ (hη4 i hi))
-    have hγ0 : 0 ≤ 6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C)
+    have hγ0 : 0 ≤ 6*((2*i+4:ℕ):ℝ)*(∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C1)
         ‖(U)⁻¹‖ 1 s) := by
       have hU0 : 0 ≤ Ustar n := by unfold Ustar; positivity
-      have : 0 ≤ ∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖ 1 s :=
-        intervalIntegral.integral_nonneg hU0 fun s _ => by unfold kerG; positivity
+      have : 0 ≤ ∫ s in (0)..Ustar n,kerG (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C1) ‖(U)⁻¹‖ 1 s :=
+        intervalIntegral.integral_nonneg hU0 fun s _ => by
+          have := (mixed_cost_pos (ν:=ν) hc1).le
+          unfold kerG; exact mul_nonneg (mul_nonneg hLk1 (mul_nonneg this (by positivity))) (by positivity)
       positivity
     have hdn : ∀ i' ∈ range i,∀ l ∈ range (P+1),0 ≤ descTestB ν n i' l ε b0 B C p Xχ Xχ' ‖S0‖
         ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κ μ (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) ‖(U)⁻¹‖
