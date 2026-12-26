@@ -751,10 +751,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 权的构成：`level_slab` 的权 $S_s=\mathrm{sym}(1+\tau(A(t)-C_nH_b+\delta_bK))$ 与 $S_n=S_s+n^{-1}\mathrm{sym}K_c(t)$，都由常矩阵和固定 $x$ 处的位置因子 $c_i(t,x)$、$\partial_xc_i(t,x)$，经矩阵加、乘、转置、分块组成。所以它们在 $t$ 上连续（`slab_weights_cont`）。
   - 关键一步（`cX_cont`）：分片光滑的 $c$（整体连续，在两个闭半平面上各自光滑）满足 $t\mapsto\partial_xc(t,x)$ 连续。理由是每个闭半平面上它等于该片光滑函数的 within 导数，连续到拐点为止，两个闭片在拐点处粘合。纸面默认此连续性。
   - 张量 $Z_i=\sum_lZ_{i,l}$ 连续（`slabSum_cont`，来自 `recZ_cont`），于是 `hNc` 成立（`interval_hNc`）。
-- **区间步端点误差可略**（`M4EndNegl.lean`，已机器验证）：`endErrB`、`end_le`、`negl_inv_sqrt`、`negl_endB`。
+- **区间步端点误差可略**（`M4EndNegl.lean`，已机器验证）：`endErrB`、`end_le`、`negl_inv_sqrt`、`negl_endErrB`。
   - 来源：`slab_ends`（le:dir-ends）。它在区间两端用 $(1\pm\kappa\tau/4)^j$ 比较权，误差为 $j3^jK(\|Z\|\|\mathsf C_jZ\|+\|\mathsf C_jZ\|^2)$。
   - 沿递推有 $\sqrt n\|\mathsf C_jZ\|\le G$，且 $G$ 为粗量（`rec_slab_F`）。再设 $\|Z\|\le F$，误差 $\le j3^jK(FG/\sqrt n+G^2/n)$（`end_le`）。
-  - 当 $j=2i+4$、$i+4\le A(m_*+1)$ 时，该量可略（`negl_endB`）。因子 $3^j$ 只乘 $n^{-1/2}$。
+  - 当 $j=2i+4$、$i+4\le A(m_*+1)$ 时，该量可略（`negl_endErrB`）。因子 $3^j$ 只乘 $n^{-1/2}$。
   - 用途：这就是 `interval_energy` 的输入 $A_1,A_0$。端点系数取 $q_1=1+\kappa\tau/4$、$q_0=1-\kappa\tau/4$，所以区间步的 $\xi$ 取 $\min(\xi_l/2,\kappa\tau/4,1/2)$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分

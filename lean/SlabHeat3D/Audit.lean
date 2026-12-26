@@ -446,4 +446,4 @@
 #print axioms SlabHeat3D.interval_hNc
 #print axioms SlabHeat3D.end_le
 #print axioms SlabHeat3D.negl_inv_sqrt
-#print axioms SlabHeat3D.negl_endB
+#print axioms SlabHeat3D.negl_endErrB
