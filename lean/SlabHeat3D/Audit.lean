@@ -447,3 +447,4 @@
 #print axioms SlabHeat3D.end_le
 #print axioms SlabHeat3D.negl_inv_sqrt
 #print axioms SlabHeat3D.negl_endErrB
+#print axioms SlabHeat3D.top_rem_le

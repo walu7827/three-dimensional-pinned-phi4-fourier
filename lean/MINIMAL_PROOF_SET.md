@@ -756,6 +756,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 沿递推有 $\sqrt n\|\mathsf C_jZ\|\le G$，且 $G$ 为粗量（`rec_slab_F`）。再设 $\|Z\|\le F$，误差 $\le j3^jK(FG/\sqrt n+G^2/n)$（`end_le`）。
   - 当 $j=2i+4$、$i+4\le A(m_*+1)$ 时，该量可略（`negl_endErrB`）。因子 $3^j$ 只乘 $n^{-1/2}$。
   - 用途：这就是 `interval_energy` 的输入 $A_1,A_0$。端点系数取 $q_1=1+\kappa\tau/4$、$q_0=1-\kappa\tau/4$，所以区间步的 $\xi$ 取 $\min(\xi_l/2,\kappa\tau/4,1/2)$。
+- **顶层不等式余项可略**（`M4TopRemNegl.lean`，已机器验证）：`top_rem_le`。
+  - `level_slab` 的顶层用权 $S_s$，没有上升项。它的余项是其余各层的余项去掉含 $e=\kappa_e/n$ 的项，即 $(\dots)\sum_h\|(D_b)_h\mathsf C_jZ\|^2+2b_0c^j\|Z\|\rho$。
+  - 这个余项不超过同一个 `levelRemB`（`top_rem_le`），所以沿板序列由 `negl_levelRemB` 可略。
+  - 用途：这是 `interval_energy` 的输入 `hη2`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

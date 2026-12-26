@@ -942,6 +942,7 @@ import SlabHeat3D.M4LevelTest
 import SlabHeat3D.M4TstarData
 import SlabHeat3D.M4WeightCont
 import SlabHeat3D.M4EndNegl
+import SlabHeat3D.M4TopRemNegl
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width
