@@ -927,6 +927,21 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 
   中间引理，所有序列以定义等式作为假设传入。
 - **`expSmall_geom_floor`（M4GeomExp）**：能量迭代经过 $N=\lfloor B/(2T_0)\rfloor-2$ 个窗口后的几何因子 $\rho^N C_e$（$0\le\rho<1$，$B\ge K$）为 $e^{-ck}$-小。取 $\rho'=\max(\rho,1/2)=e^{-\delta}$，得 $\rho^N\le e^{3\delta}e^{-(\delta/2T_0)K}$。这是纸面"$(1-\xi)^{4N}$ 指数小"一句的展开。
+- **`energy_seq`（M4EnergySeq）**：增长次数试验张量的能量沿允许序列一致有界且末端 $e^{-ck}$-小。对每个充分大的 $k$、每个槽对称且 $\lVert G\rVert=1$ 的 $G$：
+  - 当 $r\in[0,B_*]$ 时，$\mathcal E(r)\le C_e$；
+  - $\mathcal E(B_*)\le\eta_S(k)$，其中 $\eta_S=((1-\xi)^4)^{\lfloor B_*/2T_0\rfloor-2}C_e+\eta/(1-(1-\xi)^4)$。
+
+  对应纸面 technical.tex 中 $B_*=k$、$T_*=e^{ku_*}$、$P_*=\lceil k^8u_*^2\rceil$ 的末端能量估计。证明链：
+  - 逐板调用 `test_energy3`，规模取自 `recF_test` 和 `weights_seq`；
+  - 误差由 `test_eta_small` 控制，几何因子由 `expSmall_geom_floor` 控制。
+
+  假设只有序列的纸面条件：
+  - $n\to\infty$，$aM\cdot n\le M$；
+  - $\varepsilon\ge0$，$3\varepsilon<\nu^4$，$\varepsilon\to0$；
+  - $n\varepsilon^2\to\ell>0$；
+  - `tstar_data` 给出的插入数据。
+
+  $C_e$、$\xi$ 不依赖 $k$。$R_1$、$\eta_1$、末插入、源项在 $\eta_0$ 中取正部 $\max(\cdot,0)$，只需上界。尺寸 $F$ 中的 $Y$ 取 $\max(Y,0)$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

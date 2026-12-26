@@ -542,3 +542,4 @@
 #print axioms SlabHeat3D.coarse_srcK1
 #print axioms SlabHeat3D.expSmall_geom_floor
 #print axioms SlabHeat3D.expSmall_cutError
+#print axioms SlabHeat3D.energy_seq
