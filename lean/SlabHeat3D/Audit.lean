@@ -609,3 +609,5 @@
 #print axioms SlabHeat3D.ratio_anti
 #print axioms SlabHeat3D.inv_sq_le_rpow
 #print axioms SlabHeat3D.gr_delta_seq3
+#print axioms SlabHeat3D.locErr3
+#print axioms SlabHeat3D.loc_coarse3

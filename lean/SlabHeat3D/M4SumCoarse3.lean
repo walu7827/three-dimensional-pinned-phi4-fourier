@@ -71,6 +71,39 @@ theorem ins_coarse3 {ν : ℝ} (hν : 0<ν) :
   have := mul_le_mul_of_nonneg_left this hb
   nlinarith
 
+/-- The error of `loc_coarse3`, with `‖J_{[j]}Z‖\le J_b`. -/
+noncomputable def locErr3 (ν ε K c Q T : ℝ) (R N j n : ℕ) (δ F Jb : ℝ) : ℝ :=
+  F*(j*(6*(T*(((6*(1/ν)^7+4*(1/ν)^6)*rootShiftC ν ε*(1+T)+Q*Real.exp (T*K)*(1+T)*Real.exp (-c*R))*F+
+    2*(1/ν)^6*((2*R+2)*layerB ν ε n δ j F)))))+(cutErrT ν 0 N j F Jb+cutErrT ν T N j F Jb)
+
+/-- **le:gr-loc, third line, on coarse tensors with the periodic commutator kept.** -/
+theorem loc_coarse3 {ν : ℝ} (hν : 0<ν) :
+    ∃ K c Q D cl : ℝ,0 ≤ K ∧ 0<c ∧ 0 ≤ Q ∧ 0 ≤ D ∧ 0<cl ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),
+      0<n → ∀ {T : ℝ},0 ≤ T → ∀ {N : ℕ},2*N<n+1 → 2*N<M → ∀ (R : ℕ) {j : ℕ} {δ : ℝ},0<δ →
+      ∀ (Z : Ten (SlabCoord (Site n M)) j) {F : ℝ},
+      ‖Z‖+Real.sqrt n*‖cSum (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ Z‖ ≤ F →
+      ∀ {Jb : ℝ},‖cSum (perGen ν n M) Z‖ ≤ Jb →
+      inner ℝ Z (cSum ((6:ℝ) • ∫ t in Set.Icc (0:ℝ) T,EulerSum.returnMatrix203 (hartreeEnergyRoot n M hν zero_le_one hε hs) t) Z) ≤
+        (1+D*(1+T)^(-(1:ℝ)/6)/cl)*inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z)+locErr3 ν ε K c Q T R N j n δ F Jb := by
+  obtain ⟨K,c,Q,D,cl,hK,hc,hQ,hD,hcl,h⟩ := loc3_form hν
+  refine ⟨K,c,Q,D,cl,hK,hc,hQ,hD,hcl,fun n M _ ε hε hs hn T hT N hN hM R j δ hδ Z F hF Jb hJb => ?_⟩
+  have h1 := h n M hε hs hT hN hM R Z (m:=layerB ν ε n δ j F) (fun i l => layer_coarse' hν hε hs hn hδ Z hF i l)
+  have hz : ‖Z‖ ≤ F := by
+    nlinarith [norm_nonneg (cSum (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ Z),
+      Real.sqrt_nonneg (n:ℝ)]
+  have hF0 : 0 ≤ F := (norm_nonneg Z).trans hz
+  have hc0 := cutErrT_mono hν le_rfl N j (norm_nonneg _) (norm_nonneg _) hz hJb
+  have hcT := cutErrT_mono hν hT N j (norm_nonneg _) (norm_nonneg _) hz hJb
+  have hB : 0 ≤ layerB ν ε n δ j F := Real.sqrt_nonneg _
+  have hcs : 0 ≤ rootShiftC ν ε := by unfold rootShiftC; positivity
+  have hm : ‖Z‖*(j*(6*(T*(((6*(1/ν)^7+4*(1/ν)^6)*rootShiftC ν ε*(1+T)+Q*Real.exp (T*K)*(1+T)*Real.exp (-c*R))*‖Z‖+
+      2*(1/ν)^6*((2*R+2)*layerB ν ε n δ j F))))) ≤
+      F*(j*(6*(T*(((6*(1/ν)^7+4*(1/ν)^6)*rootShiftC ν ε*(1+T)+Q*Real.exp (T*K)*(1+T)*Real.exp (-c*R))*F+
+      2*(1/ν)^6*((2*R+2)*layerB ν ε n δ j F))))) := by
+    gcongr
+  unfold locErr3
+  linarith
+
 set_option maxHeartbeats 8000000 in
 /-- **le:gr-sum on the slab with two cuts**: the descent completed to `T_d` (`U_*` in
 le:gr-identities), the insertion multiplier cut at `T` (`T_*`). -/
@@ -106,7 +139,7 @@ theorem gr_sum_slab_coarse3 {ν : ℝ} (hν : 0<ν) :
           Ten (SlabCoord (Site n M)) (2*i+4) →L[ℝ] Ten (SlabCoord (Site n M)) (2*i+4))))
           (recSlab (hartreeEnergyRoot n M hν zero_le_one hε hs) (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ε b0 H sc a τ z χ
             ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i l r)‖ ≤ e i l r) →
-    (∀ r ∈ Icc 0 B,∀ i < m,b0*locErr ν ε K c Q T R N (2*i+4) n δl (Fs i)+
+    (∀ r ∈ Icc 0 B,∀ i < m,b0*locErr3 ν ε K c Q T R N (2*i+4) n δl (Fs i) (Jb i)+
       facW i*(‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i r‖*
       ∑ l ∈ range (P+1),e i l r) ≤ η r) →
     (∀ i ≤ m,∀ r ∈ Icc 0 B,b0*(Fs i*shiftErr3 ν ε κ τ₀ Q' H Bd (∑ i,|a i|) R (2*i+4) n δl (Fs i) (Jb i) T) ≤ η r) →
@@ -124,7 +157,7 @@ theorem gr_sum_slab_coarse3 {ν : ℝ} (hν : 0<ν) :
       (1-((Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0)))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u) (cSum (j:=2*i+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u))) ≤
       (1+((Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0)))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u) (cSum (j:=2*(i-1)+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u)))+
         ∫ u in (0)..B,3*η u := by
-  obtain ⟨K,c,Q,D,cl,hK,hc,hQ,hD,hcl,hL⟩ := loc_coarse hν
+  obtain ⟨K,c,Q,D,cl,hK,hc,hQ,hD,hcl,hL⟩ := loc_coarse3 hν
   obtain ⟨κ,τ₀,Q',D',cl',hκ,hτ₀,hQ',hD',hcl',hI⟩ := ins_coarse3 hν
   obtain ⟨cl0,hcl0,hlam⟩ := lam_lower hν
   refine ⟨K,c,Q,κ,τ₀,Q',max (D/cl) (D'/cl'),cl0,le_max_of_le_left (div_nonneg hD hcl.le),hcl0,?_⟩
@@ -148,12 +181,12 @@ theorem gr_sum_slab_coarse3 {ν : ℝ} (hν : 0<ν) :
   have hu := forward_root_symmetric hν zero_le_one hε hs (n:=n) (M:=M)
   refine gr_sum_slab hν hε hs hn dd b0 H sc a τ z hH hτmax hτ hτ' χ hχ G hG P m hb0 hsc hC (hT.trans hTd)
     (add_nonneg (add_nonneg (mul_nonneg (le_max_of_le_left (div_nonneg hD hcl.le)) hT6) hδt) hT2) hδ1 hw hTst decay hLχ hLip hCχ η hηc
-    hη0 e (fun i r => locErr ν ε K c Q T R N (2*i+4) n δl (Fs i))
+    hη0 e (fun i r => locErr3 ν ε K c Q T R N (2*i+4) n δl (Fs i) (Jb i))
     (fun i r => b0*(Fs i*shiftErr3 ν ε κ τ₀ Q' H Bd (∑ i,|a i|) R (2*i+4) n δl (Fs i) (Jb i) T)) hE ?_ ?_ hηr
     (fun r hr i hi => hηi i hi r hr) hηs hlast hB
   · intro r hr i hi
     set W := scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i r
-    have h := hL n M hε hs hn hT hN hM R hδl _ (hFs r hr i hi.le)
+    have h := hL n M hε hs hn hT hN hM R hδl _ (hFs r hr i hi.le) (hJb r hr i hi.le)
     have hl := hLam W
     have h2 := mul_le_mul_of_nonneg_right (show 1+D*(1+T)^(-(1:ℝ)/6)/cl ≤ 1+max (D/cl) (D'/cl')*(1+T)^(-(1:ℝ)/6) by linarith) hl
     have ht := ret_tail_le hn hu hT hTd hKt W

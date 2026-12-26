@@ -1036,6 +1036,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **完整相对误差沿序列（M4GrDelta3，`gr_delta_seq3`）**：设 $\delta=D_s(1+T)^{-1/6}+6C_k(1+T)^{-1/6}/c_0+T^{-2}/c_0$。
   - 当 $T\ge1$ 时 $T^{-2}\le2(1+T)^{-1/6}$（`inv_sq_le_rpow`），所以 $\delta\le D'(1+T)^{-1/6}$。
   - 于是在 $T=T_*$ 处最终有 $\delta<1$，并且对 $i\le m_{\rm test}$ 有 $((1-\delta)/(1+\delta))^i\ge1/2$。
+- **返回项的截断误差同样改读和张量上的交换子（`loc_coarse3`、`locErr3`）**：`loc_coarse` 里 `cutErrT` 的交换子输入原先取 $j\sqrt{\nu^2+12}F$。由于 $(1/\nu^2)^3J_ZZ$ 这一项不小，也改为输入 $J_b$（`cperB`）。`gr_sum_slab_coarse3` 与 `gr_slab_test` 已随之改用 `locErr3`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

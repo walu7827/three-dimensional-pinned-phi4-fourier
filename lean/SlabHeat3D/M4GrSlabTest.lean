@@ -11,7 +11,7 @@ import SlabHeat3D.M4RetPj
 pr:dir-energy uses le:gr-sum level by level for `i>k`. Here `gr_sum_slab_coarse2` is fed at one slab
 with the inputs of the test recursion: the coarse size `F` of the summed rescaled tensors (`rec_slab_F0_le`,
 `scSum_F`), the plain descent with the cut `U_*` (`desc_test_pt` at the weight `1`, `retG_one_eq`) and the
-last insertion (`last_ins_slab` at `W=1`). The remaining errors (`locErr`, `shiftErr`, `srcSmall`, the
+last insertion (`last_ins_slab` at `W=1`). The remaining errors (`locErr3`, `shiftErr3`, `srcSmall`, the
 descent and the last insertion) are bounded by one number `η_0` (`gr_slab_test`).
 -/
 
@@ -57,7 +57,7 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
     (hBd : ∀ k s,‖dT ν T k s‖ ≤ Bd)
     (hF : ∀ i ≤ m,facW i*∑ l ∈ range (P+1),recF n ν ε (coarseB (riseK n ν ε C B) (b0*p*B) (x00 n ν ε C B Xχ ‖G‖))
         (coarseB (riseK n ν ε C B) (b0*p*B) (x00 n ν ε C B Xχ' ‖G‖)) sc b0 p Xχ ‖((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G)‖ i l ≤ F)
-    (hηr : ∀ i < m,b0*locErr ν ε K c Q T R N (2*i+4) n δl F+facW i*(F*∑ l ∈ range (P+1),
+    (hηr : ∀ i < m,b0*locErr3 ν ε K c Q T R N (2*i+4) n δl F (cperB ν n (2*i+4) ε Ac F)+facW i*(F*∑ l ∈ range (P+1),
         descTestB ν n i l ε b0 B C p Xχ Xχ' ‖((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G)‖ ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κl μl
           (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) (1/ν) ‖(hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹‖ 0 Kr0 sc) ≤ η0)
     (hηi : ∀ i ≤ m,b0*(F*shiftErr3 ν ε κ τ₀ Q' H Bd (∑ i,|a i|) R (2*i+4) n δl F (cperB ν n (2*i+4) ε Ac F) T) ≤ η0)
