@@ -570,6 +570,6 @@
 #print axioms SlabHeat3D.inner_kgV
 #print axioms SlabHeat3D.trial_slab
 #print axioms SlabHeat3D.trial_read
-#print axioms SlabHeat3D.damp_levels
-#print axioms SlabHeat3D.integral_sq_le
-#print axioms SlabHeat3D.integral_le_sqrt
+#print axioms SlabHeat3D.FiniteMin.damp_levels
+#print axioms SlabHeat3D.FiniteMin.integral_sq_le
+#print axioms SlabHeat3D.FiniteMin.integral_le_sqrt
