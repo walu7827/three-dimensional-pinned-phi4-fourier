@@ -948,6 +948,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   3. $\iota=|\int_0^{B_*}\chi|\ge cB_*$；$C_0=B_*s/\iota$ 与 $k$ 无关；$\delta=(a+e)/(B_*s)$ 为 $e^{-ck}$，即 `cutError bδ`。
   4. 用 `weakTest_smul` 归一 $\lVert F\rVert=1$；再用 `weakAt_of_test_norm` 得 `WeakAt (mStar n)`，从而得到 `WeakEstimate ℓ`。注意 `WeakAt` 用 $m=m_*$，试探只用到 $m_{\rm test}+4\le m_*$ 级（`mTest_le`）。
 - **`slotObs_norm_sq_le`（M4ObsNorm）**：读回第 1 步所用的范数比较。由对角分级估计的 Gram 恒等式 $\lVert O_jZ\rVert^2=j!\langle Z,EZ\rangle$ 与 `near`（$|EZ-Z|\le\varepsilon r|Z|$）得 $\lVert O_jZ\rVert^2\le j!(1+\varepsilon r)|Z|^2$。只多一个因子 $1+\varepsilon r$，不是 $C^j$。于是正加权范数 $\lVert Z_{\rm pol}\rVert_+$ 可以由张量能量读出（纸面 (289)）。辅助引理：`sum_mul_re_le`（Cauchy–Schwarz）、`cLength_cSlots_sq`。
+- **试探多项式 $Z_{\rm pol}$（M4ZPol）**：纸面 technical.tex l.298 "$Z_{\rm pol}=\sum_iO_{j_i}Z_i\in W$"。
+  - `gradeL`：把 $2k+2$ 次张量的槽观测量当作 $V_{2(m+1)}$ 中的连续线性映射。
+  - `zPol`、`zPol'`：$Z_{\rm pol}$ 及其导数。`zPol_hasDerivAt` 给出可微性，导数为 $\sum_iO_{j_i}Z_i'$；`zPol_zero` 给出零初值。
+  - `grV_gradeL`：第 $i$ 层恰在分级 $i+2$。由此 `zPol_W`：当 $m'+2\le m$ 时 $\Pi_WZ_{\rm pol}=Z_{\rm pol}$。`lam_gradeL`：$\Lambda O_{j_i}Z=e^{c(i+2)}O_{j_i}Z$。
+  - `lam_zPol_sq_le`：若 $e^{3c}\le(1+\xi)^2$，则 $\lVert Z_{\rm pol}\rVert_+^2\le\frac{1+\rho}{1-e^{-c}}\sum_i(1+\xi)^{2i+4}\lVert\sqrt{j_i!}Z_i\rVert^2$，右端的和正是 `energy_seq` 的能量。证明用三角不等式与带权 $e^{-c(i+2)}$ 的 Cauchy–Schwarz，几何和为常数，因此不需要分级正交。常数与 $k$ 无关，这正是纸面 (289) 读成 $\lVert\cdot\rVert_+$ 所需。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

@@ -546,3 +546,12 @@
 #print axioms SlabHeat3D.slotObs_norm_sq_le
 #print axioms SlabHeat3D.sum_mul_re_le
 #print axioms SlabHeat3D.cLength_cSlots_sq
+#print axioms SlabHeat3D.zPol_hasDerivAt
+#print axioms SlabHeat3D.zPol_zero
+#print axioms SlabHeat3D.zPol_W
+#print axioms SlabHeat3D.grV_gradeL
+#print axioms SlabHeat3D.projW_gradeL
+#print axioms SlabHeat3D.lam_gradeL
+#print axioms SlabHeat3D.lam_zPol_sq_le
+#print axioms SlabHeat3D.geom_shift_le
+#print axioms SlabHeat3D.gradeL_coe
