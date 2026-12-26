@@ -584,3 +584,5 @@
 #print axioms SlabHeat3D.residual_eq
 #print axioms SlabHeat3D.residual_abs_le
 #print axioms SlabHeat3D.FiniteMin.damp_total
+#print axioms SlabHeat3D.one_sub_div_one_add_ge
+#print axioms SlabHeat3D.gr_delta_seq

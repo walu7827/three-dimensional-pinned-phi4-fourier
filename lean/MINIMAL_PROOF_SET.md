@@ -1007,6 +1007,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 输入清单：位置衰减窗（同 `energy_seq` 的 `decayL`）、$\chi$ 的界、`TstarProps`、`dT_uniform`、粗输入 $F_i$（`scSum_F`）、下降项 $e_{i,l}(r)$（`desc_rec_all`：小时间部分逐点 $O(1)$，积分后小）、`locErr`、`shiftErr`、`srcSmall`、末次插入（`M4LastInsSlab`）。
   - 现有的 `Negl` 引理（`negl_layerB`、`negl_cper`、`negl_kerG_tail`、`negl_oldB`、`negl_insSum`、`expSmall_lastInsB` 等）覆盖大部分分量。
   - 读回清单第 5 项（末升，$\int\lVert Z_m\rVert\le CB_*e^{-k^8}$ 来自 gr-sum 第一式）用同一实例化。
+- **gr-sum 的相对误差沿序列（M4GrDelta）**：`gr_delta_seq` 对 $\delta_T=D_*(1+T_*)^{-1/6}$（$T_*=e^{ku_*}$）证明最终有 $\delta_T\le\frac12$，且对 $i\le m_{\rm test}$ 有 $((1-\delta_T)/(1+\delta_T))^i\ge\frac12$。这两条是 `gr_sum_slab_coarse` 的条件。证明用 $u_*\ge\frac12$ 得 $(1+T_*)^{-1/6}\le e^{-k/12}$，再用 $m_{\rm test}\le34(1+k)$ 与 Bernoulli 不等式。对应纸面 "the tail bound $CT_*^{-1/6}$ … costs $\exp(-ku_*/6+O(k))$"。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
