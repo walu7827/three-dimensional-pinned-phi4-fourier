@@ -606,3 +606,6 @@
 #print axioms SlabHeat3D.gr_sum_slab_coarse3
 #print axioms SlabHeat3D.int_decay76
 #print axioms SlabHeat3D.kernel_tail
+#print axioms SlabHeat3D.ratio_anti
+#print axioms SlabHeat3D.inv_sq_le_rpow
+#print axioms SlabHeat3D.gr_delta_seq3

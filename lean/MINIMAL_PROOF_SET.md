@@ -1033,6 +1033,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 前一版 `gr_slab_test` 建立在 coarse2 上，所以其插入误差不可用。沿序列的实例将改用 coarse3。
 - **`gr_slab_test` 改接 coarse3**：插入误差改为 `shiftErr3`，其中 $J_b$ 取 `cperB`（由 `cper_le`、$\delta=n^{-1/8}$ 给出，Negl）。相对误差多了 $T^{-2}/c_0$。
 - **两截断之间的回归尾（M4KerTail2，`kernel_tail`）**：当 $T\le T_d\le n$ 时，$\int_T^{T_d}\|K(t)\|\,dt\le C_k(1+T)^{-1/6}$，所用衰减为 `kernel_decay_q`（$B=1$）。于是 $6K_t/c_0=O(T_*^{-1/6})$，与纸面 $\delta_1=CT_*^{-1/6}$ 同阶。
+- **完整相对误差沿序列（M4GrDelta3，`gr_delta_seq3`）**：设 $\delta=D_s(1+T)^{-1/6}+6C_k(1+T)^{-1/6}/c_0+T^{-2}/c_0$。
+  - 当 $T\ge1$ 时 $T^{-2}\le2(1+T)^{-1/6}$（`inv_sq_le_rpow`），所以 $\delta\le D'(1+T)^{-1/6}$。
+  - 于是在 $T=T_*$ 处最终有 $\delta<1$，并且对 $i\le m_{\rm test}$ 有 $((1-\delta)/(1+\delta))^i\ge1/2$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
