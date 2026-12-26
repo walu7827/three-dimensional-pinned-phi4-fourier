@@ -474,3 +474,5 @@
 #print axioms SlabHeat3D.recF_le
 #print axioms SlabHeat3D.pw_exp_le
 #print axioms SlabHeat3D.long_window
+#print axioms SlabHeat3D.slab_sizes
+#print axioms SlabHeat3D.recF_unif
