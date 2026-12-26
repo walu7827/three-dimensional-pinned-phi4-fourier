@@ -1079,6 +1079,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `dRead_smul_le`：$d(cK)\le|c|\,d(K)$。
   - `dRead_test_le`：对任意检验 $x$，$d(x_{i+1})\le(\lVert x\rVert+\lVert\Pi_W\mathcal K^*x\rVert)\,n^{-1/2}e^{C(k+1)^5}$。
   - 证明：对 $q=\lambda+t$（$t>0$），把 `slab_gr_weak` 用于 $q^{-1}x$ 及系数 $q^{-1}x_j$，再令 $t\to0$。$x=0$ 时也成立。
+- **测试的最高层很小（M4TopInt）**：纸面 le:gr-sum 末式 "$\int_0^{B_*}N_m\,dr\le CB_*e^{-k^8}$"。
+  - `top_int_generic`：对 $i=m$ 用层形式 $s_mV_m\le(1+\delta)L_{m-1}+e$，配合 $L_{m-1}\le Cj_{m-1}V_{m-1}$（`Lam_bounds`）、$V_{m-1}\le B_*C_e$ 与 $s_m\ge e^{k^8}$，得 $\int\lVert Z_m\rVert\le\sqrt{B(2Cj B C_e+e)e^{-k^8}}$。
+  - `top_int_seq`：沿测试序列，在规范化源上一致地有 $\int_0^{B_*}\lVert Z_m\rVert\le D(1+k)^2e^{-k^8/2}$。输入为 `grsum_seq` 在 $i=m$ 的式、`energy_seq` 的一致界、`hStar_spec`（$s_m=s_*(h_*)\ge e^{k^8}$）。
+  - 这是读回第 5 项（末升）的输入（technical.tex "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"）。与纸面的差别：这里不用 gr-sum 第一式，只用逐层式和能量界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

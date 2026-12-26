@@ -640,3 +640,5 @@
 #print axioms SlabHeat3D.norm_le_lamI
 #print axioms SlabHeat3D.dRead_smul_le
 #print axioms SlabHeat3D.dRead_test_le
+#print axioms SlabHeat3D.top_int_generic
+#print axioms SlabHeat3D.top_int_seq
