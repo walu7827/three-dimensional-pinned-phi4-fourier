@@ -108,7 +108,7 @@ set_option maxHeartbeats 8000000 in
 /-- **le:gr-sum on the slab with two cuts**: the descent completed to `T_d` (`U_*` in
 le:gr-identities), the insertion multiplier cut at `T` (`T_*`). -/
 theorem gr_sum_slab_coarse3 {ν : ℝ} (hν : 0<ν) :
-    ∃ K c Q κ τ₀ Q' Ds cl0 : ℝ,0 ≤ Ds ∧ 0<cl0 ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
+    ∃ K c Q κ τ₀ Q' Ds cl0 : ℝ,0 ≤ K ∧ 0<c ∧ 0 ≤ Q ∧ 0 ≤ κ ∧ 0<τ₀ ∧ 0 ≤ Q' ∧ 0 ≤ Ds ∧ 0<cl0 ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
     ∀ (dd : SlabCoord (Site n M)) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type} [Fintype ι] (a τ : ι → ℝ)
     (z : ι → ℤ × ℤ) {τmax : ℝ},0 ≤ H → 0 ≤ τmax → (∀ ν',0 ≤ H+τ ν') → (∀ ν',τ ν' ≤ τmax) →
     ∀ (χ : ℝ → ℝ),Continuous χ → ∀ (G : Ten (SlabCoord (Site n M)) 2),SlotSymmetric G.ofLp → ∀ (P m : ℕ)
@@ -160,7 +160,7 @@ theorem gr_sum_slab_coarse3 {ν : ℝ} (hν : 0<ν) :
   obtain ⟨K,c,Q,D,cl,hK,hc,hQ,hD,hcl,hL⟩ := loc_coarse3 hν
   obtain ⟨κ,τ₀,Q',D',cl',hκ,hτ₀,hQ',hD',hcl',hI⟩ := ins_coarse3 hν
   obtain ⟨cl0,hcl0,hlam⟩ := lam_lower hν
-  refine ⟨K,c,Q,κ,τ₀,Q',max (D/cl) (D'/cl'),cl0,le_max_of_le_left (div_nonneg hD hcl.le),hcl0,?_⟩
+  refine ⟨K,c,Q,κ,τ₀,Q',max (D/cl) (D'/cl'),cl0,hK,hc,hQ,hκ,hτ₀,hQ',le_max_of_le_left (div_nonneg hD hcl.le),hcl0,?_⟩
   intro n M _ ε hε hs hn dd b0 H sc ι _ a τ z τmax hH hτmax hτ hτ' χ hχ G hG P m C Lχ Cχ Tst B T Td Kt hb0 hsc hC hT
     hTd hKt hδ1 hw hTst decay hLχ hLip hCχ η hηc hη0 e N hN hM R δl hδl happ hr1 hr2 Bd hBd hτH Fs Jb hFs hJb hE hηr hηi hηs
     hlast hB

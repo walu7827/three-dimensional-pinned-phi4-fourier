@@ -22,7 +22,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 8000000 in
 /-- **le:gr-sum for the test on one slab, sequence inputs.** -/
 theorem gr_slab_test2 {ν : ℝ} (hν : 0<ν) :
-    ∃ K c Q κ τ₀ Q' Ds cl0 Ac κi τi Qi Bd' : ℝ,0 ≤ Ds ∧ 0<cl0 ∧ 0 ≤ Ac ∧ 0 ≤ κi ∧ 0<τi ∧ 0 ≤ Qi ∧ 0 ≤ Bd' ∧
+    ∃ K c Q κ τ₀ Q' Ds cl0 Ac κi τi Qi Bd' : ℝ,0 ≤ K ∧ 0<c ∧ 0 ≤ Q ∧ 0 ≤ κ ∧ 0<τ₀ ∧ 0 ≤ Q' ∧ 0 ≤ Ds ∧ 0<cl0 ∧ 0 ≤ Ac ∧ 0 ≤ κi ∧ 0<τi ∧ 0 ≤ Qi ∧ 0 ≤ Bd' ∧
     ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
     ∀ (dd : (SlabCoord (Site n M))) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
     {χ χ' : ℝ → ℝ} (hχd : ∀ r,HasDerivAt χ (χ' r) r) (hχ' : Continuous χ') (hχ0 : χ 0=0)
@@ -72,10 +72,10 @@ theorem gr_slab_test2 {ν : ℝ} (hν : 0<ν) :
       (1-(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u) (cSum (j:=2*i+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u))) ≤
       (1+(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u) (cSum (j:=2*(i-1)+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u)))+
         ∫ u in (0)..B,3*η0 := by
-  obtain ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,hDs,hcl0,hAc,hcper,hco⟩ := gr_slab_test hν
+  obtain ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,hK,hc,hQ,hκ,hτ₀,hQ',hDs,hcl0,hAc,hcper,hco⟩ := gr_slab_test hν
   obtain ⟨κi,τi,Qi,hκi,hτi,hQi,hins⟩ := ins_coarse hν
   obtain ⟨Bd',hBd',hdT⟩ := dT_uniform hν
-  refine ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,κi,τi,Qi,Bd',hDs,hcl0,hAc,hκi,hτi,hQi,hBd',?_⟩
+  refine ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,κi,τi,Qi,Bd',hK,hc,hQ,hκ,hτ₀,hQ',hDs,hcl0,hAc,hκi,hτi,hQi,hBd',?_⟩
   intro n M _ ε hε hs hn dd b0 H sc ι _ a τ z χ χ' hχd hχ' hχ0 G hG hG1 P m C C1 B p Xχ' Tst Rd Cl κl μl μs
     κR Kr0 T Kt F η0 S0b N R hb0 hH hτH hsc hc1 hc hB hp hP hX hX' hL hLip hTst decay decay1 hUB hRd
     hCl hμl hκl hloc hμs hκR hΨ hΦ hKr0 hKr hT hTU hKt hδ1 hw hN hM happ hr1 hr2 hS0b hF hηr hηi hηs hlast
