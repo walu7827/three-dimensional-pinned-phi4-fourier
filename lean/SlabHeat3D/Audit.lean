@@ -457,3 +457,5 @@
 #print axioms SlabHeat3D.retG_one_int
 #print axioms SlabHeat3D.integral_split_le
 #print axioms SlabHeat3D.interval_iter
+#print axioms SlabHeat3D.coarse_PX
+#print axioms SlabHeat3D.coarse_insW

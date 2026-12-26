@@ -783,6 +783,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 因为 $r_1-r_a\le T_0$，这正是 `energy_iterate` 的单步，取 $\eta=KT_0+\eta_1$（`interval_iter`）。
   - 结论有两条：上确界界 $E\le(C_{\rm src}XT_0+\eta)/(1-q)$；源项关闭后衰减为 $q^M(\dots)+\eta/(1-q)$。
   - 求和张量的能量 $E(r)=\sum_i(1+\xi)^{2i+4}\|w_iZ_i(r)\|^2$ 在 $r=0$ 为零（`recZ_zero`），且连续（`slabSum_cont`）。
+- **检验的插入幂是粗量**（`M4InsPowCoarse.lean`，已机器验证）：`coarse_PX`、`coarse_insW`。
+  - 用途：下降误差与插入误差的可略引理（`negl_descE`、`negl_insSumS`）都以假设 `hW` 的形式需要 $l(1+(2i+6)s_a)^l$ 为粗量，这里补出该假设。
+  - 设定：$l\le P_*=\lceil k^8u_*^2\rceil$，$i\le C(1+k)$，$s_a\le T_*^{C_0}=e^{C_0ku_*}$。
+  - 一般形式（`coarse_PX`）：底数 $1\le X\le e^{D(1+k+ku_*)}$ 时，$P_*X^{P_*}\le e^{C(1+k^{11}u_*^3)}$ 是粗量。理由是指数 $P_*\log X\lesssim k^9u_*^3$，低于粗尺度。
+  - 由此得 `coarse_insW`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
