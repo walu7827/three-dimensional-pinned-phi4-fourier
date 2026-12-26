@@ -945,6 +945,7 @@ import SlabHeat3D.M4EndNegl
 import SlabHeat3D.M4TopRemNegl
 import SlabHeat3D.M4TestLevels
 import SlabHeat3D.M4SlocSeq
+import SlabHeat3D.M4DescTest
 import SlabHeat3D.M4SrcNegl
 import SlabHeat3D.M4RetPlain
 import SlabHeat3D.M4IntervalIter

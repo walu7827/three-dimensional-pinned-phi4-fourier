@@ -469,3 +469,4 @@
 #print axioms SlabHeat3D.rhoB_nonneg
 #print axioms SlabHeat3D.sloc_seq
 #print axioms SlabHeat3D.kerG_mono_a
+#print axioms SlabHeat3D.desc_test_pt
