@@ -55,5 +55,30 @@ theorem desc_cut_change (hn : 0<n) {U : Matrix (Site n M) (Site n M) ℝ} (hu : 
   rw [norm_smul,Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_left hW (abs_nonneg _)
 
+/-- **The return integral on a segment as an operator.** -/
+theorem ret_seg_le (hn : 0<n) {U : Matrix (Site n M) (Site n M) ℝ} (hu : Uᵀ=U) {T Td Kt : ℝ} (hT : 0 ≤ T)
+    (hTd : T ≤ Td) (hKt : (∫ t in T..Td,‖kernel197 U t true‖) ≤ Kt) {j : ℕ} (W : Ten (SlabCoord (Site n M)) j) :
+    ‖(∫ t in T..Td,((6:ℝ) • (cSum (j:=j) (returnMatrix203 U t) :
+      Ten (SlabCoord (Site n M)) j →L[ℝ] Ten (SlabCoord (Site n M)) j))) W‖ ≤ 6*j*Kt*‖W‖ := by
+  have hRc := return_cont203 U
+  set F : ℝ → (Ten (SlabCoord (Site n M)) j →L[ℝ] Ten (SlabCoord (Site n M)) j) :=
+    fun t => (6:ℝ) • (cSum (j:=j) (returnMatrix203 U t) : Ten (SlabCoord (Site n M)) j →L[ℝ] Ten (SlabCoord (Site n M)) j)
+  have hFc : Continuous F := continuous_const.smul (cSum_cont hRc)
+  have hKc : Continuous fun t => ‖kernel197 U t true‖ := continuous_norm.comp (continuous_matrix (kernel_cont203 U))
+  have hFn : ‖∫ t in T..Td,F t‖ ≤ 6*j*Kt := by
+    refine (intervalIntegral.norm_integral_le_integral_norm hTd).trans ?_
+    have hmono : (∫ t in T..Td,‖F t‖) ≤ ∫ t in T..Td,6*j*‖kernel197 U t true‖ := by
+      refine intervalIntegral.integral_mono_on hTd (hFc.norm.intervalIntegrable _ _)
+        ((continuous_const.mul hKc).intervalIntegrable _ _) fun t ht => ?_
+      simp only [F]
+      rw [norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 6)]
+      have := cSum_ret_le hn hu (hT.trans ht.1) (j:=j)
+      nlinarith
+    refine hmono.trans ?_
+    rw [intervalIntegral.integral_const_mul]
+    have : (0:ℝ) ≤ 6*j := by positivity
+    exact mul_le_mul_of_nonneg_left hKt this
+  exact (ContinuousLinearMap.le_opNorm _ W).trans (mul_le_mul_of_nonneg_right hFn (norm_nonneg W))
+
 end
 end SlabHeat3D
