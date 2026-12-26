@@ -788,6 +788,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 设定：$l\le P_*=\lceil k^8u_*^2\rceil$，$i\le C(1+k)$，$s_a\le T_*^{C_0}=e^{C_0ku_*}$。
   - 一般形式（`coarse_PX`）：底数 $1\le X\le e^{D(1+k+ku_*)}$ 时，$P_*X^{P_*}\le e^{C(1+k^{11}u_*^3)}$ 是粗量。理由是指数 $P_*\log X\lesssim k^9u_*^3$，低于粗尺度。
   - 由此得 `coarse_insW`。
+- **下降误差中的核积分**（`M4KerIntNegl.lean`，已机器验证）：`kerG_nonneg`、`negl_kerG_tail`、`coarse_kerG_head`。
+  - `negl_descE` 需要两条输入，对象是 `ker_decay_S` 的可积衰减 $g_0=\mathrm{kerG}$（常数 $L,c_{\rm mix},a,\sigma$ 一致）：
+    - 尾部 $\int_{U_*}^{nB}g_0$ 可略：由 `kerG_tail_le`，尾部 $\le Lc_{\rm mix}a^4\sigma^2\cdot13(1+U_*)^{-1/13}$，而 $(1+U_*)^{-1/13}\le n^{-1/130000}$（`negl_delay_Ustar`）。
+    - 头部 $\int_0^{U_*}g_0$ 是粗量：头部 $\le13Lc_{\rm mix}a^4\sigma^2$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

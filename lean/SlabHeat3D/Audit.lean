@@ -459,3 +459,6 @@
 #print axioms SlabHeat3D.interval_iter
 #print axioms SlabHeat3D.coarse_PX
 #print axioms SlabHeat3D.coarse_insW
+#print axioms SlabHeat3D.kerG_nonneg
+#print axioms SlabHeat3D.negl_kerG_tail
+#print axioms SlabHeat3D.coarse_kerG_head
