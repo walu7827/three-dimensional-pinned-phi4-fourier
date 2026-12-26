@@ -611,3 +611,6 @@
 #print axioms SlabHeat3D.gr_delta_seq3
 #print axioms SlabHeat3D.locErr3
 #print axioms SlabHeat3D.loc_coarse3
+#print axioms SlabHeat3D.negl_inv_n
+#print axioms SlabHeat3D.negl_shiftErr3
+#print axioms SlabHeat3D.negl_locErr3

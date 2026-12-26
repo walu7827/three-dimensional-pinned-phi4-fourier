@@ -1037,6 +1037,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 当 $T\ge1$ 时 $T^{-2}\le2(1+T)^{-1/6}$（`inv_sq_le_rpow`），所以 $\delta\le D'(1+T)^{-1/6}$。
   - 于是在 $T=T_*$ 处最终有 $\delta<1$，并且对 $i\le m_{\rm test}$ 有 $((1-\delta)/(1+\delta))^i\ge1/2$。
 - **返回项的截断误差同样改读和张量上的交换子（`loc_coarse3`、`locErr3`）**：`loc_coarse` 里 `cutErrT` 的交换子输入原先取 $j\sqrt{\nu^2+12}F$。由于 $(1/\nu^2)^3J_ZZ$ 这一项不小，也改为输入 $J_b$（`cperB`）。`gr_sum_slab_coarse3` 与 `gr_slab_test` 已随之改用 `locErr3`。
+- **局部化与平移误差沿序列可忽略（M4LocShiftNegl）**：
+  - `negl_shiftErr3`：设 $j,s_a,H,F$ coarse，$n\varepsilon^2$ 有界，`layerB` 与 $J_b$ 为 Negl，行截断 $R$ coarse 且 $e^{2H\kappa}e^{-\tau_0R}\le1/n$。则 `shiftErr3` 为 Negl。
+  - `negl_locErr3`：再设 $T$ coarse，$e^{TK}e^{-cR}\le1/n$，且 $(12/(N+1))^{1/4}$ 为 Negl。则 `locErr3` 为 Negl。
+  - 两者共用一个 $R$。沿序列取 $R=\mathrm{rgCut}(H+T_*,\max(\kappa,K),\min(\tau_0,c))$，它对两者都成立。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
