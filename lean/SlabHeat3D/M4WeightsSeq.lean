@@ -60,7 +60,7 @@ theorem weights_seq {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
       0 ≤ K ∧ 0<δ ∧ 0 ≤ Cf ∧ 0 ≤ D0 ∧ 0 ≤ κe ∧ 0 ≤ KX ∧ 0 ≤ KC ∧ 0 ≤ sa ∧ 0 ≤ Hh ∧ 0 ≤ Bd ∧ 0 ≤ κg ∧
       0<τg ∧ 0 ≤ Qg ∧ 0 ≤ Bd1 ∧ 0 ≤ κ1 ∧ 0<τ1 ∧ 0 ≤ Q1 ∧ 0 ≤ κ2 ∧ 0<τ2 ∧ 0 ≤ Q2 ∧ 0 ≤ Kend ∧ 0 ≤ Lk ∧
       0 ≤ mc ∧ 2 ≤ cA ∧
-    ∃ μs κR κS KW cd : ℝ,0<μs ∧ 0 ≤ κR ∧ 0 ≤ κS ∧ 0 ≤ KW ∧ 0 ≤ cd ∧
+    ∃ μs κR κS KW cd : ℝ,0<μs ∧ 0 ≤ κR ∧ 0 ≤ κS ∧ 0 ≤ KW ∧ 0 ≤ cd ∧ mc=mixedCost44 ν (Real.exp (cd*(1+1))) ∧
     ∃ T : ℝ,0 ≤ T ∧ ∀ᶠ k in atTop,
     ∃ Sn Ss Sn' Ss' Sl : ℝ → Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ,Continuous Sn ∧ Continuous Ss ∧
       (∀ t ∈ Icc 0 T0,t ≠ T1 → (Sn t).PosSemidef ∧ (Ss t).PosSemidef ∧
@@ -140,7 +140,7 @@ theorem weights_seq {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
   refine ⟨T0,T1,ξ,ξt/2,1+κ*τ/4,1-κ*τ/4,hT1m.1,hT1m.2,hξ0,by linarith,by linarith,half_pos hξt,by linarith,
     by linarith,by linarith,τ,K,δ,Cf,D0,κe,KX,KC,sa,Hh,Bd,κg,τg,Qg,Bd1,κ1,τ1,Q1,κ2,τ2,Q2,Kend,Lk,mc,cA,
     hK,hδ,hCf,hD0,hκe,hKX,hKC,hsa,hHh,hBd,hκg,hτg,hQg,hBd1,hκ1',hτ1',hQ1,hκ2,hτ2,hQ2,hKend,hLk,hmc,le_max_left _ _,
-    μs,κR,κS,|τ| *(S.card*KA),cd,hμs,hκR,hκS,by positivity,hcd,T,hT0',?_⟩
+    μs,κR,κS,|τ| *(S.card*KA),cd,hμs,hκR,hκS,by positivity,hcd,rfl,T,hT0',?_⟩
   have ev1 : ∀ᶠ k in atTop,N ≤ nS k := hn.eventually (eventually_ge_atTop N)
   have hmin : 0 < min (min e0 e1) (min E (η₀*ν^2/3)) :=
     lt_min (lt_min he0p he1) (lt_min hE (div_pos (mul_pos hη₀ (pow_pos p 2)) (by norm_num)))

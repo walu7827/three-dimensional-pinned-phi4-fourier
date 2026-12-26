@@ -511,3 +511,8 @@
 #print axioms SlabHeat3D.winB_mono
 #print axioms SlabHeat3D.eta1B_mono
 #print axioms SlabHeat3D.testRem_mono_b0
+#print axioms SlabHeat3D.recF_nonneg
+#print axioms SlabHeat3D.recF_mono_S0
+#print axioms SlabHeat3D.newErrS_mono_Cd
+#print axioms SlabHeat3D.descTestB_mono_S0
+#print axioms SlabHeat3D.srcEtaB_mono_S0

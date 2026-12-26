@@ -899,6 +899,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 层余项 $R_m$ 以 "$\|Z\|+\sqrt n\|\mathsf CZ\|\le F\Rightarrow R_m(i,Z)\le R_1(i)$" 输入；末次插入 `hη4` 与诸显式界 $\le\eta_0$ 作为假设，留给序列层面处理。权：$\sigma=2$，回返窗 $[0,U_*]$，$\theta=\xi_l/4$。
 - **M4TestLastIns**（固定 $k$ 的末次插入）：`test_last_ins`。`slab_coarse_Y`（le:gr-sum 第一界，阶乘范数）给出 $\sum_l4^l\|w_iZ_{i,l}(r)\|^2\le Y=(a'/b')(e^{b'B}-1)$（对 $r$ 单调）；再由 `last_ins_le` 与沿递推的插入界 $\|\mathcal PZ_{i,l}\|\le p\|Z_{i,l}\|+q$（$l\le P$），得 `slab_energy_iter` 的 `hη4`：$|2b_0\langle(c_iW)^{\otimes}Z_i,\mathcal PZ_{i,P}\rangle|\le4b_0\sigma^{j_i}(p2^{-P}Y+\sqrt Y\,w_iq)$，对任意 $\|W\|\le\sigma$。
 - **余项界对 $a$、$b_0$ 单调**（[M4MonoAux](SlabHeat3D/M4MonoAux.lean)）：`winB_mono`、`eta1B_mono`（对 $a$ 与 $b_0$）、`testRem_mono_b0`。序列上权重给出 $\lVert U^{-1}\rVert\le1/\nu$、$b_0=n\varepsilon_*^2\le\ell+1$，而 `negl_eta1`、`negl_testRem` 取固定的 $a,b_0$；单调性让固定常数控制序列值。纯技术引理，不改变纸面路径。
+- **误差界对源范数单调，使误差对测试一致**（[M4MonoS0](SlabHeat3D/M4MonoS0.lean)）：源 $S_0=n\varepsilon\mathsf R G$ 只以 $\lVert S_0\rVert$ 作为非负因子进入 `recF`、`descTestB`、`srcEtaB`；`recF_nonneg`、`recF_mono_S0`、`newErrS_mono_Cd`、`descTestB_mono_S0`、`srcEtaB_mono_S0` 给出这些界对 $\lVert S_0\rVert$ 单调。配合 $\lVert S_0\rVert\le\lvert n\varepsilon\rvert\,\mathrm{raiseCost}\,\lVert G\rVert$ 与 `weakAt_of_test_norm` 的范数归一，误差界不依赖 $G$，从而 (weak) 的常数对所有测试一致。另：`weights_seq` 补出 `mc=mixedCost44 ν e^{2cd}`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
