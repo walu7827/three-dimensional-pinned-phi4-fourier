@@ -1005,6 +1005,7 @@ import SlabHeat3D.M4LamNorm
 import SlabHeat3D.M4TopWeak
 import SlabHeat3D.M4TopInt
 import SlabHeat3D.M4TopRead
+import SlabHeat3D.M4GrWeakSeq
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

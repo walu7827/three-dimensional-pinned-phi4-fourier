@@ -643,3 +643,6 @@
 #print axioms SlabHeat3D.top_int_generic
 #print axioms SlabHeat3D.top_int_seq
 #print axioms SlabHeat3D.top_read_le
+#print axioms SlabHeat3D.rpow_quarter_mul_inv_sqrt
+#print axioms SlabHeat3D.hStar_le_ev
+#print axioms SlabHeat3D.grWeak_seq

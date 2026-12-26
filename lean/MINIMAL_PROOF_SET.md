@@ -1086,6 +1086,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **末升读数的检验范数形式（M4TopRead）**：`top_read_le` 由以下四个输入组合而成：`top_rise`；$d(h)\le\Lambda_d$（le:gr-weak，`dRead_test_le`）；$\lVert O_jh\rVert\le N$（检验分级，$\le e^{c(i+3)}\lVert x\rVert_-$）配合 Gram 下界 $j!(1-\varepsilon\rho)\sum h^2\le\lVert O_jh\rVert^2$（`slotObs_norm_sq_ge`，$\varepsilon\rho\le\frac12$）；$|\mathsf RZ|\le c_{\mathsf R}\lVert Z\rVert$（`slab_raise_le`）。
   - 结论：$|\mathrm{rise}_i|\le|n\varepsilon|\big((j+2)!(j+1)\Lambda_d+\sqrt2\sqrt{(j+2)!}\,N\,\varepsilon\rho\,c_{\mathsf R}\big)\lVert Z_i\rVert$。
   - 第一项中 $|n\varepsilon|\Lambda_d\sim\sqrt{b_0}\,e^{C(k+1)^5}$；第二项中 $|n\varepsilon|\varepsilon=b_0$。两项都乘 $\int\lVert Z_m\rVert\le D(1+k)^2e^{-k^8/2}$（`top_int_seq`）。
+- **沿序列的 le:gr-weak（M4GrWeakSeq）**：纸面 le:gr-weak 配合 technical.tex 的尺度：检验到次数 $d_*=2(m_*+1)$，测试的末升在 $j=2(m+2)+2$（$m=m_{\rm test}$）处读出。
+  - `grWeak_seq`：沿序列，对每个检验 $x$，$d(x_{m+2})\le(\lVert x\rVert+\lVert\Pi_W\mathcal K^*x\rVert)\,n^{-1/2}e^{C(k+1)^5}$。
+  - `slab_gr_weak` 的条件最终都成立：位置极大值的衰减（`slab_position_decay_q`）；$\varepsilon\le\sqrt{\ell_1}/\sqrt n$；$m+2\le2k+5$（`hStar_le_ev`，由 $h_*\le32\log(k+1)+2$）；$20C_1(k+1)^5\le\log n$（`coarse_cut11`）；关于 $m_*$ 的两个小量条件（`coarse_mStar_exp`，$n^{-1/4}\to0$）。
+  - 常数 $C_1$、$C_2$ 取自 `weak_C1_exists`、`second_C2_exists`，只依赖 $\nu$、衰减常数、$\ell_1$ 与 $C_g$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
