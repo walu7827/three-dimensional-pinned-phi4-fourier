@@ -681,3 +681,5 @@
 #print axioms SlabHeat3D.loc_rd_slab
 #print axioms SlabHeat3D.negl_cut_mul
 #print axioms SlabHeat3D.negl_locRdA
+#print axioms SlabHeat3D.weak2_test_le
+#print axioms SlabHeat3D.grWeak2_seq
