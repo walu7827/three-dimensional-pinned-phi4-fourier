@@ -101,33 +101,34 @@ theorem sqrt_le_one_add {x : ℝ} (hx : 0 ≤ x) : Real.sqrt x ≤ 1+x := by
 
 variable {nS : ℕ → ℕ}
 
-/-- **One coarse size for the recursion of the test** (`recF_unif` with the scales of the test). -/
-theorem recF_test (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 0 ≤ ℓ1) (εS : ℕ → ℝ)
+/-- The decay constant `e^{c(1+T_L/n)}` of the test. -/
+def testCL (c H : ℝ) (n : ℕ) : ℝ := Real.exp (c*(1+((mTest n:ℝ)+2*Pstar n+3)*(n*testB n+2*H)/n))
+
+/-- The insertion bound `e^{C_g(2m+5)\log(2+T_*)}` of the test. -/
+def testp (Cg : ℝ) (n : ℕ) : ℝ := Real.exp (max Cg 0*((2*mTest n+5:ℕ):ℝ)*Real.log (2+Tst n))
+
+/-- The rise bound `(2m+4)\sqrt{\ell_1Q(C)B}` of the test. -/
+def testKr0 (ν ℓ1 C : ℝ) (n : ℕ) : ℝ := (2*(mTest n:ℝ)+4)*Real.sqrt (ℓ1*riseQ ν C*testB n)
+
+/-- **The scales of the test along the sequence**: the decay constant, the insertion bound, the
+window and the seeds are coarse; the rise bound is `e^{C(1+k^9u^2)}`, the insertion rate `e^{C(1+k^2u)}`. -/
+theorem test_scale_facts (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 0 ≤ ℓ1) (εS : ℕ → ℝ)
     (hε0 : ∀ j,0 ≤ εS j) (hnε : ∀ j,(nS j:ℝ)*εS j^2 ≤ ℓ1) {c Cg Dχ : ℝ} (hc : 0 ≤ c) (hDχ : 0 ≤ Dχ)
     (HS : ℕ → ℝ) (hH0 : ∀ j,0 ≤ HS j) (hH : Coarse nS HS) :
-    ∃ YS : ℕ → ℝ,Coarse nS YS ∧ ∀ᶠ j in atTop,∀ i ≤ mTest (nS j),∀ l ≤ Pstar (nS j),
-      0 ≤ recF (nS j) ν (εS j)
-        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
-          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
-          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) 1 1))
-        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
-          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
-          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) (Dχ/testB (nS j)) 1))
-        (scTest (nS j)) ((nS j:ℝ)*εS j^2) (Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))) 1
-        (|(nS j:ℝ)*εS j| * raiseCost ν 1) i l ∧
-      recF (nS j) ν (εS j)
-        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
-          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
-          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) 1 1))
-        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
-          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
-          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) (Dχ/testB (nS j)) 1))
-        (scTest (nS j)) ((nS j:ℝ)*εS j^2) (Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))) 1
-        (|(nS j:ℝ)*εS j| * raiseCost ν 1) i l ≤ YS j := by
+    ∃ C1 : ℝ,0 ≤ C1 ∧ (∀ j,1 ≤ testCL c (HS j) (nS j)) ∧ Coarse nS (fun j => testCL c (HS j) (nS j)) ∧
+      Coarse nS (fun j => testp Cg (nS j)) ∧ Coarse nS (fun j => testB (nS j)) ∧
+      Coarse nS (fun j => x00 (nS j) ν (εS j) (testCL c (HS j) (nS j)) (testB (nS j)) 1 1) ∧
+      Coarse nS (fun j => x00 (nS j) ν (εS j) (testCL c (HS j) (nS j)) (testB (nS j)) (Dχ/testB (nS j)) 1) ∧
+      Coarse nS (fun j => 1*(|(nS j:ℝ)*εS j| * raiseCost ν 1)/Real.sqrt (nS j)) ∧
+      (∀ᶠ j in atTop,testKr0 ν ℓ1 (testCL c (HS j) (nS j)) (nS j) ≤
+        Real.exp (C1*(1+(cutDegree (nS j):ℝ)^9*cutU (nS j)^2))) ∧
+      (∀ᶠ j in atTop,(nS j:ℝ)*εS j^2*testp Cg (nS j)*testB (nS j) ≤
+        Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j)))) ∧
+      (∀ᶠ j in atTop,HS j ≤ (nS j:ℝ)/2) := by
   set K : ℕ → ℝ := fun j => (cutDegree (nS j):ℝ) with hKd
   set u : ℕ → ℝ := fun j => cutU (nS j) with hud
-  set CL : ℕ → ℝ := fun j => Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j)) with hCLd
-  set pk : ℕ → ℝ := fun j => Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j))) with hpkd
+  set CL : ℕ → ℝ := fun j => testCL c (HS j) (nS j) with hCLd
+  set pk : ℕ → ℝ := fun j => testp Cg (nS j) with hpkd
   set A : ℝ := ℓ1*riseQ ν 1 with hAd
   have hQ1 : 0 ≤ riseQ ν 1 := by
     unfold riseQ; have := (mixed_cost_pos (ν:=ν) zero_lt_one).le; have := physRowConst_nonneg ν; positivity
@@ -163,14 +164,14 @@ theorem recF_test (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 
     nlinarith
   have hCLc : Coarse nS CL := coarse_of_le_exp hn (C:=226*c) (by positivity) (by
     filter_upwards [hCLb,eK] with j hj hK
-    rw [abs_of_pos (Real.exp_pos _)]
+    rw [abs_of_pos (show 0 < CL j from Real.exp_pos _)]
     refine hj.trans (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (poly_mono_29 hK (cutU_ge_one hK)).2.1 (by positivity))))
   have hpkb : ∀ᶠ j in atTop,pk j ≤ Real.exp (438*max Cg 0*(1+K j^2*u j)) := by
     filter_upwards [eK] with j hK
     exact Real.exp_le_exp.2 (pk_exponent hK hCg)
   have hp : Coarse nS pk := coarse_of_le_exp hn (C:=438*max Cg 0) (by positivity) (by
     filter_upwards [hpkb,eK] with j hj hK
-    rw [abs_of_pos (Real.exp_pos _)]
+    rw [abs_of_pos (show 0 < pk j from Real.exp_pos _)]
     have h := poly_mono_29 hK (cutU_ge_one hK)
     exact hj.trans (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (h.1.trans h.2.1) (by positivity))))
   have hBc : Coarse nS (fun j => testB (nS j)) :=
@@ -178,21 +179,16 @@ theorem recF_test (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 
       rw [abs_of_pos (by linarith [one_le_testB (nS j)]),abs_of_nonneg (by positivity)]; exact testB_le _)
   have hB0 : ∀ j,0 ≤ testB (nS j) := fun j => by linarith [one_le_testB (nS j)]
   have hrc : 0 ≤ raiseCost ν 1 := Real.sqrt_nonneg _
-  refine recF_unif hn ν (C1:=C1) (C2:=34) hC1 (by norm_num) hℓ (fun j => mTest (nS j)) (fun j => Pstar (nS j))
-    (Eventually.of_forall fun j => mTest_lin _) (fun j => le_rfl) εS (fun j => testB (nS j)) CL pk (fun _ => 1)
-    (fun j => Dχ/testB (nS j)) (fun j => |(nS j:ℝ)*εS j| * raiseCost ν 1) (fun _ => 1)
-    (fun j => (2*(mTest (nS j):ℝ)+4)*Real.sqrt (ℓ1*riseQ ν (CL j)*testB (nS j)))
-    (fun j => ((2*mTest (nS j)+4:ℕ):ℝ)*Real.exp (3*((cutDegree (nS j):ℝ)^8+1))) (fun j => scTest (nS j))
-    hε0 hnε hB0 (fun j => (Real.exp_pos _).le) hp (fun _ => zero_le_one) (fun j => div_nonneg hDχ (hB0 j))
-    (fun j => mul_nonneg (abs_nonneg _) hrc) (fun _ => zero_le_one) ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    (fun j i hi => scTest_le (nS j) hi) (coarse_scTest hn)
-  · exact coarse_x00 hn ν hℓ εS CL (fun j => testB (nS j)) (fun _ => 1) (fun _ => 1) hε0 hnε
+  have hX1 : Coarse nS (fun j => x00 (nS j) ν (εS j) (CL j) (testB (nS j)) 1 1) := by
+    exact coarse_x00 hn ν hℓ εS CL (fun j => testB (nS j)) (fun _ => 1) (fun _ => 1) hε0 hnε
       (fun j => (Real.exp_pos _)) hCLc hB0 hBc ((Coarse.const hn 1).mono (Eventually.of_forall fun j => by simp))
-  · exact coarse_x00 hn ν hℓ εS CL (fun j => testB (nS j)) (fun j => Dχ/testB (nS j)) (fun _ => 1) hε0 hnε
+  have hX2 : Coarse nS (fun j => x00 (nS j) ν (εS j) (CL j) (testB (nS j)) (Dχ/testB (nS j)) 1) := by
+    exact coarse_x00 hn ν hℓ εS CL (fun j => testB (nS j)) (fun j => Dχ/testB (nS j)) (fun _ => 1) hε0 hnε
       (fun j => (Real.exp_pos _)) hCLc hB0 hBc (coarse_of_bdd (nS:=nS) hn (C:=Dχ) (Eventually.of_forall fun j => by
         rw [mul_one,abs_of_nonneg (div_nonneg hDχ (hB0 j))]
         exact div_le_self hDχ (one_le_testB _)))
-  · refine coarse_of_bdd (nS:=nS) hn (C:=Real.sqrt ℓ1*raiseCost ν 1) ?_
+  have hXc : Coarse nS (fun j => 1*(|(nS j:ℝ)*εS j| * raiseCost ν 1)/Real.sqrt (nS j)) := by
+    refine coarse_of_bdd (nS:=nS) hn (C:=Real.sqrt ℓ1*raiseCost ν 1) ?_
     filter_upwards [eN] with j hN
     have hn0 : (0:ℝ) < nS j := by have : (4:ℝ) ≤ nS j := by exact_mod_cast hN
                                   linarith
@@ -209,8 +205,8 @@ theorem recF_test (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 
       rw [one_mul,mul_div_right_comm,e]
     rw [this,abs_of_nonneg (by have := hε0 j; positivity)]
     exact mul_le_mul_of_nonneg_right hb hrc
-  · intro j; have := hB0 j; positivity
-  · filter_upwards [hCLb,eK] with j hj hK
+  have hKr : ∀ᶠ j in atTop,testKr0 ν ℓ1 (CL j) (nS j) ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^9*cutU (nS j)^2)) := by
+    filter_upwards [hCLb,eK] with j hj hK
     have hu := cutU_ge_one hK
     have hP := poly_mono_29 hK hu
     have hX0 : 0 ≤ ℓ1*riseQ ν (CL j)*testB (nS j) := by
@@ -250,13 +246,8 @@ theorem recF_test (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 
     have hk1 : K j ≤ 1+K j^9*u j^2 := by linarith [hP.1,hP.2.2]
     simp only [C1,K,u] at hk1 hq ⊢
     nlinarith
-  · filter_upwards [eK,eN] with j hK hN i hi
-    exact (riseK_le (by omega) (by
-      unfold riseQ; have := (mixed_cost_pos (ν:=ν) (Real.exp_pos (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j)))).le
-      have := physRowConst_nonneg ν; positivity) (hB0 j) (hnε j) i).trans
-      (mul_le_mul_of_nonneg_right (by have : (i:ℝ) ≤ mTest (nS j) := by exact_mod_cast hi
-                                      linarith) (Real.sqrt_nonneg _))
-  · filter_upwards [hpkb,eK] with j hj hK
+  have hq : ∀ᶠ j in atTop,(nS j:ℝ)*εS j^2*pk j*testB (nS j) ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j))) := by
+    filter_upwards [hpkb,eK] with j hj hK
     have hu := cutU_ge_one hK
     have hP := poly_mono_29 hK hu
     have hK0 : 0 ≤ K j := by linarith
@@ -274,6 +265,53 @@ theorem recF_test (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 
     have hk1 : K j ≤ 1+K j^2*u j := by linarith [hP.2.2]
     simp only [C1,K,u] at hk1 hq ⊢
     nlinarith
+  exact ⟨C1,hC1,hCL1,hCLc,hp,hBc,hX1,hX2,hXc,hKr,hq,eH⟩
+
+/-- **One coarse size for the recursion of the test** (`recF_unif` with the scales of the test). -/
+theorem recF_test (hn : Tendsto nS atTop atTop) {ν : ℝ} {ℓ1 : ℝ} (hℓ : 0 ≤ ℓ1) (εS : ℕ → ℝ)
+    (hε0 : ∀ j,0 ≤ εS j) (hnε : ∀ j,(nS j:ℝ)*εS j^2 ≤ ℓ1) {c Cg Dχ : ℝ} (hc : 0 ≤ c) (hDχ : 0 ≤ Dχ)
+    (HS : ℕ → ℝ) (hH0 : ∀ j,0 ≤ HS j) (hH : Coarse nS HS) :
+    ∃ YS : ℕ → ℝ,Coarse nS YS ∧ ∀ᶠ j in atTop,∀ i ≤ mTest (nS j),∀ l ≤ Pstar (nS j),
+      0 ≤ recF (nS j) ν (εS j)
+        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
+          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
+          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) 1 1))
+        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
+          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
+          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) (Dχ/testB (nS j)) 1))
+        (scTest (nS j)) ((nS j:ℝ)*εS j^2) (Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))) 1
+        (|(nS j:ℝ)*εS j| * raiseCost ν 1) i l ∧
+      recF (nS j) ν (εS j)
+        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
+          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
+          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) 1 1))
+        (coarseB (riseK (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)))
+          ((nS j:ℝ)*εS j^2*Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))*testB (nS j))
+          (x00 (nS j) ν (εS j) (Real.exp (c*(1+((mTest (nS j):ℝ)+2*Pstar (nS j)+3)*(nS j*testB (nS j)+2*HS j)/nS j))) (testB (nS j)) (Dχ/testB (nS j)) 1))
+        (scTest (nS j)) ((nS j:ℝ)*εS j^2) (Real.exp (max Cg 0*((2*mTest (nS j)+5:ℕ):ℝ)*Real.log (2+Tst (nS j)))) 1
+        (|(nS j:ℝ)*εS j| * raiseCost ν 1) i l ≤ YS j := by
+  obtain ⟨C1,hC1,hCL1,hCLc,hp,hBc,hX1,hX2,hXc,hKr,hq,-⟩ :=
+    test_scale_facts hn hℓ εS hε0 hnε (Cg:=Cg) hc hDχ HS hH0 hH
+  have eK : ∀ᶠ j in atTop,(1:ℝ) ≤ cutDegree (nS j) := (cutDegree_seq hn).eventually (eventually_ge_atTop 1)
+  have eN : ∀ᶠ j in atTop,4 ≤ nS j := hn.eventually (eventually_ge_atTop 4)
+  have hB0 : ∀ j,0 ≤ testB (nS j) := fun j => by linarith [one_le_testB (nS j)]
+  have hrc : 0 ≤ raiseCost ν 1 := Real.sqrt_nonneg _
+  refine recF_unif hn ν (C1:=C1) (C2:=34) hC1 (by norm_num) hℓ (fun j => mTest (nS j)) (fun j => Pstar (nS j))
+    (Eventually.of_forall fun j => mTest_lin _) (fun j => le_rfl) εS (fun j => testB (nS j))
+    (fun j => testCL c (HS j) (nS j)) (fun j => testp Cg (nS j)) (fun _ => 1)
+    (fun j => Dχ/testB (nS j)) (fun j => |(nS j:ℝ)*εS j| * raiseCost ν 1) (fun _ => 1)
+    (fun j => testKr0 ν ℓ1 (testCL c (HS j) (nS j)) (nS j))
+    (fun j => ((2*mTest (nS j)+4:ℕ):ℝ)*Real.exp (3*((cutDegree (nS j):ℝ)^8+1))) (fun j => scTest (nS j))
+    hε0 hnε hB0 (fun j => (Real.exp_pos _).le) hp (fun _ => zero_le_one) (fun j => div_nonneg hDχ (hB0 j))
+    (fun j => mul_nonneg (abs_nonneg _) hrc) (fun _ => zero_le_one) hX1 hX2 hXc ?_ hKr ?_ hq
+    (fun j i hi => scTest_le (nS j) hi) (coarse_scTest hn)
+  · intro j; unfold testKr0; have := hB0 j; positivity
+  · filter_upwards [eK,eN] with j hK hN i hi
+    exact (riseK_le (by omega) (by
+      unfold riseQ; have := (mixed_cost_pos (ν:=ν) (lt_of_lt_of_le zero_lt_one (hCL1 j))).le
+      have := physRowConst_nonneg ν; positivity) (hB0 j) (hnε j) i).trans
+      (mul_le_mul_of_nonneg_right (by have : (i:ℝ) ≤ mTest (nS j) := by exact_mod_cast hi
+                                      linarith) (Real.sqrt_nonneg _))
 
 end
 end SlabHeat3D
