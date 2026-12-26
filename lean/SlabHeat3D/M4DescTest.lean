@@ -4,6 +4,7 @@ import SlabHeat3D.M4RecSmall
 import SlabHeat3D.M4RecInputs
 import SlabHeat3D.M4KerTail
 import SlabHeat3D.M4RecF0
+import SlabHeat3D.M4RecLevelM
 
 /-!
 # M4: the descent error of the test recursion on one slab
@@ -43,6 +44,21 @@ def descTestB (ν : ℝ) (n i l : ℕ) (ε b0 B C p Xχ Xχ' S0n Gn Sa σ Cs μs
     ((2*i+3+3:ℕ)*δ*σ^(2*i+3+3-1)*X (i+1) l))+
   |b0| *(T*retGK i ai σ δ)*X i l
 
+/-- `twoA` at `(i,l)` reads `X` only at the levels `\le i`. -/
+theorem twoA_congr (A00 ε b0 B Sa nB K c1 : ℝ) {X Y : ℕ → ℕ → ℝ} :
+    ∀ i,(∀ i' ≤ i,∀ l,X i' l=Y i' l) → ∀ l,twoA A00 ε b0 B Sa nB K c1 X i l=twoA A00 ε b0 B Sa nB K c1 Y i l := by
+  intro i; induction i with
+  | zero =>
+    intro _ l; induction l with
+    | zero => simp [twoA]
+    | succ l ih => simp only [twoA]; rw [ih]
+  | succ i ihi =>
+    intro h l
+    have h' : ∀ i' ≤ i,∀ l,X i' l=Y i' l := fun i' hi' => h i' (by omega)
+    induction l with
+    | zero => simp only [twoA]; rw [ihi h' 0,h i (by omega) 0]
+    | succ l ihl => simp only [twoA]; rw [ihi h' (l+1),h i (by omega) (l+1),ihl]
+
 variable {n M : ℕ} [NeZero M]
 local notation "I" => Site n M
 local notation "J" => SlabCoord I
@@ -58,7 +74,7 @@ theorem desc_test_pt (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : T
     (G : Ten J 2) (hG : SlotSymmetric G.ofLp) (m P : ℕ)
     {C B p Xχ Xχ' Tst R Cl κ μ σ μs κR κS δ Lk mc a0 Kr0 : ℝ}
     (hb0 : b0=n*ε^2) (hH : 0 ≤ H) (hτH : ∀ i,|τ i| ≤ H) (hsc : ∀ i,0 ≤ sc i) (hc : 0<C) (hB : 0 ≤ B) (hp : 0 ≤ p)
-    (hP : ∀ i v,‖grP U H a τ z (2*i+4) v‖ ≤ p*‖v‖)
+    (hP : ∀ i ≤ m,∀ v,‖grP U H a τ z (2*i+4) v‖ ≤ p*‖v‖)
     (hX : ∀ u ∈ Icc 0 B,|χ u| ≤ Xχ) (hX' : ∀ u ∈ Icc 0 B,|χ' u| ≤ Xχ')
     (hTst : ((m:ℝ)+2*P+3)*(n*B+2*H) ≤ Tst)
     (decay : ∀ u ∈ Icc (0:ℝ) Tst,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
@@ -99,12 +115,24 @@ theorem desc_test_pt (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : T
   have h00' := rec00_rise hν hε hs hn b0 H sc a τ z hχ' G (hsc 0) hc hB hX' decayB
   set X := coarseB (riseK n ν ε C B) (b0*p*B) (x00 n ν ε C B Xχ ‖G‖) with hXd
   set X' := coarseB (riseK n ν ε C B) (b0*p*B) (x00 n ν ε C B Xχ' ‖G‖) with hX'd
-  have hXb := rec_slab_coarse0 hν hε hs hn b0 H sc a τ z hχc S0 hsc hc hB (by rw [hb0]; positivity) hp hX hP decayB
+  have hXb := rec_slab_coarse0_le hν hε hs m hn b0 H sc a τ z hχc S0 hsc hc hB (by rw [hb0]; positivity) hp hX hP decayB
     hx0 h00
-  have hCd := rec_slab_Cd0 hν hε hs hn b0 H sc a τ z hχd hχ' hχ0 S0 hsc hc hB (by rw [hb0]; positivity) hp hX hX' hP
-    decayB hx0 h00 hx0' h00' i l
-  have hTw := rec_twoRd_face hν hε hs hn dd b0 H sc a τ z hχc G hG hc hB hH hH hτ hτ' hsc decay hX X
-    (fun i l u hu => hXb i l u hu)
+  have hCd := rec_slab_Cd0_le hν hε hs m hn b0 H sc a τ z hχd hχ' hχ0 S0 hsc hc hB (by rw [hb0]; positivity) hp hX hX' hP
+    decayB hx0 h00 hx0' h00' i hi.le l
+  have hex : ∀ i' l',∃ K,∀ u ∈ Icc 0 B,‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i' l' u‖ ≤ K := fun i' l' => by
+    have hcn : Continuous fun u => ‖recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i' l' u‖ :=
+      (rec_slab_cont U U⁻¹ ε b0 H sc a τ z S0 hχc i' l').norm
+    obtain ⟨K,hK⟩ := (isCompact_Icc (a:=(0:ℝ)) (b:=B)).exists_bound_of_continuousOn hcn.continuousOn
+    exact ⟨K,fun u hu => by simpa using hK u hu⟩
+  set Xt : ℕ → ℕ → ℝ := fun i' l' => if i' ≤ m then X i' l' else Classical.choose (hex i' l') with hXtd
+  have hTw0 := rec_twoRd_face hν hε hs hn dd b0 H sc a τ z hχc G hG hc hB hH hH hτ hτ' hsc decay hX Xt
+    (fun i' l' u hu => by
+      simp only [Xt]; split_ifs with h
+      · exact hXb i' h l' u hu
+      · exact Classical.choose_spec (hex i' l') u hu)
+  have hTw : ∀ l',∀ u ∈ Icc 0 B,_ := fun l' u hu => by
+    have := hTw0 i l' u hu
+    rwa [twoA_congr _ _ _ _ _ _ _ _ i (X:=Xt) (Y:=X) (fun i' hi' l'' => if_pos (hi'.trans hi.le)) l'] at this
   set Aa := fun l' => twoA (ε*(2*(√(physRowConst ν^3)*EulerSum.mixedCost44 ν C*(Xχ*‖G‖)*13))) ε b0 B
     (∑ ν',|a ν'|) (n*B) (2*(physRowConst ν*physRowConst ν)*(13*EulerSum.mixedCost44 ν C))
     (√(physRowConst ν^3)*EulerSum.mixedCost44 ν C) X i l' with hAad
@@ -138,14 +166,14 @@ theorem desc_test_pt (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : T
     (Tst:=Tst) (T2:=T2) (δ:=δ) (Zs1:=X (i+1) l)
     hH hH hτ hτ' hb0 (hsc (i+1)) hc (Ustar_nonneg n) hUB (Ustar_nonneg n) hR hTst1 decay hCl hμ hκ hloc hσ hSs hSl hμs
     hκR hκS hΨ hΦ hSL (kerG Lk mc a0 σ) (kerG_cont _ _ _ _) hg0 (fun t _ => kerG_le hLk hmc t)
-    (fun u hu => hXb i l u hu)
-    (fun u hu r' hr' => rec_slab_Zd0 hν hε hs hn b0 H sc a τ z hχd hχ' hχ0 S0 hsc hc hB hb00 hp hX' hP decayB hx0' h00' i l
+    (fun u hu => hXb i hi.le l u hu)
+    (fun u hu r' hr' => rec_slab_Zd0_le hν hε hs m hn b0 H sc a τ z hχd hχ' hχ0 S0 hsc hc hB hb00 hp hX' hP decayB hx0' h00' i hi.le l
       (r:=r') ⟨hu.1.trans hr'.1,hr'.2⟩ u ⟨hu.1,hr'.1⟩) (hX'0 i l) (fun u hu => hCd u hu)
     (fun l' => X i l') Kr Aa
-    (fun l' _ u hu => ⟨hXb i l' u hu,rec_small_r hν hε hs hn b0 H sc a τ z hχc S0 hsc hc hB hb00 hp hX hKr0 hP decayB
-      i l' (fun i' hi' => hKr i' (by omega)) hu⟩) (fun l' => by simp only [Kr]; positivity) hA hT2
-    (fun l' hl' u hu => twoRd_mono hν hε hs (hTl l' hl') le_rfl (hTw i l' u hu))
-    hδ (fun u hu => hXb (i+1) l u hu) hr
+    (fun l' _ u hu => ⟨hXb i hi.le l' u hu,rec_small_r_le hν hε hs m hn b0 H sc a τ z hχc S0 hsc hc hB hb00 hp hX hKr0 hP decayB
+      i l' hi.le (fun i' hi' => hKr i' (by omega)) hu⟩) (fun l' => by simp only [Kr]; positivity) hA hT2
+    (fun l' hl' u hu => twoRd_mono hν hε hs (hTl l' hl') le_rfl (hTw l' u hu))
+    hδ (fun u hu => hXb (i+1) hi l u hu) hr
   exact hd
 
 end

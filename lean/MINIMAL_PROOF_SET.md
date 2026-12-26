@@ -995,3 +995,4 @@ $\mathcal K^*=\Theta\mathcal K\Theta$ 通过两条已验证的配对恒等式使
 **唯一前提接口。** `PoissonApproximation` 只含 §4.2 实际使用的估计 4.1 内容：对充分大的 $k$，光滑温和试探 $p_k$ 满足 $\lVert p_k\rVert\le C$、$\lVert B-\mathcal Kp_k\rVert\le C\delta_{n_k}$，且 $g_k=1/2-\langle B,p_k\rangle\to\mathcal G$。式 (p) 的 $\lVert Xp\rVert$ 界和 $\Pi_2z=0$ 在 §4.2 中不用，留给 M3/M4。$\mathcal G$ 与 $G_\ell$ 的识别属于 M6、M7。接口以结构体参数出现，不是公理。
 
 与原有[单槽界](FINITE_SLAB_RECORD.md) $\lVert p\rVert/\sqrt s+\tfrac23\sqrt s\lVert z\rVert$ 相比，论文的双槽界对 $z$ 是二次的；两者都保留。
+- **desc_test_pt / slab_sizes 改为只要求 `i≤m` 的插入界**：`desc_test_pt` 与 `slab_sizes` 的假设 `hP` 由“所有层”改为 `∀ i≤m`（与 gr_P_cost 的层依赖相容）；`twoA_congr`：`twoA` 在 `(i,l)` 只读 `X` 的层 `≤i`，故对 `i>m` 的层用紧性给出的任意界代入 `rec_twoRd_face`。

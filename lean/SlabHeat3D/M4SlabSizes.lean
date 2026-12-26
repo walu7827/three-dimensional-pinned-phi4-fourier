@@ -1,3 +1,4 @@
+import SlabHeat3D.M4RecLevelM
 import SlabHeat3D.M4DescTestNegl
 import SlabHeat3D.M4RiseSharp
 import SlabHeat3D.M4RecF
@@ -27,13 +28,13 @@ theorem slab_sizes (hn : 0<n) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fint
     (G : Ten (SlabCoord (Site n M)) 2)
     {C R p Xχ Xχ' : ℝ} (hs0 : ∀ i,0 ≤ sc i) (hc : 0<C) (hR : 0 ≤ R) (hb0 : 0 ≤ b0) (hp : 0 ≤ p)
     (hX : ∀ u ∈ Icc 0 R,|χ u| ≤ Xχ) (hX' : ∀ u ∈ Icc 0 R,|χ' u| ≤ Xχ')
-    (hP : ∀ i v,‖grP U H a τ z (2*i+4) v‖ ≤ p*‖v‖)
+    (m : ℕ) (hP : ∀ i ≤ m,∀ v,‖grP U H a τ z (2*i+4) v‖ ≤ p*‖v‖)
     (decay : ∀ u ∈ Icc (0:ℝ) (n*R),positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6))) (P : ℕ) :
-    ∀ i,∀ r ∈ Icc 0 R,‖slabSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i r‖+
+    ∀ i ≤ m,∀ r ∈ Icc 0 R,‖slabSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i r‖+
       Real.sqrt n*‖cSum (j:=2*i+4) (energyDriftMatrix U)ᵀ (slabSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i r)‖ ≤
       ∑ l ∈ range (P+1),recF n ν ε (coarseB (riseK n ν ε C R) (b0*p*R) (x00 n ν ε C R Xχ ‖G‖))
         (coarseB (riseK n ν ε C R) (b0*p*R) (x00 n ν ε C R Xχ' ‖G‖)) sc b0 p Xχ ‖(((n:ℝ)*ε) • riseL U⁻¹ 1) G‖ i l := by
-  intro i r hr
+  intro i hi r hr
   set S0 := (((n:ℝ)*ε) • riseL U⁻¹ 1) G with hS0
   have hχc : Continuous χ := continuous_iff_continuousAt.2 fun r => (hχ r).continuousAt
   have hXχ : 0 ≤ Xχ := (abs_nonneg _).trans (hX 0 ⟨le_rfl,hR⟩)
@@ -42,7 +43,7 @@ theorem slab_sizes (hn : 0<n) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fint
   have hx0' : 0 ≤ x00 n ν ε C R Xχ' ‖G‖ := by unfold x00; positivity
   have h00 := rec00_rise hν hε hs hn b0 H sc a τ z hχc G (hs0 0) hc hR hX decay
   have h00' := rec00_rise hν hε hs hn b0 H sc a τ z hχ' G (hs0 0) hc hR hX' decay
-  have hF := rec_slab_F0 hν hε hs hn b0 H sc a τ z hχ hχ' h0 S0 hs0 hc hR hb0 hp hX hX' hP decay
+  have hF := rec_slab_F0_le hν hε hs m hn b0 H sc a τ z hχ hχ' h0 S0 hs0 hc hR hb0 hp hX hX' hP decay
     hx0 h00 hx0' h00'
   unfold slabSum
   rw [map_sum]
@@ -51,7 +52,7 @@ theorem slab_sizes (hn : 0<n) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fint
     cSum (j:=2*i+4) (energyDriftMatrix U)ᵀ (recSlab U U⁻¹ ε b0 H sc a τ z χ S0 i l r)
   have a3 := mul_le_mul_of_nonneg_left a2 (Real.sqrt_nonneg (n:ℝ))
   rw [mul_sum] at a3
-  have a4 := sum_le_sum fun l (_ : l ∈ range (P+1)) => hF i l r hr
+  have a4 := sum_le_sum fun l (_ : l ∈ range (P+1)) => hF i hi l r hr
   rw [sum_add_distrib] at a4
   linarith
 end
