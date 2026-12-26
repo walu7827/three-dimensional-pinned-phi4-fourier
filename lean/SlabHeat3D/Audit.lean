@@ -684,5 +684,5 @@
 #print axioms SlabHeat3D.weak2_test_le
 #print axioms SlabHeat3D.grWeak2_seq
 #print axioms SlabHeat3D.diag_seq
-#print axioms SlabHeat3D.diag_slab
-#print axioms SlabHeat3D.negl_cut_rb
+#print axioms SlabHeat3D.EulerSum.diag_slab
+#print axioms SlabHeat3D.EulerSum.negl_cut_rb
