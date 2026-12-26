@@ -638,6 +638,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 结论：一致界 $\sup_{[0,B]}E\le(CXT_0+\eta)/(1-q)$；当 $R<r-MT_0$ 时衰减 $E(r)\le q^M(\cdots)+\eta/(1-q)$。
   - 首区间权重切换点 $T_1$ 由 $E$ 在 $[0,T_0]$ 上的连续性补上。这就是此前记下的"$r_1=T_1$ 的连续性点"。
   - 由 `dir_energy_uniform`、`dir_energy_tail` 组装。
+- **层界与周期生成元项沿板序列可略**（`M4LayerNegl.lean`，已机器验证）：`Negl.sqrt'`、`negl_eps`、`negl_layerB`、`cper_le`、`negl_cper`。
+  - 设沿板序列有 $n\varepsilon^2\le\ell_1$，粗输入 $\|Z\|+\sqrt n\|\mathsf C_jZ\|\le F$（$F$ coarse），次数 $j$ coarse。在此之下：
+    - $\varepsilon$ 可略（`negl_eps`）；
+    - le:gr-layer 第三式的层界取 $\delta=n^{-1/8}$ 后可略（`negl_layerB`），即纸面的 $n^{-1/16+o(1)}$；
+    - le:gr-shift 第一式在粗输入下：$\|\mathsf J_jZ\|\le F/\sqrt n+j\,\mathrm{rootShiftC}\,F+jA\cdot\mathrm{layerB}+\sqrt j\sqrt{F^2/\sqrt n}$（`cper_le`）。此界沿序列可略（`negl_cper`），即纸面 le:gr-shift 的 $\|\mathsf J_jZ\|\le n^{-1/32+o(1)}$。
+  - 用途：`level_slab` 余项 $\rho$ 中的 $j(B_d+T^{-2})H\|\mathsf C_{\rm per}Z\|$ 与层质量 $m_L$ 两项，由此成为可略量乘粗因子。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
