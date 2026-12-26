@@ -852,6 +852,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     4. 上升处的换权代价（`rise_sw_le`，上升用 `raiseCost` 界）。
   - `eta1_le`：若 $\|Z_i\|,\|Z_{i+1}\|\le F$，则左边 $\le$ `eta1B`。
   - `negl_eta1`：沿序列，若 $R_m$ 的界与下降界可略（分别由 `negl_testRem` 与 `negl_descTest` 给出），且 $\|\mathcal S_s-\mathcal S_{\rm loc}\|\le K/n$、$\|\mathcal S_n-\mathcal S_s\|\le\kappa/n$、$F$ 为 coarse，则 `eta1B` 可略。
+- `rec_slab_coarse0`、`x00`、`rec00_rise`（M4RecCoarse0）：把第 0 层的源当作一次上升来读，用于 le:gr-coarse。
+  - `rec_slab_coarse0`：即 `rec_slab_coarse`，但第 0 层可取任意界 $X_0$（假设 $\|Z_{0,0}\|\le X_0$）。
+  - `rec00_rise`：检验的源 $S_0=n\varepsilon\mathsf R_2G$ 本身是上升，由三条新腿的时间平方估计（`slab_duh_rise`，$d=1$）得
+    $\|Z_{0,0}(r)\|\le|n\varepsilon|\sqrt{4n^{-1}\mathrm{riseQ}\,R}\,X_\chi\|G\|=\sqrt{4b_0\,\mathrm{riseQ}\,R}\,X_\chi\|G\|$。
+    这与上升代价 `riseK` 同型，不含 $n\varepsilon$ 的 $\sqrt n$。
+  - 作用：补上前述尺度缺口的第一步，此后粗界为「粗因子 $\times\|G\|$」，即 $\|F\|\le1$ 时的 (gr-coarse-in)。
+  - 下游待改用此界：`desc_test_pt`、`negl_descTest`、`slab_sizes`、`recF_unif`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
