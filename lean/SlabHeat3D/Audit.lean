@@ -522,3 +522,5 @@
 #print axioms SlabHeat3D.negl_srcTail
 #print axioms SlabHeat3D.test_energy2
 #print axioms SlabHeat3D.last_ins_slab
+#print axioms SlabHeat3D.expSmall_lastInsB
+#print axioms SlabHeat3D.PolyExp.coarse
