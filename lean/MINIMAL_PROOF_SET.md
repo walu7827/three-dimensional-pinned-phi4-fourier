@@ -675,6 +675,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 沿序列取截断 $R=\lceil(2H\kappa+\log n)/\tau_0\rceil$，使 $e^{2H\kappa}e^{-\tau_0R}\le1/n$（`rgCut_spec`）；$H$ coarse 时 $R$ coarse（`coarse_rgCut`，其中 $\log n$ coarse，`coarse_log`）。
   - $\varepsilon_{\rm root}=O(\varepsilon)$；层界 $m_L$ 与 $\|\mathsf J_jZ\|$ 可略（`negl_layerB`、`negl_cper`）；$j,\sum|a|,H,\|Z\|$ coarse。于是 $\rho$ 可略（`negl_rhoB`）。
   - 适用范围：既适用于 `level_slab` 的固定截断 $T$，也适用于检验的 $T_*$（此时 $H,\sum|a|\le T_*^{C_0}$ coarse，由 `coarse_Tstar` 与 `gr_fourier`）。注意 $e^{2H\kappa}$ 本身不 coarse，但由 $R$ 的选取抵消。
+- **le:dir-strict 以层不等式所需形式给出**（`M4StrictUnit.lean`，已机器验证）：`pieceSmooth_smul`、`access_choice`、`strict_unit`。
+  - `dir_strict_frozen` 给出的严格不等式只对 $\tau\le\tau_0$ 成立，而 `level_slab` 的输入 `H` 要求对所有 $\tau\in[0,1]$ 成立，余量为 $\kappa\tau$。
+  - 处理：把 $b$ 换成 $\tau_0b$（系数乘 $\tau_0$，仍是符号），把 $\kappa$ 换成 $\kappa\tau_0$，即得 $\tau\in(0,1]$ 的情形。$\tau=0$ 时两边都为零，因为 $\mathcal J(1)=\mu_k(K^3)=\lambda$（`retKernel_lambda`）。
+  - 通道函数取具体的 $\psi(u)=\min(1,\max(0,u-v_s))$，其中 $v_s=v(b_0)/2$，$b_0=(\pi/2,0,0)$，$v(b_0)=1/\Omega(b_0)>0$（`access_choice`）。
+  - 三角因子截到求和集上，在那里有界 $BT=\sum_S(\|E_i\|+\|O_i\|)$。
+  - 结论 `strict_unit` 直接提供 `level_slab` 的 `hT,hBT,hc,hbe,H`，以及端点值 $1+\kappa\tau\le a(0)$、$a(T_0)\le1-\kappa\tau$，且不再带任何额外假设。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

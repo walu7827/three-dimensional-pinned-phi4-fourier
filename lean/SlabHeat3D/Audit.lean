@@ -419,3 +419,5 @@
 #print axioms SlabHeat3D.negl_levelRemB
 #print axioms SlabHeat3D.coarse_rgCut
 #print axioms SlabHeat3D.negl_rhoB
+#print axioms SlabHeat3D.access_choice
+#print axioms SlabHeat3D.strict_unit
