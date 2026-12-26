@@ -679,3 +679,5 @@
 #print axioms SlabHeat3D.slabSum_coarse_seq
 #print axioms SlabHeat3D.zread_seq
 #print axioms SlabHeat3D.loc_rd_slab
+#print axioms SlabHeat3D.negl_cut_mul
+#print axioms SlabHeat3D.negl_locRdA
