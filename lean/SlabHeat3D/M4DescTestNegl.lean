@@ -402,7 +402,11 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
     (negl_kerG_tail' hn hLk hmc0 hmc hUB) (coarse_kerG_head' hn hLk hmc0 hmc) hCp hC
     (fun j => by positivity) (Eventually.of_forall fun j => le_rfl) (negl_locCut hn hCl hκ hμ) hXSc
     (fun j l' => ⟨le_min (hX0 j _ _) (hXS0 j),min_le_right _ _⟩)
-    (fun j l' => ⟨le_min (hAa0 j _) (hAS0 j),min_le_right _ _⟩) hAneg (hEE.mul hn hXc)
+    (fun j l' => ⟨le_min (hAa0 j _) (hAS0 j),min_le_right _ _⟩) hAneg ((hEE.mul hn hXc).mono (by
+      filter_upwards [npos_eventually hn] with j h1
+      have hs1 : 1 ≤ Real.sqrt (nS j) := by rw [show (1:ℝ)=Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt h1
+      rw [abs_of_nonneg (div_nonneg (hKS0 j) (Real.sqrt_nonneg _)),abs_of_nonneg (hKS0 j)]
+      exact div_le_self (hKS0 j) hs1))
     (fun j l' => ⟨le_min (hKr0' j _) (hKS0 j),min_le_right _ _⟩) hSa0
     (coarse_insW hn iS lS hC3 hC2 hSa0 hSa hiC (Eventually.of_forall fun j => (hlS j).trans (hP j)))
     (negl_eps hn hℓ hnε) hKδ hδ0 hδ hZ1 hai

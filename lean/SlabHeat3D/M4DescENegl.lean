@@ -24,6 +24,25 @@ theorem negl_Ustar_sq (hn : Tendsto nS atTop atTop) : Negl nS (fun j => Ustar (n
   rw [← Real.rpow_natCast,← Real.rpow_mul n0.le,← Real.rpow_sub_one n0.ne']
   norm_num
 
+theorem negl_Ustar_sqrt (hn : Tendsto nS atTop atTop) : Negl nS (fun j => Ustar (nS j)/Real.sqrt (nS j)) := by
+  refine (negl_rpow (nS:=nS) ((4999:ℝ)/10000) (by norm_num)).mono ?_
+  filter_upwards [npos_eventually hn] with j h1
+  have n0 : (0:ℝ) < nS j := by linarith
+  apply le_of_eq; congr 1
+  unfold Ustar
+  rw [Real.sqrt_eq_rpow,← Real.rpow_sub n0]
+  norm_num
+
+theorem negl_Ustar_sq_sqrt (hn : Tendsto nS atTop atTop) :
+    Negl nS (fun j => Ustar (nS j)^2/Real.sqrt (nS j)) := by
+  refine (negl_rpow (nS:=nS) ((4998:ℝ)/10000) (by norm_num)).mono ?_
+  filter_upwards [npos_eventually hn] with j h1
+  have n0 : (0:ℝ) < nS j := by linarith
+  apply le_of_eq; congr 1
+  unfold Ustar
+  rw [Real.sqrt_eq_rpow,← Real.rpow_natCast,← Real.rpow_mul n0.le,← Real.rpow_sub n0]
+  norm_num
+
 theorem negl_delay_Ustar (hn : Tendsto nS atTop atTop) : Negl nS (fun j => delay193 (Ustar (nS j))) := by
   refine (negl_rpow (nS:=nS) ((1:ℝ)/130000) (by norm_num)).mono ?_
   filter_upwards [npos_eventually hn] with j h1
@@ -64,7 +83,7 @@ theorem negl_descE (hn : Tendsto nS atTop atTop) (ν : ℝ) (iS lS : ℕ → ℕ
     (hUl : Negl nS (fun j => Ustar (nS j)*(Cl*Real.exp (Ustar (nS j)*κ)*Real.exp (-(μ*RS j/2)))))
     (hX : Coarse nS XS) (hXf : ∀ j l',0 ≤ XbS j l' ∧ XbS j l' ≤ XS j)
     (hAf : ∀ j l',0 ≤ AaS j l' ∧ AaS j l' ≤ AS j) (hA : Negl nS (fun j => AS j*(nS j:ℝ)^((9:ℝ)/20)))
-    (hK : Coarse nS KS) (hKf : ∀ j l',0 ≤ KrS j l' ∧ KrS j l' ≤ KS j)
+    (hK : Coarse nS (fun j => KS j/Real.sqrt (nS j))) (hKf : ∀ j l',0 ≤ KrS j l' ∧ KrS j l' ≤ KS j)
     (hSa : ∀ j,0 ≤ SaS j) (hW : Coarse nS (fun j => (lS j:ℝ)*(1+((2*iS j+3+3:ℕ):ℝ)*SaS j)^(lS j)))
     (hε : Negl nS εS) (hKδ : Coarse nS KδS) (hδ0 : ∀ j,0 ≤ δS j) (hδ : ∀ j,δS j ≤ KδS j/nS j)
     (hZ1 : Coarse nS Zs1S) (haS : ∀ j,0 ≤ aS j ∧ aS j ≤ a0) :
@@ -91,7 +110,12 @@ theorem negl_descE (hn : Tendsto nS atTop atTop) (ν : ℝ) (iS lS : ℕ → ℕ
     hG.mono (Eventually.of_forall fun j => by
       rw [abs_of_nonneg (hF j).1,abs_of_nonneg ((hF j).1.trans (hF j).2)]; exact (hF j).2)
   have hXl : Coarse nS (fun j => XbS j (lS j)) := cX hX (fun j => hXf j (lS j))
-  have hKl : Coarse nS (fun j => KrS j (lS j)) := cX hK (fun j => hKf j (lS j))
+  have hKl : Coarse nS (fun j => KrS j (lS j)/Real.sqrt (nS j)) := cX hK (fun j => ⟨div_nonneg (hKf j (lS j)).1
+    (Real.sqrt_nonneg _),div_le_div_of_nonneg_right (hKf j (lS j)).2 (Real.sqrt_nonneg _)⟩)
+  have sqn : ∀ᶠ j in atTop,Real.sqrt (nS j)*Real.sqrt (nS j)=nS j := Eventually.of_forall fun j =>
+    Real.mul_self_sqrt (Nat.cast_nonneg _)
+  have sqp : ∀ᶠ j in atTop,0<Real.sqrt (nS j) := by
+    filter_upwards [npos_eventually hn] with j h1; exact Real.sqrt_pos.2 (by linarith)
   have hAl : Negl nS (fun j => AaS j (lS j)*(nS j:ℝ)^((9:ℝ)/20)) := hA.mono (Eventually.of_forall fun j => by
     have := (hAf j (lS j)).1; have := (hAf j (lS j)).2
     have : (0:ℝ) ≤ (nS j:ℝ)^((9:ℝ)/20) := by positivity
@@ -109,7 +133,10 @@ theorem negl_descE (hn : Tendsto nS atTop atTop) (ν : ℝ) (iS lS : ℕ → ℕ
   have hP := physRowConst_nonneg ν
   have nb0 : Negl nS (fun j => XbS j (lS j)*delay193 (Ustar (nS j))+Ustar (nS j)/nS j*KrS j (lS j)) :=
     ((hdel.mul_coarse hn hXl).mono (Eventually.of_forall fun j => le_of_eq (by ring_nf))).add hn
-      (hTn.mul_coarse hn hKl)
+      (((negl_Ustar_sqrt hn).mul_coarse hn hKl).mono (by
+        filter_upwards [sqn,sqp] with j h1 h2
+        refine le_of_eq (congrArg abs ?_)
+        rw [div_mul_div_comm,h1]; ring))
   have nb := nb0.mul_coarse hn (((((hb.mono (Eventually.of_forall fun j => by rw [abs_abs])).mul hn
     (coarse_wS hn iS (cS:=σ) (Cs:=Cs) (μs:=μs) hk)).mul hn (coarse_degPoly hn hd)).mul hn
     (Coarse.const hn (√(physRowConst ν)*√(physRowConst ν^3)*13))).mul hn (coarse_mixed hn ν hCp hC))
@@ -123,9 +150,12 @@ theorem negl_descE (hn : Tendsto nS atTop atTop) (ν : ℝ) (iS lS : ℕ → ℕ
   have hw4 : Coarse nS (fun j => σ^(2*iS j+4-1)) :=
     (coarse_wpow hn iS hσ 3 hk).mono (Eventually.of_forall fun j => le_of_eq (by congr 2))
   have n4 : Negl nS (fun j => |b0S j| *(Ustar (nS j)^2/nS j)*(6*((2*iS j+4:ℕ)*(σ^(2*iS j+4-1)*C0S j)))*KrS j (lS j)) :=
-    ((negl_Ustar_sq hn).mul_coarse hn (((((hb.mono (Eventually.of_forall fun j => by rw [abs_abs])).mul hn
-      (Coarse.const hn 6)).mul hn hj4).mul hn (hw4.mul hn hC0)).mul hn hKl)).mono
-      (Eventually.of_forall fun j => le_of_eq (congrArg abs (by ring)))
+    ((negl_Ustar_sq_sqrt hn).mul_coarse hn (((((hb.mono (Eventually.of_forall fun j => by rw [abs_abs])).mul hn
+      (Coarse.const hn 6)).mul hn hj4).mul hn (hw4.mul hn hC0)).mul hn hKl)).mono (by
+        filter_upwards [sqn,sqp] with j h1 h2
+        refine le_of_eq (congrArg abs ?_)
+        have h3 : (nS j:ℝ)=Real.sqrt (nS j)^2 := by rw [sq,h1]
+        rw [h3]; field_simp; rw [Real.sqrt_sq (Real.sqrt_nonneg _)]; ring)
   have n5 := negl_switch_desc hn ν iS hσ hk hi εS δS KδS Zs1S hε hKδ hZ1 hδ0 hδ
   have n6' := negl_switch_ret hn iS ha0 hσ hk hi b0S δS KδS (fun j => XbS j (lS j)) hb hKδ hXl hδ0 hδ
   have n6 : Negl nS (fun j => |b0S j| *(Ustar (nS j)*retGK (iS j) (aS j) σ (δS j))*XbS j (lS j)) := by
