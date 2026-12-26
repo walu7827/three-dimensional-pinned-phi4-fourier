@@ -694,3 +694,6 @@
 #print axioms SlabHeat3D.facW_eq_sqrt
 #print axioms SlabHeat3D.norm_facW_smul
 #print axioms SlabHeat3D.grade_rest_slab
+#print axioms SlabHeat3D.allPairs_zero
+#print axioms SlabHeat3D.symC_zero
+#print axioms SlabHeat3D.grade_top
