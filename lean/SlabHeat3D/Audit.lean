@@ -623,3 +623,11 @@
 #print axioms SlabHeat3D.negl_cubeCut
 #print axioms SlabHeat3D.gr_slab_test2
 #print axioms SlabHeat3D.grsum_seq
+#print axioms SlabHeat3D.SubExp.mul
+#print axioms SlabHeat3D.sqrt_lin_ev
+#print axioms SlabHeat3D.subExp_exp_sqrt
+#print axioms SlabHeat3D.SubExp.const
+#print axioms SlabHeat3D.log_le_two_sqrt
+#print axioms SlabHeat3D.subExp_lin
+#print axioms SlabHeat3D.subExp_pow_log
+#print axioms SlabHeat3D.ExpSmall.mul_subExp

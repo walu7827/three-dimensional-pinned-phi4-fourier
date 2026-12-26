@@ -1059,6 +1059,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 结论（对每个 $\lVert G\rVert=1$ 的对称 $G$ 和 $1\le i\le m$，最终成立）：$0\le\delta<1$，逐层式成立，加性误差为 $e=3B_*\eta_0$，满足 $e\ge0$。
   - $e$ 属于 `K8Small`（`gr_eta_small` 乘以 $3B_*\le e^{8(k^8+1)}$）。这就是 `damp_total` 的输入 `hrec`，所需的 $e$ 压过阻尼链的 $e^{Ck^8}$。
   - 未作额外假设：序列条件与 `energy_seq` 相同。
+- **$e^{o(k)}$ 因子（M4SubExp）**：纸面 pr:dir-energy 说 "all factors are bounded, $m=k+O(\log k)$"。阻尼读回中，起点 $L_k$ 的衰减 $e^{-c_2j_k}$ 旁边只带 $e^{o(k)}$ 因子。
+  - 定义 `SubExp f`：对每个 $\delta>0$，最终有 $|f|\le e^{\delta k}$。
+  - 封闭性与成员：对乘积封闭；含常数、$C(1+k)$、$e^{a\sqrt{1+k}+b}$，以及 $h\le A\log(1+k)+A'$ 时的 $K^h$（`subExp_pow_log`）。
+  - ExpSmall 乘 SubExp 仍为 ExpSmall（`ExpSmall.mul_subExp`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
