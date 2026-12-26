@@ -672,3 +672,4 @@
 #print axioms SlabHeat3D.raise_sqrt_le
 #print axioms SlabHeat3D.eps2_term_le
 #print axioms SlabHeat3D.ret_term_le
+#print axioms SlabHeat3D.desc_seq

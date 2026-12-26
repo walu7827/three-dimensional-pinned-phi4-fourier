@@ -1142,6 +1142,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `eps2_term_le`：$n\varepsilon\cdot\varepsilon^2r'$ 项 $\le|n\varepsilon|\varepsilon^2r'c_{\mathsf R}\sqrt2N\lVert\sqrt{j'!}Z_{i+1}\rVert$。
   - `ret_term_le`：$b_0\varepsilon r\lVert T_rZ\rVert$ 项，对任一 $\lVert T_rZ\rVert\le K_T\lVert Z\rVert$，$\le|b_0|\varepsilon rK_T\sqrt2N\lVert\sqrt{j!}Z\rVert$。
   - 辅助：`cSum_le_mat`（$\lVert X_{[j]}Z\rVert\le j\lVert X\rVert\lVert Z\rVert$）。
+- **M4 读回第 2 项的下降误差 `e_D` 沿序列（`desc_seq`，M4DescSeq.lean）。** growing.tex 中级 `grade_full` 的第 4 项：对求和张量 `Z_i=Σ_{l≤P_*}Z_{i,l}`，`‖nε𝖣^↓Z_{i+1}+b_0∫_0^{U_*}6(KU^*)_{[j]}Z_i‖` 在测试尺度上被一个与 `i<m`、`r∈[0,B_*]`、归一源 `G` 都无关的可忽略序列控制。证明：每个窗口用 `desc_test_pt`（权 `S=1`，`prodOp_ones`、`retG_one_int_eq`），对 `l` 用三角不等式求和，再由 `negl_desc_sums` 的第二式（全部级、全部窗口之和可忽略）收口。截断取 `U_*`；`grade_trial` 里与 `Bloc` 共用的截断 `T` 若不同于 `U_*`，两截断间的尾项仍待用 `kernel_tail` 补桥。纸面无新增假设。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
