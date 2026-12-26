@@ -942,6 +942,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `tstar_data` 给出的插入数据。
 
   $C_e$、$\xi$ 不依赖 $k$。$R_1$、$\eta_1$、末插入、源项在 $\eta_0$ 中取正部 $\max(\cdot,0)$，只需上界。尺寸 $F$ 中的 $Y$ 取 $\max(Y,0)$。
+- **读回剩余路线（2026-12-26 记录，按纸面 technical.tex l.297–310）**：`energy_seq` 已给出纸面式 (289)–(290)，即 $\sup_r\mathcal E\le C_e$ 与 $\mathcal E(B_*)\le\eta_S(k)$ 指数小。余下四步：
+  1. 范数：$\lVert\Lambda Z_{\rm pol}\rVert^2=\sum_ie^{2c(i+2)}\lVert O_{j_i}Z_i\rVert^2$，各项分属不同分级（`grV_of_grade`）。由 `DiagonalGradeEstimate.gram`、`.near`，$\lVert O_jZ\rVert^2=j!\langle Z,EZ\rangle\le j!(1+\varepsilon r)\lVert Z\rVert^2$，只差一个因子而非 $C^j$。取 $e^c=1+\xi$，得 $\lVert\Lambda Z_{\rm pol}\rVert^2\le2\mathcal E$，从而得到 `WeakTestFor` 的 $a,s$。
+  2. 读数：`trial_slab` 把 $\langle x,\sum_i(\mathcal KO_{j_i}Z_i+O_{j_i}Z_i')+\chi D_F\rangle$ 化为各层余项、末插入与二次 descent。误差积分 $e\lVert F\rVert\lVert x\rVert_-$ 由能量估计中已控制的误差给出（纸面"All other terms are the errors bounded above"）。
+  3. $\iota=|\int_0^{B_*}\chi|\ge cB_*$；$C_0=B_*s/\iota$ 与 $k$ 无关；$\delta=(a+e)/(B_*s)$ 为 $e^{-ck}$，即 `cutError bδ`。
+  4. 用 `weakTest_smul` 归一 $\lVert F\rVert=1$；再用 `weakAt_of_test_norm` 得 `WeakAt (mStar n)`，从而得到 `WeakEstimate ℓ`。注意 `WeakAt` 用 $m=m_*$，试探只用到 $m_{\rm test}+4\le m_*$ 级（`mTest_le`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
