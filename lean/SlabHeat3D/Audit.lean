@@ -433,3 +433,5 @@
 #print axioms SlabHeat3D.expSmall_polyExp
 #print axioms SlabHeat3D.Pstar_ge
 #print axioms SlabHeat3D.expSmall_lastIns
+#print axioms SlabHeat3D.psd_of_norm_le
+#print axioms SlabHeat3D.level_test

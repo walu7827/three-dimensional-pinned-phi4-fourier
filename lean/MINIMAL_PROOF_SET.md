@@ -731,6 +731,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 递推张量的粗先验界：`rec_slab_F`/`recF`、`coarse_coarseB`。
   - $\eta_0$ 取上列各项（逐 $r$、逐 $i$）的有限最大值，判据是 `ExpSmall`（可略项经 `Negl.expSmall`）。
   - 区间迭代用 `energy_iterate`，再接罚项（`penalty_levels`）、试探 $Z_{\rm pol}$ 的回读、`weakAt_of_test`，得 `WeakEstimate`。
+- **单层不等式换到检验插入**（`M4LevelTest.lean`，已机器验证）：`psd_of_norm_le`、`level_test`。
+  - 背景：`level_slab` 的插入逼近固定截断 $T$ 处的 $D_T$，其常数依赖 $T$；而检验用 $T_*$ 处的插入（eq:gr-P 取 $T=T_*$、$H=T_*^{C_0}$）。
+  - 结论：由 $T$-插入 $\mathcal P$ 的层不等式，以及 $\mathcal P,\mathcal P'$ 的读数误差 $\rho,\rho'$（`gr_shift_leg`），得到 $T_*$-插入 $\mathcal P'$ 的同一不等式。代价是余量减半，余项多出 $2b_0(7/4)^j\|Z\|(\rho+\rho')$。
+  - 条件：$2b_0\sqrt{7/4}(T_*^{-2}+T^{-2}+\delta_T)\sqrt4\le\xi/2$（`ins_switch`、`level_ins_switch`）。
+  - 所用权的性质都由 `level_slab` 给出：$\mathcal S_n\ge0$、$\|\mathcal S_n\|\le7/4$、$\mathcal S_s\ge1/2$、$\|\mathcal S_n-\mathcal S_s\|\le1/4$。由此得 $7/4-\mathcal S_n\ge0$（`psd_of_norm_le`）和 $W_h(1)\le4N$（`bil_Sn_lower`、`wLeg_le_of_lower`）。
+  - 这是 `interval_energy` 的 `hlev` 接线所需的一步。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
