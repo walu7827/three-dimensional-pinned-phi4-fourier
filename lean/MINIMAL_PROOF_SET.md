@@ -1093,6 +1093,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **$m_*$ 关于 $k$ 线性（M4MStarLin）**：$k=\lfloor(\log n)^{1/11}/\log(2+\log n)\rfloor$，$m_*+1=\lceil10k+1000\log(2+\log n)\rceil$。
   - `loglog_le_cut`：由 $\log(2+L)^2\le484(2+L)^{1/11}$（`Real.log_le_rpow_div`）与 $L^{1/11}<(k+1)\log(2+L)$，得 $\log(2+\log n)\le1000(k+1)$（$\log n\ge1$）。
   - `mStar_lin`：$m_*+1\le1000011(1+k)$。所以检验普通范数的换算因子 $e^{c(m_*+1)}$（`norm_le_lamI`）是 $e^{O(ck)}$。它只出现在末升读回中，被 $e^{-k^8/2}$ 吸收。
+- **试探末升的积分界（M4TopAt）**：这是读回第 5 项（technical.tex "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"）在一块板上的形式。
+  - `toprise_at` 的假设：le:gr-weak 给出 $d(h_{m'+2})\le(\lVert x\rVert+\lVert\Pi_W\mathcal K^*x\rVert)\Lambda$，且 $\int_0^B\lVert Z_{m'}\rVert\le I_0$。
+  - 结论：$\int_0^B|\mathrm{rise}_{m'}|\le|n\varepsilon|\big((j+2)!(j+1)(m+2)e^{c(m+1)}\Lambda+\sqrt2\sqrt{(j+2)!}e^{c(m'+3)}\varepsilon\rho\,c_{\mathsf R}\big)I_0\,(\lVert x\rVert_-+\lVert\Pi_W\mathcal K^*x\rVert_-)$。
+  - 普通范数由 `norm_le_lamI` 换成加权范数，检验分级由 `grV_le_lamI` 处理。若被积式不可积，积分为零，界自动成立。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

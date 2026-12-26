@@ -648,3 +648,4 @@
 #print axioms SlabHeat3D.grWeak_seq
 #print axioms SlabHeat3D.loglog_le_cut
 #print axioms SlabHeat3D.mStar_lin
+#print axioms SlabHeat3D.toprise_at
