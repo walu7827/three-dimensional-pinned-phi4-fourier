@@ -49,6 +49,32 @@ theorem gr_sum_level_at (s : ℕ → ℝ) (Aw : ℕ → ℝ → ℝ) (χ : ℝ �
     have := neg_abs_le (b0*inner ℝ (sumZ A Pc Rs b0 src P (i+1) r) (Pc (i+1) (recZ A Pc Rs b0 src (i+1) P r)))
     nlinarith
 
+/-- One level of le:gr-sum integrated over `[0,B]`. -/
+theorem level_int {N N' Aa Ab f : ℝ → ℝ} {s δ B : ℝ} (hN : ∀ r,HasDerivAt N (N' r) r) (hN0 : N 0=0)
+    (hNn : ∀ r,0 ≤ N r) (hAa : Continuous Aa) (hAb : Continuous Ab) (hf : Continuous f) (hB : 0 ≤ B)
+    (hineq : ∀ r ∈ Icc 0 B,N' r/2+s*N r+(1-δ)*Aa r ≤ (1+δ)*Ab r+f r) :
+    s*(∫ u in (0)..B,N u)+(1-δ)*(∫ u in (0)..B,Aa u) ≤ (1+δ)*(∫ u in (0)..B,Ab u)+∫ u in (0)..B,f u := by
+  have hNc : Continuous N := continuous_iff_continuousAt.mpr fun r => (hN r).continuousAt
+  let G : ℝ → ℝ := fun r => N r/2+s*(∫ u in (0)..r,N u)+(1-δ)*(∫ u in (0)..r,Aa u)-
+    ((1+δ)*(∫ u in (0)..r,Ab u)+∫ u in (0)..r,f u)
+  have hG : ∀ r,HasDerivAt G (N' r/2+s*N r+(1-δ)*Aa r-((1+δ)*Ab r+f r)) r := fun r =>
+    ((((hN r).div_const 2).add ((hNc.integral_hasStrictDerivAt 0 r).hasDerivAt.const_mul s)).add
+      ((hAa.integral_hasStrictDerivAt 0 r).hasDerivAt.const_mul (1-δ))).sub
+      (((hAb.integral_hasStrictDerivAt 0 r).hasDerivAt.const_mul (1+δ)).add
+        (hf.integral_hasStrictDerivAt 0 r).hasDerivAt)
+  have anti : AntitoneOn G (Icc 0 B) := by
+    refine antitoneOn_of_deriv_nonpos (convex_Icc 0 B)
+      (continuous_iff_continuousAt.mpr fun r => (hG r).continuousAt).continuousOn
+      (fun r _ => (hG r).differentiableAt.differentiableWithinAt) fun r hr => ?_
+    rw [interior_Icc] at hr
+    rw [(hG r).deriv]
+    linarith [hineq r (Ioo_subset_Icc_self hr)]
+  have h := anti ⟨le_refl 0,hB⟩ ⟨hB,le_refl B⟩ hB
+  have e0 : G 0=0 := by simp [G,hN0]
+  rw [e0] at h
+  simp only [G] at h
+  linarith [hNn B]
+
 /-- **le:gr-sum, last display**, with the inputs only at the levels `i≤m` (rises `i<m`). -/
 theorem gr_sum_levels_le {src : ℝ → E 0} (hs : Continuous src) (s : ℕ → ℝ) (Aw : ℕ → ℝ → ℝ) (χ η : ℝ → ℝ)
     {Cχ δ B : ℝ} (m : ℕ) (hχ : Continuous χ) (hηc : Continuous η) (hs0 : ∀ i,0 ≤ s i) (hA : ∀ i r,0 ≤ Aw i r)
@@ -59,9 +85,23 @@ theorem gr_sum_levels_le {src : ℝ → E 0} (hs : Continuous src) (s : ℕ → 
       (1+δ)*Aw i r+η r)
     (hins : ∀ r ∈ Icc 0 B,∀ i ≤ m,b0*inner ℝ (sumZ A Pc Rs b0 src P i r) (Pc i (sumZ A Pc Rs b0 src P i r)) ≤
       -(1-δ)*Aw i r+η r)
-    (hlast : ∀ r ∈ Icc 0 B,∀ i ≤ m,|b0*inner ℝ (sumZ A Pc Rs b0 src P i r) (Pc i (recZ A Pc Rs b0 src i P r))| ≤ η r) :
-    ∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),(‖sumZ A Pc Rs b0 src P i r‖^2+2*s i*∫ u in (0)..r,‖sumZ A Pc Rs b0 src P i u‖^2) ≤
-      4*(Cχ*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η u) := by
+    (hlast : ∀ r ∈ Icc 0 B,∀ i ≤ m,|b0*inner ℝ (sumZ A Pc Rs b0 src P i r) (Pc i (recZ A Pc Rs b0 src i P r))| ≤ η r)
+    (hB : 0 ≤ B) (hAc : ∀ i,Continuous (Aw i)) :
+    (∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),(‖sumZ A Pc Rs b0 src P i r‖^2+2*s i*∫ u in (0)..r,‖sumZ A Pc Rs b0 src P i u‖^2) ≤
+      4*(Cχ*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η u)) ∧
+    ∀ i,1 ≤ i → i ≤ m → s i*(∫ u in (0)..B,‖sumZ A Pc Rs b0 src P i u‖^2)+(1-δ)*(∫ u in (0)..B,Aw i u) ≤
+      (1+δ)*(∫ u in (0)..B,Aw (i-1) u)+∫ u in (0)..B,3*η u := by
+  refine ⟨?_,fun i hi1 him => ?_⟩
+  swap
+  · refine level_int (N:=fun r => ‖sumZ A Pc Rs b0 src P i r‖^2)
+      (N':=fun r => 2*inner ℝ (sumZ A Pc Rs b0 src P i r) (∑ l ∈ range (P+1),recD A Pc Rs b0 src i l r))
+      (fun r => (sumZ_deriv A Pc Rs b0 P hs i r).norm_sq) (by simp [sumZ,recZ_zero]) (fun r => sq_nonneg _)
+      (hAc i) (hAc (i-1)) (continuous_const.mul hηc) hB fun r hr => ?_
+    have h := gr_sum_level_at A Pc Rs b0 src P s Aw χ r hdis (hsrc r hr) i
+      (fun k hk => hrise r hr k (by omega)) (hins r hr i him) (hlast r hr i him)
+    have hi0 : i ≠ 0 := by omega
+    simp only [hi0,if_false,add_zero] at h
+    linarith
   refine level_sum_bound_fn m (fun i r => ‖sumZ A Pc Rs b0 src P i r‖^2)
     (fun i r => 2*inner ℝ (sumZ A Pc Rs b0 src P i r) (∑ l ∈ range (P+1),recD A Pc Rs b0 src i l r)) Aw s χ
     (fun r => 3*η r) (fun i r => (sumZ_deriv A Pc Rs b0 P hs i r).norm_sq) (fun i => ?_) hA (fun i r => sq_nonneg _)
@@ -134,10 +174,15 @@ theorem gr_sum_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Ty
     (hηs : ∀ r ∈ Icc 0 B,abs (χ r)*srcSmall ν C G b0 r Lχ Cχ P (∑ ν',|a ν'|) ≤ η r)
     (hlast : ∀ r ∈ Icc 0 B,∀ i ≤ m,
       |b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i r)
-        (grP U H a τ z (2*i+4) (scRec hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) i P r))| ≤ η r) :
-    ∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),(‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i r‖^2+
+        (grP U H a τ z (2*i+4) (scRec hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) i P r))| ≤ η r)
+    (hB : 0 ≤ B) :
+    (∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),(‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i r‖^2+
         2*sc i*∫ u in (0)..r,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i u‖^2) ≤
-      4*((2*‖G‖*(abs b0*srcK ν C G*13))*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η u) := by
+      4*((2*‖G‖*(abs b0*srcK ν C G*13))*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η u)) ∧
+    ∀ i,1 ≤ i → i ≤ m → sc i*(∫ u in (0)..B,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i u‖^2)+
+      (1-δ)*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i u) (cSum (j:=2*i+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P i u))) ≤
+      (1+δ)*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P (i-1) u) (cSum (j:=2*(i-1)+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL U⁻¹ 1) G) P (i-1) u)))+
+        ∫ u in (0)..B,3*η u := by
   have hb : 0 ≤ b0 := by rw [hb0]; positivity
   set S0 := (((n:ℝ)*ε) • riseL U⁻¹ 1) G
   set A := fun i => (n:ℝ) • cSum (j:=2*i+4) (D)ᵀ-sc i • 1
@@ -161,7 +206,14 @@ theorem gr_sum_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Ty
     have : 0 ≤ cl*((2*i+4:ℕ):ℝ)*‖scSum hν hε hs b0 H sc a τ z χ S0 P i r‖^2 := by positivity
     exact mul_nonneg hb (by linarith)
   have hsrcc : Continuous src' := continuous_const.smul (hχ.smul continuous_const)
-  intro r hr
+  have hZc : ∀ i,Continuous fun u => scSum hν hε hs b0 H sc a τ z χ S0 P i u := fun i => by
+    have e : (fun u => scSum hν hε hs b0 H sc a τ z χ S0 P i u)=
+        fun u => sumZ (E:=fun i => Ten J (2*i+4)) A Pc Rs' b0 src' P i u := funext fun u => (hsS i u).symm
+    rw [e]
+    exact continuous_iff_continuousAt.mpr fun u =>
+      (sumZ_deriv (E:=fun i => Ten J (2*i+4)) A Pc Rs' b0 P hsrcc i u).continuousAt
+  have hAc : ∀ i,Continuous (Aw i) := fun i =>
+    continuous_const.mul ((hZc i).inner ((cSum (j:=2*i+4) (LamM (n:=n) (M:=M) ν)).continuous.comp (hZc i)))
   have key := FiniteMin.gr_sum_levels_le (E:=fun i => Ten J (2*i+4)) A Pc Rs' b0 P hsrcc sc Aw χ η
     (Cχ:=2*‖G‖*(abs b0*srcK ν C G*13)) m hχ hηc hsc hA hδ0 hδ1 hη0 hw
     (fun i v => levGen_dis hν hε hs hn (2*i+4) (Nat.cast_nonneg n) (sc i) v)
@@ -194,9 +246,9 @@ theorem gr_sum_slab (hn : 0<n) (dd : J) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Ty
       have := hηi r hr i hi
       simp only [Aw]
       linarith)
-    (fun r hr i hi => by rw [hsS,hsR]; exact hlast r hr i hi)
-    r hr
-  simpa only [hsS] using key
+    (fun r hr i hi => by rw [hsS,hsR]; exact hlast r hr i hi) hB hAc
+  simp only [hsS] at key
+  exact key
 
 end
 

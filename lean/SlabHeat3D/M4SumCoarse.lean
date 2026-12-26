@@ -59,15 +59,20 @@ theorem gr_sum_slab_coarse {ν : ℝ} (hν : 0<ν) :
       |b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i r)
         (grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z (2*i+4)
           (scRec hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i P r))| ≤ η r) →
-    ∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),
+    0 ≤ B →
+    (    ∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),
       (‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i r‖^2+
         2*sc i*∫ u in (0)..r,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u‖^2) ≤
-      4*((2*‖G‖*(abs b0*srcK ν C G*13))*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η u) := by
+      4*((2*‖G‖*(abs b0*srcK ν C G*13))*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η u)) ∧
+    ∀ i,1 ≤ i → i ≤ m → sc i*(∫ u in (0)..B,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u‖^2)+
+      (1-(Ds*(1+T)^(-(1:ℝ)/6)))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u) (cSum (j:=2*i+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u))) ≤
+      (1+(Ds*(1+T)^(-(1:ℝ)/6)))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u) (cSum (j:=2*(i-1)+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u)))+
+        ∫ u in (0)..B,3*η u := by
   obtain ⟨K,c,Q,D,cl,hK,hc,hQ,hD,hcl,hL⟩ := loc_coarse hν
   obtain ⟨κ,τ₀,Q',D',cl',hκ,hτ₀,hQ',hD',hcl',hI⟩ := ins_coarse2 hν
   refine ⟨K,c,Q,κ,τ₀,Q',max (D/cl) (D'/cl'),le_max_of_le_left (div_nonneg hD hcl.le),?_⟩
   intro n M _ ε hε hs hn dd b0 H sc ι _ a τ z τmax hH hτmax hτ hτ' χ hχ G hG P m C Lχ Cχ Tst B T hb0 hsc hC hT
-    hδ1 hw hTst decay hLχ hLip hCχ η hηc hη0 e N hN hM R δl hδl happ hr1 hr2 Bd hBd hτH Fs hFs hE hηr hηi hηs hlast
+    hδ1 hw hTst decay hLχ hLip hCχ η hηc hη0 e N hN hM R δl hδl happ hr1 hr2 Bd hBd hτH Fs hFs hE hηr hηi hηs hlast hB
   have hb : 0 ≤ b0 := by rw [hb0]; positivity
   have hT6 : 0 ≤ (1+T)^(-(1:ℝ)/6) := Real.rpow_nonneg (by linarith) _
   have hLam : ∀ {j : ℕ} (Z : Ten (SlabCoord (Site n M)) j),0 ≤ inner ℝ Z (cSum (LamM (n:=n) (M:=M) ν) Z) := by
@@ -84,7 +89,7 @@ theorem gr_sum_slab_coarse {ν : ℝ} (hν : 0<ν) :
     (mul_nonneg (le_max_of_le_left (div_nonneg hD hcl.le)) hT6) hδ1 hw hTst decay hLχ hLip hCχ η hηc hη0 e
     (fun i r => locErr ν ε K c Q T R N (2*i+4) n δl (Fs i))
     (fun i r => b0*(Fs i*shiftErr ν ε κ τ₀ Q' T H Bd (∑ i,|a i|) R (2*i+4) n δl (Fs i))) hE ?_ ?_ hηr
-    (fun r hr i hi => hηi i hi r hr) hηs hlast
+    (fun r hr i hi => hηi i hi r hr) hηs hlast hB
   · intro r hr i hi
     have h := hL n M hε hs hn hT hN hM R hδl _ (hFs r hr i hi.le)
     have hl := hLam (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i r)

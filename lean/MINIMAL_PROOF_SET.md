@@ -992,6 +992,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `damp_levels`：在 gr-sum 两式（积分形式）之下，$s_h\int_0^Bg_h$ 的界与 `penalty_levels` 相同，其中 $v_h=\int g_h^2$。
 
   读回第 2 步清单第 4 项由此只剩：gr-sum 逐层不等式在板上的具体输入，以及起点 $L_k$ 的界。
+- **gr-sum 的逐层积分形式（M4GrSumSlab、M4SumCoarse 增补）**：纸面 pr:dir-energy 末段用 le:gr-sum 的逐层式 "$s_iV_i+(1-\delta_1)L_i\le(1+\delta_1)L_{i-1}+B_*\eta_*$"，其中 $V_i=\int_0^{B_*}\|Z_i\|^2$，$L_i=\int_0^{B_*}A_i$。
+  - `level_int`：单层不等式 $N'/2+sN+(1-\delta)A_i\le(1+\delta)A_{i-1}+f$ 在 $[0,B]$ 上积分（$N(0)=0$，$N\ge0$）。
+  - `gr_sum_levels_le`、`gr_sum_slab`、`gr_sum_slab_coarse` 的结论增加第二部分：对 $1\le i\le m$，$s_iV_i+(1-\delta)L_i\le(1+\delta)L_{i-1}+\int_0^B3\eta$，其中 $A_i=b_0\langle\hat Z_i,\Lambda_{[j_i]}\hat Z_i\rangle$。为此新增假设 $0\le B$（`gr_sum_levels_le` 还需 $A_i$ 连续，板上由 $\hat Z_i$ 可微给出）。原第一部分不变，这些引理此前没有下游使用。
+  - 这正是 `damp_levels` 的输入 `hrec`（$e=\int3\eta$）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
