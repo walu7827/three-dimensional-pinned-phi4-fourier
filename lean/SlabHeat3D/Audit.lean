@@ -707,3 +707,6 @@
 #print axioms SlabHeat3D.expSmall_Tst_mTest
 #print axioms SlabHeat3D.rgCut_le_inv
 #print axioms SlabHeat3D.coarse_lamFac
+#print axioms SlabHeat3D.facW_slab_le
+#print axioms SlabHeat3D.expSmall_Tst_sixth
+#print axioms SlabHeat3D.grade_rest_seq
