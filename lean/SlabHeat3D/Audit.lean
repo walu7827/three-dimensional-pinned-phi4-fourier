@@ -656,3 +656,10 @@
 #print axioms SlabHeat3D.damp_at
 #print axioms SlabHeat3D.damp_item_seq
 #print axioms SlabHeat3D.WeakAt.mono
+#print axioms SlabHeat3D.read_cont
+#print axioms SlabHeat3D.read_cont_ten
+#print axioms SlabHeat3D.lvS_cont
+#print axioms SlabHeat3D.riseRd_cont
+#print axioms SlabHeat3D.lvL_cont
+#print axioms SlabHeat3D.lvA_cont
+#print axioms SlabHeat3D.lvG_cont
