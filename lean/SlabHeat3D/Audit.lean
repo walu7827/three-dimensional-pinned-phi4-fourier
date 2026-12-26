@@ -686,3 +686,8 @@
 #print axioms SlabHeat3D.diag_seq
 #print axioms SlabHeat3D.EulerSum.diag_slab
 #print axioms SlabHeat3D.EulerSum.negl_cut_rb
+#print axioms SlabHeat3D.sum_re_le_cLength
+#print axioms SlabHeat3D.gram_rd_le
+#print axioms SlabHeat3D.coarse_exp_mTest
+#print axioms SlabHeat3D.raiseCost_le
+#print axioms SlabHeat3D.gram_seq
