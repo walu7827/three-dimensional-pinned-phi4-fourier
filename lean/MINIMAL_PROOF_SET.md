@@ -731,6 +731,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 递推张量的粗先验界：`rec_slab_F`/`recF`、`coarse_coarseB`。
   - $\eta_0$ 取上列各项（逐 $r$、逐 $i$）的有限最大值，判据是 `ExpSmall`（可略项经 `Negl.expSmall`）。
   - 区间迭代用 `energy_iterate`，再接罚项（`penalty_levels`）、试探 $Z_{\rm pol}$ 的回读、`weakAt_of_test`，得 `WeakEstimate`。
+  - 进度（2026-12-25 更新）：以下输入的单项引理均已机器验证，尚待在同一序列上接线。
+    - `hNc`：`interval_hNc`、`slab_weights_cont`。
+    - `hlev`：`level_test`、`switch_margin`；检验数据由 `tstar_data` 给出，$\rho'$ 由 `negl_rhoB` 控制。
+    - `hη2`：`top_rem_le`。
+    - `hη3`：`src_rem_le`、`negl_srcRemB`。
+    - `hη4`：$\gamma\le C_\gamma j$ 来自 `retG_one_int`（无权 $G$），$P_*$ 处的几何因子来自 `coarse_insGeom`。
+    - `hend1`、`hend0`：`end_le`、`negl_endErrB`。
+    - 迭代：`interval_energy` 的结论正是 `energy_iterate` 的 `hstep`（$q=(1-\xi)^4$，$r_a=r_1-T_0$）与 `hfirst`（$r_a=0$，$Z(0)=0$）的形式。
 - **单层不等式换到检验插入**（`M4LevelTest.lean`，已机器验证）：`psd_of_norm_le`、`level_test`。
   - 背景：`level_slab` 的插入逼近固定截断 $T$ 处的 $D_T$，其常数依赖 $T$；而检验用 $T_*$ 处的插入（eq:gr-P 取 $T=T_*$、$H=T_*^{C_0}$）。
   - 结论：由 $T$-插入 $\mathcal P$ 的层不等式，以及 $\mathcal P,\mathcal P'$ 的读数误差 $\rho,\rho'$（`gr_shift_leg`），得到 $T_*$-插入 $\mathcal P'$ 的同一不等式。代价是余量减半，余项多出 $2b_0(7/4)^j\|Z\|(\rho+\rho')$。
