@@ -715,3 +715,4 @@
 #print axioms SlabHeat3D.residual_int_le
 #print axioms SlabHeat3D.first_seq
 #print axioms SlabHeat3D.profile_int_le
+#print axioms SlabHeat3D.sel_seq

@@ -1032,6 +1032,7 @@ import SlabHeat3D.M4GradeRestSeq
 import SlabHeat3D.M4TopRiseSeq
 import SlabHeat3D.M4ResInt
 import SlabHeat3D.M4FirstSeq
+import SlabHeat3D.M4SelSeq
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale
