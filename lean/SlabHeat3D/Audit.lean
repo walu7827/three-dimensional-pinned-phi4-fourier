@@ -663,3 +663,5 @@
 #print axioms SlabHeat3D.lvL_cont
 #print axioms SlabHeat3D.lvA_cont
 #print axioms SlabHeat3D.lvG_cont
+#print axioms SlabHeat3D.cSum_zTTr_sym
+#print axioms SlabHeat3D.grade_trial

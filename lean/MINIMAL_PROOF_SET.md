@@ -1115,6 +1115,26 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `read_cont`、`read_cont_ten`：对称张量上的 $\mathbb C$-线性映射 $L$、固定阵列 $h$、连续的对称族 $Y(r)$，则 $r\mapsto\sum_th_t\,\mathrm{Re}\,L(Y(r))_t$ 连续（有限维）。
   - `lvA_cont`、`lvS_cont`、`lvG_cont`、`lvL_cont`、`riseRd_cont`：残差五项的各读数都连续。
   - 这是组装 hR 时把 $\int|\cdot|$ 拆成各项积分之和的技术前提，纸面无对应。
+- **中层一个分级的单板界（M4GradeTrial）**：读回第 2 项。层 $i<m'$ 的分级汇集 $A_i+G_i+L_{i+1}$（`lvA`、`lvG`、`lvL`）。
+  - `grade_trial`：`grade_full` 取 $Z=Z_i$、$Z_h=Z_{i+1}$、$\mathcal P=$`grP`、$Z_P=Z_{i,P}$，再接 `grade_total`。
+  - 结论：分级不超过 `grade_full` 的五个误差加 $|b_0j!|(B_1+B_2)+B_S+B_G$。四个 $B$ 依次界定局部化、末次插入、选择漂移和 Gram 两腿项。
+  - 辅助：`cSum_zTTr_sym`。
+- **读回第 1–3 项输入清单（2026-12-26 盘点，缺口记录）**：
+  - 已有单板与序列引理：
+    - 对角二阶：`pair_second_q`（取 $D_{mm}=$`star194`），`negl_diag`；读数界 `rec_read193_size` 只对 `recSlab`，须对 $l\le P$ 求和。
+    - 下降 $e_D$：`desc_test_pt`、`retG_one_int_eq`，`negl_desc_sums`。
+  - $\varepsilon$ 阶、只需小的序列引理：
+    - 质量平移：`static_matrix203` 给 $\le\varepsilon\,\mathrm{staticCost}$，配 `cSum_leg_le`。
+    - $\varepsilon^2r'$ 项：`physical_raise_size`。
+    - $\varepsilon r\lVert T_rZ\rVert$：`cSum_ret_le`、`kerG_le`。
+  - 单板已有、序列版待写：
+    - 局部化：`grade_loc_bound`；还需 `slab_gr_weak` 第二式的齐次版。
+    - 末次插入：`last_ins_test` 配 `slab_coarse_Y`。
+    - 选择漂移：`sel_grade` 配 `sel_sum_level`；$i=0$ 层缺。
+    - Gram 两腿：`gram_sum_level` 配 `twoRd_slabSum`。
+  - 截断不一致：下降界在 $U_*$ 截断，`grade_full` 的 $T$ 与 `Bloc` 共用。两截断之间的核尾按 `cSum_ret_le`、`kernel_tail` 计价，约为 $e^{-ku_*/6}$。它在读回中属 ExpSmall（误差只需 $e^{-bk}$），可以接受，但需一条线性检验的桥接引理。
+  - 首行：`first_grade`；输入 `slab_return_tail`、`src_alloc_slab`、`negl_srcRemB`。
+  - $\sqrt{j!}$ 记账：`grade_full` 各项带 $j!\sqrt{\sum h^2}$。由 `read_grade_le` 内部的 $\sqrt{j!}\sqrt{\sum h^2}\le\sqrt2N$，剩下的 $\sqrt{j!}$ 并入 $\lVert\sqrt{j!}Z\rVert$，后者由能量控制。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
