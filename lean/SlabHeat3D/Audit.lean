@@ -430,3 +430,6 @@
 #print axioms SlabHeat3D.Negl.expSmall
 #print axioms SlabHeat3D.expSmall_pow2
 #print axioms SlabHeat3D.ExpSmall.add
+#print axioms SlabHeat3D.expSmall_polyExp
+#print axioms SlabHeat3D.Pstar_ge
+#print axioms SlabHeat3D.expSmall_lastIns

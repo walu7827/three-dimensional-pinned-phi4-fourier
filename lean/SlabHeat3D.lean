@@ -937,6 +937,7 @@ import SlabHeat3D.M4WinErrNegl
 import SlabHeat3D.M4EtaRise
 import SlabHeat3D.M4LastInsEta
 import SlabHeat3D.M4ExpSmall
+import SlabHeat3D.M4LastInsSmall
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

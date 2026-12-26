@@ -706,6 +706,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 定义：`ExpSmall` 指最终 $|f|\le e^{-ck}$（某个 $c>0$），$k$ 为截断次数。这是 (weak) 的误差 $\delta_n=e^{-bk}$（`cutError`）的尺度。
   - 可略项都是 `ExpSmall`（`Negl.expSmall`）：当 $\log n\ge1$ 时 $k\le\log n$（`cutDegree_le_log`）。
   - 若 $P\ge k^8/4$，则 $e^{C(1+k)^7}2^{-P}$ 是 `ExpSmall`（`expSmall_pow2`）。这涵盖末次插入项 $e^{-cP_*}$ 乘 $e^{C\,\mathrm{poly}(k)}$（次数 $<8$），用于上条核对中 $\eta_0$ 的修正。
+- **$e^{C(1+k)^a}$ 型因子**（`M4PolyExp.lean`，已机器验证）：`PolyExp`、`PolyExp.mono/deg/const/mul/add`、`polyExp_exp`、`polyExp_poly`、`expSmall_polyExp`。
+  - 定义：`PolyExp a f` 指最终 $|f|\le e^{C(1+k)^a}$。这类因子允许乘末次插入的 $2^{-P_*}$，对应纸面 "never multiplied by the coarse bound"。
+  - 性质：对乘积、和、常数封闭；$|g|\le C(1+k)^a$ 时含 $e^g$；随 $a$ 增大。
+  - 结论：若 $a\le7$、$P\ge k^8/4$，则 $f2^{-P}$ 是 `ExpSmall`（`expSmall_polyExp`）。
+- **末次插入在 (weak) 尺度上小**（`M4LastInsSmall.lean`，已机器验证）：`Pstar_ge`、`expSmall_lastIns`。
+  - 对象：`last_ins_le` 的第一部分，代入 `slab_coarse_Y` 的 $Y\le a'/b'(e^{b'B}-1)$ 后为 $4b_0\sigma^jp\,2^{-P_*}(a'/b')(e^{b'B}-1)$。
+  - 参数：$p=jB_d$（`ins_coarse`），$b'=2(b_0\gamma+1/2)+5b_0p+b_0+1$，$\gamma\le C_\gamma j$（普通范数下的返回核），$|a'|\le A_0$，$0\le B\le k$，$i\le C_2(1+k)$。
+  - 各因子都是 $e^{C(1+k)^2}$，且 $P_*\ge k^8/4$（`Pstar_ge`），所以该项是 `ExpSmall`（`expSmall_lastIns`）。对应 growing.tex "$\sup_i\|b_0\mathcal P_{j_i}Z_{i,P_*}\|\le e^{-cP_*}$"。
+  - 尚待核对：实例化时 $\gamma\le C_\gamma j$ 与 $|a'|\le A_0$ 的来源（$a'$ 含 $c_1$ 与可略项乘 $4^{P_*}$）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
