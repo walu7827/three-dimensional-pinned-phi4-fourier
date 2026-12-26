@@ -898,6 +898,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 层误差：`eta1_le`（窗口误差、descent、升次换权），输入功：`src_eta`（$\delta_W=(\kappa_e+K_W)/n$），端点：`end_le`（$A_1=A_0=$`endErrB`）。
   - 层余项 $R_m$ 以 "$\|Z\|+\sqrt n\|\mathsf CZ\|\le F\Rightarrow R_m(i,Z)\le R_1(i)$" 输入；末次插入 `hη4` 与诸显式界 $\le\eta_0$ 作为假设，留给序列层面处理。权：$\sigma=2$，回返窗 $[0,U_*]$，$\theta=\xi_l/4$。
 - **M4TestLastIns**（固定 $k$ 的末次插入）：`test_last_ins`。`slab_coarse_Y`（le:gr-sum 第一界，阶乘范数）给出 $\sum_l4^l\|w_iZ_{i,l}(r)\|^2\le Y=(a'/b')(e^{b'B}-1)$（对 $r$ 单调）；再由 `last_ins_le` 与沿递推的插入界 $\|\mathcal PZ_{i,l}\|\le p\|Z_{i,l}\|+q$（$l\le P$），得 `slab_energy_iter` 的 `hη4`：$|2b_0\langle(c_iW)^{\otimes}Z_i,\mathcal PZ_{i,P}\rangle|\le4b_0\sigma^{j_i}(p2^{-P}Y+\sqrt Y\,w_iq)$，对任意 $\|W\|\le\sigma$。
+- **余项界对 $a$、$b_0$ 单调**（[M4MonoAux](SlabHeat3D/M4MonoAux.lean)）：`winB_mono`、`eta1B_mono`（对 $a$ 与 $b_0$）、`testRem_mono_b0`。序列上权重给出 $\lVert U^{-1}\rVert\le1/\nu$、$b_0=n\varepsilon_*^2\le\ell+1$，而 `negl_eta1`、`negl_testRem` 取固定的 $a,b_0$；单调性让固定常数控制序列值。纯技术引理，不改变纸面路径。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
@@ -1003,3 +1004,4 @@ $\mathcal K^*=\Theta\mathcal K\Theta$ 通过两条已验证的配对恒等式使
 与原有[单槽界](FINITE_SLAB_RECORD.md) $\lVert p\rVert/\sqrt s+\tfrac23\sqrt s\lVert z\rVert$ 相比，论文的双槽界对 $z$ 是二次的；两者都保留。
 - **desc_test_pt / slab_sizes 改为只要求 `i≤m` 的插入界**：`desc_test_pt` 与 `slab_sizes` 的假设 `hP` 由“所有层”改为 `∀ i≤m`（与 gr_P_cost 的层依赖相容）；`twoA_congr`：`twoA` 在 `(i,l)` 只读 `X` 的层 `≤i`，故对 `i>m` 的层用紧性给出的任意界代入 `rec_twoRd_face`。
 - **weights_seq 补充局部化输出**：另给出常数 `μs,κR,κS,KW,cd`，使对 `t∈[0,T_0]`：`U^{-1}`、`U^T` 与 `S_l(t)` 的 CLoc、`‖S_s-S_l‖\le KW/n`、`‖S_l‖\le2`，以及对任意 `B_t\ge0` 在 `[0,B_tn]` 上的核界 `kerG Lk (mixedCost44 ν e^{cd(1+B_t)}) (1/ν) 2`（来自 `sloc_seq`）。这些是 descent（`desc_test_pt`）与源功（`src_eta`）的输入。
+- **放宽升层代价的增长假设以容纳真实衰减常数**：衰减窗 $T_{st}\ge(m+2P+3)(nB+2H)$ 使 `slab_position_decay` 的常数为 $e^{c(1+T_{st}/n)}\sim e^{ck^9u_*^2}$，原先 `pw_exp_le`、`negl_descTest`、`recF_unif`（M4SlabSizes）中要求升层代价 $K\le e^{C_1(1+k^2u_*)}$ 过紧。现改为 $K\le e^{C_1(1+k^9u_*^2)}$，插入代价仍为 $q\le e^{C_1(1+k^2u_*)}$；因 $i\le C(1+k)$，$K^i\le e^{C(1+k^{10}u_*^2)}$，仍由 `count_k9_le`：$(1+k)(1+k^9u^2)\le32(1+k^{11}u^3)$ 吸收，总指数常数由 48 改为 80。`twoA_le` 改为分开的界 $(3G_r)^i(3G_q)^l(A_{00}+S)$，配 `pow3_exp_le2`。这与纸面 "expansion cost $\le C'k^{11}u^3=o(\log n)$" 一致，不改变结论。

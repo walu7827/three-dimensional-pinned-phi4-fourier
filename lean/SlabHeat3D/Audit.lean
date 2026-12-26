@@ -505,3 +505,9 @@
 #print axioms SlabHeat3D.rec_slab_C_le_at
 #print axioms SlabHeat3D.test_energy
 #print axioms SlabHeat3D.test_last_ins
+#print axioms SlabHeat3D.count_k9_le
+#print axioms SlabHeat3D.pw_exp_le
+#print axioms SlabHeat3D.pow3_exp_le2
+#print axioms SlabHeat3D.winB_mono
+#print axioms SlabHeat3D.eta1B_mono
+#print axioms SlabHeat3D.testRem_mono_b0

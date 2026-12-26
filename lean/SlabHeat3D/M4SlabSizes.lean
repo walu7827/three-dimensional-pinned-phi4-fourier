@@ -72,7 +72,7 @@ theorem recF_unif (hn : Tendsto nS atTop atTop) (ν : ℝ) {C1 C2 ℓ1 : ℝ} (h
     (hXs' : Coarse nS (fun j => x00 (nS j) ν (εS j) (CS j) (BS j) (Xχ'S j) (GS j)))
     (hXc : Coarse nS (fun j => XχS j*S0S j/Real.sqrt (nS j)))
     (hKr0 : ∀ j,0 ≤ Kr0S j)
-    (hKr0e : ∀ᶠ j in atTop,Kr0S j ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j))))
+    (hKr0e : ∀ᶠ j in atTop,Kr0S j ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^9*cutU (nS j)^2)))
     (hrise : ∀ᶠ j in atTop,∀ i ≤ mS j,riseK (nS j) ν (εS j) (CS j) (BS j) i ≤ Kr0S j)
     (hq : ∀ᶠ j in atTop,(nS j:ℝ)*εS j^2*pS j*BS j ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j))))
     (hsc : ∀ j i,i ≤ mS j → 0 ≤ scS j i ∧ scS j i ≤ KscS j) (hKsc : Coarse nS KscS) :
@@ -94,7 +94,7 @@ theorem recF_unif (hn : Tendsto nS atTop atTop) (ν : ℝ) {C1 C2 ℓ1 : ℝ} (h
   have hb00 : ∀ j,0 ≤ b0S j := fun j => by simp only [b0S]; have := hε0 j; positivity
   have hb0c : Coarse nS b0S := (Coarse.const hn ℓ1).mono (Eventually.of_forall fun j => by
     rw [abs_of_nonneg (hb00 j),abs_of_nonneg hℓ]; exact hnε j)
-  set E0 := 48*((C2+1)*(1+C1)) with hE0
+  set E0 := 80*((C2+1)*(1+C1)) with hE0
   set EE : ℕ → ℝ := fun j => Real.exp (E0*(1+(cutDegree (nS j):ℝ)^11*cutU (nS j)^3)) with hEEd
   have hEE : Coarse nS EE := coarse_of_le_exp hn (C:=E0) (by positivity) (Eventually.of_forall fun j => by
       rw [abs_of_pos (Real.exp_pos _)])

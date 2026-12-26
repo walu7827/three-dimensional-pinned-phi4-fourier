@@ -28,42 +28,51 @@ noncomputable section
 
 variable {nS : ℕ → ℕ}
 
-/-- **`2^{i+l}K^iq^lX\le e^{E(1+k^{11}u_*^3)}X`** on `i\le C_2(1+k)`, `l\le k^8u_*^2+1`. -/
+/-- **`2^{i+l}K^iq^lX\le e^{E(1+k^{11}u_*^3)}X`** on `i\le C_2(1+k)`, `l\le k^8u_*^2+1`, with a rise
+cost `K\le e^{C_1(1+k^9u_*^2)}` and an insertion cost `q\le e^{C_1(1+k^2u_*)}`. -/
 theorem pw_exp_le (n : ℕ) {K q X C1 C2 : ℝ} (hC1 : 0 ≤ C1) (hC2 : 0 ≤ C2) (hK0 : 0 ≤ K)
-    (hK : K ≤ Real.exp (C1*(1+(cutDegree n:ℝ)^2*cutU n))) (hq0 : 0 ≤ q)
+    (hK : K ≤ Real.exp (C1*(1+(cutDegree n:ℝ)^9*cutU n^2))) (hq0 : 0 ≤ q)
     (hq : q ≤ Real.exp (C1*(1+(cutDegree n:ℝ)^2*cutU n))) (hX0 : 0 ≤ X) (i l : ℕ)
     (hi : (i:ℝ) ≤ C2*(1+(cutDegree n:ℝ))) (hl : (l:ℝ) ≤ (cutDegree n:ℝ)^8*cutU n^2+1) :
-    2^(i+l)*K^i*q^l*X ≤ Real.exp ((48*((C2+1)*(1+C1)))*(1+(cutDegree n:ℝ)^11*cutU n^3))*X := by
+    2^(i+l)*K^i*q^l*X ≤ Real.exp ((80*((C2+1)*(1+C1)))*(1+(cutDegree n:ℝ)^11*cutU n^3))*X := by
   set k := (cutDegree n:ℝ)
   set u := cutU n
   have k0 : 0 ≤ k := Nat.cast_nonneg _
   have u0 : 0 ≤ u := cutU_nonneg _
-  set Kq := Real.exp (C1*(1+k^2*u))
-  have Kq0 : 0 ≤ Kq := (Real.exp_pos _).le
-  have b2 : (2:ℝ)^(i+l)*K^i*q^l ≤ (2*Kq)^(i+l) := by
-    rw [mul_pow,pow_add Kq,mul_assoc]
-    exact mul_le_mul_of_nonneg_left (mul_le_mul (pow_le_pow_left₀ hK0 hK _) (pow_le_pow_left₀ hq0 hq _)
-      (by positivity) (by positivity)) (by positivity)
-  have b3 : (2*Kq)^(i+l) ≤ Real.exp (((i+l:ℕ):ℝ)*(1+C1*(1+k^2*u))) := by
-    have h2 : 2*Kq ≤ Real.exp (1+C1*(1+k^2*u)) := by
-      rw [Real.exp_add]
-      exact mul_le_mul_of_nonneg_right (by linarith [Real.add_one_le_exp (1:ℝ)]) Kq0
-    refine (pow_le_pow_left₀ (by positivity) h2 _).trans (le_of_eq ?_)
-    rw [← Real.exp_nat_mul]
-  have b4 : ((i+l:ℕ):ℝ)*(1+C1*(1+k^2*u)) ≤ (48*((C2+1)*(1+C1)))*(1+k^11*u^3) := by
-    have hN : ((i+l:ℕ):ℝ) ≤ (C2+1)*(1+k+k^8*u^2) := by
-      push_cast
-      have : 0 ≤ k^8*u^2 := by positivity
-      nlinarith
-    have hF : 1+C1*(1+k^2*u) ≤ (1+C1)*(1+k^2*u) := by nlinarith [mul_nonneg k0 k0, mul_nonneg (mul_nonneg k0 k0) u0]
-    have c := coarse_count_le n
-    have F0 : 0 ≤ 1+C1*(1+k^2*u) := by positivity
-    calc ((i+l:ℕ):ℝ)*(1+C1*(1+k^2*u)) ≤ ((C2+1)*(1+k+k^8*u^2))*((1+C1)*(1+k^2*u)) :=
-          mul_le_mul hN hF F0 (by positivity)
-      _ = ((C2+1)*(1+C1))*((1+k+k^8*u^2)*(1+k^2*u)) := by ring
-      _ ≤ ((C2+1)*(1+C1))*(48*(1+k^11*u^3)) := mul_le_mul_of_nonneg_left c (by positivity)
-      _ = (48*((C2+1)*(1+C1)))*(1+k^11*u^3) := by ring
-  exact mul_le_mul_of_nonneg_right ((b2.trans b3).trans (Real.exp_le_exp.2 b4)) hX0
+  have bK : 2*K ≤ Real.exp (1+C1*(1+k^9*u^2)) := by
+    rw [Real.exp_add]
+    exact mul_le_mul (by linarith [Real.add_one_le_exp (1:ℝ)]) hK hK0 (Real.exp_pos _).le
+  have bq : 2*q ≤ Real.exp (1+C1*(1+k^2*u)) := by
+    rw [Real.exp_add]
+    exact mul_le_mul (by linarith [Real.add_one_le_exp (1:ℝ)]) hq hq0 (Real.exp_pos _).le
+  have b2 : (2:ℝ)^(i+l)*K^i*q^l = (2*K)^i*(2*q)^l := by rw [mul_pow,mul_pow,pow_add]; ring
+  have b3 : (2*K)^i*(2*q)^l ≤ Real.exp ((i:ℝ)*(1+C1*(1+k^9*u^2))+(l:ℝ)*(1+C1*(1+k^2*u))) := by
+    rw [Real.exp_add,Real.exp_nat_mul,Real.exp_nat_mul]
+    exact mul_le_mul (pow_le_pow_left₀ (by positivity) bK i) (pow_le_pow_left₀ (by positivity) bq l)
+      (by positivity) (by positivity)
+  have b4 : (i:ℝ)*(1+C1*(1+k^9*u^2))+(l:ℝ)*(1+C1*(1+k^2*u)) ≤ (80*((C2+1)*(1+C1)))*(1+k^11*u^3) := by
+    have c1 := count_k9_le n
+    have c2 := coarse_count_le n
+    have hF1 : 1+C1*(1+k^9*u^2) ≤ (1+C1)*(1+k^9*u^2) := by nlinarith [mul_nonneg (pow_nonneg k0 9) (pow_nonneg u0 2)]
+    have hF2 : 1+C1*(1+k^2*u) ≤ (1+C1)*(1+k^2*u) := by nlinarith [mul_nonneg (mul_nonneg k0 k0) u0]
+    have F1 : 0 ≤ 1+C1*(1+k^9*u^2) := by positivity
+    have F2 : 0 ≤ 1+C1*(1+k^2*u) := by positivity
+    have hi' : (i:ℝ) ≤ (C2+1)*(1+k) := by nlinarith
+    have hl' : (l:ℝ) ≤ 1+k+k^8*u^2 := by linarith
+    have t1 : (i:ℝ)*(1+C1*(1+k^9*u^2)) ≤ ((C2+1)*(1+C1))*(32*(1+k^11*u^3)) :=
+      calc (i:ℝ)*(1+C1*(1+k^9*u^2)) ≤ ((C2+1)*(1+k))*((1+C1)*(1+k^9*u^2)) :=
+            mul_le_mul hi' hF1 F1 (by positivity)
+        _ = ((C2+1)*(1+C1))*((1+k)*(1+k^9*u^2)) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left c1 (by positivity)
+    have t2 : (l:ℝ)*(1+C1*(1+k^2*u)) ≤ (1+C1)*(48*(1+k^11*u^3)) :=
+      calc (l:ℝ)*(1+C1*(1+k^2*u)) ≤ (1+k+k^8*u^2)*((1+C1)*(1+k^2*u)) :=
+            mul_le_mul hl' hF2 F2 (by positivity)
+        _ = (1+C1)*((1+k+k^8*u^2)*(1+k^2*u)) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left c2 (by positivity)
+    have : 0 ≤ (1+C1)*(1+k^11*u^3) := by positivity
+    nlinarith
+  rw [b2]
+  exact mul_le_mul_of_nonneg_right (b3.trans (Real.exp_le_exp.2 b4)) hX0
 
 theorem Pstar_le' (n : ℕ) : (Pstar n:ℝ) ≤ (cutDegree n:ℝ)^8*cutU n^2+1 := by
   unfold Pstar
@@ -263,12 +272,12 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
     (hmc0 : ∀ j,0 ≤ mcS j) (hmc : Coarse nS mcS) (hai : ∀ j,0 ≤ aiS j ∧ aiS j ≤ a0)
     (hKδ : Coarse nS KδS) (hδ0 : ∀ j,0 ≤ δS j) (hδ : ∀ j,δS j ≤ KδS j/nS j)
     (hKr0 : ∀ j,0 ≤ Kr0S j)
-    (hKr0e : ∀ᶠ j in atTop,Kr0S j ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j))))
+    (hKr0e : ∀ᶠ j in atTop,Kr0S j ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^9*cutU (nS j)^2)))
     (hrise : ∀ᶠ j in atTop,∀ i ≤ mS j,riseK (nS j) ν (εS j) (CS j) (BS j) i ≤ Kr0S j)
     (hq : ∀ᶠ j in atTop,(nS j:ℝ)*εS j^2*pS j*BS j ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j))))
     (hsc : ∀ j i,i ≤ mS j → 0 ≤ scS j i ∧ scS j i ≤ KscS j) (hKsc : Coarse nS KscS)
     (hG1 : ∀ᶠ j in atTop,∀ i' < mS j,εS j*((((2*i'+3:ℕ):ℝ)+1)*Real.sqrt ((2*(physRowConst ν*physRowConst ν)*
-      (13*EulerSum.mixedCost44 ν (CS j)))*(nS j*BS j))) ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j))))
+      (13*EulerSum.mixedCost44 ν (CS j)))*(nS j*BS j))) ≤ Real.exp (C1*(1+(cutDegree (nS j):ℝ)^9*cutU (nS j)^2)))
     (hG2 : ∀ᶠ j in atTop,∀ i' ≤ mS j,|(nS j:ℝ)*εS j^2| *(BS j*(((2*i'+4:ℕ):ℝ)*SaS j)) ≤
       Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j)))) :
     Negl nS (fun j => ((range (mS j)) ×ˢ (range (PS j+1))).sup' ⟨(0,0),by simp [hm1 j]⟩
@@ -294,7 +303,7 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
   have hb00 : ∀ j,0 ≤ b0S j := fun j => by simp only [b0S]; have := hε0 j; positivity
   have hb0c : Coarse nS b0S := (Coarse.const hn ℓ1).mono (Eventually.of_forall fun j => by
     rw [abs_of_nonneg (hb00 j),abs_of_nonneg hℓ]; exact hnε j)
-  set E0 := 48*((C2+1)*(1+C1)) with hE0
+  set E0 := 80*((C2+1)*(1+C1)) with hE0
   set EE : ℕ → ℝ := fun j => Real.exp (E0*(1+(cutDegree (nS j):ℝ)^11*cutU (nS j)^3)) with hEEd
   have hEE : Coarse nS EE := coarse_of_le_exp hn (C:=E0) (by positivity) (Eventually.of_forall fun j => by
       rw [abs_of_pos (Real.exp_pos _)])
@@ -340,8 +349,9 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
   have hc10 : ∀ j,0 ≤ c1 j := fun j => mul_nonneg (Real.sqrt_nonneg _) (EulerSum.mixed_cost_pos (hCp j)).le
   set A00 : ℕ → ℝ := fun j => εS j*(2*(c1 j*(XχS j*GS j)*13)) with hA00d
   set Sb : ℕ → ℝ := fun j => εS j*((((2*mS j+3:ℕ):ℝ)+1)*(c1 j*XS j*13)) with hSbd
+  set GGr : ℕ → ℝ := fun j => Real.exp (C1*(1+(cutDegree (nS j):ℝ)^9*cutU (nS j)^2)) with hGGrd
   set GG : ℕ → ℝ := fun j => Real.exp (C1*(1+(cutDegree (nS j):ℝ)^2*cutU (nS j))) with hGGd
-  set AS : ℕ → ℝ := fun j => (3*GG j)^(iS j+lS j)*(A00 j+Sb j) with hASd
+  set AS : ℕ → ℝ := fun j => (3*GGr j)^(iS j)*(3*GG j)^(lS j)*(A00 j+Sb j) with hASd
   set Kt : ℕ → ℝ := fun j => 2*(physRowConst ν*physRowConst ν)*(13*EulerSum.mixedCost44 ν (CS j)) with hKtd
   set Aa : ℕ → ℕ → ℝ := fun j l' => twoA (A00 j) (εS j) (b0S j) (BS j) (SaS j) (nS j*BS j) (Kt j) (c1 j) (X j)
     (iS j) l' with hAad
@@ -351,13 +361,15 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
     have := hε0 j; have := hc10 j; have := hXS0 j; simp only [Sb]; positivity
   have hGG1 : ∀ j,1 ≤ GG j := fun j => Real.one_le_exp (by
     have := cutU_nonneg (nS j); have := (Nat.cast_nonneg (α:=ℝ) (cutDegree (nS j))); positivity)
+  have hGGr1 : ∀ j,1 ≤ GGr j := fun j => Real.one_le_exp (by
+    have := cutU_nonneg (nS j); have := (Nat.cast_nonneg (α:=ℝ) (cutDegree (nS j))); positivity)
   have hAS0 : ∀ j,0 ≤ AS j := fun j => by
-    have := hGG1 j; have := hA000 j; have := hSb0 j; simp only [AS]; positivity
+    have := hGG1 j; have := hGGr1 j; have := hA000 j; have := hSb0 j; simp only [AS]; positivity
   have hAa0 : ∀ j l',0 ≤ Aa j l' := fun j l' => twoA_nonneg _ _ _ (hA000 j) (hε0 j) (hB0 j) (hSa0 j) (hc10 j)
     (hX0 j) (iS j) l'
   have hAale : ∀ᶠ j in atTop,∀ l' ≤ lS j,Aa j l' ≤ AS j := by
     filter_upwards [hG1,hG2,hXle] with j g1 g2 xl l' hl'
-    have t := twoA_le (iS j) (lS j) (hA000 j) (hε0 j) (hB0 j) (hSa0 j) (hc10 j) (hX0 j) (hGG1 j) (hSb0 j)
+    have t := twoA_le (iS j) (lS j) (hA000 j) (hε0 j) (hB0 j) (hSa0 j) (hc10 j) (hX0 j) (hGGr1 j) (hGG1 j) (hSb0 j)
       (fun i' hi' => g1 i' (hi'.trans (hiS j))) (fun i' hi' => g2 i' (hi'.trans (hiS j).le))
       (fun i' l'' hi' hl'' => by
         have x := (xl i' l'' (by have := hiS j; omega) ((Nat.cast_le.2 hl'').trans (hl8 j))).1
@@ -367,7 +379,8 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
         have := hε0 j; have := hc10 j; have := hX0 j i' l''
         simp only [Sb]
         gcongr) (iS j) l' le_rfl hl'
-    refine t.trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by linarith [hGG1 j]) (by omega))
+    refine t.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+      (pow_le_pow_right₀ (by linarith [hGG1 j]) hl') (by have := hGGr1 j; positivity))
       (by linarith [hA000 j,hSb0 j]))
   -- the two-leg bound is `ε` times a coarse factor
   set W : ℕ → ℝ := fun j => 2*(c1 j*(XχS j*GS j)*13)+(((2*mS j+3:ℕ):ℝ)+1)*(c1 j*XS j*13) with hWd
@@ -379,7 +392,7 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
     (hm4.mul hn ((hc1c.mul hn hXSc).mul hn (Coarse.const hn 13)))
   have hW0 : ∀ j,0 ≤ W j := fun j => by
     have := hc10 j; have := hXχ0 j; have := hG0 j; have := hXS0 j; simp only [W]; positivity
-  set E1 := 48*((C2+1)*(2+C1)) with hE1
+  set E1 := 80*((C2+1)*(2+C1)) with hE1
   have hEE1 : Coarse nS (fun j => Real.exp (E1*(1+(cutDegree (nS j):ℝ)^11*cutU (nS j)^3))) :=
     coarse_of_le_exp hn (C:=E1) (by positivity) (Eventually.of_forall fun j => by rw [abs_of_pos (Real.exp_pos _)])
   have hAneg : Negl nS (fun j => AS j*(nS j:ℝ)^((9:ℝ)/20)) := by
@@ -392,15 +405,16 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
       have k0 := (Nat.cast_nonneg (α:=ℝ) (cutDegree (nS j)))
       have : 0 ≤ (cutDegree (nS j):ℝ)^8*cutU (nS j)^2 := by have := cutU_nonneg (nS j); positivity
       push_cast; nlinarith
-    have p3 := pow3_exp_le (nS j) (iS j+lS j) hC1 hC2 (le_trans zero_le_one (hGG1 j)) le_rfl hN
+    have p3 := pow3_exp_le2 (nS j) (iS j) (lS j) hC1 hC2 (le_trans zero_le_one (hGGr1 j))
+      (le_trans zero_le_one (hGG1 j)) le_rfl le_rfl hi (hl8 j)
     have ee := eps_rpow_le n1 (hε0 j) (hnε j)
     have e : A00 j+Sb j = εS j*W j := by simp only [A00,Sb,W]; ring
     have r0 : 0 ≤ (nS j:ℝ)^((9:ℝ)/20) := by positivity
     rw [abs_of_nonneg (mul_nonneg (hAS0 j) r0),abs_of_nonneg (by have := hW0 j; positivity)]
     simp only [AS]
     rw [e]
-    calc (3*GG j)^(iS j+lS j)*(εS j*W j)*(nS j:ℝ)^((9:ℝ)/20)
-        = (3*GG j)^(iS j+lS j)*W j*(εS j*(nS j:ℝ)^((9:ℝ)/20)) := by ring
+    calc (3*GGr j)^(iS j)*(3*GG j)^(lS j)*(εS j*W j)*(nS j:ℝ)^((9:ℝ)/20)
+        = (3*GGr j)^(iS j)*(3*GG j)^(lS j)*W j*(εS j*(nS j:ℝ)^((9:ℝ)/20)) := by ring
       _ ≤ Real.exp (E1*(1+(cutDegree (nS j):ℝ)^11*cutU (nS j)^3))*W j*(Real.sqrt ℓ1*(nS j:ℝ)^(-((1:ℝ)/20))) := by
           have := hε0 j; have := hW0 j
           exact mul_le_mul (mul_le_mul_of_nonneg_right p3 (hW0 j)) ee (by positivity)

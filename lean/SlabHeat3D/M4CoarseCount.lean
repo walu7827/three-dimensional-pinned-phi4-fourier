@@ -103,6 +103,18 @@ theorem coarse_count_le (n : ℕ) :
         (cutDegree n:ℝ)^10*cutU n^3 := by ring
   rw [e]; linarith
 
+/-- The exponent count of the rises when one rise costs `e^{C(1+k^9u^2)}`: `(1+k)(1+k^9u^2)\le32(1+k^{11}u^3)`. -/
+theorem count_k9_le (n : ℕ) :
+    (1+(cutDegree n:ℝ))*(1+(cutDegree n:ℝ)^9*cutU n^2) ≤ 32*(1+(cutDegree n:ℝ)^11*cutU n^3) := by
+  have m00 := mono_le n (a:=0) (b:=0) (by norm_num) (by norm_num)
+  have m10 := mono_le n (a:=1) (b:=0) (by norm_num) (by norm_num)
+  have m92 := mono_le n (a:=9) (b:=2) (by norm_num) (by norm_num)
+  have m102 := mono_le n (a:=10) (b:=2) (by norm_num) (by norm_num)
+  simp only [pow_zero,pow_one,mul_one] at m00 m10 m92 m102
+  have e : (1+(cutDegree n:ℝ))*(1+(cutDegree n:ℝ)^9*cutU n^2) =
+      1+(cutDegree n:ℝ)+(cutDegree n:ℝ)^9*cutU n^2+(cutDegree n:ℝ)^10*cutU n^2 := by ring
+  rw [e]; linarith
+
 variable (nS : ℕ → ℕ)
 
 /-- **le:gr-coarse, the count for the recursion bound**: `coarseB` at `i≤C(1+k)`, `l≤P_*`
