@@ -25,7 +25,13 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 8000000 in
 /-- **le:gr-sum for the test on one slab.** -/
 theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
-    ∃ K c Q κ τ₀ Q' Ds cl0 Ac : ℝ,0 ≤ Ds ∧ 0<cl0 ∧ 0 ≤ Ac ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
+    ∃ K c Q κ τ₀ Q' Ds cl0 Ac : ℝ,0 ≤ Ds ∧ 0<cl0 ∧ 0 ≤ Ac ∧
+    (∀ (n M : ℕ) [NeZero M],0<n → ∀ {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4) {j : ℕ}
+      (Z : Ten (SlabCoord (Site n M)) j) {F δ : ℝ},0<δ →
+      ‖Z‖+Real.sqrt n*‖cSum (energyDriftMatrix (hartreeEnergyRoot n M hν zero_le_one hε hs))ᵀ Z‖ ≤ F →
+      ‖cSum (perGen ν n M) Z‖ ≤ F/Real.sqrt n+j*rootShiftC ν ε*F+j*(Ac*layerB ν ε n δ j F)+
+        Real.sqrt j*Real.sqrt (F*(F/Real.sqrt n))) ∧
+    ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
     ∀ (dd : (SlabCoord (Site n M))) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
     {χ χ' : ℝ → ℝ} (hχd : ∀ r,HasDerivAt χ (χ' r) r) (hχ' : Continuous χ') (hχ0 : χ 0=0)
     (G : Ten (SlabCoord (Site n M)) 2) (hG : SlotSymmetric G.ofLp) (P m : ℕ) (pq q : ℕ → ℝ)
@@ -77,7 +83,7 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
         ∫ u in (0)..B,3*η0 := by
   obtain ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,hDs,hcl0,hco⟩ := gr_sum_slab_coarse3 hν
   obtain ⟨Ac,hAc,hcper⟩ := cper_le hν
-  refine ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,hDs,hcl0,hAc,?_⟩
+  refine ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,hDs,hcl0,hAc,fun n M _ hn ε hε hs j Z F δ hδ hZ => hcper n M hn hε hs Z hδ hZ,?_⟩
   intro n M _ ε hε hs hn dd b0 H sc ι _ a τ z χ χ' hχd hχ' hχ0 G hG P m pq q C C1 N1 Tst1 B p Xχ Xχ' Lχ Tst Rd Cl κl μl μs
     κR Kr0 T Kt F η0 Bd δl N R hb0 hH hτH hsc hc1 hN1 hc hB hp hpq hq hP hX hX' hL hLip hTst decay hTst1 decay1 hUB hU1 hRd
     hCl hμl hκl hloc hμs hκR hΨ hΦ hKr0 hKr hPq hT hTU hKt hδ1 hw hN hM hδl happ hr1 hr2 hBd hF hηr hηi hηs hlast

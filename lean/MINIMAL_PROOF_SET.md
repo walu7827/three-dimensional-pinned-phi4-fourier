@@ -1048,6 +1048,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **截断的具体选择（M4CutChoice）**
   - 行截断取 $R=\mathrm{rgCut}(H+T,\max(\kappa,K),\min(\tau_0,c),n)$，一次同时使 $e^{2H\kappa}e^{-\tau_0R}$ 和 $e^{TK}e^{-cR}$ 都不超过 $1/n$（`rgCut_two`）。
   - 立方截断取 $N=\lfloor\min(n,M)/3\rfloor$，满足 $2N<n+1$、$2N<M$（`cubeCut_props`）。在 $M\ge an$ 下，$(12/(N+1))^{1/4}$ 可忽略（`negl_cubeCut`）。
+- **gr-sum 单板实例的序列输入形式（M4GrSlabTest2，`gr_slab_test2`）**：把 `gr_slab_test` 的误差输入改写成只依赖 $\lVert G\rVert=1$ 的量。
+  - 源尺寸 $\lVert S_0\rVert\le S_{0b}$ 靠单调性（`recF_mono_S0`、`descTestB_mono_S0`、`lastInsB_mono_E`）。
+  - 源项化为 `srcRemB`（`src_rem_le`）。
+  - 插入界 `hPq` 由 `ins_coarse` 推出，取 $p_i=j_i(B_d+T^{-2})$，$q_i=$`testRho`，做法同 `test_energy3`。
+  - `gr_slab_test` 的结论同时导出其常数 $A_c$ 的 cper 界，使 $q_i$ 与局部化误差共用同一个 $A_c$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

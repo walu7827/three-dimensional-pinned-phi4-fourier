@@ -621,3 +621,4 @@
 #print axioms SlabHeat3D.rgCut_two
 #print axioms SlabHeat3D.cubeCut_props
 #print axioms SlabHeat3D.negl_cubeCut
+#print axioms SlabHeat3D.gr_slab_test2
