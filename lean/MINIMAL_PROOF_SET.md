@@ -953,6 +953,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `zPol`、`zPol'`：$Z_{\rm pol}$ 及其导数。`zPol_hasDerivAt` 给出可微性，导数为 $\sum_iO_{j_i}Z_i'$；`zPol_zero` 给出零初值。
   - `grV_gradeL`：第 $i$ 层恰在分级 $i+2$。由此 `zPol_W`：当 $m'+2\le m$ 时 $\Pi_WZ_{\rm pol}=Z_{\rm pol}$。`lam_gradeL`：$\Lambda O_{j_i}Z=e^{c(i+2)}O_{j_i}Z$。
   - `lam_zPol_sq_le`：若 $e^{3c}\le(1+\xi)^2$，则 $\lVert Z_{\rm pol}\rVert_+^2\le\frac{1+\rho}{1-e^{-c}}\sum_i(1+\xi)^{2i+4}\lVert\sqrt{j_i!}Z_i\rVert^2$，右端的和正是 `energy_seq` 的能量。证明用三角不等式与带权 $e^{-c(i+2)}$ 的 Cauchy–Schwarz，几何和为常数，因此不需要分级正交。常数与 $k$ 无关，这正是纸面 (289) 读成 $\lVert\cdot\rVert_+$ 所需。
+- **检验分级读张量（M4ReadGrade）**：(weak) 读回中每个误差都是某次数 $j=2k+2$ 的张量 $Y$，由检验分级 $\Pi_{k+1}x=O_jh_k$ 的顶系数读出，读数为 $j!\langle h_k,E_kY\rangle$。
+  - `slotObs_norm_sq_ge`：$\lVert O_jh\rVert^2\ge j!(1-\varepsilon r)|h|^2$。
+  - `grV_le_lamI`：$\lVert\Pi_lx\rVert\le e^{cl}\lVert x\rVert_-$。
+  - `read_grade_le`：当 $\varepsilon r\le1/2$ 时，$|j!\langle h,EY\rangle|\le\sqrt2(1+\varepsilon r)\lVert O_jh\rVert\sqrt{j!}|Y|$。
+
+  于是每个误差只需给出带 $\sqrt{j!}$ 的张量范数界，再乘 $e^{c(k+1)}\lVert x\rVert_-$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

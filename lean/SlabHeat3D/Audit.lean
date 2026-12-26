@@ -555,3 +555,7 @@
 #print axioms SlabHeat3D.lam_zPol_sq_le
 #print axioms SlabHeat3D.geom_shift_le
 #print axioms SlabHeat3D.gradeL_coe
+#print axioms SlabHeat3D.read_grade_le
+#print axioms SlabHeat3D.slotObs_norm_sq_ge
+#print axioms SlabHeat3D.grV_le_lamI
+#print axioms SlabHeat3D.abs_sum_mul_re_le
