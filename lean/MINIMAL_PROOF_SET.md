@@ -803,6 +803,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 这正是纸面"常数对 $b_0\in[b_-,b_+]$ 一致"的意思。沿 $n\varepsilon^2\to\ell>0$，最终 $b_0(k)\in[\ell/2,2\ell]$。
   - 注意：此处要求 $\ell>0$（因为 $b_->0$），与主定理"对固定 $\ell>0$"一致。最终的 `WeakEstimate ℓ` 将在 $\ell>0$ 下证明。
 - `strict_unit`（M4StrictUnit）补两条输出：严格率取 `min(κτ₀,1)`，所以 `κ≤1`（`slab_ends` 要求 `κ≤1`）；求和集 `S` 外 `TE=TO=0`。纸面依据仍是 le:dir-strict，未改变证明路线。
+- `test_levels`（M4TestLevels）：沿序列给出检验插入（任意 `T'≥T`，用于 `T_*`）下的层级不等式和顶层不等式，即 `interval_energy` 的输入 `hW,hD,hlev,htop`，余项是显式的 `testRem`。纸面依据是 le:dir-level 加上把插入时间从 `T` 换到 `T_*`（switch_margin，代价是一半的率，`ξl=ξ/2`）。`testRem` 由 `levelRemB` 组成（`level_rem_le`/`top_rem_le`），其中插入误差 `testRho` 是 `rhoB` 在截断 `rgCut` 和层界 `layerB(δ=1)` 下的值，插入界用 `ins_coarse`，另加 `level_test` 的两项比较误差。`T` 时刻的插入数据取自 `gr_fourier_sizes`，大小 `≤T^{C0}`。常数都在 `k` 之前选定。辅助引理有 `rhoB_mono_sa`、`rhoB_nonneg`、`le_split`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

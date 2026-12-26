@@ -464,3 +464,6 @@
 #print axioms SlabHeat3D.coarse_kerG_head
 #print axioms SlabHeat3D.negl_locCut
 #print axioms SlabHeat3D.level_slab_seq
+#print axioms SlabHeat3D.test_levels
+#print axioms SlabHeat3D.rhoB_mono_sa
+#print axioms SlabHeat3D.rhoB_nonneg
