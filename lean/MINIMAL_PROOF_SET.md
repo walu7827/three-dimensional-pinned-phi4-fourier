@@ -737,6 +737,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 条件：$2b_0\sqrt{7/4}(T_*^{-2}+T^{-2}+\delta_T)\sqrt4\le\xi/2$（`ins_switch`、`level_ins_switch`）。
   - 所用权的性质都由 `level_slab` 给出：$\mathcal S_n\ge0$、$\|\mathcal S_n\|\le7/4$、$\mathcal S_s\ge1/2$、$\|\mathcal S_n-\mathcal S_s\|\le1/4$。由此得 $7/4-\mathcal S_n\ge0$（`psd_of_norm_le`）和 $W_h(1)\le4N$（`bil_Sn_lower`、`wLeg_le_of_lower`）。
   - 这是 `interval_energy` 的 `hlev` 接线所需的一步。
+- **固定大截断下的切换余量**（`M4LevelTest.lean` 续，已机器验证）：`switch_margin`。
+  - 取 `dT_tail` 的 $D$。最终（对大 $T$），对每个 $T'\ge T$ 有 $\|d^{T'}-d^T\|\le2D(1+T)^{-1/6}$，且 `level_test` 的条件 $2b_0\sqrt{7/4}(T'^{-2}+T^{-2}+\delta_T)\sqrt4\le\xi/2$ 成立。
+  - 这是常数次序中"$T$ 取为固定的大常数"的一个条件。该条件与 $T'=T_*$ 无关，所以对所有 $k$ 一致。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

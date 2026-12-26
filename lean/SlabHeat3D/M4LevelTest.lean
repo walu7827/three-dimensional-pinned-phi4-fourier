@@ -71,3 +71,43 @@ theorem level_test {ν : ℝ} (hν : 0<ν) {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<
   linarith
 
 end SlabHeat3D
+
+namespace SlabHeat3D
+open Filter Topology EulerSum
+
+/-- **The switching margin for a large fixed cutoff**: with `D` of `dT_tail`, eventually in `T`, for
+every `T'\ge T`, `‖d^{T'}-d^T‖\le2D(1+T)^{-1/6}` and the condition of `level_test` holds. -/
+theorem switch_margin {ν : ℝ} (p : 0<ν) {b0 ξ : ℝ} (hb0 : 0 ≤ b0) (hξ : 0<ξ) :
+    ∀ᶠ T in atTop,0 ≤ T ∧ ∃ δT : ℝ,∀ T',T ≤ T' → (∀ k s,‖dT ν T' k s-dT ν T k s‖ ≤ δT) ∧
+      2*b0*(Real.sqrt (7/4)*(T'^(-2:ℝ)+T^(-2:ℝ)+δT)*Real.sqrt 4) ≤ ξ/2 := by
+  obtain ⟨D,hD,hd⟩ := dT_tail p
+  set K := 2*b0*Real.sqrt (7/4)*Real.sqrt 4
+  have hK : 0 ≤ K := by positivity
+  have t1 : Tendsto (fun T : ℝ => T^(-2:ℝ)) atTop (𝓝 0) := tendsto_rpow_neg_atTop (by norm_num)
+  have t2 : Tendsto (fun T : ℝ => (1+T)^(-(1:ℝ)/6)) atTop (𝓝 0) := by
+    have := tendsto_rpow_neg_atTop (y:=(1:ℝ)/6) (by norm_num)
+    have h := this.comp (tendsto_atTop_add_const_left atTop 1 tendsto_id)
+    refine h.congr fun T => ?_
+    simp only [Function.comp_apply,id]; ring_nf
+  have t3 : Tendsto (fun T : ℝ => K*(2*T^(-2:ℝ)+2*D*(1+T)^(-(1:ℝ)/6))) atTop (𝓝 0) := by
+    have := ((t1.const_mul 2).add ((t2.const_mul (2*D)))).const_mul K
+    simpa using this
+  filter_upwards [t3.eventually (ge_mem_nhds (by linarith : (0:ℝ) < ξ/2)),eventually_ge_atTop 1] with T h1 hT1
+  refine ⟨by linarith,2*D*(1+T)^(-(1:ℝ)/6),fun T' hT' => ⟨fun k s => ?_,?_⟩⟩
+  · have a := hd T (by linarith) k s
+    have b := hd T' (by linarith) k s
+    have c : (1+T')^(-(1:ℝ)/6) ≤ (1+T)^(-(1:ℝ)/6) :=
+      Real.rpow_le_rpow_of_nonpos (by linarith) (by linarith) (by norm_num)
+    calc ‖dT ν T' k s-dT ν T k s‖=‖(dT ν T' k s-d206 ν k s)-(dT ν T k s-d206 ν k s)‖ := by ring_nf
+      _ ≤ ‖dT ν T' k s-d206 ν k s‖+‖dT ν T k s-d206 ν k s‖ := norm_sub_le _ _
+      _ ≤ D*(1+T')^(-(1:ℝ)/6)+D*(1+T)^(-(1:ℝ)/6) := add_le_add b a
+      _ ≤ _ := by nlinarith
+  · have c : T'^(-2:ℝ) ≤ T^(-2:ℝ) := Real.rpow_le_rpow_of_nonpos (by linarith) hT' (by norm_num)
+    have e : 2*b0*(Real.sqrt (7/4)*(T'^(-2:ℝ)+T^(-2:ℝ)+2*D*(1+T)^(-(1:ℝ)/6))*Real.sqrt 4)=
+        K*(T'^(-2:ℝ)+T^(-2:ℝ)+2*D*(1+T)^(-(1:ℝ)/6)) := by simp only [K]; ring
+    rw [e]
+    calc K*(T'^(-2:ℝ)+T^(-2:ℝ)+2*D*(1+T)^(-(1:ℝ)/6)) ≤ K*(2*T^(-2:ℝ)+2*D*(1+T)^(-(1:ℝ)/6)) :=
+          mul_le_mul_of_nonneg_left (by linarith) hK
+      _ ≤ ξ/2 := h1
+
+end SlabHeat3D

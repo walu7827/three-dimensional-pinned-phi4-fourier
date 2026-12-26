@@ -435,3 +435,4 @@
 #print axioms SlabHeat3D.expSmall_lastIns
 #print axioms SlabHeat3D.psd_of_norm_le
 #print axioms SlabHeat3D.level_test
+#print axioms SlabHeat3D.switch_margin
