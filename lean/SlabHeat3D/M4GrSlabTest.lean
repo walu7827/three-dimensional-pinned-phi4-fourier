@@ -1,4 +1,5 @@
-import SlabHeat3D.M4SumCoarse2
+import SlabHeat3D.M4SumCoarse3
+import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4RetIdent
 import SlabHeat3D.M4LastInsSlab
 import SlabHeat3D.M4DescNonneg
@@ -24,7 +25,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 8000000 in
 /-- **le:gr-sum for the test on one slab.** -/
 theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
-    ∃ K c Q κ τ₀ Q' Ds cl0 : ℝ,0 ≤ Ds ∧ 0<cl0 ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
+    ∃ K c Q κ τ₀ Q' Ds cl0 Ac : ℝ,0 ≤ Ds ∧ 0<cl0 ∧ 0 ≤ Ac ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
     ∀ (dd : (SlabCoord (Site n M))) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
     {χ χ' : ℝ → ℝ} (hχd : ∀ r,HasDerivAt χ (χ' r) r) (hχ' : Continuous χ') (hχ0 : χ 0=0)
     (G : Ten (SlabCoord (Site n M)) 2) (hG : SlotSymmetric G.ofLp) (P m : ℕ)
@@ -46,8 +47,8 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
     (hPq : ∀ r ∈ Icc 0 B,∀ i' ≤ m,∀ l ≤ P,‖grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z (2*i'+4) (recSlab (hartreeEnergyRoot n M hν zero_le_one hε hs) (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i' l r)‖ ≤
         pq*‖recSlab (hartreeEnergyRoot n M hν zero_le_one hε hs) (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i' l r‖+q)
     (hT : 0 ≤ T) (hTU : T ≤ Ustar n) (hKt : (∫ t in T..Ustar n,‖kernel197 (hartreeEnergyRoot n M hν zero_le_one hε hs) t true‖) ≤ Kt)
-    (hδ1 : (Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0)<1)
-    (hw : ∀ i ≤ m,1/2 ≤ ((1-(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0))/(1+(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0)))^i)
+    (hδ1 : (Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0)<1)
+    (hw : ∀ i ≤ m,1/2 ≤ ((1-(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0))/(1+(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0)))^i)
     (hN : 2*N<n+1) (hM : 2*N<M) (hδl : 0<δl)
     (happ : ∀ (s : Bool) (k : SlabWave),‖dT ν T k s-∑ i,(a i:ℂ)*Complex.exp (Complex.I*(τ i*(waveSign s*om ν k)))*
         (fourier (z i).1 k.2.1*fourier (z i).2 k.2.2)‖ ≤ T^(-2:ℝ))
@@ -59,7 +60,7 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
     (hηr : ∀ i < m,b0*locErr ν ε K c Q T R N (2*i+4) n δl F+facW i*(F*∑ l ∈ range (P+1),
         descTestB ν n i l ε b0 B C p Xχ Xχ' ‖((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G)‖ ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κl μl
           (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) (1/ν) ‖(hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹‖ 0 Kr0 sc) ≤ η0)
-    (hηi : ∀ i ≤ m,b0*(F*shiftErr ν ε κ τ₀ Q' T H Bd (∑ i,|a i|) R (2*i+4) n δl F) ≤ η0)
+    (hηi : ∀ i ≤ m,b0*(F*shiftErr3 ν ε κ τ₀ Q' H Bd (∑ i,|a i|) R (2*i+4) n δl F (cperB ν n (2*i+4) ε Ac F) T) ≤ η0)
     (hηs : ∀ r ∈ Icc 0 B,abs (χ r)*srcSmall ν C G b0 r Lχ Xχ P (∑ ν',|a ν'|) ≤ η0)
     (hlast : ∀ i ≤ m,lastInsB b0 1
         (lastSrcC n b0 ‖G‖ (wS 1 (κR*1*κR) μs 1) (srcK ν C1 G) (srcK ν C G) Lχ Xχ B N1)
@@ -71,11 +72,12 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
     (∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),(‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i r‖^2+2*sc i*∫ u in (0)..r,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u‖^2) ≤
       4*((2*‖G‖*(abs b0*srcK ν C G*13))*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η0)) ∧
     ∀ i,1 ≤ i → i ≤ m → sc i*(∫ u in (0)..B,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u‖^2)+
-      (1-(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u) (cSum (j:=2*i+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u))) ≤
-      (1+(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u) (cSum (j:=2*(i-1)+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u)))+
+      (1-(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u) (cSum (j:=2*i+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u))) ≤
+      (1+(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0))*(∫ u in (0)..B,b0*inner ℝ (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u) (cSum (j:=2*(i-1)+4) (LamM (n:=n) (M:=M) ν) (scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P (i-1) u)))+
         ∫ u in (0)..B,3*η0 := by
-  obtain ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,hDs,hcl0,hco⟩ := gr_sum_slab_coarse2 hν
-  refine ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,hDs,hcl0,?_⟩
+  obtain ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,hDs,hcl0,hco⟩ := gr_sum_slab_coarse3 hν
+  obtain ⟨Ac,hAc,hcper⟩ := cper_le hν
+  refine ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,hDs,hcl0,hAc,?_⟩
   intro n M _ ε hε hs hn dd b0 H sc ι _ a τ z χ χ' hχd hχ' hχ0 G hG P m C C1 N1 Tst1 B p pq q Xχ Xχ' Lχ Tst Rd Cl κl μl μs
     κR Kr0 T Kt F η0 Bd δl N R hb0 hH hτH hsc hc1 hN1 hc hB hp hpq hq hP hX hX' hL hLip hTst decay hTst1 decay1 hUB hU1 hRd
     hCl hμl hκl hloc hμs hκR hΨ hΦ hKr0 hKr hPq hT hTU hKt hδ1 hw hN hM hδl happ hr1 hr2 hBd hF hηr hηi hηs hlast
@@ -143,7 +145,8 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
   refine hco n M hε hs hn dd b0 H sc a τ z (τmax:=H) hH hH (fun ν' => by linarith [(abs_le.1 (hτH ν')).1])
     (fun ν' => (le_abs_self _).trans (hτH ν')) χ hχc G hG P m (Lχ:=Lχ) (Cχ:=Xχ) (Tst:=Tst) (B:=B) (T:=T)
     (Td:=Ustar n) (Kt:=Kt) hb0 hsc hc hT hTU hKt hδ1 hw hTstc decay hL hLip hX (fun _ => η0) continuous_const
-    (fun _ => hη00) e hN hM R hδl happ hr1 hr2 hBd hτH (fun _ => F) hFs hE ?_ (fun i hi r _ => hηi i hi) hηs ?_ hB
+    (fun _ => hη00) e hN hM R hδl happ hr1 hr2 hBd hτH (fun _ => F) (fun i => cperB ν n (2*i+4) ε Ac F) hFs
+    (fun r hr i hi => hcper n M hn hε hs _ (Real.rpow_pos_of_pos hnr _) (hFs r hr i hi)) hE ?_ (fun i hi r _ => hηi i hi) hηs ?_ hB
   · intro r hr i hi
     refine le_trans ?_ (hηr i hi)
     have hs := sum_nonneg fun l (_ : l ∈ range (P+1)) => he0 i l r
