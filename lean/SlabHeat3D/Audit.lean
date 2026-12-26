@@ -530,3 +530,4 @@
 #print axioms SlabHeat3D.tstar_fun
 #print axioms SlabHeat3D.window_poly
 #print axioms SlabHeat3D.mTest_lin
+#print axioms SlabHeat3D.recF_test
