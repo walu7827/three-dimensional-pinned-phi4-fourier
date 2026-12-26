@@ -1016,6 +1016,7 @@ import SlabHeat3D.M4ReadCont
 import SlabHeat3D.M4GradeTrial
 import SlabHeat3D.M4GradeSmall
 import SlabHeat3D.M4DescSeq
+import SlabHeat3D.M4DescCut
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

@@ -1143,6 +1143,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `ret_term_le`：$b_0\varepsilon r\lVert T_rZ\rVert$ 项，对任一 $\lVert T_rZ\rVert\le K_T\lVert Z\rVert$，$\le|b_0|\varepsilon rK_T\sqrt2N\lVert\sqrt{j!}Z\rVert$。
   - 辅助：`cSum_le_mat`（$\lVert X_{[j]}Z\rVert\le j\lVert X\rVert\lVert Z\rVert$）。
 - **M4 读回第 2 项的下降误差 `e_D` 沿序列（`desc_seq`，M4DescSeq.lean）。** growing.tex 中级 `grade_full` 的第 4 项：对求和张量 `Z_i=Σ_{l≤P_*}Z_{i,l}`，`‖nε𝖣^↓Z_{i+1}+b_0∫_0^{U_*}6(KU^*)_{[j]}Z_i‖` 在测试尺度上被一个与 `i<m`、`r∈[0,B_*]`、归一源 `G` 都无关的可忽略序列控制。证明：每个窗口用 `desc_test_pt`（权 `S=1`，`prodOp_ones`、`retG_one_int_eq`），对 `l` 用三角不等式求和，再由 `negl_desc_sums` 的第二式（全部级、全部窗口之和可忽略）收口。截断取 `U_*`；`grade_trial` 里与 `Bloc` 共用的截断 `T` 若不同于 `U_*`，两截断间的尾项仍待用 `kernel_tail` 补桥。纸面无新增假设。
+- **M4 下降截断从 `U_*` 移到 `T_*`（`desc_cut_change`，M4DescCut.lean）。** le:gr-identities 把下降核补到 `U_*`，而 `grade_full` 的插入乘子与回返项截在 `T_*<U_*`。本引理：截断 `T` 处的下降误差 ≤ 截断 `T_d` 处的误差 + `|b_0|·6j(∫_T^{T_d}‖K‖)‖Z_i‖`（`cSum_ret_le`）。与 `ret_tail_le` 同一估计，改为范数形式。配合 `kernel_tail`（`≤C_k(1+T_*)^{-1/6}`，`T_*=e^{k\log(2+k)}`）沿序列为指数小。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

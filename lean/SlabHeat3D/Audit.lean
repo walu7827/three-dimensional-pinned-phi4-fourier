@@ -673,3 +673,4 @@
 #print axioms SlabHeat3D.eps2_term_le
 #print axioms SlabHeat3D.ret_term_le
 #print axioms SlabHeat3D.desc_seq
+#print axioms SlabHeat3D.desc_cut_change
