@@ -486,3 +486,5 @@
 #print axioms SlabHeat3D.negl_eta1
 #print axioms SlabHeat3D.rec_slab_coarse0
 #print axioms SlabHeat3D.rec00_rise
+#print axioms SlabHeat3D.rec_slab_F0
+#print axioms SlabHeat3D.rec_slab_Cd0

@@ -859,6 +859,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     这与上升代价 `riseK` 同型，不含 $n\varepsilon$ 的 $\sqrt n$。
   - 作用：补上前述尺度缺口的第一步，此后粗界为「粗因子 $\times\|G\|$」，即 $\|F\|\le1$ 时的 (gr-coarse-in)。
   - 下游待改用此界：`desc_test_pt`、`negl_descTest`、`slab_sizes`、`recF_unif`。
+- `rec_slab_F0`、`rec_slab_Zd0`、`rec_slab_Cd0`（M4RecF0）：即 `rec_slab_F`、`rec_slab_Zd`、`rec_slab_Cd`，但用一般的第 0 层界。
+  - $X_0$ 界 $\|Z_{0,0}\|$（对 $\chi$），$X_0'$ 界其时间导数（对 $\chi'$），代替 $R X_\chi\|S_0\|$ 与 $R X_{\chi'}\|S_0\|$（`rec_slab_coarse0`）。
+  - 对检验，两者都由 `rec00_rise` 给出。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
