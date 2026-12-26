@@ -1012,6 +1012,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `retG_one_eq`：权 $S=1$ 的返回生成元 `retG 1` 等于 $6(KU^*)_{[j]}$，其中 $KU^*$=`returnMatrix203`。因此 `desc_slab_unif` 取 $S_s=S_l=1$ 时恰好给出 gr-sum 的下降输入。
   - `ret_tail_le`：$\langle W,6(\int_{[0,T_d]}KU^*)_{[j]}W\rangle\le\langle W,6(\int_{[0,T]}KU^*)_{[j]}W\rangle+6jK_t\lVert W\rVert^2$，其中 $K_t\ge\int_T^{T_d}\lVert K\rVert$。
   - `gr_sum_slab_coarse2`：与 `gr_sum_slab_coarse` 相同，但下降输入 $e_{i,l}$ 用截断 $T_d\ge T$，相对误差变为 $\delta=D_*(1+T)^{-1/6}+6K_t/c_0$，其中 $c_0$ 来自 `lam_lower` 的 $c_0j\lVert Z\rVert^2\le\langle Z,\Lambda_{[j]}Z\rangle$。尾项由此被相对吸收，即纸面 "Since $A_i\ge cj_iN_i$, the error $\delta_1j_iN_i$ is absorbed in $\delta_1A_i$"。阻尼链将取 $T=T_*$、$T_d=U_*$。
+- **比每个 $e^{-Ck^8}$ 都小的误差（M4K8Small）**：pr:dir-energy 的罚链迭代会把加性误差放大，最多到 $e^{C(k^8+1)}$。所以定义 `K8Small`：对每个 $C\ge0$，最终 $|f|\le e^{-C(k^8+1)}$。
+  - 已证：`Negl.k8Small`（尺寸负幂属于此类，因为 $k^8\le2k^{11}u_*^3$ 而 $e^{Ck^{11}u_*^3}$ 是 coarse），`K8Small.add`、`.mono`、`.mul_exp`（乘以 $\le e^{C_0(k^8+1)}$ 的因子）、`.const_mul`、`.sqrt`、`.expSmall`。
+  - 末次插入的 $2^{-P_*}$ 项不是 `Negl`（$P_*=o(\log n)$），但由于 $P_*/k^8\to\infty$，它属于 `K8Small`。这对应纸面 "This absorbs the later factor $\exp(Ck^8+O(d_*))$ because $P_*/k^8\to\infty$"。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

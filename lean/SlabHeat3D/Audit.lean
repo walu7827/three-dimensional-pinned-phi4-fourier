@@ -590,3 +590,10 @@
 #print axioms SlabHeat3D.retG_one_int_eq
 #print axioms SlabHeat3D.ret_tail_le
 #print axioms SlabHeat3D.gr_sum_slab_coarse2
+#print axioms SlabHeat3D.K8Small.mono
+#print axioms SlabHeat3D.K8Small.add
+#print axioms SlabHeat3D.K8Small.mul_exp
+#print axioms SlabHeat3D.K8Small.const_mul
+#print axioms SlabHeat3D.K8Small.sqrt
+#print axioms SlabHeat3D.Negl.k8Small
+#print axioms SlabHeat3D.K8Small.expSmall
