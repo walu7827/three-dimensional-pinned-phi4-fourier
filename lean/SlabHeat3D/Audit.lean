@@ -702,3 +702,8 @@
 #print axioms SlabHeat3D.last_k8
 #print axioms SlabHeat3D.last_rd_seq0
 #print axioms SlabHeat3D.last_rd_seq
+#print axioms SlabHeat3D.loc_rd_seq
+#print axioms SlabHeat3D.loc_arith
+#print axioms SlabHeat3D.expSmall_Tst_mTest
+#print axioms SlabHeat3D.rgCut_le_inv
+#print axioms SlabHeat3D.coarse_lamFac
