@@ -697,3 +697,8 @@
 #print axioms SlabHeat3D.allPairs_zero
 #print axioms SlabHeat3D.symC_zero
 #print axioms SlabHeat3D.grade_top
+#print axioms SlabHeat3D.last_rd_Y
+#print axioms SlabHeat3D.last_rd_slab
+#print axioms SlabHeat3D.last_k8
+#print axioms SlabHeat3D.last_rd_seq0
+#print axioms SlabHeat3D.last_rd_seq
