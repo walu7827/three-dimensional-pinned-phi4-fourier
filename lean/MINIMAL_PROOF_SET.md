@@ -910,6 +910,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **最后插入的核率改用固定窗**（修订 [M4LastInsSlab](SlabHeat3D/M4LastInsSlab.lean)、[M4TestEnergy3](SlabHeat3D/M4TestEnergy3.lean)）：$\gamma=6j\int_0^{U_*}g$ 中的混合代价改取固定窗常数 $C_1$（新增假设 $U_*\le T_{st,1}$）。长窗常数 $C$ 会随 $k$ 增长，这样 $e^{\gamma B}$ 就不是 $k$ 的多项式指数，`expSmall_lastInsB` 要求的 $\gamma\le C_\gamma j$ 不成立。核只用到 $s\le U_*\le n$，与纸面一致。
 - **最后插入下降项的核常数取 $1/\nu$**（修订 [M4LastInsSlab](SlabHeat3D/M4LastInsSlab.lean)、[M4TestEnergy3](SlabHeat3D/M4TestEnergy3.lean)）：`descTestB` 的 $a_0$ 由 $\lVert U^{-1}\rVert$ 改为 $1/\nu$。依据是 `hinv_norm` 和 `kerG_mono_a`（`kerG` 对 $a$ 单调），由此 `negl_descTest` 可以用固定的 $a_0$。
 - **测试插入数据沿序列取定**（[M4TstarFun](SlabHeat3D/M4TstarFun.lean)）：`tstar_fun` 用选择公理把 `tstar_data` 的数据 $(a,\tau,z)$ 对每个 $k$ 取定为 $k$ 的函数，最终性质记为 `TstarProps`。这样能量估计和读回用的是同一个测试。
+- **权重的读出时间取 $T\ge1$**（修订 [M4WeightsSeq](SlabHeat3D/M4WeightsSeq.lean)）：$T$ 本来就是在 $T\to\infty$ 上最终成立的性质中取的，现在额外要求 $T\ge1$，`negl_testRem` 需要这一点。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
