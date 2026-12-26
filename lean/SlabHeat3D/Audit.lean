@@ -716,3 +716,7 @@
 #print axioms SlabHeat3D.first_seq
 #print axioms SlabHeat3D.profile_int_le
 #print axioms SlabHeat3D.sel_seq
+#print axioms SlabHeat3D.top_rest_slab
+#print axioms SlabHeat3D.polyExp_topG
+#print axioms SlabHeat3D.grade_top_seq
+#print axioms SlabHeat3D.diag_seq
