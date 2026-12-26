@@ -37,7 +37,7 @@ theorem top_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [
     (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ i+2 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (h : ∀ k,SlotArray J (2*k+2)) (hh : SlotSymmetric (h (i+1))) {N : ℝ}
     (hN : ‖(slotObservable one_pos zero_le_one hε (d:=2*(i+1)) (U) (h (i+1))).val‖ ≤ N)
     {βD KT0 T : ℝ}
@@ -76,7 +76,7 @@ theorem top_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [
   refine key.trans ?_
   have hc0 : ∀ v : ComplexSlots J (2*i+4),0 ≤ cLength v := fun v => Real.sqrt_nonneg _
   have hnr : (0:ℝ) ≤ n := Nat.cast_nonneg _
-  have t1 := test_coef_mul_le hε (hD (i+1)) hεr hh hN
+  have t1 := test_coef_mul_le hε (hD (i+1) (by omega)) hεr hh hN
     (y:=(1+ε*rg (i+1))*((n:ℝ)*cLength ((Qg (i+1) (symC _ (sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r)))).val-
           harmonicAction (U) (symC _ (sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))).val-
           ((3*ε:ℝ):ℂ) • selectedDrift (U) (U)⁻¹ (symC _ (sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))).val-
@@ -94,10 +94,10 @@ theorem top_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [
           ((ε^2:ℝ):ℂ) • (symC _ (cSum_zTTr_sym hε hs b0 Hh sc a τ z χ C hχ P r i (-(star194 (U) 1 ε*(D)ᵀ)))).val))
         linarith)
   have T1 := t1.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left t1' hfw) (by positivity))
-  have T2 := mass_term_le hε hs hb0 (hD (i+1)) hεr0 hεr hh hN Zi
-  have T4 := test_coef_mul_le hε (hD (i+1)) hεr hh hN (y:=|b0| *(6*((2*i+4:ℕ):ℝ)*KT0*‖Zi‖)) (by positivity)
+  have T2 := mass_term_le hε hs hb0 (hD (i+1) (by omega)) hεr0 hεr hh hN Zi
+  have T4 := test_coef_mul_le hε (hD (i+1) (by omega)) hεr hh hN (y:=|b0| *(6*((2*i+4:ℕ):ℝ)*KT0*‖Zi‖)) (by positivity)
   rw [facW_eq_sqrt] at T4
-  have T5 := ret_term_le hε hs (b0:=b0) (hD (i+1)) hεr0 hεr hh hN Zi _ hseg
+  have T5 := ret_term_le hε hs (b0:=b0) (hD (i+1) (by omega)) hεr0 hεr hh hN Zi _ hseg
   have hW : facW i*(|b0| *(6*((2*i+4:ℕ):ℝ)*KT0*‖Zi‖))=|b0| *(6*((2*i+4:ℕ):ℝ)*KT0)*‖facW i • Zi‖ := by
     rw [norm_facW_smul]; ring
   rw [hW] at T4
@@ -177,7 +177,7 @@ theorem grade_top_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ →
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1))
         (Qg : ∀ j,symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1) →ₗ[ℂ]
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1)),
-      (∀ j,DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
+      (∀ j,j ≤ mTest (nS k)+3 → DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
         (rg j) (Og j) (Eg j) (Qg j)) →
       (∀ j,0 ≤ rg j) → (∀ j,rg j ≤ Real.exp (Cd*((mTest (nS k)+3:ℕ):ℝ)^4)) →
       ∀ (x : gibbsPolynomialSpace (n:=nS k) (M:=MS k) one_pos zero_le_one (hε0 k) (2*(mStar (nS k)+1)))
@@ -301,11 +301,11 @@ theorem grade_top_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ →
     intro r hr
     have key := top_rest_slab (hε0 k) (hs k) (by exact_mod_cast hn1) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0)
       (scTest (nS k)) (a k) (τ k) (z k) (testChi (testB (nS k))) C hχ (Pstar (nS k)) r (mTest (nS k)) rfl rg
-      hεr0 hεr Og Eg Qg hD h (hh _) hN
-      (hβk C hχ hCs hC1 (mTest (nS k)) le_rfl r hr (rg _) (Og _) (Eg _) (Qg _) (hD _) (hrg0 _) (hrgle _))
+      hεr0 hεr Og Eg Qg (fun j hj => hD j (by omega)) h (hh _) hN
+      (hβk C hχ hCs hC1 (mTest (nS k)) le_rfl r hr (rg _) (Og _) (Eg _) (Qg _) (hD _ (by omega)) (hrg0 _) (hrgle _))
       hT0 hKT le_rfl le_rfl (hσ r hr)
-    have l1 := hlk C hCs hC1 (mTest (nS k)) le_rfl r hr (hD (mTest (nS k)+1)) hεr0 hεr x h hh exc
-    have l2 := hlak C hCs hC1 (mTest (nS k)) le_rfl r hr (hD (mTest (nS k)+1)) hεr0 hεr x h hh exc
+    have l1 := hlk C hCs hC1 (mTest (nS k)) le_rfl r hr (hD (mTest (nS k)+1) (by omega)) hεr0 hεr x h hh exc
+    have l2 := hlak C hCs hC1 (mTest (nS k)) le_rfl r hr (hD (mTest (nS k)+1) (by omega)) hεr0 hεr x h hh exc
     set W := ‖facW (mTest (nS k)) • zTTr (hε0 k) (hs k) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0) (scTest (nS k))
         (a k) (τ k) (z k) (testChi (testB (nS k))) C (Pstar (nS k)) (mTest (nS k)) r‖ with hWd
     have hW0 : 0 ≤ W := norm_nonneg _

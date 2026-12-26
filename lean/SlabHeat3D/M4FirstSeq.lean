@@ -223,7 +223,7 @@ theorem first_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fin
     (rg : ℕ → ℝ) (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k)) (hεr : ε*rg 0 ≤ 1/2)
+    (hD : ∀ k,k ≤ 1 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k)) (hεr : ε*rg 0 ≤ 1/2)
     (hr0 : 0 ≤ rg 0) (hr1 : 0 ≤ rg 1)
     (h : ∀ k,SlotArray J (2*k+2)) (hh : SlotSymmetric (h 0))
     (hN : ‖(slotObservable one_pos zero_le_one hε (d:=2*0) (U) (h 0)).val‖ ≤ N)
@@ -252,7 +252,7 @@ theorem first_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fin
     rw [← hsplit]; exact hZ0
   have hsym : symC _ hZ0=symC _ hZ := symC_congr (congrArg WithLp.ofLp hsplit) _ _
   have hDn := matSlot_symm (physical_fourth_return_symmetric one_pos zero_le_one hε hs C)
-  have fg := first_grade_t hε hs hn hχ hχ' hL0 hL1 hsd hK hB hr hrB (hD 0) (hD 1) X C hXs tail
+  have fg := first_grade_t hε hs hn hχ hχ' hL0 hL1 hsd hK hB hr hrB (hD 0 (by omega)) (hD 1 (by omega)) X C hXs tail
     (zRest0 hε hs b0 Hh sc a τ z χ C P r) hβ h00 hZ hDn
   -- the left sides agree
   have eL : lvL hε hs b0 Hh sc a τ z χ C hχc P r Eg h 0-
@@ -267,7 +267,7 @@ theorem first_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fin
   refine fg.trans ?_
   -- the test sizes
   have hN0 : 0 ≤ N := (norm_nonneg _).trans hN
-  have hc := test_coef_le hε (hD 0) hεr hh hN
+  have hc := test_coef_le hε (hD 0 (by omega)) hεr hh hN
   have f2 : Real.sqrt ((2*0+2).factorial:ℝ)=Real.sqrt 2 := by norm_num [Nat.factorial]
   rw [f2] at hc
   have hs2 : 0 < Real.sqrt 2 := by positivity
@@ -537,7 +537,7 @@ theorem first_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1))
         (Qg : ∀ j,symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1) →ₗ[ℂ]
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1)),
-      (∀ j,DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
+      (∀ j,j ≤ mTest (nS k)+3 → DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
         (rg j) (Og j) (Eg j) (Qg j)) →
       (∀ j,0 ≤ rg j) → (∀ j,rg j ≤ Real.exp (Cd*((mTest (nS k)+3:ℕ):ℝ)^4)) → εS k*rg 0 ≤ 1/2 →
       ∀ (x : gibbsPolynomialSpace (n:=nS k) (M:=MS k) one_pos zero_le_one (hε0 k) (2*(mStar (nS k)+1)))
@@ -699,7 +699,7 @@ theorem first_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ
       rw [show (slotObservable one_pos zero_le_one (hε0 k) (d:=2*0)
         (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) (h 0)).val=_ from eh]; rfl
     rw [e]; exact this
-  have hXn := h0_norm_le (hε0 k) (hs k) (hD 0) hεr hh hN
+  have hXn := h0_norm_le (hε0 k) (hs k) (hD 0 (by omega)) hεr hh hN
   -- the decay window
   set TL : ℝ := ((mTest (nS k):ℝ)+2*Pstar (nS k)+3)*(nS k*Bk k+2*Hk k) with hTLd
   have hTL0 : 0 ≤ TL := by have := hH0 k; have := hB1 k; positivity
@@ -790,7 +790,7 @@ theorem first_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ
   have fs := first_slab (hε0 k) (hs k) hn0 ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0) (scTest (nS k)) (a k) (τ k) (z k)
     (testChi_hasDerivAt (testB (nS k))) (testChi'_cont (testB (nS k))) hχ C hC (Pstar (nS k))
     (L0:=1) (L1:=Dχ/Bk k) (fun x => testChi_abs_le _ x) (fun x => testChi'_abs_le (by linarith [hB1 k]) hDχ x)
-    (scTest_nonneg _ _) (by have := hCLp k; positivity) (hB1 k) hr.1 hrB rg Og Eg Qg hD hεr (hrg0 0) (hrg0 1) h hh hN
+    (scTest_nonneg _ _) (by have := hCLp k; positivity) (hB1 k) hr.1 hrB rg Og Eg Qg (fun j hj => hD j (by omega)) hεr (hrg0 0) (hrg0 1) h hh hN
     tail hβ hF (hβ0 k) (fun e u v ic c' => hβk (WithLp.toLp 2 (matSlot C)) hCs hC1 0 (Nat.zero_le _) r hr hZ e u v ic c')
     hDd
   refine fs.trans ?_

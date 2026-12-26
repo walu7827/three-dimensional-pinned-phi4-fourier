@@ -61,7 +61,7 @@ theorem top_rise_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → 
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1))
         (Qg : ∀ j,symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1) →ₗ[ℂ]
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1)),
-      (∀ j,DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
+      (∀ j,j ≤ mTest (nS k)+3 → DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
         (rg j) (Og j) (Eg j) (Qg j)) →
       (∀ j,0 ≤ rg j) → (∀ j,rg j ≤ Real.exp (Cd*((mTest (nS k)+3:ℕ):ℝ)^4)) →
       ∀ (x : gibbsPolynomialSpace (n:=nS k) (M:=MS k) one_pos zero_le_one (hε0 k) (2*(mStar (nS k)+1)))
@@ -105,7 +105,7 @@ theorem top_rise_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → 
   have hdR := hwk x h hh exc
   have key := toprise_at (hε0 k) (hs k) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0) (scTest (nS k)) (a k) (τ k) (z k)
     (testChi (testB (nS k))) C hχ (Pstar (nS k)) (mStar (nS k)) (mTest (nS k)) hmm hc hB Eg
-    (hDg (mTest (nS k)+2)) hερ0 hερ1 x h hh exc
+    (hDg (mTest (nS k)+2) (by omega)) hερ0 hερ1 x h hh exc
     (by have := Real.exp_pos (Cw*((cutDegree (nS k):ℝ)+1)^5); positivity) hdR hI
   refine key.trans ?_
   have hL0 : 0 ≤ ‖lamInvV (n:=nS k) (M:=MS k) one_pos zero_le_one (hε0 k) (mStar (nS k)) c x‖+

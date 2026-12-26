@@ -161,7 +161,7 @@ theorem lam_zPol_sq_le (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι
     (rg : ℕ → ℝ) (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ mm+1 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (hρ0 : ∀ k,0 ≤ ε*rg k) (hρ : ∀ k,ε*rg k ≤ ρ) (hχ : Continuous χ) (r : ℝ) :
     ‖LAM m c (zPol hε hs b0 Hh sc a τ z χ C P m mm r)‖^2 ≤
       (1+ρ)/(1-Real.exp (-c))*∑ i ∈ range (mm+1),(1+ξ)^(2*i+4)*
@@ -180,7 +180,7 @@ theorem lam_zPol_sq_le (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι
         ‖(O (U) (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp).val‖ := by
       rw [← gradeL_coe hε hs hk]; rfl
     have hsym := sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r)
-    have h1 := slotObs_norm_sq_le one_pos zero_le_one hε (i:=i+1) (hD (i+1)) (hρ0 (i+1)) hsym
+    have h1 := slotObs_norm_sq_le one_pos zero_le_one hε (i:=i+1) (hD (i+1) (by have := mem_range.1 hi; omega)) (hρ0 (i+1)) hsym
     have hsq : ∑ t,(zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp t^2=‖zTTr hε hs b0 Hh sc a τ z χ C P i r‖^2 := by
       rw [EuclideanSpace.norm_eq,Real.sq_sqrt (sum_nonneg fun _ _ => sq_nonneg _)]
       exact sum_congr rfl fun t _ => by rw [Real.norm_eq_abs,sq_abs]

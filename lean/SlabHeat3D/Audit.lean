@@ -721,3 +721,17 @@
 #print axioms SlabHeat3D.grade_top_seq
 #print axioms SlabHeat3D.diag_seq
 #print axioms SlabHeat3D.mid_grade_seq
+#print axioms SlabHeat3D.sel0_seq
+#print axioms SlabHeat3D.coarse_selN
+#print axioms SlabHeat3D.read_seq
+#print axioms SlabHeat3D.read_seq_full
+#print axioms SlabHeat3D.zpol_norm_seq
+#print axioms SlabHeat3D.F_norm_ge
+#print axioms SlabHeat3D.dge_family_seq
+#print axioms SlabHeat3D.matSlot_smul
+#print axioms SlabHeat3D.slot_norm_le_o2
+#print axioms SlabHeat3D.o2_inj
+#print axioms SlabHeat3D.weakAt_eps_congr
+#print axioms SlabHeat3D.weak_seq
+#print axioms SlabHeat3D.weakEstimate_of_pos
+#print axioms SlabHeat3D.estimate_p

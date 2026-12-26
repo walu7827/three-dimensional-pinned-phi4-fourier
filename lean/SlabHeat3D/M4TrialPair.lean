@@ -77,7 +77,7 @@ theorem trial_read (hn : 0<n) (m mm : ℕ) (hmm : mm+4 ≤ m+1) {U A : Matrix I 
     (rg : ℕ → ℝ) (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate U ν g ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ mm+3 → DiagonalGradeEstimate U ν g ε (rg k) (Og k) (Eg k) (Qg k))
     (Z Z' Y : ∀ i,SlotArray J (2*(i+1)+2)) (hZ : ∀ i,SlotSymmetric (Z i)) (hZ' : ∀ i,SlotSymmetric (Z' i))
     (hY : ∀ i,SlotSymmetric (Y i)) (hY0 : Z' 0=Y 0)
     (hrec : ∀ i,Z' (i+1)=Y (i+1)+((n:ℝ)*ε) • slotRaise A (Z i))
@@ -94,11 +94,11 @@ theorem trial_read (hn : 0<n) (m mm : ℕ) (hmm : mm+4 ≤ m+1) {U A : Matrix I 
       riseRd (ε:=ε) Eg A Z h i := by
     intro i hi
     rcases i with _|i'
-    · have := pair_polar_low hν hg hε hn m (by omega) inv (hD 1) (hD 2) (hD 3) (hZ 0) (w 0) (ew 0 (Nat.zero_le _)) x
+    · have := pair_polar_low hν hg hε hn m (by omega) inv (hD 1 (by omega)) (hD 2 (by omega)) (hD 3 (by omega)) (hZ 0) (w 0) (ew 0 (Nat.zero_le _)) x
         (h 0) (eh 0 (by omega)) (hh 1) (eh 1 (by omega)) (hh 2) (eh 2 (by omega))
       rw [this]; simp only [riseRd]; ring
-    · have := pair_polar_three (i:=i') hν hg hε hn m (by omega) inv (hD (i'+1)) (hD (i'+2)) (hD (i'+3))
-        (hD (i'+4)) (hZ (i'+1)) (w (i'+1)) (ew (i'+1) hi) x (hh (i'+1)) (eh (i'+1) (by omega))
+    · have := pair_polar_three (i:=i') hν hg hε hn m (by omega) inv (hD (i'+1) (by omega)) (hD (i'+2) (by omega)) (hD (i'+3) (by omega))
+        (hD (i'+4) (by omega)) (hZ (i'+1)) (w (i'+1)) (ew (i'+1) hi) x (hh (i'+1)) (eh (i'+1) (by omega))
         (hh (i'+2)) (eh (i'+2) (by omega)) (hh (i'+3)) (eh (i'+3) (by omega))
       rw [this]; simp only [riseRd]; ring
   -- the derivative on each level
@@ -106,7 +106,7 @@ theorem trial_read (hn : 0<n) (m mm : ℕ) (hmm : mm+4 ≤ m+1) {U A : Matrix I 
       ((2*(i+1)+2).factorial:ℝ)*∑ t,h (i+1) t*((Eg (i+1) (symC (Y i) (hY i))).val t).re+
       (if i=0 then 0 else riseRd (ε:=ε) Eg A Z h (i-1)) := by
     intro i hi
-    have p := pair_gram_k hν hg hε m (i+1) (by omega) (hD (i+1)) (hZ' i) (w' i) (ew' i hi) x (hh (i+1))
+    have p := pair_gram_k hν hg hε m (i+1) (by omega) (hD (i+1) (by omega)) (hZ' i) (w' i) (ew' i hi) x (hh (i+1))
       (eh (i+1) (by omega))
     rw [p]
     rcases i with _|i'

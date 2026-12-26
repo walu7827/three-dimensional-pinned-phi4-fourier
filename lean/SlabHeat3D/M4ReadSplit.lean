@@ -63,7 +63,7 @@ theorem read_integrand_eq (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype
     (rg : ℕ → ℝ) (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ mm+3 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (F : PS (2*(m+1)))
     (hDF : ((KG (m+1) F-KEV (m+1) (Nat.le_add_left 1 m) (effectiveMatrix one_pos zero_le_one hε hs) F :
         PS (2*(m+1))) : H)=

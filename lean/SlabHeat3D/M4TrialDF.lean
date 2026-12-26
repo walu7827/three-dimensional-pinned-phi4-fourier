@@ -35,7 +35,7 @@ theorem trial_dF (hn : 0<n) (m mm : ℕ) (hmm : mm+4 ≤ m+1)
     (rg : ℕ → ℝ) (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ mm+3 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (Z Z' Y : ∀ i,SlotArray J (2*(i+1)+2)) (hZ : ∀ i,SlotSymmetric (Z i)) (hZ' : ∀ i,SlotSymmetric (Z' i))
     (hY : ∀ i,SlotSymmetric (Y i)) (hY0 : Z' 0=Y 0)
     (hrec : ∀ i,Z' (i+1)=Y (i+1)+((n:ℝ)*ε) • slotRaise (U)⁻¹ (Z i))
@@ -55,7 +55,7 @@ theorem trial_dF (hn : 0<n) (m mm : ℕ) (hmm : mm+4 ≤ m+1)
         (matSlot_symm (physical_fourth_return_symmetric one_pos zero_le_one hε hs C)))).val t).re)) := by
   have inv : (U)⁻¹*(U)=1 := (physical_energy_root_inverse (n:=n) (M:=M) one_pos zero_le_one hε hs).1
   rw [trial_read one_pos zero_le_one hε hn m mm hmm inv rg Og Eg Qg hD Z Z' Y hZ hZ' hY hY0 hrec w w' ew ew' x h hh eh,
-    dF_read hε hs m (by omega) (hD 0) (hD 1) C x h hh eh]
+    dF_read hε hs m (by omega) (hD 0 (by omega)) (hD 1 (by omega)) C x h hh eh]
   rw [sum_range_succ' _ mm,sum_range_succ' _ mm]
   have rest : ∀ i ∈ range mm,levelRd (ε:=ε) Eg Qg (U)⁻¹ Z Y hZ hY h (i+1)=levelRd (ε:=ε) Eg Qg (U)⁻¹ Z (Function.update Y 0 Yr) hZ
       (fun i => by rcases i with _|i <;> simp [Function.update] <;> first | exact hYr | exact hY _) h (i+1) := by

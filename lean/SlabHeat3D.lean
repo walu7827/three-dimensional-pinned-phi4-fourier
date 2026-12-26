@@ -1033,6 +1033,10 @@ import SlabHeat3D.M4TopRiseSeq
 import SlabHeat3D.M4ResInt
 import SlabHeat3D.M4FirstSeq
 import SlabHeat3D.M4SelSeq
+import SlabHeat3D.M4Sel0Seq
+import SlabHeat3D.M4ReadSeq
+import SlabHeat3D.M4NormSeq
+import SlabHeat3D.M4WeakFinal
 import SlabHeat3D.M4GradeTopSeq
 import SlabHeat3D.M4MidGradeSeq
 import SlabHeat3D.M4TestRemNegl

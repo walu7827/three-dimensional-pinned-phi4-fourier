@@ -1,6 +1,6 @@
 # 三维板的 Lean 形式化
 
-**当前按[最小证明集合](MINIMAL_PROOF_SET.md)的 M0–M7 推进。** 目标为论文定理 2.1 与推论 2.3。M0、M1、M2、M3、M5 已验证。M2（[论文 §4.2](../papers/three_dimensional_fourier/sections/microscopic.tex#L45-L99) 的 (twoslot)、(record)、(budget)）见 [TwoSlotRecord.lean](SlabHeat3D/TwoSlotRecord.lean)，(main) 的观测极限只以估计 4.1 接口为前提。M3（估计 4.1 的稳定性 (stable)，对每个 $\ell>0$）见 [StableFinal.lean](SlabHeat3D/StableFinal.lean) 的 `stable_estimate`。下一步为 M4。
+**当前按[最小证明集合](MINIMAL_PROOF_SET.md)的 M0–M7 推进。** 目标为论文定理 2.1 与推论 2.3。M0、M1、M2、M3、M5 已验证。M2（[论文 §4.2](../papers/three_dimensional_fourier/sections/microscopic.tex#L45-L99) 的 (twoslot)、(record)、(budget)）见 [TwoSlotRecord.lean](SlabHeat3D/TwoSlotRecord.lean)，(main) 的观测极限只以估计 4.1 接口为前提。M3（估计 4.1 的稳定性 (stable)，对每个 $\ell>0$）见 [StableFinal.lean](SlabHeat3D/StableFinal.lean) 的 `stable_estimate`。M4（估计 4.1 的 (weak) 与 (p)，对每个 $\ell>0$）见 [M4WeakFinal.lean](SlabHeat3D/M4WeakFinal.lean) 的 `weakEstimate_of_pos` 与 `estimate_p`。
 
 [完整六阶段路线图](PROOF_MAP.md)及其[稳态进度](PROOF_MAP.md#本轮按六阶段核对)保留。两条路线共用①②④⑤。③、⑥不计入论文最小集合，⑥.7 累计漂移仍开放。
 

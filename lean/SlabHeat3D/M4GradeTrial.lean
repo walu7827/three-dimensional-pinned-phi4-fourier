@@ -41,7 +41,7 @@ theorem grade_trial (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (
     (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ i+2 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (h : ∀ k,SlotArray J (2*k+2)) (hh : SlotSymmetric (h (i+1))) (Dmm : Matrix J J ℝ) {eD : ℝ}
     (hdesc : ‖((n:ℝ)*ε) • descL (U)⁻¹ (2*(i+1)+1) (zTTr hε hs b0 Hh sc a τ z χ C P (i+1) r)+
       b0 • (∫ t in (0)..T,((6:ℝ) • (cSum (j:=2*i+4) (returnMatrix203 (U) t) : Ten J (2*i+4) →L[ℝ] Ten J (2*i+4))))
@@ -72,7 +72,7 @@ theorem grade_trial (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (
           ‖(∫ t in (0)..T,((6:ℝ) • (cSum (j:=2*i+4) (returnMatrix203 (U) t) : Ten J (2*i+4) →L[ℝ] Ten J (2*i+4))))
             (zTTr hε hs b0 Hh sc a τ z χ C P i r)‖)))+
       |b0*((2*(i+1)+2).factorial:ℝ)| *(B1+B2)+BS+BG := by
-  have hf := grade_full (d:=2*(i+1)+1) (U) hT hεr hb0 (hD (i+1)) (hD (i+2)) hh Dmm (grP (U) Hh a τ z (2*i+4))
+  have hf := grade_full (d:=2*(i+1)+1) (U) hT hεr hb0 (hD (i+1) (by omega)) (hD (i+2) (by omega)) hh Dmm (grP (U) Hh a τ z (2*i+4))
     (zTTr hε hs b0 Hh sc a τ z χ C P i r) (recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0Tr hε hs C) i P r)
     (sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r)) (cZ_sym hε hs b0 Hh sc a τ z χ C hχ P r i)
     (gZ_sym hε hs b0 Hh sc a τ z χ C hχ P r i) (cSum_zTTr_sym hε hs b0 Hh sc a τ z χ C hχ P r i _)

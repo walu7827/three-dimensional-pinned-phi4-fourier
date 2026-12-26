@@ -42,7 +42,7 @@ theorem mid_grade_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ →
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1))
         (Qg : ∀ j,symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1) →ₗ[ℂ]
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1)),
-      (∀ j,DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
+      (∀ j,j ≤ mTest (nS k)+3 → DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
         (rg j) (Og j) (Eg j) (Qg j)) →
       (∀ j,0 ≤ rg j) → (∀ j,rg j ≤ Real.exp (Cd*((mTest (nS k)+3:ℕ):ℝ)^4)) →
       ∀ (x : gibbsPolynomialSpace (n:=nS k) (M:=MS k) one_pos zero_le_one (hε0 k) (2*(mStar (nS k)+1)))
@@ -122,12 +122,12 @@ theorem mid_grade_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ →
     have hεr0 : 0 ≤ εS k*rg (i+1) := mul_nonneg (hε0 k) (hrg0 _)
     have hεr : εS k*rg (i+1) ≤ 1/2 := le_trans (mul_le_mul_of_nonneg_left (hrgle _) (hε0 k)) hερ
     obtain ⟨eD,hd,hrest⟩ := hrk C hχ hCs hC1 i hi r hr rg Og Eg Qg hD hrg0 hrgle x h (hh _) (exc (i+1) hmS)
-    have l1 := hlk C hCs hC1 i hi.le r hr (hD (i+1)) hεr0 hεr x h hh exc
-    have l2 := hlak C hCs hC1 i hi.le r hr (hD (i+1)) hεr0 hεr x h hh exc
-    have lG := hgk C hχ hCs hC1 i hi r hr (rg (i+1)) (Og (i+1)) (Eg (i+1)) (Qg (i+1)) (hD (i+1)) hεr x (h (i+1)) (hh _)
+    have l1 := hlk C hCs hC1 i hi.le r hr (hD (i+1) (by omega)) hεr0 hεr x h hh exc
+    have l2 := hlak C hCs hC1 i hi.le r hr (hD (i+1) (by omega)) hεr0 hεr x h hh exc
+    have lG := hgk C hχ hCs hC1 i hi r hr (rg (i+1)) (Og (i+1)) (Eg (i+1)) (Qg (i+1)) (hD (i+1) (by omega)) hεr x (h (i+1)) (hh _)
       (exc (i+1) hmS)
     have key := grade_trial (hε0 k) (hs k) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0) (scTest (nS k)) (a k) (τ k) (z k)
-      (testChi (testB (nS k))) C hχ (Pstar (nS k)) r i hT0 rfl rg hεr0 Og Eg Qg hD h (hh _)
+      (testChi (testB (nS k))) C hχ (Pstar (nS k)) r i hT0 rfl rg hεr0 Og Eg Qg (fun j hj => hD j (by omega)) h (hh _)
       (star194 (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 (εS k)) hd
       le_rfl le_rfl (hσ i hi r hr) lG
     unfold restSum at hrest

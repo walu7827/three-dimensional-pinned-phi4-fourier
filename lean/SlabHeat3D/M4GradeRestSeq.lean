@@ -133,7 +133,7 @@ theorem grade_rest_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ �
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1))
         (Qg : ∀ j,symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1) →ₗ[ℂ]
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1)),
-      (∀ j,DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
+      (∀ j,j ≤ mTest (nS k)+3 → DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
         (rg j) (Og j) (Eg j) (Qg j)) →
       (∀ j,0 ≤ rg j) → (∀ j,rg j ≤ Real.exp (Cd*((mTest (nS k)+3:ℕ):ℝ)^4)) →
       ∀ (x : gibbsPolynomialSpace (n:=nS k) (M:=MS k) one_pos zero_le_one (hε0 k) (2*(mStar (nS k)+1)))
@@ -241,7 +241,7 @@ theorem grade_rest_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ �
   have hEn := (hEk' G hCs hC1).1 r hr
   have hE0 := facW_slab_le (hε0 k) (hs k) _ _ _ _ _ _ _ G _ _ hξ0.le hEn (i:=i) hi.le
   have hE1 := facW_slab_le (hε0 k) (hs k) _ _ _ _ _ _ _ G _ _ hξ0.le hEn (i:=i+1) hi
-  have hdiag := hβk C hχ hCs hC1 i hi.le r hr (rg (i+1)) (Og (i+1)) (Eg (i+1)) (Qg (i+1)) (hD (i+1)) (hrg0 _) (hrgle _)
+  have hdiag := hβk C hχ hCs hC1 i hi.le r hr (rg (i+1)) (Og (i+1)) (Eg (i+1)) (Qg (i+1)) (hD (i+1) (by omega)) (hrg0 _) (hrgle _)
   have hdesc0 := hdk G hCs hC1 i hi r hr
   have hT0 : 0 ≤ Tst (nS k) := by unfold Tst; positivity
   have hUn : Ustar (nS k) ≤ nS k := Ustar_le_self hn1
@@ -256,7 +256,7 @@ theorem grade_rest_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ �
   have hεr : εS k*rg (i+1) ≤ 1/2 := le_trans (mul_le_mul_of_nonneg_left hρ1 (hε0 k)) hερ
   obtain ⟨eD,hd,hb⟩ := grade_rest_slab (hε0 k) (hs k) (by exact_mod_cast hn1) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0)
     (scTest (nS k)) (a k) (τ k) (z k) (testChi (testB (nS k))) C hχ (Pstar (nS k)) r i rfl rg hεr0 hεr (hrg0 _)
-    Og Eg Qg hD h hh hN hE0 hE1 hdiag hdesc0 hT0 hTU hKt hKT
+    Og Eg Qg (fun j hj => hD j (by omega)) h hh hN hE0 hE1 hdiag hdesc0 hT0 hTU hKt hKT
   refine ⟨eD,hd,le_trans hb ?_⟩
   have hb0 : |(nS k:ℝ)*εS k^2| ≤ ℓ1 := by rw [abs_of_nonneg (by have := hε0 k; positivity)]; exact hnε1 k
   have hfa : facW i ≤ facW (mTest (nS k)) := facW_mono hi.le

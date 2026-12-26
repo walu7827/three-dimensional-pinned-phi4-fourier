@@ -118,7 +118,7 @@ theorem trial_slab (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a
     (rg : ℕ → ℝ) (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ mm+3 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (w w' : ℕ → PS (2*(m+1)))
     (ew : ∀ i,i ≤ mm → (w i : H)=(O (U) (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp).val)
     (ew' : ∀ i,i ≤ mm → (w' i : H)=(O (U) (dTTr hε hs b0 Hh sc a τ z χ C P r i).ofLp).val)

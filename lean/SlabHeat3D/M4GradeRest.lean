@@ -43,7 +43,7 @@ theorem grade_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*}
     (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ i+2 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (h : ∀ k,SlotArray J (2*k+2)) (hh : SlotSymmetric (h (i+1))) {N : ℝ}
     (hN : ‖(slotObservable one_pos zero_le_one hε (d:=2*(i+1)) (U) (h (i+1))).val‖ ≤ N)
     {E βD eS Kt KT0 T Td : ℝ}
@@ -90,7 +90,7 @@ theorem grade_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*}
   -- the diagonal error
   have hc0 : ∀ v : ComplexSlots J (2*i+4),0 ≤ cLength v := fun v => Real.sqrt_nonneg _
   have hnr : (0:ℝ) ≤ n := Nat.cast_nonneg _
-  have t1 := test_coef_mul_le hε (hD (i+1)) hεr hh hN
+  have t1 := test_coef_mul_le hε (hD (i+1) (by omega)) hεr hh hN
     (y:=(1+ε*rg (i+1))*((n:ℝ)*cLength ((Qg (i+1) (symC _ (sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r)))).val-
           harmonicAction (U) (symC _ (sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))).val-
           ((3*ε:ℝ):ℂ) • selectedDrift (U) (U)⁻¹ (symC _ (sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P i r))).val-
@@ -105,12 +105,12 @@ theorem grade_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*}
       3/2*βD := mul_le_mul (by linarith) hdiag (mul_nonneg hnr (hc0 _)) (by norm_num)
   have T1 := t1.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left t1' hfw) (by positivity))
   -- the mass term
-  have T2 := (mass_term_le hε hs hb0 (hD (i+1)) hεr0 hεr hh hN Zi).trans
+  have T2 := (mass_term_le hε hs hb0 (hD (i+1) (by omega)) hεr0 hεr hh hN Zi).trans
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hE0 (by
       have := static_pos203 1; have := hε; positivity)) (by positivity)) hb)
   -- the `ε^2ρ` term
   have hZ1 := sym_of_fixed (zTTr_fixed hε hs b0 Hh sc a τ z χ C hχ P (i+1) r)
-  have T3 := (eps2_term_le hε hs (hD (i+1)) hεr hr2 hh hN _ hZ1).trans
+  have T3 := (eps2_term_le hε hs (hD (i+1) (by omega)) hεr hr2 hh hN _ hZ1).trans
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hE1 (by
       have := Real.sqrt_nonneg (∑ t,(slotRaise (U)⁻¹ (h (i+1)) t)^2)
       exact mul_nonneg (Real.sqrt_nonneg _) (by positivity))) (by positivity)) (abs_nonneg _))
@@ -118,7 +118,7 @@ theorem grade_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*}
   have hKt0 : 0 ≤ Kt := le_trans (intervalIntegral.integral_nonneg hTd fun _ _ => norm_nonneg _) hKt
   have hKT0 : 0 ≤ KT0 := le_trans (intervalIntegral.integral_nonneg hT fun _ _ => norm_nonneg _) hKT
   have heS : 0 ≤ eS := (norm_nonneg _).trans hdesc0
-  have T4 := test_coef_mul_le hε (hD (i+1)) hεr hh hN (y:=eS+|b0| *(6*((2*i+4:ℕ):ℝ)*Kt*‖Zi‖))
+  have T4 := test_coef_mul_le hε (hD (i+1) (by omega)) hεr hh hN (y:=eS+|b0| *(6*((2*i+4:ℕ):ℝ)*Kt*‖Zi‖))
     (by positivity)
   rw [facW_eq_sqrt] at T4
   have T4' : facW i*(eS+|b0| *(6*((2*i+4:ℕ):ℝ)*Kt*‖Zi‖)) ≤ facW i*eS+|b0| *(6*((2*i+4:ℕ):ℝ)*Kt*E) := by
@@ -129,7 +129,7 @@ theorem grade_rest_slab (hn : 0<n) (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*}
   replace T4 := T4.trans (mul_le_mul_of_nonneg_left T4' (by positivity))
   -- the return term
   have hseg := ret_seg_le hn hu le_rfl hT hKT (j:=2*i+4) Zi
-  have T5 := (ret_term_le hε hs (hD (i+1)) hεr0 hεr hh hN Zi _ hseg).trans
+  have T5 := (ret_term_le hε hs (hD (i+1) (by omega)) hεr0 hεr hh hN Zi _ hseg).trans
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hE0 (by positivity))
       (mul_nonneg hεr0 (by positivity))) hb)
   refine add_le_add (add_le_add (le_of_eq_of_le ?_ T1) T2) (add_le_add (add_le_add T3 T4) T5)

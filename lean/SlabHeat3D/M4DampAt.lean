@@ -37,7 +37,7 @@ theorem damp_at (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ
     {B : ℝ} (hB : 0 ≤ B) (rg : ℕ → ℝ) (Og : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] (Ph → ℂ))
     (Eg : ∀ k,symmetricTensors J (2*k+1+1) ≃ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
-    (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
+    (hD : ∀ k,k ≤ mm+1 → DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (hr0 : ∀ k,0 ≤ ε*rg k) (hr : ∀ k,ε*rg k ≤ 1/2)
     (x : PS (2*(m+1))) (h : ∀ k,SlotArray J (2*k+2)) (hh : ∀ k,SlotSymmetric (h k))
     (exc : ∀ k (hk : k ≤ m),(O (U) (h k)).val=((GR m ⟨k+1,by omega⟩ x : PS (2*(m+1))) : H))
@@ -52,7 +52,7 @@ theorem damp_at (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun i hi => ?_
     have hi' : i+1 ≤ m := by have := Finset.mem_range.1 hi; omega
-    have hd := damp_read_le hε hs b0 Hh sc a τ z χ C hχ P r m i hi' c (rg (i+1)) (hD (i+1)) (hr0 _) (hr _)
+    have hd := damp_read_le hε hs b0 Hh sc a τ z χ C hχ P r m i hi' c (rg (i+1)) (hD (i+1) (by have := Finset.mem_range.1 hi; omega)) (hr0 _) (hr _)
       x (h (i+1)) (hh _) (exc (i+1) hi')
     refine (show |lvS hε hs b0 Hh sc a τ z χ C hχ P r Eg h i| ≤ _ from hd).trans ?_
     have h2 : Real.sqrt 2*(1+ε*rg (i+1)) ≤ 3 := by
@@ -103,7 +103,7 @@ theorem damp_item_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ →
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1))
         (Qg : ∀ j,symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1) →ₗ[ℂ]
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*j+1+1)),
-      (∀ j,DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
+      (∀ j,j ≤ mTest (nS k)+3 → DiagonalGradeEstimate (hartreeEnergyRoot (nS k) (MS k) one_pos zero_le_one (hε0 k) (hs k)) 1 1 (εS k)
         (rg j) (Og j) (Eg j) (Qg j)) → (∀ j,0 ≤ εS k*rg j) → (∀ j,εS k*rg j ≤ 1/2) →
       ∀ (x : gibbsPolynomialSpace (n:=nS k) (M:=MS k) one_pos zero_le_one (hε0 k) (2*(mStar (nS k)+1)))
         (h : ∀ j,SlotArray (SlabCoord (Site (nS k) (MS k))) (2*j+2)) (_ : ∀ j,SlotSymmetric (h j))
@@ -125,7 +125,7 @@ theorem damp_item_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ →
   have hB0 : 0 ≤ testB (nS k) := by linarith [one_le_testB (nS k)]
   have := damp_at (hε0 k) (hs k) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0) (scTest (nS k)) (a k) (τ k) (z k)
     (testChi (testB (nS k))) C hχ (Pstar (nS k)) (mStar (nS k)) (mTest (nS k))
-    (by have := mTest_le (nS k); omega) c hB0 rg Og Eg Qg hD hr0 hr x h hh exc (hk _ hCs hC1)
+    (by have := mTest_le (nS k); omega) c hB0 rg Og Eg Qg (fun j hj => hD j (by omega)) hr0 hr x h hh exc (hk _ hCs hC1)
   exact this
 end
 end SlabHeat3D
