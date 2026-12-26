@@ -653,3 +653,5 @@
 #print axioms SlabHeat3D.one_add_le_pow5
 #print axioms SlabHeat3D.toprise_rate
 #print axioms SlabHeat3D.toprise_seq
+#print axioms SlabHeat3D.damp_at
+#print axioms SlabHeat3D.damp_item_seq

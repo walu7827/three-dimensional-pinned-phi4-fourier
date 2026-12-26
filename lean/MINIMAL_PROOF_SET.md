@@ -1106,6 +1106,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - $e_5$ 为 ExpSmall，且对规范化的二次型 $C$ 与检验一致。
   - 输入：`toprise_at`、`grWeak_seq`、`top_int_seq`（用 $\lVert Z\rVert\le\lVert\sqrt{j!}Z\rVert$）、`toprise_rate`。
   - 读回清单第 5 项至此完成。所需的 $\rho$ 界由最终组装时对角估计的选取（`diagonal_star_comparison`，$\rho=e^{C(b+1)^4}$）给出。
+- **读回第 4 项的积分形式与序列形式（M4DampAt）**
+  - `damp_at`：把 `damp_read_le` 对各层 $i\le m'$ 求和，再在板上积分，得 $\int_0^B\sum_i|S_i|\le3I_0\lVert x\rVert_-$。前提是 $\int_0^B\sum_ie^{c(i+2)}|s_i|\lVert\sqrt{j!}Z_i\rVert\le I_0$ 且 $\varepsilon\rho_{i+1}\le1/2$；常数用了 $\sqrt2(1+\varepsilon\rho)\le3$。
+  - `damp_item_seq`：取 $I_0=e_D(k)$（来自 `damp_seq`，$G$ 取规范化的二次型），沿测试序列对 $c<c_2$ 得 $e_4=3e_D$ 为 ExpSmall。
+  - 读回清单第 4 项至此完成，形式与残差界 hR 所需一致。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
