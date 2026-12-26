@@ -760,6 +760,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `level_slab` 的顶层用权 $S_s$，没有上升项。它的余项是其余各层的余项去掉含 $e=\kappa_e/n$ 的项，即 $(\dots)\sum_h\|(D_b)_h\mathsf C_jZ\|^2+2b_0c^j\|Z\|\rho$。
   - 这个余项不超过同一个 `levelRemB`（`top_rem_le`），所以沿板序列由 `negl_levelRemB` 可略。
   - 用途：这是 `interval_energy` 的输入 `hη2`。
+- **源项功的余项可略**（`M4SrcNegl.lean`，已机器验证）：`kpow_le`、`coarse_insGeom`、`negl_nB`、`srcRemB`、`src_rem_le`、`negl_srcRemB`。
+  - `src_slab_S` 把带权源项功界为三部分：$X\chi(r)^2$；余项 $2|\chi(r)|\|G\||b_0|w_SK\tfrac{13}{12}(1+nr)^{12/13}(L_\chi/n+\sum_{m<P}(4s_a)^{m+1}e^{b_0r}C_\chi b_0/n)$；权切换项。
+  - 沿检验序列：$P=P_*$，$s_a\le T_*^{C_0}=e^{C_0ku_*}$，$r\le B_*=k$。
+  - 插入几何和 $\le e^{P_*(3+C_0ku_*)}\le e^{C(1+k^{11}u_*^3)}$，是粗量（`coarse_insGeom`）。纸面的 $P_*\log T_*^{C_0}=C_0k^9u_*^3$ 低于粗尺度 $k^{11}u_*^3$。注意若粗估 $u_*\le1+k$，会得到 $(1+k)^{12}$，超出 `coarse_cut11` 的范围，所以必须保留 $u_*$ 的因子。
+  - 时间界：$r\le B$ 时余项 $\le$ `srcRemB`（`src_rem_le`）。$(1+nB)^{12/13}/n\le n^{-1/13}(1+B)$（`negl_nB`），所以余项可略（`negl_srcRemB`）。
+  - 用途：`interval_energy` 的输入 `hη3` 由此得到，取 $C_{\rm src}=2X$；权切换项由 `negl_insSumS` 类的 $\|W-S_l\|$ 估计给出。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
