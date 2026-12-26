@@ -710,3 +710,5 @@
 #print axioms SlabHeat3D.facW_slab_le
 #print axioms SlabHeat3D.expSmall_Tst_sixth
 #print axioms SlabHeat3D.grade_rest_seq
+#print axioms SlabHeat3D.int_slab_le_scSum
+#print axioms SlabHeat3D.top_rise_seq
