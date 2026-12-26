@@ -1068,6 +1068,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `damp_seq_small` 的假设：起点 $L_k\le D(1+k)^2e^{-2c_2k}$（来自 `energy_seq` 的一致界），$c<c_2$，$e$ 属于 K8Small（来自 `grsum_seq`）。
   - `damp_seq_small` 的结论：$\sum_{h\le h_*}e^{c(k+h+2)}R_h$ 为 ExpSmall。$T_1$ 部分是 $e^{-(c_2-c)k}$ 乘 SubExp 因子（$h_*\le32\log(1+k)+2$），$T_2$ 部分是 $\sqrt e$ 乘 $e^{O(k^8)}$。
   - 此处 $c$ 即 `WeakAt` 的权指数，须小于 $c_2=\log(1+\xi)$（$\xi$ 是 `energy_seq` 的权）。纸面 "Decreasing $c_4$ gives the last bound" 正对应这里取小 $c$。
+- **测试序列的人工阻尼（M4DampSeq2）**：纸面 pr:dir-energy 末段 "by the uniform bound $L_k\le CB_*j_ke^{-c_2j_k}$, and for $i>k$ Lemma le:gr-sum gives …, $L_i\le Cj_iV_i$"。
+  - `damp_generic`（通用版）：对任意连续张量族 $Z_i$，若满足 le:gr-sum 的层形式（`hrec`）、$\Lambda$ 的上下界，以及起点 $(1+\xi)^{2k+4}\|Z_k\|^2\le C_e$，则 $\int_0^B\sum_ie^{c(i+2)}|s_i|\|Z_i\|$ 不超过 $\sum_he^{c(k+h+2)}R_h$，其中 $L_k\le4\ell_1l_1C_e(1+k)^2e^{-2c_2k}$，$c_2=\log(1+\xi)$。
+  - `damp_seq`（序列版）：沿测试序列，对每个 $c<c_2$，阻尼读回在规范化源上一致地小于同一个 ExpSmall 序列。输入为 `grsum_seq`、`energy_seq`（取第一部分）、`Lam_bounds` 与 `damp_seq_small`。
+  - 实现说明：通用版先对抽象的 $Z$ 证明，序列版再代入 `scSum`；直接对具体 `scSum` 证明会超时。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

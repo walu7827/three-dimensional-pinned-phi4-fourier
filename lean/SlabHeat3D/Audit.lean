@@ -634,3 +634,6 @@
 #print axioms SlabHeat3D.damp_term_le
 #print axioms SlabHeat3D.lin_le_k8
 #print axioms SlabHeat3D.damp_seq_small
+#print axioms SlabHeat3D.dampR_mono_l0
+#print axioms SlabHeat3D.damp_generic
+#print axioms SlabHeat3D.damp_seq
