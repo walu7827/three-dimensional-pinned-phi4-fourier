@@ -715,6 +715,22 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 参数：$p=jB_d$（`ins_coarse`），$b'=2(b_0\gamma+1/2)+5b_0p+b_0+1$，$\gamma\le C_\gamma j$（普通范数下的返回核），$|a'|\le A_0$，$0\le B\le k$，$i\le C_2(1+k)$。
   - 各因子都是 $e^{C(1+k)^2}$，且 $P_*\ge k^8/4$（`Pstar_ge`），所以该项是 `ExpSmall`（`expSmall_lastIns`）。对应 growing.tex "$\sup_i\|b_0\mathcal P_{j_i}Z_{i,P_*}\|\le e^{-cP_*}$"。
   - 尚待核对：实例化时 $\gamma\le C_\gamma j$ 与 $|a'|\le A_0$ 的来源（$a'$ 含 $c_1$ 与可略项乘 $4^{P_*}$）。
+- **组装路线：`interval_energy` 各输入的来源（2026-12-25 记录）**。以下均为已验证引理，尚待逐项接线。
+  - 常数次序：先由 `strict_unit` 取强符号（$T_0,T_1,b,\kappa$），由 `trig_kernels_loc` 取格点核 $f_E,f_O$。再由 `level_slab` 依次取 $\tau,\xi$ 与"对大 $T$"。$T$ 取为固定常数，同时满足：
+    - `level_slab` 的条件；
+    - `ins_switch` 的切换余量 $2b_0\sqrt{7/4}(T_*^{-2}+T^{-2}+\delta_T)\sqrt4\le\xi/2$（$\delta_T$ 由 `dT_tail`）；
+    - 长窗口条件 $2\theta\le\xi_l/2$（$\theta$ 由 `ker_decay_S` 在 $[T,U_*]$ 上的积分）。
+  - `hW`、`hD`、`hlev`、`htop`：由 `level_slab` 给出，`hlev` 中的插入经 `ins_switch`+`level_ins_switch` 换为检验数据（$T_*$，$H=T_*^{C_0}$）。层余项 `Rm` 由 `level_rem_le` 与 `ins_switch` 的 $c^j\|Z\|(\rho+\rho')$ 组成。
+  - `hA`、`hθ`：`ker_decay_S`。
+  - `hdesc`：`desc_slab_S`。
+  - `hη1`：`level_rem_le`/`negl_levelRemB`、`negl_rhoB`、`winErr_le`/`negl_winB`、`negl_descE`+`negl_sum_range`、`rise_sw_le`/`negl_rise_sw`。
+  - `hη2`：`level_slab` 末层余项（同 `levelRemB` 去掉上升项）。
+  - `hη3`：`src_slab_S`，其 $\chi^2$ 项为 $C_{\rm src}\chi^2$，余项可略（`negl_insSumS` 类）。
+  - `hη4`：`last_ins_le`+`slab_coarse_Y`+`expSmall_lastIns`。
+  - `hend1`、`hend0`：`slab_ends`（端点权由强符号 $a(0)\ge1+\kappa\tau$、$a(T_0)\le1-\kappa\tau$）。
+  - 递推张量的粗先验界：`rec_slab_F`/`recF`、`coarse_coarseB`。
+  - $\eta_0$ 取上列各项（逐 $r$、逐 $i$）的有限最大值，判据是 `ExpSmall`（可略项经 `Negl.expSmall`）。
+  - 区间迭代用 `energy_iterate`，再接罚项（`penalty_levels`）、试探 $Z_{\rm pol}$ 的回读、`weakAt_of_test`，得 `WeakEstimate`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
