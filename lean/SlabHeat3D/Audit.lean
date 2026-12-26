@@ -470,3 +470,6 @@
 #print axioms SlabHeat3D.sloc_seq
 #print axioms SlabHeat3D.kerG_mono_a
 #print axioms SlabHeat3D.desc_test_pt
+#print axioms SlabHeat3D.negl_descTest
+#print axioms SlabHeat3D.recF_le
+#print axioms SlabHeat3D.pw_exp_le
