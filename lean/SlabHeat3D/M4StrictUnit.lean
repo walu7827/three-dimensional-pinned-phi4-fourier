@@ -54,8 +54,9 @@ theorem strict_unit {bm bp : ℝ} (hbm : 0<bm) (hbmp : bm ≤ bp) :
     ∃ T0>0,∃ T1 ∈ Set.Ioo 0 T0,∃ (ι : Type) (S : Finset ι) (TE TO : ι → C(SlabWave,ℝ)) (BT : ℝ)
       (c d : ι → ℝ × ℝ → ℝ),
       (∀ i,TE i ∈ trigAlg ∧ TO i ∈ trigAlg ∧ (∀ k,TE i (-k)=TE i k) ∧ ∀ k,TO i (-k)=-TO i k) ∧
-      (∀ i k,|TE i k| ≤ BT ∧ |TO i k| ≤ BT) ∧ (∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i)) ∧
-      ∃ κ>0,∀ τ ∈ Set.Icc (0:ℝ) 1,
+      (∀ i k,|TE i k| ≤ BT ∧ |TO i k| ≤ BT) ∧ (∀ i,i ∉ S → TE i=0 ∧ TO i=0) ∧
+      (∀ i,PieceSmooth T1 (c i) ∧ PieceSmooth T1 (d i)) ∧
+      ∃ κ>0,κ ≤ 1 ∧ ∀ τ ∈ Set.Icc (0:ℝ) 1,
         let b : ℝ → ℝ → SlabWave → ℝ := fun t x k => ∑ i ∈ S,(c i (t,x)*(Om ν k^2*TE i k)+d i (t,x)*(Om ν k*TO i k))
         (∀ x k,Continuous fun t => 1+τ*b t x k) ∧
         (∀ x,0 ≤ x → x ≤ 1 → ∀ k,1+κ*τ ≤ 1+τ*b 0 x k) ∧ (∀ x,0 ≤ x → x ≤ 1 → ∀ k,1+τ*b T0 x k ≤ 1-κ*τ) ∧
@@ -72,7 +73,9 @@ theorem strict_unit {bm bp : ℝ} (hbm : 0<bm) (hbmp : bm ≤ bp) :
   set BT := ∑ i ∈ S,(‖E i‖+‖O i‖)
   have hBT0 : 0 ≤ BT := sum_nonneg fun i _ => by positivity
   refine ⟨T0,hT0,T1,hT1,ι,S,TE,TO,BT,fun i q => τ0*c i q,fun i q => τ0*d i q,fun i => ?_,fun i k => ?_,
-    fun i => ⟨pieceSmooth_smul (hcd i).1 τ0,pieceSmooth_smul (hcd i).2 τ0⟩,κ*τ0,mul_pos hκ hτ0,?_⟩
+    fun i hi => by simp only [TE,TO,if_neg hi,and_self],
+    fun i => ⟨pieceSmooth_smul (hcd i).1 τ0,pieceSmooth_smul (hcd i).2 τ0⟩,min (κ*τ0) 1,lt_min (mul_pos hκ hτ0) one_pos,
+    min_le_right _ _,?_⟩
   · by_cases hi : i ∈ S
     · simp only [TE,TO,if_pos hi]; exact hEO i
     · simp only [TE,TO,if_neg hi]
@@ -101,6 +104,7 @@ theorem strict_unit {bm bp : ℝ} (hbm : 0<bm) (hbmp : bm ≤ bp) :
     obtain ⟨m1,m2,m3,m4⟩ := main (τ*τ0) hτ'
     have e : ∀ X : ℝ,τ*(τ0*X)=(τ*τ0)*X := fun X => by ring
     simp only [e]
+    have hmn : min (κ*τ0) 1*τ ≤ κ*τ0*τ := mul_le_mul_of_nonneg_right (min_le_left _ _) hpos.le
     refine ⟨m1,fun x h1 h2 k => ?_,fun x h1 h2 k => ?_,fun t ht htT x h1 h2 k => ?_⟩
     · have := m2 x h1 h2 k; nlinarith
     · have := m3 x h1 h2 k; nlinarith

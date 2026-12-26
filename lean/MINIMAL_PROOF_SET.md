@@ -802,6 +802,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 修正：所有常数改在 $b_+$ 处选取，然后对每个 $k$ 用 $b_0(k)\le b_+$ 的单调性比较。涉及的项：$\kappa_e=|12b_+|\cdots$、修正项系数 $\zeta_c,\delta_1$、面常数 $C_P+2b_+C_b$ 等、余量 $m_P=\tfrac34\kappa\tau-2b_+\zeta'$，以及 hsmall 中的 $X\le1$。严格符号对所有 $b'\in[b_-,b_+]$ 成立，本来就一致。
   - 这正是纸面"常数对 $b_0\in[b_-,b_+]$ 一致"的意思。沿 $n\varepsilon^2\to\ell>0$，最终 $b_0(k)\in[\ell/2,2\ell]$。
   - 注意：此处要求 $\ell>0$（因为 $b_->0$），与主定理"对固定 $\ell>0$"一致。最终的 `WeakEstimate ℓ` 将在 $\ell>0$ 下证明。
+- `strict_unit`（M4StrictUnit）补两条输出：严格率取 `min(κτ₀,1)`，所以 `κ≤1`（`slab_ends` 要求 `κ≤1`）；求和集 `S` 外 `TE=TO=0`。纸面依据仍是 le:dir-strict，未改变证明路线。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
