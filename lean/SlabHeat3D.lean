@@ -933,6 +933,7 @@ import SlabHeat3D.M4CmNorm
 import SlabHeat3D.M4LevelRemNegl
 import SlabHeat3D.M4RhoNegl
 import SlabHeat3D.M4StrictUnit
+import SlabHeat3D.M4WinErrNegl
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

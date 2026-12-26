@@ -421,3 +421,5 @@
 #print axioms SlabHeat3D.negl_rhoB
 #print axioms SlabHeat3D.EulerSum.access_choice
 #print axioms SlabHeat3D.EulerSum.strict_unit
+#print axioms SlabHeat3D.winErr_le
+#print axioms SlabHeat3D.negl_winB

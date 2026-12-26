@@ -681,6 +681,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 通道函数取具体的 $\psi(u)=\min(1,\max(0,u-v_s))$，其中 $v_s=v(b_0)/2$，$b_0=(\pi/2,0,0)$，$v(b_0)=1/\Omega(b_0)>0$（`access_choice`）。
   - 三角因子截到求和集上，在那里有界 $BT=\sum_S(\|E_i\|+\|O_i\|)$。
   - 结论 `strict_unit` 直接提供 `level_slab` 的 `hT,hBT,hc,hbe,H`，以及端点值 $1+\kappa\tau\le a(0)$、$a(T_0)\le1-\kappa\tau$，且不再带任何额外假设。
+- **长返回窗口误差可略**（`M4WinErrNegl.lean`，已机器验证）：`winB`、`winErr_le`、`negl_winB`。
+  - `winErr` 是 `level_window` 把返回窗口由 $T$ 换到 $T'$ 时多出的误差：
+    $$2\bigl(b_0(T'-T)(6j^2\|S_l-S_s\|c^{j-1}\|Z\|^2+\mathrm{retGK}(\|S_s-S_l\|)\|Z\|^2)+\theta j^2\kappa_e\sigma^{j-1}\|Z\|^2\bigr).$$
+  - 设 $\|S_l-S_s\|\le\delta$、$\|Z\|\le F$、$0\le T\le T'$，则 `winErr` $\le$ `winB`（`winErr_le`，`retGK` 对 $\delta$ 线性）。
+  - 沿板序列取 $T'=U_*=n^{10^{-4}}$、$\delta\le K/n$、$\kappa_e=\kappa/n$，`winB` $=(U_*/n)\cdot$coarse $+n^{-1}\cdot$coarse，所以可略（`negl_winB`）。
+  - 因子 $c^j,\sigma^j$ 只乘这些 $n$-小项。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
