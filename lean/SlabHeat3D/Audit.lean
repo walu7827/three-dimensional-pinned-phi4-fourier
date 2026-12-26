@@ -579,3 +579,7 @@
 #print axioms SlabHeat3D.zPol'_cont
 #print axioms SlabHeat3D.dTTr_cont
 #print axioms SlabHeat3D.weakTest2_of_zPol
+#print axioms SlabHeat3D.cZ_sym
+#print axioms SlabHeat3D.gZ_sym
+#print axioms SlabHeat3D.residual_eq
+#print axioms SlabHeat3D.residual_abs_le

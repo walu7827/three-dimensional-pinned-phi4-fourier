@@ -981,6 +981,7 @@ import SlabHeat3D.M4ReadSplit
 import SlabHeat3D.M4DampRead
 import SlabHeat3D.M4DampSum
 import SlabHeat3D.M4WeakAssemble
+import SlabHeat3D.M4ResSplit
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

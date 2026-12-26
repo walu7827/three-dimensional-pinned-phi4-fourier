@@ -1000,6 +1000,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **按源系数归一（`weakAt_of_test_mul`，M4WeakTest2）**：`energy_seq` 的源取 $\lVert G\rVert=1$，其中 $G=\mathrm{matSlot}\,C$，而 $F=O_2C$。所以试探不按 $\lVert F\rVert$ 归一，而是对每个 $F\ne0$ 取正倍数 $\lambda F$，使其系数的范数为 $1$。`weakAt_of_test_mul`：若每个非零二次 $F$ 都有某个 $\lambda>0$ 使 $\lambda F$ 有 `WeakTestFor2` 检验，则 `WeakAt` 成立，$\delta$、$C_0$ 与 `weakAt_of_test2` 相同。此后的界 $a\lVert F\rVert$ 等由 $\lVert F\rVert^2=2\langle G,EG\rangle\ge2(1-\varepsilon r)$ 化为绝对常数。
 - **$Z_{\rm pol}'$ 的连续性（M4ZPol 增补）**：`zTTr_cont`、`dTTr_cont`、`zPol'_cont`。`WeakTestFor2` 要求 $Z'$ 连续，这里由 `slabSum_cont`、`rec_slab_cont` 与各线性映射的连续性给出。
 - **由试探多项式组装读回检验（M4WeakAssemble）**：`weakTest2_of_zPol` 用 $Z=Z_{\rm pol}$、$Z'=Z_{\rm pol}'$ 给出 `WeakTestFor2`。所需条件只有三项：包络积分 $\iota\le|\int\chi|$、两个加权范数界、残差积分界。残差积分界对 `read_integrand_eq` 的右端陈述，其中检验系数 $h_k$ 由 `exists_coefs` 给出。$Z_{\rm pol}$ 的其余性质（可微、零初值、属于 $W$、$Z'$ 连续）已由 M4ZPol 证明。读回第 2 步的全部剩余工作因此归结为 `hR`，即逐项清单 1–5 对 $r$ 积分。
+- **残差按纸面五项拆分（M4ResSplit）**：`lvA`、`lvS`、`lvG`、`lvL` 依次是 `level_split` 的四个读数：同阶漂移、人工阻尼、插入、低一阶的下降。`residual_eq` 把 `weakTest2_of_zPol` 的 `hR` 中的被积式重排为五组：$(L_0-\chi\,\mathrm{quad})$、$\sum_{i<m'}(A_i+G_i+L_{i+1})$、$(A_{m'}+G_{m'})$、$-\sum_iS_i$、$-\mathrm{rise}_{m'}$。它们分别对应清单 1–5，即首行、中层、顶层、人工阻尼、末升。`residual_abs_le` 是相应的三角不等式。此后各项只需逐个界定。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
