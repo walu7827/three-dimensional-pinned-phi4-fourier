@@ -692,6 +692,16 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 求和：若沿每种 $l$ 的选择误差都可略，且 $P+1$ coarse，则 $\sum_{l\le P}$ 可略（`negl_sum_range`，经最大值 `negl_sup`）。
   - 权：$w_i=\sqrt{(2i+4)!}$ 在 $i\le m_*+1$ 上 coarse（`coarse_facW`）。
   - 权差项：它不超过 $j'\delta\sigma^{j'-1}F_1(|W||n\varepsilon|R_cF_0)$（`rise_sw_le`，对一般有界算子）。当 $\delta\le\kappa/n$、$n\varepsilon^2\le\ell_1$ 时，$(\kappa/n)|n\varepsilon|X$ 为 $n^{-1/2}\cdot$coarse（`negl_rise_sw`）。
+- **区间步的末次插入项**（`M4LastInsEta.lean`，已机器验证）：`pow2_norm_le`、`geom_sum_le`、`last_ins_le`。
+  - 对应纸面 le:gr-sum："the norm of $Z_{i,P_*}$ is at most $2^{-P_*}\sqrt{\sup Y}$ […] the last insertion is paired only with summed tensors and is never multiplied by the coarse bound"。
+  - 对象：`interval_energy` 的 `hη4` 项 $2b_0\langle(c_i\mathcal S)^{\otimes j}Z_i,\mathcal PZ_{i,P}\rangle$，其中 $c_i^j=w_i^2$，$Z_i=\sum_{l\le P}Z_{i,l}$。
+  - 由 $Y\ge\sum_l4^l\|w_iZ_{i,l}\|^2$ 得：每个 $\|w_iZ_{i,l}\|\le2^{-l}\sqrt Y$，于是 $\|w_iZ_i\|\le2\sqrt Y$，$\|w_iZ_{i,P}\|\le2^{-P}\sqrt Y$。
+  - 再用 $\|\mathcal PZ_{i,P}\|\le p\|Z_{i,P}\|+q$（le:gr-loc 第一式，只在递推上取）和 $\|\mathcal S\|\le\sigma$，该项 $\le4b_0\sigma^j(p2^{-P}Y+\sqrt Yw_iq)$（`last_ins_le`）。$Y$ 由 `slab_coarse_Y` 给出。
+- **核对发现（2026-12-25）：$\eta_0$ 的量级不是 $n^{-c}$。**
+  - 原计划把所有 $\eta$ 项都证成 `Negl`（$n^{-c}$）。但末次插入项的主部是 $e^{-cP_*}\cdot e^{Ck^2}$（$P_*=\lceil k^8u_*^2\rceil$，$Y\le e^{C(1+B_*)(m+1)}$），而 $k^8\le(\log n)^{8/11}$。所以它不是 $n^{-c}$，只在 (weak) 的尺度 $e^{-ck}$ 上小。
+  - 与纸面一致：纸面把 $\eta_*$ 定义为 $Ce^{-cP_*}$，而非 $n^{-c}$。
+  - 修正：$\eta_0$ 取为"可略项 + $e^{-cP_*}$ 型项"，只要求 $\eta_0\le e^{-ck}$（`Negl` 项因 $k\le(\log n)^{1/11}$ 也满足）。最后 `WeakEstimate` 需要的 $\delta=e^{-b_\delta k}$ 正好由此给出。
+  - 注意：$e^{-cP_*}$ 型项不能乘一般的 coarse 因子 $n^{o(1)}$，只能乘 $e^{C\,\mathrm{poly}(k)}$（次数 $<8$）的显式因子。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
