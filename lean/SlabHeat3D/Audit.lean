@@ -482,3 +482,5 @@
 #print axioms SlabHeat3D.negl_srcEta
 #print axioms SlabHeat3D.weakTest_smul
 #print axioms SlabHeat3D.weakAt_of_test_norm
+#print axioms SlabHeat3D.eta1_le
+#print axioms SlabHeat3D.negl_eta1

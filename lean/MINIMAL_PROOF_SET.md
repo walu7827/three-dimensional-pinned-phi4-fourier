@@ -839,6 +839,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - $F\ne0$：取 $(t/\|F\|)F$ 的检验，再除以 $t/\|F\|$（`weakTest_smul`）；
     - $F=0$：取 $Z_{\rm pol}=0$，$\chi$ 取常数（`weakTest_zero`）。
   - 用途：接上 M4DescTestNegl 条目末尾记录的尺度问题。实例化时取 $t$ 使源 $n\varepsilon\chi\mathsf R_2O_2^{-1}F$ 的尺寸为 coarse，所以 Negl 误差是相对于检验尺度的小量。
+- `eta1B`、`eta1_le`、`negl_eta1`（M4Eta1）：区间步的层误差，即 `interval_energy` 的输入 `hη1`。
+  - 组成：左边四部分依次是
+    1. 层余项 $R_m$；
+    2. 长窗误差 `winErr`（`winErr_le`）；
+    3. 下降项 $2w_i(\sum_lE_{d,i,l})\|Z_i\|$；
+    4. 上升处的换权代价（`rise_sw_le`，上升用 `raiseCost` 界）。
+  - `eta1_le`：若 $\|Z_i\|,\|Z_{i+1}\|\le F$，则左边 $\le$ `eta1B`。
+  - `negl_eta1`：沿序列，若 $R_m$ 的界与下降界可略（分别由 `negl_testRem` 与 `negl_descTest` 给出），且 $\|\mathcal S_s-\mathcal S_{\rm loc}\|\le K/n$、$\|\mathcal S_n-\mathcal S_s\|\le\kappa/n$、$F$ 为 coarse，则 `eta1B` 可略。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
