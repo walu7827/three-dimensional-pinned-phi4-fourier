@@ -1002,6 +1002,7 @@ import SlabHeat3D.M4SubExp
 import SlabHeat3D.M4DampSeq
 import SlabHeat3D.M4DampSeq2
 import SlabHeat3D.M4LamNorm
+import SlabHeat3D.M4TopWeak
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

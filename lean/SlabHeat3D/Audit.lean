@@ -638,3 +638,5 @@
 #print axioms SlabHeat3D.damp_generic
 #print axioms SlabHeat3D.damp_seq
 #print axioms SlabHeat3D.norm_le_lamI
+#print axioms SlabHeat3D.dRead_smul_le
+#print axioms SlabHeat3D.dRead_test_le

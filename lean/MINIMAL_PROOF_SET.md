@@ -1075,6 +1075,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **检验的普通范数（M4LamNorm）**：`slab_gr_weak` 要求检验按 $\lVert x\rVert\le1$、$\lVert\Pi_W\mathcal K^*x\rVert\le1$ 归一，而 `WeakTestFor2` 的读回用加权范数 $\lVert x\rVert_-=\lVert\Lambda^{-1}x\rVert$（权 $e^{-cl}$）。
   - `norm_le_lamI`：对 $c\ge0$，$\lVert v\rVert\le(m+2)e^{c(m+1)}\lVert v\rVert_-$。
   - 沿序列 $m=m_*\le10k+1000\log(2+\log n)$，所以换算因子是 $e^{O(ck)}$ 乘 $\log n$ 的幂。由 $k\approx(\log n)^{1/11}$，后者是 $e^{O(\log k)}$。读回第 5 项（末升）的衰减 $e^{-k^8/2}$ 足以吸收它。
+- **任意检验的 le:gr-weak（M4TopWeak）**：纸面 le:gr-weak 对 $\lVert x\rVert+\lVert\Pi_W\mathcal K^*x\rVert\le1$ 陈述。读回末升（technical.tex "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"）按齐次性使用它。
+  - `dRead_smul_le`：$d(cK)\le|c|\,d(K)$。
+  - `dRead_test_le`：对任意检验 $x$，$d(x_{i+1})\le(\lVert x\rVert+\lVert\Pi_W\mathcal K^*x\rVert)\,n^{-1/2}e^{C(k+1)^5}$。
+  - 证明：对 $q=\lambda+t$（$t>0$），把 `slab_gr_weak` 用于 $q^{-1}x$ 及系数 $q^{-1}x_j$，再令 $t\to0$。$x=0$ 时也成立。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
