@@ -884,6 +884,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 端点切换项 $\|\mathcal S_n-\mathcal S_s\|\sigma^{j-1}\|Z\|^2$ 用 $\kappa_e$ 与加权张量的界 $F_i$ 控制，记入 `slabEndErr`。
   - 结论：$[0,B]$ 上 $E\le(C_{src}XT_0+\eta)/(1-q)$，$\eta=(2(m+1)+1)\eta_0T_0+$`slabEndErr`；源停止后衰减。
   - 需要 $\xi>0$，以保证 $q=(1-\xi)^4<1$。
+- `weights_seq`（M4WeightsSeq）：在一条板序列上（$b_0\in[b_-,b_+]$，$b_->0$，$\varepsilon\to0$）给出 `slab_energy_iter` 中与张量无关的全部输入。
+  - 权 $\mathcal S_s,\mathcal S_n$ 来自 `strict_unit` 的严格符号与 `trig_kernels_loc` 的面核，经 `test_levels` 得到层式与顶式（余量 $\xi_l=\xi/2$，余项 `testRem`，插入在任意 $T'\ge T$）。
+  - 局部部分 $\mathcal S_l$ 与核界 `kerG` 来自 `sloc_seq`（取 $B_t=1$，$U_*\le n$）。
+  - 长返回窗由 `long_window` 给出。
+  - 端点比较由 `slab_ends` 给出（$q_{1,0}=1\pm\kappa\tau/4$，$\xi=\min(\kappa\tau/4,\xi_t/4)$；Hartree 剖面 $0<v_i\le1/\nu^2$，取 $c_0=0$）。
+  - 拐点 $T_1$ 处的范数界由连续性得到（`norm_le_at_corner`）。
+  - $\|\mathcal S_l\|\le\|\mathcal S_s\|+|\tau||S|K_A/n\le2$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
