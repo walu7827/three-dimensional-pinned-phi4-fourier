@@ -926,6 +926,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 层数为 $O(k)$，由 `expSmall_sum_range` 求和。
 
   中间引理，所有序列以定义等式作为假设传入。
+- **`expSmall_geom_floor`（M4GeomExp）**：能量迭代经过 $N=\lfloor B/(2T_0)\rfloor-2$ 个窗口后的几何因子 $\rho^N C_e$（$0\le\rho<1$，$B\ge K$）为 $e^{-ck}$-小。取 $\rho'=\max(\rho,1/2)=e^{-\delta}$，得 $\rho^N\le e^{3\delta}e^{-(\delta/2T_0)K}$。这是纸面"$(1-\xi)^{4N}$ 指数小"一句的展开。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

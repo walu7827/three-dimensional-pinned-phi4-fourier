@@ -540,3 +540,5 @@
 #print axioms SlabHeat3D.srcK1_nonneg
 #print axioms SlabHeat3D.max_zero_abs_le
 #print axioms SlabHeat3D.coarse_srcK1
+#print axioms SlabHeat3D.expSmall_geom_floor
+#print axioms SlabHeat3D.expSmall_cutError
