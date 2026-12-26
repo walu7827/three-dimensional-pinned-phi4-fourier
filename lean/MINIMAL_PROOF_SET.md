@@ -792,6 +792,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `negl_descE` 需要两条输入，对象是 `ker_decay_S` 的可积衰减 $g_0=\mathrm{kerG}$（常数 $L,c_{\rm mix},a,\sigma$ 一致）：
     - 尾部 $\int_{U_*}^{nB}g_0$ 可略：由 `kerG_tail_le`，尾部 $\le Lc_{\rm mix}a^4\sigma^2\cdot13(1+U_*)^{-1/13}$，而 $(1+U_*)^{-1/13}\le n^{-1/130000}$（`negl_delay_Ustar`）。
     - 头部 $\int_0^{U_*}g_0$ 是粗量：头部 $\le13Lc_{\rm mix}a^4\sigma^2$。
+- **下降误差的局部截断可略**（`M4LocCutNegl.lean`，已机器验证）：`negl_locCut`。
+  - `negl_descE` 在距离 $R\le n^{1/20}$ 处截断传播读数，代价为 $U_*C_le^{U_*\kappa}e^{-\mu R/2}$（假设 `hUl`）。
+  - 取 $R=n^{1/20}$、$U_*=n^{1/10000}$，记 $x=\mu n^{1/20}/4$。最终有 $\kappa U_*\le x$，所以代价 $\le nC_le^{-x}$。
+  - 又 $n^2C_le^{-x}=C_l(4/\mu)^{40}x^{40}e^{-x}\to0$，所以截断代价可略。
+  - 注意：$e^{U_*\kappa}$ 本身不是粗量，被截断距离 $n^{1/20}\gg U_*$ 抵消。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

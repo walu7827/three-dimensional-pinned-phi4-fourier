@@ -462,3 +462,4 @@
 #print axioms SlabHeat3D.kerG_nonneg
 #print axioms SlabHeat3D.negl_kerG_tail
 #print axioms SlabHeat3D.coarse_kerG_head
+#print axioms SlabHeat3D.negl_locCut
