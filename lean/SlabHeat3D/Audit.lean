@@ -616,3 +616,5 @@
 #print axioms SlabHeat3D.negl_locErr3
 #print axioms SlabHeat3D.count_le_exp
 #print axioms SlabHeat3D.k8Small_sum_range
+#print axioms SlabHeat3D.k8Small_sum_range'
+#print axioms SlabHeat3D.gr_eta_small

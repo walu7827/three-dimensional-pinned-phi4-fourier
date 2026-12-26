@@ -994,6 +994,7 @@ import SlabHeat3D.M4KerTail2
 import SlabHeat3D.M4GrDelta3
 import SlabHeat3D.M4LocShiftNegl
 import SlabHeat3D.M4K8Sum
+import SlabHeat3D.M4GrEtaSeq
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale
