@@ -26,6 +26,7 @@ local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
 variable {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
 local notation "U" => hartreeEnergyRoot n M one_pos zero_le_one hε hs
+local notation "D" => energyDriftMatrix (hartreeEnergyRoot n M one_pos zero_le_one hε hs)
 local notation "H" => MeasureTheory.Lp ℝ 2 (gibbs n M 1 1 ε)
 local notation "PS" => gibbsPolynomialSpace (n:=n) (M:=M) one_pos zero_le_one hε
 local notation "GR" => grV (n:=n) (M:=M) one_pos zero_le_one hε
@@ -58,6 +59,33 @@ def zPol (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι �
 def zPol' (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ) (χ : ℝ → ℝ)
     (C : Matrix J J ℝ) (P m mm : ℕ) (r : ℝ) : PS (2*(m+1)) :=
   ∑ i ∈ range (mm+1),gradeL hε hs m (i+1) (dTTr hε hs b0 Hh sc a τ z χ C P r i)
+
+theorem zTTr_cont (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
+    {χ : ℝ → ℝ} (hχ : Continuous χ) (C : Matrix J J ℝ) (P i : ℕ) :
+    Continuous fun r => zTTr hε hs b0 Hh sc a τ z χ C P i r :=
+  slabSum_cont one_pos hε hs b0 Hh sc a τ z hχ _ P i
+
+theorem dTTr_cont (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
+    {χ : ℝ → ℝ} (hχ : Continuous χ) (C : Matrix J J ℝ) (P : ℕ) :
+    ∀ i,Continuous fun r => dTTr hε hs b0 Hh sc a τ z χ C P r i := by
+  have hy : ∀ i,Continuous fun r => yTTr hε hs b0 Hh sc a τ z χ C P i r := fun i => by
+    have hz := zTTr_cont hε hs b0 Hh sc a τ z hχ C P i
+    have hr : Continuous fun r => recSlab (U) (U)⁻¹ ε b0 Hh sc a τ z χ (src0Tr hε hs C) i P r :=
+      rec_slab_cont _ _ _ _ _ _ _ _ _ _ hχ i P
+    unfold yTTr
+    exact (((cSum (D)ᵀ).continuous.comp hz).const_smul _ |>.sub (hz.const_smul _)).add
+      (((grP (U) Hh a τ z (2*i+4)).continuous.comp (hz.sub hr)).const_smul _)
+  intro i
+  rcases i with _|i
+  · exact (hy 0).add (hχ.smul continuous_const)
+  · exact (hy (i+1)).add (((riseL (U)⁻¹ (2*i+3)).continuous.comp (zTTr_cont hε hs b0 Hh sc a τ z hχ C P i)).const_smul _)
+
+theorem zPol'_cont (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
+    {χ : ℝ → ℝ} (hχ : Continuous χ) (C : Matrix J J ℝ) (P m mm : ℕ) :
+    Continuous (zPol' hε hs b0 Hh sc a τ z χ C P m mm) := by
+  unfold zPol'
+  exact continuous_finset_sum _ fun i _ => (gradeL hε hs m (i+1)).continuous.comp
+    (dTTr_cont hε hs b0 Hh sc a τ z hχ C P i)
 
 theorem zPol_hasDerivAt (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
     (χ : ℝ → ℝ) (C : Matrix J J ℝ) (hχ : Continuous χ) (P m mm : ℕ) (r : ℝ) :

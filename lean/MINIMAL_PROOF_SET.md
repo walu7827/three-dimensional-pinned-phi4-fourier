@@ -998,6 +998,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 这正是 `damp_levels` 的输入 `hrec`（$e=\int3\eta$）。
 - **一层的人工阻尼读数（M4DampSum）**：`damp_read_le` 给出 `level_split` 中的 $S_i=j!\,s_i\langle h_{i+1},EZ_i\rangle$ 满足 $|S_i|\le\sqrt2(1+\varepsilon r)e^{c(i+2)}\lVert x\rVert_-|s_i|\lVert\sqrt{j!}Z_i\rVert$，其中 $O_jh_{i+1}=\Pi_{i+2}x$。由 `read_grade_le` 与 `grV_le_lamI` 得到。对 $r$ 积分后，就是 `damp_levels` 所界的 $s_i\int\lVert\hat Z_i\rVert$ 乘以 $e^{c(i+2)}\lVert x\rVert_-$。
 - **按源系数归一（`weakAt_of_test_mul`，M4WeakTest2）**：`energy_seq` 的源取 $\lVert G\rVert=1$，其中 $G=\mathrm{matSlot}\,C$，而 $F=O_2C$。所以试探不按 $\lVert F\rVert$ 归一，而是对每个 $F\ne0$ 取正倍数 $\lambda F$，使其系数的范数为 $1$。`weakAt_of_test_mul`：若每个非零二次 $F$ 都有某个 $\lambda>0$ 使 $\lambda F$ 有 `WeakTestFor2` 检验，则 `WeakAt` 成立，$\delta$、$C_0$ 与 `weakAt_of_test2` 相同。此后的界 $a\lVert F\rVert$ 等由 $\lVert F\rVert^2=2\langle G,EG\rangle\ge2(1-\varepsilon r)$ 化为绝对常数。
+- **$Z_{\rm pol}'$ 的连续性（M4ZPol 增补）**：`zTTr_cont`、`dTTr_cont`、`zPol'_cont`。`WeakTestFor2` 要求 $Z'$ 连续，这里由 `slabSum_cont`、`rec_slab_cont` 与各线性映射的连续性给出。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

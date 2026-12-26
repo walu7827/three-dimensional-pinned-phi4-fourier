@@ -576,3 +576,5 @@
 #print axioms SlabHeat3D.FiniteMin.level_int
 #print axioms SlabHeat3D.damp_read_le
 #print axioms SlabHeat3D.weakAt_of_test_mul
+#print axioms SlabHeat3D.zPol'_cont
+#print axioms SlabHeat3D.dTTr_cont
