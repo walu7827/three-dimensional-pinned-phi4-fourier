@@ -131,5 +131,23 @@ theorem weakAt_of_test_norm2 (m : ℕ) (c : ℝ) {B ι a s e t : ℝ} (hB : 0 �
     refine weakTest2_smul hν hg hε hs m c hlm (htest _ (by rw [map_smul,hF]) ?_)
     rw [norm_smul,Real.norm_of_nonneg hlm.le,div_mul_cancel₀ _ hF0.ne']
 
+set_option backward.isDefEq.respectTransparency false in
+/-- **(weak) from tests for some positive multiple of each `F`.** The source of the test is
+normalized through its own coefficient (`‖G‖=1` in `energy_seq`), not through `‖F‖`. -/
+theorem weakAt_of_test_mul (m : ℕ) (c : ℝ) {B ι a s e : ℝ} (hB : 0 ≤ B) (hι : 0<ι) (hBs : 0<B*s)
+    (ha : 0 ≤ a) (hs0 : 0 ≤ s) (he : 0 ≤ e)
+    (htest : ∀ F : PS (2*(m+1)),PI2 (m+1) (Nat.le_add_left 1 m) F=F → F ≠ 0 →
+      ∃ lm : ℝ,0<lm ∧ WeakTestFor2 (n:=n) (M:=M) hν hg hε hs m c B ι a s e (lm • F)) :
+    WeakAt (n:=n) (M:=M) hν hg hε hs m c ((a+e)/(B*s+e)) ((B*s+e)/ι) := by
+  have hB0 : 0<B := by
+    rcases eq_or_lt_of_le hB with h|h
+    · rw [← h,zero_mul] at hBs; exact absurd hBs (lt_irrefl 0)
+    · exact h
+  refine weakAt_of_test2 hν hg hε hs m c hB hι hBs he fun F hF => ?_
+  rcases eq_or_ne F 0 with h0|h0
+  · rw [h0]; exact weakTest2_zero hν hg hε hs m c hB0 ha hs0 he
+  · obtain ⟨lm,hlm,h⟩ := htest F hF h0
+    exact weakTest2_smul hν hg hε hs m c hlm h
+
 end
 end SlabHeat3D
