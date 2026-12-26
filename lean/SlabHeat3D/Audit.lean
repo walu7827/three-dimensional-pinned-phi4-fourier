@@ -417,3 +417,5 @@
 #print axioms SlabHeat3D.Cm_norm
 #print axioms SlabHeat3D.level_rem_le
 #print axioms SlabHeat3D.negl_levelRemB
+#print axioms SlabHeat3D.coarse_rgCut
+#print axioms SlabHeat3D.negl_rhoB

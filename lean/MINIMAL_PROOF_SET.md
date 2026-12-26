@@ -670,6 +670,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 设 $\|Z\|\le F$、$\sqrt n\|\mathsf C_jZ\|\le G$、$\|\mathcal PZ\|\le P$、$\|C_m\|\le K_C$。则余项 $\le$ `levelRemB`（`level_rem_le`；面和由 `depthFace_contract`）。
   - 沿板序列（$F,G,P$ coarse，$n\varepsilon^2\le\ell_1$，$i+4\le A(m_*+1)$），`levelRemB` 恰为 $\varepsilon\cdot$coarse $+n^{-1}\cdot$coarse $+\rho\cdot$coarse，所以 $\rho$ 可略时它可略（`negl_levelRemB`）。
   - 因子 $C^j$ 只乘这些 $n$-小项，符合"$C^j$ 只乘 $n$-小项"的要求。
+- **插入误差 $\rho$ 沿板序列可略**（`M4RhoNegl.lean`，已机器验证）：`rhoB`、`rgCut`、`rgCut_spec`、`coarse_log`、`coarse_rgCut`、`negl_rhoB`。
+  - $\rho=j\sum|a|\,(j((\varepsilon_{\rm root}+Qe^{2H\kappa}e^{-\tau_0R})(2H)\|Z\|+2(2R+2)m_L))+j(B_d+T^{-2})H\|\mathsf J_jZ\|$（来自 `gr_shift_leg`）。
+  - 沿序列取截断 $R=\lceil(2H\kappa+\log n)/\tau_0\rceil$，使 $e^{2H\kappa}e^{-\tau_0R}\le1/n$（`rgCut_spec`）；$H$ coarse 时 $R$ coarse（`coarse_rgCut`，其中 $\log n$ coarse，`coarse_log`）。
+  - $\varepsilon_{\rm root}=O(\varepsilon)$；层界 $m_L$ 与 $\|\mathsf J_jZ\|$ 可略（`negl_layerB`、`negl_cper`）；$j,\sum|a|,H,\|Z\|$ coarse。于是 $\rho$ 可略（`negl_rhoB`）。
+  - 适用范围：既适用于 `level_slab` 的固定截断 $T$，也适用于检验的 $T_*$（此时 $H,\sum|a|\le T_*^{C_0}$ coarse，由 `coarse_Tstar` 与 `gr_fourier`）。注意 $e^{2H\kappa}$ 本身不 coarse，但由 $R$ 的选取抵消。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
