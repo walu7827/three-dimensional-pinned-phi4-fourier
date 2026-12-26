@@ -833,6 +833,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - $C_{\rm src}=4\|G\||b_0|w_SK\cdot13$，其中 $K=$`srcK` $\propto\|G\|$；
     - $\eta_3=2(\mathrm{srcRemB}+4\|W-S_{\rm loc}\|\sigma^3F_0\,\mathrm{facW}_0C_\chi\|S_0\|)$。余项由 `src_rem_le` 换成与 $r$ 无关的 `srcRemB`，后一项是换权代价。
   - `negl_srcEta`：$\|W-S_{\rm loc}\|\le K_\delta/n$ 且各尺寸为 coarse 时，$\eta_3$ 沿序列可略（`negl_srcRemB`）。
+- `WeakTestFor`、`weakTest_smul`、`weakAt_of_test_norm`（M4WeakScale）：可以先把 (weak) 的检验中的 $F$ 归一化。
+  - 原因：`weakAt_of_test` 对检验 $Z_{\rm pol}$ 的各项条件关于 $F$ 一次齐次。$Z_{\rm pol}$ 与源 $\chi D_F$ 都对 $F$ 线性，每个界都恰带一个因子 $\|F\|$。
+  - 结论：只需对 $\|F\|=t$（$t>0$ 固定）构造检验（`weakAt_of_test_norm`）。
+    - $F\ne0$：取 $(t/\|F\|)F$ 的检验，再除以 $t/\|F\|$（`weakTest_smul`）；
+    - $F=0$：取 $Z_{\rm pol}=0$，$\chi$ 取常数（`weakTest_zero`）。
+  - 用途：接上 M4DescTestNegl 条目末尾记录的尺度问题。实例化时取 $t$ 使源 $n\varepsilon\chi\mathsf R_2O_2^{-1}F$ 的尺寸为 coarse，所以 Negl 误差是相对于检验尺度的小量。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

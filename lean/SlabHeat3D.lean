@@ -951,6 +951,7 @@ import SlabHeat3D.M4LongWindow
 import SlabHeat3D.M4SlabSizes
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
+import SlabHeat3D.M4WeakScale
 import SlabHeat3D.M4SrcNegl
 import SlabHeat3D.M4RetPlain
 import SlabHeat3D.M4IntervalIter
