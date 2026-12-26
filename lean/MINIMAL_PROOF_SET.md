@@ -1022,6 +1022,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 余下误差（`locErr`、`shiftErr`、`srcSmall`、下降、末次插入）统一由常数 $\eta_0$ 控制，末次插入的界是 $2\eta_0$。
   - 结论是 gr-sum 的两条：能量界，以及逐层的 $s_iV_i+(1-\delta)L_i\le(1+\delta)L_{i-1}+\int3\eta_0$，其中 $\delta=D_s(1+T)^{-1/6}+6K_t/c_{l0}$。
   - 下一步：沿序列取 $T=T_*$，并证明 $\eta_0$ 属于 `K8Small`。
+- **末次插入低于每个 $e^{-Ck^8}$（M4LastInsK8）**：
+  - `k8Small_polyExp_Pstar`：只要 $f$ 的次数 $\le8$，$f\,2^{-P_*}$ 就属于 `K8Small`，因为 $P_*\ge k^8\log(2+k)^2$ 且 $\log(2+k)\to\infty$。
+  - `k8Small_lastInsB`：在 `expSmall_lastInsB` 的同样假设下，`lastInsB` 属于 `K8Small`。其第二部分是 Negl 乘 coarse，由 `Negl.k8Small` 给出。
+  - 这对应纸面 "absorbs the later factor $\exp(Ck^8+O(d_*))$ because $P_*/k^8\to\infty$"。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
