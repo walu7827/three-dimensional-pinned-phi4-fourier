@@ -1024,6 +1024,7 @@ import SlabHeat3D.M4LocRdNegl
 import SlabHeat3D.M4WeakSeq2
 import SlabHeat3D.M4DiagSeq
 import SlabHeat3D.M4GramSeq
+import SlabHeat3D.M4GradeRest
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale
