@@ -947,6 +947,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   2. 读数：`trial_slab` 把 $\langle x,\sum_i(\mathcal KO_{j_i}Z_i+O_{j_i}Z_i')+\chi D_F\rangle$ 化为各层余项、末插入与二次 descent。误差积分 $e\lVert F\rVert\lVert x\rVert_-$ 由能量估计中已控制的误差给出（纸面"All other terms are the errors bounded above"）。
   3. $\iota=|\int_0^{B_*}\chi|\ge cB_*$；$C_0=B_*s/\iota$ 与 $k$ 无关；$\delta=(a+e)/(B_*s)$ 为 $e^{-ck}$，即 `cutError bδ`。
   4. 用 `weakTest_smul` 归一 $\lVert F\rVert=1$；再用 `weakAt_of_test_norm` 得 `WeakAt (mStar n)`，从而得到 `WeakEstimate ℓ`。注意 `WeakAt` 用 $m=m_*$，试探只用到 $m_{\rm test}+4\le m_*$ 级（`mTest_le`）。
+- **`slotObs_norm_sq_le`（M4ObsNorm）**：读回第 1 步所用的范数比较。由对角分级估计的 Gram 恒等式 $\lVert O_jZ\rVert^2=j!\langle Z,EZ\rangle$ 与 `near`（$|EZ-Z|\le\varepsilon r|Z|$）得 $\lVert O_jZ\rVert^2\le j!(1+\varepsilon r)|Z|^2$。只多一个因子 $1+\varepsilon r$，不是 $C^j$。于是正加权范数 $\lVert Z_{\rm pol}\rVert_+$ 可以由张量能量读出（纸面 (289)）。辅助引理：`sum_mul_re_le`（Cauchy–Schwarz）、`cLength_cSlots_sq`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

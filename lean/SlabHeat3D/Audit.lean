@@ -543,3 +543,6 @@
 #print axioms SlabHeat3D.expSmall_geom_floor
 #print axioms SlabHeat3D.expSmall_cutError
 #print axioms SlabHeat3D.energy_seq
+#print axioms SlabHeat3D.slotObs_norm_sq_le
+#print axioms SlabHeat3D.sum_mul_re_le
+#print axioms SlabHeat3D.cLength_cSlots_sq
