@@ -996,3 +996,4 @@ $\mathcal K^*=\Theta\mathcal K\Theta$ 通过两条已验证的配对恒等式使
 
 与原有[单槽界](FINITE_SLAB_RECORD.md) $\lVert p\rVert/\sqrt s+\tfrac23\sqrt s\lVert z\rVert$ 相比，论文的双槽界对 $z$ 是二次的；两者都保留。
 - **desc_test_pt / slab_sizes 改为只要求 `i≤m` 的插入界**：`desc_test_pt` 与 `slab_sizes` 的假设 `hP` 由“所有层”改为 `∀ i≤m`（与 gr_P_cost 的层依赖相容）；`twoA_congr`：`twoA` 在 `(i,l)` 只读 `X` 的层 `≤i`，故对 `i>m` 的层用紧性给出的任意界代入 `rec_twoRd_face`。
+- **weights_seq 补充局部化输出**：另给出常数 `μs,κR,κS,KW,cd`，使对 `t∈[0,T_0]`：`U^{-1}`、`U^T` 与 `S_l(t)` 的 CLoc、`‖S_s-S_l‖\le KW/n`、`‖S_l‖\le2`，以及对任意 `B_t\ge0` 在 `[0,B_tn]` 上的核界 `kerG Lk (mixedCost44 ν e^{cd(1+B_t)}) (1/ν) 2`（来自 `sloc_seq`）。这些是 descent（`desc_test_pt`）与源功（`src_eta`）的输入。

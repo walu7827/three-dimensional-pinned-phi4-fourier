@@ -60,6 +60,7 @@ theorem weights_seq {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
       0 ≤ K ∧ 0<δ ∧ 0 ≤ Cf ∧ 0 ≤ D0 ∧ 0 ≤ κe ∧ 0 ≤ KX ∧ 0 ≤ KC ∧ 0 ≤ sa ∧ 0 ≤ Hh ∧ 0 ≤ Bd ∧ 0 ≤ κg ∧
       0<τg ∧ 0 ≤ Qg ∧ 0 ≤ Bd1 ∧ 0 ≤ κ1 ∧ 0<τ1 ∧ 0 ≤ Q1 ∧ 0 ≤ κ2 ∧ 0<τ2 ∧ 0 ≤ Q2 ∧ 0 ≤ Kend ∧ 0 ≤ Lk ∧
       0 ≤ mc ∧ 2 ≤ cA ∧
+    ∃ μs κR κS KW cd : ℝ,0<μs ∧ 0 ≤ κR ∧ 0 ≤ κS ∧ 0 ≤ KW ∧ 0 ≤ cd ∧
     ∃ T : ℝ,0 ≤ T ∧ ∀ᶠ k in atTop,
     ∃ Sn Ss Sn' Ss' Sl : ℝ → Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ,Continuous Sn ∧ Continuous Ss ∧
       (∀ t ∈ Icc 0 T0,t ≠ T1 → (Sn t).PosSemidef ∧ (Ss t).PosSemidef ∧
@@ -70,6 +71,11 @@ theorem weights_seq {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
         ‖(Matrix.of fun x y => newKer (hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k))⁻¹ (Sl t*flowMat (energyDriftMatrix (hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k)))ᵀ s) x y : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)*(flowMat (energyDriftMatrix (hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k)))ᵀ s)ᵀ‖ ≤
           kerG Lk mc (1/ν) 2 s ∧ kerG Lk mc (1/ν) 2 s ≤ cA) ∧
       12*b0S k*(∫ s in T..Ustar (nS k),kerG Lk mc (1/ν) 2 s) ≤ ξl/4 ∧
+      (∀ t ∈ Icc 0 T0,CLoc (fromBlocks (hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k))⁻¹ 0 0 0) μs κR ∧ CLoc (fromBlocks (hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k))ᵀ 0 0 1) μs κR ∧
+        CLoc (Sl t) μs κS ∧ ‖Ss t-Sl t‖ ≤ KW/(nS k:ℝ) ∧ ‖Sl t‖ ≤ 2 ∧
+        ∀ Bt : ℝ,0 ≤ Bt → ∀ s ∈ Icc 0 (Bt*nS k),
+          ‖(Matrix.of fun x y => newKer (hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k))⁻¹ (Sl t*flowMat (energyDriftMatrix (hartreeEnergyRoot (nS k) (MS k) p zero_le_one (hε0 k) (hs k)))ᵀ s) x y : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ)‖ ≤
+            kerG Lk (mixedCost44 ν (Real.exp (cd*(1+Bt)))) (1/ν) 2 s) ∧
       (∀ T',T ≤ T' → ∀ {ι'' : Type} [Fintype ι''] (H' : ℝ) (a' τ' : ι'' → ℝ) (z' : ι'' → ℤ × ℤ),
         (∀ (s : Bool) (w : SlabWave),‖dT ν T' w s-∑ i,(a' i:ℂ)*Complex.exp (Complex.I*(τ' i*(waveSign s*om ν w)))*
           (fourier (z' i).1 w.2.1*fourier (z' i).2 w.2.2)‖ ≤ T'^(-2:ℝ)) →
@@ -134,7 +140,7 @@ theorem weights_seq {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
   refine ⟨T0,T1,ξ,ξt/2,1+κ*τ/4,1-κ*τ/4,hT1m.1,hT1m.2,hξ0,by linarith,by linarith,half_pos hξt,by linarith,
     by linarith,by linarith,τ,K,δ,Cf,D0,κe,KX,KC,sa,Hh,Bd,κg,τg,Qg,Bd1,κ1,τ1,Q1,κ2,τ2,Q2,Kend,Lk,mc,cA,
     hK,hδ,hCf,hD0,hκe,hKX,hKC,hsa,hHh,hBd,hκg,hτg,hQg,hBd1,hκ1',hτ1',hQ1,hκ2,hτ2,hQ2,hKend,hLk,hmc,le_max_left _ _,
-    T,hT0',?_⟩
+    μs,κR,κS,|τ| *(S.card*KA),cd,hμs,hκR,hκS,by positivity,hcd,T,hT0',?_⟩
   have ev1 : ∀ᶠ k in atTop,N ≤ nS k := hn.eventually (eventually_ge_atTop N)
   have hmin : 0 < min (min e0 e1) (min E (η₀*ν^2/3)) :=
     lt_min (lt_min he0p he1) (lt_min hE (div_pos (mul_pos hη₀ (pow_pos p 2)) (by norm_num)))
@@ -187,7 +193,7 @@ theorem weights_seq {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
     have : ‖SlF t‖ ≤ ‖SsF t‖+‖SsF t-SlF t‖ := by
       have := norm_sub_norm_le (SlF t) (SsF t); rw [norm_sub_rev] at this; linarith
     linarith
-  refine ⟨SnF,SsF,SnF',SsF',SlF,hSnc,hSsc,fun t ht hne => ?_,fun t ht hne => ?_,fun t ht s hs' => ?_,?_,?_,?_⟩
+  refine ⟨SnF,SsF,SnF',SsF',SlF,hSnc,hSsc,fun t ht hne => ?_,fun t ht hne => ?_,fun t ht s hs' => ?_,?_,?_,?_,?_⟩
   · obtain ⟨-,hP1,hP2,-⟩ := hW1 t ht hne
     obtain ⟨hP3,h74,h74',hdk⟩ := hW2 t ht hne
     exact ⟨hP3,hP1,hP2,h74'.trans (by norm_num),h74.trans (by norm_num),hSl2 t ht,hdk⟩
@@ -198,6 +204,9 @@ theorem weights_seq {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
       ⟨hT0'.trans hs'.1,hs'.2.trans (by rw [one_mul]; exact Ustar_le_self hn1)⟩).2,?_⟩
     exact (kerG_le hLk hmc s).trans (le_max_right _ _)
   · exact hlw (Ustar (nS k)) hUk (b0S k) (hbm.le.trans (hb0S k).1) (hb0S k).2
+  · intro t ht
+    obtain ⟨h1,h2,h3,h4,h5⟩ := hsl1 t ht
+    exact ⟨h1,h2,h3,h4,hSl2 t ht,fun Bt hBt s hs' => (h5 (σ:=2) (by norm_num) (hSl2 t ht) hBt s hs').1⟩
   · intro T' hT' ι'' _ H' a' τ' z' hd hρ1 hρ2 hH' hτ'
     exact ⟨fun t ht hne => ((hlast t ht hne).2.2.2 T' hT' H' a' τ' z' hd hρ1 hρ2 hH' hτ').1,
       fun t ht hne => ((hlast t ht hne).2.2.2 T' hT' H' a' τ' z' hd hρ1 hρ2 hH' hτ').2⟩
