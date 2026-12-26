@@ -766,6 +766,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 插入几何和 $\le e^{P_*(3+C_0ku_*)}\le e^{C(1+k^{11}u_*^3)}$，是粗量（`coarse_insGeom`）。纸面的 $P_*\log T_*^{C_0}=C_0k^9u_*^3$ 低于粗尺度 $k^{11}u_*^3$。注意若粗估 $u_*\le1+k$，会得到 $(1+k)^{12}$，超出 `coarse_cut11` 的范围，所以必须保留 $u_*$ 的因子。
   - 时间界：$r\le B$ 时余项 $\le$ `srcRemB`（`src_rem_le`）。$(1+nB)^{12/13}/n\le n^{-1/13}(1+B)$（`negl_nB`），所以余项可略（`negl_srcRemB`）。
   - 用途：`interval_energy` 的输入 `hη3` 由此得到，取 $C_{\rm src}=2X$；权切换项由 `negl_insSumS` 类的 $\|W-S_l\|$ 估计给出。
+- **无权返回生成元的范数关于次数线性**（`M4RetPlain.lean`，已机器验证）：`prodOp_update_one_K`、`retG_one_le`、`retG_one_int`。
+  - 来源：growing.tex le:gr-sum。粗界 $Y'\le C(1+(m+1)Y)$ 用的是无权返回生成元 $G=\int_0^{T'}6\sum_h(K\Phi^T)_h$ 的下降恒等式。
+  - $G$ 的范数 $\le6j\int\|K\Phi^T\|$，关于次数 $j$ 线性，没有权的幂。若 $\|K(s)\Phi(s)^T\|\le g(s)$，即得 `retG_one_int`。这就是 `slab_coarse_Y` 的输入 $\gamma\le C_\gamma j$。
+  - 带权版本的 $\gamma$ 是 $j\sigma^{j}$ 级，会使 $e^{b'B_*}$ 超出 PolyExp 量级。所以 `slab_coarse_Y` 必须取无权的 $G$，此时 $E$ 是 $S=1$ 的下降误差（`desc_slab_S` 取 $S=1$）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

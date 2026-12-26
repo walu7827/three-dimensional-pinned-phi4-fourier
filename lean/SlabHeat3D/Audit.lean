@@ -452,3 +452,6 @@
 #print axioms SlabHeat3D.negl_nB
 #print axioms SlabHeat3D.src_rem_le
 #print axioms SlabHeat3D.negl_srcRemB
+#print axioms SlabHeat3D.prodOp_update_one_K
+#print axioms SlabHeat3D.retG_one_le
+#print axioms SlabHeat3D.retG_one_int
