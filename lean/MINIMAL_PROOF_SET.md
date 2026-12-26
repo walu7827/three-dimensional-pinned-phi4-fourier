@@ -740,6 +740,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **固定大截断下的切换余量**（`M4LevelTest.lean` 续，已机器验证）：`switch_margin`。
   - 取 `dT_tail` 的 $D$。最终（对大 $T$），对每个 $T'\ge T$ 有 $\|d^{T'}-d^T\|\le2D(1+T)^{-1/6}$，且 `level_test` 的条件 $2b_0\sqrt{7/4}(T'^{-2}+T^{-2}+\delta_T)\sqrt4\le\xi/2$ 成立。
   - 这是常数次序中"$T$ 取为固定的大常数"的一个条件。该条件与 $T'=T_*$ 无关，所以对所有 $k$ 一致。
+- **检验插入数据的粗尺寸**（`M4TstarData.lean`，已机器验证）：`Tst`、`Tst_ge`、`coarse_Tst_rpow`、`tstar_data`。
+  - 来源：growing.tex eq:gr-P，取 $T=T_*=e^{ku_*}$。
+  - 已知：$T\ge2$ 时，`gr_fourier_sizes` 给出以 $T^{-2}$ 精度逼近 $d^T$ 的数据 $(a,\tau,z)$，且 $\sum|a_i|\le T^{C_0}$、$|\tau_i|\le T^{C_0}$。
+  - 沿序列：最终 $T_*\ge2$，且 $T_*^{C_0}=e^{C_0ku_*}$ 是粗量（`coarse_Tstar`）。
+  - 用途：检验插入的读数误差 $\rho'$（`gr_shift_leg`）中的 $s_a$ 和 $H=T_*^{C_0}$ 因此是粗量，满足 `negl_rhoB` 的条件。
+  - 还需另行提供的输入：$\|\mathrm{cSum}\,\mathrm{perGen}\,Z\|$ 和层读数 $m$ 的可略界。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
