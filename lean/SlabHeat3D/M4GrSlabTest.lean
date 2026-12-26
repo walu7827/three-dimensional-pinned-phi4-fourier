@@ -28,10 +28,10 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
     ∃ K c Q κ τ₀ Q' Ds cl0 Ac : ℝ,0 ≤ Ds ∧ 0<cl0 ∧ 0 ≤ Ac ∧ ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (hε : 0≤ε) (hs : 3*ε<ν^4),0<n →
     ∀ (dd : (SlabCoord (Site n M))) (b0 H : ℝ) (sc : ℕ → ℝ) {ι : Type} [Fintype ι] (a τ : ι → ℝ) (z : ι → ℤ × ℤ)
     {χ χ' : ℝ → ℝ} (hχd : ∀ r,HasDerivAt χ (χ' r) r) (hχ' : Continuous χ') (hχ0 : χ 0=0)
-    (G : Ten (SlabCoord (Site n M)) 2) (hG : SlotSymmetric G.ofLp) (P m : ℕ)
-    {C C1 N1 Tst1 B p pq q Xχ Xχ' Lχ Tst Rd Cl κl μl μs κR Kr0 T Kt F η0 Bd δl : ℝ} {N R : ℕ}
+    (G : Ten (SlabCoord (Site n M)) 2) (hG : SlotSymmetric G.ofLp) (P m : ℕ) (pq q : ℕ → ℝ)
+    {C C1 N1 Tst1 B p Xχ Xχ' Lχ Tst Rd Cl κl μl μs κR Kr0 T Kt F η0 Bd δl : ℝ} {N R : ℕ}
     (hb0 : b0=n*ε^2) (hH : 0 ≤ H) (hτH : ∀ i,|τ i| ≤ H) (hsc : ∀ i,0 ≤ sc i) (hc1 : 0<C1) (hN1 : 0 ≤ N1)
-    (hc : 0<C) (hB : 0 ≤ B) (hp : 0 ≤ p) (hpq : 0 ≤ pq) (hq : 0 ≤ q)
+    (hc : 0<C) (hB : 0 ≤ B) (hp : 0 ≤ p) (hpq : ∀ i,0 ≤ pq i) (hq : ∀ i,0 ≤ q i)
     (hP : ∀ i ≤ m,∀ v,‖grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z (2*i+4) v‖ ≤ p*‖v‖)
     (hX : ∀ u ∈ Icc 0 B,|χ u| ≤ Xχ) (hX' : ∀ u ∈ Icc 0 B,|χ' u| ≤ Xχ') (hL : 0 ≤ Lχ)
     (hLip : ∀ r ∈ Icc 0 B,∀ u ∈ Icc 0 r,|χ u-χ r| ≤ Lχ*(r-u))
@@ -44,8 +44,8 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
     (hμs : 0<μs) (hκR : 0 ≤ κR)
     (hΨ : CLoc (fromBlocks (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 0 0 0) μs κR) (hΦ : CLoc (fromBlocks (hartreeEnergyRoot n M hν zero_le_one hε hs)ᵀ 0 0 1) μs κR)
     (hKr0 : 0 ≤ Kr0) (hKr : ∀ i' ≤ m,riseK n ν ε C B i' ≤ Kr0)
-    (hPq : ∀ r ∈ Icc 0 B,∀ i' ≤ m,∀ l ≤ P,‖grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z (2*i'+4) (recSlab (hartreeEnergyRoot n M hν zero_le_one hε hs) (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i' l r)‖ ≤
-        pq*‖recSlab (hartreeEnergyRoot n M hν zero_le_one hε hs) (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i' l r‖+q)
+    (hPq : ∀ i ≤ m,∀ r ∈ Icc 0 B,∀ i' ≤ i,∀ l ≤ P,‖grP (hartreeEnergyRoot n M hν zero_le_one hε hs) H a τ z (2*i'+4) (recSlab (hartreeEnergyRoot n M hν zero_le_one hε hs) (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i' l r)‖ ≤
+        pq i*‖recSlab (hartreeEnergyRoot n M hν zero_le_one hε hs) (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ ε b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) i' l r‖+q i)
     (hT : 0 ≤ T) (hTU : T ≤ Ustar n) (hKt : (∫ t in T..Ustar n,‖kernel197 (hartreeEnergyRoot n M hν zero_le_one hε hs) t true‖) ≤ Kt)
     (hδ1 : (Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0)<1)
     (hw : ∀ i ≤ m,1/2 ≤ ((1-(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0))/(1+(Ds*(1+T)^(-(1:ℝ)/6)+6*Kt/cl0+T^(-2:ℝ)/cl0)))^i)
@@ -68,7 +68,7 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
         (∑ i' ∈ range i,∑ l ∈ range (P+1),descTestB ν n i' l ε b0 B C p Xχ Xχ' ‖((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G)‖
           ‖G‖ (∑ ν',|a ν'|) 1 (κR*1*κR) μs Rd Cl κl μl (2*((κR*1*κR)*(2*(1+1/μs))^3)) (mixedCost44 ν C) (1/ν)
           ‖(hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹‖ 0 Kr0 sc)
-        pq q B i P ≤ 2*η0),
+        (pq i) (q i) B i P ≤ 2*η0),
     (∀ r ∈ Icc 0 B,∑ i ∈ range (m+1),(‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i r‖^2+2*sc i*∫ u in (0)..r,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u‖^2) ≤
       4*((2*‖G‖*(abs b0*srcK ν C G*13))*(∫ u in (0)..r,χ u^2)+(m+1)*∫ u in (0)..r,3*η0)) ∧
     ∀ i,1 ≤ i → i ≤ m → sc i*(∫ u in (0)..B,‖scSum hν hε hs b0 H sc a τ z χ ((((n:ℝ)*ε) • riseL (hartreeEnergyRoot n M hν zero_le_one hε hs)⁻¹ 1) G) P i u‖^2)+
@@ -78,7 +78,7 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
   obtain ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,hDs,hcl0,hco⟩ := gr_sum_slab_coarse3 hν
   obtain ⟨Ac,hAc,hcper⟩ := cper_le hν
   refine ⟨K,c,Q,κ,τ₀,Q',Ds,cl0,Ac,hDs,hcl0,hAc,?_⟩
-  intro n M _ ε hε hs hn dd b0 H sc ι _ a τ z χ χ' hχd hχ' hχ0 G hG P m C C1 N1 Tst1 B p pq q Xχ Xχ' Lχ Tst Rd Cl κl μl μs
+  intro n M _ ε hε hs hn dd b0 H sc ι _ a τ z χ χ' hχd hχ' hχ0 G hG P m pq q C C1 N1 Tst1 B p Xχ Xχ' Lχ Tst Rd Cl κl μl μs
     κR Kr0 T Kt F η0 Bd δl N R hb0 hH hτH hsc hc1 hN1 hc hB hp hpq hq hP hX hX' hL hLip hTst decay hTst1 decay1 hUB hU1 hRd
     hCl hμl hκl hloc hμs hκR hΨ hΦ hKr0 hKr hPq hT hTU hKt hδ1 hw hN hM hδl happ hr1 hr2 hBd hF hηr hηi hηs hlast
   set U := (hartreeEnergyRoot n M hν zero_le_one hε hs) with hUd
@@ -158,10 +158,10 @@ theorem gr_slab_test {ν : ℝ} (hν : 0<ν) :
     have hTi : ((i:ℝ)+2*P+3)*(n*B+2*H) ≤ Tst := by
       have : (i:ℝ) ≤ m := by exact_mod_cast hi
       nlinarith
-    have h := last_ins_slab hν hε hs hn dd b0 H sc a τ z hχd hχ' hχ0 G hG i P (pg:=p) (p:=pq) (σ:=1)
-      hb0 hH hτH hsc hc1 hN1 hc hB hp hpq hq (fun i' hi' => hP i' (hi'.trans hi)) hX hX' hL hLip hTi decay hTst1
+    have h := last_ins_slab hν hε hs hn dd b0 H sc a τ z hχd hχ' hχ0 G hG i P (pg:=p) (p:=pq i) (q:=q i) (σ:=1)
+      hb0 hH hτH hsc hc1 hN1 hc hB hp (hpq i) (hq i) (fun i' hi' => hP i' (hi'.trans hi)) hX hX' hL hLip hTi decay hTst1
       decay1 hUB hU1 hRd hCl hμl hκl hloc hμs hκR hΨ hΦ hKr0 (fun i' hi' => hKr i' (hi'.trans hi)) zero_le_one
-      (fun r hr i' hi' l hl => hPq r hr i' (hi'.trans hi) l hl) r hr 1 mat_norm_one_le
+      (fun r hr i' hi' l hl => hPq i hi r hr i' hi' l hl) r hr 1 mat_norm_one_le
     have h2 := h.trans (hlast i hi)
     rw [prodOp_smul_one,facC_pow] at h2
     unfold slabPc at h2
