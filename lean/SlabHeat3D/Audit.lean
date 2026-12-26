@@ -488,3 +488,5 @@
 #print axioms SlabHeat3D.rec00_rise
 #print axioms SlabHeat3D.rec_slab_F0
 #print axioms SlabHeat3D.rec_slab_Cd0
+#print axioms SlabHeat3D.negl_descTest
+#print axioms SlabHeat3D.negl_Ustar_sqrt

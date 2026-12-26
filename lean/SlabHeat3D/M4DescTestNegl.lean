@@ -181,6 +181,65 @@ theorem recF_le {n : ℕ} (hn : 1 ≤ n) {ν ε b0 p Xχ S0n XS X'S Ksc Rc : ℝ
   · rw [hsum] at z0 ⊢
     linarith [h1.2,h2.2,e1.2,e2.2]
 
+/-- **The generator bound `recF` by the uniform sizes**, keeping the level-zero source over `√n`. -/
+theorem recF_le' {n : ℕ} (hn : 1 ≤ n) {ν ε b0 p Xχ S0n XS X'S Ksc Rc : ℝ} {Bc Bc' : ℕ → ℕ → ℝ} {sc : ℕ → ℝ}
+    (i l : ℕ) (hε : 0 ≤ ε) (hb0 : 0 ≤ b0) (hp : 0 ≤ p) (hXc : 0 ≤ Xχ*S0n) (hRc : 0 ≤ Rc)
+    (h1 : 0 ≤ Bc i l ∧ Bc i l ≤ XS) (h2 : 0 ≤ Bc' i l ∧ Bc' i l ≤ X'S) (h3 : |sc i| ≤ Ksc)
+    (h4 : 0 < i → 0 ≤ Bc (i-1) l ∧ Bc (i-1) l ≤ XS) (h5 : 0 < l → 0 ≤ Bc i (l-1) ∧ Bc i (l-1) ≤ XS)
+    (h6 : 0 < i → raiseCost ν (2*(i-1)+3) ≤ Rc) :
+    0 ≤ recF n ν ε Bc Bc' sc b0 p Xχ S0n i l ∧
+    recF n ν ε Bc Bc' sc b0 p Xχ S0n i l ≤
+      XS+(X'S+Ksc*XS+Xχ*S0n/Real.sqrt n+Real.sqrt ((n:ℝ)*ε^2)*Rc*XS+b0*p*XS) := by
+  have hn1 : (1:ℝ) ≤ Real.sqrt n := Real.one_le_sqrt.2 (by exact_mod_cast hn)
+  have hs0 : (0:ℝ) < Real.sqrt n := by linarith
+  have dl : ∀ x : ℝ,0 ≤ x → x/Real.sqrt n ≤ x := fun x hx => div_le_self hx hn1
+  have XS0 : 0 ≤ XS := h1.1.trans h1.2
+  have hK : 0 ≤ Ksc := (abs_nonneg _).trans h3
+  have hrc : ∀ d,0 ≤ raiseCost ν d := fun d => Real.sqrt_nonneg _
+  set I1 := (if i=0 then (if l=0 then Xχ*S0n else 0) else
+    abs ((n:ℝ)*ε)*(raiseCost ν (2*(i-1)+3)*Bc (i-1) l)) with hI1
+  set I2 := (if l=0 then 0 else b0*(p*Bc i (l-1))) with hI2
+  have e1 : 0 ≤ I1 ∧ I1/Real.sqrt n ≤ Xχ*S0n/Real.sqrt n+Real.sqrt ((n:ℝ)*ε^2)*Rc*XS := by
+    have q0 : 0 ≤ Real.sqrt ((n:ℝ)*ε^2)*Rc*XS := by positivity
+    have hd : 0 ≤ Xχ*S0n/Real.sqrt n := div_nonneg hXc (Real.sqrt_nonneg _)
+    simp only [I1]
+    split_ifs with hi hl
+    · exact ⟨hXc,by linarith⟩
+    · exact ⟨le_rfl,by rw [zero_div]; linarith⟩
+    · have h4' := h4 (Nat.pos_of_ne_zero hi)
+      have h6' := h6 (Nat.pos_of_ne_zero hi)
+      refine ⟨by have := hrc (2*(i-1)+3); have := h4'.1; positivity,?_⟩
+      rw [mul_div_right_comm,neps_div_sqrt n hε]
+      have : raiseCost ν (2*(i-1)+3)*Bc (i-1) l ≤ Rc*XS :=
+        mul_le_mul h6' h4'.2 h4'.1 hRc
+      have := Real.sqrt_nonneg ((n:ℝ)*ε^2)
+      nlinarith
+  have e2 : 0 ≤ I2 ∧ I2/Real.sqrt n ≤ b0*p*XS := by
+    simp only [I2]
+    split_ifs with hl
+    · exact ⟨le_rfl,by rw [zero_div]; positivity⟩
+    · have h5' := h5 (Nat.pos_of_ne_zero hl)
+      have q : b0*(p*Bc i (l-1)) ≤ b0*p*XS := by
+        rw [← mul_assoc]; exact mul_le_mul_of_nonneg_left h5'.2 (by positivity)
+      have q0 : 0 ≤ b0*(p*Bc i (l-1)) := by have := h5'.1; positivity
+      exact ⟨q0,(dl _ q0).trans q⟩
+  have e3 : |sc i| *Bc i l ≤ Ksc*XS := mul_le_mul h3 h1.2 h1.1 hK
+  have e30 : 0 ≤ |sc i| *Bc i l := mul_nonneg (abs_nonneg _) h1.1
+  unfold recF
+  rw [← hI1,← hI2]
+  have hsum : (Bc' i l+|sc i| *Bc i l+I1+I2)/Real.sqrt n =
+      Bc' i l/Real.sqrt n+(|sc i| *Bc i l)/Real.sqrt n+I1/Real.sqrt n+I2/Real.sqrt n := by
+    simp only [add_div]
+  have a1 := dl _ h2.1
+  have a2 := dl _ e30
+  have z0 : 0 ≤ (Bc' i l+|sc i| *Bc i l+I1+I2)/Real.sqrt n := by
+    have := h2.1; have := e1.1; have := e2.1; positivity
+  constructor
+  · linarith [h1.1]
+  · rw [hsum] at z0 ⊢
+    linarith [h1.2,h2.2,e1.2,e2.2]
+
+
 set_option maxHeartbeats 8000000 in
 /-- **The descent error of the test recursion is negligible, uniformly in the level and the
 insertion count.** -/
@@ -197,8 +256,9 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
     (hUB : ∀ j,Ustar (nS j) ≤ nS j*BS j)
     (hCp : ∀ j,0<CS j) (hC : Coarse nS CS) (hp0 : ∀ j,0 ≤ pS j) (hp : Coarse nS pS)
     (hXχ0 : ∀ j,0 ≤ XχS j) (hXχ'0 : ∀ j,0 ≤ Xχ'S j) (hS00 : ∀ j,0 ≤ S0S j) (hG0 : ∀ j,0 ≤ GS j)
-    (hXs : Coarse nS (fun j => BS j*(XχS j*S0S j))) (hXs' : Coarse nS (fun j => BS j*(Xχ'S j*S0S j)))
-    (hXc : Coarse nS (fun j => XχS j*S0S j)) (hGc : Coarse nS (fun j => XχS j*GS j))
+    (hXs : Coarse nS (fun j => x00 (nS j) ν (εS j) (CS j) (BS j) (XχS j) (GS j)))
+    (hXs' : Coarse nS (fun j => x00 (nS j) ν (εS j) (CS j) (BS j) (Xχ'S j) (GS j)))
+    (hXc : Coarse nS (fun j => XχS j*S0S j/Real.sqrt (nS j))) (hGc : Coarse nS (fun j => XχS j*GS j))
     (hSa0 : ∀ j,0 ≤ SaS j) (hSa : ∀ᶠ j in atTop,SaS j ≤ Real.exp (C3*((cutDegree (nS j):ℝ)*cutU (nS j))))
     (hmc0 : ∀ j,0 ≤ mcS j) (hmc : Coarse nS mcS) (hai : ∀ j,0 ≤ aiS j ∧ aiS j ≤ a0)
     (hKδ : Coarse nS KδS) (hδ0 : ∀ j,0 ≤ δS j) (hδ : ∀ j,δS j ≤ KδS j/nS j)
@@ -241,13 +301,15 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
   have hEE0 : ∀ j,0 ≤ EE j := fun j => (Real.exp_pos _).le
   have hq0 : ∀ j,0 ≤ b0S j*pS j*BS j := fun j => mul_nonneg (mul_nonneg (hb00 j) (hp0 j)) (hB0 j)
   set X : ℕ → ℕ → ℕ → ℝ := fun j => coarseB (riseK (nS j) ν (εS j) (CS j) (BS j)) (b0S j*pS j*BS j)
-    (BS j*(XχS j*S0S j)) with hXd
+    (x00 (nS j) ν (εS j) (CS j) (BS j) (XχS j) (GS j)) with hXd
   set X' : ℕ → ℕ → ℕ → ℝ := fun j => coarseB (riseK (nS j) ν (εS j) (CS j) (BS j)) (b0S j*pS j*BS j)
-    (BS j*(Xχ'S j*S0S j)) with hX'd
-  set XS : ℕ → ℝ := fun j => EE j*(BS j*(XχS j*S0S j)) with hXSd
-  set X'S : ℕ → ℝ := fun j => EE j*(BS j*(Xχ'S j*S0S j)) with hX'Sd
-  have hsrc0 : ∀ j,0 ≤ BS j*(XχS j*S0S j) := fun j => by have := hB0 j; have := hXχ0 j; have := hS00 j; positivity
-  have hsrc0' : ∀ j,0 ≤ BS j*(Xχ'S j*S0S j) := fun j => by have := hB0 j; have := hXχ'0 j; have := hS00 j; positivity
+    (x00 (nS j) ν (εS j) (CS j) (BS j) (Xχ'S j) (GS j)) with hX'd
+  set XS : ℕ → ℝ := fun j => EE j*x00 (nS j) ν (εS j) (CS j) (BS j) (XχS j) (GS j) with hXSd
+  set X'S : ℕ → ℝ := fun j => EE j*x00 (nS j) ν (εS j) (CS j) (BS j) (Xχ'S j) (GS j) with hX'Sd
+  have hsrc0 : ∀ j,0 ≤ x00 (nS j) ν (εS j) (CS j) (BS j) (XχS j) (GS j) := fun j => by
+    have := hXχ0 j; have := hG0 j; unfold x00; positivity
+  have hsrc0' : ∀ j,0 ≤ x00 (nS j) ν (εS j) (CS j) (BS j) (Xχ'S j) (GS j) := fun j => by
+    have := hXχ'0 j; have := hG0 j; unfold x00; positivity
   have hX0 : ∀ j i l,0 ≤ X j i l := fun j => coarseB_nonneg (fun i => riseK_nonneg _ _ _ _ _ i) (hq0 j) (hsrc0 j)
   have hX'0 : ∀ j i l,0 ≤ X' j i l := fun j => coarseB_nonneg (fun i => riseK_nonneg _ _ _ _ _ i) (hq0 j) (hsrc0' j)
   have hXS0 : ∀ j,0 ≤ XS j := fun j => mul_nonneg (hEE0 j) (hsrc0 j)
@@ -349,7 +411,7 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
   have hRc : Coarse nS Rc := coarse_raiseCost hn ν (dS := fun j => 2*mS j+3)
     (((hmS.mul hn (Coarse.const hn 2)).add hn (Coarse.const hn 3)).mono
       (Eventually.of_forall fun j => le_of_eq (by push_cast; ring_nf)))
-  set KdB : ℕ → ℝ := fun j => XS j+(X'S j+KscS j*XS j+XχS j*S0S j+Real.sqrt (b0S j)*Rc j*XS j+
+  set KdB : ℕ → ℝ := fun j => XS j+(X'S j+KscS j*XS j+XχS j*S0S j/Real.sqrt (nS j)+Real.sqrt (b0S j)*Rc j*XS j+
     b0S j*pS j*XS j) with hKdBd
   have hKdBc : Coarse nS KdB := hXSc.add hn ((((hX'Sc.add hn (hKsc.mul hn hXSc)).add hn hXc).add hn
     (((Coarse.sqrt' hn hb0c).mul hn hRc).mul hn hXSc)).add hn ((hb0c.mul hn hp).mul hn hXSc))
@@ -359,7 +421,7 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
     filter_upwards [npos_eventually hn,hXle] with j h1 xl
     have n1 : 1 ≤ nS j := by exact_mod_cast h1
     have hs0 := hsc j (iS j) (hiS j).le
-    exact recF_le n1 (iS j) (lS j) (hε0 j) (hb00 j) (hp0 j) (hXc0 j) (Real.sqrt_nonneg _)
+    exact recF_le' n1 (iS j) (lS j) (hε0 j) (hb00 j) (hp0 j) (hXc0 j) (Real.sqrt_nonneg _)
       ⟨hX0 j _ _,(xl (iS j) (lS j) (hiS j).le (hl8 j)).1⟩ ⟨hX'0 j _ _,(xl (iS j) (lS j) (hiS j).le (hl8 j)).2⟩
       (by rw [abs_of_nonneg hs0.1]; exact hs0.2)
       (fun _ => ⟨hX0 j _ _,(xl (iS j-1) (lS j) (by have := hiS j; omega) (hl8 j)).1⟩)
@@ -402,11 +464,8 @@ theorem negl_descTest (hn : Tendsto nS atTop atTop) (ν : ℝ) {A σ Cs μs Lk a
     (negl_kerG_tail' hn hLk hmc0 hmc hUB) (coarse_kerG_head' hn hLk hmc0 hmc) hCp hC
     (fun j => by positivity) (Eventually.of_forall fun j => le_rfl) (negl_locCut hn hCl hκ hμ) hXSc
     (fun j l' => ⟨le_min (hX0 j _ _) (hXS0 j),min_le_right _ _⟩)
-    (fun j l' => ⟨le_min (hAa0 j _) (hAS0 j),min_le_right _ _⟩) hAneg ((hEE.mul hn hXc).mono (by
-      filter_upwards [npos_eventually hn] with j h1
-      have hs1 : 1 ≤ Real.sqrt (nS j) := by rw [show (1:ℝ)=Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt h1
-      rw [abs_of_nonneg (div_nonneg (hKS0 j) (Real.sqrt_nonneg _)),abs_of_nonneg (hKS0 j)]
-      exact div_le_self (hKS0 j) hs1))
+    (fun j l' => ⟨le_min (hAa0 j _) (hAS0 j),min_le_right _ _⟩) hAneg ((hEE.mul hn hXc).mono (Eventually.of_forall fun j =>
+      le_of_eq (congrArg abs (by simp only [KS]; ring))))
     (fun j l' => ⟨le_min (hKr0' j _) (hKS0 j),min_le_right _ _⟩) hSa0
     (coarse_insW hn iS lS hC3 hC2 hSa0 hSa hiC (Eventually.of_forall fun j => (hlS j).trans (hP j)))
     (negl_eps hn hℓ hnε) hKδ hδ0 hδ hZ1 hai

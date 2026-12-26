@@ -862,6 +862,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - `rec_slab_F0`、`rec_slab_Zd0`、`rec_slab_Cd0`（M4RecF0）：即 `rec_slab_F`、`rec_slab_Zd`、`rec_slab_Cd`，但用一般的第 0 层界。
   - $X_0$ 界 $\|Z_{0,0}\|$（对 $\chi$），$X_0'$ 界其时间导数（对 $\chi'$），代替 $R X_\chi\|S_0\|$ 与 $R X_{\chi'}\|S_0\|$（`rec_slab_coarse0`）。
   - 对检验，两者都由 `rec00_rise` 给出。
+- 尺度缺口修正（续）：`descTestB` 与 `desc_test_pt` 的第 0 层种子改为 `x00 n ν ε C B Xχ ‖G‖`（及 $\chi'$ 版本）。
+  - 证明内部由 `rec00_rise` 与 `rec_slab_coarse0`/`rec_slab_Cd0`/`rec_slab_Zd0` 供给，陈述不增加假设。
+- `negl_descE` 对 $K_r$ 只要求 $K_S/\sqrt n$ coarse，因为 $K_r$ 只经 $(U_*/n)K_r$ 与 $(U_*^2/n)K_r$ 进入（`negl_Ustar_sqrt`、`negl_Ustar_sq_sqrt`）。
+- `negl_descTest` 的假设相应改为：
+  - $x_{00}$ 种子 coarse；
+  - $X_\chi\|S_0\|/\sqrt n$ coarse，这在 $\|S_0\|\sim\sqrt n\|G\|$ 时成立。
+  - 生成元界改用 `recF_le'`，其中第 0 层源保留 $/\sqrt n$。
+- 待办：`slab_sizes`/`recF_unif` 仍用旧种子 $B X_\chi\|S_0\|$，需同样改为 $x_{00}$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
