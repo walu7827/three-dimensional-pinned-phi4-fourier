@@ -1097,6 +1097,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `toprise_at` 的假设：le:gr-weak 给出 $d(h_{m'+2})\le(\lVert x\rVert+\lVert\Pi_W\mathcal K^*x\rVert)\Lambda$，且 $\int_0^B\lVert Z_{m'}\rVert\le I_0$。
   - 结论：$\int_0^B|\mathrm{rise}_{m'}|\le|n\varepsilon|\big((j+2)!(j+1)(m+2)e^{c(m+1)}\Lambda+\sqrt2\sqrt{(j+2)!}e^{c(m'+3)}\varepsilon\rho\,c_{\mathsf R}\big)I_0\,(\lVert x\rVert_-+\lVert\Pi_W\mathcal K^*x\rVert_-)$。
   - 普通范数由 `norm_le_lamI` 换成加权范数，检验分级由 `grV_le_lamI` 处理。若被积式不可积，积分为零，界自动成立。
+- **末升沿序列的代价（M4TopRate）**：纸面 technical.tex "For unit input the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"。
+  - `expSmall_polyExp_k8`：$e^{O((1+k)^7)}e^{-k^8/2}$ 为 ExpSmall。
+  - `toprise_rate`：把以下输入代入 `toprise_at` 的界，所得序列为 ExpSmall：$\Lambda=n^{-1/2}e^{C_w(k+1)^5}$（le:gr-weak）；$\varepsilon\rho\le\varepsilon e^{C_d(m+3)^4}$；$I_0=D(1+k)^2e^{-k^8/2}$（`top_int_seq`）；$n\varepsilon^2\le\ell_1$；$m=m_{\rm test}\le34(1+k)$；$m_*+1\le C(1+k)$。
+  - 证明：$|n\varepsilon|n^{-1/2}\le\sqrt{\ell_1}$，$|n\varepsilon|\varepsilon\le\ell_1$。其余因子（阶乘 $(2m+6)!\le e^{(2m+6)^2}$、$e^{c(m_*+1)}$、$e^{C_d(m+3)^4}$、升次常数）都是 PolyExp 5。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

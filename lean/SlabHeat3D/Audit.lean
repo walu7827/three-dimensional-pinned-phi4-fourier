@@ -649,3 +649,6 @@
 #print axioms SlabHeat3D.loglog_le_cut
 #print axioms SlabHeat3D.mStar_lin
 #print axioms SlabHeat3D.toprise_at
+#print axioms SlabHeat3D.expSmall_polyExp_k8
+#print axioms SlabHeat3D.one_add_le_pow5
+#print axioms SlabHeat3D.toprise_rate
