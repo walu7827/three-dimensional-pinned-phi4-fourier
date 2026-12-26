@@ -652,3 +652,4 @@
 #print axioms SlabHeat3D.expSmall_polyExp_k8
 #print axioms SlabHeat3D.one_add_le_pow5
 #print axioms SlabHeat3D.toprise_rate
+#print axioms SlabHeat3D.toprise_seq

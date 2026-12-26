@@ -1009,6 +1009,7 @@ import SlabHeat3D.M4GrWeakSeq
 import SlabHeat3D.M4MStarLin
 import SlabHeat3D.M4TopAt
 import SlabHeat3D.M4TopRate
+import SlabHeat3D.M4TopSeq
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

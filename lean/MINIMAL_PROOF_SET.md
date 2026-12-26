@@ -1101,6 +1101,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `expSmall_polyExp_k8`：$e^{O((1+k)^7)}e^{-k^8/2}$ 为 ExpSmall。
   - `toprise_rate`：把以下输入代入 `toprise_at` 的界，所得序列为 ExpSmall：$\Lambda=n^{-1/2}e^{C_w(k+1)^5}$（le:gr-weak）；$\varepsilon\rho\le\varepsilon e^{C_d(m+3)^4}$；$I_0=D(1+k)^2e^{-k^8/2}$（`top_int_seq`）；$n\varepsilon^2\le\ell_1$；$m=m_{\rm test}\le34(1+k)$；$m_*+1\le C(1+k)$。
   - 证明：$|n\varepsilon|n^{-1/2}\le\sqrt{\ell_1}$，$|n\varepsilon|\varepsilon\le\ell_1$。其余因子（阶乘 $(2m+6)!\le e^{(2m+6)^2}$、$e^{c(m_*+1)}$、$e^{C_d(m+3)^4}$、升次常数）都是 PolyExp 5。
+- **读回第 5 项沿序列（M4TopSeq）**：纸面 technical.tex "For unit input the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"。
+  - `toprise_seq`：沿测试序列（$\nu=1$），对每个权 $c\ge0$，以及末升所在分级的对角估计的每个界 $\rho\le e^{C_d(m+3)^4}$，积分后的末升都不超过 $e_5(k)(\lVert x\rVert_-+\lVert\Pi_W\mathcal K^*x\rVert_-)$。
+  - $e_5$ 为 ExpSmall，且对规范化的二次型 $C$ 与检验一致。
+  - 输入：`toprise_at`、`grWeak_seq`、`top_int_seq`（用 $\lVert Z\rVert\le\lVert\sqrt{j!}Z\rVert$）、`toprise_rate`。
+  - 读回清单第 5 项至此完成。所需的 $\rho$ 界由最终组装时对角估计的选取（`diagonal_star_comparison`，$\rho=e^{C(b+1)^4}$）给出。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
