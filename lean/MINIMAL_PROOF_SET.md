@@ -815,6 +815,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 局部截断半径取 $R=n^{1/20}$（`negl_locCut`）。
   - 仍作为假设的有：源的尺寸 $B X_\chi\|S_0\|$、$X_\chi\|G\|$ 为 coarse；升次与插入代价 $\le e^{C(1+k^2u_*)}$（实例化时由 `rise_cost_exp`、`insert_cost_exp` 给出）。
   - 尺度说明：$S_0=n\varepsilon\mathsf R_2G$ 的范数约为 $\sqrt n\|G\|$。这里要求 $X_\chi\|S_0\|$ 为 coarse，所以实例化时需先按 (weak) 对 $F$ 的齐次性把源归一化。这一步尚待接线。
+- `long_window`（M4LongWindow）：长返回窗口只占用一小部分余量。`interval_energy` 要求 $\theta\ge12b_0\int_T^{T'}g_A$ 且 $2\theta\le\xi_l/2$。取 $g_A=\mathrm{kerG}$（`sloc_seq` 取 $B_t=1$ 给出一致常数），则尾积分 $\le13Lc_{\rm mix}a^4\sigma^2(1+T)^{-1/13}$（`kerG_tail_le`）。因此对一切足够大的固定 $T$，取 $\theta=\xi_l/4$ 即可，且对 $T'\ge T$、$b_0\in[0,b_+]$ 一致。这就是 `interval_energy` 的 `hθ`、`hθξ`；`hA` 的 $g_A\le c$ 由 `kerG_le` 给出。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

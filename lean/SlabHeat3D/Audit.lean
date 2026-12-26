@@ -473,3 +473,4 @@
 #print axioms SlabHeat3D.negl_descTest
 #print axioms SlabHeat3D.recF_le
 #print axioms SlabHeat3D.pw_exp_le
+#print axioms SlabHeat3D.long_window
