@@ -797,6 +797,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 取 $R=n^{1/20}$、$U_*=n^{1/10000}$，记 $x=\mu n^{1/20}/4$。最终有 $\kappa U_*\le x$，所以代价 $\le nC_le^{-x}$。
   - 又 $n^2C_le^{-x}=C_l(4/\mu)^{40}x^{40}e^{-x}\to0$，所以截断代价可略。
   - 注意：$e^{U_*\kappa}$ 本身不是粗量，被截断距离 $n^{1/20}\gg U_*$ 抵消。
+- **层不等式对随 k 变化的插入系数成立**（`M4DirLevelConc.lean`，已机器验证）：`level_slab_seq`；原 `level_slab` 改为它在常数序列上的推论。
+  - 缺口：检验取 $b_0=n\varepsilon^2$（technical.tex "A growing-degree test"），它随 $k$ 变化。原 `level_slab` 只对一个固定的 $b_0\in[b_-,b_+]$ 给出常数，且常数（$\xi$、$\kappa_e$、$D_0$ 以及"最终在 $k$"的门槛）依赖 $b_0$，所以不能直接用于检验。
+  - 修正：所有常数改在 $b_+$ 处选取，然后对每个 $k$ 用 $b_0(k)\le b_+$ 的单调性比较。涉及的项：$\kappa_e=|12b_+|\cdots$、修正项系数 $\zeta_c,\delta_1$、面常数 $C_P+2b_+C_b$ 等、余量 $m_P=\tfrac34\kappa\tau-2b_+\zeta'$，以及 hsmall 中的 $X\le1$。严格符号对所有 $b'\in[b_-,b_+]$ 成立，本来就一致。
+  - 这正是纸面"常数对 $b_0\in[b_-,b_+]$ 一致"的意思。沿 $n\varepsilon^2\to\ell>0$，最终 $b_0(k)\in[\ell/2,2\ell]$。
+  - 注意：此处要求 $\ell>0$（因为 $b_->0$），与主定理"对固定 $\ell>0$"一致。最终的 `WeakEstimate ℓ` 将在 $\ell>0$ 下证明。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
