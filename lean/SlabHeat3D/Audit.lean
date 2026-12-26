@@ -413,3 +413,5 @@
 #print axioms SlabHeat3D.wLeg_le_of_lower
 #print axioms SlabHeat3D.bil_Sn_lower
 #print axioms SlabHeat3D.level_ins_switch
+#print axioms SlabHeat3D.perGen_mat_norm
+#print axioms SlabHeat3D.Cm_norm

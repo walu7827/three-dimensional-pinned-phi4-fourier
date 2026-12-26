@@ -657,6 +657,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 对 $S_s$，由 $S_s\ge\frac12$ 得 $w=2$；
     - `level_slab` 的修正权 $S_n=S_s+n^{-1}\mathrm{sym}K_c$ 满足 $\|S_n-S_s\|\le\kappa_e/n$。当 $\kappa_e/n\le\frac14$ 时 $S_n\ge\frac14$（`bil_Sn_lower`），于是 $W_h(1)\le4N^{S_n}$（`wLeg_le_of_lower`）。
   - `level_ins_switch`：若层不等式以插入配对 $X$、余量 $\xi$ 成立，且 $|X'-X|\le E+j\kappa N$、$2b_0\kappa\le\xi/2$，则以 $X'$、余量 $\xi/2$ 成立，余项加 $2b_0E$。
+- **层不等式中交换子项有界**（`M4CmNorm.lean`，已机器验证）：`perGen_mat_norm`、`Cm_norm`。
+  - `level_slab` 的余项含 $\|6C_m(t)\|e$，$e=\kappa_e/n$，其中 $C_m(t)=\sum_r[\varphi_r]_{\rm pos}(\mathsf JH_r-H_r\mathsf J)$ 是裸周期生成元与修正核的交换子。
+  - 此处证 $\|C_m(t)\|\le K_C$，对板与 $t\in[0,T_0]$ 一致（`Cm_norm`）。用到三个范数界：
+    - $\|[\varphi]_{\rm pos}\|\le G_\varphi^3$；
+    - $\|H_r\|\le G_H$；
+    - $\|\mathsf J\|\le\sqrt{\nu^2+12}$（`perGen_mat_norm`，由斜对称与特征值 $i\lambda$）。
+  - 于是该项是 $n^{-1}$ 乘 $C^j$，为 $n$-小。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
