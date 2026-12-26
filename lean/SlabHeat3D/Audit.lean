@@ -597,3 +597,4 @@
 #print axioms SlabHeat3D.K8Small.sqrt
 #print axioms SlabHeat3D.Negl.k8Small
 #print axioms SlabHeat3D.K8Small.expSmall
+#print axioms SlabHeat3D.gr_slab_test

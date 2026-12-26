@@ -1015,6 +1015,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **比每个 $e^{-Ck^8}$ 都小的误差（M4K8Small）**：pr:dir-energy 的罚链迭代会把加性误差放大，最多到 $e^{C(k^8+1)}$。所以定义 `K8Small`：对每个 $C\ge0$，最终 $|f|\le e^{-C(k^8+1)}$。
   - 已证：`Negl.k8Small`（尺寸负幂属于此类，因为 $k^8\le2k^{11}u_*^3$ 而 $e^{Ck^{11}u_*^3}$ 是 coarse），`K8Small.add`、`.mono`、`.mul_exp`（乘以 $\le e^{C_0(k^8+1)}$ 的因子）、`.const_mul`、`.sqrt`、`.expSmall`。
   - 末次插入的 $2^{-P_*}$ 项不是 `Negl`（$P_*=o(\log n)$），但由于 $P_*/k^8\to\infty$，它属于 `K8Small`。这对应纸面 "This absorbs the later factor $\exp(Ck^8+O(d_*))$ because $P_*/k^8\to\infty$"。
+- **单板上测试递推的 le:gr-sum（M4GrSlabTest，`gr_slab_test`）**：把 `gr_sum_slab_coarse2` 接上测试递推的具体输入，下降截断取 $T_d=U_*$。
+  - 粗尺寸 $F$ 来自 `rec_slab_F0_le` 和 `scSum_F`。
+  - 无权下降用 `desc_test_pt`，取 $S_s=S_l=1$，并经 `retG_one_int_eq` 换成 $6\,\mathrm{cSum}(R_{203})$。
+  - 末次插入用 `last_ins_slab`，取 $W=1$，因为 $\mathrm{prodOp}(c_i\cdot1)=w_i^2$。
+  - 余下误差（`locErr`、`shiftErr`、`srcSmall`、下降、末次插入）统一由常数 $\eta_0$ 控制，末次插入的界是 $2\eta_0$。
+  - 结论是 gr-sum 的两条：能量界，以及逐层的 $s_iV_i+(1-\delta)L_i\le(1+\delta)L_{i-1}+\int3\eta_0$，其中 $\delta=D_s(1+T)^{-1/6}+6K_t/c_{l0}$。
+  - 下一步：沿序列取 $T=T_*$，并证明 $\eta_0$ 属于 `K8Small`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
