@@ -878,6 +878,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 上升种子 $x_{00}=\sqrt{b_0}\sqrt{4QR}\,X_\chi\|G\|$ 是 coarse（$R$、$C$、$X_\chi\|G\|$ coarse）；
   - $X_\chi\|S_0\|/\sqrt n\le\sqrt{b_0}\rho_1X_\chi\|G\|$ 是 coarse。
 - 这两条正是 `negl_descTest`、`recF_unif` 改后的假设，尺度缺口闭合。
+- `slab_energy_iter`（M4SlabEnergyIter）：整块板上的能量（pr:dir-energy，"The final time value"）。
+  - $r_1\ge T_0$ 时在 $[r_1-T_0,r_1]$、$r_1<T_0$ 时在 $[0,r_1]$ 上用 `interval_energy`。在 $[0,r_1]$ 上 $Z(0)=0$（`rec_slab_zero`），故 `hend0` 自动成立。
+  - 再送入 `interval_iter`。
+  - 端点切换项 $\|\mathcal S_n-\mathcal S_s\|\sigma^{j-1}\|Z\|^2$ 用 $\kappa_e$ 与加权张量的界 $F_i$ 控制，记入 `slabEndErr`。
+  - 结论：$[0,B]$ 上 $E\le(C_{src}XT_0+\eta)/(1-q)$，$\eta=(2(m+1)+1)\eta_0T_0+$`slabEndErr`；源停止后衰减。
+  - 需要 $\xi>0$，以保证 $q=(1-\xi)^4<1$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

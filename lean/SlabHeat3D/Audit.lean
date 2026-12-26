@@ -494,3 +494,4 @@
 #print axioms SlabHeat3D.recF_unif
 #print axioms SlabHeat3D.coarse_x00
 #print axioms SlabHeat3D.coarse_src_div
+#print axioms SlabHeat3D.slab_energy_iter
