@@ -720,3 +720,4 @@
 #print axioms SlabHeat3D.polyExp_topG
 #print axioms SlabHeat3D.grade_top_seq
 #print axioms SlabHeat3D.diag_seq
+#print axioms SlabHeat3D.mid_grade_seq
