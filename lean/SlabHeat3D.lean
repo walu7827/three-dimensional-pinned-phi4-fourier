@@ -989,6 +989,7 @@ import SlabHeat3D.M4SumCoarse2
 import SlabHeat3D.M4K8Small
 import SlabHeat3D.M4GrSlabTest
 import SlabHeat3D.M4LastInsK8
+import SlabHeat3D.M4SumCoarse3
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

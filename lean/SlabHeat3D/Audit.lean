@@ -601,3 +601,6 @@
 #print axioms SlabHeat3D.kpow8_le
 #print axioms SlabHeat3D.k8Small_polyExp_Pstar
 #print axioms SlabHeat3D.k8Small_lastInsB
+#print axioms SlabHeat3D.shiftErr3
+#print axioms SlabHeat3D.ins_coarse3
+#print axioms SlabHeat3D.gr_sum_slab_coarse3

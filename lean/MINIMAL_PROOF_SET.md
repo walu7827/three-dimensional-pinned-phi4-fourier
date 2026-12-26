@@ -1026,6 +1026,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `k8Small_polyExp_Pstar`：只要 $f$ 的次数 $\le8$，$f\,2^{-P_*}$ 就属于 `K8Small`，因为 $P_*\ge k^8\log(2+k)^2$ 且 $\log(2+k)\to\infty$。
   - `k8Small_lastInsB`：在 `expSmall_lastInsB` 的同样假设下，`lastInsB` 属于 `K8Small`。其第二部分是 Negl 乘 coarse，由 `Negl.k8Small` 给出。
   - 这对应纸面 "absorbs the later factor $\exp(Ck^8+O(d_*))$ because $P_*/k^8\to\infty$"。
+- **插入误差的周期交换子改读在和张量上（M4SumCoarse3）**：`ins_coarse2` 把 $\|J_{[j]}Z\|$ 粗界为 $j\sqrt{\nu^2+12}\|Z\|$，于是 `shiftErr` 里有一项 $j^2(B_d+T^{-2})HF^2$。这项不小，沿序列无法成为加性小量。
+  - 纸面上这一项由和张量上的周期交换子控制（`cper_le`，Negl）。
+  - `ins_coarse3` 保留输入 $\|J_{[j]}Z\|\le J_b$（误差 `shiftErr3`），并把 $jT^{-2}\|Z\|^2$ 单独返回；后者经 `lam_lower` 化为相对误差 $T^{-2}/c_0$。
+  - `gr_sum_slab_coarse3`：在 `gr_sum_slab_coarse2` 基础上改用这一插入输入，相对误差变为 $\delta=D_s(1+T)^{-1/6}+6K_t/c_0+T^{-2}/c_0$。
+  - 前一版 `gr_slab_test` 建立在 coarse2 上，所以其插入误差不可用。沿序列的实例将改用 coarse3。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
