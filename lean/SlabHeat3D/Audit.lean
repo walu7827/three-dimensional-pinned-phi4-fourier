@@ -427,3 +427,6 @@
 #print axioms SlabHeat3D.coarse_facW
 #print axioms SlabHeat3D.negl_rise_sw
 #print axioms SlabHeat3D.last_ins_le
+#print axioms SlabHeat3D.Negl.expSmall
+#print axioms SlabHeat3D.expSmall_pow2
+#print axioms SlabHeat3D.ExpSmall.add

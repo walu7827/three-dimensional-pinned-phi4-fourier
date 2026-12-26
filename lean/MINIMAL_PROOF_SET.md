@@ -702,6 +702,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 与纸面一致：纸面把 $\eta_*$ 定义为 $Ce^{-cP_*}$，而非 $n^{-c}$。
   - 修正：$\eta_0$ 取为"可略项 + $e^{-cP_*}$ 型项"，只要求 $\eta_0\le e^{-ck}$（`Negl` 项因 $k\le(\log n)^{1/11}$ 也满足）。最后 `WeakEstimate` 需要的 $\delta=e^{-b_\delta k}$ 正好由此给出。
   - 注意：$e^{-cP_*}$ 型项不能乘一般的 coarse 因子 $n^{o(1)}$，只能乘 $e^{C\,\mathrm{poly}(k)}$（次数 $<8$）的显式因子。
+- **$e^{-ck}$ 尺度的小量**（`M4ExpSmall.lean`，已机器验证）：`ExpSmall`、`ExpSmall.mono`、`ExpSmall.add`、`ExpSmall.const_mul`、`cutError_anti`、`cutDegree_seq`、`cutDegree_le_log`、`Negl.expSmall`、`expSmall_pow2`。
+  - 定义：`ExpSmall` 指最终 $|f|\le e^{-ck}$（某个 $c>0$），$k$ 为截断次数。这是 (weak) 的误差 $\delta_n=e^{-bk}$（`cutError`）的尺度。
+  - 可略项都是 `ExpSmall`（`Negl.expSmall`）：当 $\log n\ge1$ 时 $k\le\log n$（`cutDegree_le_log`）。
+  - 若 $P\ge k^8/4$，则 $e^{C(1+k)^7}2^{-P}$ 是 `ExpSmall`（`expSmall_pow2`）。这涵盖末次插入项 $e^{-cP_*}$ 乘 $e^{C\,\mathrm{poly}(k)}$（次数 $<8$），用于上条核对中 $\eta_0$ 的修正。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
