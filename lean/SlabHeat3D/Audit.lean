@@ -574,3 +574,4 @@
 #print axioms SlabHeat3D.FiniteMin.integral_sq_le
 #print axioms SlabHeat3D.FiniteMin.integral_le_sqrt
 #print axioms SlabHeat3D.FiniteMin.level_int
+#print axioms SlabHeat3D.damp_read_le

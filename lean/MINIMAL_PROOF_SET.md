@@ -996,6 +996,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `level_int`：单层不等式 $N'/2+sN+(1-\delta)A_i\le(1+\delta)A_{i-1}+f$ 在 $[0,B]$ 上积分（$N(0)=0$，$N\ge0$）。
   - `gr_sum_levels_le`、`gr_sum_slab`、`gr_sum_slab_coarse` 的结论增加第二部分：对 $1\le i\le m$，$s_iV_i+(1-\delta)L_i\le(1+\delta)L_{i-1}+\int_0^B3\eta$，其中 $A_i=b_0\langle\hat Z_i,\Lambda_{[j_i]}\hat Z_i\rangle$。为此新增假设 $0\le B$（`gr_sum_levels_le` 还需 $A_i$ 连续，板上由 $\hat Z_i$ 可微给出）。原第一部分不变，这些引理此前没有下游使用。
   - 这正是 `damp_levels` 的输入 `hrec`（$e=\int3\eta$）。
+- **一层的人工阻尼读数（M4DampSum）**：`damp_read_le` 给出 `level_split` 中的 $S_i=j!\,s_i\langle h_{i+1},EZ_i\rangle$ 满足 $|S_i|\le\sqrt2(1+\varepsilon r)e^{c(i+2)}\lVert x\rVert_-|s_i|\lVert\sqrt{j!}Z_i\rVert$，其中 $O_jh_{i+1}=\Pi_{i+2}x$。由 `read_grade_le` 与 `grV_le_lamI` 得到。对 $r$ 积分后，就是 `damp_levels` 所界的 $s_i\int\lVert\hat Z_i\rVert$ 乘以 $e^{c(i+2)}\lVert x\rVert_-$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
