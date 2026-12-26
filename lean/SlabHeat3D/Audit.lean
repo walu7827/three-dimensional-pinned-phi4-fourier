@@ -665,3 +665,10 @@
 #print axioms SlabHeat3D.lvG_cont
 #print axioms SlabHeat3D.cSum_zTTr_sym
 #print axioms SlabHeat3D.grade_trial
+#print axioms SlabHeat3D.test_coef_le
+#print axioms SlabHeat3D.test_coef_mul_le
+#print axioms SlabHeat3D.cSum_le_mat
+#print axioms SlabHeat3D.mass_term_le
+#print axioms SlabHeat3D.raise_sqrt_le
+#print axioms SlabHeat3D.eps2_term_le
+#print axioms SlabHeat3D.ret_term_le

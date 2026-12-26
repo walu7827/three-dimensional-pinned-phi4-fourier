@@ -1135,6 +1135,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 截断不一致：下降界在 $U_*$ 截断，`grade_full` 的 $T$ 与 `Bloc` 共用。两截断之间的核尾按 `cSum_ret_le`、`kernel_tail` 计价，约为 $e^{-ku_*/6}$。它在读回中属 ExpSmall（误差只需 $e^{-bk}$），可以接受，但需一条线性检验的桥接引理。
   - 首行：`first_grade`；输入 `slab_return_tail`、`src_alloc_slab`、`negl_srcRemB`。
   - $\sqrt{j!}$ 记账：`grade_full` 各项带 $j!\sqrt{\sum h^2}$。由 `read_grade_le` 内部的 $\sqrt{j!}\sqrt{\sum h^2}\le\sqrt2N$，剩下的 $\sqrt{j!}$ 并入 $\lVert\sqrt{j!}Z\rVert$，后者由能量控制。
+- **中层分级的 $O(\varepsilon)$ 误差（M4GradeSmall）**：读回第 2 项中 `grade_full` 那些多带一个 $\varepsilon$ 的误差。
+  - `test_coef_le`、`test_coef_mul_le`：检验系数由其可观测量读出，$\varepsilon r\le1/2$ 且 $\lVert O_jh\rVert\le N$ 时 $\sqrt{j!}|h|\le\sqrt2N$。于是 $j!|h|\,|Y|\le\sqrt2N\sqrt{j!}|Y|$，剩下的 $\sqrt{j!}$ 并入能量 $\lVert\sqrt{j!}Z_i\rVert$。
+  - `mass_term_le`：取 $D_{mm}=$`star194`，质量平移项 $\le|b_0|\sqrt2N\cdot\frac32\,j\varepsilon c_{203}\lVert\sqrt{j!}Z\rVert$。依据是 `static_matrix203`，即纸面 le:gr-identities 第四式的静态部分 $-D_{\rm stat}C^T=6K_q+O(\varepsilon)$。
+  - `raise_sqrt_le`：$\sqrt{(d+3)!}|\mathsf Ra|\le c_{\mathsf R}\sqrt{(d+1)!}|a|$（`physical_raise_size`）。
+  - `eps2_term_le`：$n\varepsilon\cdot\varepsilon^2r'$ 项 $\le|n\varepsilon|\varepsilon^2r'c_{\mathsf R}\sqrt2N\lVert\sqrt{j'!}Z_{i+1}\rVert$。
+  - `ret_term_le`：$b_0\varepsilon r\lVert T_rZ\rVert$ 项，对任一 $\lVert T_rZ\rVert\le K_T\lVert Z\rVert$，$\le|b_0|\varepsilon rK_T\sqrt2N\lVert\sqrt{j!}Z\rVert$。
+  - 辅助：`cSum_le_mat`（$\lVert X_{[j]}Z\rVert\le j\lVert X\rVert\lVert Z\rVert$）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
