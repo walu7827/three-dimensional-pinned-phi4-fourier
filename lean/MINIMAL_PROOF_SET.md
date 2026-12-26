@@ -959,6 +959,18 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `read_grade_le`：当 $\varepsilon r\le1/2$ 时，$|j!\langle h,EY\rangle|\le\sqrt2(1+\varepsilon r)\lVert O_jh\rVert\sqrt{j!}|Y|$。
 
   于是每个误差只需给出带 $\sqrt{j!}$ 的张量范数界，再乘 $e^{c(k+1)}\lVert x\rVert_-$。
+- **读回第 2 步（残差读数）的细化路线（2026-12-26 记录）**：
+  - **恒等式**。`WeakTestFor` 的被积式为 $\langle x,Z'+\chi D_F+\mathcal K_{V}Z\rangle$。对 $x\in V$ 有 $\langle x,\mathcal K_VZ\rangle=\langle x,\mathcal KZ\rangle$（`kgV` 为正交投影后的 $\mathcal K$）。$D_F$ 由 `dF_paper` 写成 $-n\varepsilon O_4\mathsf R_2C-b_0O_2D_nC$。`trial_slab` 把被积式化为 $\sum_i$`levelRd`$-$`riseRd`$-\chi b_02!\langle h_0,E\,D_nC\rangle$；检验系数 $h_k$ 由 `exists_coefs` 给出。
+  - **逐层误差**。`grade_full` 把 `levelRd` 拆为：
+    - $n\lVert QK-\text{harmonic}-3\varepsilon y_s-\varepsilon^2y_m\rVert$（对角误差）；
+    - $b_0\lVert(D_{mm}C^T+6K_{197})Z\rVert$；
+    - $n\varepsilon\varepsilon^2r'|Z_h|$；
+    - $e_D$；
+    - $b_0\varepsilon r\lVert T_rZ\rVert$；
+    - 扣除项：插入误差 $b_0\langle h,E(\mathcal P Z-B_{\rm loc}Z)\rangle$、末插入 $b_0\langle h,E\mathcal PZ_P\rangle$、选择漂移 $3n\varepsilon\langle h,Ey_s\rangle$（用 `slab_gr_weak`）、对偶升次 $3\varepsilon n\varepsilon\langle\mathsf R h,\text{allPairs}\rangle$。
+
+    $e_D$ 是"上一层 descent $+\,b_0\int$ 本层 returns"的范数误差，由 `desc_slab_S` 取权 $S_s=1$（$\sigma=1$）、对 $l$ 求和给出，与能量证明中的 `descTestB` 同型。人工阻尼 $-s_i\langle h,EZ_i\rangle$ 另计（纸面 l.182 "artificial damping"）。
+  - **计价**。每项经 `read_grade_le` 化为 $e^{c(k+1)}\lVert x\rVert_-\sqrt{j!}\lVert\text{误差}\rVert$，须对 $r\in[0,B_*]$ 积分并对层求和后为 $e^{-ck}$-小。$\sqrt{j!}$ 乘范数的界沿用 `test_eta_small` 的 Negl/ExpSmall 引理，因为这些误差本是范数界。待核对的是人工阻尼项与末插入项在 $\lVert x\rVert_-$ 配对下的纸面计价。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
