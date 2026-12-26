@@ -870,6 +870,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - $X_\chi\|S_0\|/\sqrt n$ coarse，这在 $\|S_0\|\sim\sqrt n\|G\|$ 时成立。
   - 生成元界改用 `recF_le'`，其中第 0 层源保留 $/\sqrt n$。
 - 待办：`slab_sizes`/`recF_unif` 仍用旧种子 $B X_\chi\|S_0\|$，需同样改为 $x_{00}$。
+- `slab_sizes`、`recF_unif`（M4SlabSizes）改用上升源 $S_0=(n\varepsilon\,\mathrm{riseL})G$ 和第 0 层种子 $x_{00}$。
+  - 内部由 `rec00_rise`、`rec_slab_F0` 供给。
+  - `recF_unif` 的假设是 $x_{00}$ 种子 coarse 与 $X_\chi\|S_0\|/\sqrt n$ coarse；它用 `recF_le'`。
+- 至此 MPS 尺度缺口所列下游都已改完。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
