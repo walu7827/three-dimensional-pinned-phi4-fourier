@@ -1042,7 +1042,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `negl_locErr3`：再设 $T$ coarse，$e^{TK}e^{-cR}\le1/n$，且 $(12/(N+1))^{1/4}$ 为 Negl。则 `locErr3` 为 Negl。
   - 两者共用一个 $R$。沿序列取 $R=\mathrm{rgCut}(H+T_*,\max(\kappa,K),\min(\tau_0,c))$，它对两者都成立。
 - **逐层误差之和（M4K8Sum，`k8Small_sum_range`）**：设 $m_k\le A(1+k)$。若对每个层序列 $i_k\le m_k$，$f_k(i_k)$ 都属于 `K8Small`，则 $\sum_{i<m_k}f_k(i)$ 也属于 `K8Small`。证明是每块板取最大层：和至多是 $m$ 乘以最大项，而 $m\le e^{C(k^8+1)}$。
-- **逐层误差之和（M4K8Sum，`k8Small_sum_range`）**：设 $m_k\le A(1+k)$。若对每个层序列 $i_k\le m_k$，$f_k(i_k)$ 都属于 `K8Small`，则 $\sum_{i<m_k}f_k(i)$ 也属于 `K8Small`。证明是每块板取最大层：和至多是 $m$ 乘以最大项，而 $m\le e^{C(k^8+1)}$。
+- **测试的 gr-sum 误差低于每个 $e^{-Ck^8}$（M4GrEtaSeq，`gr_eta_small`）**：沿测试序列（`energy_seq` 的尺度），`gr_slab_test` 的误差 $\eta_0=\sum_{i<m}(\mathrm{loc}+\mathrm{desc})_++\sum_{i\le m}(\mathrm{shift}_++\mathrm{last}_+)+\mathrm{src}_+$ 属于 `K8Small`。
+  - 局部化、平移、下降、源这四项是 Negl；末次插入由 `k8Small_lastInsB`（$\sigma=1$）给出；层求和用 `k8Small_sum_range'`。
+  - 两条行截断条件和立方截断的 $(12/(N+1))^{1/4}$ Negl 暂作为假设，下一步对具体的 $R$、$N$ 证明。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
