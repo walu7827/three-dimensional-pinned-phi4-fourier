@@ -687,6 +687,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 设 $\|S_l-S_s\|\le\delta$、$\|Z\|\le F$、$0\le T\le T'$，则 `winErr` $\le$ `winB`（`winErr_le`，`retGK` 对 $\delta$ 线性）。
   - 沿板序列取 $T'=U_*=n^{10^{-4}}$、$\delta\le K/n$、$\kappa_e=\kappa/n$，`winB` $=(U_*/n)\cdot$coarse $+n^{-1}\cdot$coarse，所以可略（`negl_winB`）。
   - 因子 $c^j,\sigma^j$ 只乘这些 $n$-小项。
+- **区间步的 descent 项与上升权差项可略**（`M4EtaRise.lean`，已机器验证）：`negl_sum_range`、`coarse_facW`、`rise_sw_le`、`negl_rise_sw`。
+  - 处理 `interval_energy` 的 `hη1` 中两项：descent 误差 $2w_i(\sum_{l\le P}E_{il})\|w_iZ_i\|$，以及上升项上的权差 $j'\|S_n-S_s\|\sigma^{j'-1}\|w_{i+1}Z_{i+1}\|\,\|(w_{i+1}/w_i)n\varepsilon\mathsf R(w_iZ_i)\|$。
+  - 求和：若沿每种 $l$ 的选择误差都可略，且 $P+1$ coarse，则 $\sum_{l\le P}$ 可略（`negl_sum_range`，经最大值 `negl_sup`）。
+  - 权：$w_i=\sqrt{(2i+4)!}$ 在 $i\le m_*+1$ 上 coarse（`coarse_facW`）。
+  - 权差项：它不超过 $j'\delta\sigma^{j'-1}F_1(|W||n\varepsilon|R_cF_0)$（`rise_sw_le`，对一般有界算子）。当 $\delta\le\kappa/n$、$n\varepsilon^2\le\ell_1$ 时，$(\kappa/n)|n\varepsilon|X$ 为 $n^{-1/2}\cdot$coarse（`negl_rise_sw`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

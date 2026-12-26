@@ -423,3 +423,6 @@
 #print axioms SlabHeat3D.EulerSum.strict_unit
 #print axioms SlabHeat3D.winErr_le
 #print axioms SlabHeat3D.negl_winB
+#print axioms SlabHeat3D.negl_sum_range
+#print axioms SlabHeat3D.coarse_facW
+#print axioms SlabHeat3D.negl_rise_sw
