@@ -527,3 +527,4 @@
 #print axioms SlabHeat3D.test_energy3
 #print axioms SlabHeat3D.testChi_int
 #print axioms SlabHeat3D.expSmall_sum_range
+#print axioms SlabHeat3D.tstar_fun
