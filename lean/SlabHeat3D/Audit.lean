@@ -631,3 +631,6 @@
 #print axioms SlabHeat3D.subExp_lin
 #print axioms SlabHeat3D.subExp_pow_log
 #print axioms SlabHeat3D.ExpSmall.mul_subExp
+#print axioms SlabHeat3D.damp_term_le
+#print axioms SlabHeat3D.lin_le_k8
+#print axioms SlabHeat3D.damp_seq_small

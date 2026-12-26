@@ -1063,6 +1063,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 定义 `SubExp f`：对每个 $\delta>0$，最终有 $|f|\le e^{\delta k}$。
   - 封闭性与成员：对乘积封闭；含常数、$C(1+k)$、$e^{a\sqrt{1+k}+b}$，以及 $h\le A\log(1+k)+A'$ 时的 $K^h$（`subExp_pow_log`）。
   - ExpSmall 乘 SubExp 仍为 ExpSmall（`ExpSmall.mul_subExp`）。
+- **阻尼读回沿序列为 ExpSmall（M4DampSeq）**：纸面 pr:dir-energy 末段 "Ignoring additive errors … these terms are summable in $h$. The additive errors are iterated separately; all factors are bounded, $m=k+O(\log k)$ and $s_m\le e^{Ck^8}$"。
+  - `damp_term_le`：第 $h$ 层（$i=k+h$，$h\le h_*$）的读数 $e^{c(i+2)}R_h$（$R_h$=`dampR`）不超过 $T_1+T_2$。$T_1$ 含 $\sqrt{L_k}$ 和若干 $e^{O(\log k)}$ 因子；$T_2$ 含 $\sqrt e$，并用到 $e^{(7/5)^{h-1}}\le e^{\frac75(k^8+1)}$（`pow75_le`，其中 $h-1\le$`penN`）。
+  - `damp_seq_small` 的假设：起点 $L_k\le D(1+k)^2e^{-2c_2k}$（来自 `energy_seq` 的一致界），$c<c_2$，$e$ 属于 K8Small（来自 `grsum_seq`）。
+  - `damp_seq_small` 的结论：$\sum_{h\le h_*}e^{c(k+h+2)}R_h$ 为 ExpSmall。$T_1$ 部分是 $e^{-(c_2-c)k}$ 乘 SubExp 因子（$h_*\le32\log(1+k)+2$），$T_2$ 部分是 $\sqrt e$ 乘 $e^{O(k^8)}$。
+  - 此处 $c$ 即 `WeakAt` 的权指数，须小于 $c_2=\log(1+\xi)$（$\xi$ 是 `energy_seq` 的权）。纸面 "Decreasing $c_4$ gives the last bound" 正对应这里取小 $c$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
