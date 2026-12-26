@@ -1041,6 +1041,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `negl_shiftErr3`：设 $j,s_a,H,F$ coarse，$n\varepsilon^2$ 有界，`layerB` 与 $J_b$ 为 Negl，行截断 $R$ coarse 且 $e^{2H\kappa}e^{-\tau_0R}\le1/n$。则 `shiftErr3` 为 Negl。
   - `negl_locErr3`：再设 $T$ coarse，$e^{TK}e^{-cR}\le1/n$，且 $(12/(N+1))^{1/4}$ 为 Negl。则 `locErr3` 为 Negl。
   - 两者共用一个 $R$。沿序列取 $R=\mathrm{rgCut}(H+T_*,\max(\kappa,K),\min(\tau_0,c))$，它对两者都成立。
+- **逐层误差之和（M4K8Sum，`k8Small_sum_range`）**：设 $m_k\le A(1+k)$。若对每个层序列 $i_k\le m_k$，$f_k(i_k)$ 都属于 `K8Small`，则 $\sum_{i<m_k}f_k(i)$ 也属于 `K8Small`。证明是每块板取最大层：和至多是 $m$ 乘以最大项，而 $m\le e^{C(k^8+1)}$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
