@@ -21,9 +21,9 @@ namespace SlabHeat3D
 open Finset Matrix EulerSum Tensor Filter Topology
 open scoped Matrix.Norms.L2Operator
 
-/-- The insertion error at the cut `rgCut` with the layer bound `layerB` (`δ=1`). -/
+/-- The insertion error at the cut `rgCut` with the layer bound `layerB` (`δ=n^{-1/8}`, as in `negl_layerB`). -/
 noncomputable def testRho (ν : ℝ) (j n : ℕ) (ε sa H Q κ τ₀ Bd T F Fc Cp : ℝ) : ℝ :=
-  rhoB j sa H (rootShiftC ν ε) Q κ τ₀ (rgCut H κ τ₀ n) (layerB ν ε n 1 j (F+Real.sqrt n*Fc)) Bd T Cp F
+  rhoB j sa H (rootShiftC ν ε) Q κ τ₀ (rgCut H κ τ₀ n) (layerB ν ε n ((n:ℝ)^(-(1/8:ℝ))) j (F+Real.sqrt n*Fc)) Bd T Cp F
 
 theorem rhoB_mono_sa {j : ℕ} {sa sa' H rC Q κ τ₀ R mL Bd T Cp F : ℝ} (h : sa ≤ sa') (hrC : 0 ≤ rC) (hQ : 0 ≤ Q)
     (hH : 0 ≤ H) (hF : 0 ≤ F) (hmL : 0 ≤ mL) (hR : 0 ≤ R) :
@@ -192,8 +192,8 @@ theorem test_levels {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
   intro Rm
   constructor
   · intro i hi Z Rise Rs Er Esw hRise hRs
-    have hmL := fun h l => layer_coarse' p (hε0 k) (hs k) hn0 one_pos Z le_rfl h l
-    have hmL0 : 0 ≤ layerB ν (εS k) (nS k) 1 (2*i+4) (‖Z‖+Real.sqrt (nS k)*‖cSum B Z‖) := Real.sqrt_nonneg _
+    have hmL := fun h l => layer_coarse' p (hε0 k) (hs k) hn0 (Real.rpow_pos_of_pos hn0' (-(1/8:ℝ))) Z le_rfl h l
+    have hmL0 : 0 ≤ layerB ν (εS k) (nS k) ((nS k:ℝ)^(-(1/8:ℝ))) (2*i+4) (‖Z‖+Real.sqrt (nS k)*‖cSum B Z‖) := Real.sqrt_nonneg _
     have L1 := hlv i hi Z Rise Rs Er Esw hRise hRs (rgCut (T^C0) κg τg (nS k)) hmL
     have g1 : _ ≤ testRho ν (2*i+4) (nS k) (εS k) (T^C0) (T^C0) Q1 κ1 τ1 Bd1 T ‖Z‖ ‖cSum B Z‖
         ‖cSum (perGen ν (nS k) (MS k)) Z‖ :=
@@ -207,7 +207,7 @@ theorem test_levels {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
     have LT := level_test p (hε0 k) (hs k) hT0 hT' (T^C0) H' a τi z a' τ' z' happ hr1 hr2 happ' hr1' hr2' hdTT Z
       g1 g2 hSnT hSnP hSnn hSs12 (hdn.trans hκn) hb00 (le_split L1 _) hmg'
     have hP0 := hins (nS k) (MS k) (hε0 k) (hs k) hn0 hT0 a τi z happ hr1 hr2 hBdT hHT hτb
-      (rgCut (T^C0) κ2 τ2 (nS k)) (2*i+4) one_pos Z le_rfl
+      (rgCut (T^C0) κ2 τ2 (nS k)) (2*i+4) (Real.rpow_pos_of_pos hn0' (-(1/8:ℝ))) Z le_rfl
     have mP := rhoB_mono_sa (j:=2*i+4) (Q:=Q2) (κ:=κ2) (τ₀:=τ2) (R:=rgCut (T^C0) κ2 τ2 (nS k)) (Bd:=Bd1) (T:=T)
       (Cp:=‖cSum (perGen ν (nS k) (MS k)) Z‖) hsa hrC hQ2 hHT (norm_nonneg Z) hmL0 (Nat.cast_nonneg _)
     unfold rhoB at mP
@@ -230,8 +230,8 @@ theorem test_levels {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
     dsimp only [Sn,Ss,Sw,Kc,Hr,B,U] at hR LT ⊢
     linarith
   · intro i hi Z
-    have hmL := fun h l => layer_coarse' p (hε0 k) (hs k) hn0 one_pos Z le_rfl h l
-    have hmL0 : 0 ≤ layerB ν (εS k) (nS k) 1 (2*i+4) (‖Z‖+Real.sqrt (nS k)*‖cSum B Z‖) := Real.sqrt_nonneg _
+    have hmL := fun h l => layer_coarse' p (hε0 k) (hs k) hn0 (Real.rpow_pos_of_pos hn0' (-(1/8:ℝ))) Z le_rfl h l
+    have hmL0 : 0 ≤ layerB ν (εS k) (nS k) ((nS k:ℝ)^(-(1/8:ℝ))) (2*i+4) (‖Z‖+Real.sqrt (nS k)*‖cSum B Z‖) := Real.sqrt_nonneg _
     have L1 := htp i hi Z (rgCut (T^C0) κg τg (nS k)) hmL
     have g1 : _ ≤ testRho ν (2*i+4) (nS k) (εS k) (T^C0) (T^C0) Q1 κ1 τ1 Bd1 T ‖Z‖ ‖cSum B Z‖
         ‖cSum (perGen ν (nS k) (MS k)) Z‖ :=
@@ -246,7 +246,7 @@ theorem test_levels {ν : ℝ} (p : 0<ν) {e0 : ℝ} (he0 : 3*e0<ν^4) (he0p : 0
     have LT := level_test p (hε0 k) (hs k) hT0 hT' (T^C0) H' a τi z a' τ' z' happ hr1 hr2 happ' hr1' hr2' hdTT Z
       g1 g2 hSsT hSsP hSsn hSs12 hdz hb00 (le_split0 L1 _) hmg'
     have hP0 := hins (nS k) (MS k) (hε0 k) (hs k) hn0 hT0 a τi z happ hr1 hr2 hBdT hHT hτb
-      (rgCut (T^C0) κ2 τ2 (nS k)) (2*i+4) one_pos Z le_rfl
+      (rgCut (T^C0) κ2 τ2 (nS k)) (2*i+4) (Real.rpow_pos_of_pos hn0' (-(1/8:ℝ))) Z le_rfl
     have mP := rhoB_mono_sa (j:=2*i+4) (Q:=Q2) (κ:=κ2) (τ₀:=τ2) (R:=rgCut (T^C0) κ2 τ2 (nS k)) (Bd:=Bd1) (T:=T)
       (Cp:=‖cSum (perGen ν (nS k) (MS k)) Z‖) hsa hrC hQ2 hHT (norm_nonneg Z) hmL0 (Nat.cast_nonneg _)
     unfold rhoB at mP

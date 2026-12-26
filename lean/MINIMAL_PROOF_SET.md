@@ -820,6 +820,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `slab_sizes`：对 `rec_slab_F` 关于 $l\le P$ 求和，得 $\|Z_i(r)\|+\sqrt n\|\mathsf C_jZ_i(r)\|\le\sum_{l\le P}\mathrm{recF}_{i,l}$，对 $r\in[0,R]$ 成立。
   - `recF_unif`：沿序列，对一切 $i\le m$、$l\le P$，`recF` 不超过同一个 coarse 尺寸 $Y$（由 `pw_exp_le`、`recF_le` 得到）。
   - 用途：它给出 `negl_levelRemB` 等可略引理所需的 $F=\|Z\|$ 为 coarse 与 $\|\mathsf C_jZ\|\le G/\sqrt n$。这些引理用于 `interval_energy` 的 `hη1`、`hη2` 与 `hend`。
+- **修正（`test_levels` 的层界参数）**：`testRho` 里的层界 `layerB` 原取 $\delta=1$。这时 $\mathrm{layerB}\ge2(\nu^2+12)^{1/4}F$，不是可略量，`hη1` 无法沿序列闭合。现改为 $\delta=n^{-1/8}$，与 `negl_layerB`、`negl_cper` 一致。`layer_coarse'` 对任意 $\delta>0$ 成立，所以 `test_levels` 的证明只换了这一参数。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
