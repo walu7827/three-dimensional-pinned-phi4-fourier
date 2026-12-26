@@ -408,3 +408,5 @@
 #print axioms SlabHeat3D.negl_layerB
 #print axioms SlabHeat3D.cper_le
 #print axioms SlabHeat3D.negl_cper
+#print axioms SlabHeat3D.cSum_pair_rel
+#print axioms SlabHeat3D.ins_switch

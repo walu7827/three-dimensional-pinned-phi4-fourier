@@ -644,6 +644,14 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - le:gr-layer 第三式的层界取 $\delta=n^{-1/8}$ 后可略（`negl_layerB`），即纸面的 $n^{-1/16+o(1)}$；
     - le:gr-shift 第一式在粗输入下：$\|\mathsf J_jZ\|\le F/\sqrt n+j\,\mathrm{rootShiftC}\,F+jA\cdot\mathrm{layerB}+\sqrt j\sqrt{F^2/\sqrt n}$（`cper_le`）。此界沿序列可略（`negl_cper`），即纸面 le:gr-shift 的 $\|\mathsf J_jZ\|\le n^{-1/32+o(1)}$。
   - 用途：`level_slab` 余项 $\rho$ 中的 $j(B_d+T^{-2})H\|\mathsf C_{\rm per}Z\|$ 与层质量 $m_L$ 两项，由此成为可略量乘粗因子。
+- **层不等式中插入截断的切换**（`M4InsSwitch.lean`，已机器验证）：`eigMat_sub`、`DT_add_eig`、`cSum_pair_rel`、`ins_switch`。
+  - 结构上的必要步：technical.tex 的检验用截断 $T_*$（随 $n$ 增长）的插入 $\mathcal P_j$，而 `level_slab` 只在固定截断 $T$ 下证明，常数 $K,\delta,C_f,D_0,\kappa_e,\dots$ 依赖 $T$（如 $\kappa_e\propto T$）。所以不能直接取 $T=T_*$。
+  - 纸面 le:dir-return 的处理："the same treatment of $\mathcal P_j$ … leaves the real part $-\lambda a$, with periodic approximation and tail at most $CT_*^{-1/6}\|Y_h\|^2$"，即逐腿比较。
+  - 此处实现：两组三角逼近（截断 $T$、$T'$）给出的插入，与 $S^{\otimes j}$ 配对之差至多为
+    $$c^j\|Z\|(\rho+\rho')+j\sqrt c\,(T'^{-2}+T^{-2}+\delta_T)\sqrt w\,N^S$$
+    （`ins_switch`），其中 $|d^{T'}-d^T|\le\delta_T$（由 `dT_tail`，$\le2D(1+T)^{-1/6}$）。
+  - 证明：由 `gr_shift_leg`，$\mathcal P_jZ=\mathsf C(e^{g})Z$ 至多差 $\rho$；$|g'-g|\le T'^{-2}+T^{-2}+\delta_T$。差的单腿和按 `pair_leg_cs` 读，相对误差不带 $C^j$（`cSum_pair_rel`）。只有两个 $\rho$ 带 $c^j$，且二者 $n$-小。
+  - 用法：取固定 $T$ 足够大，使 $2b_0\sqrt c\,\varepsilon'\sqrt w\le\xi/2$，再以检验的 $T_*$ 作 $T'$。层不等式的余量减半，余项多出 $2b_0c^j\|Z\|(\rho+\rho')$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
