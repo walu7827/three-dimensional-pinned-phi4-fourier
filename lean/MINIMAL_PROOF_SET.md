@@ -1008,6 +1008,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 现有的 `Negl` 引理（`negl_layerB`、`negl_cper`、`negl_kerG_tail`、`negl_oldB`、`negl_insSum`、`expSmall_lastInsB` 等）覆盖大部分分量。
   - 读回清单第 5 项（末升，$\int\lVert Z_m\rVert\le CB_*e^{-k^8}$ 来自 gr-sum 第一式）用同一实例化。
 - **gr-sum 的相对误差沿序列（M4GrDelta）**：`gr_delta_seq` 对 $\delta_T=D_*(1+T_*)^{-1/6}$（$T_*=e^{ku_*}$）证明最终有 $\delta_T\le\frac12$，且对 $i\le m_{\rm test}$ 有 $((1-\delta_T)/(1+\delta_T))^i\ge\frac12$。这两条是 `gr_sum_slab_coarse` 的条件。证明用 $u_*\ge\frac12$ 得 $(1+T_*)^{-1/6}\le e^{-k/12}$，再用 $m_{\rm test}\le34(1+k)$ 与 Bernoulli 不等式。对应纸面 "the tail bound $CT_*^{-1/6}$ … costs $\exp(-ku_*/6+O(k))$"。
+- **gr-sum 的双截断（M4RetIdent、M4SumCoarse2）**：`gr_sum_slab_coarse` 把下降核截断与插入乘子截断合用一个 $T$。若取 $T=T_*$，下降恒等式中 $\int_{T_*}^{nr}$ 的核尾（`newErrS` 的 $3\int_T^{nr}g\,Z_s$）是加性的，只有 $T_*^{-1/6}$ 小，压不过阻尼链中的 $e^{Ck^8}$。纸面 le:gr-identities 的做法是：下降在 $U_*$ 截断，"the kernel is completed from $U_*$ to $n$ at cost $U_*^{-c}$"；$T_*$ 只经 gr-loc 第三行以相对误差 $\delta_1$ 进入，且作用于已求和的张量（"The tensors must be summed before this bound is applied"）。
+  - `retG_one_eq`：权 $S=1$ 的返回生成元 `retG 1` 等于 $6(KU^*)_{[j]}$，其中 $KU^*$=`returnMatrix203`。因此 `desc_slab_unif` 取 $S_s=S_l=1$ 时恰好给出 gr-sum 的下降输入。
+  - `ret_tail_le`：$\langle W,6(\int_{[0,T_d]}KU^*)_{[j]}W\rangle\le\langle W,6(\int_{[0,T]}KU^*)_{[j]}W\rangle+6jK_t\lVert W\rVert^2$，其中 $K_t\ge\int_T^{T_d}\lVert K\rVert$。
+  - `gr_sum_slab_coarse2`：与 `gr_sum_slab_coarse` 相同，但下降输入 $e_{i,l}$ 用截断 $T_d\ge T$，相对误差变为 $\delta=D_*(1+T)^{-1/6}+6K_t/c_0$，其中 $c_0$ 来自 `lam_lower` 的 $c_0j\lVert Z\rVert^2\le\langle Z,\Lambda_{[j]}Z\rangle$。尾项由此被相对吸收，即纸面 "Since $A_i\ge cj_iN_i$, the error $\delta_1j_iN_i$ is absorbed in $\delta_1A_i$"。阻尼链将取 $T=T_*$、$T_d=U_*$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
