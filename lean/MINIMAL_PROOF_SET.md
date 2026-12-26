@@ -815,6 +815,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 局部截断半径取 $R=n^{1/20}$（`negl_locCut`）。
   - 仍作为假设的有：源的尺寸 $B X_\chi\|S_0\|$、$X_\chi\|G\|$ 为 coarse；升次与插入代价 $\le e^{C(1+k^2u_*)}$（实例化时由 `rise_cost_exp`、`insert_cost_exp` 给出）。
   - 尺度说明：$S_0=n\varepsilon\mathsf R_2G$ 的范数约为 $\sqrt n\|G\|$。这里要求 $X_\chi\|S_0\|$ 为 coarse，所以实例化时需先按 (weak) 对 $F$ 的齐次性把源归一化。这一步尚待接线。
+  - **尺度缺口（2026-12-25 核对，修正上条）**：只靠齐次性归一化不够。
+    - `rec_slab_coarse` 对第 0 层只用了 $\|Z_{0,0}\|\le R\,X_\chi\|S_0\|\sim\sqrt n\|G\|$（压缩半群加时间积分），没有用到 $S_0=n\varepsilon\mathsf R_2G$ 本身是一次上升。
+    - 于是下降误差与各 $\eta$ 都是「可略量 $\times$ 粗因子 $\times n\|G\|^2$」，而能量主项是 $O(\|G\|^2)$（`src_eta` 的 $C_{\rm src}\propto\|G\|^2$）。可略量的指数（如 $U_*^{-1/6}$ 给出的 $n^{-1/60000}$）远小于 1，所以比值不趋于零。
+    - 纸面 (gr-coarse-in) 要求 $\|Z\|+\sqrt n\|\mathsf C_jZ\|\le$ 粗因子（$\|F\|\le1$），即第 0 层也须付上升的时间平方估计。`slab_duh_rise` 对一般次数 $d$ 成立，取 $d=1$ 得 $\|Z_{0,0}(r)\|\le|n\varepsilon|\sqrt{4n^{-1}\mathrm{riseQ}\,r}\,X_\chi\|G\|=\sqrt{4b_0\mathrm{riseQ}\,r}\,X_\chi\|G\|$，与更高层的 `riseK` 同型。
+    - 待办：把 `rec_slab_coarse` 及其下游（`rec_slab_coarse_le`、`rec_slab_F`、`rec_small_r`、`desc_test_pt`、`negl_descTest`、`slab_sizes`）的第 0 层输入改为一般的 $X_{00}$ 并附假设 $\|Z_{0,0}\|\le X_{00}$，再用上式供给。需另查 `rec_small_r`（$\|Z(r)\|\le r\cdot$粗因子）在 $X_{00}\propto\sqrt r$ 时的用法。
 - `long_window`（M4LongWindow）：长返回窗口只占用一小部分余量。`interval_energy` 要求 $\theta\ge12b_0\int_T^{T'}g_A$ 且 $2\theta\le\xi_l/2$。取 $g_A=\mathrm{kerG}$（`sloc_seq` 取 $B_t=1$ 给出一致常数），则尾积分 $\le13Lc_{\rm mix}a^4\sigma^2(1+T)^{-1/13}$（`kerG_tail_le`）。因此对一切足够大的固定 $T$，取 $\theta=\xi_l/4$ 即可，且对 $T'\ge T$、$b_0\in[0,b_+]$ 一致。这就是 `interval_energy` 的 `hθ`、`hθξ`；`hA` 的 $g_A\le c$ 由 `kerG_le` 给出。
 - `slab_sizes`、`recF_unif`（M4SlabSizes）：求和张量的尺寸。
   - `slab_sizes`：对 `rec_slab_F` 关于 $l\le P$ 求和，得 $\|Z_i(r)\|+\sqrt n\|\mathsf C_jZ_i(r)\|\le\sum_{l\le P}\mathrm{recF}_{i,l}$，对 $r\in[0,R]$ 成立。
