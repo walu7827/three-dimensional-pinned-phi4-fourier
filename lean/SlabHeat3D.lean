@@ -928,6 +928,7 @@ import SlabHeat3D.M4TestParams
 import SlabHeat3D.M4EnergyIterate
 import SlabHeat3D.M4LayerNegl
 import SlabHeat3D.M4InsSwitch
+import SlabHeat3D.M4SnLower
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

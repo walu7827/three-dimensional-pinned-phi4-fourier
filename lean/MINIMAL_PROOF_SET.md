@@ -652,6 +652,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     （`ins_switch`），其中 $|d^{T'}-d^T|\le\delta_T$（由 `dT_tail`，$\le2D(1+T)^{-1/6}$）。
   - 证明：由 `gr_shift_leg`，$\mathcal P_jZ=\mathsf C(e^{g})Z$ 至多差 $\rho$；$|g'-g|\le T'^{-2}+T^{-2}+\delta_T$。差的单腿和按 `pair_leg_cs` 读，相对误差不带 $C^j$（`cSum_pair_rel`）。只有两个 $\rho$ 带 $c^j$，且二者 $n$-小。
   - 用法：取固定 $T$ 足够大，使 $2b_0\sqrt c\,\varepsilon'\sqrt w\le\xi/2$，再以检验的 $T_*$ 作 $T'$。层不等式的余量减半，余项多出 $2b_0c^j\|Z\|(\rho+\rho')$。
+- **修正权的下界与切换后的层不等式**（`M4SnLower.lean`，已机器验证）：`wLeg_le_of_lower`、`bil_half_lower`、`bil_Sn_lower`、`level_ins_switch`。
+  - `ins_switch` 的逐腿读数需要 $W_h(1)\le wN^S$：
+    - 对 $S_s$，由 $S_s\ge\frac12$ 得 $w=2$；
+    - `level_slab` 的修正权 $S_n=S_s+n^{-1}\mathrm{sym}K_c$ 满足 $\|S_n-S_s\|\le\kappa_e/n$。当 $\kappa_e/n\le\frac14$ 时 $S_n\ge\frac14$（`bil_Sn_lower`），于是 $W_h(1)\le4N^{S_n}$（`wLeg_le_of_lower`）。
+  - `level_ins_switch`：若层不等式以插入配对 $X$、余量 $\xi$ 成立，且 $|X'-X|\le E+j\kappa N$、$2b_0\kappa\le\xi/2$，则以 $X'$、余量 $\xi/2$ 成立，余项加 $2b_0E$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
