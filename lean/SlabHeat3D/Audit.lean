@@ -604,3 +604,5 @@
 #print axioms SlabHeat3D.shiftErr3
 #print axioms SlabHeat3D.ins_coarse3
 #print axioms SlabHeat3D.gr_sum_slab_coarse3
+#print axioms SlabHeat3D.int_decay76
+#print axioms SlabHeat3D.kernel_tail
