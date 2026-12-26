@@ -170,7 +170,7 @@ theorem diag_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ)
       ∀ C : Matrix (SlabCoord (Site (nS k) (MS k))) (SlabCoord (Site (nS k) (MS k))) ℝ,
       ∀ (hχ : Continuous (testChi (testB (nS k)))),
       SlotSymmetric (matSlot C) → ‖(WithLp.toLp 2 (matSlot C) : Ten (SlabCoord (Site (nS k) (MS k))) 2)‖=1 →
-      ∀ i < mTest (nS k),∀ r ∈ Icc 0 (testB (nS k)),
+      ∀ i ≤ mTest (nS k),∀ r ∈ Icc 0 (testB (nS k)),
       ∀ (ρ : ℝ) (O : symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*(i+1)+1+1) →ₗ[ℂ] (Phase (nS k) (MS k) → ℂ))
         (E : symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*(i+1)+1+1) ≃ₗ[ℂ]
           symmetricTensors (SlabCoord (Site (nS k) (MS k))) (2*(i+1)+1+1))
@@ -211,7 +211,7 @@ theorem diag_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ)
   have hgE : 0 ≤ gradeExponent (1:ℝ) 1 := by unfold gradeExponent; positivity
   have hA0 : 0 ≤ Aexp := by positivity
   -- sequences
-  set Kk : ℕ → ℕ := fun k => 2*mTest (nS k)+1 with hKd
+  set Kk : ℕ → ℕ := fun k => 2*mTest (nS k)+3 with hKd
   set rr : ℕ → ℕ := fun k => rbStar (nS k) with hrrd
   set Rk : ℕ → ℕ := fun k => rr k+rr k+(rr k+rr k) with hRd
   set ek : ℕ → ℝ := fun k => cutErr t L (rr k) with hekd
@@ -295,7 +295,7 @@ theorem diag_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ)
           (scTest (nS k)) (a k) (τ k) (z k) (testChi (testB (nS k))) C hχ (Pstar (nS k)) i r
     set Z := zTTr (hε0 k) (hs k) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0)
           (scTest (nS k)) (a k) (τ k) (z k) (testChi (testB (nS k))) C (Pstar (nS k)) i r with hZd
-    have hF := hFk (WithLp.toLp 2 (matSlot C)) hCs hC1 i hi.le r hr
+    have hF := hFk (WithLp.toLp 2 (matSlot C)) hCs hC1 i hi r hr
     have hFZ : ‖Z‖ ≤ FS k := by
       have : 0 ≤ Real.sqrt (nS k)*‖cSum (j:=2*i+4) (energyDriftMatrix U)ᵀ Z‖ := by positivity
       exact le_trans (le_add_of_nonneg_right this) hF
@@ -313,7 +313,7 @@ theorem diag_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ)
     -- small conditions
     have hKi : ((2*i+1+4:ℕ):ℝ) ≤ (Kk k:ℝ)+4 := by
       simp only [hKd]; push_cast
-      have : (i:ℝ)+1 ≤ mTest (nS k) := by exact_mod_cast hi
+      have : (i:ℝ) ≤ mTest (nS k) := by exact_mod_cast hi
       linarith
     have sml : ∀ a' : ℝ,0 ≤ a' → a' ≤ Aexp → ∀ j : ℕ,j ≤ 2*i+1+4 →
         εS k*Real.exp (a'*((j:ℝ))^4) ≤ 1/10 := fun a' ha' haA j hj => by
@@ -335,7 +335,7 @@ theorem diag_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ)
     -- the slab estimate
     have key := diag_slab (ν:=1) one_pos (hε0 k) (hs k) (k:=2*i+1) hD hρ0 sm h3k sm3 sm4 h2k
       (symC _ (sym_of_fixed hZ)) (rbStar (nS k)) ra ral ri ril hLn CL1 (hβ0 k) hc0 hd0
-      (fun {_} e u v ic c => hβk (WithLp.toLp 2 (matSlot C)) hCs hC1 i hi.le r hr hZ e u v ic c)
+      (fun {_} e u v ic c => hβk (WithLp.toLp 2 (matSlot C)) hCs hC1 i hi r hr hZ e u v ic c)
     have hm := mass_cSum (star194 U 1 (εS k)) U Z
     have e1 : (symC _ (cSum_zTTr_sym (hε0 k) (hs k) ((nS k:ℝ)*εS k^2) (Tst (nS k)^C0)
           (scTest (nS k)) (a k) (τ k) (z k) (testChi (testB (nS k))) C hχ (Pstar (nS k)) r i
@@ -371,7 +371,7 @@ theorem diag_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ → ℝ)
         nlinarith
       linarith
     have her : erate 1 (2*(2*i+1)+6) (rbStar (nS k)) ≤ erate 1 (2*Kk k+6) (rbStar (nS k)) :=
-      erate_mono one_pos (show 2*(2*i+1)+6 ≤ 2*(2*mTest (nS k)+1)+6 by omega) _
+      erate_mono one_pos (show 2*(2*i+1)+6 ≤ 2*(2*mTest (nS k)+3)+6 by omega) _
     have hbrk : Real.sqrt (count194 (rbStar (nS k)))*tq (Rk k) (rowAllC 1 (ek k) (ek k) (ek k))
         (rowAllD 1 (ek k) (ek k) (ek k)) (βS k) l+erate 1 (2*(2*i+1)+6) (rbStar (nS k))*l+εS k*l ≤ br k := by
       simp only [hbrd]

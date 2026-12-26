@@ -241,7 +241,7 @@ theorem grade_rest_seq (nS MS : ℕ → ℕ) [∀ k,NeZero (MS k)] (εS : ℕ �
   have hEn := (hEk' G hCs hC1).1 r hr
   have hE0 := facW_slab_le (hε0 k) (hs k) _ _ _ _ _ _ _ G _ _ hξ0.le hEn (i:=i) hi.le
   have hE1 := facW_slab_le (hε0 k) (hs k) _ _ _ _ _ _ _ G _ _ hξ0.le hEn (i:=i+1) hi
-  have hdiag := hβk C hχ hCs hC1 i hi r hr (rg (i+1)) (Og (i+1)) (Eg (i+1)) (Qg (i+1)) (hD (i+1)) (hrg0 _) (hrgle _)
+  have hdiag := hβk C hχ hCs hC1 i hi.le r hr (rg (i+1)) (Og (i+1)) (Eg (i+1)) (Qg (i+1)) (hD (i+1)) (hrg0 _) (hrgle _)
   have hdesc0 := hdk G hCs hC1 i hi r hr
   have hT0 : 0 ≤ Tst (nS k) := by unfold Tst; positivity
   have hUn : Ustar (nS k) ≤ nS k := Ustar_le_self hn1

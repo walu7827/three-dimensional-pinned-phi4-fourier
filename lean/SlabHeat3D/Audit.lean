@@ -713,3 +713,5 @@
 #print axioms SlabHeat3D.int_slab_le_scSum
 #print axioms SlabHeat3D.top_rise_seq
 #print axioms SlabHeat3D.residual_int_le
+#print axioms SlabHeat3D.first_seq
+#print axioms SlabHeat3D.profile_int_le
