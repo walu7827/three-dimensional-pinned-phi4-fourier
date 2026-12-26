@@ -1072,6 +1072,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `damp_generic`（通用版）：对任意连续张量族 $Z_i$，若满足 le:gr-sum 的层形式（`hrec`）、$\Lambda$ 的上下界，以及起点 $(1+\xi)^{2k+4}\|Z_k\|^2\le C_e$，则 $\int_0^B\sum_ie^{c(i+2)}|s_i|\|Z_i\|$ 不超过 $\sum_he^{c(k+h+2)}R_h$，其中 $L_k\le4\ell_1l_1C_e(1+k)^2e^{-2c_2k}$，$c_2=\log(1+\xi)$。
   - `damp_seq`（序列版）：沿测试序列，对每个 $c<c_2$，阻尼读回在规范化源上一致地小于同一个 ExpSmall 序列。输入为 `grsum_seq`、`energy_seq`（取第一部分）、`Lam_bounds` 与 `damp_seq_small`。
   - 实现说明：通用版先对抽象的 $Z$ 证明，序列版再代入 `scSum`；直接对具体 `scSum` 证明会超时。
+- **检验的普通范数（M4LamNorm）**：`slab_gr_weak` 要求检验按 $\lVert x\rVert\le1$、$\lVert\Pi_W\mathcal K^*x\rVert\le1$ 归一，而 `WeakTestFor2` 的读回用加权范数 $\lVert x\rVert_-=\lVert\Lambda^{-1}x\rVert$（权 $e^{-cl}$）。
+  - `norm_le_lamI`：对 $c\ge0$，$\lVert v\rVert\le(m+2)e^{c(m+1)}\lVert v\rVert_-$。
+  - 沿序列 $m=m_*\le10k+1000\log(2+\log n)$，所以换算因子是 $e^{O(ck)}$ 乘 $\log n$ 的幂。由 $k\approx(\log n)^{1/11}$，后者是 $e^{O(\log k)}$。读回第 5 项（末升）的衰减 $e^{-k^8/2}$ 足以吸收它。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
