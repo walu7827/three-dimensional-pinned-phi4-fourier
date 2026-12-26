@@ -1173,6 +1173,15 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **M4 估计 (weak) 沿序列：`WeakEstimate ℓ` 已验证（`weakEstimate_of_pos`，M4WeakFinal.lean）**。对每个 ℓ>0：
   - `weak_seq`（3ε<1、ε→0 的序列）：T_* 数据取自 tstar_fun，对角分级族取自 dge_family_seq，c=min(c_2,c_3)/2。对每个非零 F=Π_2F，由 dF_paper 得 F=O_2C 与 D_F 的纸面形式；取 λ=1/‖C‖，对 λF 再用 dF_paper 得 C'，由 O_2 在对称系数上单射（`o2_inj`，来自 `slot_norm_le_o2`）知 C'=λC，‖C'‖=1，且 ‖λF‖≥1（F_norm_ge）。weakTest2_of_zPol 的四个输入分别为：ι=B_*/4≤∫χ（testChi_int）、zpol_norm_seq 的两个范数界（a=|aS_k|、s=sS+1）、read_seq_full 的残差界（e=|e_k|）。weakAt_of_test_mul 给出 δ=(a+e)/(B_*s+e) ≤ a+e ≤ cutError b_δ、C_0=(B_*s+e)/(B_*/4) ≤ 4s+4，与 k 无关。
   - `weakEstimate_of_pos`：WeakEstimate 只假设 nε²→ℓ；由此 ε→0（negl_eps），故 3ε<1 终究成立。把 ε 在有限多项上改为 0 得到满足全部序列假设的 ε'，在 ε'=ε 处 `weakAt_eps_congr` 把 WeakAt 搬回。没有纸面以外的假设。
+- **论文定理 2.1 与推论 2.3 的无条件组装（MainTheorem.lean）**：此前 M2 的观测极限 `physical_observation_limit`、M6 的 `intercept_kinetic_identification`、M7 的 `m7_intercept_eq` 都以 `PoissonApproximation`（含截距收敛 g_n→𝒢 这一字段）为前提。本文件按纸面 microscopic.tex §"Identification of the limit" 消去这一前提：
+  - `estimate_p_seq`：把 `estimate_p`（M3+M4）用于 n≥1 的序列（n=k+1，`shiftTrial` 按 n 拼接试探）。`WeakEstimate`/`StableEstimate` 要求对所有 k 都有 a·n≤M≤b·n，这在 n=0 处不可能成立，所以取平移序列。
+  - `bridge_at_width`：在宽度 λ=αnε² 处用 (bridge)（`physical_width_bridge`），得 |G_n(λ/n)−g_n| ≤ E²+E|⟨B,p_n⟩|^{1/2}，E=2max(C,1)√(αℓ)。
+  - `intercept_source_bounded`：在 α=1 处由同一桥式和命题 4.2 的收敛（`width_kinetic_limit`）自举（`m6_bootstrap`），得 |⟨B,p_n⟩|^{1/2} 终究有界。纸面把它吸收进常数 C_ℓ。
+  - `intercept_tendsto`：limsup|g_n−G_ℓ(α)| ≤ φ(α)→0，再由 α=0 处的连续性（`m7_kinetic_zero_width`）得 (eq:gn) g_n→G_ℓ(0)。截距收敛因此是证明出来的，不是假设。
+  - `poisson_approximation_seq`：沿每个容许序列构造 𝒢=G_ℓ(0) 的 `PoissonApproximation`。
+  - `main_theorem`（th:main）：固定 ℓ>0、0<β<1/11，在 lo_n≤s≤exp((log n)^β)（lo_n→∞）上一致地，浴热与每个截面的响应读数和涨落读数都收敛到 𝒢=G_ℓ(0)>0；且 ℓG_ℓ(0)→K=⟨v,A_-^{-1}v⟩>0。
+  - `measurement_corollary`（cor:measurement）：在 t_n=n log n（β=1/22，`log_le_window`）处，ε²n 乘各读数（对所有截面一致）收敛到 ℓG_ℓ(0)，再令 ℓ→∞ 收敛到 K。
+  - 假设只有纸面的 a≤M/n≤b（n≥1）、ε≥0、nε²→ℓ>0，模型取 ν=g=1（与 M4 相同）。定理 2.1 中 "唯一的板电导" 即 zeroWidth（零宽形式的下确界，M7）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
@@ -1183,11 +1192,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 
 ## M5 与完整集合①共用的验证
 
-M0、M1、M2、M3、M5、M6、M7 已验证。M4 仍待完成。M5 与①使用同一个定理，详细依赖见[六阶段对照](PROOF_MAP.md#本轮按六阶段核对)。
+M0–M7 全部已验证（M4 于 2026-12-26 完成）。论文定理 2.1 与推论 2.3 已无条件组装：[main_theorem](SlabHeat3D/MainTheorem.lean)、[measurement_corollary](SlabHeat3D/MainTheorem.lean)。M5 与①使用同一个定理，详细依赖见[六阶段对照](PROOF_MAP.md#本轮按六阶段核对)。
 
 - R24 (227) 及 R25 的固定时间窗差已在原模型证明。前者保留任意正参数，后者取 $\alpha=1$，用同一个上端和任意内点下端识别连续极限。原始温差导数、面积和观测时间见 [PhysicalStatementChecks.lean](PhysicalStatementChecks.lean)。
 - [论文附录 A 最后一节](../papers/three_dimensional_fourier/sections/crossing.tex#L336) 对应的谐板恒等式、两个归一体积迹和自由输运边界等式已完成。由 (232) 与带权差推出 (233)，预定出射热平均在每个正时间紧区间上都是同一极限。
-- 这完成命题 4.2 的第一部分。第二部分的移动正宽识别属于 M6。论文定理 2.1 和推论 2.3 仍有 M4 待证。
+- 这完成命题 4.2 的第一部分。第二部分的移动正宽识别属于 M6。论文定理 2.1 和推论 2.3 已组装（见 MainTheorem.lean）。
 
 ## M3，论文附录 B（二次矩阵稳定性），已验证
 

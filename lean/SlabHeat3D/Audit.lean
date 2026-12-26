@@ -735,3 +735,13 @@
 #print axioms SlabHeat3D.weak_seq
 #print axioms SlabHeat3D.weakEstimate_of_pos
 #print axioms SlabHeat3D.estimate_p
+#print axioms SlabHeat3D.shift_eventually
+#print axioms SlabHeat3D.estimate_p_seq
+#print axioms SlabHeat3D.bridge_at_width
+#print axioms SlabHeat3D.intercept_source_bounded
+#print axioms SlabHeat3D.intercept_tendsto
+#print axioms SlabHeat3D.poisson_approximation_seq
+#print axioms SlabHeat3D.main_theorem
+#print axioms SlabHeat3D.log_le_window
+#print axioms SlabHeat3D.scaled_close
+#print axioms SlabHeat3D.measurement_corollary

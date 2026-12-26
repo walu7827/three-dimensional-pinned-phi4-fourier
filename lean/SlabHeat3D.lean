@@ -1037,6 +1037,7 @@ import SlabHeat3D.M4Sel0Seq
 import SlabHeat3D.M4ReadSeq
 import SlabHeat3D.M4NormSeq
 import SlabHeat3D.M4WeakFinal
+import SlabHeat3D.MainTheorem
 import SlabHeat3D.M4GradeTopSeq
 import SlabHeat3D.M4MidGradeSeq
 import SlabHeat3D.M4TestRemNegl
