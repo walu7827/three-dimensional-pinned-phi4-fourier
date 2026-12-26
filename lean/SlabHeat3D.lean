@@ -949,6 +949,7 @@ import SlabHeat3D.M4DescTest
 import SlabHeat3D.M4DescTestNegl
 import SlabHeat3D.M4LongWindow
 import SlabHeat3D.M4SlabSizes
+import SlabHeat3D.M4SeedCoarse
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

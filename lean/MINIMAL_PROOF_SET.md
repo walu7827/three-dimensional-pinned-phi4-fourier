@@ -874,6 +874,10 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 内部由 `rec00_rise`、`rec_slab_F0` 供给。
   - `recF_unif` 的假设是 $x_{00}$ 种子 coarse 与 $X_\chi\|S_0\|/\sqrt n$ coarse；它用 `recF_le'`。
 - 至此 MPS 尺度缺口所列下游都已改完。
+- `coarse_x00`、`coarse_src_div`（M4SeedCoarse）：在 $b_0=n\varepsilon^2\le\ell_1$ 时：
+  - 上升种子 $x_{00}=\sqrt{b_0}\sqrt{4QR}\,X_\chi\|G\|$ 是 coarse（$R$、$C$、$X_\chi\|G\|$ coarse）；
+  - $X_\chi\|S_0\|/\sqrt n\le\sqrt{b_0}\rho_1X_\chi\|G\|$ 是 coarse。
+- 这两条正是 `negl_descTest`、`recF_unif` 改后的假设，尺度缺口闭合。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
