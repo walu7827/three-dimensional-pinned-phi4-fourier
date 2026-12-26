@@ -646,3 +646,5 @@
 #print axioms SlabHeat3D.rpow_quarter_mul_inv_sqrt
 #print axioms SlabHeat3D.hStar_le_ev
 #print axioms SlabHeat3D.grWeak_seq
+#print axioms SlabHeat3D.loglog_le_cut
+#print axioms SlabHeat3D.mStar_lin

@@ -1090,6 +1090,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `grWeak_seq`：沿序列，对每个检验 $x$，$d(x_{m+2})\le(\lVert x\rVert+\lVert\Pi_W\mathcal K^*x\rVert)\,n^{-1/2}e^{C(k+1)^5}$。
   - `slab_gr_weak` 的条件最终都成立：位置极大值的衰减（`slab_position_decay_q`）；$\varepsilon\le\sqrt{\ell_1}/\sqrt n$；$m+2\le2k+5$（`hStar_le_ev`，由 $h_*\le32\log(k+1)+2$）；$20C_1(k+1)^5\le\log n$（`coarse_cut11`）；关于 $m_*$ 的两个小量条件（`coarse_mStar_exp`，$n^{-1/4}\to0$）。
   - 常数 $C_1$、$C_2$ 取自 `weak_C1_exists`、`second_C2_exists`，只依赖 $\nu$、衰减常数、$\ell_1$ 与 $C_g$。
+- **$m_*$ 关于 $k$ 线性（M4MStarLin）**：$k=\lfloor(\log n)^{1/11}/\log(2+\log n)\rfloor$，$m_*+1=\lceil10k+1000\log(2+\log n)\rceil$。
+  - `loglog_le_cut`：由 $\log(2+L)^2\le484(2+L)^{1/11}$（`Real.log_le_rpow_div`）与 $L^{1/11}<(k+1)\log(2+L)$，得 $\log(2+\log n)\le1000(k+1)$（$\log n\ge1$）。
+  - `mStar_lin`：$m_*+1\le1000011(1+k)$。所以检验普通范数的换算因子 $e^{c(m_*+1)}$（`norm_le_lamI`）是 $e^{O(ck)}$。它只出现在末升读回中，被 $e^{-k^8/2}$ 吸收。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
