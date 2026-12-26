@@ -478,3 +478,5 @@
 #print axioms SlabHeat3D.recF_unif
 #print axioms SlabHeat3D.testRem_mono
 #print axioms SlabHeat3D.negl_testRem
+#print axioms SlabHeat3D.src_eta
+#print axioms SlabHeat3D.negl_srcEta

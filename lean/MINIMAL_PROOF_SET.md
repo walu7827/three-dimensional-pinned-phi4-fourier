@@ -828,6 +828,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - 插入误差（含 $T'=T_*$ 处的检验数据，$\sum|a'|,H'$ 为 coarse）由 `negl_rhoB` 控制，其层界与周期项分别由 `negl_layerB`、`negl_cper` 给出；
     - 层部分由 `negl_levelRemB` 控制。
   - 用途：`interval_energy` 的 `hη1` 第一项与 `hη2`。
+- `srcEtaB`、`src_eta`、`negl_srcEta`（M4SrcEta）：检验的源项功，即 `interval_energy` 的输入 `hη3`。
+  - `src_eta`：由 `src_slab_S`，在 $r\in[0,B]$ 上 $2\langle W^{\otimes}Z_0,\chi S_0\rangle\le C_{\rm src}\chi(r)^2+\eta_3$。
+    - $C_{\rm src}=4\|G\||b_0|w_SK\cdot13$，其中 $K=$`srcK` $\propto\|G\|$；
+    - $\eta_3=2(\mathrm{srcRemB}+4\|W-S_{\rm loc}\|\sigma^3F_0\,\mathrm{facW}_0C_\chi\|S_0\|)$。余项由 `src_rem_le` 换成与 $r$ 无关的 `srcRemB`，后一项是换权代价。
+  - `negl_srcEta`：$\|W-S_{\rm loc}\|\le K_\delta/n$ 且各尺寸为 coarse 时，$\eta_3$ 沿序列可略（`negl_srcRemB`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
