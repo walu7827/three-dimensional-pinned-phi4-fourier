@@ -821,6 +821,13 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `recF_unif`：沿序列，对一切 $i\le m$、$l\le P$，`recF` 不超过同一个 coarse 尺寸 $Y$（由 `pw_exp_le`、`recF_le` 得到）。
   - 用途：它给出 `negl_levelRemB` 等可略引理所需的 $F=\|Z\|$ 为 coarse 与 $\|\mathsf C_jZ\|\le G/\sqrt n$。这些引理用于 `interval_energy` 的 `hη1`、`hη2` 与 `hend`。
 - **修正（`test_levels` 的层界参数）**：`testRho` 里的层界 `layerB` 原取 $\delta=1$。这时 $\mathrm{layerB}\ge2(\nu^2+12)^{1/4}F$，不是可略量，`hη1` 无法沿序列闭合。现改为 $\delta=n^{-1/8}$，与 `negl_layerB`、`negl_cper` 一致。`layer_coarse'` 对任意 $\delta>0$ 成立，所以 `test_levels` 的证明只换了这一参数。
+- `testRem_mono`、`cperB`、`negl_testRem`（M4TestRemNegl）：检验层不等式的余项可略。
+  - 单调性：`testRem` 关于 $\|Z\|$、$\|\mathsf C_jZ\|$、$\|\mathsf J_jZ\|$ 单调递增（`testRem_mono`，由 `layerB_mono`、`rhoB_mono`、`testRho_mono`、`levelRemB_mono` 组成）。
+  - 周期生成元：由 $\|Z\|+\sqrt n\|\mathsf C_jZ\|\le F$ 得 $\|\mathsf J_jZ\|\le\mathrm{cperB}(F)$（`cper_le` 取 $\delta=n^{-1/8}$）。
+  - 可略性：沿序列，$F$ 为 coarse 时，`testRem` 在 $(F,F/\sqrt n,\mathrm{cperB}(F))$ 处可略（`negl_testRem`）。
+    - 插入误差（含 $T'=T_*$ 处的检验数据，$\sum|a'|,H'$ 为 coarse）由 `negl_rhoB` 控制，其层界与周期项分别由 `negl_layerB`、`negl_cper` 给出；
+    - 层部分由 `negl_levelRemB` 控制。
+  - 用途：`interval_energy` 的 `hη1` 第一项与 `hη2`。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
