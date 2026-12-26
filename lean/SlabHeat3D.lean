@@ -953,6 +953,7 @@ import SlabHeat3D.M4SeedCoarse
 import SlabHeat3D.M4SlabEnergyIter
 import SlabHeat3D.M4WeightsSeq
 import SlabHeat3D.M4RecLevelM
+import SlabHeat3D.M4TestEnergy
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

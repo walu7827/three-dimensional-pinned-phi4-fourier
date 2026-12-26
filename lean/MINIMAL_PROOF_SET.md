@@ -892,6 +892,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 拐点 $T_1$ 处的范数界由连续性得到（`norm_le_at_corner`）。
   - $\|\mathcal S_l\|\le\|\mathcal S_s\|+|\tau||S|K_A/n\le2$。
 - **M4RecLevelM**（递推粗界只到末层）：纸面 le:gr-coarse 只用于 `i≤m`，而 `gr_P_cost` 给的 `‖𝒫_{2i+4}‖` 随 `i` 增长。`rec_slab_coarse0_le`、`rec_slab_F0_le`、`rec_slab_Zd0_le`、`rec_slab_Cd0_le`、`rec_small_r_le` 是 M4RecF0/rec_small_r 的同一估计，只要求 `i≤m` 的插入界、只对 `i≤m` 下结论；`rec_slab_C_le_at` 只用本层插入界。无新增假设。
+- **M4TestEnergy**（固定 $k$ 的试探加权能量，technical.tex "The final time value"）：`test_energy`。对试探递推（源 $S_0=n\varepsilon\mathsf R_2G$）实例化 `slab_energy_iter`：
+  - descent 误差 $E_{d,i,l}=$`descTestB`（`desc_test_pt`，核界取 `weights_seq` 局部化输出 $B_t=B$）；
+  - 尺寸：`slab_sizes` 给 $\|w_iZ_i\|+\sqrt n\|\mathsf C(w_iZ_i)\|\le w_i\sum_l\mathrm{recF}\le F$；
+  - 层误差：`eta1_le`（窗口误差、descent、升次换权），输入功：`src_eta`（$\delta_W=(\kappa_e+K_W)/n$），端点：`end_le`（$A_1=A_0=$`endErrB`）。
+  - 层余项 $R_m$ 以 "$\|Z\|+\sqrt n\|\mathsf CZ\|\le F\Rightarrow R_m(i,Z)\le R_1(i)$" 输入；末次插入 `hη4` 与诸显式界 $\le\eta_0$ 作为假设，留给序列层面处理。权：$\sigma=2$，回返窗 $[0,U_*]$，$\theta=\xi_l/4$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
