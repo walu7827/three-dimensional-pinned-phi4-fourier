@@ -518,3 +518,6 @@
 #print axioms SlabHeat3D.srcEtaB_mono_S0
 #print axioms SlabHeat3D.pairB_two_win
 #print axioms SlabHeat3D.src_work_S2
+#print axioms SlabHeat3D.src_eta2
+#print axioms SlabHeat3D.negl_srcTail
+#print axioms SlabHeat3D.test_energy2

@@ -958,6 +958,8 @@ import SlabHeat3D.M4TestLastIns
 import SlabHeat3D.M4MonoAux
 import SlabHeat3D.M4MonoS0
 import SlabHeat3D.M4SrcTwoWin
+import SlabHeat3D.M4SrcEta2
+import SlabHeat3D.M4TestEnergy2
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale
