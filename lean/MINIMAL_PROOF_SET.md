@@ -971,6 +971,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 
     $e_D$ 是"上一层 descent $+\,b_0\int$ 本层 returns"的范数误差，由 `desc_slab_S` 取权 $S_s=1$（$\sigma=1$）、对 $l$ 求和给出，与能量证明中的 `descTestB` 同型。人工阻尼 $-s_i\langle h,EZ_i\rangle$ 另计（纸面 l.182 "artificial damping"）。
   - **计价**。每项经 `read_grade_le` 化为 $e^{c(k+1)}\lVert x\rVert_-\sqrt{j!}\lVert\text{误差}\rVert$，须对 $r\in[0,B_*]$ 积分并对层求和后为 $e^{-ck}$-小。$\sqrt{j!}$ 乘范数的界沿用 `test_eta_small` 的 Negl/ExpSmall 引理，因为这些误差本是范数界。待核对的是人工阻尼项与末插入项在 $\lVert x\rVert_-$ 配对下的纸面计价。
+- **读回检验的纸面归一（M4WeakTest2）**：growing.tex §"The three-leg weak test" 原句 "Fix $x$ … with $\|x\|+\|\Pi_W\K^*x\|\le1$"。附录 growing/directional 中微观方程的误差（含 le:gr-weak 的 $n^{-1/2}$ 三腿读数）都是对这样的 $x$ 给出的，按齐次性计价为 $e\lVert F\rVert(\lVert x\rVert_-+\lVert\Pi_W\mathcal K^*x\rVert_-)$，而不是只有 $\lVert x\rVert_-$。原 `WeakTestFor` 只允许 $\lVert x\rVert_-$，因此不能承接用到 gr-weak 的误差（例如选择漂移 $3n\varepsilon\langle h,Ey_s\rangle$：只用 $\lVert x\rVert$ 时其大小约为 $\sqrt{b_0}$，并不小）。
+  - `WeakTestFor2`：读回检验，误差记为 $e\lVert F\rVert(\lVert x\rVert_-+\lVert\Pi_W\mathcal K^*x\rVert_-)$。
+  - `weak_alg2`、`weakAt_of_test2`、`weakTest2_zero`、`weakTest2_smul`、`weakAt_of_test_norm2`：由此得 `WeakAt`，其中 $\delta=(a+e)/(Bs+e)$、$C_0=(Bs+e)/\iota$，仍满足 $\delta$ 为 $e^{-ck}$、$C_0$ 与 $k$ 无关。
+
+  不改变纸面陈述 (weak)，只是把纸面的归一化写进检验。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

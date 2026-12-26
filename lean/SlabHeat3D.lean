@@ -976,6 +976,7 @@ import SlabHeat3D.M4EnergySeq
 import SlabHeat3D.M4ObsNorm
 import SlabHeat3D.M4ZPol
 import SlabHeat3D.M4ReadGrade
+import SlabHeat3D.M4WeakTest2
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale

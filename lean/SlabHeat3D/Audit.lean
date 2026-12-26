@@ -559,3 +559,9 @@
 #print axioms SlabHeat3D.slotObs_norm_sq_ge
 #print axioms SlabHeat3D.grV_le_lamI
 #print axioms SlabHeat3D.abs_sum_mul_re_le
+#print axioms SlabHeat3D.WeakTestFor2
+#print axioms SlabHeat3D.weakAt_of_test2
+#print axioms SlabHeat3D.weakAt_of_test_norm2
+#print axioms SlabHeat3D.weakTest2_smul
+#print axioms SlabHeat3D.weakTest2_zero
+#print axioms SlabHeat3D.weak_alg2
