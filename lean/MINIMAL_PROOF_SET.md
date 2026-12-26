@@ -1083,6 +1083,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `top_int_generic`：对 $i=m$ 用层形式 $s_mV_m\le(1+\delta)L_{m-1}+e$，配合 $L_{m-1}\le Cj_{m-1}V_{m-1}$（`Lam_bounds`）、$V_{m-1}\le B_*C_e$ 与 $s_m\ge e^{k^8}$，得 $\int\lVert Z_m\rVert\le\sqrt{B(2Cj B C_e+e)e^{-k^8}}$。
   - `top_int_seq`：沿测试序列，在规范化源上一致地有 $\int_0^{B_*}\lVert Z_m\rVert\le D(1+k)^2e^{-k^8/2}$。输入为 `grsum_seq` 在 $i=m$ 的式、`energy_seq` 的一致界、`hStar_spec`（$s_m=s_*(h_*)\ge e^{k^8}$）。
   - 这是读回第 5 项（末升）的输入（technical.tex "the last uncancelled rise costs $Ck\exp(C(k+1)^5-k^8/2)$"）。与纸面的差别：这里不用 gr-sum 第一式，只用逐层式和能量界。
+- **末升读数的检验范数形式（M4TopRead）**：`top_read_le` 由以下四个输入组合而成：`top_rise`；$d(h)\le\Lambda_d$（le:gr-weak，`dRead_test_le`）；$\lVert O_jh\rVert\le N$（检验分级，$\le e^{c(i+3)}\lVert x\rVert_-$）配合 Gram 下界 $j!(1-\varepsilon\rho)\sum h^2\le\lVert O_jh\rVert^2$（`slotObs_norm_sq_ge`，$\varepsilon\rho\le\frac12$）；$|\mathsf RZ|\le c_{\mathsf R}\lVert Z\rVert$（`slab_raise_le`）。
+  - 结论：$|\mathrm{rise}_i|\le|n\varepsilon|\big((j+2)!(j+1)\Lambda_d+\sqrt2\sqrt{(j+2)!}\,N\,\varepsilon\rho\,c_{\mathsf R}\big)\lVert Z_i\rVert$。
+  - 第一项中 $|n\varepsilon|\Lambda_d\sim\sqrt{b_0}\,e^{C(k+1)^5}$；第二项中 $|n\varepsilon|\varepsilon=b_0$。两项都乘 $\int\lVert Z_m\rVert\le D(1+k)^2e^{-k^8/2}$（`top_int_seq`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
