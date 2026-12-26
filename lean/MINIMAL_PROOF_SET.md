@@ -897,6 +897,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 尺寸：`slab_sizes` 给 $\|w_iZ_i\|+\sqrt n\|\mathsf C(w_iZ_i)\|\le w_i\sum_l\mathrm{recF}\le F$；
   - 层误差：`eta1_le`（窗口误差、descent、升次换权），输入功：`src_eta`（$\delta_W=(\kappa_e+K_W)/n$），端点：`end_le`（$A_1=A_0=$`endErrB`）。
   - 层余项 $R_m$ 以 "$\|Z\|+\sqrt n\|\mathsf CZ\|\le F\Rightarrow R_m(i,Z)\le R_1(i)$" 输入；末次插入 `hη4` 与诸显式界 $\le\eta_0$ 作为假设，留给序列层面处理。权：$\sigma=2$，回返窗 $[0,U_*]$，$\theta=\xi_l/4$。
+- **M4TestLastIns**（固定 $k$ 的末次插入）：`test_last_ins`。`slab_coarse_Y`（le:gr-sum 第一界，阶乘范数）给出 $\sum_l4^l\|w_iZ_{i,l}(r)\|^2\le Y=(a'/b')(e^{b'B}-1)$（对 $r$ 单调）；再由 `last_ins_le` 与沿递推的插入界 $\|\mathcal PZ_{i,l}\|\le p\|Z_{i,l}\|+q$（$l\le P$），得 `slab_energy_iter` 的 `hη4`：$|2b_0\langle(c_iW)^{\otimes}Z_i,\mathcal PZ_{i,P}\rangle|\le4b_0\sigma^{j_i}(p2^{-P}Y+\sqrt Y\,w_iq)$，对任意 $\|W\|\le\sigma$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

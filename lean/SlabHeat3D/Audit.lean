@@ -504,3 +504,4 @@
 #print axioms SlabHeat3D.rec_small_r_le
 #print axioms SlabHeat3D.rec_slab_C_le_at
 #print axioms SlabHeat3D.test_energy
+#print axioms SlabHeat3D.test_last_ins
