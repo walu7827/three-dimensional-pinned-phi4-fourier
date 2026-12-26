@@ -578,3 +578,4 @@
 #print axioms SlabHeat3D.weakAt_of_test_mul
 #print axioms SlabHeat3D.zPol'_cont
 #print axioms SlabHeat3D.dTTr_cont
+#print axioms SlabHeat3D.weakTest2_of_zPol
