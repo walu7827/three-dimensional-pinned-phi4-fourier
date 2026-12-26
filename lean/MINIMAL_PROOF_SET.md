@@ -976,6 +976,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `weak_alg2`、`weakAt_of_test2`、`weakTest2_zero`、`weakTest2_smul`、`weakAt_of_test_norm2`：由此得 `WeakAt`，其中 $\delta=(a+e)/(Bs+e)$、$C_0=(Bs+e)/\iota$，仍满足 $\delta$ 为 $e^{-ck}$、$C_0$ 与 $k$ 无关。
 
   不改变纸面陈述 (weak)，只是把纸面的归一化写进检验。
+- **试探的残差按层分解（M4ReadSplit）**：纸面 technical.tex 读回 "On the left the first source and the full quadratic descent give $-\langle x,D_F\rangle\int\chi$ … All other terms are the errors bounded above"。
+  - `inner_kgV`：对 $x\in V$，$\langle x,\mathcal K_Vy\rangle=\langle x,\mathcal Ky\rangle$。
+  - `read_integrand_eq`：把 $D_F$ 写成 `dF_paper` 的形式后，`WeakTestFor2` 的被积式 $\langle x,Z_{\rm pol}'+\chi D_F+\mathcal KZ_{\rm pol}\rangle$ 等于 $\sum_i$`levelRd`$-$`riseRd`$-\chi b_02!\langle h_0,ED_nC\rangle$（`trial_slab`）。
+  - `regroup_read_levels`：由 `level_split`，每层写成 $A_i-S_i+G_i+L_i$（同次部分、人工阻尼、插入、低一级读出的 descent）。重组为 $L_0+\sum_{i<m'}(A_i+G_i+L_{i+1})+(A_{m'}+G_{m'})-\sum_iS_i$。中间各组正是 `grade_full` 所读的分级。剩下首行 $L_0$（`first_grade`）、顶层、人工阻尼与末次升次（`top_rise`），即纸面列出的未抵消项。
+  - 配套修改：`trial_read`、`trial_dF`、`trial_slab` 的 `ew`、`ew'` 只要求 $i\le m'$（原为对所有 $i$）。这是放宽假设，各证明只在 $i\le m'$ 处使用它们。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

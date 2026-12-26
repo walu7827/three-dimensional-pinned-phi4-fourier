@@ -41,7 +41,8 @@ theorem trial_dF (hn : 0<n) (m mm : ℕ) (hmm : mm+4 ≤ m+1)
     (hrec : ∀ i,Z' (i+1)=Y (i+1)+((n:ℝ)*ε) • slotRaise (U)⁻¹ (Z i))
     (C : Matrix J J ℝ) (c : ℝ) (Yr : SlotArray J (2*(0+1)+2)) (hYr : SlotSymmetric Yr)
     (hsplit : Y 0=Yr+(c*((n:ℝ)*ε)) • (fun t : Fin (2*(0+1)+2) → J => energyR2 (U)⁻¹ C (flat t)))
-    (w w' : ℕ → PS (2*(m+1))) (ew : ∀ i,(w i : H)=(O (U) (Z i)).val) (ew' : ∀ i,(w' i : H)=(O (U) (Z' i)).val)
+    (w w' : ℕ → PS (2*(m+1))) (ew : ∀ i,i ≤ mm → (w i : H)=(O (U) (Z i)).val)
+    (ew' : ∀ i,i ≤ mm → (w' i : H)=(O (U) (Z' i)).val)
     (x : PS (2*(m+1))) (h : ∀ k,SlotArray J (2*k+2)) (hh : ∀ k,SlotSymmetric (h k))
     (eh : ∀ k (hk : k ≤ m),(O (U) (h k)).val=((GR m ⟨k+1,by omega⟩ x : PS (2*(m+1))) : H)) :
     ∑ i ∈ range (mm+1),(⟪(x : H),(KP (2*(m+1)) (w i) : H)⟫_ℝ+⟪(x : H),(w' i : H)⟫_ℝ)+

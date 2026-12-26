@@ -120,8 +120,8 @@ theorem trial_slab (b0 Hh : ℝ) (sc : ℕ → ℝ) {ι : Type*} [Fintype ι] (a
     (Qg : ∀ k,symmetricTensors J (2*k+1+1) →ₗ[ℂ] symmetricTensors J (2*k+1+1))
     (hD : ∀ k,DiagonalGradeEstimate (U) 1 1 ε (rg k) (Og k) (Eg k) (Qg k))
     (w w' : ℕ → PS (2*(m+1)))
-    (ew : ∀ i,(w i : H)=(O (U) (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp).val)
-    (ew' : ∀ i,(w' i : H)=(O (U) (dTTr hε hs b0 Hh sc a τ z χ C P r i).ofLp).val)
+    (ew : ∀ i,i ≤ mm → (w i : H)=(O (U) (zTTr hε hs b0 Hh sc a τ z χ C P i r).ofLp).val)
+    (ew' : ∀ i,i ≤ mm → (w' i : H)=(O (U) (dTTr hε hs b0 Hh sc a τ z χ C P r i).ofLp).val)
     (x : PS (2*(m+1))) (h : ∀ k,SlotArray J (2*k+2)) (hh : ∀ k,SlotSymmetric (h k))
     (eh : ∀ k (hk : k ≤ m),(O (U) (h k)).val=((GR m ⟨k+1,by omega⟩ x : PS (2*(m+1))) : H)) :
     ∑ i ∈ range (mm+1),(⟪(x : H),(KP (2*(m+1)) (w i) : H)⟫_ℝ+⟪(x : H),(w' i : H)⟫_ℝ)+

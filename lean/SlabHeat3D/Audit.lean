@@ -565,3 +565,8 @@
 #print axioms SlabHeat3D.weakTest2_smul
 #print axioms SlabHeat3D.weakTest2_zero
 #print axioms SlabHeat3D.weak_alg2
+#print axioms SlabHeat3D.read_integrand_eq
+#print axioms SlabHeat3D.regroup_read_levels
+#print axioms SlabHeat3D.inner_kgV
+#print axioms SlabHeat3D.trial_slab
+#print axioms SlabHeat3D.trial_read
