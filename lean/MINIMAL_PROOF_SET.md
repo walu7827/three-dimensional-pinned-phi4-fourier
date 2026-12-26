@@ -1145,6 +1145,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **M4 读回第 2 项的下降误差 `e_D` 沿序列（`desc_seq`，M4DescSeq.lean）。** growing.tex 中级 `grade_full` 的第 4 项：对求和张量 `Z_i=Σ_{l≤P_*}Z_{i,l}`，`‖nε𝖣^↓Z_{i+1}+b_0∫_0^{U_*}6(KU^*)_{[j]}Z_i‖` 在测试尺度上被一个与 `i<m`、`r∈[0,B_*]`、归一源 `G` 都无关的可忽略序列控制。证明：每个窗口用 `desc_test_pt`（权 `S=1`，`prodOp_ones`、`retG_one_int_eq`），对 `l` 用三角不等式求和，再由 `negl_desc_sums` 的第二式（全部级、全部窗口之和可忽略）收口。截断取 `U_*`；`grade_trial` 里与 `Bloc` 共用的截断 `T` 若不同于 `U_*`，两截断间的尾项仍待用 `kernel_tail` 补桥。纸面无新增假设。
 - **M4 下降截断从 `U_*` 移到 `T_*`（`desc_cut_change`，M4DescCut.lean）。** le:gr-identities 把下降核补到 `U_*`，而 `grade_full` 的插入乘子与回返项截在 `T_*<U_*`。本引理：截断 `T` 处的下降误差 ≤ 截断 `T_d` 处的误差 + `|b_0|·6j(∫_T^{T_d}‖K‖)‖Z_i‖`（`cSum_ret_le`）。与 `ret_tail_le` 同一估计，改为范数形式。配合 `kernel_tail`（`≤C_k(1+T_*)^{-1/6}`，`T_*=e^{k\log(2+k)}`）沿序列为指数小。
 - **M4 回返积分作为算子的界（`ret_seg_le`，M4DescCut.lean）。** `‖(∫_T^{T_d}6(KU^*)_{[j]})W‖≤6j(∫_T^{T_d}‖K‖)‖W‖`。取 `T=0,T_d=T_*` 并用 `kernel_tail` 得 `grade_trial` 第 5 项所需的 `K_T=6jC_k`（与 `k` 无关的常数乘 `j`）。
+- **M4 试探窗口与求和层沿序列的粗尺寸（`slab_coarse_seq`、`slabSum_coarse_seq`，M4SlabCoarseSeq.lean）。** growing.tex le:gr-coarse：每个窗口 `Z_{i,l}` 满足 `‖Z‖+\sqrt n‖𝖢Z‖≤F_{i,l}`（`rec_slab_F0_le`），且在 `i≤m`、`l≤P_*` 上一致为粗因子（`recF_test`）。沿测试序列、对每个归一对称源一致成立；求和层的界为 `(P_*+1)·Y_k`，仍为粗因子。这是读回第 2 项中局部化、末插入等误差所需的尺寸输入。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
