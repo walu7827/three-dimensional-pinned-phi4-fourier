@@ -467,3 +467,5 @@
 #print axioms SlabHeat3D.test_levels
 #print axioms SlabHeat3D.rhoB_mono_sa
 #print axioms SlabHeat3D.rhoB_nonneg
+#print axioms SlabHeat3D.sloc_seq
+#print axioms SlabHeat3D.kerG_mono_a

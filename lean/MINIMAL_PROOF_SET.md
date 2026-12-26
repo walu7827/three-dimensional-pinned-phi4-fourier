@@ -804,6 +804,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 注意：此处要求 $\ell>0$（因为 $b_->0$），与主定理"对固定 $\ell>0$"一致。最终的 `WeakEstimate ℓ` 将在 $\ell>0$ 下证明。
 - `strict_unit`（M4StrictUnit）补两条输出：严格率取 `min(κτ₀,1)`，所以 `κ≤1`（`slab_ends` 要求 `κ≤1`）；求和集 `S` 外 `TE=TO=0`。纸面依据仍是 le:dir-strict，未改变证明路线。
 - `test_levels`（M4TestLevels）：沿序列给出检验插入（任意 `T'≥T`，用于 `T_*`）下的层级不等式和顶层不等式，即 `interval_energy` 的输入 `hW,hD,hlev,htop`，余项是显式的 `testRem`。纸面依据是 le:dir-level 加上把插入时间从 `T` 换到 `T_*`（switch_margin，代价是一半的率，`ξl=ξ/2`）。`testRem` 由 `levelRemB` 组成（`level_rem_le`/`top_rem_le`），其中插入误差 `testRho` 是 `rhoB` 在截断 `rgCut` 和层界 `layerB(δ=1)` 下的值，插入界用 `ins_coarse`，另加 `level_test` 的两项比较误差。`T` 时刻的插入数据取自 `gr_fourier_sizes`，大小 `≤T^{C0}`。常数都在 `k` 之前选定。辅助引理有 `rhoB_mono_sa`、`rhoB_nonneg`、`le_split`。
+- `sloc_seq`（M4SlocSeq）：在常数取定之后，对一切板一致给出板权的局部部分 $S_{\rm loc}$。具体是：$\Psi,\Phi,S_{\rm loc}$ 为 `CLoc`（`roots_loc`、`sloc_cloc`）；$\lVert S_s-S_{\rm loc}\rVert\le|\tau||S|K_A/n$（`ss_sloc_norm`、`sym_norm`）；在 $[0,B_tn]$ 上，标记腿核及其乘 $E^T$ 的形式都不超过 `kerG`，其中 $a=1/\nu$（`hinv_norm`、`kerG_mono_a`），衰减常数为 $e^{c(1+B_t)}$（`slab_position_decay_q`）。这是 `interval_energy` 的 `hA`（取 $B_t=1$，窗口 $T'\le n$）与 `desc_slab_unif` 的 `hΨ,hΦ,hSL,hg0,hδ` 的公共来源。纸面依据为 le:dir-return。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
