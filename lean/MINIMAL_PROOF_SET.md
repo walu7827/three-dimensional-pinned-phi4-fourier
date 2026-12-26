@@ -1002,6 +1002,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **由试探多项式组装读回检验（M4WeakAssemble）**：`weakTest2_of_zPol` 用 $Z=Z_{\rm pol}$、$Z'=Z_{\rm pol}'$ 给出 `WeakTestFor2`。所需条件只有三项：包络积分 $\iota\le|\int\chi|$、两个加权范数界、残差积分界。残差积分界对 `read_integrand_eq` 的右端陈述，其中检验系数 $h_k$ 由 `exists_coefs` 给出。$Z_{\rm pol}$ 的其余性质（可微、零初值、属于 $W$、$Z'$ 连续）已由 M4ZPol 证明。读回第 2 步的全部剩余工作因此归结为 `hR`，即逐项清单 1–5 对 $r$ 积分。
 - **残差按纸面五项拆分（M4ResSplit）**：`lvA`、`lvS`、`lvG`、`lvL` 依次是 `level_split` 的四个读数：同阶漂移、人工阻尼、插入、低一阶的下降。`residual_eq` 把 `weakTest2_of_zPol` 的 `hR` 中的被积式重排为五组：$(L_0-\chi\,\mathrm{quad})$、$\sum_{i<m'}(A_i+G_i+L_{i+1})$、$(A_{m'}+G_{m'})$、$-\sum_iS_i$、$-\mathrm{rise}_{m'}$。它们分别对应清单 1–5，即首行、中层、顶层、人工阻尼、末升。`residual_abs_le` 是相应的三角不等式。此后各项只需逐个界定。
 - **人工阻尼的逐层合计（M4DampTotal）**：`damp_total` 处理逐点读数 $A_i|s_i|g_i(r)$，其中 $g_i=\lVert\sqrt{j!}Z_i\rVert$，$A_i=\sqrt2(1+\varepsilon r)e^{c(i+2)}\lVert x\rVert_-$（`damp_read_le`）。在 $i\le k$ 时 $s_i=0$，$s_{k+h}=s_*(h)$ 时对 $[0,B]$ 积分并对层求和，得 $\int_0^B\sum_{i\le k+H}A_i|s_i|g_i\le\sum_{h=1}^HA_{k+h}R_h$，其中 $R_h$=`dampR` 是 `damp_levels` 的右端。其输入 `hrec` 来自 `gr_sum_slab_coarse` 的逐层结论，`hL` 来自 `Lam_bounds` 的上界。
+- **阻尼项剩余工作的定位（缺口记录）**：纸面 pr:dir-energy 末段对 $i>k$ 用 le:gr-sum 的逐层式，误差为 $B_*\eta_*$。额外误差在迭代中乘上 $e^{(7/5)^{h-1}}C^h$，最坏到 $e^{Ck^8}$（$s_m\le e^{Ck^8}$）。纸面说这些误差 "stay in $\eta_*$"，原因是 $\eta_*$ 为尺寸的负幂（$n^{-c}$）或末次插入的 $2^{-P_*}$，两者都压过 $e^{Ck^8}$（$k^8=o(\log n)$）。
+  - 形式化对应：沿序列实例化 `gr_sum_slab_coarse`，取 $B=$`testB`、$s=$`scTest`、$m=$`mTest`、$P=$`Pstar`、$\chi=$`testChi`、$T=$`Tst`。它的加性误差 $\int_0^B3\eta$ 须证为 `Negl`（$\le n^{-c}$），不能只是 `ExpSmall`（$e^{-ck}$）。`energy_seq` 只给出 `ExpSmall`，它走的是加权能量 `test_energy3`，不经过 gr-sum。
+  - 输入清单：位置衰减窗（同 `energy_seq` 的 `decayL`）、$\chi$ 的界、`TstarProps`、`dT_uniform`、粗输入 $F_i$（`scSum_F`）、下降项 $e_{i,l}(r)$（`desc_rec_all`：小时间部分逐点 $O(1)$，积分后小）、`locErr`、`shiftErr`、`srcSmall`、末次插入（`M4LastInsSlab`）。
+  - 现有的 `Negl` 引理（`negl_layerB`、`negl_cper`、`negl_kerG_tail`、`negl_oldB`、`negl_insSum`、`expSmall_lastInsB` 等）覆盖大部分分量。
+  - 读回清单第 5 项（末升，$\int\lVert Z_m\rVert\le CB_*e^{-k^8}$ 来自 gr-sum 第一式）用同一实例化。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
