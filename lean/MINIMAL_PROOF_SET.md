@@ -746,6 +746,11 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - 沿序列：最终 $T_*\ge2$，且 $T_*^{C_0}=e^{C_0ku_*}$ 是粗量（`coarse_Tstar`）。
   - 用途：检验插入的读数误差 $\rho'$（`gr_shift_leg`）中的 $s_a$ 和 $H=T_*^{C_0}$ 因此是粗量，满足 `negl_rhoB` 的条件。
   - 还需另行提供的输入：$\|\mathrm{cSum}\,\mathrm{perGen}\,Z\|$ 和层读数 $m$ 的可略界。
+- **层不等式的权沿时间连续**（`M4WeightCont.lean`，已机器验证）：`cX_cont`、`midK_cont`、`posMul_cont`、`posJ_cont`、`realMat_cont`、`physM_cont`、`hcorr_cont`、`symA_cont`、`phiW_cont`、`slab_weights_cont`、`weighted_cont`、`slabSum_cont`、`interval_hNc`。
+  - 用途：`interval_energy` 的输入 `hNc` 要求 $r\mapsto N^{W(r_1-r)}(Z(r))$ 在闭区间上连续，并且跨过符号的拐点 $T_1$。
+  - 权的构成：`level_slab` 的权 $S_s=\mathrm{sym}(1+\tau(A(t)-C_nH_b+\delta_bK))$ 与 $S_n=S_s+n^{-1}\mathrm{sym}K_c(t)$，都由常矩阵和固定 $x$ 处的位置因子 $c_i(t,x)$、$\partial_xc_i(t,x)$，经矩阵加、乘、转置、分块组成。所以它们在 $t$ 上连续（`slab_weights_cont`）。
+  - 关键一步（`cX_cont`）：分片光滑的 $c$（整体连续，在两个闭半平面上各自光滑）满足 $t\mapsto\partial_xc(t,x)$ 连续。理由是每个闭半平面上它等于该片光滑函数的 within 导数，连续到拐点为止，两个闭片在拐点处粘合。纸面默认此连续性。
+  - 张量 $Z_i=\sum_lZ_{i,l}$ 连续（`slabSum_cont`，来自 `recZ_cont`），于是 `hNc` 成立（`interval_hNc`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 

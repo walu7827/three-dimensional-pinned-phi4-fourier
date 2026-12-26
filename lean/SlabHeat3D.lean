@@ -940,6 +940,7 @@ import SlabHeat3D.M4ExpSmall
 import SlabHeat3D.M4LastInsSmall
 import SlabHeat3D.M4LevelTest
 import SlabHeat3D.M4TstarData
+import SlabHeat3D.M4WeightCont
 import SlabHeat3D.M6BridgeLaplace
 import SlabHeat3D.M6Bridge
 import SlabHeat3D.M6Width

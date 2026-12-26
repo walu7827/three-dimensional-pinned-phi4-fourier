@@ -439,3 +439,8 @@
 #print axioms SlabHeat3D.Tst_ge
 #print axioms SlabHeat3D.coarse_Tst_rpow
 #print axioms SlabHeat3D.tstar_data
+#print axioms SlabHeat3D.cX_cont
+#print axioms SlabHeat3D.slab_weights_cont
+#print axioms SlabHeat3D.weighted_cont
+#print axioms SlabHeat3D.slabSum_cont
+#print axioms SlabHeat3D.interval_hNc
