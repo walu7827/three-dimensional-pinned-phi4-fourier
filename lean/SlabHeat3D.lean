@@ -1019,6 +1019,7 @@ import SlabHeat3D.M4DescSeq
 import SlabHeat3D.M4DescCut
 import SlabHeat3D.M4SlabCoarseSeq
 import SlabHeat3D.M4ZReadSeq
+import SlabHeat3D.M4LocRd
 import SlabHeat3D.M4TestRemNegl
 import SlabHeat3D.M4SrcEta
 import SlabHeat3D.M4WeakScale
