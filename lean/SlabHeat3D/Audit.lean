@@ -618,3 +618,6 @@
 #print axioms SlabHeat3D.k8Small_sum_range
 #print axioms SlabHeat3D.k8Small_sum_range'
 #print axioms SlabHeat3D.gr_eta_small
+#print axioms SlabHeat3D.rgCut_two
+#print axioms SlabHeat3D.cubeCut_props
+#print axioms SlabHeat3D.negl_cubeCut

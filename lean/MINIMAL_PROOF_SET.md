@@ -1045,6 +1045,9 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
 - **测试的 gr-sum 误差低于每个 $e^{-Ck^8}$（M4GrEtaSeq，`gr_eta_small`）**：沿测试序列（`energy_seq` 的尺度），`gr_slab_test` 的误差 $\eta_0=\sum_{i<m}(\mathrm{loc}+\mathrm{desc})_++\sum_{i\le m}(\mathrm{shift}_++\mathrm{last}_+)+\mathrm{src}_+$ 属于 `K8Small`。
   - 局部化、平移、下降、源这四项是 Negl；末次插入由 `k8Small_lastInsB`（$\sigma=1$）给出；层求和用 `k8Small_sum_range'`。
   - 两条行截断条件和立方截断的 $(12/(N+1))^{1/4}$ Negl 暂作为假设，下一步对具体的 $R$、$N$ 证明。
+- **截断的具体选择（M4CutChoice）**
+  - 行截断取 $R=\mathrm{rgCut}(H+T,\max(\kappa,K),\min(\tau_0,c),n)$，一次同时使 $e^{2H\kappa}e^{-\tau_0R}$ 和 $e^{TK}e^{-cR}$ 都不超过 $1/n$（`rgCut_two`）。
+  - 立方截断取 $N=\lfloor\min(n,M)/3\rfloor$，满足 $2N<n+1$、$2N<M$（`cubeCut_props`）。在 $M\ge an$ 下，$(12/(N+1))^{1/4}$ 可忽略（`negl_cubeCut`）。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
