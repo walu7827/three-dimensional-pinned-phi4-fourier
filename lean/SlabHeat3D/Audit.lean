@@ -583,3 +583,4 @@
 #print axioms SlabHeat3D.gZ_sym
 #print axioms SlabHeat3D.residual_eq
 #print axioms SlabHeat3D.residual_abs_le
+#print axioms SlabHeat3D.damp_total
