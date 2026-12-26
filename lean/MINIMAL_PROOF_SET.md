@@ -1031,6 +1031,7 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
   - `ins_coarse3` 保留输入 $\|J_{[j]}Z\|\le J_b$（误差 `shiftErr3`），并把 $jT^{-2}\|Z\|^2$ 单独返回；后者经 `lam_lower` 化为相对误差 $T^{-2}/c_0$。
   - `gr_sum_slab_coarse3`：在 `gr_sum_slab_coarse2` 基础上改用这一插入输入，相对误差变为 $\delta=D_s(1+T)^{-1/6}+6K_t/c_0+T^{-2}/c_0$。
   - 前一版 `gr_slab_test` 建立在 coarse2 上，所以其插入误差不可用。沿序列的实例将改用 coarse3。
+- **`gr_slab_test` 改接 coarse3**：插入误差改为 `shiftErr3`，其中 $J_b$ 取 `cperB`（由 `cper_le`、$\delta=n^{-1/8}$ 给出，Negl）。相对误差多了 $T^{-2}/c_0$。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
