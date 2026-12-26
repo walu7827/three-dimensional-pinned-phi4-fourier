@@ -415,3 +415,5 @@
 #print axioms SlabHeat3D.level_ins_switch
 #print axioms SlabHeat3D.perGen_mat_norm
 #print axioms SlabHeat3D.Cm_norm
+#print axioms SlabHeat3D.level_rem_le
+#print axioms SlabHeat3D.negl_levelRemB

@@ -664,6 +664,12 @@ M2 与 M6 只用到 M3–M5 的结论，可以先以 Lean `structure` 写成假�
     - $\|H_r\|\le G_H$；
     - $\|\mathsf J\|\le\sqrt{\nu^2+12}$（`perGen_mat_norm`，由斜对称与特征值 $i\lambda$）。
   - 于是该项是 $n^{-1}$ 乘 $C^j$，为 $n$-小。
+- **层不等式余项沿板序列可略**（`M4LevelRemNegl.lean`，已机器验证）：`levelRemB`、`face_sum_le`、`level_rem_le`、`negl_levelRemB`。
+  - 对象：`level_slab` 在第 $i$ 层（$j=2i+4$，$c=7/4$，$e=\kappa_e/n$）的余项，不含窗口项 $2(E_r+E_{sw})$：
+    $$(\tau K(n\varepsilon+1+1/\delta)c^{j-1}C_f+D_0c^{j-1})\textstyle\sum_h\|(D_b)_h\mathsf C_jZ\|^2+2b_0(c^j\|Z\|\rho+je\,c^{j-1}\|Z\|\|\mathcal PZ\|)+2b_0j^2c^{j-1}e\|6C_m\|\|Z\|^2+j^2c^{j-1}eK_X\|Z\|^2 .$$
+  - 设 $\|Z\|\le F$、$\sqrt n\|\mathsf C_jZ\|\le G$、$\|\mathcal PZ\|\le P$、$\|C_m\|\le K_C$。则余项 $\le$ `levelRemB`（`level_rem_le`；面和由 `depthFace_contract`）。
+  - 沿板序列（$F,G,P$ coarse，$n\varepsilon^2\le\ell_1$，$i+4\le A(m_*+1)$），`levelRemB` 恰为 $\varepsilon\cdot$coarse $+n^{-1}\cdot$coarse $+\rho\cdot$coarse，所以 $\rho$ 可略时它可略（`negl_levelRemB`）。
+  - 因子 $C^j$ 只乘这些 $n$-小项，符合"$C^j$ 只乘 $n$-小项"的要求。
 
 ## 不在本集合、由完整集合 B 继续推进的部分
 
