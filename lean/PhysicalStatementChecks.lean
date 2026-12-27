@@ -5,34 +5,35 @@ The volume, cut, nonlinearity and time are quantified after the storage
 constant. This file exports no additional physical theorem. -/
 open SlabHeat3D MeasureTheory ProbabilityTheory Set
 open scoped NNReal ProbabilityTheory Matrix
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 set_option autoImplicit false
 
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (hε : 0≤ε) (T : ℝ≥0) (hT : 0<T) :
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (hε : 0≤ ε) (T : ℝ≥0) (hT : 0< T) :
     let μ := preparedLaw n M ν g ε
     let Q := fun d (z : PreparedSample n M) => recordQ ν g ε T (microPath ν g ε d z)
     let J := deriv (fun d => ∫ z,Q d z ∂μ) 0/((M:ℝ)^2*(T:ℝ))
     J=(∫ z,(Q 0 z)^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ)) ∧ J ∈ Icc (0:ℝ) (1/2) :=
   physical_net_heat_response (M:=M) hν hg hε hn hT
 
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (hε : 0≤ε) (T : ℝ≥0) :
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (hε : 0≤ ε) (T : ℝ≥0) :
     HasDerivAt (fun d => ∫ z,recordQ ν g ε T (microPath ν g ε d z) ∂preparedLaw n M ν g ε)
       ((M:ℝ)^2*(T:ℝ)/2-∫ t in (0:ℝ)..T,((T:ℝ)-t)*
         (∫ z,equilibriumSourceAt ν g ε 0 z * equilibriumSourceAt ν g ε t z ∂preparedLaw n M ν g ε)) 0 :=
   physical_heat_correlation_derivative (M:=M) hν hg hε hn T
 
-example (ν g : ℝ) (hν : 0<ν) (hg : 0≤g) :
-    ∃ C : ℝ, 0≤C ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ), 0≤ε → ε≤1 →
-      ∀ (j : Fin n) (T : ℝ≥0), 0<T →
+example (ν g : ℝ) (hν : 0< ν) (hg : 0≤ g) :
+    ∃ C : ℝ, 0≤ C ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ), 0≤ ε → ε≤1 →
+      ∀ (j : Fin n) (T : ℝ≥0), 0< T →
         let μ := preparedLaw n M ν g ε
         let ξ := fun z : PreparedSample n M => microPath ν g ε 0 z
         let Y := fun z => ∫ t in (0:ℝ)..T,sectionCurrent g (ξ z t).1 (ξ z t).2 j
         let Q := fun z => recordQ ν g ε T (ξ z)
         Var[planeStorage (M:=M) ν g ε j;gibbs n M ν g ε]≤((n:ℝ)+1)*(M:ℝ)^2*C ∧
           |Real.sqrt ((∫ z,Y z^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ)))-
-            Real.sqrt ((∫ z,Q z^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ)))|≤Real.sqrt (2*C*((n:ℝ)+1)/(T:ℝ)) := by
+            Real.sqrt ((∫ z,Q z^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ)))|≤ Real.sqrt (2*C*((n:ℝ)+1)/(T:ℝ)) := by
   refine ⟨storageVarianceConstant ν g,storageVarianceConstant_nonneg ν g,?_⟩
   intro n M _ ε hε hε1 j T hT
   dsimp only
@@ -40,9 +41,9 @@ example (ν g : ℝ) (hν : 0<ν) (hg : 0≤g) :
   have h := physical_plane_storage_variance (M:=M) hν hg hε hε1 j
   have card : (Fintype.card (Site n M):ℝ)=((n:ℝ)+1)*(M:ℝ)^2 := by simp [Site,Fintype.card_prod,pow_two]
   rwa [card] at h
-example (ν g : ℝ) (hν : 0<ν) (hg : 0≤g) :
-    ∃ K : ℝ, 0≤K ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ), 0≤ε → ε≤1 →
-      ∀ (j : Fin n) (T : ℝ≥0), 0<T →
+example (ν g : ℝ) (hν : 0< ν) (hg : 0≤ g) :
+    ∃ K : ℝ, 0≤ K ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ), 0≤ ε → ε≤1 →
+      ∀ (j : Fin n) (T : ℝ≥0), 0< T →
         let μ := preparedLaw n M ν g ε
         let Y := fun d (z : PreparedSample n M) => ∫ t in (0:ℝ)..T,
           sectionCurrent g (microPath ν g ε d z t).1 (microPath ν g ε d z t).2 j
@@ -56,7 +57,7 @@ example (ν g : ℝ) (hν : 0<ν) (hg : 0≤g) :
   intro n M _ ε hε hε1 j T hT
   exact physical_uniform_plane_storage hν hg hε hε1 j hT
 
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
     (j : Fin n) (T : ℝ≥0) :
     HasDerivAt (fun d => ∫ z,planeStorage ν g ε j (microPath ν g ε d z T) ∂preparedLaw n M ν g ε)
       (∫ u in (0:ℝ)..T,∫ x,sigma x.2 *
@@ -64,7 +65,7 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
   physical_terminal_storage_response hν hg hε j T
 
 
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
     (j : Fin n) :
     let W := planeStorage (M:=M) ν g ε j
     let G := gibbs n M ν g ε
@@ -72,8 +73,8 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
       ∫ x,W x*(-(n:ℝ)*generator ν g ε 0 W x) ∂G :=
   physical_transit_source_cost hν hg hε (planeStorage_temperate ν g ε j)
 
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
-    (hn : 0<n) (s : ℝ≥0) (hs : 0<s) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
+    (hn : 0< n) (s : ℝ≥0) (hs : 0< s) :
     let T : ℝ≥0 := n*s
     let J := deriv (fun d => ∫ z,recordQ ν g ε T (microPath ν g ε d z) ∂preparedLaw n M ν g ε) 0/
       ((M:ℝ)^2*(T:ℝ))
@@ -82,17 +83,17 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
       (∫ x,B x*(∫ w,B (microPath ν g ε 0 (x,w) ((n:ℝ)*r)) ∂bathLaw M) ∂gibbs n M ν g ε) :=
   (physical_transit_triangle hν hg hε hn (M:=M) hs).1
 
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hn : 0<n)
-    (f : Phase n M → ℝ) (hm : Measurable f) (hf : MemLp f 2 (gibbs n M ν g ε)) {s : ℝ≥0} (hs : 0<s) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε) (hn : 0< n)
+    (f : Phase n M → ℝ) (hm : Measurable f) (hf : MemLp f 2 (gibbs n M ν g ε)) {s : ℝ≥0} (hs : 0< s) :
     let G := gibbs n M ν g ε
     let c := fun r : ℝ => ∫ x, (Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2)*
       (∫ w,f (microPath ν g ε 0 (x,w) ((n:ℝ)*r)) ∂bathLaw M) ∂G
-    |(s:ℝ)⁻¹*(∫ r in (0:ℝ)..s,c r)|≤Real.sqrt (∫ x,f x^2 ∂G)/Real.sqrt (s:ℝ) ∧
+    |(s:ℝ)⁻¹*(∫ r in (0:ℝ)..s,c r)|≤ Real.sqrt (∫ x,f x^2 ∂G)/Real.sqrt (s:ℝ) ∧
       |∫ r in (0:ℝ)..s,(1-r/(s:ℝ))*c r|≤(2/3)*Real.sqrt (s:ℝ)*Real.sqrt (∫ x,f x^2 ∂G) :=
   ⟨physical_transit_preparation_cost hν hg hε hn hm hf hs,
     physical_transit_residual_cost hν hg hε hn hm hf hs⟩
 
-example {n M : ℕ} [NeZero M] {ν g ε d : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hd : |d|≤2)
+example {n M : ℕ} [NeZero M] {ν g ε d : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε) (hd : |d|≤2)
     {f : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f) :
     Filter.Tendsto (fun t : ℝ => ∫ z,((f (microPath ν g ε d z t)-
       f (z.1+(actualDrive d z t-actualDrive d z 0)))/t-
@@ -102,7 +103,7 @@ example {n M : ℕ} [NeZero M] {ν g ε d : ℝ} (hν : 0<ν) (hg : 0≤g) (hε 
 
 attribute [local fun_prop] phase_momentum_temperate
 
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
     {f : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f) :
     let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
     Filter.Tendsto (fun h : ℝ => ∫ z : PreparedSample n M,
@@ -121,16 +122,16 @@ example {n M : ℕ} [NeZero M] {f : Phase n M → ℝ} (hf : Function.HasTempera
   physical_kick_face_diffusion hf x hd
 
 /-- No source rescaling at a nonzero deterministic microscopic time. -/
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε t : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (hε : 0≤ε) (ht : 0≤t) {a p : Phase n M → ℝ} (hm : Measurable a)
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ν g ε t : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (hε : 0≤ ε) (ht : 0≤ t) {a p : Phase n M → ℝ} (hm : Measurable a)
     (ha : MemLp a 2 (gibbs n M ν g ε)) (hp : Function.HasTemperateGrowth p) :
     HasDerivWithinAt (fun r : ℝ => ∫ z : PreparedSample n M,a z.1*p (microPath ν g ε 0 z r) ∂preparedLaw n M ν g ε)
       (∫ z : PreparedSample n M,a z.1*generator ν g ε 0 p (microPath ν g ε 0 z t) ∂preparedLaw n M ν g ε) (Ioi t) t :=
   physical_micro_pair_right_derivative hν hg hε hn hm ha hp ht
 
 /-- Expanded area, microscopic time, signed source and generator residual. -/
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (hε : 0≤ε) {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) (s : ℝ≥0) (hs : 0<s) :
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (hε : 0≤ ε) {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) (s : ℝ≥0) (hs : 0< s) :
     let T : ℝ≥0 := n*s
     let μ := gibbs n M ν g ε
     let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
@@ -138,13 +139,13 @@ example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0�
     let Q := fun d (z : PreparedSample n M) => recordQ ν g ε T (microPath ν g ε d z)
     let C := Real.sqrt (∫ x,p x^2 ∂μ)/Real.sqrt (s:ℝ)+
       (2/3)*Real.sqrt (s:ℝ)*Real.sqrt (∫ x,(B x+(n:ℝ)*generator ν g ε 0 p x)^2 ∂μ)
-    |deriv (fun d => ∫ z,Q d z ∂preparedLaw n M ν g ε) 0/((M:ℝ)^2*(T:ℝ))-I|≤C ∧
-      |(∫ z,(Q 0 z)^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))-I|≤C :=
+    |deriv (fun d => ∫ z,Q d z ∂preparedLaw n M ν g ε) 0/((M:ℝ)^2*(T:ℝ))-I|≤ C ∧
+      |(∫ z,(Q 0 z)^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))-I|≤ C :=
   physical_finite_slab_trial_bound hν hg hε hn hp hs
 
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε a b : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (hε : 0≤ε) (hε1 : ε≤1) {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p)
-    (ha : 1≤a) (s : ℝ≥0) (hs : (s:ℝ)∈Icc a b) (j : Fin n) :
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ν g ε a b : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (hε : 0≤ ε) (hε1 : ε≤1) {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p)
+    (ha : 1≤ a) (s : ℝ≥0) (hs : (s:ℝ)∈Icc a b) (j : Fin n) :
     let μ := gibbs n M ν g ε
     let T : ℝ≥0 := n*s
     let Y := fun d (z : PreparedSample n M) => planeHeat g j T (microPath ν g ε d z)
@@ -152,18 +153,18 @@ example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε a b : ℝ} (hν : 0<ν) (hg :
     let I := 1/2-∫ x,B x*p x ∂μ
     let C := (transitStorageConstant ν g+Real.sqrt (∫ x,p x^2 ∂μ))/Real.sqrt a+
       (2/3)*Real.sqrt b*Real.sqrt (∫ x,(B x+(n:ℝ)*generator ν g ε 0 p x)^2 ∂μ)
-    |deriv (fun d => ∫ z,Y d z ∂preparedLaw n M ν g ε) 0/((M:ℝ)^2*(T:ℝ))-I|≤C ∧
-      |(∫ z,(Y 0 z)^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))-I|≤C :=
+    |deriv (fun d => ∫ z,Y d z ∂preparedLaw n M ν g ε) 0/((M:ℝ)^2*(T:ℝ))-I|≤ C ∧
+      |(∫ z,(Y 0 z)^2 ∂preparedLaw n M ν g ε)/(2*(M:ℝ)^2*(T:ℝ))-I|≤ C :=
   physical_finite_slab_plane_window hν hg hε hε1 hn hp ha s hs.1 hs.2 j
 
 /-- The source used in the effective quadratic inverse grows like sqrt(n),
 even though its face representation has squared norm one half. -/
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) :
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε) :
     (∫ x : Phase n M,(Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2)^2 ∂gibbs n M ν g ε)=(n:ℝ) :=
   physical_transit_source_norm_sq hn hν hg hε
 
 /-- Read both signs and both faces directly on the original source. -/
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
     {u : Phase n M → ℝ} (hu : GibbsEvenGrade ν g ε 2 u) :
     let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
     let W := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*
@@ -176,7 +177,7 @@ example {n M : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ} (hν : 0<ν) (hg : 0�
 
 /-- The polynomial cutoff fixes the unmodified microscopic residual in
 interacting Gibbs L²; equality of projected matrix entries is weaker. -/
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
     {k : ℕ} {p : Phase n M → ℝ} (hp : ParityPolynomial (Phase n M) (2*k) p) :
     let z := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2+(n:ℝ)*generator ν g ε 0 p x
     let Z := (physical_trial_L2 hν hg hε (transit_trial_residual_temperate ν g ε hp.temperate)).toLp z
@@ -193,8 +194,8 @@ example {n M : ℕ} [NeZero M] (ν g ε bias : ℝ) (p : Phase n M → ℝ) (x :
 
 /-- At the parameters of the paper the fixed point yields the diagonal of
 the inverse of the free/periodic stiffness with the actual incidence matrix. -/
-example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ε) (h : 3*ε<1) :
-    ∃! v : Field n M,(∀ i,0≤v i) ∧ ∀ i,v i=
+example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ ε) (h : 3*ε<1) :
+    ∃! v : Field n M,(∀ i,0≤ v i) ∧ ∀ i,v i=
       (Matrix.diagonal (fun j => (1:ℝ)+3*ε*v j)+
         (slabIncidence (n:=n) (M:=M)).transpose*slabIncidence : Matrix (Site n M) (Site n M) ℝ)⁻¹ i i := by
   have hs : 3*ε<(1:ℝ)^4 := by simpa using h
@@ -205,7 +206,7 @@ example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ε) (h : 3*ε<1) :
 
 /-- At unit pinning the factorial-normalized coefficients have the
 constant 48 for every thickness and every transverse size. -/
-example {n M : ℕ} [NeZero M] {g ε : ℝ} (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
+example {n M : ℕ} [NeZero M] {g ε : ℝ} (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε<(1:ℝ)^4)
     (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) :
     let U := hartreeEnergyRoot n M (ν:=1) (by norm_num) hg he hs
     24*(∑ t,energyR2 U⁻¹ C t^2)≤48*(2*(∑ a,∑ b,C a b^2)) := by
@@ -213,7 +214,7 @@ example {n M : ℕ} [NeZero M] {g ε : ℝ} (hg : 0≤g) (he : 0≤ε) (hs : 3*�
     physical_R2_factorial_bound (n:=n) (M:=M) (ν:=1) (by norm_num) hg he hs C
 
 /-- Both physical face sums remain in the energy of a one-leg mode. -/
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
     (y : SlabCoord (Site n M) → ℝ) :
     let U := hartreeEnergyRoot n M hv hg he hs
     (∑ a,y a*energyLinearDrift U y a)+
@@ -223,7 +224,7 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0<ν) (hg : 0≤g) (he : 0�
 
 /-- This bound is allowed to grow linearly in the true return time;
 there is no assumption of positivity of the integrated pairing. -/
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hv : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
     (C : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hc : ∀ a b,C a b=C b a) :
     |2*(∑ a,∑ b,C a b*physicalFourthReturn hv hg he hs C a b)|≤
       (n:ℝ)*((48/ν^6)*(2*(∑ a,∑ b,C a b^2))) := by
@@ -251,7 +252,7 @@ example {J : Type*} [Fintype J] (a b : J → ℝ) :
 
 /-- At unit pinning the old linear-in-n bound can now use the actual
 integral of the maximum of the native position covariance entries. -/
-example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ε) (hs : 3*ε<(1:ℝ)^4)
+example {n M : ℕ} [NeZero M] {ε : ℝ} (he : 0≤ ε) (hs : 3*ε<(1:ℝ)^4)
     (X Y : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ) (hx : ∀ a b,X a b=X b a) :
     let U := hartreeEnergyRoot n M (ν:=1) (g:=1) (by norm_num) (by norm_num) he hs
     |quadraticTensorPair X (physicalFourthReturn (ν:=1) (g:=1) (by norm_num) (by norm_num) he hs Y)|≤
@@ -276,7 +277,7 @@ example {M : ℕ} (v : Field 10 M) (c : ℝ) (a : Face M) :
   simp [cutoffProfile,endDepth]
 
 /-- At zero coupling the comparison of the complete, damped qq readout is exact for every time. -/
-example {n M : ℕ} [NeZero M] (t : ℝ) (ht : 0≤t) (i j : Site n M) :
+example {n M : ℕ} [NeZero M] (t : ℝ) (ht : 0≤ t) (i j : Site n M) :
     let U := hartreeEnergyRoot n M (ν:=1) (g:=1) (ε:=0) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     positionReading U U⁻¹ t i j=cutoffPositionReading n M (ν:=1) (g:=1) (ε:=0) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (n/5) t i j := by
   intro U
@@ -336,7 +337,7 @@ example (f : ℂ) : faceModeAverage (0:Face 3) (fun _ => f)=f := by
 
 /-- An exactly integrable causal example tests the sign, angular-frequency
 Jacobian and value at zero against an independently specified time function. -/
-example (x t : ℝ) (hx : 0<x) (ht : 0≤t) :
+example (x t : ℝ) (hx : 0< x) (ht : 0≤ t) :
     lineIntegral x t (fun y => (1:ℂ)/verticalPoint x y-1/(verticalPoint x y+1))=
     1-Complex.exp (-(t:ℂ)) := by
   let p := fun s : ℝ => Complex.exp (-(s:ℂ))
@@ -346,11 +347,11 @@ example (x t : ℝ) (hx : 0<x) (ht : 0≤t) :
   have df (s : ℝ) : HasDerivAt f (p s) s := by simpa using (dp s).const_sub 1
   have pc : Continuous p := continuous_iff_continuousAt.mpr (fun s => (dp s).continuousAt)
   have fc : Continuous f := continuous_const.sub pc
-  have p1 (s : ℝ) (hs : 0≤s) : ‖p s‖≤1 := by simp [p,Complex.norm_exp,hs]
-  have f2 (s : ℝ) (hs : 0≤s) : ‖f s‖≤2 := (norm_sub_le _ _).trans (by rw [norm_one]; linarith [p1 s hs])
+  have p1 (s : ℝ) (hs : 0≤ s) : ‖p s‖≤1 := by simp [p,Complex.norm_exp,hs]
+  have f2 (s : ℝ) (hs : 0≤ s) : ‖f s‖≤2 := (norm_sub_le _ _).trans (by rw [norm_one]; linarith [p1 s hs])
   have f0 : f 0=0 := by simp [f,p]
   have hi := integrable_vertical_centered hx f0 df dp pc.neg f2 p1 (C:=1) (fun s hs => by simpa using p1 s hs)
-  have eq (z : ℂ) (hz : 0<z.re) : timeLaplace z f=1/z-1/(z+1) := by
+  have eq (z : ℂ) (hz : 0< z.re) : timeLaplace z f=1/z-1/(z+1) := by
     have nz : z+1≠0 := by intro h; have := congrArg Complex.re h; simp at this; linarith
     have e := laplace_derivative hz dp pc.neg p1 (B:=1) (fun s hs => by simpa using p1 s hs)
     have pe : timeLaplace z (fun s => -p s)= -timeLaplace z p := by simp [timeLaplace,integral_neg]
@@ -368,7 +369,7 @@ example (x t : ℝ) (hx : 0<x) (ht : 0≤t) :
 /-- At d=2 and upper-band midpoint y=2 the right bank selects -i. -/
 example :
     Filter.Tendsto (contourSmallRoot 2)
-      (nhdsWithin (verticalPoint 0 2) {z : ℂ | z.re≠0 ∧ 0≤z.re*z.im}) (nhds (-Complex.I)) := by
+      (nhdsWithin (verticalPoint 0 2) {z : ℂ | z.re≠0 ∧ 0≤ z.re*z.im}) (nhds (-Complex.I)) := by
   have e := (bulk_band_limits (d:=2) (y:=2) (θ:=Real.pi/2) (by norm_num) (by simp) (by norm_num)).1
   have b : lowerRoot (Real.pi/2)= -Complex.I := by apply Complex.ext <;> simp [lowerRoot]
   rwa [b] at e
@@ -388,15 +389,15 @@ noncomputable section
 
 /-- A direct check in the weight of (26). The two vertical integrals have
 opposite signs. Their difference is evaluated along the bands in the final check. -/
-example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ η E C R : ℝ,0<η ∧ 0<E ∧ 3*E<ν^4 ∧ 0<C ∧ 0<R ∧ R<η ∧
-    ∃ J N : ℕ,0<J ∧ ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε)
-    (_ : ε≤E) (hs : 3*ε<ν^4) (i j : Site n M) (t r : ℝ),0≤t → t≤B*n → 0<r → r≤R →
+example {ν B : ℝ} (hν : 0< ν) (hb : 0≤ B) :
+    ∃ η E C R : ℝ,0< η ∧ 0< E ∧ 3*E< ν^4 ∧ 0< C ∧ 0< R ∧ R< η ∧
+    ∃ J N : ℕ,0< J ∧ ∀ (n M : ℕ) [NeZero M],N≤ n → ∀ (ε : ℝ) (hε : 0≤ ε)
+    (_ : ε≤ E) (hs : 3*ε< ν^4) (i j : Site n M) (t r : ℝ),0≤ t → t≤ B*n → 0< r → r≤ R →
     let hg : (0:ℝ)≤1 := by norm_num
     let U := hartreeEnergyRoot n M hν hg hε hs
     let g := fun x y => siteFiniteGreen hν hε hs i j (verticalPoint x y) J/verticalPoint x y
     (1+t)^((7:ℝ)/6) * ‖(positionReading U U⁻¹ t i j:ℂ)-
-      (lineIntegral (-η) t (g (-η))-lineIntegral η t (g η)-staticMirrorCircle hν hε hs i j J r t)‖≤C := by
+      (lineIntegral (-η) t (g (-η))-lineIntegral η t (g η)-staticMirrorCircle hν hε hs i j J r t)‖≤ C := by
   obtain ⟨η,E,c,D,K,R,ep,Ep,sm,cp,dp,kp,rp,ri,J,N,jp,est⟩ := physical_hartree_joint_contour hν hb
   obtain ⟨C,p,b⟩ := ballistic_weighted_error hb ep cp dp kp
   refine ⟨η,E,C,R,ep,Ep,sm,p,rp,ri,J,N,jp,?_⟩
@@ -407,8 +408,8 @@ end
 
 /-- Both horizontal sides of the physical inversion rectangle vanish.
 The lower side runs in the opposite direction from the upper side. -/
-example {n M : ℕ} [NeZero M] {ν ε η t : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
-    (hp : 0<η) (ht : 0≤t) (k : Face M) (i j : Fin (n+1)) (J : ℕ) :
+example {n M : ℕ} [NeZero M] {ν ε η t : ℝ} (hν : 0< ν) (hε : 0≤ ε) (hs : 3*ε< ν^4)
+    (hp : 0< η) (ht : 0≤ t) (k : Face M) (i j : Fin (n+1)) (J : ℕ) :
     let F := fun (y x : ℝ) => -Complex.exp (verticalPoint x y*t)*
       finiteModeValue hν hε hs k i j J (verticalPoint x y)/verticalPoint x y
     Filter.Tendsto (fun y => ∫ x in η..(-η), F y x) Filter.atTop (nhds 0) ∧
@@ -447,17 +448,17 @@ example (θ t ω : ℝ) (hθ : upperRoot θ ^ 2≠1) :
 
 /-- The full physical angular expression has no division by sin θ at either
 grazing angle, including an endpoint site and arbitrary reflection order. -/
-example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (hε : 0≤ ε) (hs : 3*ε< ν^4)
     (k : Face M) (i j : Fin (n+1)) (J : ℕ) (t θ : ℝ) (hz : Real.sin θ=0) :
     modeCircleDensity hν hε hs k i j J t θ=0 := by
   simp [modeCircleDensity,angularTerm,lower_minus_upper,hz]
 
 /-- Read the approximation in (26)'s original weight, displaying both
 frequency signs, the two normalization factors and the finite return sum. -/
-example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧ ∃ J N : ℕ,0<J ∧
-    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
-      (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+example {ν B : ℝ} (hν : 0< ν) (hb : 0≤ B) :
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧ ∃ J N : ℕ,0< J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤ n → ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4)
+      (i j : Site n M) (t : ℝ),0≤ t → t≤ B*n →
     let hg : (0:ℝ)≤1 := by norm_num
     let U := hartreeEnergyRoot n M hν hg hε hs
     let a := fun (k : Face M) (θ : ℝ) =>
@@ -466,7 +467,7 @@ example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
         roundTripAngularSum hν hε hs k j.1 i.1 J t θ ω (-ω)
     (1+t)^((7:ℝ)/6)*‖(positionReading U U⁻¹ t i j:ℂ)-
       ((2*Real.pi:ℝ):ℂ)⁻¹*((∑ k : Face M,faceCharacter k (i.2-j.2)*
-        (∫ θ in -Real.pi..Real.pi,a k θ))/(M:ℂ)^2)‖≤C := by
+        (∫ θ in -Real.pi..Real.pi,a k θ))/(M:ℂ)^2)‖≤ C := by
   obtain ⟨E,C,ep,sm,cp,J,N,jp,h⟩ := weighted_hartree_circle_error hν hb
   refine ⟨E,C,ep,sm,cp,J,N,jp,?_⟩
   intro n M inst hn ε hε he hs i j t ht hw hg U a
@@ -479,7 +480,7 @@ example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
 
 
 /-- A single far layer still acts on the normalized wave after a long free flight. -/
-example (V : ℕ → ℂ) (q : ℂ) (s m : ℕ) (flat : ∀ r,s≤r → r<s+m → V r=0) :
+example (V : ℕ → ℂ) (q : ℂ) (s m : ℕ) (flat : ∀ r,s≤ r → r< s+m → V r=0) :
     waveTail V q s (m+1)=(1+q*V (s+m),q*V (s+m)) := by
   simp [waveTail,wave_tail_flat V q s m flat]
 
@@ -505,7 +506,7 @@ example (V : ℕ → ℂ) (b q : ℂ) (nz : q≠0) (edge : q^2=1) (R j : ℕ) :
 
 /-- Check the physical synthesis against the original slit reconstruction,
 including the exact transverse phase, area, angular factor and both signs. -/
-example {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
+example {ν ε : ℝ} (hν : 0< ν) (hε : 0≤ ε) (hs : 3*ε< ν^4)
     {n M : ℕ} [NeZero M] (i j : Site n M) (J : ℕ) (t : ℝ) :
     siteCircleReading hν hε hs i j J t=
       ((2*Real.pi:ℝ):ℂ)⁻¹*((∑ k : Face M,faceCharacter k (i.2-j.2)*
@@ -517,13 +518,13 @@ example {ν ε : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
 
 /-- A diagonal direction varies the normal angle and both transverse angles
 at once. The constants must precede all sizes and derivative orders. -/
-example {ν B : ℝ} (hν : 0<ν) (hb : 0≤B) :
-    ∃ E r L : ℝ,0<E ∧ 0<r ∧ 0<L ∧ ∃ N : ℕ,
-    ∀ (n M : ℕ) [NeZero M],N≤n → ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
+example {ν B : ℝ} (hν : 0< ν) (hb : 0≤ B) :
+    ∃ E r L : ℝ,0< E ∧ 0< r ∧ 0< L ∧ ∃ N : ℕ,
+    ∀ (n M : ℕ) [NeZero M],N≤ n → ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4)
       (i j : Fin (n+1)) (θ x y : ℝ) (d : ℕ),
       let f := angularAmplitude (cutMassContrast hν hε hs n M) (physicalMassSq hν hε hs n M)
         (-1) i j 0 true false
-      ‖iteratedDeriv d (fun z : ℂ => f (θ+z) (x+z) (y+z)) 0‖≤d.factorial*pathBound L r 0/r^d := by
+      ‖iteratedDeriv d (fun z : ℂ => f (θ+z) (x+z) (y+z)) 0‖≤ d.factorial*pathBound L r 0/r^d := by
   obtain ⟨E,_,r,L,ep,_,_,rp,lp,_,N,_,h⟩ := weighted_angular_paths hν hb
   refine ⟨E,r,L,ep,rp,lp,N,?_⟩
   intro n M inst hn ε hε he hs i j θ x y d
@@ -561,17 +562,17 @@ example (f : AngularField) (l m : ℤ) :
 
 /-- Check the original readout against the explicitly indexed near images.
 The number of translates and returns is chosen before either dimension. -/
-example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧ ∃ J H N : ℕ,0<J ∧
-    ∀ (n M : ℕ) [NeZero M],N≤n → (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4)
-      (i j : Site n M) (t : ℝ),0≤t → t≤B*n →
+example {ν B A : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A) :
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧ ∃ J H N : ℕ,0< J ∧
+    ∀ (n M : ℕ) [NeZero M],N≤ n → (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4)
+      (i j : Site n M) (t : ℝ),0≤ t → t≤ B*n →
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
       let x := i.2-j.2
       (1+t)^((7:ℝ)/6)*‖(positionReading U U⁻¹ t i j:ℂ)-
         (∑ v ∈ nearImages H,∑ u ∈ nearImages H,∑ b : WaveIndex J,
           continuousImage (physicalWave hν hε hs i j t b)
-            ((x.1.val:ℤ)+M*u) ((x.2.val:ℤ)+M*v))‖≤C := by
+            ((x.1.val:ℤ)+M*u) ((x.2.val:ℤ)+M*v))‖≤ C := by
   exact weighted_hartree_images hν hb ha
 
 /-- At zero frequency and zero time all three normalized means must give one. -/
@@ -582,7 +583,7 @@ example (m s : ℝ) : scalarKernel m s 0 0=1 := by
     change (2*(Real.pi:ℂ))⁻¹*(((2*Real.pi:ℝ):ℂ)*1)=1
     push_cast
     field_simp
-  simp [scalarKernel,tripleAverage,character3,harmonic,latticePhase,
+  simp [scalarKernel,tripleAverage,character3,SlabHeat3D.harmonic,latticePhase,
     avg 0 (2*Real.pi) (by ring),avg (-Real.pi) Real.pi (by ring)]
 
 /-- Time reversal reverses the normal frequency and both transverse ones. -/
@@ -591,25 +592,25 @@ example (m t : ℝ) (k l h : ℤ) :
   simpa using (congrArg norm (scalar_kernel_conj m 1 t (k,l,h))).symm
 
 /-- A one-sided mass window can be prescribed independently of the dimensions. -/
-example {ν ε η : ℝ} (hν : 0<ν) (hε : 0≤ε) (hs : 3*ε<ν^4)
-    (he : ε≤η*ν^2/3) (n M : ℕ) [NeZero M] :
-    ν^2≤physicalMassSq hν hε hs n M ∧ physicalMassSq hν hε hs n M≤ν^2+η :=
+example {ν ε η : ℝ} (hν : 0< ν) (hε : 0≤ ε) (hs : 3*ε< ν^4)
+    (he : ε≤ η*ν^2/3) (n M : ℕ) [NeZero M] :
+    ν^2≤ physicalMassSq hν hε hs n M ∧ physicalMassSq hν hε hs n M≤ ν^2+η :=
   physical_mass_close hν hε hs he n M
 
 /-- A large component in just the last coordinate suffices for exponential decay. -/
-example {A D : ℝ} (ap : 0<A) :
-    ∃ R : ℝ,0<R ∧ ∀ m∈Icc A D,∀ t : ℝ,0≤t → ∀ k l h : ℤ,
-      R*t < |(h:ℝ)| → ‖scalarKernel m (-1) t (k,l,h)‖≤Real.exp (-t) := by
+example {A D : ℝ} (ap : 0< A) :
+    ∃ R : ℝ,0< R ∧ ∀ m∈Icc A D,∀ t : ℝ,0≤ t → ∀ k l h : ℤ,
+      R*t < |(h:ℝ)| → ‖scalarKernel m (-1) t (k,l,h)‖≤ Real.exp (-t) := by
   obtain ⟨R,rp,b⟩ := scalar_outside_velocity (D:=D) ap
   exact ⟨R,rp,fun m hm t ht k l h far => b m hm t ht _ (fun inside => not_lt_of_ge inside.2.2 far)⟩
 
 /-- The unconditional estimate controls every original pair. No lower
 threshold on n and no stationary phase hypothesis occur here. -/
-example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
-    ∃ R : ℝ,0<R ∧ ∀ η : ℝ,0<η →
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (t : ℝ),0≤t → t≤B*n →
+example {ν B A : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A) :
+    ∃ R : ℝ,0< R ∧ ∀ η : ℝ,0< η →
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4) (t : ℝ),0≤ t → t≤ B*n →
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
       let m := physicalMassSq hν hε hs n M
       ∀ i j,(1+t)^((7:ℝ)/6)*|positionReading U U⁻¹ t i j|≤
@@ -625,16 +626,16 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
 
 /-- The only outstanding input in this implication is displayed with
 one sign and constant amplitude. It remains a hypothesis. -/
-example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A)
-    (h : ∀ R : ℝ,0<R → ∃ η K : ℝ,0<η ∧ 0<K ∧
-      ∀ m∈Icc (ν^2) (ν^2+η),∀ t : ℝ,1≤t → ∀ k : FrequencyTriple,
+example {ν B A : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A)
+    (h : ∀ R : ℝ,0< R → ∃ η K : ℝ,0< η ∧ 0< K ∧
+      ∀ m∈Icc (ν^2) (ν^2+η),∀ t : ℝ,1≤ t → ∀ k : FrequencyTriple,
       boundedVelocity R t k →
-        (1+t)^((7:ℝ)/6)*‖tripleAverage (fun z => character3 k z*latticePhase m (-1) t z)‖≤K) :
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (t : ℝ),0≤t → t≤B*n →
+        (1+t)^((7:ℝ)/6)*‖tripleAverage (fun z => character3 k z*latticePhase m (-1) t z)‖≤ K) :
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4) (t : ℝ),0≤ t → t≤ B*n →
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
-      positionMaximum U U⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)) :=
+      positionMaximum U U⁻¹ t≤ C*(1+t)^(-((7:ℝ)/6)) :=
   position_decay_of_local_scalar hν hb ha h
 
 end
@@ -643,12 +644,12 @@ section
 open SlabHeat3D.Dispersion Filter
 open scoped Topology Real
 
-example (m : ℝ) (k : FrequencyTriple) {t : ℝ} (ht : 1≤t) :
+example (m : ℝ) (k : FrequencyTriple) {t : ℝ} (ht : 1≤ t) :
     scalarKernel m (-1) t k = tripleAverage (fun z =>
       Complex.exp (((-t*phase m (k.1/t,k.2.1/t,k.2.2/t) z : ℝ):ℂ)*Complex.I)) :=
   kernel_phase m k (by linarith)
 
-example {m : ℝ} (hm : 0<m) (z : RealTriple) :
+example {m : ℝ} (hm : 0< m) (z : RealTriple) :
     (∀ u d a b, second m z u a * second m z d b = second m z u b * second m z d a) ↔
       Real.cos z.1=0 ∧ Real.cos z.2.1=0 ∧ Real.cos z.2.2=0 :=
   small_rank_iff hm z
@@ -669,7 +670,7 @@ example :
   norm_num [harmonicCubic] at e
   exact e
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z) :
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z) :
     let p := base m v z
     ∃ inv : ChartPoint → ChartPoint, ContDiffAt ℝ ⊤ inv (p,0) ∧
       ∀ᶠ q in 𝓝 ((p,0) : ChartPoint), (inv q).1=q.1 ∧
@@ -678,13 +679,13 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : Smal
   obtain ⟨inv,sm,_,_,split⟩ := (corner_split hm s h).2.1
   exact ⟨inv,sm,split.mono fun _ e => e.2⟩
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z)
     (x y : ℝ) :
     deriv (deriv (deriv (reducedRay m v z x y))) 0 =
       6*(x^3-3*x*y^2)/Real.sqrt (m+6) :=
   (reduced_ray_jet hm s h x y).2.2.deriv
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z) :
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (s : Stationary m v z) (h : SmallRank m z) :
     ∀ᶠ q in 𝓝 ((m,v,z.2) : Moving), ∀ x y : ℝ, x^2+y^2=1 →
       0 < |third z q (x,y)|+|third z q (-y,x)| :=
   (uniform_corner_strength hm s h).mono fun _ e x y hu =>
@@ -700,7 +701,7 @@ example {z : RealTriple} (hc : Corner z) (y : Direction) :
     freeAngles z (freeInverse z y)=y :=
   (free_coordinates hc).2 y
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
     ∃ inv : ChartPoint → ChartPoint,
       (∀ᶠ q in 𝓝 (((m,v),z) : AngularPoint), toAngles z inv (fromAngles z q)=q) ∧
@@ -713,7 +714,7 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
   filter_upwards [fwd] with l h t
   simpa [planarWave] using angular_wave_factor h.2.2 t (fun _ => 1)
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
     ∃ c, Centered (planar z) (centerScale m) (m,v) c ∧
       ∀ᶠ p in 𝓝 (((m,v),0) : PlanePoint),
@@ -729,12 +730,12 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
   have t := mul_nonneg (sq_nonneg (centerScale m)) l
   linarith only [e.1 outer,k,t]
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
     ∃ c : Control → Direction, ∀ᶠ p in 𝓝 (((m,v),0) : PlanePoint),
       let r := ‖p.2-c p.1‖
-      4*|meanCurv (planar z) (centerScale m) (p.1,c p.1)|≤r →
-        ∀ y : Direction, ‖y-p.2‖≤r/32 →
+      4*|meanCurv (planar z) (centerScale m) (p.1,c p.1)|≤ r →
+        ∀ y : Direction, ‖y-p.2‖≤ r/32 →
           r*‖y-p.2‖≤8*‖planeGrad (planar z) (centerScale m) p.1 y-
             planeGrad (planar z) (centerScale m) p.1 p.2‖ := by
   have h := actual_cubic_at hm hs hr
@@ -742,10 +743,10 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
   obtain ⟨c,hc⟩ := moving_center h hn
   exact ⟨c,gradient_separation h hn hc⟩
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
-    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
-      ∀ (u : Control) (t : ℝ), 1≤t →
+    ∃ (c : Control → Direction) (δ K : ℝ), 0< δ ∧ 0< K ∧
+      ∀ (u : Control) (t : ℝ), 1≤ t →
       volume (SlowZone (planar z) (centerScale m) c (m,v) δ u 0 t 1)≤
         ENNReal.ofReal (K*(1+1)*t^(-((2:ℝ)/3))) := by
   obtain ⟨c,δ,K,_,hd,hk,area,_⟩ := actual_corner_estimates hm hs hr
@@ -753,25 +754,25 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
 
 /-- The complement remains in the statement, even when the amplitude
 depends on the moving parameters and time. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
-    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
-      ∀ (u : Control) (t A : ℝ), 1≤t → 0≤A →
-        ∀ a : Direction → ℂ, (∀ x ∈ patch (m,v) δ u, ‖a x‖≤A) →
+    ∃ (c : Control → Direction) (δ K : ℝ), 0< δ ∧ 0< K ∧
+      ∀ (u : Control) (t A : ℝ), 1≤ t → 0≤ A →
+        ∀ a : Direction → ℂ, (∀ x ∈ patch (m,v) δ u, ‖a x‖≤ A) →
         IntegrableOn (planarWave z u t a) (patch (m,v) δ u) →
         let P := patch (m,v) δ u
         let S := SlowZone (planar z) (centerScale m) c (m,v) δ u 0 t 1
         let g := planarWave z u t a
-        ‖(∫ x in P, g x)-(∫ x in P \ S, g x)‖≤A*(K*(1+1)*t^(-((2:ℝ)/3))) := by
+        ‖(∫ x in P, g x)-(∫ x in P \ S, g x)‖≤ A*(K*(1+1)*t^(-((2:ℝ)/3))) := by
   obtain ⟨c,δ,K,_,hd,hk,_,rem,_⟩ := actual_corner_estimates hm hs hr
   exact ⟨c,δ,K,hd,hk,fun u t A ht ha => rem u 0 t 1 A (by linarith) zero_le_one ha⟩
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
-    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
-      ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+    ∃ (c : Control → Direction) (δ K : ℝ), 0< δ ∧ 0< K ∧
+      ∀ (u : Control) (t A : ℝ), 0< t → 0≤ A →
         ∀ S ⊆ outerZone (planar z) (centerScale m) c (m,v) δ u t, ∀ g : Direction → ℂ,
-        (∀ x ∈ S, ‖g x‖≤A/(gradientCost (planar z) (centerScale m) c u 0 t x)^2) →
+        (∀ x ∈ S, ‖g x‖≤ A/(gradientCost (planar z) (centerScale m) c u 0 t x)^2) →
         ‖∫ x in S, g x‖≤4*A*(K*t^(-((2:ℝ)/3))) := by
   obtain ⟨c,δ,K,_,hd,hk,_,_,weight⟩ := actual_corner_estimates hm hs hr
   exact ⟨c,δ,K,hd,hk,fun u => weight u 0⟩
@@ -782,7 +783,7 @@ section
 open SlabHeat3D.Dispersion Filter
 open scoped Topology
 
-example {t : ℝ} (ht : 0<t) :
+example {t : ℝ} (ht : 0< t) :
     t*(coreRadius t)^3=1 ∧ (coreRadius t)^2=t^(-((2:ℝ)/3)) :=
   ⟨core_cube ht,(core_scale ht).2.1⟩
 
@@ -790,14 +791,14 @@ example (F : Direction → ℂ) (hf : ContDiff ℝ 1 F) (hc : HasCompactSupport 
     (∫ x, fderiv ℝ F x d)=0 :=
   (compact_derivative F hf hc d).2
 
-example (o : Direction) {R : ℝ} (hr : 0<R) (x : Direction) :
-    (‖x-o‖≤R → cut o R x=1) ∧ (2*R≤‖x-o‖ → cut o R x=0) :=
+example (o : Direction) {R : ℝ} (hr : 0< R) (x : Direction) :
+    (‖x-o‖≤ R → cut o R x=1) ∧ (2*R≤‖x-o‖ → cut o R x=0) :=
   (cut_bounds o hr x).2.2
 
 /-- At the reference parameters the whole planar integral is controlled. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
-    ∃ δ K : ℝ, 0<δ ∧ 0<K ∧ ∀ t A : ℝ, 1≤t → 0≤A →
+    ∃ δ K : ℝ, 0< δ ∧ 0< K ∧ ∀ t A : ℝ, 1≤ t → 0≤ A →
       ∀ a, PatchAmplitude (m,v) δ (m,v) A a →
         ‖∫ x, Complex.exp (((-t*planar z ((m,v),x) : ℝ):ℂ)*Complex.I)*a x‖≤
           K*A*t^(-((2:ℝ)/3)) := by
@@ -806,28 +807,28 @@ example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
 
 /-- The moving case includes the entire exterior, with one derivative
 allowed to grow inversely with the distance to the shifted center. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
     ∃ (c : Control → Direction) (δ K : ℝ), Centered (planar z) (centerScale m) (m,v) c ∧
-      0<δ ∧ 0<K ∧ ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+      0< δ ∧ 0< K ∧ ∀ (u : Control) (t A : ℝ), 0< t → 0≤ A →
       ∀ a, OuterAmplitude (planar z) (centerScale m) c (m,v) δ u t A a →
-      ‖∫ x, planarWave z u t a x‖≤K*A*t^(-((2:ℝ)/3)) :=
+      ‖∫ x, planarWave z u t a x‖≤ K*A*t^(-((2:ℝ)/3)) :=
   actual_outer_integral hm hs hr
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
-    ∃ (c : Control → Direction) (δ K : ℝ), 0<δ ∧ 0<K ∧
-      ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+    ∃ (c : Control → Direction) (δ K : ℝ), 0< δ ∧ 0< K ∧
+      ∀ (u : Control) (t A : ℝ), 0< t → 0≤ A →
         ∀ a, PatchAmplitude (m,v) δ u A a →
           let R := 4*|meanCurv (planar z) (centerScale m) (u,c u)|
           let J := ∫ x, planarWave z u t a x
-          (R≤t^(-((1:ℝ)/3)) → ‖J‖≤K*A*t^(-((2:ℝ)/3))) ∧
-          (t^(-((1:ℝ)/3))<R → 1<t*R^3 ∧ R^2*(t*R^3)^(-((2:ℝ)/3))=t^(-((2:ℝ)/3)) ∧
-            ‖J-R^2 • zoomIntegral (planar z) u (c u) R (t*R^3) a‖≤K*A*t^(-((2:ℝ)/3))) := by
+          (R≤ t^(-((1:ℝ)/3)) → ‖J‖≤ K*A*t^(-((2:ℝ)/3))) ∧
+          (t^(-((1:ℝ)/3))< R → 1< t*R^3 ∧ R^2*(t*R^3)^(-((2:ℝ)/3))=t^(-((2:ℝ)/3)) ∧
+            ‖J-R^2 • zoomIntegral (planar z) u (c u) R (t*R^3) a‖≤ K*A*t^(-((2:ℝ)/3))) := by
   obtain ⟨c,δ,K,_,hd,hk,_,e⟩ := fixed_box_reduction hm hs hr
   exact ⟨c,δ,K,hd,hk,e⟩
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
     ∃ c : Control → Direction, Centered (planar z) (centerScale m) (m,v) c ∧
       ∀ᶠ u in 𝓝 ((m,v) : Control), 0 < innerRadius (planar z) (centerScale m) c u →
@@ -848,7 +849,7 @@ open scoped Topology
 
 /-- Exact scaling, including the extra power in the fourth derivative. -/
 example {f : PlanePoint → ℝ} {u : Control} {o y : Direction} {R : ℝ}
-    (hf : ContDiffAt ℝ ⊤ f (zoomPoint u o R y)) (hr : 0<R) (d : Direction) :
+    (hf : ContDiffAt ℝ ⊤ f (zoomPoint u o R y)) (hr : 0< R) (d : Direction) :
     let F := zoomPhase f u o R
     let p := zoomPoint u o R y
     tensor3 F y d d d=tensor3 f p (axis d) (axis d) (axis d) ∧
@@ -869,9 +870,9 @@ example {F : Direction → ℝ} {y e n : Direction} {b : ℝ → ℝ}
     simp [levelPhase,hz]
   simpa only [eq] using (level_at_origin hf h hn).2.2
 
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) {c} (hc : Centered (planar z) (centerScale m) (m,v) c)
-    {ε : ℝ} (he : 0<ε) :
+    {ε : ℝ} (he : 0< ε) :
     ∀ᶠ u in 𝓝 ((m,v) : Control), 0 < innerRadius (planar z) (centerScale m) c u →
       ∀ y : Direction, ‖y‖≤2 →
         JetComparison (zoomPhase (planar z) u (c u) (innerRadius (planar z) (centerScale m) c u))
@@ -899,14 +900,14 @@ example {F : Direction → ℝ} {s : ℝ} {V : Set Direction} {y e n : Direction
 
 /-- Use exactly the center in the moving remainder. The same finite cover
 works for all nearby parameters and all positive times. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hs : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hs : Stationary m v z)
     (hr : SmallRank m z) :
-    ∃ (c : Control → Direction) (δ K ρ : ℝ) (J : Finset Direction), 0<δ ∧ 0<K ∧ 0<ρ ∧
-      (∀ w : Direction, ‖w‖≤2 → ∃ y ∈ J, ‖w-y‖<ρ/2) ∧
+    ∃ (c : Control → Direction) (δ K ρ : ℝ) (J : Finset Direction), 0< δ ∧ 0< K ∧ 0< ρ ∧
+      (∀ w : Direction, ‖w‖≤2 → ∃ y ∈ J, ‖w-y‖< ρ/2) ∧
       ∀ᶠ u in 𝓝 ((m,v) : Control),
-        ∀ (t A : ℝ), 0<t → 0≤A → ∀ a, PatchAmplitude (m,v) δ u A a →
+        ∀ (t A : ℝ), 0< t → 0≤ A → ∀ a, PatchAmplitude (m,v) δ u A a →
           let R := innerRadius (planar z) (centerScale m) c u
-          t^(-((1:ℝ)/3))<R →
+          t^(-((1:ℝ)/3))< R →
             ‖(∫ x, planarWave z u t a x)-R^2 • zoomIntegral (planar z) u (c u) R (t*R^3) a‖≤
               K*A*t^(-((2:ℝ)/3)) ∧
             ∀ y ∈ J, ∃ e n j, PatchType (zoomPhase (planar z) u (c u) R)
@@ -928,8 +929,8 @@ example : oscCost 2=12 ∧ oscCost 3=28 ∧ oscCost 4=60 ∧ oscCost 6=252 := by
   norm_num [oscCost]
 
 example {a b t M : ℝ} {f : ℝ → ℝ} {w : ℝ → ℂ}
-    (hab : a≤b) (hm : 0<M) (ht : 0<t) (h : ∀ x ∈ Icc a b, ContDiffAt ℝ ⊤ f x)
-    (l : ∀ x ∈ Icc a b, 1≤M*|deriv (deriv (deriv (deriv f))) x|)
+    (hab : a≤ b) (hm : 0< M) (ht : 0< t) (h : ∀ x ∈ Icc a b, ContDiffAt ℝ ⊤ f x)
+    (l : ∀ x ∈ Icc a b, 1≤ M*|deriv (deriv (deriv (deriv f))) x|)
     (hw : ∀ x ∈ Icc a b, ContDiffAt ℝ 1 w x) :
     ‖∫ x in a..b, Complex.exp (((-t*f x : ℝ):ℂ)*Complex.I)*w x‖≤
       60*M^((1:ℝ)/4)*t^(-((1:ℝ)/4))*(‖w b‖+∫ x in a..b, ‖deriv w x‖) := by
@@ -938,29 +939,29 @@ example {a b t M : ℝ} {f : ℝ → ℝ} {w : ℝ → ℂ}
   exact k
 
 example {a b c d t A B K L : ℝ} {f g : ℝ → ℝ} {w W : ℝ → ℝ → ℂ}
-    (hab : a≤b) (hcd : c≤d) (hk : 0≤K) (hl : 0≤L)
+    (hab : a≤ b) (hcd : c≤ d) (hk : 0≤ K) (hl : 0≤ L)
     (hf : PrimitiveBound a b t K f) (hg : PrimitiveBound c d t L g)
     (h : RectangleAmplitude a b c d A B w W) :
-    ‖∫ x in a..b, osc t f x*(∫ y in c..d, osc t g y*w x y)‖≤K*L*(A+(d-c)*B) :=
+    ‖∫ x in a..b, osc t f x*(∫ y in c..d, osc t g y*w x y)‖≤ K*L*(A+(d-c)*B) :=
   rectangle_bound hab hcd hk hl hf hg h
 
 /-- Arbitrary positive time. This includes r smaller than t to the power
 minus one third, with no large-time assumption on that comparison. -/
 example {t r M D A B : ℝ} {f : ℝ → ℝ} {w : ℝ → ℂ}
-    (ht : 0<t) (hr : 0≤r) (hm : 0<M) (hd : 0≤D) (ha : 0≤A) (hb : 0≤B)
+    (ht : 0< t) (hr : 0≤ r) (hm : 0< M) (hd : 0≤ D) (ha : 0≤ A) (hb : 0≤ B)
     (h : StationaryLine f r M D) (a : LineAmplitude w r A B) :
     ‖(∫ x in (-r)..r, carrier t (f x)*w x)-
       (∫ x in (-r)..r, carrier t (deriv (deriv f) 0/2*x^2))*(carrier t (f 0)*w 0)‖≤
       (8*M*(2*A+2*r*B)+2*(B+4*M*(A*D)))*t^(-((2:ℝ)/3)) :=
   stationary_comparison ht hr hm hd ha hb h a
 
-example {t M H K r p : ℝ} (ht : 0<t) (hm : 0<M) (hk : 1≤M*|K|)
-    (hr : 0<r) (hp : 1≤p) (eq : K*p^2=H) :
+example {t M H K r p : ℝ} (ht : 0< t) (hm : 0< M) (hk : 1≤ M*|K|)
+    (hr : 0< r) (hp : 1≤ p) (eq : K*p^2=H) :
     ‖fresnel t H r-p⁻¹ • fresnel t K r‖≤8*M/(t*r) :=
   common_quadratic ht hm hk hr hp eq
 
 example {F : Direction → ℝ} {V : Set Direction} {s a b : ℝ}
-    {o e n : Direction} {j : Bool} {g : ℝ → ℝ} (hs : 0<s) (h : OscPatch F s V e n j)
+    {o e n : Direction} {j : Bool} {g : ℝ → ℝ} (hs : 0< s) (h : OscPatch F s V e n j)
     (seg : LevelSegment F V o e n g 0 a b) {x : ℝ} (hx : x ∈ Icc a b) :
     |deriv g x|≤24 ∧ 1≤8*s*|graphCurv F o e n g x| ∧
     |deriv (graphCurv F o e n g) x|≤26/s :=
@@ -968,7 +969,7 @@ example {F : Direction → ℝ} {V : Set Direction} {s a b : ℝ}
 
 example {F : Direction → ℝ} {s t a b l u δ A B ρ : ℝ}
     {y o e n : Direction} {j : Bool} {w : Direction → ℂ}
-    (hab : a≤b) (hlu : l≤u) (ht : 0<t) (hd : 0<δ)
+    (hab : a≤ b) (hlu : l≤ u) (ht : 0< t) (hd : 0< δ)
     (h : OscPatch F s (typePatch y ρ) e n j)
     (inside : ∀ x ∈ Icc a b, ∀ z ∈ Icc l u, o+x • e+z • n ∈ typePatch y ρ)
     (away : ∀ x ∈ Icc a b, ∀ z ∈ Icc l u, δ≤|dir F n (o+x • e+z • n)|)
@@ -979,17 +980,17 @@ example {F : Direction → ℝ} {s t a b l u δ A B ρ : ℝ}
 
 /-- Apply the strip estimate to the exact remaining integrand, retaining
 the same center, physical time and area factor from the outer reduction. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
     ∃ (c : Control → Direction) (ρ K : ℝ) (J : Finset Direction),
-      Centered (planar z) (centerScale m) (m,v) c ∧ 0<ρ ∧ 0<K ∧
-      (∀ p : Direction, ‖p‖≤2 → ∃ y ∈ J, ‖p-y‖<ρ/2) ∧
+      Centered (planar z) (centerScale m) (m,v) c ∧ 0< ρ ∧ 0< K ∧
+      (∀ p : Direction, ‖p‖≤2 → ∃ y ∈ J, ‖p-y‖< ρ/2) ∧
       ∀ᶠ u in 𝓝 ((m,v) : Control),
         let s := centerScale m
         let R := innerRadius (planar z) s c u
         let F := zoomPhase (planar z) u (c u) R
-        0<R → ∀ y ∈ J, ∃ e n j, OscPatch F s (typePatch y ρ) e n j ∧
+        0< R → ∀ y ∈ J, ∃ e n j, OscPatch F s (typePatch y ρ) e n j ∧
           ∀ (t a b r A δ : ℝ) (w : Direction → ℂ) (o : Direction) (g : ℝ → ℝ),
-            0<t → coreRadius t<R → a≤b → 0<r → 0≤A → PatchAmplitude (m,v) δ u A w →
+            0< t → coreRadius t< R → a≤ b → 0< r → 0≤ A → PatchAmplitude (m,v) δ u A w →
             LevelSegment F (typePatch y ρ) o e n g 0 a b →
             (∀ x ∈ Icc a b, ∀ q ∈ Icc (-r) r, levelPath o e n g x+q • n ∈ typePatch y ρ) →
             ‖R^2 • (∫ x in a..b, ∫ q in (-r)..r,
@@ -1013,27 +1014,27 @@ open SlabHeat3D.Dispersion
 
 /-- The actual two-dimensional phase after elimination. The cutoff can
 depend on the control and time, with only first derivatives budgeted. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
-    ∃ δ K : ℝ, 0<δ ∧ 0<K ∧ ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
+    ∃ δ K : ℝ, 0< δ ∧ 0< K ∧ ∀ (u : Control) (t A : ℝ), 0< t → 0≤ A →
       ∀ a : Direction → ℂ, ContDiff ℝ 1 a → HasCompactSupport a →
-        (∀ x ∈ tsupport a, dist (u,x) (((m,v):Control),(0:Direction))<δ) →
-        (∀ x ∈ tsupport a, ‖a x‖≤A) →
-        (∀ x ∈ tsupport a, ∀ d, coordinate d → ‖fderiv ℝ a x d‖≤A) →
+        (∀ x ∈ tsupport a, dist (u,x) (((m,v):Control),(0:Direction))< δ) →
+        (∀ x ∈ tsupport a, ‖a x‖≤ A) →
+        (∀ x ∈ tsupport a, ∀ d, coordinate d → ‖fderiv ℝ a x d‖≤ A) →
         let W := fun x => Complex.exp (((-t*planar z (u,x) : ℝ):ℂ)*Complex.I)*a x
-        Integrable W ∧ ‖∫ x, W x‖≤K*A*t^(-((2:ℝ)/3)) := by
+        Integrable W ∧ ‖∫ x, W x‖≤ K*A*t^(-((2:ℝ)/3)) := by
   obtain ⟨δ,K,hd,hk,b⟩ := uniform_planar_decay hm hv hr
   exact ⟨δ,K,hd,hk,fun u t A ht ha a sm cp near size slope =>
     b u t A ht ha a ⟨sm,cp,near,size,slope⟩⟩
 
 /-- The box retains its original cutoff, area and physical time. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hv : Stationary m v z) (hr : SmallRank m z) :
     ∃ (c : Control → Direction) (δ K : ℝ), Centered (planar z) (centerScale m) (m,v) c ∧
-      0<δ ∧ 0<K ∧ ∀ (u : Control) (t A : ℝ), 0<t → 0≤A →
+      0< δ ∧ 0< K ∧ ∀ (u : Control) (t A : ℝ), 0< t → 0≤ A →
         ∀ a, PatchAmplitude (m,v) δ u A a →
           let R := innerRadius (planar z) (centerScale m) c u
-          coreRadius t<R →
+          coreRadius t< R →
             R^2*‖∫ y, a (c u+R • y)*boxCut y*
-              carrier (t*R^3) (planar z (u,c u+R • y)/R^3)‖≤K*A*t^(-((2:ℝ)/3)) := by
+              carrier (t*R^3) (planar z (u,c u+R • y)/R^3)‖≤ K*A*t^(-((2:ℝ)/3)) := by
   obtain ⟨c,δ,K,hc,hd,hk,b⟩ := whole_box_decay hm hv hr
   refine ⟨c,δ,K,hc,hd,hk,?_⟩
   intro u t A ht ha a hw R big
@@ -1047,37 +1048,37 @@ open SlabHeat3D.Dispersion
 open scoped ContDiff Real
 
 /-- Return all the way to the original three real angles. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hv : Stationary m v z)
     (hc : Real.cos z.1=0 ∧ Real.cos z.2.1=0 ∧ Real.cos z.2.2=0) :
-    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 2 a →
+    ∃ η : ℝ, 0< η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 2 a →
       tsupport a ⊆ Metric.ball ((m,v),z) η →
-      ∃ C : ℝ, 0<C ∧ ∀ (u : Control) (t : ℝ), 0<t →
+      ∃ C : ℝ, 0< C ∧ ∀ (u : Control) (t : ℝ), 0< t →
         let f := fun y : RealTriple =>
           Complex.exp (((-t*(Real.sqrt (latticeEnergy u.1 y)-dot3 u.2 y) : ℝ):ℂ)*Complex.I)*a (u,y)
-        Integrable f ∧ ‖∫ y, f y‖≤C*t^(-((7:ℝ)/6)) :=
+        Integrable f ∧ ‖∫ y, f y‖≤ C*t^(-((7:ℝ)/6)) :=
   rank_one_angle_decay hm hv ((small_rank_iff hm z).mpr hc)
 
 /-- The normalized error is bounded for every integer frequency.
 No stationary rank-one point remains in the joint support. -/
-example {ν : ℝ} (hν : 0<ν) :
-    ∃ (w : AngularPoint → ℂ) (K : ℝ), ContDiff ℝ ∞ w ∧ 0<K ∧
+example {ν : ℝ} (hν : 0< ν) :
+    ∃ (w : AngularPoint → ℂ) (K : ℝ), ContDiff ℝ ∞ w ∧ 0< K ∧
       (∀ m ∈ Icc (ν^2) (ν^2+1), ∀ v z, z ∈ angleCube → Stationary m v z →
         ((m,v),z) ∈ tsupport w → ¬SmallRank m z) ∧
-      ∀ m t : ℝ, 1≤t → ∀ k : FrequencyTriple,
+      ∀ m t : ℝ, 1≤ t → ∀ k : FrequencyTriple,
         (1+t)^((7:ℝ)/6)*‖tripleAverage (fun z => character3 k z*latticePhase m (-1) t z)-
-          tripleAverage (fun z => carrier t (phase m (speed k t) z)*w ((m,speed k t),z))‖≤K := by
+          tripleAverage (fun z => carrier t (phase m (speed k t) z)*w ((m,speed k t),z))‖≤ K := by
   obtain ⟨w,K,h,p,b,_⟩ := scalar_without_corners hν
   exact ⟨w,K,h.smooth,p,fun m hm v z hz hv hw hr => h.away ((m,v),z) ⟨hm,hz,hv,hr⟩ hw,b⟩
 
 /-- Check the exact remaining scalar estimate against the original
 uncut Hartree position bound. The implication still needs its premise. -/
-example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
+example {ν B A : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A) :
     ∃ w, OffCorners (ν^2) (ν^2+1) w ∧ (RemainingDispersion ν w →
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (t : ℝ),0≤t → t≤B*n →
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4) (t : ℝ),0≤ t → t≤ B*n →
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
-      positionMaximum U U⁻¹ t≤C*(1+t)^(-((7:ℝ)/6))) := by
+      positionMaximum U U⁻¹ t≤ C*(1+t)^(-((7:ℝ)/6))) := by
   obtain ⟨w,_,h,_,_,e⟩ := scalar_without_corners hν
   exact ⟨w,h,fun rest => position_decay_of_local_scalar hν hb ha (e.mpr rest)⟩
 
@@ -1089,7 +1090,7 @@ open scoped Real
 
 /-- Use the very same surviving amplitude and the one-sided mass
 interval of the normalized scalar kernel reduction. -/
-example {ν : ℝ} (hν : 0<ν) :
+example {ν : ℝ} (hν : 0< ν) :
     ∃ w, OffCorners (ν^2) (ν^2+1) w ∧
       (LocalScalarDispersion ν ↔ RemainingDispersion ν w) ∧
       ∀ m ∈ Icc (ν^2) (ν^2+1), ∀ v z, z ∈ angleCube → ((m,v),z) ∈ tsupport w →
@@ -1100,16 +1101,16 @@ example {ν : ℝ} (hν : 0<ν) :
 
 /-- Unpack both eliminated directions, the derivative order and the
 oscillatory estimate on all subintervals with the original phase sign. -/
-example {m : ℝ} (hm : 0<m) {v z : RealTriple} (hv : Stationary m v z)
+example {m : ℝ} (hm : 0< m) {v z : RealTriple} (hv : Stationary m v z)
     (rank : ¬SmallRank m z) :
     ∃ e d k g n δ M K, RegularFrame m z e d k ∧ CriticalGraph (m,v) z e d k g ∧
-      2≤n ∧ n≤6 ∧ 0<δ ∧ 0<M ∧ 0<K ∧
-      ∀ u : Control, dist u (m,v)≤δ →
+      2≤ n ∧ n≤6 ∧ 0< δ ∧ 0< M ∧ 0< K ∧
+      ∀ u : Control, dist u (m,v)≤ δ →
         let y := fun s => ridgeAngle z e d k g (u,s)
         let f := fun s => Real.sqrt (latticeEnergy u.1 (y s))-dot3 u.2 (y s)
-        (∀ s : ℝ, |s|≤δ → first u.1 u.2 (y s) e=0 ∧ first u.1 u.2 (y s) d=0 ∧
-          1≤M*|iteratedDeriv n f s|) ∧
-        ∀ a b t : ℝ, -δ≤a → a≤b → b≤δ → 1≤t →
+        (∀ s : ℝ, |s|≤ δ → first u.1 u.2 (y s) e=0 ∧ first u.1 u.2 (y s) d=0 ∧
+          1≤ M*|iteratedDeriv n f s|) ∧
+        ∀ a b t : ℝ, -δ≤ a → a≤ b → b≤ δ → 1≤ t →
           ∀ w : ℝ → ℂ, (∀ s ∈ Icc a b, ContDiffAt ℝ 1 w s) →
             ‖∫ s in a..b, Complex.exp (((-t*f s:ℝ):ℂ)*Complex.I)*w s‖≤
               K*t^(-((1:ℝ)/6))*lineBudget a b w := by
@@ -1132,7 +1133,7 @@ example :
     Real.cos z.2.2=v.2.2^2 ∧
       ∃ e d k g n δ M K, RidgeEstimate (m,v) z e d k g n δ M K := by
   intro m z v
-  have hm : 0<m := by norm_num [m]
+  have hm : 0< m := by norm_num [m]
   have c : Real.cos z.2.2=1/8 := Real.cos_arccos (by norm_num) (by norm_num)
   have r : ¬SmallRank m z := fun h => by
     have k := ((small_rank_iff hm z).mp h).2.2
@@ -1154,16 +1155,16 @@ open scoped Real
 
 /-- The center uses the physical group velocity. The moving mass and
 velocity are quantified after both the neighborhood and the constant. -/
-example {m : ℝ} (hm : 0<m) (z : RealTriple) :
+example {m : ℝ} (hm : 0< m) (z : RealTriple) :
     let W := fun (q : ℝ) (y : RealTriple) =>
       Real.sqrt (q+6-2*Real.cos y.1-2*Real.cos y.2.1-2*Real.cos y.2.2)
     let v := (Real.sin z.1/W m z,Real.sin z.2.1/W m z,Real.sin z.2.2/W m z)
-    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
+    ∃ η : ℝ, 0< η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
       tsupport a ⊆ Metric.ball ((m,v),z) η →
-      ∃ C : ℝ, 0<C ∧ ∀ (q : ℝ) (u : RealTriple) (t : ℝ), 0<t →
+      ∃ C : ℝ, 0< C ∧ ∀ (q : ℝ) (u : RealTriple) (t : ℝ), 0< t →
         let F := fun y : RealTriple =>
           Complex.exp (((-t*(W q y-(u.1*y.1+u.2.1*y.2.1+u.2.2*y.2.2)):ℝ):ℂ)*Complex.I)*a ((q,u),y)
-        Integrable F ∧ ‖∫ y, F y‖≤C*t^(-((7:ℝ)/6)) := by
+        Integrable F ∧ ‖∫ y, F y‖≤ C*t^(-((7:ℝ)/6)) := by
   intro W v
   obtain ⟨η,p,h⟩ := stationary_angle_decay hm ((stationary_iff m v z).mpr rfl)
   refine ⟨η,p,?_⟩
@@ -1176,12 +1177,12 @@ example :
     let m : ℝ := 17/8
     let z : RealTriple := (π/2,π/2,Real.arccos (1/8))
     let v : RealTriple := (Real.sin z.1/wave m z,Real.sin z.2.1/wave m z,Real.sin z.2.2/wave m z)
-    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
+    ∃ η : ℝ, 0< η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
       tsupport a ⊆ Metric.ball ((m,v),z) η →
-      ∃ C : ℝ, 0<C ∧ ∀ u t, 0<t →
-        ‖∫ y, angleWave u t a y‖≤C*t^(-((7:ℝ)/6)) := by
+      ∃ C : ℝ, 0< C ∧ ∀ u t, 0< t →
+        ‖∫ y, angleWave u t a y‖≤ C*t^(-((7:ℝ)/6)) := by
   intro m z v
-  obtain ⟨η,p,h⟩ := stationary_angle_decay (by norm_num [m] : 0<m)
+  obtain ⟨η,p,h⟩ := stationary_angle_decay (by norm_num [m] : 0< m)
     ((stationary_iff m v z).mpr rfl)
   refine ⟨η,p,?_⟩
   intro a ha sub
@@ -1190,11 +1191,11 @@ example :
 
 /-- A lifted neighborhood across three box faces with mixed curvature.
 No restriction to a one-sided part of the neighborhood occurs here. -/
-example {m : ℝ} (hm : 0<m) :
-    ∃ η : ℝ, 0<η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
+example {m : ℝ} (hm : 0< m) :
+    ∃ η : ℝ, 0< η ∧ ∀ a : AngularPoint → ℂ, ContDiff ℝ 3 a →
       tsupport a ⊆ Metric.ball ((m,0),(π,0,0)) η →
-      ∃ C : ℝ, 0<C ∧ ∀ u t, 0<t →
-        Integrable (angleWave u t a) ∧ ‖∫ y, angleWave u t a y‖≤C*t^(-((7:ℝ)/6)) := by
+      ∃ C : ℝ, 0< C ∧ ∀ u t, 0< t →
+        Integrable (angleWave u t a) ∧ ‖∫ y, angleWave u t a y‖≤ C*t^(-((7:ℝ)/6)) := by
   apply stationary_angle_decay hm
   rw [stationary_iff]
   simp [Prod.ext_iff]
@@ -1207,13 +1208,13 @@ open scoped Real Interval
 
 /-- R4 (35) for the normalized bare kernel, all integer frequencies,
 either time sign, and the full closed interval of squared masses. -/
-example {a b : ℝ} (ha : 0<a) :
-    ∃ C : ℝ, 0<C ∧ ∀ m ∈ Icc a b, ∀ t : ℝ, 0≤t → ∀ s : ℝ, (s=1 ∨ s= -1) →
+example {a b : ℝ} (ha : 0< a) :
+    ∃ C : ℝ, 0< C ∧ ∀ m ∈ Icc a b, ∀ t : ℝ, 0≤ t → ∀ s : ℝ, (s=1 ∨ s= -1) →
       ∀ k : FrequencyTriple,
         let F := fun z : RealTriple => Complex.exp
           ((((k.1:ℝ)*z.1+(k.2.1:ℝ)*z.2.1+(k.2.2:ℝ)*z.2.2+
             s*Real.sqrt (m+6-2*Real.cos z.1-2*Real.cos z.2.1-2*Real.cos z.2.2)*t:ℝ):ℂ)*Complex.I)
-        (1+t)^((7:ℝ)/6)*‖(((2:ℂ)*π)⁻¹)^3*(∫ z in angleCube, F z)‖≤C := by
+        (1+t)^((7:ℝ)/6)*‖(((2:ℂ)*π)⁻¹)^3*(∫ z in angleCube, F z)‖≤ C := by
   obtain ⟨C,p,h⟩ := scalar_decay (b := b) ha
   refine ⟨C,p,?_⟩
   intro m hm t ht s sign k F
@@ -1223,7 +1224,7 @@ example {a b : ℝ} (ha : 0<a) :
     · exact ⟨false,rfl⟩
   have eq : (fun z => character3 k z*latticePhase m (waveSign u) t z)=F := by
     funext z
-    unfold F character3 harmonic latticePhase latticeEnergy
+    unfold F character3 SlabHeat3D.harmonic latticePhase latticeEnergy
     rw [←Complex.exp_add,←Complex.exp_add,←Complex.exp_add]
     congr 1
     push_cast
@@ -1235,26 +1236,26 @@ example {a b : ℝ} (ha : 0<a) :
 
 /-- R4 (26) in native coordinates. The threshold itself supplies the
 inequality required to construct the Hartree root. -/
-example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
-    ∃ E C : ℝ, 0<E ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε), ε≤E → ∃ hs : 3*ε<ν^4,
+example {ν B A : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A) :
+    ∃ E C : ℝ, 0< E ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε), ε≤ E → ∃ hs : 3*ε< ν^4,
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
       let H := physicalHartree n M hν (by norm_num : (0:ℝ)≤1) hε hs
       ∀ t ∈ Icc (0:ℝ) (B*n), ∀ i j : Site n M,
-        |(hartreeState U U⁻¹ t (H⁻¹.col i,0)).1 j|≤C*(1+t)^(-((7:ℝ)/6)) := by
+        |(hartreeState U U⁻¹ t (H⁻¹.col i,0)).1 j|≤ C*(1+t)^(-((7:ℝ)/6)) := by
   obtain ⟨E,C,p,k,q,h⟩ := slab_covariance_decay hν hb ha
   refine ⟨E,C,p,q,?_⟩
   intro n M inst aspect ε hε he
-  have hs : 3*ε<ν^4 := by linarith
+  have hs : 3*ε< ν^4 := by linarith
   exact ⟨hs,fun t ht => h n M aspect ε hε he hs t ht.1 ht.2⟩
 
 /-- The signed tensor return uses the original [0,n] interval and
 requires symmetry only in the testing matrix. -/
-example {ν A : ℝ} (hν : 0<ν) (ha : 0≤A) :
-    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4),
+example {ν A : ℝ} (hν : 0< ν) (ha : 0≤ A) :
+    ∃ E C : ℝ, 0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4),
       ∀ X Y : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ, (∀ i j, X i j=X j i) →
         |quadraticTensorPair X (physicalFourthReturn hν (by norm_num : (0:ℝ)≤1) hε hs Y)|≤
           C*(quadraticTensorNorm X*quadraticTensorNorm Y) :=
@@ -1262,18 +1263,18 @@ example {ν A : ℝ} (hν : 0<ν) (ha : 0≤A) :
 
 /-- R3 (21), right side only. Both signed time differences enter the
 nonnegative bubble through their absolute values. -/
-example {ν B A D : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
-    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M], 1≤n → (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4), ε^2*n≤D →
-    ∀ L : ℝ, 0≤L → L≤B*n →
+example {ν B A D : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A) :
+    ∃ E C : ℝ, 0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M], 1≤ n → (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4), ε^2*n≤ D →
+    ∀ L : ℝ, 0≤ L → L≤ B*n →
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
       let H := physicalHartree n M hν (by norm_num : (0:ℝ)≤1) hε hs
       let b := fun t => Real.sqrt
         ((∑ i : Site n M, ∑ j : Site n M, ((hartreeState U U⁻¹ t (H⁻¹.col i,0)).1 j)^4)/
           (((n:ℝ)+1)*(M:ℝ)^2))
       (162*ε^4*((n:ℝ)+1)/(4*ν^4))*
-        (∫ x in -L..L, ∫ y in x..L, (y-x)*b |x| * b |y|)≤C*(n:ℝ)^(-((1:ℝ)/6)) := by
+        (∫ x in -L..L, ∫ y in x..L, (y-x)*b |x| * b |y|)≤ C*(n:ℝ)^(-((1:ℝ)/6)) := by
   obtain ⟨E,C,p,k,q,h⟩ := slab_triangle_decay (D := D) hν hb ha
   refine ⟨E,C,p,k,q,?_⟩
   intro n M inst hn aspect ε hε he hs scale L l r U H b
@@ -1282,8 +1283,8 @@ example {ν B A D : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
   exact h n M hn aspect ε hε he hs scale L l r
 
 -- Both signs of the physical baths, with independent delays at the two ends.
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
-    (hs : 3*ε<ν^4) {r s l k : ℝ} (hr : 0≤r) (hs' : 0≤s) (hl : 0≤l) (hk : 0≤k)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
+    (hs : 3*ε< ν^4) {r s l k : ℝ} (hr : 0≤ r) (hs' : 0≤ s) (hl : 0≤ l) (hk : 0≤ k)
     (ξ : ℝ) :
     let U := hartreeEnergyRoot n M hν hg hε hs
     let Q := fun t i (o : BathPort M) =>
@@ -1294,8 +1295,8 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
     PairBound (portKernel P signedPorts l k ξ) (1/2) :=
   physical_port_bounds hν hg hε hs signedPorts (signed_ports_bound M) hr hs' hl hk ξ
 
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
-    (hs : 3*ε<ν^4) {T x y d : ℝ} (ht : 0<T) (hx : x≤d) (hy : d≤y) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
+    (hs : 3*ε< ν^4) {T x y d : ℝ} (ht : 0< T) (hx : x≤ d) (hy : d≤ y) :
     let U := hartreeEnergyRoot n M hν hg hε hs
     let f := windowDensity U signedPorts T x y d
     Integrable f outerTimes ∧
@@ -1304,11 +1305,11 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
   window_integral hν hg hε hs (signed_ports_bound M) ht hx hy
 
 -- Round 1 coefficient and middle window, in the transformed coordinates.
-example {ν δ B A D : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) :
-    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M], 1≤n → (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4), ε^2*n≤D →
-    ∀ z : ℝ, 0<z →
+example {ν δ B A D : ℝ} (hν : 0< ν) (hd : 0< δ) (hb : δ≤ B) (ha : 0≤ A) :
+    ∃ E C : ℝ, 0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M], 1≤ n → (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4), ε^2*n≤ D →
+    ∀ z : ℝ, 0< z →
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
       let L := B*(n:ℝ)
       ‖∫ v in z*δ*n..z*B*n, ((v*Real.exp (-v):ℝ):ℂ)*
@@ -1319,7 +1320,7 @@ example {ν δ B A D : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) 
   obtain ⟨E,C,p,k,q,h⟩ := middle_cross_decay (D := D) hν (hd.le.trans hb) ha
   refine ⟨E,C,p,k,q,?_⟩
   intro n M inst hn aspect ε hε he hs scale z hz U L
-  have np : 0<(n:ℝ) := by exact_mod_cast (show 0<n from hn)
+  have np : 0<(n:ℝ) := by exact_mod_cast (show 0< n from hn)
   have eq : 4*(3*ε)^4/(2*(M:ℝ)^2)=162*ε^4/(M:ℝ)^2 := by ring
   simp only [eq]
   exact h n M hn aspect ε hε he hs scale L (mul_nonneg (hd.le.trans hb) np.le) le_rfl
@@ -1329,8 +1330,8 @@ example {ν δ B A D : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) 
 
 -- Read the two propagators and the signed lag covariance directly from
 -- the finite slab. The tuple order is (i,i',j,j',sender,receiver).
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
-    (hs : 3*ε<ν^4) (u : ℝ) (i k j l : Site n M) (p o : BathPort M) (r t s v : ℝ) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
+    (hs : 3*ε< ν^4) (u : ℝ) (i k j l : Site n M) (p o : BathPort M) (r t s v : ℝ) :
     let U := hartreeEnergyRoot n M hν hg hε hs
     let K := physicalHartree n M hν hg hε hs
     let R := fun a (b : Site n M) => hartreeState U U⁻¹ a (0,Pi.single b 1)
@@ -1348,14 +1349,14 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
   rfl
 
 -- No lag cutoff in the original two open time triangles.
-example {ν δ B A : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) :
-    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M], 1≤n → (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (z : ℝ), 0<z →
+example {ν δ B A : ℝ} (hν : 0< ν) (hd : 0< δ) (hb : δ≤ B) (ha : 0≤ A) :
+    ∃ E C : ℝ, 0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M], 1≤ n → (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4) (z : ℝ), 0< z →
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) hε hs
       let G := fun u => 4*(3*ε)^4/(2*(M:ℝ)^2) *
         ∑ w : PairIndex n M, ∫ p in {q : ℝ × ℝ × ℝ × ℝ |
-          0<q.1 ∧ q.1<q.2.1 ∧ q.2.1<u ∧ 0<q.2.2.1 ∧ q.2.2.1<q.2.2.2 ∧ q.2.2.2<u},
+          0< q.1 ∧ q.1< q.2.1 ∧ q.2.1< u ∧ 0< q.2.2.1 ∧ q.2.2.1< q.2.2.2 ∧ q.2.2.2< u},
           orderedTerm U w u p.1 p.2.1 p.2.2.1 p.2.2.2
       |∫ y in z*δ*n..z*B*n, y*Real.exp (-y)*
         (∫ u in Ioo 0 (y/z), (1-u/(y/z))*G u)|≤
@@ -1364,8 +1365,8 @@ example {ν δ B A : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B) (ha : 0≤A) :
   exact ⟨E,C,p,k,q,fun n M _ hn a ε e f s z t => (h n M hn a ε e f s z t).1⟩
 
 -- Round 3 (21) with the closed cutoff, even when b/z exceeds L.
-example {n M : ℕ} [NeZero M] {ν g ε a b z L : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε)
-    (hs : 3*ε<ν^4) (ha : 0<a) (hab : a≤b) (hz : 0<z) (hl : 0≤L) :
+example {n M : ℕ} [NeZero M] {ν g ε a b z L : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε)
+    (hs : 3*ε< ν^4) (ha : 0< a) (hab : a≤ b) (hz : 0< z) (hl : 0≤ L) :
     let U := hartreeEnergyRoot n M hν hg hε hs
     ‖restrictedMiddle U ε (lagCut (Icc (-L) L ×ˢ Icc (-L) L)) z a b‖≤
       (162*ε^4*((n:ℝ)+1)/(4*ν^4))*
@@ -1374,15 +1375,15 @@ example {n M : ℕ} [NeZero M] {ν g ε a b z L : ℝ} (hν : 0<ν) (hg : 0≤g)
     (Or.inr (Set.Subset.refl _))).2
 
 open Filter in
-example {ν δ B A α ℓ : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B)
-    (ha : 0≤A) (hα : 0<α) (hℓ : 0<ℓ)
+example {ν δ B A α ℓ : ℝ} (hν : 0< ν) (hd : 0< δ) (hb : δ≤ B)
+    (ha : 0≤ A) (hα : 0< α) (hℓ : 0<ℓ)
     (M : ℕ → ℕ) [∀ n, NeZero (M n)] (ε : ℕ → ℝ)
-    (aspect : ∀ᶠ n in atTop, (Nat.cast n : ℝ)≤A*M n) (pos : ∀ᶠ n in atTop, 0≤ε n)
-    (scale : Tendsto (fun n => ε n ^ 2*n) atTop (nhds ℓ)) {η : ℝ} (tol : 0<η) :
-    ∀ᶠ n in atTop, ∃ (hε : 0≤ε n) (hs : 3*ε n<ν^4),
+    (aspect : ∀ᶠ n in atTop, (Nat.cast n : ℝ)≤ A*M n) (pos : ∀ᶠ n in atTop, 0≤ ε n)
+    (scale : Tendsto (fun n => ε n ^ 2*n) atTop (nhds ℓ)) {η : ℝ} (tol : 0< η) :
+    ∀ᶠ n in atTop, ∃ (hε : 0≤ ε n) (hs : 3*ε n< ν^4),
       let U := hartreeEnergyRoot n (M n) hν (by norm_num : (0:ℝ)≤1) hε hs
       let z := α*ε n ^ 2
-      |orderedMiddle U (ε n) z (z*δ*n) (z*B*n)|<η := by
+      |orderedMiddle U (ε n) z (z*δ*n) (z*B*n)|< η := by
   filter_upwards [ordered_vanishes hν hd hb ha hα hℓ id M ε tendsto_id aspect pos scale tol]
     with n h
   obtain ⟨e,s,k⟩ := h
@@ -1390,8 +1391,8 @@ example {ν δ B A α ℓ : ℝ} (hν : 0<ν) (hd : 0<δ) (hb : δ≤B)
 
 -- The common-field law uses the full end-to-end lag, including the
 -- common bath time and the factor two from the two noise amplitudes.
-example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (a : 0≤s) (b : 0≤t) (i j : Site n M) :
+example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (a : 0≤ s) (b : 0≤ t) (i j : Site n M) :
     let U := hartreeEnergyRoot n M hν hg he hs
     let μ := lagFieldLaw (n := n) (M := M) hν hg he hs
     (∫ x, x (s,i)*x (t,j) ∂μ)=
@@ -1403,8 +1404,8 @@ example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0<ν) (hg : 0≤g) (he
 
 -- A singular four-point block. The centered chi-square fourth moment
 -- is 60 times the fourth power of the position variance.
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (t : ℝ) (i : Site n M) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (t : ℝ) (i : Site n M) :
     let v := hartreeProfile n M hν hg he hs i
     (∫ x, (x (t,i)^2-v)^4 ∂lagFieldLaw hν hg he hs)=60*v^4 := by
   intro v
@@ -1420,8 +1421,8 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0
 
 -- Expose all six terms with labelled edges, checking the sign and
 -- orientation of both two-track lags independently of orderedTerm.
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (r t s v : ℝ) (i j k l : Site n M) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (r t s v : ℝ) (i j k l : Site n M) :
     let U := hartreeEnergyRoot n M hν hg he hs
     let A := lagCov U (r-t) i j
     let B := lagCov U (r-s) i k
@@ -1436,8 +1437,8 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0
   simp only [fourCovariances,GaussianReadings.squareMoment,lagKernel]
   ring
 
-example {n M : ℕ} [NeZero M] {ν g ε z a b : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (ha : 0<a) (hab : a≤b) (hz : 0<z) :
+example {n M : ℕ} [NeZero M] {ν g ε z a b : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (ha : 0< a) (hab : a≤ b) (hz : 0< z) :
     let U := hartreeEnergyRoot n M hν hg he hs
     let full := pairedGraph U ε (fun i j k l =>
       ∫ x, centeredFour (fun p : LagPoint n M => hartreeProfile n M hν hg he hs p.2)
@@ -1452,8 +1453,8 @@ section
 
 -- Port labels include the face. Distinct labels have zero cross moment,
 -- even when the slab is thin enough for their physical sites to coincide.
-example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (a : 0≤s) (b : 0≤t) (i j : Site n M) (o p : BathPort M) :
+example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (a : 0≤ s) (b : 0≤ t) (i j : Site n M) (o p : BathPort M) :
     let U := hartreeEnergyRoot n M hν hg he hs
     (∫ w, (∫ r in (0:ℝ)..s, ppLeg U (s-r) i (heatSite o)*bathPath o w r.toNNReal)*
       (∫ r in (0:ℝ)..t, ppLeg U (t-r) j (heatSite p)*bathPath p w r.toNNReal) ∂bathLaw M)=
@@ -1462,8 +1463,8 @@ example {n M : ℕ} [NeZero M] {ν g ε s t : ℝ} (hν : 0<ν) (hg : 0≤g) (he
   driven_port_pair hν hg he hs i j o p a b
 
 -- All observation times use the same initial vector and the same paths.
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4) {ι : Type*} [Fintype ι] (t : ι → ℝ) (ht : ∀ k, 0≤t k)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) {ι : Type*} [Fintype ι] (t : ι → ℝ) (ht : ∀ k, 0≤ t k)
     (i : ι → Site n M) :
     let U := hartreeEnergyRoot n M hν hg he hs
     ((energyNormal (SlabCoord (Site n M))).prod (bathLaw M)).map (fun w k =>
@@ -1478,8 +1479,8 @@ example {n M : ℕ} [NeZero M] (V : Matrix (Site n M) (Site n M) ℝ)
     Continuous (fun t => driveField V w (t,i)) := drive_continuous V w i
 
 -- Expectation is outside both ordered time integrals and the signed sum.
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (u : ℝ) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (u : ℝ) :
     let U := hartreeEnergyRoot n M hν hg he hs
     let f := fun w : DriveSample n M =>
       ((3*ε)^2)^2/(2*(M:ℝ)^2) * ∑ v : PairIndex n M,
@@ -1496,14 +1497,14 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0
 end
 
 section
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
-  (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g)
+  (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 local notation "C₀" => hartreeProfile n M hν hg he hs
 local notation "K" => hartreeMatrix ν g ε C₀
 
 -- The physical record retains the input increment, including the value at zero.
-example (z : PreparedSample n M) {t : ℝ} (ht : 0≤t) :
+example (z : PreparedSample n M) {t : ℝ} (ht : 0≤ t) :
     let X := referencePath U z
     let W := fun r => bathKick (n:=n) 0 (faceRecord z.2 false r) (faceRecord z.2 true r)
     X t=z.1+(∫ r in (0:ℝ)..t,
@@ -1526,7 +1527,7 @@ example :
   reference_projection_ae hν hg he hs
 
 -- Both legs act on the full nonlinear trajectory, with identical initial data and bath.
-example (z : PreparedSample n M) {t : ℝ} (ht : 0≤t) (i : Site n M) :
+example (z : PreparedSample n M) {t : ℝ} (ht : 0≤ t) (i : Site n M) :
     let X := microPath ν g ε 0 z
     let R := referencePath U z
     let F := fun r j => -ε*(((X r).1 j)^3-3*C₀ j*(X r).1 j)
@@ -1548,7 +1549,7 @@ end
 
 section
 open scoped ContDiff
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
 local notation "I" => Site n M
 local notation "μ₀" => preparedLaw n M ν g ε
 
@@ -1572,19 +1573,19 @@ example (T : ℝ≥0) (w : BathSample M) (b : I) (x : Phase n M) (t : Icc (0:ℝ
 include hν hg he
 
 -- Use ordinary derivatives of a single initial momentum coordinate.
-example {t : ℝ} (ht : 0≤t) (d b : I) (z : PreparedSample n M) :
+example {t : ℝ} (ht : 0≤ t) (d b : I) (z : PreparedSample n M) :
     let f := fun u => (microPath ν g ε 0 ((z.1.1,Function.update z.1.2 b u),z.2) t).2 d
     ContDiff ℝ ∞ f ∧ deriv f (z.1.2 b)=momentumJ ν g ε t d b z ∧
       deriv (deriv f) (z.1.2 b)=momentumZ ν g ε t d b z :=
   physical_momentum_slice hν hg he ht d b z
 
-example {t : ℝ} (ht : 0≤t) (d b : I) :
+example {t : ℝ} (ht : 0≤ t) (d b : I) :
     Integrable (fun z => momentumJ ν g ε t d b z^2) μ₀ ∧
     Integrable (fun z => (microPath ν g ε 0 z t).2 d*momentumZ ν g ε t d b z) μ₀ :=
   variation_moments hν hg he ht d b
 
 -- Round 1 (5) with both port labels, signs and the single transverse area exposed.
-example (hn : 0<n) {t : ℝ} (ht : 0≤t) :
+example (hn : 0< n) {t : ℝ} (ht : 0≤ t) :
     (∫ x, sigma x.2*equilibriumTransition ν g ε t (fun y => sigma y.2) x
       ∂gibbs n M ν g ε)/(M:ℝ)^2 =
     (∑ b : BathPort M, ∑ d : BathPort M,
@@ -1595,7 +1596,7 @@ example (hn : 0<n) {t : ℝ} (ht : 0≤t) :
   transition_variation_identity hν hg he hn ht
 
 -- The derivative on the left varies the bath temperatures at fixed Gibbs preparation.
-example (hn : 0<n) {T : ℝ≥0} (ht : 0<T) :
+example (hn : 0< n) {T : ℝ≥0} (ht : 0< T) :
     let k := fun t => (1-t/(T:ℝ))*variationCorrelation n M ν g ε t
     IntervalIntegrable k volume 0 T ∧
     deriv (fun a => ∫ z, recordQ ν g ε T (microPath ν g ε a z) ∂μ₀) 0/((M:ℝ)^2*(T:ℝ)) =
@@ -1606,7 +1607,7 @@ end
 
 section
 open scoped Interval
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "I" => Site n M
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 local notation "C₀" => hartreeProfile n M hν hg he hs
@@ -1628,22 +1629,22 @@ example (z : PreparedSample n M) (d b : I) {T : ℝ≥0} {s : ℝ} (ht : s∈Icc
   momentum_iteration hν hg he hs z d b ht
 
 -- Check the order and both ports without using orderedChain on the right.
-example (z : PreparedSample n M) {s : ℝ} (ht : 0≤s) (b d : BathPort M) :
+example (z : PreparedSample n M) {s : ℝ} (ht : 0≤ s) (b d : BathPort M) :
     let q := fun r i => (microPath ν g ε 0 z r).1 i
     secondInsertion U (actualRate hν hg he hs z) (heatSite b) s (heatSite d)=
-      (3*ε)^2*∑ i, ∑ j, ∫ r in {p : ℝ × ℝ | 0<p.1 ∧ p.1<p.2 ∧ p.2<s},
+      (3*ε)^2*∑ i, ∑ j, ∫ r in {p : ℝ × ℝ | 0< p.1 ∧ p.1< p.2 ∧ p.2< s},
         ppLeg U (s-r.2) (heatSite d) j*qpLeg U (r.2-r.1) j i*qpLeg U r.1 i (heatSite b)*
           (q r.1 i^2-C₀ i)*(q r.2 j^2-C₀ j) :=
   ordered_insertion U ε C₀ (actual_field_cont hν hg he z) ht b d
 
-example {s : ℝ} (ht : 0≤s) :
+example {s : ℝ} (ht : 0≤ s) :
     let f := fun z : PreparedSample n M =>
       (∑ b : BathPort M, ∑ d : BathPort M, bathParity b*bathParity d*
         (secondInsertion U (actualRate hν hg he hs z) (heatSite b) s (heatSite d))^2)/(2*(M:ℝ)^2)
     Integrable f μ₀ ∧ (∫ z, f z ∂μ₀)=pairedGraph U ε (actualKernel ν g ε C₀) s :=
   actual_square_integral hν hg he U C₀ ht
 
-example {s : ℝ} (ht : 0≤s) :
+example {s : ℝ} (ht : 0≤ s) :
     variationCorrelation n M ν g ε s=
       (∫ z, otherPath hν hg he hs s z ∂μ₀)+
       (actualGraph (n:=n) (M:=M) hν hg he hs s-referenceGraph (n:=n) (M:=M) hν hg he hs s)+
@@ -1651,7 +1652,7 @@ example {s : ℝ} (ht : 0≤s) :
   physical_graph_split hν hg he hs ht
 
 -- Sign of (7) in the original measured heat, with all other terms kept.
-example (hn : 0<n) {a b z : ℝ} (ha : 0<a) (hab : a≤b) (hz : 0<z) :
+example (hn : 0< n) {a b z : ℝ} (ha : 0< a) (hab : a≤ b) (hz : 0< z) :
     (∫ y in a..b, (y*Real.exp (-y))*
       (deriv (fun d => ∫ w, recordQ ν g ε (y/z).toNNReal (microPath ν g ε d w) ∂μ₀) 0/
         ((M:ℝ)^2*(y/z))))-
@@ -1664,13 +1665,13 @@ end
 
 section
 open scoped Interval
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hn : 0< n)
 local notation "G" => gibbs n M ν g ε
 local notation "μ₀" => preparedLaw n M ν g ε
 local notation "H" => Lp ℂ 2 G
 
 -- On every subinterval both signs have the same variance cost, with no cutoff.
-example (p : Bool) (s t : ℝ≥0) (h : s≤t) :
+example (p : Bool) (s t : ℝ≥0) (h : s≤ t) :
     ‖balanceVector (M:=M) hν hg he hn p t-balanceVector (M:=M) hν hg he hn p s‖^2=
       (M:ℝ)^2*((t:ℝ)-s) :=
   balance_distance hν hg he hn p s t h
@@ -1682,20 +1683,20 @@ example (T : ℝ≥0) (w : ℝ → ℝ) (hw : MemLp w 2 (volume.restrict (Ioc 0 
   weighted_path_source hν hg he hn (T:=T) (Subset.refl _) hw
 
 -- R12 (102) on the conditional transition, with the single factor M.
-example {a b : ℝ} (ha : 0≤a) {w : ℝ → ℝ} (hw : MemLp w 2 (volume.restrict (Ioc a b))) :
+example {a b : ℝ} (ha : 0≤ a) {w : ℝ → ℝ} (hw : MemLp w 2 (volume.restrict (Ioc a b))) :
     let Y := fun x : Phase n M => ∫ u in Ioc a b, w u*
       (∫ ω, sigma (microPath ν g ε 0 (x,ω) u).2 ∂bathLaw M)
     ∃ h : MemLp Y 2 G, ‖h.toLp Y‖≤(M:ℝ)*‖hw.toLp w‖ :=
   weighted_source_norm hν hg he hn ha hw
 
-example {a b : ℝ} (ha : 0≤a) {w : ℝ → ℂ} (hw : MemLp w 2 (volume.restrict (Ioc a b))) :
+example {a b : ℝ} (ha : 0≤ a) {w : ℝ → ℂ} (hw : MemLp w 2 (volume.restrict (Ioc a b))) :
     let Y := fun x : Phase n M => ∫ u in Ioc a b,
       (equilibriumTransition ν g ε u (fun y => sigma y.2) x:ℂ)*w u
     MemLp Y 2 G ∧ (∫ x, ‖Y x‖^2 ∂G)≤(M:ℝ)^2*(∫ u in Ioc a b, ‖w u‖^2) :=
   complex_weighted_source hν hg he hn ha hw
 
 -- Momentum reversal acts on the test. The pairing is complex bilinear.
-example {B : ℝ} (hb : 0≤B) {f : Phase n M → ℂ} (hf : MemLp f 2 G) :
+example {B : ℝ} (hb : 0≤ B) {f : Phase n M → ℂ} (hf : MemLp f 2 G) :
     let V := ((n:ℝ)+1)*(M:ℝ)^2
     let k := fun r => ((n:ℝ)/V) • (∫ x, (equilibriumTransition ν g ε ((n:ℝ)*(B-r))
       (fun y => sigma y.2) x:ℂ)*f (x.1,-x.2) ∂G)
@@ -1703,7 +1704,7 @@ example {B : ℝ} (hb : 0≤B) {f : Phase n M → ℂ} (hf : MemLp f 2 G) :
       (n:ℝ)/((n:ℝ)+1)*((∫ x, ‖f x‖^2 ∂G)/V) :=
   clock_pair_square hν hg he hn hf hb
 
-example {B : ℝ} (hb : 0≤B) {f : Phase n M → ℂ} (hf : MemLp f 2 G)
+example {B : ℝ} (hb : 0≤ B) {f : Phase n M → ℂ} (hf : MemLp f 2 G)
     {u v : ℝ → ℂ} (hu : MemLp u 2 (volume.restrict (Ioc 0 B)))
     (hv : MemLp v 2 (volume.restrict (Ioc 0 B))) :
     let k := clockPair ν g ε B f
@@ -1712,9 +1713,9 @@ example {B : ℝ} (hb : 0≤B) {f : Phase n M → ℂ} (hf : MemLp f 2 G)
   clock_weight_error hν hg he hn hb hf hu hv
 
 -- R24 (212), first inequality in the continuous representative of H¹.
-example {B : ℝ} (hb : 0≤B) {Z D : ℝ → H} (z : ContinuousOn Z (Icc 0 B))
+example {B : ℝ} (hb : 0≤ B) {Z D : ℝ → H} (z : ContinuousOn Z (Icc 0 B))
     (d : MemLp D 2 (volume.restrict (Ioc 0 B)))
-    (h : ∀ u v, 0≤u → u≤v → v≤B → (∫ r in u..v, D r)=Z v-Z u) :
+    (h : ∀ u v, 0≤ u → u≤ v → v≤ B → (∫ r in u..v, D r)=Z v-Z u) :
     let V := ((n:ℝ)+1)*(M:ℝ)^2
     ‖∫ r in (0:ℝ)..B, ((n:ℝ)/V) • (∫ x,
       (equilibriumTransition ν g ε ((n:ℝ)*(B-r)) (fun y => sigma y.2) x:ℂ)*
@@ -1726,19 +1727,19 @@ end
 
 section
 open scoped Interval
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hn : 0< n)
 local notation "G" => gibbs n M ν g ε
 local notation "μ₀" => preparedLaw n M ν g ε
 local notation "H" => Lp ℂ 2 G
 
 -- The endpoint swap includes t = 0, with both momenta reversed.
-example {t : ℝ} (ht : 0≤t) :
+example {t : ℝ} (ht : 0≤ t) :
     let X := fun z : PreparedSample n M => microPath ν g ε 0 z t
     IdentDistrib (fun z => (z.1,X z))
       (fun z => (((X z).1,-(X z).2),(z.1.1,-z.1.2))) μ₀ μ₀ :=
   reverse_endpoints hν hg he hn ht
 
-example {t : ℝ} (ht : 0≤t) {f : Phase n M → ℝ} (m : Measurable f) (i : MemLp f 2 G) :
+example {t : ℝ} (ht : 0≤ t) {f : Phase n M → ℝ} (m : Measurable f) (i : MemLp f 2 G) :
     (∫ x, equilibriumTransition ν g ε t (fun y => sigma y.2) x*f (x.1,-x.2) ∂G)=
       ∫ z, sigma z.1.2*f (microPath ν g ε 0 z t) ∂μ₀ :=
   reversed_real_pair hν hg he hn m i ht
@@ -1750,7 +1751,7 @@ example (t : ℝ) :
   propagated_power_le hν hg he hn t
 
 -- R101 corrects the entire endpoint difference in R24 (212).
-example {B : ℝ} (hb : 0≤B) {Z D W : ℝ → H}
+example {B : ℝ} (hb : 0≤ B) {Z D W : ℝ → H}
     (z : ContinuousOn Z (Icc 0 B)) (d : ContinuousOn D (Icc 0 B)) (w : ContinuousOn W (Icc 0 B))
     (dz : ∀ r ∈ Ioo 0 B, HasDerivAt Z (D r) r)
     (p : ∀ r ∈ Ioo 0 B, OnGenerator ν g ε (Z r) (W r)) :
@@ -1762,7 +1763,7 @@ example {B : ℝ} (hb : 0≤B) {Z D W : ℝ → H}
         V⁻¹ • (∫ x, (R ((n:ℝ)*B) x:ℂ)*(Z 0) (x.1,-x.2) ∂G)) :=
   clock_parts_expanded hν hg he hn hb z d w dz p
 
-example {B : ℝ} (hb : 0<B) {Z D W : ℝ → H}
+example {B : ℝ} (hb : 0< B) {Z D W : ℝ → H}
     (z : ContinuousOn Z (Icc 0 B)) (d : ContinuousOn D (Icc 0 B)) (w : ContinuousOn W (Icc 0 B))
     (dz : ∀ r ∈ Ioo 0 B, HasDerivAt Z (D r) r)
     (p : ∀ r ∈ Ioo 0 B, OnGenerator ν g ε (Z r) (W r)) :
@@ -1786,7 +1787,7 @@ end
 
 section
 open scoped Interval InnerProductSpace
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hn : 0< n)
 local notation "Ph" => Phase n M
 local notation "G" => gibbs n M ν g ε
 local notation "H" => Lp ℂ 2 G
@@ -1864,7 +1865,7 @@ example (b : ∀ i, Frame (k+i))
 
 -- R24 (221), with explicit volume, source, last diagonal and signed tail.
 set_option maxHeartbeats 800000 in
-example (hb : 0≤B) (m : ℕ) (b : ∀ i, Frame (k+i))
+example (hb : 0≤ B) (m : ℕ) (b : ∀ i, Frame (k+i))
     (D : ∀ i, (Fin (b i).size → ℂ) →L[ℝ] (Fin (b i).size → ℂ))
     (f : ℝ → Fin (b 0).size → ℂ) (hf : Continuous f) :
     let V := (N+1)*(M:ℝ)^2
@@ -1882,7 +1883,7 @@ end
 
 section
 open scoped Interval InnerProductSpace Matrix
-variable {n M d k : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n)
+variable {n M d k : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hn : 0< n)
 local notation "Idx" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
@@ -1925,7 +1926,7 @@ example (A : Matrix Idx Idx ℝ) {a : SlotArray J (d+1)} {b : SlotArray J (d+3)}
       ((d+1).factorial:ℝ)*(∑ t, a t*slotAdjoint A b t)/slabVolume n M :=
   slot_metric_adjoint A _ ha hb
 
-example (hs : 3*ε<ν^4) (a : ComplexSlots J (d+1)) :
+example (hs : 3*ε< ν^4) (a : ComplexSlots J (d+1)) :
     let U := hartreeEnergyRoot n M hν hg he hs
     let V := (N+1)*(M:ℝ)^2
     ((d+3).factorial:ℝ)*(∑ t, ‖complexRaise U⁻¹ a t‖^2)/V≤
@@ -1933,7 +1934,7 @@ example (hs : 3*ε<ν^4) (a : ComplexSlots J (d+1)) :
         (((d+1).factorial:ℝ)*(∑ t, ‖a t‖^2)/V) :=
   physical_complex_raise_bound hν hg he hs a
 
-example (hs : 3*ε<ν^4) (a : ComplexSlots J 2) :
+example (hs : 3*ε< ν^4) (a : ComplexSlots J 2) :
     let U := hartreeEnergyRoot n M hν hg he hs
     complexSlotPower (slabVolume n M) (complexRaise U⁻¹ a)≤
       (48/ν^6)*complexSlotPower (slabVolume n M) a := by
@@ -1941,7 +1942,7 @@ example (hs : 3*ε<ν^4) (a : ComplexSlots J 2) :
   norm_num at e
   exact e
 
-example (hs : 3*ε<ν^4) (b : SlotArray J (d+3)) :
+example (hs : 3*ε< ν^4) (b : SlotArray J (d+3)) :
     let A := (hartreeEnergyRoot n M hν hg he hs)⁻¹
     let V := (N+1)*(M:ℝ)^2
     (∑ t, (slotAdjoint A b t)^2)/V≤
@@ -1972,7 +1973,7 @@ example (b : GradeFrame (n:=n) (M:=M) hν hg he k) (c : GradeFrame hν hg he (k+
 
 -- The coefficient system itself now drives the original nonlinear clock.
 set_option maxHeartbeats 900000 in
-example (hs : 3*ε<ν^4) {B : ℝ} (hb : 0≤B) (m : ℕ)
+example (hs : 3*ε< ν^4) {B : ℝ} (hb : 0≤ B) (m : ℕ)
     (D : ∀ i, SlotLevel n M k i →L[ℝ] SlotLevel n M k i)
     (f : ℝ → SlotLevel n M k 0) (hf : Continuous f) :
     let U := hartreeEnergyRoot n M hν hg he hs
@@ -1993,7 +1994,7 @@ end
 
 section
 open scoped Real InnerProductSpace Matrix
-variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
 local notation "Idx" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
@@ -2008,7 +2009,7 @@ example (U A : Matrix Idx Idx ℝ) (h : A*U=1) {f : Ph → ℝ} (hf : Pol (d+2) 
       ∀ x,f x=(∑ t,a t*(∏ k,energyChart U x (t k)))+r x :=
   energy_top_expansion U A h hf
 
-example (hs : 3*ε<ν^4) (x : gibbsNextGrade (n:=n) (M:=M) hν hg he d) :
+example (hs : 3*ε< ν^4) (x : gibbsNextGrade (n:=n) (M:=M) hν hg he d) :
     ∃! a : SlotArray J (d+2), SlotSymmetric a ∧ O (hartreeEnergyRoot n M hν hg he hs) a=x :=
   physical_unique_grade_array hν hg he hs x
 
@@ -2042,22 +2043,22 @@ example (U : Matrix Idx Idx ℝ) {a : SlotArray J (d+2)}
   rw [slotSize,slot_metric_self] at w
   exact w
 
-example (hn : 0<n) (U A : Matrix Idx Idx ℝ) (h : A*U=1)
+example (hn : 0< n) (U A : Matrix Idx Idx ℝ) (h : A*U=1)
     {b : SlotArray J (d+4)} (hb : ∀ t,b t≠0 → ∀ r,∃ i,t r=Sum.inr i)
     {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val) :
     π₁ d (v (physical_generator_degree ν g ε 0 hp).temperate)=0 :=
   pure_momentum_down_zero hν hg he hn U A h hb hp e
 
-variable (hs : 3*ε<ν^4) (hn : 0<n)
+variable (hs : 3*ε< ν^4) (hn : 0< n)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 local notation "A" => (U)⁻¹
 
 example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
     {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val)
-    {C : ℝ} (hc : 0≤C)
+    {C : ℝ} (hc : 0≤ C)
     (lower : ∀ a : SlotArray J (d+2), SlotSymmetric a → slotSize V a≤2*‖(O U a).val‖/√V)
     (high : ∀ a : SlotArray J (d+2), SlotSymmetric a →
-      |slotGramError hν hg he U (slotRaise A a) b|≤C*ε*slotSize V (slotRaise A a)*slotSize V b) :
+      |slotGramError hν hg he U (slotRaise A a) b|≤ C*ε*slotSize V (slotRaise A a)*slotSize V b) :
     ‖π₁ d (v (physical_generator_degree ν g ε 0 hp).temperate)‖/√V≤
       2*pairCost ν (d+1)*ε*√(sameSiteSq A b/V)+2*C*raiseCost ν (d+1)*ε^2*slotSize V b :=
   physical_downward_size hν hg he hs hn hb hp e hc
@@ -2065,7 +2066,7 @@ example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
 
 example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
     {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val)
-    {C D : ℝ} (hc : 0≤C) (hd : 0≤D) (small : D*ε≤1/2)
+    {C D : ℝ} (hc : 0≤ C) (hd : 0≤ D) (small : D*ε≤1/2)
     (low : SlotGramBound hν hg he U d (D*ε)) (high : SlotGramBound hν hg he U (d+2) (C*ε)) :
     let w := v (physical_generator_degree ν g ε 0 hp).temperate
     ‖π₁ d w+ε • (O U (slotAdjoint A b)).val‖/√V≤
@@ -2074,7 +2075,7 @@ example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
 
 example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
     {p : Ph → ℝ} (hp : Pol (d+4) p) (e : v hp.temperate=(O U b).val)
-    {C D : ℝ} (hc : 0≤C) (small : D≤1/2)
+    {C D : ℝ} (hc : 0≤ C) (small : D≤1/2)
     (low : SlotGramBound hν hg he U d D) (high : SlotGramBound hν hg he U (d+2) (C*ε))
     (c : SlotArray J (d+4)) :
     let w := v (physical_generator_degree ν g ε 0 hp).temperate
@@ -2087,7 +2088,7 @@ end
 
 section
 open scoped Real InnerProductSpace Matrix
-variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
 local notation "Idx" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
@@ -2111,8 +2112,8 @@ example (U : Matrix Idx Idx ℝ) {a b : SlotArray J (d+1)}
     ⟪Y U d a,Y U d b⟫_ℝ=0 :=
   gram_no_position_cross hν hg he U hb pb pa
 
-example (U : Matrix Idx Idx ℝ) {δ : ℝ} (hd : 0≤δ)
-    (p : ∀ k≤d,PositionGramBound hν hg he U k δ)
+example (U : Matrix Idx Idx ℝ) {δ : ℝ} (hd : 0≤ δ)
+    (p : ∀ k≤ d,PositionGramBound hν hg he U k δ)
     {a : SlotArray J (d+1)} (ha : SlotSymmetric a) (m : ℕ) :
     countSquare (fun k => if k=m then 1 else 0) (gramDefect hν hg he U d a)≤
       δ^2*countSquare (fun k => if k=m then 1 else 0) a :=
@@ -2155,21 +2156,21 @@ example (U : Matrix Idx Idx ℝ) {a : SlotArray J (d+2)} {f : Conf → ℝ}
       ((∫ q,(f q)^2 ∂μq)/V) :=
   position_trial_minimum hν hg he p
 
-example (U A : Matrix Idx Idx ℝ) {δ : ℝ} (hd : 0≤δ) :
-    (∀ k≤d,PositionTrialBounds ν g ε U A k 0 δ) ↔
-    ∀ k≤d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
+example (U A : Matrix Idx Idx ℝ) {δ : ℝ} (hd : 0≤ δ) :
+    (∀ k≤ d,PositionTrialBounds ν g ε U A k 0 δ) ↔
+    ∀ k≤ d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
       |⟪Y U k a,Y U k b⟫_ℝ/V-((k+1).factorial:ℝ)*(∑ t,a t*b t)/V|≤
         δ*slotSize V a*slotSize V b :=
   full_gram_iff_trials hν hg he U A hd
 
-example (U A : Matrix Idx Idx ℝ) {C : ℝ} (hc : 0≤C) :
-    (∀ k≤d,PositionTrialBounds ν g ε U A k (3*ε) (C*ε^2)) ↔
-    ∀ k≤d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
+example (U A : Matrix Idx Idx ℝ) {C : ℝ} (hc : 0≤ C) :
+    (∀ k≤ d,PositionTrialBounds ν g ε U A k (3*ε) (C*ε^2)) ↔
+    ∀ k≤ d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
       |⟪Y U k a,Y U k b⟫_ℝ/V-slotMetric V a b+3*ε*slotMetric V a (pairAction A b)|≤
         C*ε^2*slotSize V a*slotSize V b :=
   full_expansion_iff_trials hν hg he U A (by positivity)
 
-variable (hs : 3*ε<ν^4) (hn : 0<n)
+variable (hs : 3*ε< ν^4) (hn : 0< n)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 local notation "A" => (U)⁻¹
 
@@ -2180,7 +2181,7 @@ example {a b : SlotArray J (d+2)} (ha : SlotSymmetric a) (hb : SlotSymmetric b) 
 
 example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
     {p : Ph → ℝ} (hp : ParityPolynomial Ph (d+4) p) (e : v hp.temperate=(O U b).val)
-    {C : ℝ} (hc : 0≤C) (bounds : ∀ k≤d+3,PositionTrialBounds ν g ε U A k 0 (C*ε))
+    {C : ℝ} (hc : 0≤ C) (bounds : ∀ k≤ d+3,PositionTrialBounds ν g ε U A k 0 (C*ε))
     (small : C*ε≤1/2) :
     ‖π₁ d (v (physical_generator_degree ν g ε 0 hp).temperate)‖/√V≤
       2*pairCost ν (d+1)*ε*√(sameSiteSq A b/V)+2*C*raiseCost ν (d+1)*ε^2*slotSize V b :=
@@ -2188,7 +2189,7 @@ example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
 
 example {b : SlotArray J (d+4)} (hb : SlotSymmetric b)
     {p : Ph → ℝ} (hp : ParityPolynomial Ph (d+4) p) (e : v hp.temperate=(O U b).val)
-    {C : ℝ} (hc : 0≤C) (bounds : ∀ k≤d+3,PositionTrialBounds ν g ε U A k (3*ε) (C*ε^2))
+    {C : ℝ} (hc : 0≤ C) (bounds : ∀ k≤ d+3,PositionTrialBounds ν g ε U A k (3*ε) (C*ε^2))
     (small : (C*ε+3*pairPrice ν d)*ε≤1/2) (c : SlotArray J (d+4)) :
     let w := v (physical_generator_degree ν g ε 0 hp).temperate
     (‖w-(O U c).val-ε • (O U (slotRaise A b)).val‖/√V)^2≤
@@ -2201,7 +2202,7 @@ end
 
 section
 open scoped Real InnerProductSpace Matrix
-variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable {n M d : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
 local notation "Idx" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
@@ -2220,11 +2221,11 @@ example (i : Idx) : (∑ j,K⁻¹ i j)=1/ν^2 := bare_green_mass hν hg i
 example (i j : Idx) : (∫ x : Ph,x.1 i^5*x.1 j^1 ∂G)≤15/ν^4*K⁻¹ i j :=
   (small_odd_green hν hg he i j).2.2.2
 
-example (c : Conf) (hc : ∀ i,0≤c i ∧ c i≤1/ν^2) (i j : Idx) :
+example (c : Conf) (hc : ∀ i,0≤ c i ∧ c i≤1/ν^2) (i j : Idx) :
     |∫ x : Ph,(x.1 i^3-3*c i*x.1 i)*(x.1 j^3-3*c j*x.1 j) ∂G|≤24/ν^4*K⁻¹ i j :=
   centered_cubic_green hν hg he c hc i j
 
-example (c z : Conf) (hc : ∀ i,0≤c i ∧ c i≤1/ν^2) :
+example (c z : Conf) (hc : ∀ i,0≤ c i ∧ c i≤1/ν^2) :
     (∫ x : Ph,(∑ i,z i*(x.1 i^3-3*c i*x.1 i))^2 ∂G)≤24/ν^6*∑ i,z i^2 :=
   cubic_direction_square hν hg he c z hc
 
@@ -2235,7 +2236,7 @@ example (c z : Conf) :
       3*ε*∑ i,z i^2*((∫ x : Ph,x.1 i^2 ∂G)-c i) :=
   position_score_cancellation hν hg he c z
 
-variable (hs : 3*ε<ν^4)
+variable (hs : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 
 example (i : Idx) :
@@ -2248,26 +2249,26 @@ example (y : Conf) :
       (24/(ν^4*(ν^4-3*ε)))*ε^2*(∑ i,y i^2) :=
   physical_linear_position hν hg he hs y
 
-example (h : 3*ε≤ν^4/2) (A : Matrix Idx Idx ℝ) (κ : ℝ) :
+example (h : 3*ε≤ ν^4/2) (A : Matrix Idx Idx ℝ) (κ : ℝ) :
     PositionTrialBounds ν g ε U A 0 κ (48/ν^8*ε^2) :=
   linear_position_trial hν hg he hs A κ
     (mul_le_mul_of_nonneg_right (linear_gram_cost_half hν hs h) (sq_nonneg ε))
 
 example (a b : SlotArray J (d+1)) (hb : SlotSymmetric b)
-    (p : ∀ t,momentumCount t<d → b t=0) :
+    (p : ∀ t,momentumCount t< d → b t=0) :
     |⟪Y U d a,Y U d b⟫_ℝ/V-slotMetric V a b|≤
       (24/(ν^4*(ν^4-3*ε)))*ε^2*slotSize V a*slotSize V b :=
   single_position_gram hν hg he hs a b hb p
 
 example (a b : SlotArray J (d+1)) (hb : SlotSymmetric b)
-    (p : ∀ t,momentumCount t<d → b t=0) :
+    (p : ∀ t,momentumCount t< d → b t=0) :
     |⟪Y U d a,Y U d b⟫_ℝ/V-slotMetric V a b+3*ε*slotMetric V a (pairAction (U)⁻¹ b)|≤
       (24/(ν^4*(ν^4-3*ε)))*ε^2*slotSize V a*slotSize V b :=
   single_position_expansion hν hg he hs _ a b hb p
 
-example {η : ℝ} (hη : (24/(ν^4*(ν^4-3*ε)))*ε^2≤η) :
-    (∀ k,0<k → k≤d → PositionTrialBounds ν g ε U (U)⁻¹ k (3*ε) η) ↔
-    ∀ k≤d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
+example {η : ℝ} (hη : (24/(ν^4*(ν^4-3*ε)))*ε^2≤ η) :
+    (∀ k,0< k → k≤ d → PositionTrialBounds ν g ε U (U)⁻¹ k (3*ε) η) ↔
+    ∀ k≤ d,∀ a b : SlotArray J (k+1),SlotSymmetric a → SlotSymmetric b →
       |⟪Y U k a,Y U k b⟫_ℝ/V-slotMetric V a b+3*ε*slotMetric V a (pairAction (U)⁻¹ b)|≤
         η*slotSize V a*slotSize V b :=
   higher_expansion_iff_trials hν hg he hs _ hη
@@ -2278,15 +2279,15 @@ end
 section
 open Finset
 variable {α : Type*} [DecidableEq α] (s : Finset α)
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-    (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+    (hs : 3*ε< ν^4)
 local notation "I" => Site n M
 local notation "Ph" => Phase n M
 local notation "v" => hartreeProfile n M hν hg he hs
 local notation "ρ" => staticLaw ν g ε v
 local notation "J₀" => Set.Icc (0:ℝ) 1
 
-example : Fintype.card (Finpartition s)≤s.card^s.card := labelled_partition_count s
+example : Fintype.card (Finpartition s)≤ s.card^s.card := labelled_partition_count s
 
 example (A : Finset α) (m : Finset α → ℝ) (h : m ∅=1)
     (ha : (s ∩ A).Nonempty) (hb : (s\A).Nonempty) :
@@ -2315,12 +2316,12 @@ example (i : I) :
   simp [originalLabels,Finset.card_insert_of_notMem]
 
 example (F : α → Ph → ℝ) (h : ℝ) (hh : h ∈ J₀)
-    (d : α → α → ℝ) (zero : ∀ i,d i i=0) (tri : ∀ i j k,d i k≤d i j+d j k)
-    {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) (hd : 0≤d x y)
-    {B D a : ℝ} (hB : 0≤B) (hD : 0≤D)
-    (hm : ∀ t ⊆ s,|labelMoment (ρ h) F t|≤B^t.card)
+    (d : α → α → ℝ) (zero : ∀ i,d i i=0) (tri : ∀ i j k,d i k≤ d i j+d j k)
+    {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) (hd : 0≤ d x y)
+    {B D a : ℝ} (hB : 0≤ B) (hD : 0≤ D)
+    (hm : ∀ t ⊆ s,|labelMoment (ρ h) F t|≤ B^t.card)
     (cov : ∀ u ⊆ s,∀ w ⊆ s,Disjoint u w → u.Nonempty → w.Nonempty →
-      ∀ L : ℝ,(∀ i ∈ u,∀ j ∈ w,L≤d i j) →
+      ∀ L : ℝ,(∀ i ∈ u,∀ j ∈ w,L≤ d i j) →
       |labelMoment (ρ h) F (u ∪ w)-labelMoment (ρ h) F u*labelMoment (ρ h) F w|≤
         D*Real.exp (-a*L)*B^(u.card+w.card)) :
     |jointCumulant (ρ h) F s|≤(s.card:ℝ)^s.card*s.card.factorial*(s.card:ℝ)*
@@ -2333,8 +2334,8 @@ end
 
 -- R7 §2 and R21 §2, step 1. No constants depend on the number of sites.
 section
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤ c i) {h : ℝ} (hh : h ∈ Icc 0 1)
 local notation "I" => Site n M
 local notation "Ph" => Phase n M
 local notation "ρ" => staticLaw ν g ε c h
@@ -2351,17 +2352,17 @@ example (i : I) (k : ℕ) :
     (∫ x,x.2 i^(2*k) ∂ρ)=∏ l ∈ Finset.range k,((2*l:ℕ)+1:ℝ) :=
   static_momentum_even_moment hν hg he c hc hh k i
 
-example (i : I) (p : ℝ) (hp : 1≤p) :
+example (i : I) (p : ℝ) (hp : 1≤ p) :
     Integrable (fun x => |x.1 i|^p) ρ ∧ Integrable (fun x => |x.2 i|^p) ρ ∧
     (∫ x,|x.1 i|^p ∂ρ)^p⁻¹+(∫ x,|x.2 i|^p ∂ρ)^p⁻¹≤
       4*Real.sqrt ((1+1/ν^2)*5)*Real.sqrt p :=
   static_site_real_moments hν hg he c hc hh i hp
 
-variable {α : Type*} [DecidableEq α] {D : ℝ} (hd : 0≤D)
+variable {α : Type*} [DecidableEq α] {D : ℝ} (hd : 0≤ D)
 variable (loc : α → Site n M) (F : α → Phase n M → ℝ) (hf : ∀ i,SiteTest (loc i) D (F i))
-variable (s : Finset α) {r : ℕ} (hr : s.card≤r)
+variable (s : Finset α) {r : ℕ} (hr : s.card≤ r)
 
-example (hs : 3*ε<ν^4) (i : α ⊕ (I ⊕ I)) :
+example (hs : 3*ε< ν^4) (i : α ⊕ (I ⊕ I)) :
     SiteTest (Sum.elim loc (Sum.elim id id) i) (max D (1+6*(1/ν^2)))
       (withInsertions (hartreeProfile n M hν hg he hs) F i) :=
   with_insertions_test hν hg he hs loc F hf i
@@ -2369,21 +2370,21 @@ example (hs : 3*ε<ν^4) (i : α ⊕ (I ⊕ I)) :
 example : (∫ x,(∏ i ∈ s,F i x)^2 ∂ρ)≤(siteMomentCost ν D r^s.card)^2 :=
   site_product_square hν hg he c hc hh hd loc F hf s hr
 
-example : |labelMoment ρ F s|≤siteMomentCost ν D r^s.card :=
+example : |labelMoment ρ F s|≤ siteMomentCost ν D r^s.card :=
   site_subset_moment hν hg he c hc hh hd loc F hf s hr
 
 example (l : I) :
     let C := ((s.filter (fun j => loc j=l)).card*siteMomentCost ν D r^s.card)^2
-    (∫ x,(positionD l (fun y => ∏ i ∈ s,F i y) x)^2 ∂ρ)≤C ∧
-    (∫ x,(momentumD l (fun y => ∏ i ∈ s,F i y) x)^2 ∂ρ)≤C :=
+    (∫ x,(positionD l (fun y => ∏ i ∈ s,F i y) x)^2 ∂ρ)≤ C ∧
+    (∫ x,(momentumD l (fun y => ∏ i ∈ s,F i y) x)^2 ∂ρ)≤ C :=
   site_coordinate_squares hν hg he c hc hh hd loc F hf s hr l
 
 example (flow : GradientCovarianceBound ν g ρ)
-    (d : I → I → ℝ) (dz : ∀ i,d i i=0) (tri : ∀ i j k,d i k≤d i j+d j k)
-    {a C : ℝ} (ha : 0≤a) (hC : 0≤C)
+    (d : I → I → ℝ) (dz : ∀ i,d i i=0) (tri : ∀ i j k,d i k≤ d i j+d j k)
+    {a C : ℝ} (ha : 0≤ a) (hC : 0≤ C)
     (green : ∀ i,(∑ j,(hartreeMatrix ν g 0 (0 : SlabHeat3D.Field n M))⁻¹ i j*
-      Real.exp (a*d i j))≤C)
-    {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) (hxy : 0≤d (loc x) (loc y)) :
+      Real.exp (a*d i j))≤ C)
+    {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) (hxy : 0≤ d (loc x) (loc y)) :
     |jointCumulant ρ F s|≤
       (rankBase ν D C*(s.card:ℝ)^7)^s.card*Real.exp (-a*(d (loc x) (loc y)/s.card)) :=
   static_rank_cluster hν hg he c hc hh hd loc F hf s flow d dz ha hC green tri hx hy hne hxy
@@ -2393,7 +2394,7 @@ end
 -- R4 proof of (28), R7 (58) and R21 §2. The graph and inverse use
 -- the open slab. The sole spatial premise below is stated explicitly.
 section
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
 local notation "I" => Site n M
 local notation "Conf" => SlabHeat3D.Field n M
 
@@ -2405,31 +2406,31 @@ example (b : SlabBond n M) : slabSteps (slabBondEnds b).1 (slabBondEnds b).2≤1
 
 example (i : Site 0 1) : slabSteps i i=0 := slab_steps_self i
 
-example (v : Conf) (hv : ∀ i,0≤v i) (i : I) :
+example (v : Conf) (hv : ∀ i,0≤ v i) (i : I) :
     (∑ j,greenStep 1 1 ε v i j)≤6/7 := by
   rw [green_step_mass (by norm_num : (0:ℝ)<1) (by norm_num : (0:ℝ)≤1) he hv]
   have a := green_denom_lower he hv (ν:=1) (g:=1) i
   norm_num at a ⊢
   exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) a
 
-example (v : Conf) (hv : ∀ i,0≤v i) (k : ℕ) :
+example (v : Conf) (hv : ∀ i,0≤ v i) (k : ℕ) :
     (hartreeMatrix ν g ε v)⁻¹=
       (∑ l ∈ Finset.range k,greenStep ν g ε v^l*greenDiagonal ν g ε v)+
       greenStep ν g ε v^k*(hartreeMatrix ν g ε v)⁻¹ :=
   slab_green_expansion hν hg he hv k
 
-example : ∃ a C : ℝ,0<a ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M] (ε : ℝ),0≤ε → ∀ v : SlabHeat3D.Field n M,(∀ i,0≤v i) →
-    ∀ i,(∑ j,(hartreeMatrix ν g ε v)⁻¹ i j*Real.exp (a*slabDistance i j))≤C :=
+example : ∃ a C : ℝ,0< a ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M] (ε : ℝ),0≤ ε → ∀ v : SlabHeat3D.Field n M,(∀ i,0≤ v i) →
+    ∀ i,(∑ j,(hartreeMatrix ν g ε v)⁻¹ i j*Real.exp (a*slabDistance i j))≤ C :=
   ⟨slabDecayRate ν g,slabGreenBound ν g,slab_decay_pos hν hg,slab_green_bound_pos hν hg,
     fun _ _ _ _ hε _ hv => slab_green_weighted_row hν hg hε hv⟩
 
-example (i : I) {t : ℝ} (ht : 0<t) :
+example (i : I) {t : ℝ} (ht : 0< t) :
     (∑ j,Real.exp (-t*slabDistance i j))≤(2*(1+1/t))^3 :=
   slab_exponential_sum i ht
 
 variable {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype β]
-variable (hs : 3*ε<ν^4) {h : ℝ} (hh : h ∈ Icc 0 1) {D : ℝ} (hd : 0≤D)
+variable (hs : 3*ε< ν^4) {h : ℝ} (hh : h ∈ Icc 0 1) {D : ℝ} (hd : 0≤ D)
 variable (s : Finset α) (x : α) (e : β ↪ α)
     (labels : s.erase x=Finset.univ.map e) (hx : x ∈ s)
     (p : Site n M) (loc : (β → Site n M) → α → Site n M)
@@ -2453,9 +2454,9 @@ example (flow : GradientCovarianceBound ν g (ρ h)) {y : α} (hy : y ∈ s) (hn
     let f := fun z t => jointCumulant (ρ t) (F z) s
     let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
     let E := max D (1+6*(1/ν^2))
-    (∑ z,|f z h|)≤cost D s.card ∧
-    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
-    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+    (∑ z,|f z h|)≤ cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ ε^2*cost E (s.card+2) :=
   pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf flow hy hne
 
 -- Substitute the two intermediate finite-time identities of
@@ -2479,9 +2480,9 @@ example {y : α} (hy : y ∈ s) (hne : x≠y) :
     let f := fun z t => jointCumulant (ρ t) (F z) s
     let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
     let E := max D (1+6*(1/ν^2))
-    (∑ z,|f z h|)≤cost D s.card ∧
-    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
-    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+    (∑ z,|f z h|)≤ cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ ε^2*cost E (s.card+2) :=
   pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf
     (gradient_covariance_of_finite_identity hν hg he v
       (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
@@ -2492,9 +2493,9 @@ example (heat : GradientHeatLimit ν g ε v h) {y : α} (hy : y ∈ s) (hne : x�
     let f := fun z t => jointCumulant (ρ t) (F z) s
     let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
     let E := max D (1+6*(1/ν^2))
-    (∑ z,|f z h|)≤cost D s.card ∧
-    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
-    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+    (∑ z,|f z h|)≤ cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ ε^2*cost E (s.card+2) :=
   pinned_variation_bounds hν hg he hs hh hd s x e labels hx p loc fixed free F hf
     (gradient_covariance_of_heat hν hg he v
       (fun i => ((physical_hartree_self_consistent hν hg he hs).1 i).1.le)
@@ -2505,9 +2506,9 @@ example {y : α} (hy : y ∈ s) (hne : x≠y) :
     let f := fun z t => jointCumulant (ρ t) (F z) s
     let cost := fun L (r : ℕ) => (summedRankBase ν g L*(r:ℝ)^13)^r
     let E := max D (1+6*(1/ν^2))
-    (∑ z,|f z h|)≤cost D s.card ∧
-    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ε*cost E (s.card+1) ∧
-    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ε^2*cost E (s.card+2) :=
+    (∑ z,|f z h|)≤ cost D s.card ∧
+    (∑ z,|derivWithin (f z) (Icc 0 1) h|)≤ ε*cost E (s.card+1) ∧
+    (∑ z,|iteratedDerivWithin 2 (f z) (Icc 0 1) h|)≤ ε^2*cost E (s.card+2) :=
   static_pinned_variations hν hg he hs hh hd s x e labels hx p loc fixed free F hf hy hne
 
 end
@@ -2516,11 +2517,11 @@ end
 section
 open scoped ContDiff Topology
 open Filter
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
 local notation "I" => Site n M
 local notation "Ph" => Phase n M
 local notation "K" => hartreeMatrix ν g 0 (0 : SlabHeat3D.Field n M)
-variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤ c i) {h : ℝ} (hh : h ∈ Icc 0 1)
 variable {L : ℝ≥0} (w : ThermalRecord n M L) (x : Phase n M) {s : ℝ} (ht : s ∈ Icc (0:ℝ) L)
 
 example (i j : I) :
@@ -2543,7 +2544,7 @@ example (i j : I) :
     let J := fderiv ℝ (gradientPath ν g ε c h w) x
     let q := extendRecord (J (Pi.single j 1,0)) s
     let p := extendRecord (J (0,Pi.single j 1)) s
-    (0≤q.1 i ∧ q.1 i≤bareHeat ν g j s i) ∧ q.2 i=0 ∧ p.1 i=0 ∧
+    (0≤ q.1 i ∧ q.1 i≤ bareHeat ν g j s i) ∧ q.2 i=0 ∧ p.1 i=0 ∧
       p.2 i=Real.exp (-s)*(if i=j then 1 else 0) :=
   gradient_jacobian_comparison hν hg he c hc hh w x ht i j
 
@@ -2569,8 +2570,8 @@ end
 section
 open Filter
 open scoped Topology
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤ c i) {h : ℝ} (hh : h ∈ Icc 0 1)
 local notation "Ph" => Phase n M
 local notation "Ω" => GradientNoise n M
 local notation "P" => gradientNoiseLaw n M
@@ -2584,7 +2585,7 @@ example : ∀ᵐ w ∂P,∀ (x : Ph) (u : ℝ≥0),
   gradient_state_restart hg he c hc hh t
 
 example : ∃ B,MomentBound ((ρ).prod P) B ∧ ∀ (z : Ph × Ω) s,s ∈ Icc (0:ℝ) t →
-    ‖gradientEndpoint ν g ε c h (gradientNoiseRecord t z.2) s z.1‖≤B z :=
+    ‖gradientEndpoint ν g ε c h (gradientNoiseRecord t z.2) s z.1‖≤ B z :=
   gradient_prepared_moments hν hg he c hc hh t
 
 example (u : ℝ≥0) :
@@ -2598,7 +2599,7 @@ example : Tendsto (fun s : ℝ =>
       (gradientDrift ν g ε c h z.1.1)*l z.1.1 ∂(((ρ).prod P).prod P))) :=
   diffusion_drift_average hν hg he c hc hh hf hl t
 
-example {s : ℝ} (hs : 0≤s) :
+example {s : ℝ} (hs : 0≤ s) :
     translatedCorrelation ν g ε c h f l t s=
       ∫ z,f (Y t (z.1.1+Real.sqrt (2*s) • gradientVectorPhase z.1.2) z.2)*l z.1.1
         ∂(((ρ).prod (gradientNormals n M)).prod P) :=
@@ -2622,8 +2623,8 @@ end
 section
 open Filter
 open scoped Topology
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤c i) {h : ℝ} (hh : h ∈ Icc 0 1)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+variable (c : SlabHeat3D.Field n M) (hc : ∀ i,0≤ c i) {h : ℝ} (hh : h ∈ Icc 0 1)
 local notation "Ph" => Phase n M
 local notation "P" => gradientNoiseLaw n M
 local notation "ρ" => staticLaw ν g ε c h
@@ -2632,7 +2633,7 @@ local notation "T" => staticSemigroup ν g ε c h
 variable {f l : Phase n M → ℝ} (hf : Function.HasTemperateGrowth f)
     (hl : Function.HasTemperateGrowth l) (t : ℝ≥0)
 
-example (ht : 0<t) :
+example (ht : 0< t) :
     Tendsto (fun s : ℝ =>
       (gaussianCorrelation ν g ε c h f l t s-gaussianCorrelation ν g ε c h f l t 0)/s)
       (𝓝[>] 0) (𝓝 (-diffusionRate ν g ε c h t f l t-diffusionDriftTerm ν g ε c h f l t)) :=
@@ -2655,10 +2656,10 @@ example :
 
 example : GradientCovarianceBound ν g ρ := static_gradient_covariance hν hg he c hc hh
 
-example {α : Type*} [DecidableEq α] {D : ℝ} (hd : 0≤D) (s : Finset α)
+example {α : Type*} [DecidableEq α] {D : ℝ} (hd : 0≤ D) (s : Finset α)
     (loc : α → Site n M) (F : α → Ph → ℝ) (u : ∀ i,SiteTest (loc i) D (F i))
     {x y : α} (hx : x ∈ s) (hy : y ∈ s) (hne : x≠y) :
-    |jointCumulant ρ F s|≤rankPrefactor ν g D s.card*
+    |jointCumulant ρ F s|≤ rankPrefactor ν g D s.card*
       Real.exp (-slabDecayRate ν g*(slabDistance (loc x) (loc y)/s.card)) :=
   static_rank_decay hν hg he hh hd s c hc loc F u hx hy hne
 end
@@ -2666,8 +2667,8 @@ end
 -- R21 §2. Both sides of one mixed block can have arbitrary positive size.
 -- Check the original q,p entries and all powers of epsilon explicitly.
 section
-variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε)
-variable (hs : 3*ε<ν^4) {h : ℝ} (hh : h ∈ Icc 0 1)
+variable {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε)
+variable (hs : 3*ε< ν^4) {h : ℝ} (hh : h ∈ Icc 0 1)
 variable {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
     [Nonempty α] [Nonempty β]
 local notation "J" => SlabCoord (Site n M)
@@ -2687,9 +2688,9 @@ example (a : α → J) :
     let r := Fintype.card α+Fintype.card β
     let cost := fun D (k : ℕ) => (2*summedRankBase ν g D*(k:ℝ)^13)^k
     let E := max 4 (1+6*(1/ν^2))
-    (∑ d,|f d h|)≤cost 4 r ∧
-    (∑ d,|derivWithin (f d) (Icc 0 1) h|)≤ε*cost E (r+1) ∧
-    (∑ d,|iteratedDerivWithin 2 (f d) (Icc 0 1) h|)≤ε^2*cost E (r+2) :=
+    (∑ d,|f d h|)≤ cost 4 r ∧
+    (∑ d,|derivWithin (f d) (Icc 0 1) h|)≤ ε*cost E (r+1) ∧
+    (∑ d,|iteratedDerivWithin 2 (f d) (Icc 0 1) h|)≤ ε^2*cost E (r+2) :=
   (mixed_cumulant_rows_columns (β:=β) hν hg he hs hh).1 a
 end
 
@@ -2698,7 +2699,7 @@ end
 -- undifferentiated operator between two arbitrary unscaled orders.
 section
 variable {n M : ℕ} [NeZero M] {ν g ε h : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (hh : h ∈ Icc (0:ℝ) 1)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4) (hh : h ∈ Icc (0:ℝ) 1)
     {α β : Type*} [DecidableEq α] [DecidableEq β]
 local notation "J" => SlabCoord (Site n M)
 local notation "μ" => staticLaw ν g ε (hartreeProfile n M hν hg he hs) h
@@ -2731,10 +2732,10 @@ example :
     let r := Fintype.card α+Fintype.card β
     let R := (r:ℝ)^r*(2*summedRankBase ν g 4*(r:ℝ)^13)^r
     let G := fun (a : α → J) (d : β → J) => ∫ x,rawAppell μ a x*rawAppell μ d x ∂μ
-    (∀ a,(∑ d,|G a d|)≤R) ∧ (∀ d,(∑ a,|G a d|)≤R) :=
+    (∀ a,(∑ d,|G a d|)≤ R) ∧ (∀ d,(∑ a,|G a d|)≤ R) :=
   raw_appell_rows_columns hν hg he hs hh
 
-example {L : ℕ} (ha : Fintype.card α≤L) (hd : Fintype.card β≤L) (X : (β → J) → ℝ) :
+example {L : ℕ} (ha : Fintype.card α≤ L) (hd : Fintype.card β≤ L) (X : (β → J) → ℝ) :
     (∑ a : α → J,(∑ d,(∫ x,rawAppell μ a x*rawAppell μ d x ∂μ)*X d)^2)≤
       Real.exp ((2*(2*summedRankBase ν g 4+28))*((L:ℝ)+1)^2)^2*∑ d,X d^2 :=
   raw_gram_operator hν hg he hs hh ha hd X
@@ -2745,7 +2746,7 @@ end
 -- laws, the sign of the insertion, and the coupling powers.
 section
 variable {n M : ℕ} [NeZero M] {ν g ε h : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (hh : h ∈ Icc (0:ℝ) 1)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4) (hh : h ∈ Icc (0:ℝ) 1)
     {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
 local notation "J" => SlabCoord (Site n M)
 local notation "v" => hartreeProfile n M hν hg he hs
@@ -2765,8 +2766,8 @@ example (a : α → J) (d : β → J) :
 
 example (a : α → J) :
     let C := variationCost ν g (Fintype.card α+Fintype.card β)
-    (∑ d,|derivWithin (G a d) W h|)≤ε*C ∧
-      (∑ d,|iteratedDerivWithin 2 (G a d) W h|)≤ε^2*C :=
+    (∑ d,|derivWithin (G a d) W h|)≤ ε*C ∧
+      (∑ d,|iteratedDerivWithin 2 (G a d) W h|)≤ ε^2*C :=
   ((raw_gram_variations (β:=β) hν hg he hs).1 a).2 h hh
 
 example (d : β → J) :
@@ -2780,7 +2781,7 @@ example (a : α → J) (d : β → J) :
       ∑ b ∈ p.parts,(∏ q ∈ p.parts.erase b,jointCumulant ρ f q)*(-∑ i,insertedOnce v ρ f b i)) :=
   raw_first_at_harmonic hν hg he hs a d
 
-variable {L : ℕ} (ha : Fintype.card α≤L) (hd : Fintype.card β≤L)
+variable {L : ℕ} (ha : Fintype.card α≤ L) (hd : Fintype.card β≤ L)
 local notation "R" => Real.exp (variationExponent ν g*((L:ℝ)+1)^2)
 local notation "Δ" => fun (a : α → J) (d : β → J) =>
   rawAppellGram (gibbs n M ν g ε) a d-rawAppellGram ρ a d
@@ -2799,12 +2800,12 @@ example (X : (β → J) → ℝ) :
       (ε^2*R)^2*∑ d,X d^2 :=
   raw_harmonic_expansion hν hg he hs ha hd X
 
-example (hp : 0<ε) (X : (β → J) → ℝ) :
-    (∑ a : α → J,(∑ d,((Δ a d-derivWithin (G a d) W 0)/ε^2)*X d)^2)≤R^2*∑ d,X d^2 :=
+example (hp : 0< ε) (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,((Δ a d-derivWithin (G a d) W 0)/ε^2)*X d)^2)≤ R^2*∑ d,X d^2 :=
   (raw_gram_scaled_taylor hν hg he hs ha hd hp).2 X
 
-example (hp : 0<ε) (X : (β → J) → ℝ) :
-    (∑ a : α → J,(∑ d,harmonicFirstEntry v ρ a d*X d)^2)≤R^2*∑ d,X d^2 :=
+example (hp : 0< ε) (X : (β → J) → ℝ) :
+    (∑ a : α → J,(∑ d,harmonicFirstEntry v ρ a d*X d)^2)≤ R^2*∑ d,X d^2 :=
   raw_harmonic_first_bound hν hg he hs hp ha hd X
 end
 
@@ -2813,7 +2814,7 @@ end
 -- constant shared by the Gram, first coefficient and scaled remainder.
 section
 variable {n M : ℕ} [NeZero M] {ν g ε h : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (hh : h ∈ Icc (0:ℝ) 1)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4) (hh : h ∈ Icc (0:ℝ) 1)
     {k l L : ℕ}
 local notation "J" => SlabCoord (Site n M)
 local notation "v" => hartreeProfile n M hν hg he hs
@@ -2868,12 +2869,12 @@ example (z : T → ℝ) :
       (ε^2*R)^2*∑ d,z d^2 :=
   (degree_gram_derivative_bounds hν hg he hs hh).2 z
 
-example (hp : 0<ε) (z : T → ℂ) :
+example (hp : 0< ε) (z : T → ℂ) :
     let D := Real.exp (degreeExponent ν g*((L:ℝ)+1)^2)
     let cap := D^2*∑ d,‖z d‖^2
-    (∑ a : T,‖∑ d,(degreeGram U (μ h) a d:ℂ)*z d‖^2)≤cap ∧
-    (∑ a : T,‖∑ d,(degreeFirst U v ρ a d:ℂ)*z d‖^2)≤cap ∧
-    (∑ a : T,‖∑ d,(((degreeGram U γ a d-degreeGram U ρ a d-ε*degreeFirst U v ρ a d)/ε^2:ℝ):ℂ)*z d‖^2)≤cap := by
+    (∑ a : T,‖∑ d,(degreeGram U (μ h) a d:ℂ)*z d‖^2)≤ cap ∧
+    (∑ a : T,‖∑ d,(degreeFirst U v ρ a d:ℂ)*z d‖^2)≤ cap ∧
+    (∑ a : T,‖∑ d,(((degreeGram U γ a d-degreeGram U ρ a d-ε*degreeFirst U v ρ a d)/ε^2:ℝ):ℂ)*z d‖^2)≤ cap := by
   obtain ⟨a,b,c⟩ := degree_gram_budget (n:=n) (M:=M) (L:=L) hν hg he hs hh hp
   exact ⟨array_bound_complex a z,array_bound_complex b z,array_bound_complex c z⟩
 end
@@ -2881,7 +2882,7 @@ end
 -- R21 §2 step 4 and the coefficient estimate in R20 (173).
 section
 variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
     {k L b : ℕ} {C : ℝ}
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
@@ -2898,14 +2899,14 @@ example (y : T → ℂ) (hy : y ∈ symmetricDegrees J L) (a : T) :
     (∑ d,(degreeGram U ρ a d:ℂ)*y d)=y a :=
   harmonic_degree_identity hν hg he hs y hy a
 
-example (hb : L≤b) (hc : max 0 (degreeExponent ν g)≤C)
+example (hb : L≤ b) (hc : max 0 (degreeExponent ν g)≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
     ∃ B : symmetricDegrees J L →ₗ[ℂ] symmetricDegrees J L,
       (∀ x,G (B x)=x) ∧ (∀ y,B (G y)=y) ∧
       ∀ x,(∑ a,‖(B x).val a‖^2)≤4*∑ a,‖x.val a‖^2 :=
   principal_gram_inverse hν hg he hs hb hc small
 
-example (hb : L+1≤b) (hc : max 0 (degreeExponent ν g)≤C)
+example (hb : L+1≤ b) (hc : max 0 (degreeExponent ν g)≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
     (y : (Fin (L+1) → J) → ℂ) (hy : ∀ p t,y (slotPerm p t)=y t) :
     ∃ z : symmetricDegrees J L,
@@ -2923,7 +2924,7 @@ end
 section
 open scoped ComplexConjugate
 variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
     {L b : ℕ} {C : ℝ}
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
@@ -2943,21 +2944,21 @@ example (H K : (Fin 0 → J) → ℂ) :
   letI := gibbs_probability (n:=n) (M:=M) hν hg he
   exact ⟨(constant_appell_grade U γ K).1,constant_grade_pair U γ H K⟩
 
-example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+example (hb : L+1≤ b) (hc : 2*gradeExponent ν g≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) :
     ∃! f : Ph → ℂ,(f-(fun x => ∑ a,((∏ i,energyChart U x (a i):ℝ):ℂ)*K a)) ∈
       phasePolys n M L ∧ ∀ p ∈ phasePolys n M L,
         Integrable (fun x => conj (p x)*f x) γ ∧ (∫ x,conj (p x)*f x ∂γ)=0 :=
   (orthogonal_degree_norm hν hg he hs hb hc small K hk).1
 
-example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+example (hb : L+1≤ b) (hc : 2*gradeExponent ν g≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) {f : Ph → ℂ}
     (hf : IsGibbsGrade U γ K f) :
     Real.sqrt ((∫ x,‖(∑ a,(energyAppell U γ a x:ℂ)*K a)-f x‖^2 ∂γ)/slabVolume n M)≤
       ε*R*Real.sqrt ((∑ a,‖K a‖^2)/slabVolume n M) :=
   ((orthogonal_degree_norm hν hg he hs hb hc small K hk).2 f hf).2
 
-example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+example (hb : L+1≤ b) (hc : 2*gradeExponent ν g≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
     ∃ A : (X → ℂ) →ₗ[ℂ] (X → ℂ),
       (∀ K p t,A K (slotPerm p t)=A K t) ∧
@@ -2976,7 +2977,7 @@ end
 section
 open scoped ComplexConjugate
 variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
     {k L b : ℕ} {C : ℝ}
 local notation "I" => Site n M
 local notation "J" => SlabCoord I
@@ -3019,12 +3020,12 @@ example (s : LegPair k) (K : (Fin k → J) → ℂ) :
     (∑ a,‖twoLegAction U⁻¹ s K a‖^2)≤((1+1/ν)^4)^2*∑ a,‖K a‖^2 :=
   two_leg_bound hν hg he hs s K
 
-example (hp : 0<ε) (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) (a : X) :
+example (hp : 0< ε) (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t) (a : X) :
     topFirstAction hν hg he hs K a=
       -(3:ℂ)*∑ s : LegPair (L+1),twoLegAction U⁻¹ s K a :=
   top_first_identified hν hg he hs hp K hk a
 
-example (hb : L+1≤b) (hc : 2*gradeExponent ν g≤C)
+example (hb : L+1≤ b) (hc : 2*gradeExponent ν g≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
     ∃ G : (X → ℂ) →ₗ[ℂ] (X → ℂ),
       (∀ K p t,G K (slotPerm p t)=G K t) ∧
@@ -3042,7 +3043,7 @@ section
 open scoped ComplexConjugate
 open Finset
 variable {n M L b : ℕ} [NeZero M] {ν g ε C : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
@@ -3067,7 +3068,7 @@ example (z : symmetricDegrees J (L+1)) :
     (∑ i,∑ a,‖(lowerSlice z i).val a‖^2)=(∑ a,(a.1.val:ℝ)*‖z.val a‖^2) :=
   lower_slice_square z
 
-example (hb : L+1≤b) (hc : max 0 (degreeExponent ν g)≤C)
+example (hb : L+1≤ b) (hc : max 0 (degreeExponent ν g)≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
     (K : X → ℂ) (hk : ∀ p t,K (slotPerm p t)=K t)
     {f : Ph → ℂ} (hf : IsGibbsGrade U γ K f) :
@@ -3081,7 +3082,7 @@ example (hb : L+1≤b) (hc : max 0 (degreeExponent ν g)≤C)
   grade_gradient_error hν hg he hs hb hc small K hk hf
 
 local notation "d" => (L+1+1:ℕ)
-example (hb : d≤b) (hc : max 0 (degreeExponent ν g)≤C)
+example (hb : d≤ b) (hc : max 0 (degreeExponent ν g)≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
     {H K : (Fin d → J) → ℂ} (hh : ∀ p t,H (slotPerm p t)=H t)
     (hk : ∀ p t,K (slotPerm p t)=K t)
@@ -3093,7 +3094,7 @@ example (hb : d≤b) (hc : max 0 (degreeExponent ν g)≤C)
       ∫ x,conj (energyPartial U⁻¹ i a x-d*p x)*(energyPartial U⁻¹ r f x-d*q x) ∂γ :=
   (orthogonal_gradient_split hν hg he hs hb hc small hh hk ha hf i r hp hq).2.2
 
-example (hb : d≤b) (hc : max 0 (degreeExponent ν g)≤C)
+example (hb : d≤ b) (hc : max 0 (degreeExponent ν g)≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
     {K : (Fin d → J) → ℂ} (hk : ∀ p t,K (slotPerm p t)=K t)
     {f : Ph → ℂ} (hf : IsGibbsGrade U γ K f) :
@@ -3111,7 +3112,7 @@ section
 open scoped ComplexConjugate
 open Finset
 variable {n M k b : ℕ} [NeZero M] {ν g ε C : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
@@ -3140,7 +3141,7 @@ example (H K : S) :
         (∑ t,conj (H.val (slotCons i t))*tailApprox U⁻¹ ε K.val r t) :=
   diagonal_drift_pair U U⁻¹ ε H.property K.property
 
-example (hb : k+1≤b) (hc : driftExponent ν g≤C)
+example (hb : k+1≤ b) (hc : driftExponent ν g≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10)
     {H K : X → ℂ} (hh : ∀ p t,H (slotPerm p t)=H t) (hk : ∀ p t,K (slotPerm p t)=K t)
     {a f : Ph → ℂ} (ha : IsGibbsGrade U γ H a) (hf : IsGibbsGrade U γ K f) :
@@ -3152,7 +3153,7 @@ example (hb : k+1≤b) (hc : driftExponent ν g≤C)
 
 -- Read off the genuine diagonal projection, the Gram normalization,
 -- and the uniform coefficient estimate from the very same maps.
-example (hb : k+1≤b) (hc : driftExponent ν g≤C)
+example (hb : k+1≤ b) (hc : driftExponent ν g≤ C)
     (small : ε*Real.exp (C*((b:ℝ)+1)^4)≤1/10) :
     ∃ (O : S →ₗ[ℂ] (Ph → ℂ)) (A : (X → ℂ) →ₗ[ℂ] (X → ℂ)) (Q : S →ₗ[ℂ] S),
       (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
@@ -3174,7 +3175,7 @@ section
 open scoped ComplexConjugate
 open Finset
 variable {n M k b : ℕ} [NeZero M] {ν g ε C : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
@@ -3191,14 +3192,14 @@ example (K : X → ℂ) (a : X) :
   simp only [diagonalApprox,harmonicAction,selectedDrift,Pi.add_apply,Pi.smul_apply,smul_eq_mul,
     sum_read_legs]
 
-example (hb : k+1≤b) (hc : diagonalExponent ν g≤C) (small : ε*R≤1/10) :
+example (hb : k+1≤ b) (hc : diagonalExponent ν g≤ C) (small : ε*R≤1/10) :
     ∃ (O : S →ₗ[ℂ] (Ph → ℂ)) (E : S ≃ₗ[ℂ] S) (Q : S →ₗ[ℂ] S),
       (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
       (∀ K Y,IsDiagonalOutput ν g ε O K Y ↔ Y=Q K) ∧
       (∀ H K,(∫ x,conj (O H x)*O K x ∂γ)=
         ((k+1).factorial:ℂ)*∑ t,conj (H.val t)*(E K).val t) ∧
       ∀ K,cLength (E.symm K).val≤2*cLength K.val ∧
-        cLength ((E (Q K)).val-diagonalDriftApprox U U⁻¹ ε K.val)≤ε^2*R*cLength K.val ∧
+        cLength ((E (Q K)).val-diagonalDriftApprox U U⁻¹ ε K.val)≤ ε^2*R*cLength K.val ∧
         Real.sqrt (∑ t,‖(Q K).val t-diagonalApprox U U⁻¹ ε K.val t‖^2)≤
           ε^2*R*Real.sqrt (∑ t,‖K.val t‖^2) := by
   obtain ⟨O,E,Q,h⟩ := diagonal_drift_second_line (n:=n) (M:=M) hν hg he hs hb hc small
@@ -3217,9 +3218,9 @@ example (s : LegPair (k+1)) (K : X → ℂ) :
 
 -- The maximum includes both mixed choices. Sum over sites and the
 -- untouched coordinates before taking the maximum.
-example (K : X → ℂ) (r : ℝ) (hr : 0≤r) :
-    pairAtZero U⁻¹ K≤r ↔ ∀ s p q,
-      Real.sqrt (∑ t,∑ i,‖sameSiteRead U⁻¹ s p q K (t,i)‖^2)/Real.sqrt V≤r := by
+example (K : X → ℂ) (r : ℝ) (hr : 0≤ r) :
+    pairAtZero U⁻¹ K≤ r ↔ ∀ s p q,
+      Real.sqrt (∑ t,∑ i,‖sameSiteRead U⁻¹ s p q K (t,i)‖^2)/Real.sqrt V≤ r := by
   have e (s : LegPair (k+1)) (p q : Bool) :
       Real.sqrt (∑ t,∑ i,‖sameSiteRead U⁻¹ s p q K (t,i)‖^2)=
         cLength (sameSiteRead U⁻¹ s p q K) := by
@@ -3227,7 +3228,7 @@ example (K : X → ℂ) (r : ℝ) (hr : 0≤r) :
   simp_rw [e]
   exact ⟨fun h s p q => (same_site_le _ K s p q).trans h,pair_at_zero_le _ K hr⟩
 
-example (hb : k+1≤b) (hc : diagonalStarExponent ν g≤C) (small : ε*R≤1/10) :
+example (hb : k+1≤ b) (hc : diagonalStarExponent ν g≤ C) (small : ε*R≤1/10) :
     ∃ (O : S →ₗ[ℂ] (Ph → ℂ)) (Q : S →ₗ[ℂ] S),
       (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
       (∀ K Y,IsDiagonalOutput ν g ε O K Y ↔ Y=Q K) ∧
@@ -3244,7 +3245,7 @@ section
 open scoped ComplexConjugate
 open Finset
 variable {n M k b : ℕ} [NeZero M] {ν g ε C : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "Ph" => Phase n M
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
@@ -3260,7 +3261,7 @@ example (K : S) {f : Ph → ℂ} (hf : IsGibbsGrade U γ K.val f) :
       (fun x => f (x.1,-x.2)) ∧ ∀ x,f (-x)=(-1:ℂ)^(k+1)*f x :=
   ⟨reverse_grade hf,grade_global_sign hν hg he hf⟩
 
-example (hn : 0<n) (H : S) (K : T) {a f u : Ph → ℂ}
+example (hn : 0< n) (H : S) (K : T) {a f u : Ph → ℂ}
     (ha : IsGibbsGrade U γ H.val a) (hf : IsGibbsGrade U γ K.val f)
     (hu : IsGibbsGrade U γ (complexRaise U⁻¹ (reverseTensor H).val) u) :
     (∫ x,conj (a x)*equilibriumAction ν g ε f x ∂γ)=
@@ -3275,7 +3276,7 @@ example (H : S) (K : T) :
   rw [reverse_test_pair] at e
   exact e
 
-example (hn : 0<n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ] S} {Q : S →ₗ[ℂ] S}
+example (hn : 0< n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ] S} {Q : S →ₗ[ℂ] S}
     {P : T →ₗ[ℂ] (Ph → ℂ)} {F : T ≃ₗ[ℂ] T} {W : T →ₗ[ℂ] T}
     (lo : DiagonalGradeEstimate U ν g ε r O E Q)
     (hi : DiagonalGradeEstimate U ν g ε r P F W) (K : T)
@@ -3286,7 +3287,7 @@ example (hn : 0<n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ]
   unfold afterDiagonal trueReturn at e
   rw [←e]; abel
 
-example (hn : 0<n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ] S} {Q : S →ₗ[ℂ] S}
+example (hn : 0< n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ] S} {Q : S →ₗ[ℂ] S}
     (h : DiagonalGradeEstimate U ν g ε r O E Q) (K : S) (bottom : k+1≤2)
     {u : Ph → ℂ} (hu : IsGibbsGrade U γ (complexRaise U⁻¹ K.val) u) :
     equilibriumAction ν g ε (O K)=(ε:ℂ) • u+O (Q K) := by
@@ -3296,7 +3297,7 @@ example (hn : 0<n) {r : ℝ} {O : S →ₗ[ℂ] (Ph → ℂ)} {E : S ≃ₗ[ℂ]
   rw [sub_eq_zero,sub_eq_iff_eq_add] at e
   exact e.trans (add_comm _ _)
 
-example (hn : 0<n) (hb : k+1≤b) (hc : fullGradeExponent ν g≤C) (small : ε*R≤1/10) :
+example (hn : 0< n) (hb : k+1≤ b) (hc : fullGradeExponent ν g≤ C) (small : ε*R≤1/10) :
     ∃ O : S →ₗ[ℂ] (Ph → ℂ), (∀ K,IsGibbsGrade U γ K.val (O K)) ∧
       ∀ K : S, ∃ u : Ph → ℂ,IsGibbsGrade U γ (complexRaise U⁻¹ K.val) u ∧
         Integrable (fun x => ‖equilibriumAction ν g ε (O K) x-
@@ -3313,7 +3314,7 @@ end
 -- R19 (167), R20 (177) and R21 (183), both marked legs inherited.
 section
 variable {n M k d : ℕ} [NeZero M] {ν g ε : ℝ}
-  (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+  (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "I" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "V" => slabVolume n M
@@ -3322,12 +3323,12 @@ local notation "U" => hartreeEnergyRoot n M hν hg he hs
 example (K : ComplexSlots J k) : pairAtTime U 0 K=pairAtZero U⁻¹ K :=
   pair_time_zero _ _
 
-example (K : ComplexSlots J k) (h t : ℝ) (ht : 0≤t) (p : Equiv.Perm (Fin k)) :
-    pairAtTime U h (propagateSlots U t (K ∘ slotPerm p))≤pairAtTime U (t+h) K := by
+example (K : ComplexSlots J k) (h t : ℝ) (ht : 0≤ t) (p : Equiv.Perm (Fin k)) :
+    pairAtTime U h (propagateSlots U t (K ∘ slotPerm p))≤ pairAtTime U (t+h) K := by
   rw [propagate_perm,pair_time_perm]
   exact pair_time_propagate hν hg he hs ht h K
 
-example {R : ℝ} (hR : 0<R) (b : I → ℝ → ℝ)
+example {R : ℝ} (hR : 0< R) (b : I → ℝ → ℝ)
     (hb : ∀ i,MemLp (b i) 2 (volume.restrict (Icc (0:ℝ) R))) :
     (∑ x : J × J × J,(∫ t in Icc (0:ℝ) R,∑ i,b i t*
       (initialReading U t i x.1*initialReading U t i x.2.1*initialReading U t i x.2.2))^2)≤
@@ -3335,11 +3336,11 @@ example {R : ℝ} (hR : 0<R) (b : I → ℝ → ℝ)
       ∂(volume.restrict (Icc (0:ℝ) R)).prod (volume.restrict (Icc (0:ℝ) R)) :=
   stationary_three_integral hν hg he hs hR hb
 
-example {R C D H h : ℝ} (hR : 0<R) (hc : 0≤C)
-    (decay : ∀ t ∈ Icc (0:ℝ) R,positionMaximum U U⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)))
+example {R C D H h : ℝ} (hR : 0< R) (hc : 0≤ C)
+    (decay : ∀ t ∈ Icc (0:ℝ) R,positionMaximum U U⁻¹ t≤ C*(1+t)^(-((7:ℝ)/6)))
     (w : ℝ → ℂ) (hw : MemLp w 2 (volume.restrict (Icc (0:ℝ) R)))
-    (hp : 0≤h) (hr : h≤D-R) (e : MarkLayout k d) (c : Fin 2 → Bool)
-    (K : ComplexSlots J (k+1)) (prev : ∀ u ∈ Icc (0:ℝ) D,pairAtTime U u K≤H) :
+    (hp : 0≤ h) (hr : h≤ D-R) (e : MarkLayout k d) (c : Fin 2 → Bool)
+    (K : ComplexSlots J (k+1)) (prev : ∀ u ∈ Icc (0:ℝ) D,pairAtTime U u K≤ H) :
     (∑ z,‖timedRead U h (skipMark (skipMark (skipMark e))) c
       (∫ t in Icc (0:ℝ) R,w t • NormedSpace.exp (t • harmonicOperator U (k+2))
         (rawRise U⁻¹ K)) z‖^2)/V≤12*(C*(1/ν^2)^2)*(∫ t in Icc (0:ℝ) R,‖w t‖^2)*H^2 := by
@@ -3347,17 +3348,17 @@ example {R C D H h : ℝ} (hR : 0<R) (hc : 0≤C)
   exact inherited_time_square hν hg he hs hR hc decay hw hp hr e c K prev
 end
 
-example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
-    ∃ E L : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<L ∧
-    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (he : 0≤ε),ε≤E → ∀ hs : 3*ε<ν^4,
+example {ν B A : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A) :
+    ∃ E L : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< L ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (he : 0≤ ε),ε≤ E → ∀ hs : 3*ε< ν^4,
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
-      ∀ R D H h : ℝ,0<R → R≤B*n → 0≤h → h≤D-R →
+      ∀ R D H h : ℝ,0< R → R≤ B*n → 0≤ h → h≤ D-R →
       ∀ w : ℝ → ℂ,MemLp w 2 (volume.restrict (Icc (0:ℝ) R)) →
         (∀ᵐ t ∂volume.restrict (Icc (0:ℝ) R),‖w t‖≤1) →
       ∀ (k d : ℕ) (e : MarkLayout k d) (p : Equiv.Perm (Fin (k+3))) (c : Fin 2 → Bool)
         (K : ComplexSlots (SlabCoord (Site n M)) (k+1)),
-        (∀ u ∈ Icc (0:ℝ) D,pairAtTime U u K≤H) →
+        (∀ u ∈ Icc (0:ℝ) D,pairAtTime U u K≤ H) →
         Real.sqrt (∑ z,‖timedRead U h ((skipMark (skipMark (skipMark e))).trans p) c
           (layerIntegral U R w (rawRise U⁻¹ K ∘ slotPerm p)) z‖^2)/Real.sqrt (slabVolume n M)≤
           L*Real.sqrt R*H :=
@@ -3367,7 +3368,7 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
 -- sign, degree, normalization, phase and time windows.
 section
 variable {n M j : ℕ} [NeZero M] {ν g ε : ℝ}
-  (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+  (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "I" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
@@ -3380,17 +3381,17 @@ example (i j : I) (u : ℝ) :
   rw [momentum_row_dot] at e
   exact e
 
-example {D C t h : ℝ} (ht : 0≤t) (hp : 0≤h) (win : t+h≤D) (hc : 0<C)
-    (decay : ∀ r ∈ Icc (0:ℝ) D,positionMaximum U U⁻¹ r≤C*(1+r)^(-((7:ℝ)/6)))
+example {D C t h : ℝ} (ht : 0≤ t) (hp : 0≤ h) (win : t+h≤ D) (hc : 0< C)
+    (decay : ∀ r ∈ Icc (0:ℝ) D,positionMaximum U U⁻¹ r≤ C*(1+r)^(-((7:ℝ)/6)))
     (p : Bool) (i j : I) :
-    |readingRowAt U h p j ⬝ᵥ initialReading U t i|≤newLegCost ν g C*(1+(t+h))^(-((14:ℝ)/13)) := by
+    |readingRowAt U h p j ⬝ᵥ initialReading U t i|≤ newLegCost ν g C*(1+(t+h))^(-((14:ℝ)/13)) := by
   rw [new_leg_shift]
   exact new_leg_entry_bound hν hg he hs (add_nonneg ht hp) hc.le
     (fun r hr => decay r ⟨hr.1,hr.2.trans win⟩) p i j
 
-example (K : ComplexSlots J 2) {G : ℝ} (p : 0≤G)
-    (op : ∀ z : J → ℂ,(∑ y,‖∑ x,z x*K ![x,y]‖^2)≤G^2*∑ x,‖z x‖^2) :
-    Real.sqrt (∑ v,‖K v‖^2)/Real.sqrt V≤Real.sqrt 2*G :=
+example (K : ComplexSlots J 2) {G : ℝ} (p : 0≤ G)
+    (op : ∀ z : J → ℂ,(∑ y,‖∑ x,z x*K ![x,y]‖^2)≤ G^2*∑ x,‖z x‖^2) :
+    Real.sqrt (∑ v,‖K v‖^2)/Real.sqrt V≤ Real.sqrt 2*G :=
   quadratic_matrix_size K p op
 
 example (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (K : ComplexSlots J 2) :
@@ -3401,11 +3402,11 @@ example (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (K : ComplexSlots J 2) :
         (complexRaise U⁻¹ (layerY U R w K j)) :=
   ⟨layer_degree j,layer_recursion U R w K j⟩
 
-example {D c : ℝ} (control : LayerControl U D c) (K : ComplexSlots J 2) (hj : 0<j)
-    (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (dur : ∀ i<j,1≤R i)
-    (mem : ∀ i<j,MemLp (w i) 2 (volume.restrict (Icc (0:ℝ) (R i))))
-    (unit : ∀ i<j,∀ᵐ t ∂volume.restrict (Icc (0:ℝ) (R i)),‖w i t‖≤1)
-    (win : (∑ i ∈ Finset.range j,R i)≤D) :
+example {D c : ℝ} (control : LayerControl U D c) (K : ComplexSlots J 2) (hj : 0< j)
+    (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (dur : ∀ i< j,1≤ R i)
+    (mem : ∀ i< j,MemLp (w i) 2 (volume.restrict (Icc (0:ℝ) (R i))))
+    (unit : ∀ i< j,∀ᵐ t ∂volume.restrict (Icc (0:ℝ) (R i)),‖w i t‖≤1)
+    (win : (∑ i ∈ Finset.range j,R i)≤ D) :
     let m := ∏ i ∈ Finset.range j,Real.sqrt (R i)
     let r := ((Finset.range j).image R).min'
       ((Finset.nonempty_range_iff.mpr hj.ne').image R)
@@ -3416,10 +3417,10 @@ example {D c : ℝ} (control : LayerControl U D c) (K : ComplexSlots J 2) (hj : 
         13*Real.exp (c*((j:ℝ)+1)^6)*m/Real.sqrt r*layerSize K :=
   minimum_windows control K hj dur mem unit win
 
-example {D c C r : ℝ} (hn : 0<n) (control : LayerControl U D c) (K : ComplexSlots J 2)
-    (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (hj : 0<j) (hr : 0<r)
-    (windows : layerWindows R w r j) (win : (∑ i ∈ Finset.range j,R i)≤D)
-    (hc : fullGradeExponent ν g≤C) (small : ε*Real.exp (C*((2:ℝ)*j+3)^4)≤1/10) :
+example {D c C r : ℝ} (hn : 0< n) (control : LayerControl U D c) (K : ComplexSlots J 2)
+    (R : ℕ → ℝ) (w : ℕ → ℝ → ℂ) (hj : 0< j) (hr : 0< r)
+    (windows : layerWindows R w r j) (win : (∑ i ∈ Finset.range j,R i)≤ D)
+    (hc : fullGradeExponent ν g≤ C) (small : ε*Real.exp (C*((2:ℝ)*j+3)^4)≤1/10) :
     let S := symmetricTensors J (layerPred j+1)
     ∃ (Y : S) (O : S →ₗ[ℂ] (Phase n M → ℂ)) (u : Phase n M → ℂ),
       Y.val=layerY U R w K j ∧ IsGibbsGrade U (gibbs n M ν g ε) (complexRaise U⁻¹ Y.val) u ∧
@@ -3435,15 +3436,15 @@ example {D c C r : ℝ} (hn : 0<n) (control : LayerControl U D c) (K : ComplexSl
   exact ⟨Y,O,u,eq,by rw [eq]; exact p,b⟩
 end
 
-example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
-    ∃ E c : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<c ∧
-    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (he : 0≤ε),ε≤E → ∀ hs : 3*ε<ν^4,
+example {ν B A : ℝ} (hν : 0< ν) (hb : 0≤ B) (ha : 0≤ A) :
+    ∃ E c : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< c ∧
+    ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (he : 0≤ ε),ε≤ E → ∀ hs : 3*ε< ν^4,
       let U := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
       ∀ (K : ComplexSlots (SlabCoord (Site n M)) 2) (j : ℕ) (R : ℕ → ℝ)
-        (w : ℝ → ℂ) (ξ : ℝ),0<j → 0<R 0 → R 0≤B*n →
-        (∑ i ∈ (Finset.range j).erase 0,R i)≤n →
-        (∀ i ∈ Set.Ico 1 j,1≤R i) → AntitoneOn R (Set.Ico 1 j) →
+        (w : ℝ → ℂ) (ξ : ℝ),0< j → 0< R 0 → R 0≤ B*n →
+        (∑ i ∈ (Finset.range j).erase 0,R i)≤ n →
+        (∀ i ∈ Set.Ico 1 j,1≤ R i) → AntitoneOn R (Set.Ico 1 j) →
         MemLp w 2 (volume.restrict (Icc (0:ℝ) (R 0))) →
         let Y := layerY U R (paperWeights R w ξ) K j
         let P := laterProduct R j
@@ -3452,7 +3453,7 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
         layerSize Y+layerSize (complexRaise U⁻¹ Y)≤
           Real.exp (c*((j:ℝ)+1)^6)*(P*(d*layerSize K)) ∧
         ∀ h ∈ Icc (0:ℝ) ((B+1)*n-∑ i ∈ Finset.range j,R i),
-          pairAtTime U h Y≤Real.exp (c*((j:ℝ)+1)^6)*
+          pairAtTime U h Y≤ Real.exp (c*((j:ℝ)+1)^6)*
             (P*((if j=1 then a else a+d/Real.sqrt (R (j-1)))*layerSize K)) :=
   macro_layer_estimate hν hb ha
 
@@ -3460,8 +3461,8 @@ example {ν B A : ℝ} (hν : 0<ν) (hb : 0≤B) (ha : 0≤A) :
 -- the physical volume, the reversed bracket, both endpoints, the
 -- actual generator remainder, and the products at unequal depths.
 section
-variable {n M k : ℕ} [NeZero M] (hn : 0<n) {ν g ε : ℝ}
-  (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (ξ T : ℝ)
+variable {n M k : ℕ} [NeZero M] (hn : 0< n) {ν g ε : ℝ}
+  (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4) (ξ T : ℝ)
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 local notation "V" => slabVolume n M
@@ -3473,23 +3474,23 @@ example (f : Phase n M → ℂ) :
     F f=(∫ x,(∫ t in Ioc (0:ℝ) T,(trueSource ν g ε t x:ℂ)*
       Complex.exp (((ξ*t:ℝ):ℂ)*Complex.I))*f (momentumReverse x) ∂γ)/(V:ℂ) := rfl
 
-example {r : ℝ} (hr : 0<r) (x : ComplexSlots J (k+1)) :
+example {r : ℝ} (hr : 0< r) (x : ComplexSlots J (k+1)) :
     let y := ∫ t in Icc (0:ℝ) r,(((1-t/r:ℝ):ℂ)*portPhase ξ t) • propagateSlots U t x
     harmonicAction U y+((ξ:ℂ)*Complex.I) • y=
       (r:ℂ)⁻¹ • (∫ t in Icc (0:ℝ) r,portPhase ξ t • propagateSlots U t x)-x :=
   triangle_generator U hr ξ x
 
-example (ht : 0≤T) {f : Phase n M → ℂ} (hf : Function.HasTemperateGrowth f) :
+example (ht : 0≤ T) {f : Phase n M → ℂ} (hf : Function.HasTemperateGrowth f) :
     F (equilibriumAction ν g ε f)+((ξ:ℂ)*Complex.I)*F f=
       (portPhase ξ T*truePair ν g ε f T-truePair ν g ε f 0)/(V:ℂ) :=
   source_read_parts hν hg he hn ξ ht hf
 
-example (hk : 2≤k) (y : symmetricTensors J (k+1)) :
+example (hk : 2≤ k) (y : symmetricTensors J (k+1)) :
     truePair ν g ε (O y.val) 0=0 :=
   grade_initial_pair hν hg he hk (physical_grade_spec hν hg he U y.val)
 
-example (ht : 0≤T) {f : Phase n M → ℂ} (hf : MemLp f 2 γ) :
-    ‖F f‖≤Real.sqrt (T/((n:ℝ)+1))*Real.sqrt ((∫ x,‖f x‖^2 ∂γ)/V) :=
+example (ht : 0≤ T) {f : Phase n M → ℂ} (hf : MemLp f 2 γ) :
+    ‖F f‖≤ Real.sqrt (T/((n:ℝ)+1))*Real.sqrt ((∫ x,‖f x‖^2 ∂γ)/V) :=
   source_read_bound hν hg he hn ξ ht hf
 
 example (R : ℕ → ℝ) (w : ℝ → ℂ) (K : ComplexSlots J 2) (j : ℕ) :
@@ -3501,7 +3502,7 @@ example (R : ℕ → ℝ) (w : ℝ → ℂ) (K : ComplexSlots J 2) (j : ℕ) :
 
 example {B : ℝ} {b w : ℝ → ℂ} (R : ℕ → ℝ)
     (hw : MemLp w 2 (volume.restrict (Icc (0:ℝ) (R 0))))
-    (hb : Integrable b) (hk : ∀ r,B≤r → (∫ η : ℝ,portPhase η r*b η)=0)
+    (hb : Integrable b) (hk : ∀ r,B≤ r → (∫ η : ℝ,portPhase η r*b η)=0)
     {v : ℝ → ComplexSlots J 2} (hv : ∀ i,IntegrableOn (fun t => v t i) (Ioi 0)) :
     let z := fun η => b η*terminalSum hν hg he (η/n) hs R w
       (frequencyInput n M (Ioi 0) v η) (B*n) k
@@ -3530,19 +3531,19 @@ open scoped Topology
 example (n : ℕ) :
     (3/2:ℝ)*Real.log n≤∑ i ∈ Finset.range (windowCount n),2*(7/5:ℝ)^i := window_reaches n
 
-example {n j : ℕ} (h : j<windowCount n) :
+example {n j : ℕ} (h : j< windowCount n) :
     (∑ i ∈ Finset.range j,2*(7/5:ℝ)^i)<(3/2:ℝ)*Real.log n := window_minimal h
 
-example (B : ℝ) {n i : ℕ} (hn : 0<n) (hi : i<windowCount n) :
-    Real.exp (-2)*(n:ℝ)^((2:ℝ)/5)≤n*Real.exp (-2*(7/5:ℝ)^i) := by
+example (B : ℝ) {n i : ℕ} (hn : 0< n) (hi : i< windowCount n) :
+    Real.exp (-2)*(n:ℝ)^((2:ℝ)/5)≤ n*Real.exp (-2*(7/5:ℝ)^i) := by
   rw [neg_mul]
   exact growing_duration_lower B hn hi
 
 example : (fun n : ℕ => (windowCount n:ℝ)+1) =O[atTop]
     (fun n => Real.log (Real.log n)) := cutoff_log_log
 
-example {C H : ℝ} (hc : 0≤C) :
-    ∀ᶠ n : ℕ in atTop,∀ ε : ℝ,0≤ε → ε*Real.sqrt n≤H →
+example {C H : ℝ} (hc : 0≤ C) :
+    ∀ᶠ n : ℕ in atTop,∀ ε : ℝ,0≤ ε → ε*Real.sqrt n≤ H →
       ε*Real.exp (C*(((2*(windowCount n+1)+4:ℕ):ℝ)+1)^4)≤1/10 :=
   growing_degree_small hc
 
@@ -3551,7 +3552,7 @@ example (c H : ℝ) :
       (windowCount n:ℝ)*Real.log H-(1/4:ℝ)*Real.log n)) atTop (𝓝 0) :=
   last_ratio_zero c H
 
-example (c : ℝ) {H : ℝ} (hp : 1≤H) :
+example (c : ℝ) {H : ℝ} (hp : 1≤ H) :
     Summable (fun i : ℕ => Real.exp
       (c*((i:ℝ)+3)^6+((i:ℝ)+2)*Real.log H+(5-3*(7/5:ℝ)^i)/2)) := by
   have h := growing_majorant_summable c hp
@@ -3559,33 +3560,33 @@ example (c : ℝ) {H : ℝ} (hp : 1≤H) :
   exact h
 
 -- The complete weighted integral. No cutoff or smallness budget in the hypotheses.
-example {ν B A H : ℝ} (hν : 0<ν) (hb : 0<B)
-    (ha : 0≤A) (hp : 1≤H) :
-    ∃ L : ℝ,0<L ∧ ∀ᶠ n : ℕ in atTop,
-    ∀ (M : ℕ) [NeZero M],(n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (he : 0≤ε),ε*Real.sqrt n≤H →
-    ∃ hs : 3*ε<ν^4,∀ (w b : ℝ → ℂ),
+example {ν B A H : ℝ} (hν : 0< ν) (hb : 0< B)
+    (ha : 0≤ A) (hp : 1≤ H) :
+    ∃ L : ℝ,0< L ∧ ∀ᶠ n : ℕ in atTop,
+    ∀ (M : ℕ) [NeZero M],(n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (he : 0≤ ε),ε*Real.sqrt n≤ H →
+    ∃ hs : 3*ε< ν^4,∀ (w b : ℝ → ℂ),
       MemLp w 2 (volume.restrict (Icc (0:ℝ) (B*n))) →
-      Integrable b → (∀ r,B≤r → (∫ η : ℝ,portPhase η r*b η)=0) →
+      Integrable b → (∀ r,B≤ r → (∫ η : ℝ,portPhase η r*b η)=0) →
     ∀ (s : Set ℝ) (v : ℝ → ComplexSlots (SlabCoord (Site n M)) 2) (G : ℝ),
-      MeasurableSet s → (∀ t ∈ s,0≤t) → (∀ i,IntegrableOn (fun t => v t i) s) →
-      0≤G → (∀ η (x : SlabCoord (Site n M) → ℂ),
-        cMass (fun y => ∑ i,x i*frequencyInput n M s v η ![i,y])≤G^2*cMass x) →
+      MeasurableSet s → (∀ t ∈ s,0≤ t) → (∀ i,IntegrableOn (fun t => v t i) s) →
+      0≤ G → (∀ η (x : SlabCoord (Site n M) → ℂ),
+        cMass (fun y => ∑ i,x i*frequencyInput n M s v η ![i,y])≤ G^2*cMass x) →
       let f := fun η => b η*appellStart hν (by norm_num : (0:ℝ)≤1) he (η/n) hs
         (growingWindows B n) w (frequencyInput n M s v η) (B*n)
-      Integrable f ∧ ‖∫ η,f η‖≤L*(∫ η,‖b η‖)*G*
+      Integrable f ∧ ‖∫ η,f η‖≤ L*(∫ η,‖b η‖)*G*
         (timeSize (B*n) w/Real.sqrt n+markIntegral (B*n) w) :=
   macro_weight_estimate hν hb ha hp
 
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (he : 0≤ε) (hs : 3*ε<ν^4) (ξ T : ℝ) (R : ℕ → ℝ) (w : ℝ → ℂ)
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (he : 0≤ ε) (hs : 3*ε< ν^4) (ξ T : ℝ) (R : ℕ → ℝ) (w : ℝ → ℂ)
     (K : ComplexSlots (SlabCoord (Site n M)) 2) (p : ℕ) :
     retainedRead hν hg he hs ξ T R w K p=
       appellStart hν hg he ξ hs R w K T-incomingRead hν hg he ξ hs R w K T 1+
         ∑ i ∈ Finset.range p,(ε:ℂ)^i*(averageRead hν hg he ξ hs R w K T (i+1)+
           remainderRead hν hg he ξ hs R w K T (i+1)) := rfl
 
-example {ν B A H L G : ℝ} (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (hp : 1≤H) (gp : 0≤G)
+example {ν B A H L G : ℝ} (hν : 0< ν) (hb : 0< B) (ha : 0≤ A) (hp : 1≤ H) (gp : 0≤ G)
     {n : ℕ → ℕ} (hn : Tendsto n atTop atTop)
     (x : ∀ j,SignedInput ν B A H L G (n j)) :
     Tendsto (fun p => limsup (fun j => ‖∫ η,signedTail hν (x j) p η‖) atTop)
@@ -3597,8 +3598,8 @@ open Filter
 open scoped Topology ComplexConjugate
 
 -- R21 (181). Keep both raises, the untruncated true source and η/n.
-example {n M : ℕ} [NeZero M] {ν g ε T : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (he : 0≤ε) (hs : 3*ε<ν^4) (b : ℝ → ℂ)
+example {n M : ℕ} [NeZero M] {ν g ε T : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (he : 0≤ ε) (hs : 3*ε< ν^4) (b : ℝ → ℂ)
     (K : ℝ → ComplexSlots (SlabCoord (Site n M)) 2) (s : ℝ) :
     let U := hartreeEnergyRoot n M hν hg he hs
     signedTimeDensity hν hg he hs b K T s=
@@ -3606,8 +3607,8 @@ example {n M : ℕ} [NeZero M] {ν g ε T : ℝ} (hν : 0<ν) (hg : 0≤g)
         (energyAppellTensor U (gibbs n M ν g ε)
           (complexRaise U⁻¹ (propagateSlots U s (complexRaise U⁻¹ (K η)))))) := rfl
 
-example {n M : ℕ} [NeZero M] {ν g ε T : ℝ} (hν : 0<ν) (hg : 0≤g)
-    (he : 0≤ε) (hn : 0<n) (hs : 3*ε<ν^4) (ht : 0≤T) (b : ℝ → ℂ)
+example {n M : ℕ} [NeZero M] {ν g ε T : ℝ} (hν : 0< ν) (hg : 0≤ g)
+    (he : 0≤ ε) (hn : 0< n) (hs : 3*ε< ν^4) (ht : 0≤ T) (b : ℝ → ℂ)
     (K : ℝ → ComplexSlots (SlabCoord (Site n M)) 2)
     (h : ∀ v,LatePhaseZero b n T (fun η => K η v)) {w : ℝ → ℂ}
     (hw : MemLp w 2 (volume.restrict (Icc (0:ℝ) T))) :
@@ -3620,41 +3621,41 @@ example (δ : ℝ) (n : ℕ) : shortEnd δ n=(n:ℝ)^(1-δ) ∧
 
 example (z : ℂ) : conj z/‖z‖*z=(‖z‖:ℂ) := cancelling_phase_mul z
 
-example {n : ℕ} (hn : 0<n) {T : ℝ} (le : (n:ℝ)^((9:ℝ)/10)≤T) :
+example {n : ℕ} (hn : 0< n) {T : ℝ} (le : (n:ℝ)^((9:ℝ)/10)≤ T) :
     Real.sqrt (∫ t in Icc ((n:ℝ)^((9:ℝ)/10)) T,markDecay t^2)≤1/Real.sqrt n :=
   long_decay_scale hn le
 
 example (n : ℕ) (j : ℝ → ℂ) (x : ℝ) :
-    macroLong n j x=if (n:ℝ)^((9:ℝ)/10)≤n*x then (n:ℂ)*j ((n:ℝ)*x) else 0 := by
-  by_cases h : (n:ℝ)^((9:ℝ)/10)≤n*x <;> simp [macroLong,densityCut,Set.indicator,h]
+    macroLong n j x=if (n:ℝ)^((9:ℝ)/10)≤ n*x then (n:ℂ)*j ((n:ℝ)*x) else 0 := by
+  by_cases h : (n:ℝ)^((9:ℝ)/10)≤ n*x <;> simp [macroLong,densityCut,Set.indicator,h]
 
 variable {ν B A H L G : ℝ}
 
-example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
-    (lp : 0≤L) (gp : 0≤G) (hp : 0≤H) {δ : ℝ} (hd : 0<δ) (lt : δ<1)
-    {m : ℕ} (depth : (1-δ)/2<δ/4*m) :
+example (hν : 0< ν) (hb : 0< B) (ha : 0≤ A)
+    (lp : 0≤ L) (gp : 0≤ G) (hp : 0≤ H) {δ : ℝ} (hd : 0< δ) (lt : δ<1)
+    {m : ℕ} (depth : (1-δ)/2< δ/4*m) :
     ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
       ∀ x : DensityInput ν B A H L G n,
-      (∫ t in Icc 0 (shortEnd δ n),‖x.density hν t‖)≤e n :=
+      (∫ t in Icc 0 (shortEnd δ n),‖x.density hν t‖)≤ e n :=
   short_density_mass hν hb ha lp gp hp hd lt depth
 
-example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
-    (lp : 0≤L) (gp : 0≤G) (hp : 1≤H) :
-    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+example (hν : 0< ν) (hb : 0< B) (ha : 0≤ A)
+    (lp : 0≤ L) (gp : 0≤ G) (hp : 1≤ H) :
+    ∃ C : ℝ,0≤ C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
       ∀ y : DensityInput ν B A H L G n,
       let j := y.density hν
       let g := macroLong n j
       let m := volume.restrict (Icc (0:ℝ) B)
-      (∫ t in Icc (densityCut n) (B*n),‖j t‖^2)≤C^2/n ∧
-      MemLp g 2 m ∧ (∫ x,‖g x‖^2 ∂m)≤C^2 ∧
+      (∫ t in Icc (densityCut n) (B*n),‖j t‖^2)≤ C^2/n ∧
+      MemLp g 2 m ∧ (∫ x,‖g x‖^2 ∂m)≤ C^2 ∧
       Integrable (fun x => (n:ℂ)*j ((n:ℝ)*x)-g x) m ∧
-      (∫ x,‖(n:ℂ)*j ((n:ℝ)*x)-g x‖ ∂m)≤e n ∧
+      (∫ x,‖(n:ℂ)*j ((n:ℝ)*x)-g x‖ ∂m)≤ e n ∧
       ∀ E : Set ℝ,MeasurableSet E → E ⊆ Icc 0 (B*n) →
-        (∫ t in E,‖j t‖)≤e n+C*Real.sqrt (volume.real E/n) :=
+        (∫ t in E,‖j t‖)≤ e n+C*Real.sqrt (volume.real E/n) :=
   macro_density_conclusion hν hb ha lp gp hp
 
-example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
-    (lp : 0≤L) (gp : 0≤G) (hp : 1≤H)
+example (hν : 0< ν) (hb : 0< B) (ha : 0≤ A)
+    (lp : 0≤ L) (gp : 0≤ G) (hp : 1≤ H)
     {N : ℕ → ℕ} (hn : Tendsto N atTop atTop)
     (y : ∀ i,DensityInput ν B A H L G (N i)) (E : ℕ → Set ℝ)
     (ms : ∀ᶠ i in atTop,MeasurableSet (E i) ∧ E i ⊆ Icc 0 (B*N i))
@@ -3663,15 +3664,15 @@ example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
   sublinear_density_mass hν hb ha lp gp hp hn y E ms small
 
 example (ι : Type*) [Fintype ι]
-    (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (lp : 0≤L) (gp : 0≤G) (hp : 1≤H)
-    {K : ℝ} (kp : 0≤K) :
-    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ y : ι → DensityInput ν B A H L G n,∀ z : ι → ℂ,(∀ i,‖z i‖≤K) →
+    (hν : 0< ν) (hb : 0< B) (ha : 0≤ A) (lp : 0≤ L) (gp : 0≤ G) (hp : 1≤ H)
+    {K : ℝ} (kp : 0≤ K) :
+    ∃ C : ℝ,0≤ C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      ∀ y : ι → DensityInput ν B A H L G n,∀ z : ι → ℂ,(∀ i,‖z i‖≤ K) →
       TimeDensityBounds B n C (e n) (fun t => ∑ i,z i*(y i).density hν t) :=
   finite_input_density ι hν hb ha lp gp hp kp
 
-example (hν : 0<ν) (hb : 0<B) (ha : 0≤A)
-    (lp : 0≤L) (gp : 0≤G) (hp : 1≤H)
+example (hν : 0< ν) (hb : 0< B) (ha : 0≤ A)
+    (lp : 0≤ L) (gp : 0≤ G) (hp : 1≤ H)
     {N : ℕ → ℕ} (hn : Tendsto N atTop atTop)
     (y : ∀ i,DensityInput ν B A H L G (N i)) (limit : (ℝ → ℂ) → ℂ)
     (conv : ∀ a : ℝ → ℂ,Continuous a →
@@ -3695,11 +3696,11 @@ example (V : Mat) (x : Phase n M) :
       ((energyChart V x a:ℂ)*energyChart V x b-if a=b then 1 else 0))=(sigma x.2:ℂ) :=
   face_initial_sigma V x
 
-example (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (ξ : ℝ) :
+example (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4) (ξ : ℝ) :
     PairBound (faceHessian (hartreeEnergyRoot n M hν hg he hs) ξ) (1/2) :=
   face_hessian_bound hν hg he hs ξ
 
-example (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4) (η : ℝ) (z : J → ℝ) :
+example (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4) (η : ℝ) (z : J → ℝ) :
     let V := hartreeEnergyRoot n M hν hg he hs
     wickTwo (faceHessian V (η/n)) z=
       ∫ t in Ioi 0,portPhase (η/n) t*wickTwo (transportedHessian V faceInitial t) z :=
@@ -3710,8 +3711,8 @@ example (V : Mat) (F : J → J → ℂ) (η : ℝ) (z : J → ℝ) :
       (n:ℂ)⁻¹*∫ t in Ioc 0 (B*n),portPhase (η/n) t*wickTwo (transportedHessian V F t) z :=
   bulk_wick_integral V F B _ z
 
-example (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hn : 0<n) (hs : 3*ε<ν^4)
-    (hb : 0≤B) (gp : 0≤G) (F : J → J → ℂ) (op : PairBound F G) (ξ : ℝ) :
+example (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hn : 0< n) (hs : 3*ε< ν^4)
+    (hb : 0≤ B) (gp : 0≤ G) (F : J → J → ℂ) (op : PairBound F G) (ξ : ℝ) :
     PairBound (bulkHessian (hartreeEnergyRoot n M hν hg he hs) F B ξ) (B*G) :=
   bulk_hessian_bound hν hg he hn hs hb gp op ξ
 
@@ -3723,7 +3724,7 @@ example (V : Mat) (F : J → J → ℂ) (sym : ∀ a b,F a b=F b a) (t : ℝ) :
           (rowTensor (fun r : Fin 3 => fourLabelRows V F t i (Equiv.swap 0 d r.succ)))) :=
   labelled_sixth_eq V sym t
 
-example (hν : 0<ν) (x : InputBoard ν A H n M) (c : InputClock B L) (s : ℝ) :
+example (hν : 0< ν) (x : InputBoard ν A H n M) (c : InputClock B L) (s : ℝ) :
     let V := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) x.he x.hs
     (faceDensityInput hν x c).density hν s=
       ∫ η,c.b η*(portPhase (η/n) s*sourceRead ν 1 x.ε (B*n) (η/n)
@@ -3731,23 +3732,23 @@ example (hν : 0<ν) (x : InputBoard ν A H n M) (c : InputClock B L) (s : ℝ) 
           (symSlots (labelledSixth V (faceHessian V (η/n)) s)))) :=
   congrFun (face_density_labelled hν x c) s
 
-example (hν : 0<ν) (hn : 0<n) (hb : 0≤B) (x : InputBoard ν A H n M) (c : InputClock B L)
-    (F : J → J → ℂ) (sym : ∀ a b,F a b=F b a) (gp : 0≤G) (op : PairBound F G) :
+example (hν : 0< ν) (hn : 0< n) (hb : 0≤ B) (x : InputBoard ν A H n M) (c : InputClock B L)
+    (F : J → J → ℂ) (sym : ∀ a b,F a b=F b a) (gp : 0≤ G) (op : PairBound F G) :
     let V := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) x.he x.hs
     (bulkDensityInput hν x c hn hb F gp op).density hν=
       labelledDensity hν x c (bulkHessian V F B) :=
   bulk_density_labelled hν hn x c hb F sym gp op
 
-example (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (lp : 0≤L) (hp : 1≤H) :
-    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ k : ℕ in atTop,
-      densityCut k≤B*k ∧ ∀ m : ℕ,∀ [NeZero m],∀ x : InputBoard ν A H k m,∀ c : InputClock B L,
+example (hν : 0< ν) (hb : 0< B) (ha : 0≤ A) (lp : 0≤ L) (hp : 1≤ H) :
+    ∃ C : ℝ,0≤ C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ k : ℕ in atTop,
+      densityCut k≤ B*k ∧ ∀ m : ℕ,∀ [NeZero m],∀ x : InputBoard ν A H k m,∀ c : InputClock B L,
         let V := hartreeEnergyRoot k m hν (by norm_num : (0:ℝ)≤1) x.he x.hs
         TimeDensityBounds B k C (e k) (labelledDensity hν x c (faceHessian V)) :=
   face_labelled_bounds hν hb ha lp hp
 
-example (hν : 0<ν) (hb : 0<B) (ha : 0≤A) (lp : 0≤L) (gp : 0≤G) (hp : 1≤H) :
-    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ k : ℕ in atTop,
-      densityCut k≤B*k ∧ ∀ m : ℕ,∀ [NeZero m],∀ x : InputBoard ν A H k m,∀ c : InputClock B L,
+example (hν : 0< ν) (hb : 0< B) (ha : 0≤ A) (lp : 0≤ L) (gp : 0≤ G) (hp : 1≤ H) :
+    ∃ C : ℝ,0≤ C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ k : ℕ in atTop,
+      densityCut k≤ B*k ∧ ∀ m : ℕ,∀ [NeZero m],∀ x : InputBoard ν A H k m,∀ c : InputClock B L,
         ∀ F : SlabCoord (Site k m) → SlabCoord (Site k m) → ℂ,
           (∀ a b,F a b=F b a) → PairBound F G →
           let V := hartreeEnergyRoot k m hν (by norm_num : (0:ℝ)≤1) x.he x.hs
@@ -3759,7 +3760,7 @@ end
 section
 open Finset
 variable {n M k : ℕ} [NeZero M] {ν g ε : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 local notation "J" => SlabCoord (Site n M)
 local notation "ρ" => referenceGibbs U
@@ -3768,13 +3769,13 @@ example : ∀ᵐ w ∂bathLaw M,∀ (x : Phase n M) (t : ℝ) (a : J),
     energyChart U (referencePath U (x,w) t) a=freeEnergyLeg U t a x+noiseEnergyLeg U t a w :=
   reference_energy_path hν hg he hs
 
-example {t : ℝ} (ht : 0≤t) (a : Fin k → J) (x : Phase n M) :
+example {t : ℝ} (ht : 0≤ t) (a : Fin k → J) (x : Phase n M) :
     Integrable (fun w => energyAppell U ρ a (referencePath U (x,w) t)) (bathLaw M) ∧
     (∫ w,energyAppell U ρ a (referencePath U (x,w) t) ∂bathLaw M)=
       ∑ b,(∏ i,coefficientEntry U t (b i) (a i))*energyAppell U ρ b x :=
   conditional_wick_leg hν hg he hs ht a x
 
-example {t : ℝ} (ht : 0≤t) (K : ComplexSlots J k) (x : Phase n M) :
+example {t : ℝ} (ht : 0≤ t) (K : ComplexSlots J k) (x : Phase n M) :
     Integrable (fun w => energyAppellTensor U ρ K (referencePath U (x,w) t)) (bathLaw M) ∧
     (∫ w,energyAppellTensor U ρ K (referencePath U (x,w) t) ∂bathLaw M)=
       energyAppellTensor U ρ (propagateSlots U t K) x :=
@@ -3796,7 +3797,7 @@ example (H : J → J → ℂ) (B η : ℝ) (x : Phase n M) :
       energyAppellTensor U ρ (halfSlots (bulkHessian U H B (η/n))) x :=
   harmonic_bulk_input hν hg he hs H B η x
 
-example {t : ℝ} (ht : 0≤t) {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a) :
+example {t : ℝ} (ht : 0≤ t) {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a) :
     harmonicTransition U t (energyAppellTensor U ρ (complexRaise U⁻¹ (halfSlots H)))=
       energyAppellTensor U ρ (-symSlots (∑ i,rowTensor (fourLabelRows U H t i))) :=
   harmonic_fourth_input hν hg he hs ht sym
@@ -3806,7 +3807,7 @@ section
 open Finset
 open scoped ComplexConjugate
 variable {n M : ℕ} [NeZero M] {ν g ε : ℝ}
-    (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 local notation "J" => SlabCoord (Site n M)
 local notation "ρ" => referenceGibbs U
@@ -3817,15 +3818,15 @@ example (f : Phase n M → ℂ) (x : Phase n M) :
     hartreePerturbation cH f x=
       -∑ i,((x.1 i^3-3*cH i*x.1 i:ℝ):ℂ)*fderiv ℝ f x (momentumDirection i) := by
   rw [hartreePerturbation,←sum_neg_distrib]
-  exact sum_congr rfl fun i _ => by rw [←neg_sub,Complex.ofReal_neg,neg_mul]
+  exact sum_congr rfl fun i _ => by push_cast; ring
 
-example {s : ℝ} (h : 0≤s) (η : ℝ) :
+example {s : ℝ} (h : 0≤ s) (η : ℝ) :
     IsTopWickProjection U (secondCollision U cH (fun x =>
       ∫ t in Ioi 0,portPhase (η/n) t*harmonicTransition U t (fun y => (sigma y.2:ℂ)) x) s)
       (symSlots (labelledSixth U (faceHessian U (η/n)) s)) :=
   face_sixth_projection hν hg he hs h η
 
-example {s : ℝ} (h : 0≤s) {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a) (B η : ℝ) :
+example {s : ℝ} (h : 0≤ s) {H : J → J → ℂ} (sym : ∀ a b,H a b=H b a) (B η : ℝ) :
     IsTopWickProjection U (secondCollision U cH (fun x =>
       (n:ℂ)⁻¹*(∫ t in Ioc 0 (B*n),portPhase (η/n) t*
         harmonicTransition U t (fun y => wickTwo H (energyChart U y)) x)) s)
@@ -3882,8 +3883,8 @@ example (hu : cMass u=1) (A : J → J → ℂ) :
       (∑ i,∑ j,‖A i j‖^2)/(((n:ℝ)+1)*M^2) :=
   packet_hs_average hu A
 
-example (hu : cMass u=1) {a : PacketPoint → ℂ} (ha : Continuous a) {G : ℝ} (gp : 0≤G)
-    (h : ∀ p : PacketPoint,p.1 ∈ Icc (0:ℝ) 1 → ‖a p‖≤G) :
+example (hu : cMass u=1) {a : PacketPoint → ℂ} (ha : Continuous a) {G : ℝ} (gp : 0≤ G)
+    (h : ∀ p : PacketPoint,p.1 ∈ Icc (0:ℝ) 1 → ‖a p‖≤ G) :
     PairBound (packetHessian (M:=M) u a) G ∧
     (∑ i : J,∑ j,‖packetHessian u a i j‖^2)/(((n:ℝ)+1)*M^2)≤
       2*(∫ k,unitMean (fun X => unitMean (fun y => unitMean (fun z =>
@@ -3897,7 +3898,7 @@ example (u : Fin (n+1) → ℂ) {a b : PacketPoint → ℂ} (ha : Continuous a) 
     packetHessian u a i j=packetHessian u a j i :=
   ⟨packet_hessian_linear u ha hb c i j,packet_hessian_conjugate u a i j,packet_odd_symmetric _ i j⟩
 
-variable {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M hν hg he hs
 example (u : Fin (n+1) → ℂ) (a : PacketPoint → ℂ) (x : Phase n M) :
     packetTest U u a (x.1 ∘ mirrorSite,x.2 ∘ mirrorSite)= -packetTest U u a x :=
@@ -3922,7 +3923,7 @@ variable {b : ∀ n,Fin (n+1)} {X : ℝ} (hx : X ∈ Ioo (0:ℝ) 1)
 example (n : ℕ) (x : ℝ) :
     layerSample g n x=g (x/(n:ℝ)^(3/4:ℝ))/(Real.sqrt ((n:ℝ)^(3/4:ℝ)):ℂ) := rfl
 
-example (n : ℕ) (hn : 0<n) (r : Fin (n+1)) :
+example (n : ℕ) (hn : 0< n) (r : Fin (n+1)) :
     HasSum (fun j : ℤ => layerSample g n ((r.val:ℝ)+((n:ℝ)+1)*j)) (wrapped g n r) :=
   (wrapped_summable g hn r).hasSum
 
@@ -3948,12 +3949,12 @@ example (h : ℤ) (k : ℕ → WaveCircle) :
   normal_translation g hg hx hb h k
 
 -- The actual R6 window discharges the normalization premise of the R21 bound.
-example {ν B A H L G : ℝ} (hν : 0<ν) (hp : 0<B) (ha : 0≤A) (lp : 0≤L)
-    (gp : 0≤G) (hh : 1≤H) :
-    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
-      densityCut n≤B*n ∧ ∀ M : ℕ,∀ [NeZero M],∀ x : InputBoard ν A H n M,∀ c : InputClock B L,
+example {ν B A H L G : ℝ} (hν : 0< ν) (hp : 0< B) (ha : 0≤ A) (lp : 0≤ L)
+    (gp : 0≤ G) (hh : 1≤ H) :
+    ∃ C : ℝ,0≤ C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      densityCut n≤ B*n ∧ ∀ M : ℕ,∀ [NeZero M],∀ x : InputBoard ν A H n M,∀ c : InputClock B L,
         ∀ a : PacketPoint → ℂ,Continuous a →
-          (∀ p : PacketPoint,p.1 ∈ Icc (0:ℝ) 1 → ‖a p‖≤G) →
+          (∀ p : PacketPoint,p.1 ∈ Icc (0:ℝ) 1 → ‖a p‖≤ G) →
           TimeDensityBounds B n C (e n)
             (labelledDensity hν x c (bulkHessian
               (hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) x.he x.hs)
@@ -3986,8 +3987,8 @@ example (p a : Face M) (h l : ℤ) :
   transverse_translation p a h l
 
 example (P : ι → SlabMode) :
-    ∃ C : ℝ,0≤C ∧ ∀ n M : ℕ,∀ [NeZero M],∀ v : SlabCoord (Site n M) → ℂ,
-      cLength (fun i => ∑ j,slabQuantize P i j*v j)≤C*cLength v :=
+    ∃ C : ℝ,0≤ C ∧ ∀ n M : ℕ,∀ [NeZero M],∀ v : SlabCoord (Site n M) → ℂ,
+      cLength (fun i => ∑ j,slabQuantize P i j*v j)≤ C*cLength v :=
   slab_quantize_bound P
 
 variable (g : 𝓢(ℝ, ℂ)) {b : ∀ n,Fin (n+1)} {X : ℝ}
@@ -4014,7 +4015,7 @@ example (k : WaveCircle) (P : ι → SlabMode) :
 
 -- Use the actual two-face energy Hessian of (44) and the unwrapped
 -- initial vector in (50). The latter propagation limit is still an input.
-variable {ν A H : ℝ} (hν : 0<ν) (x : ∀ n,InputBoard ν A H n (m n)) (ξ : ℕ → ℝ)
+variable {ν A H : ℝ} (hν : 0< ν) (x : ∀ n,InputBoard ν A H n (m n)) (ξ : ℕ → ℝ)
 local notation "F" => (fun t : ℕ => faceHessian
   (hartreeEnergyRoot t (m t) hν (by norm_num : (0:ℝ)≤1) (InputBoard.he (x t)) (InputBoard.hs (x t))) (ξ t))
 
@@ -4033,7 +4034,7 @@ example (k : ℝ) (P : ι → SlabMode) (f : Bool → ℂ)
 example (P : ι → SlabMode) :
     ∃ C : ℝ,∀ᶠ n in atTop,∀ b : Fin (n+1),∀ p : Face (m n),∀ k : WaveCircle,
       (∑ s,cMass (fun a => packetRow (wrappedWindow g n)
-        (fun j => F n a j-slabQuantize P a j) ((b,p,s),k)))≤C := by
+        (fun j => F n a j-slabQuantize P a j) ((b,p,s),k)))≤ C := by
   obtain ⟨C,h⟩ := face_polynomial_domination P
   refine ⟨C,?_⟩
   filter_upwards [wrapped_unit g hg] with n hn
@@ -4095,7 +4096,7 @@ example (T : ι → ScalarMode) :
 
 -- R6 (44) supplies the half bound for the real slab. Keep (50) and
 -- the L² approximation as explicit inputs and take the size limit first.
-variable {ν A H : ℝ} (hν : 0<ν) (x : ∀ n,InputBoard ν A H n (m n)) (ξ : ℕ → ℝ)
+variable {ν A H : ℝ} (hν : 0< ν) (x : ∀ n,InputBoard ν A H n (m n)) (ξ : ℕ → ℝ)
 local notation "F" => (fun t : ℕ => faceHessian
   (hartreeEnergyRoot t (m t) hν (by norm_num : (0:ℝ)≤1) (InputBoard.he (x t)) (InputBoard.hs (x t))) (ξ t))
 
@@ -4188,7 +4189,7 @@ example (a : SymbolSpace) :
   simp only [hs_distance_formula,cLength,hs_entries_mass] at h
   exact h
 
-variable {ν A H : ℝ} (hν : 0<ν) (x : ∀ n,InputBoard ν A H n (m n))
+variable {ν A H : ℝ} (hν : 0< ν) (x : ∀ n,InputBoard ν A H n (m n))
 local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν
   (by norm_num : (0:ℝ)≤1) (InputBoard.he (x n)) (InputBoard.hs (x n)))
 
@@ -4199,10 +4200,10 @@ example (f : C(PacketPoint,ℂ))
       Tendsto (fun j => comparisonClass (T j)) atTop (𝓝 (symbolClass f)) ∧
       Tendsto (fun j => reverseClass (comparisonClass (T j))) atTop
         (𝓝 (reverseClass (symbolClass f))) ∧
-      (∀ a : ℝ,0≤a → Tendsto (fun j => limsup (fun n : ℕ =>
+      (∀ a : ℝ,0≤ a → Tendsto (fun j => limsup (fun n : ℕ =>
         hsDistance (transportedHessian (U n) (packetHessian (wrappedWindow g n) f) (n*a))
           (transportedHessian (U n) (oddTranslation (T j)) (n*a))) atTop) atTop (𝓝 0)) ∧
-      (∀ B : ℝ,0≤B → ∀ η : ℝ,Tendsto (fun j => limsup (fun n : ℕ =>
+      (∀ B : ℝ,0≤ B → ∀ η : ℝ,Tendsto (fun j => limsup (fun n : ℕ =>
         hsDistance (bulkHessian (U n) (packetHessian (wrappedWindow g n) f) B (η/n))
           (bulkHessian (U n) (oddTranslation (T j)) B (η/n))) atTop) atTop (𝓝 0)) :=
   physical_packet_replacement g hg hm hν x f hf
@@ -4211,14 +4212,14 @@ end
 section
 open Filter SlabHeat3D.PacketTopology
 open scoped SchwartzMap FourierTransform Topology Real
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
     (p : Face M) (s : Bool) (k b : ℝ) (g : 𝓢(ℝ,ℂ))
     (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u))
 local notation "W" => (slabFlight (n:=n) hν he hs p s k b g)
 local notation "hu" => (by norm_num : (0:ℝ)≤1)
 
 -- Restore the angular measure and each successive wall factor in (46).
-example (hn : 0<n) (j : ℕ) (t r : ℝ) :
+example (hn : 0< n) (j : ℕ) (t r : ℝ) :
     flightPacket W j 0 t r=∫ h,angularFlight W j t r h :=
   flight_packet_angular hn W j t r
 
@@ -4247,7 +4248,7 @@ example (J : ℕ) (t : ℝ) (i : Site n M) :
   exact e
 
 example {m : ℕ → ℕ} [∀ i,NeZero (m i)] {e : ℕ → ℝ}
-    (ha : ∀ i,0≤e i) (hc : ∀ i,3*e i<ν^4) (hz : Tendsto e atTop (𝓝 0))
+    (ha : ∀ i,0≤ e i) (hc : ∀ i,3*e i< ν^4) (hz : Tendsto e atTop (𝓝 0))
     {q : ∀ i,Face (m i)} {y z : WaveCircle}
     (hy : Tendsto (fun i => gridAngle (q i).1) atTop (𝓝 y))
     (hw : Tendsto (fun i => gridAngle (q i).2) atTop (𝓝 z)) (hk : Real.sin k≠0) :
@@ -4259,16 +4260,16 @@ end
 section
 open Filter SlabHeat3D.PacketTopology
 open scoped SchwartzMap FourierTransform Topology Real
-variable {ν E T : ℝ} (hν : 0<ν) (hT : 0≤T) (g : 𝓢(ℝ,ℂ))
+variable {ν E T : ℝ} (hν : 0< ν) (hT : 0≤ T) (g : 𝓢(ℝ,ℂ))
     (hg : HasCompactSupport (fun u : ℝ => (𝓕 g) u)) (s : Bool) (k : ℝ)
 include hg
 
 -- R6 (47) with the transverse norm restored, also at neighbouring rows.
-example {H : ℝ} (hH : 0≤H) (j l m : ℕ) :
-    ∃ C : ℝ,0≤C ∧ ∀ᶠ n : ℕ in atTop,∀ (M : ℕ) [NeZero M] (ε : ℝ)
-      (he : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (p : Face M) (b : ℝ),
+example {H : ℝ} (hH : 0≤ H) (j l m : ℕ) :
+    ∃ C : ℝ,0≤ C ∧ ∀ᶠ n : ℕ in atTop,∀ (M : ℕ) [NeZero M] (ε : ℝ)
+      (he : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4) (p : Face M) (b : ℝ),
       let P := slabFlight (n:=n) hν he hs p s k b g
-      ∀ t ∈ Set.Icc 0 (T*n),∀ r h : ℝ,|h|≤H →
+      ∀ t ∈ Set.Icc 0 (T*n),∀ r h : ℝ,|h|≤ H →
         cLength (fun x => flightPacket P j l t (r+h)*transverseWave p x)≤
         C/Real.sqrt (packetWidth n)/
           (1+|r-(imageCenter n P.wall b j+(-1:ℝ)^j*flightSpeed P.d s k*t)|/packetWidth n)^m := by
@@ -4276,13 +4277,13 @@ example {H : ℝ} (hH : 0≤H) (j l m : ℕ) :
     physical_flight_envelope (E:=E) g hg s k hν hT hH j l m
 
 -- (48) integrates the site norm of the uncut potential times one image.
-example (hE : 3*E<ν^4) (hk : Real.sin k≠0) (j : ℕ) :
-    ∃ C : ℝ,0≤C ∧ ∀ᶠ n : ℕ in atTop,∀ (M : ℕ) [NeZero M] (ε : ℝ)
-      (he : 0≤ε) (_ : ε≤E) (hs : 3*ε<ν^4) (p : Face M) (b : ℝ),
+example (hE : 3*E< ν^4) (hk : Real.sin k≠0) (j : ℕ) :
+    ∃ C : ℝ,0≤ C ∧ ∀ᶠ n : ℕ in atTop,∀ (M : ℕ) [NeZero M] (ε : ℝ)
+      (he : 0≤ ε) (_ : ε≤ E) (hs : 3*ε< ν^4) (p : Face M) (b : ℝ),
       let P := slabFlight (n:=n) hν he hs p s k b g
       (∫ t in Set.Icc 0 (T*n),cLength (fun i : Site n M =>
         openLayerContrast hν he hs n M i.1.val*flightPacket P j 0 t i.1.val*
-          transverseWave p i.2))≤C*ε*Real.sqrt (packetWidth n) := by
+          transverseWave p i.2))≤ C*ε*Real.sqrt (packetWidth n) := by
   obtain ⟨C,hC,a⟩ := physical_layer_integral hν hE hT g hg s hk j
   refine ⟨C,hC,?_⟩
   filter_upwards [a] with n hn
@@ -4290,14 +4291,14 @@ example (hE : 3*E<ν^4) (hk : Real.sin k≠0) (j : ℕ) :
 
 -- Test the complete residual using actual time derivatives on the slab.
 example {ℓ X : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
-    (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+    (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (h : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (p : ∀ n,Face (m n)) {y z : WaveCircle}
     (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
     (hz : Tendsto (fun n => gridAngle (p n).2) atTop (𝓝 z))
     {b : ℕ → ℝ} (hx : X ∈ Set.Ioo (0:ℝ) 1) (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
     (hk : Real.sin k≠0) (J : ℕ)
-    (stop : normalTravel (limitingNormalMass ν y z) k*T<firstSpan (firstWall s k) X+J) :
+    (stop : normalTravel (limitingNormalMass ν y z) k*T< firstSpan (firstWall s k) X+J) :
     Tendsto (fun n : ℕ =>
       let P := slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g
       let K := physicalHartree n (m n) hν (by norm_num : (0:ℝ)≤1) (he n) (hs n)
@@ -4323,8 +4324,8 @@ end
 section
 open Filter SlabHeat3D.PacketTopology
 open scoped SchwartzMap FourierTransform Topology Real
-variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ X T : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (p : ∀ n,Face (m n)) {y z : WaveCircle}
     (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
@@ -4339,8 +4340,8 @@ include scale hy hz hg
 -- R6 after (47). Test the full slab, with the actual root, parity of the
 -- envelope, transverse wave, complex wall amplitude and moving carrier.
 example {b t : ℕ → ℝ} (hb : Tendsto (fun n => b n/n) atTop (𝓝 X))
-    (ht : Tendsto (fun n => t n/n) atTop (𝓝 T)) (hf : ∀ᶠ n in atTop,0≤t n)
-    {j J : ℕ} (hj : j≤J)
+    (ht : Tendsto (fun n => t n/n) atTop (𝓝 T)) (hf : ∀ᶠ n in atTop,0≤ t n)
+    {j J : ℕ} (hj : j≤ J)
     (gap : firstSpan (firstWall s k) X+j-normalTravel D k*T ∈ Set.Ioo (0:ℝ) 1) :
     Tendsto (fun n =>
       let P := slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g
@@ -4392,8 +4393,8 @@ example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
     simpa [slabEvolution,Complex.re_sum,Complex.im_sum,Complex.mul_re,Complex.mul_im] using e
 
 open PacketTopology
-variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ X T : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (p : ∀ n,Face (m n)) {y z : WaveCircle}
     (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
@@ -4409,8 +4410,8 @@ include scale hy hz hg hk hx hb
 
 -- R6 after (48). Check the full closed time window in energy and the
 -- actual time derivative at every bath port against the output in (44).
-example (hT : 0≤T) (J : ℕ)
-    (stop : normalTravel D k*T<firstSpan (firstWall s k) X+J) :
+example (hT : 0≤ T) (J : ℕ)
+    (stop : normalTravel D k*T< firstSpan (firstWall s k) X+J) :
     Tendsto (fun n : ℕ => sSup ((fun t => cLength
       (slabEvolution (U n) t (flightInput (P n) (p n))-
         Sum.elim (complexStiffness (U n) *ᵥ siteFlight (P n) (p n) J 0 t)
@@ -4429,7 +4430,7 @@ example (hT : 0≤T) (J : ℕ)
 
 -- The first step of (49) uses the entire complex reflected amplitude.
 example {t : ℕ → ℝ} (ht : Tendsto (fun n => t n/n) atTop (𝓝 T))
-    (hf : ∀ᶠ n in atTop,0≤t n) (j : ℕ)
+    (hf : ∀ᶠ n in atTop,0≤ t n) (j : ℕ)
     (gap : firstSpan (firstWall s k) X+j-normalTravel D k*T ∈ Set.Ioo (0:ℝ) 1) :
     Tendsto (fun n => cLength (slabEvolution (U n) (t n)
       (polarLift (p n) s (fun r : Fin (n+1) => openPacket g n (b n) r*
@@ -4451,8 +4452,8 @@ example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
   slab_adjoint_pair U t x y
 
 open PacketTopology
-variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ X T : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (p : ∀ n,Face (m n)) {y z : WaveCircle}
     (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
@@ -4466,7 +4467,7 @@ local notation "D" => limitingNormalMass ν y z
 local notation "P" => (fun n => slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g)
 include scale hy hz hg hk hx hb
 variable {t : ℕ → ℝ} (ht : Tendsto (fun n => t n/n) atTop (𝓝 T))
-    (hf : ∀ᶠ n in atTop,0≤t n) (j : ℕ)
+    (hf : ∀ᶠ n in atTop,0≤ t n) (j : ℕ)
     (gap : firstSpan (firstWall s k) X+j-normalTravel (limitingNormalMass ν y z) k*T ∈ Set.Ioo (0:ℝ) 1)
     (hn : (∫ x,‖g x‖^2)=1)
 include ht hf gap hn
@@ -4492,7 +4493,7 @@ open Filter SlabHeat3D.PacketTopology
 open scoped SchwartzMap FourierTransform Topology Real
 
 -- Check the signed restriction against the original Hessian matrix.
-example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
     (x : SlabCoord (Site n M) → ℂ) (ξ : ℝ) :
     let A := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
     (fun i => ∫ t in Set.Ioi (0:ℝ),portTest (fullFaceTrace A) signedPorts 0 0 ξ (Pi.single i 1) x t)=
@@ -4500,8 +4501,8 @@ example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*
   signed_read_full hν he hs x ξ
 
 open PacketTopology
-variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ X T : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (p : ∀ n,Face (m n)) {y z : WaveCircle}
     (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
@@ -4515,7 +4516,7 @@ local notation "D" => limitingNormalMass ν y z
 local notation "P" => (fun n => slabFlight (n:=n) hν (he n) (hs n) (p n) s k (b n) g)
 local notation "τ" => impactTime D X s k
 local notation "x" => (fun n => flightInput (P n) (p n))
-variable (hT : 0≤T) (J : ℕ)
+variable (hT : 0≤ T) (J : ℕ)
     (gap : rayGap (limitingNormalMass ν y z) X T s k J ∈ Set.Ioo (0:ℝ) 1)
     {ρ : ℝ} (hw : ImpactWindows (limitingNormalMass ν y z) X T s k J ρ)
 include scale hy hz hg hk hx hb hT gap hw
@@ -4524,7 +4525,7 @@ include scale hy hz hg hk hx hb hT gap hw
 example :
     let mass := fun n v t => ∑ p,‖slabEvolution (U n) t (x n) (faceIndex (v,p))‖^2
     (∀ v,Tendsto (fun n => ∫ t in outsideImpacts n T ρ τ J,mass n v t) atTop (𝓝 0)) ∧
-    (∀ i<J,Tendsto (fun n => ∫ t in impactInterval n (τ i) ρ,
+    (∀ i< J,Tendsto (fun n => ∫ t in impactInterval n (τ i) ρ,
       mass n (!(imageWall (firstWall s k) i)) t) atTop (𝓝 0)) := by
   simpa only [c_length_sq,cMass,faceSignal] using
     physical_impact_masses hν he hs scale p hy hz g hg s hk hx hb hT J gap hw
@@ -4536,14 +4537,14 @@ example (ξ : ℕ → ℝ) :
 
 -- Expand the sign, kinetic time, microscopic interval and both unsigned
 -- faces. First take the board limit at fixed half-width ρ.
-example (hg1 : (∫ u,‖g u‖^2)=1) (l q : ℝ) (i : ℕ) (hi : i<J) :
+example (hg1 : (∫ u,‖g u‖^2)=1) (l q : ℝ) (i : ℕ) (hi : i< J) :
     let W := fun n : ℕ => Set.Icc ((τ i-ρ)*n) ((τ i+ρ)*n)
     let sign : ℂ := if imageWall (firstWall s k) i then -1 else 1
     let phase := Complex.exp (((l/q*(ℓ*τ i):ℝ):ℂ)*Complex.I)
     ∃ err : ℕ → ℝ,Tendsto err atTop (𝓝 (|l/q| *(|ℓ| *ρ))) ∧
       ∀ᶠ n in atTop,cLength (signedRead (U n) (x n) (l*ε n^2/q) (W n)-
         (sign*phase) • (faceAction (U n) (x n) false (fun _ => 1) (W n)+
-          faceAction (U n) (x n) true (fun _ => 1) (W n)))≤err n :=
+          faceAction (U n) (x n) true (fun _ => 1) (W n)))≤ err n :=
   physical_impact_freeze hν he hs scale p hy hz g hg s hk hx hb hT J gap hw hg1 l q i hi
 end
 
@@ -4553,8 +4554,8 @@ open scoped SchwartzMap FourierTransform Topology Real
 
 -- R6 (44) on a finite interval, and the stopped part of the same
 -- signed half-line integral. In particular both constants are 1/2.
-example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
-    (v : SlabCoord (Site n M) → ℂ) {a b : ℝ} (ha : 0≤a) (hab : a≤b) (ξ : ℝ) :
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
+    (v : SlabCoord (Site n M) → ℂ) {a b : ℝ} (ha : 0≤ a) (hab : a≤ b) (ξ : ℝ) :
     let A := hartreeEnergyRoot n M hν (by norm_num : (0:ℝ)≤1) he hs
     let B := fun t => slabAdjoint A t (slabEvolution A t v)
     faceAction A v false (fun _ => 1) (Set.Icc a b)+
@@ -4563,8 +4564,8 @@ example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*
   ⟨both_read_interval hν he hs v hab,signed_read_tail hν he hs v ξ (ha.trans hab)⟩
 
 open PacketTopology
-variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ X T : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (p : ∀ n,Face (m n)) {y z : WaveCircle}
     (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
@@ -4600,8 +4601,8 @@ section
 open Filter SlabHeat3D.PacketTopology
 open scoped SchwartzMap FourierTransform Topology Real
 open PacketTopology
-variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
 local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
@@ -4643,7 +4644,7 @@ open scoped Topology Real ComplexConjugate
 
 -- Check that these actual finite modes implement the four-variable
 -- Fejér average of L, with the position coefficient evaluated at the row.
-example {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) (j : ℕ) (x : PacketPoint) (a b : Bool) :
+example {ν : ℝ} (hν : 0< ν) (ℓ l q : ℝ) (j : ℕ) (x : PacketPoint) (a b : Bool) :
     slabSymbol (faceFejer ν ℓ l q j) x a b=
       ∫ t,(frameKernel j x t:ℂ)*
         (∑ s,faceImpactSymbol ν ℓ l q (framePoint t) s*energyPolar s a*conj (energyPolar s b))
@@ -4655,20 +4656,20 @@ example (ν ℓ l q : ℝ) (j : ℕ) (u : FejerIndex j × Bool × Bool) :
   fejer_mode_position _ _ _ _
 
 -- Uniformity concerns the two-by-two symbol at this stage.
-example {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) :
+example {ν : ℝ} (hν : 0< ν) (ℓ l q : ℝ) :
     ∃ C : ℝ,∀ j x (v : Bool → ℂ),
-      cLength (fun a => ∑ b,slabSymbol (faceFejer ν ℓ l q j) x a b*v b)≤C*cLength v :=
+      cLength (fun a => ∑ b,slabSymbol (faceFejer ν ℓ l q j) x a b*v b)≤ C*cLength v :=
   ⟨2,face_fejer_action_bound hν ℓ l q⟩
 
-example {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) :
+example {ν : ℝ} (hν : 0< ν) (ℓ l q : ℝ) :
     Tendsto (fun j => ∫ t,∑ a,∑ b,
       ‖polarSymbol (faceImpactSymbol ν ℓ l q (framePoint t)) a b-
         slabSymbol (faceFejer ν ℓ l q j) (framePoint t) a b‖^2 ∂frameLaw) atTop (𝓝 0) :=
   face_fejer_energy_limit hν ℓ l q
 
 open PacketTopology
-variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
 local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
@@ -4690,7 +4691,7 @@ open Filter Fin.CommRing SlabHeat3D.PacketTopology
 open scoped Topology Real
 
 -- The periodic seam is included for both signs of the integer shift.
-example {n L : ℕ} (p : 0<L) (h : L≤n+1) (r : Fin (n+1)) (k : ℤ) :
+example {n L : ℕ} (p : 0< L) (h : L≤ n+1) (r : Fin (n+1)) (k : ℤ) :
     (∑ b,‖slideWeight L b r‖^2)=1 ∧
     (∑ b,‖slideWeight L b r-slideWeight L b (r+(k:Fin (n+1)))‖^2)≤2*|(k:ℝ)|/L :=
   ⟨slide_partition p h r,slide_commutator p h r k⟩
@@ -4701,7 +4702,7 @@ example {n M : ℕ} [NeZero M] (v : SlabCoord (Site n M) → ℂ) :
     ∑ k,∑ i,‖gridPair v k i‖^2=((n:ℝ)+1)*(M:ℝ)^2*(∑ a,‖v a‖^2) :=
   grid_pair_energy v
 
-variable {ν : ℝ} (hν : 0<ν) (ℓ l q : ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)]
+variable {ν : ℝ} (hν : 0< ν) (ℓ l q : ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)]
 include hν
 
 -- Use the matrix of (51) itself in the Euclidean operator norm.
@@ -4717,14 +4718,14 @@ example (j : ℕ) :
 -- A common constant for the products in (52), with the size threshold
 -- inside the quantifier over j.
 example : ∃ C : ℝ,∀ j,∀ᶠ n in atTop,∀ v : SlabCoord (Site n (m n)) → ℂ,
-    cLength (fun a => ∑ b,slabQuantize (faceFejer ν ℓ l q j) a b*v b)≤C*cLength v :=
+    cLength (fun a => ∑ b,slabQuantize (faceFejer ν ℓ l q j) a b*v b)≤ C*cLength v :=
   ⟨3,fun j => physical_quantized_eventually hν ℓ l q j m (by norm_num)⟩
 end
 
 section
 open Filter Matrix SlabHeat3D.PacketTopology
 open scoped Topology Real MatrixOrder
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "U" => hartreeEnergyRoot n M hν oneSpring he hs
 local notation "J" => SlabCoord (Site n M)
@@ -4763,8 +4764,8 @@ end
 section
 open Filter Matrix
 open scoped Topology Real
-variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν oneSpring (he n) (hs n))
 local notation "B" => (fun n => bareRoot ν n (m n))
@@ -4823,7 +4824,7 @@ example (C F : Mat) :
   rw [signed_contraction_formula]
   simp [Fintype.sum_prod_type,recordBracket,pairSlice,energyIndex]
 
-variable {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "U" => hartreeEnergyRoot n M hν oneSpring he hs
 local notation "K" => physicalHartree n M hν oneSpring he hs
@@ -4835,7 +4836,7 @@ example (ξ : ℝ) (a b : J) :
   ⟨(native_face_identification hν he hs ξ).1 a b,
     congrFun (congrFun (native_face_identification (n:=n) (M:=M) hν he hs ξ).2 a) b⟩
 
-example {u : ℝ} (hu : 0≤u) :
+example {u : ℝ} (hu : 0≤ u) :
     PairBound (nativeTwoTime U K⁻¹ u) ((1+1/ν)^2) :=
   native_two_time_bound hν he hs hu
 end
@@ -4843,8 +4844,8 @@ end
 section
 open Filter Matrix
 open scoped Topology Real
-variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν oneSpring (he n) (hs n))
 local notation "B" => (fun n => bareRoot ν n (m n))
@@ -4852,7 +4853,7 @@ local notation "K" => (fun n => physicalHartree n (m n) hν oneSpring (he n) (hs
 
 -- At t=q/ε², both long legs have the same λ/t. Keep E(u)Σ.
 example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (l q : ℝ) {u : ℝ} (hu : 0≤u) :
+    (hm : Tendsto m atTop atTop) (l q : ℝ) {u : ℝ} (hu : 0≤ u) :
     Tendsto (fun j => limsup (fun n =>
       ‖signedContraction (nativeTwoTime (U n) (K n)⁻¹ u) (nativeFace (U n) (l/(q/ε n^2)))-
         signedContraction (nativeTwoTime (U n) (K n)⁻¹ u)
@@ -4871,7 +4872,7 @@ variable {n M : ℕ} [NeZero M]
 local notation "I" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
-variable {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M hν oneSpring he hs
 local notation "K" => physicalHartree n M hν oneSpring he hs
 local notation "D" => torusHartree ν 1 0 (0 : Field n M)
@@ -4895,12 +4896,12 @@ example (x : J → ℝ) (t : ℝ) :
 
 -- The damped board on the left is the native E(u)Σ. Both coordinate
 -- types enter the sum. Divide by sites, including both end layers.
-example {u : ℝ} (hu : 0≤u) :
+example {u : ℝ} (hu : 0≤ u) :
     Real.sqrt ((∑ i : J,∑ j : J,‖nativeTwoTime U K⁻¹ u i j-periodicTwoTime ν u i j‖^2)/
-      (((n:ℝ)+1)*(M:ℝ)^2))≤shortCovarianceCost ν*(1+u)*(ε+Real.sqrt (1/((n:ℝ)+1))) :=
+      (((n:ℝ)+1)*(M:ℝ)^2))≤ shortCovarianceCost ν*(1+u)*(ε+Real.sqrt (1/((n:ℝ)+1))) :=
   short_covariance_distance hν he hs hu
 
-example (l t : ℝ) {T : ℝ} (ht : 0≤T) :
+example (l t : ℝ) {T : ℝ} (ht : 0≤ T) :
     let P := nativeFace U (l/t)
     ‖(∫ u in (0:ℝ)..T,signedContraction (nativeTwoTime U K⁻¹ u) P)-
       (∫ u in (0:ℝ)..T,signedContraction (periodicTwoTime ν u) P)‖≤
@@ -4914,10 +4915,10 @@ open scoped Topology Real
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 
 -- R5 (41), with both exponents and no restriction on record frequency.
-example {ν b A : ℝ} (p : 0<ν) (hb : 0≤b) (ha : 0≤A) :
-    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (s : 3*ε<ν^4) (ξ u : ℝ), 0≤u → u≤b*n →
+example {ν b A : ℝ} (p : 0< ν) (hb : 0≤ b) (ha : 0≤ A) :
+    ∃ E C : ℝ, 0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (s : 3*ε< ν^4) (ξ u : ℝ), 0≤ u → u≤ b*n →
       let W := hartreeEnergyRoot n M p oneSpring hε s
       let H := physicalHartree n M p oneSpring hε s
       ‖signedContraction (nativeTwoTime W H⁻¹ u) (nativeFace W ξ)‖≤
@@ -4926,11 +4927,11 @@ example {ν b A : ℝ} (p : 0<ν) (hb : 0≤b) (ha : 0≤A) :
 
 -- Unfold the exponential, time limits and the sole internal covariance
 -- replacement. This is still before integration in l and t.
-example {ν b A : ℝ} (p : 0<ν) (hb : 0≤b) (ha : 0≤A) :
-    ∃ E C : ℝ, 0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤A*M →
-    ∀ (ε : ℝ) (hε : 0≤ε) (_ : ε≤E) (s : 3*ε<ν^4) (l t T : ℝ),
-      0≤T → T≤t → t≤b*n →
+example {ν b A : ℝ} (p : 0< ν) (hb : 0≤ b) (ha : 0≤ A) :
+    ∃ E C : ℝ, 0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+    ∀ (n M : ℕ) [NeZero M], (n:ℝ)≤ A*M →
+    ∀ (ε : ℝ) (hε : 0≤ ε) (_ : ε≤ E) (s : 3*ε< ν^4) (l t T : ℝ),
+      0≤ T → T≤ t → t≤ b*n →
       let W := hartreeEnergyRoot n M p oneSpring hε s
       let H := physicalHartree n M p oneSpring hε s
       ‖(∫ u in (0:ℝ)..t,Complex.exp (((l/t*u:ℝ):ℂ)*Complex.I)*
@@ -4940,15 +4941,15 @@ example {ν b A : ℝ} (p : 0<ν) (hb : 0≤b) (ha : 0≤A) :
           shortContractionCost ν*(T+T^2)*(ε+Real.sqrt (1/((n:ℝ)+1))) :=
   native_inner_comparison p hb ha
 
-variable {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
 local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν oneSpring (he n) (hs n))
 local notation "B" => (fun n => bareRoot ν n (m n))
 
 -- The (42) covariance now enters the ordered approximation near (52)
 -- without a supplied covariance bound.
 example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (l q : ℝ) {u : ℝ} (hu : 0≤u) :
+    (hm : Tendsto m atTop atTop) (l q : ℝ) {u : ℝ} (hu : 0≤ u) :
     Tendsto (fun j => limsup (fun n =>
       ‖signedContraction (periodicTwoTime ν u) (nativeFace (U n) (l/(q/ε n^2)))-
         signedContraction (periodicTwoTime ν u)
@@ -4965,22 +4966,22 @@ open Filter
 open scoped Topology Real
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 
-example {t : ℝ} (ht : 0<t) :
+example {t : ℝ} (ht : 0< t) :
     IsProbabilityMeasure ((volume : Measure ℝ).withDensity
       (fun x => ENNReal.ofReal (t/(2*π)*Real.sinc (t*x/2)^2))) :=
   record_probability ht
 
-example {t : ℝ} (ht : 0<t) (s : ℝ) :
+example {t : ℝ} (ht : 0< t) (s : ℝ) :
     (∫ l : ℝ,Complex.exp (((l/t*s:ℝ):ℂ)*Complex.I) ∂recordFrequency 1)=
       ((max 0 (1-|s|/t):ℝ):ℂ) := record_fourier_unit ht s
 
-example {δ n t T : ℝ} (hd : 0<δ) (hn : 0<n) (ht : δ*n≤t) (hT : 1≤T) :
+example {δ n t T : ℝ} (hd : 0< δ) (hn : 0< n) (ht : δ*n≤ t) (hT : 1≤ T) :
     (∫ l,min 2 (|l/t| *T) ∂recordFrequency 1)≤
       (20/δ+40)*(T/n*Real.log (2+n)) :=
   phase_average hd hn ht hT
 
-example {n M : ℕ} [NeZero M] {ν ε t : ℝ} (p : 0<ν) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (ht : 0<t) :
+example {n M : ℕ} [NeZero M] {ν ε t : ℝ} (p : 0< ν) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (ht : 0< t) :
     let W := hartreeEnergyRoot n M p oneSpring he hs
     let H := physicalHartree n M p oneSpring he hs
     Integrable (rawQuarticKernel W H t) (quarticTimes t) ∧
@@ -4989,13 +4990,13 @@ example {n M : ℕ} [NeZero M] {ν ε t : ℝ} (p : 0<ν) (he : 0≤ε)
         signedContraction (nativeTwoTime W H⁻¹ u) (nativeFace W (l/t))) ∂recordFrequency 1) :=
   raw_quartic_identity p he hs ht
 
-example {ν δ b A ℓ : ℝ} (p : 0<ν) (hd : 0<δ)
-    (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ) :
-    ∃ C : ℝ,0<C ∧
-    ∀ (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n),
+example {ν δ b A ℓ : ℝ} (p : 0< ν) (hd : 0< δ)
+    (hb : δ≤ b) (ha : 0≤ A) (hl : 0<ℓ) :
+    ∃ C : ℝ,0< C ∧
+    ∀ (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n),
       Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ) →
-      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
-      ∀ᶠ n : ℕ in atTop,∃ hs : 3*ε n<ν^4,∀ z T : ℝ,0<z → 1≤T → T≤δ*n →
+      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n) →
+      ∀ᶠ n : ℕ in atTop,∃ hs : 3*ε n< ν^4,∀ z T : ℝ,0< z → 1≤ T → T≤ δ*n →
         let W := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
         let H := physicalHartree n (m n) p oneSpring (he n) hs
         RecordIntegrable z (δ*n) (b*n) (recordInner W H) ∧
@@ -5015,7 +5016,7 @@ example {ν δ b A ℓ : ℝ} (p : 0<ν) (hd : 0<δ)
   have c := g z T hz hT ht
   dsimp only at c
   rw [←quartic_area_identity p (he n) hs
-    (mul_pos hd (show (0:ℝ)<n by exact_mod_cast hn'))
+    (mul_pos hd (show (0:ℝ)< n by exact_mod_cast hn'))
     (mul_le_mul_of_nonneg_right hb (Nat.cast_nonneg n)) z] at c
   exact c
 end
@@ -5025,7 +5026,7 @@ end
 section
 open Filter
 open scoped Topology
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "W" => hartreeEnergyRoot n M p oneSpring he hs
 local notation "H" => physicalHartree n M p oneSpring he hs
@@ -5033,25 +5034,25 @@ local notation "cH" => hartreeProfile n M p oneSpring he hs
 local notation "I" => Site n M
 local notation "J" => SlabCoord (Site n M)
 
-example {t : ℝ} (ht : 0≤t) :
+example {t : ℝ} (ht : 0≤ t) :
     MeasurePreserving (recordEndpoint W t)
       ((referenceGibbs W).prod (bathLaw M)) (referenceGibbs W) ∧
     (fun z => referencePath W z t)=ᵐ[(referenceGibbs W).prod (bathLaw M)] recordEndpoint W t :=
   ⟨record_endpoint_law p he hs ht,record_path_ae p he hs t⟩
 
-example {a : ℝ} (ha : 0≤a) (i : I) (x : Phase n M) :
+example {a : ℝ} (ha : 0≤ a) (i : I) (x : Phase n M) :
     fderiv ℝ (harmonicTransition W a (fun y => (sigma y.2:ℂ))) x (momentumDirection i)=
       ∑ j : J,instantRecord W a (.inr i) j*(energyChart 1 x j:ℂ) := by
   rw [←show recordSource W a=harmonicTransition W a (fun y => (sigma y.2:ℂ)) from rfl,
     record_momentum_native p he hs ha]
   simp only [dotProduct,Complex.ofReal_sum,Complex.ofReal_mul,record_row_cast]
 
-example {a : ℝ} (ha : 0≤a) (i : I) :
+example {a : ℝ} (ha : 0≤ a) (i : I) :
     (∫ x : Phase n M,(x.1 i:ℂ)*fderiv ℝ (recordSource W a) x (momentumDirection i)
       ∂referenceGibbs W)=∑ j,(H⁻¹ i j:ℂ)*instantRecord W a (.inr i) (.inl j) :=
   record_d_native p he hs ha i
 
-example {a b u : ℝ} (ha : 0≤a) (hb : 0≤b) (hu : 0≤u) :
+example {a b u : ℝ} (ha : 0≤ a) (hb : 0≤ b) (hu : 0≤ u) :
     let C := nativeTwoTime W H⁻¹ u
     let P := instantRecord W a
     let R := (reverseColumns (instantRecord W b))ᵀ
@@ -5069,7 +5070,7 @@ example {z : ℝ} (a b : ℝ) :
     middleReading z a b (referenceSimplex W cH)=
       ∫ y in z*a..z*b,((y*Real.exp (-y):ℝ):ℂ)*
         (∫ s in (0:ℝ)..(y/z),((1-z*s/y:ℝ):ℂ)*
-          ((∫ v : ℝ × ℝ,if v.1+v.2<s then
+          ((∫ v : ℝ × ℝ,if v.1+v.2< s then
             referenceRecordPair W cH v.1 v.2 (s-(v.1+v.2)) else 0 ∂outerTimes)/
               ((M:ℂ)^2))) := by
   have e (s y : ℝ) : s/(y/z)=z*s/y := by
@@ -5077,12 +5078,12 @@ example {z : ℝ} (a b : ℝ) :
   simp only [middleReading,tentReading,referenceSimplex,simplexSlice,area,
     Complex.ofReal_pow,Complex.ofReal_natCast,e]
 
-example {δ b A ℓ : ℝ} (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ) :
-    ∃ C : ℝ,0<C ∧
-    ∀ (e : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤e n),
+example {δ b A ℓ : ℝ} (hd : 0< δ) (hb : δ≤ b) (ha : 0≤ A) (hl : 0<ℓ) :
+    ∃ C : ℝ,0< C ∧
+    ∀ (e : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤ e n),
       Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
-      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
-      ∀ᶠ n : ℕ in atTop,∃ s : 3*e n<ν^4,∀ z T : ℝ,0<z → 1≤T → T≤δ*n →
+      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n) →
+      ∀ᶠ n : ℕ in atTop,∃ s : 3*e n< ν^4,∀ z T : ℝ,0< z → 1≤ T → T≤ δ*n →
         let U := hartreeEnergyRoot n (m n) p oneSpring (h n) s
         let K := physicalHartree n (m n) p oneSpring (h n) s
         let c := hartreeProfile n (m n) p oneSpring (h n) s
@@ -5102,7 +5103,7 @@ end
 section
 open Filter
 open scoped Topology
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "W" => hartreeEnergyRoot n M p oneSpring he hs
 local notation "H" => physicalHartree n M p oneSpring he hs
@@ -5114,7 +5115,7 @@ example (i : I) :
     decodeEnergy W⁻¹ (energyTestRow W (siteTestRow i))=((fun j => H⁻¹ j i),0) :=
   internal_initial p he hs i
 
-example (i : I) {a : ℝ} (ha : 0≤a) :
+example (i : I) {a : ℝ} (ha : 0≤ a) :
     internalPrimitive W i a=
       (∫ x : Phase n M,((x.1 i^2-cH i:ℝ):ℂ)*recordSource W a x ∂referenceGibbs W) ∧
     HasDerivAt (internalPrimitive W i)
@@ -5126,10 +5127,10 @@ example (i : I) {a : ℝ} (ha : 0≤a) :
     (internal_adjoint p he hs i ha).2 ▸ internal_derivative p he hs i a,
     internal_zero p he hs i,(internal_primitive_mass p he hs i).2⟩
 
-example (i j : I) {t u : ℝ} (ht : 0<t) (hu : 0≤u) :
+example (i j : I) {t u : ℝ} (ht : 0< t) (hu : 0≤ u) :
     (∫ v : ℝ × ℝ,((max 0 (1-|u+(v.1+v.2)|/t):ℝ):ℂ)*
       (recordD W v.1 i*recordD W v.2 j) ∂outerTimes)=
-    (if 0<t-u then ∫ a in (0:ℝ)..(t-u),
+    (if 0< t-u then ∫ a in (0:ℝ)..(t-u),
       internalPrimitive W i a*internalPrimitive W j (t-u-a) else 0)/(4*(t:ℂ)) := by
   refine (signed_tent_fold p he hs i j ht hu).trans ?_
   rw [positiveFold,posConvolution,Set.indicator]
@@ -5137,9 +5138,9 @@ example (i j : I) {t u : ℝ} (ht : 0<t) (hu : 0≤u) :
   simp only [Set.mem_Ioi]
   split <;> rfl
 
-example {δ b α R L : ℝ} (hd : 0<δ) (hb : δ≤b)
-    (ha : 0<α) (hr : α≤R) (hn : 0<(n:ℝ))
-    (hl : 0<(n:ℝ)*ε^2) (hu : (n:ℝ)*ε^2≤L) :
+example {δ b α R L : ℝ} (hd : 0< δ) (hb : δ≤ b)
+    (ha : 0< α) (hr : α≤ R) (hn : 0<(n:ℝ))
+    (hl : 0<(n:ℝ)*ε^2) (hu : (n:ℝ)*ε^2≤ L) :
     let z := α*ε^2
     ‖(ε:ℂ)^2*((∫ t in δ*n..b*n,((z^2*t*Real.exp (-z*t):ℝ):ℂ)*
       timeQuadratic W H t)/((M:ℂ)^2))‖≤
@@ -5147,12 +5148,12 @@ example {δ b α R L : ℝ} (hd : 0<δ) (hb : δ≤b)
   simpa only [quadraticWindow,recordWeight,area,Complex.ofReal_pow,Complex.ofReal_natCast]
     using quadratic_scaled_le (M:=M) p he hs hd hb ha hr hn hl hu
 
-example {δ b A ℓ R : ℝ} (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ) :
-    ∃ C : ℝ,0<C ∧
-    ∀ (e : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤e n),
+example {δ b A ℓ R : ℝ} (hd : 0< δ) (hb : δ≤ b) (ha : 0≤ A) (hl : 0<ℓ) :
+    ∃ C : ℝ,0< C ∧
+    ∀ (e : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤ e n),
       Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
-      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
-      ∀ᶠ n : ℕ in atTop,∃ s : 3*e n<ν^4,∀ α T : ℝ,0<α → α≤R → 1≤T → T≤δ*n →
+      (∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n) →
+      ∀ᶠ n : ℕ in atTop,∃ s : 3*e n< ν^4,∀ α T : ℝ,0< α → α≤ R → 1≤ T → T≤ δ*n →
         let z := α*e n^2
         let U := hartreeEnergyRoot n (m n) p oneSpring (h n) s
         let c := hartreeProfile n (m n) p oneSpring (h n) s
@@ -5170,7 +5171,7 @@ end
 section
 open Filter Matrix PacketTopology
 open scoped Topology ComplexConjugate
-variable {n M : ℕ} [NeZero M] {ν : ℝ} (p : 0<ν)
+variable {n M : ℕ} [NeZero M] {ν : ℝ} (p : 0< ν)
 local notation "J" => SlabCoord (Site n M)
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 
@@ -5197,14 +5198,14 @@ example (C : SpatialPolynomial) (a b : J) :
   intro t _
   rw [modeMatrix,C.fixed,←ite_and]
 
-example {u η : ℝ} (hu : 0≤u) (hη : 0<η) :
+example {u η : ℝ} (hu : 0≤ u) (hη : 0< η) :
     ∃ C D : SpatialPolynomial,
-      (∀ x i j,‖lineSymbol ν u x i j-slabSymbol C.terms x i j‖≤η) ∧
-      (∀ x i j,‖bareSymbol ν x i j-slabSymbol D.terms x i j‖≤η) ∧
-      ∀ {ℓ : ℝ} (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n),
+      (∀ x i j,‖lineSymbol ν u x i j-slabSymbol C.terms x i j‖≤ η) ∧
+      (∀ x i j,‖bareSymbol ν x i j-slabSymbol D.terms x i j‖≤ η) ∧
+      ∀ {ℓ : ℝ} (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n),
         Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ) →
         Tendsto m atTop atTop → ∀ l τ : ℝ,
-        ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+        ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
           let U := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
           let L : Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ :=
             slabQuantize (faceFejer ν ℓ l τ j)
@@ -5212,7 +5213,7 @@ example {u η : ℝ} (hu : 0≤u) (hη : 0<η) :
           let Q := R false false
           ‖signedContraction (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))-
             (∑ z, (6*Q z^3*R true true z+18*Q z^2*R false true z*R true false z))/
-              (slabVolume n (m n):ℂ)‖≤η := by
+              (slabVolume n (m n):ℂ)‖≤ η := by
   obtain ⟨C,D,c,d,h⟩ := finite_shift_reduction p hu hη
   refine ⟨C,D,c,d,?_⟩
   intro ℓ ε m inst he scale hm l τ
@@ -5271,18 +5272,18 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] (hm : Tendsto m atTop atTop)
   refine (fixed_shift_limit hm C D ν ℓ l τ j).congr fun n => ?_
   exact signed_contraction_formula _ _
 
-example {ν u η : ℝ} (p : 0<ν) (hu : 0≤u) (e : 0<η) :
+example {ν u η : ℝ} (p : 0< ν) (hu : 0≤ u) (e : 0< η) :
     ∃ C D : SpatialPolynomial,
-      (∀ x i j,‖lineSymbol ν u x i j-spatialSymbol C x i j‖≤η) ∧
-      (∀ x i j,‖bareSymbol ν x i j-spatialSymbol D x i j‖≤η) ∧
-      ∀ {ℓ : ℝ} (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤ε n),
+      (∀ x i j,‖lineSymbol ν u x i j-spatialSymbol C x i j‖≤ η) ∧
+      (∀ x i j,‖bareSymbol ν x i j-spatialSymbol D x i j‖≤ η) ∧
+      ∀ {ℓ : ℝ} (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (h : ∀ n,0≤ ε n),
         Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ) →
         Tendsto m atTop atTop → ∀ l τ : ℝ,
-        ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+        ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
           let U := hartreeEnergyRoot n (m n) p oneSpring (h n) hs
           ‖signedContraction (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))-
             (∫ X in (0:ℝ)..1,localContraction (spatialSymbol C)
-              (finiteRecordSymbol D ν ℓ l τ j) X)‖≤η :=
+              (finiteRecordSymbol D ν ℓ l τ j) X)‖≤ η :=
   local_polynomial_reduction p hu e
 end
 
@@ -5304,19 +5305,19 @@ example (ν ℓ l τ : ℝ) (x : PacketPoint) (i j : Bool) :
   cases i <;> cases j <;>
     simp [physicalRecordSymbol,Matrix.mul_apply,bareSymbol]
 
-example {ν u ℓ : ℝ} (p : 0<ν) (hu : 0≤u)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν u ℓ : ℝ} (p : 0< ν) (hu : 0≤ u)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (hm : Tendsto m atTop atTop) (l τ : ℝ) :
     Integrable (localContraction (lineSymbol ν u) (physicalRecordSymbol ν ℓ l τ)) cellLaw ∧
-    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ η : ℝ,0< η → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
       let R := recordBracket (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))
       let Q := R false false
       ‖(∑ z,(6*Q z^3*R true true z+18*Q z^2*R false true z*R true false z))/
           (slabVolume n (m n):ℂ)-
         (∫ X in (0:ℝ)..1,localContraction (lineSymbol ν u)
-          (physicalRecordSymbol ν ℓ l τ) X)‖<η := by
+          (physicalRecordSymbol ν ℓ l τ) X)‖< η := by
   obtain ⟨g,h⟩ := local_record_limit p hu ε m he scale hm l τ
   refine ⟨g,fun η e => ?_⟩
   filter_upwards [h η e] with n hn
@@ -5347,7 +5348,7 @@ example (ν ℓ l τ X : ℝ) (k : SlabWave) (s : Bool) :
     faceImpactSymbol ν ℓ l τ (X,-k) s=faceImpactSymbol ν ℓ l τ (X,k) (!s) :=
   reverse_impact ν ℓ l τ (X,k) s
 
-example {ν X : ℝ} (p : 0<ν) (h : X ∈ Ioo (0:ℝ) 1) (u ℓ l τ : ℝ) :
+example {ν X : ℝ} (p : 0< ν) (h : X ∈ Ioo (0:ℝ) 1) (u ℓ l τ : ℝ) :
     localContraction (lineSymbol ν u) (physicalRecordSymbol ν ℓ l τ) X=
     (-3/32:ℂ)*∑ s : Fin 4 → Bool,
       ∫ k : FreeWaves,
@@ -5360,24 +5361,24 @@ example {ν X : ℝ} (p : 0<ν) (h : X ∈ Ioo (0:ℝ) 1) (u ℓ l τ : ℝ) :
   rw [four_leg_formula p u ℓ l τ h]
   rfl
 
-example {ν : ℝ} (p : 0<ν) (u ℓ l τ X : ℝ) :
+example {ν : ℝ} (p : 0< ν) (u ℓ l τ X : ℝ) :
     fourPhaseIntegral ν u ℓ l τ X=
     (-3/32:ℂ)*∑ s,∫ k,(Real.cos (u*wavePhase ν X k s):ℂ)*
       fourAmplitude ν ℓ l τ X k s ∂freeLaw :=
   phase_eq_cos p u ℓ l τ X
 
-example {ν u ℓ : ℝ} (p : 0<ν) (hu : 0≤u)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν u ℓ : ℝ} (p : 0< ν) (hu : 0≤ u)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (hm : Tendsto m atTop atTop) (l τ : ℝ) :
     Integrable (fourCosIntegral ν u ℓ l τ) cellLaw ∧
-    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ η : ℝ,0< η → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
       let R := recordBracket (periodicTwoTime ν u) (nativeFace U (l*ε n^2/τ))
       let Q := R false false
       ‖(∑ z,(6*Q z^3*R true true z+18*Q z^2*R false true z*R true false z))/
           (slabVolume n (m n):ℂ)-
-        (∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X)‖<η := by
+        (∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X)‖< η := by
   obtain ⟨g,h⟩ := four_record_limit p hu ε m he scale hm l τ
   refine ⟨g,fun η e => ?_⟩
   filter_upwards [h η e] with n hn
@@ -5396,23 +5397,23 @@ open scoped Topology Real
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 800000
 
-example {ν : ℝ} (p : 0<ν) :
-    ∃ C : ℝ,0<C ∧ ∀ ℓ : ℝ,0≤ℓ → ∀ l τ u : ℝ,0≤u →
+example {ν : ℝ} (p : 0< ν) :
+    ∃ C : ℝ,0< C ∧ ∀ ℓ : ℝ,0≤ℓ → ∀ l τ u : ℝ,0≤ u →
       ‖∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X‖≤
         C*((1+u)^(-(7/6):ℝ)+(1+u)^(-(7/3):ℝ)) :=
   averaged_four_decay p
 
-example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l τ : ℝ) :
+example {ν ℓ : ℝ} (p : 0< ν) (h : 0≤ℓ) (l τ : ℝ) :
     IntegrableOn (fun u => ∫ X in (0:ℝ)..1,fourCosIntegral ν u ℓ l τ X) (Set.Ioi 0) :=
   averaged_time_integrable p h l τ
 
-example {η : ℝ} (h : 0<η) (a : ℝ) :
+example {η : ℝ} (h : 0< η) (a : ℝ) :
     (∫ u in Set.Ioi (0:ℝ),(Real.exp (-η*u):ℂ)*(Real.cos (u*a):ℂ))=
       ((η/(η^2+a^2):ℝ):ℂ) := damped_cosine_integral h a
 
 example : twoPairs.card=6 := by decide
 
-example {ν : ℝ} (p : 0<ν) (k : FreeWaves) (s : FourSigns) (h : wavePhase ν 0 k s=0) :
+example {ν : ℝ} (p : 0< ν) (k : FreeWaves) (s : FourSigns) (h : wavePhase ν 0 k s=0) :
     s ∈ twoPairs := by
   by_contra e
   exact unbalanced_phase_ne p e k h
@@ -5422,11 +5423,11 @@ example (ν ℓ l τ η : ℝ) :
       6*broadenedTerm ν ℓ l τ η ![true,true,false,false] :=
   six_resonances ν ℓ l τ η
 
-example {ν η : ℝ} (p : 0<ν) (h : 0<η) (ℓ l τ : ℝ) :
+example {ν η : ℝ} (p : 0< ν) (h : 0< η) (ℓ l τ : ℝ) :
     Integrable (regularizedCollision ν ℓ l τ η) cellLaw :=
   (collision_width_formula p h ℓ l τ).1
 
-example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l τ : ℝ) :
+example {ν ℓ : ℝ} (p : 0< ν) (h : 0≤ℓ) (l τ : ℝ) :
     Tendsto (fun η : ℝ => (-9*(π:ℂ)/16)*
       (∫ X in (0:ℝ)..1,∫ k : FreeWaves,
         let v := ![k.1,k.2.1,k.2.2,k.1+k.2.1-k.2.2]
@@ -5446,19 +5447,19 @@ set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 800000
 
 -- R6 before (54). Keep the time exponent, momentum constraint and Haar normalization visible.
-example {ν : ℝ} (p : 0<ν) :
-    ∃ C : ℝ,0<C ∧ ∀ a : SlabWave,∀ u : ℝ,0≤u →
+example {ν : ℝ} (p : 0< ν) :
+    ∃ C : ℝ,0< C ∧ ∀ a : SlabWave,∀ u : ℝ,0≤ u →
       ‖∫ z : SlabWave × SlabWave,(Real.cos (u*collisionPhase ν (a,z)):ℂ)
-        ∂waveLaw.prod waveLaw‖≤C*(1+u)^(-(7/6:ℝ)) :=
+        ∂waveLaw.prod waveLaw‖≤ C*(1+u)^(-(7/6:ℝ)) :=
   fixed_cosine_decay p
 
-example {ν : ℝ} (p : 0<ν) :
-    ∃ K : ℝ,0≤K ∧ ∀ η : ℝ,0<η → ∀ i : Fin 4,
+example {ν : ℝ} (p : 0< ν) :
+    ∃ K : ℝ,0≤ K ∧ ∀ η : ℝ,0< η → ∀ i : Fin 4,
       Measure.map (fun k : FreeWaves => ![k.1,k.2.1,k.2.2,k.1+k.2.1-k.2.2] i)
         ((waveLaw.prod (waveLaw.prod waveLaw)).withDensity (fun k =>
           let ω := fun w => bareFrequency ν (0,w)
           let Φ := ω k.1+ω k.2.1-ω k.2.2-ω (k.1+k.2.1-k.2.2)
-          ENNReal.ofReal (η/(π*(η^2+Φ^2)))))≤ENNReal.ofReal K • waveLaw := by
+          ENNReal.ofReal (η/(π*(η^2+Φ^2)))))≤ ENNReal.ofReal K • waveLaw := by
   have t := resonance_marginals p
   simp only [resonanceMeasure,freeLaw,poissonWidth,phase_four,collisionWaves] at t
   exact t
@@ -5470,27 +5471,27 @@ set_option maxHeartbeats 1000000
 
 -- R6 before (54). Weak limits use the original finite measures and all
 -- approaches to zero from the right, with the same bound for every limit.
-example {ν : ℝ} (p : 0<ν) (η : ℝ) :
+example {ν : ℝ} (p : 0< ν) (η : ℝ) :
     (finiteResonance ν p η : Measure FreeWaves)=
       freeLaw.withDensity (fun k =>
         ENNReal.ofReal (η/(π*(η^2+(collisionPhase ν k)^2)))) := rfl
 
-example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0) :
-    ∃ (F : Filter ℝ) (_ : F.NeBot),F≤L ∧
+example {ν : ℝ} (p : 0< ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0) :
+    ∃ (F : Filter ℝ) (_ : F.NeBot),F≤ L ∧
       ∃ ρ : FiniteMeasure FreeWaves,Tendsto (finiteResonance ν p) F (𝓝 ρ) :=
   resonance_weak_compact p l
 
-example {ν : ℝ} (p : 0<ν) :
-    ∃ K : ℝ,0≤K ∧ ∀ (L : Filter ℝ) [L.NeBot],L≤𝓝[>] 0 →
+example {ν : ℝ} (p : 0< ν) :
+    ∃ K : ℝ,0≤ K ∧ ∀ (L : Filter ℝ) [L.NeBot],L≤𝓝[>] 0 →
       ∀ ρ : FiniteMeasure FreeWaves,Tendsto (finiteResonance ν p) L (𝓝 ρ) →
         ∀ i : Fin 4,(ρ : Measure FreeWaves).map (fun k => collisionWaves k i)≤
           ENNReal.ofReal K • waveLaw :=
   weak_resonance_marginals p
 
-example {ν : ℝ} (p : 0<ν) :
+example {ν : ℝ} (p : 0< ν) :
     (dispersionHessian ν 0).det=(ν⁻¹)^3 := dispersion_det_origin p
 
-example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+example {ν : ℝ} (p : 0< ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
     {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
     ∀ᵐ k ∂(ρ : Measure FreeWaves),∀ i : Fin 4,
       (Matrix.of fun a b : Fin 3 => fderiv ℝ (fderiv ℝ
@@ -5498,14 +5499,14 @@ example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
           (waveDirection a) (waveDirection b)).det≠0 :=
   weak_regular_legs p l t
 
-example {ν : ℝ} (p : 0<ν) (k : FreeWaves) (i j : Fin 3) :
+example {ν : ℝ} (p : 0< ν) (k : FreeWaves) (i j : Fin 3) :
     fderiv ℝ (fderiv ℝ (fun z : WaveOffsets => collisionPhase ν
       (k.1+torusAngles z.1,k.2.1+torusAngles z.2.1,k.2.2+torusAngles z.2.2))) 0
       (waveDirection i,0,0) (0,waveDirection j,0)=
       -dispersionHessian ν (k.1+k.2.1-k.2.2) i j :=
   congrFun (congrFun (collision_mixed_block p k) i) j
 
-example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+example {ν : ℝ} (p : 0< ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
     {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
     ∀ᵐ k ∂(ρ : Measure FreeWaves),(collisionHessian ν k).IsSymm ∧
       3≤(collisionHessian ν k).rank :=
@@ -5516,7 +5517,7 @@ example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 1000000
 
-example {ν : ℝ} (p : 0<ν) (k : FreeWaves)
+example {ν : ℝ} (p : 0< ν) (k : FreeWaves)
     (r : (dispersionHessian ν (k.1+k.2.1-k.2.2)).det≠0) :
     ∃ (E : ((Fin 6 → ℝ) × (Fin 3 → ℝ)) ≃L[ℝ] WaveOffsets) (d : Fin 3 → ℝ),
       (∀ i,d i≠0) ∧ ∀ y i,fderiv ℝ (fderiv ℝ (collisionChart ν k)) 0
@@ -5524,7 +5525,7 @@ example {ν : ℝ} (p : 0<ν) (k : FreeWaves)
   obtain ⟨E⟩ := collision_frame p k r
   exact ⟨E.coord,E.weight,E.nonzero,E.diagonal⟩
 
-example {ν : ℝ} (p : 0<ν) (k : FreeWaves)
+example {ν : ℝ} (p : 0< ν) (k : FreeWaves)
     (r : (dispersionHessian ν (k.1+k.2.1-k.2.2)).det≠0)
     (crit : fderiv ℝ (collisionChart ν k) 0=0) :
     let Φ := fun u : WaveOffsets => collisionPhase ν
@@ -5541,7 +5542,7 @@ example {ν : ℝ} (p : 0<ν) (k : FreeWaves)
   exact ⟨C.toOffset,C.fromOffset,C.signs,C.residual,C.sign_sq,C.to_zero,C.from_zero,
     C.to_smooth,C.from_smooth,C.residual_smooth,C.left,C.right,C.phase,C.critical⟩
 
-example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+example {ν : ℝ} (p : 0< ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
     {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
     ∀ᵐ k ∂(ρ : Measure FreeWaves),fderiv ℝ (collisionChart ν k) 0=0 →
       Nonempty (CollisionMorseChart ν k) := by
@@ -5549,7 +5550,7 @@ example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
   exact collision_morse_splitting p k (hk 3)
 
 -- R6 before (54). Positive width, arbitrary residual and all sign patterns.
-example {η r : ℝ} (h : 0<η) (hr : 0<r) (s : Fin 3 → ℝ) (hs : ∀ i,s i^2=1) (b : ℝ) :
+example {η r : ℝ} (h : 0< η) (hr : 0< r) (s : Fin 3 → ℝ) (hs : ∀ i,s i^2=1) (b : ℝ) :
     (∫⁻ y in Metric.ball (0:Fin 3 → ℝ) r,
       ENNReal.ofReal (η/(π*(η^2+((∑ i,s i*(y i)^2)+b)^2))))≤
       (ENNReal.ofReal (π- -π)*2)*ENNReal.ofReal r :=
@@ -5560,15 +5561,15 @@ open scoped ENNReal in
 example {ν : ℝ} {k : FreeWaves} (C : CollisionMorseChart ν k) :
     ∃ U : Set WaveOffsets,IsOpen U ∧ 0 ∈ U ∧
       (∀ u ∈ U,fderiv ℝ (collisionChart ν k) u=0 → (C.fromOffset u).2=0) ∧
-      ∃ K : ℝ≥0∞,K≠∞ ∧ ∀ r : ℝ,0<r → ∃ A : Set WaveOffsets,MeasurableSet A ∧
-        (∀ u ∈ U,‖(C.fromOffset u).2‖<r → u ∈ A) ∧
-        ∀ η : ℝ,0<η →
+      ∃ K : ℝ≥0∞,K≠∞ ∧ ∀ r : ℝ,0< r → ∃ A : Set WaveOffsets,MeasurableSet A ∧
+        (∀ u ∈ U,‖(C.fromOffset u).2‖< r → u ∈ A) ∧
+        ∀ η : ℝ,0< η →
           (∫⁻ u in A,ENNReal.ofReal (η/(π*(η^2+collisionChart ν k u^2))))≤
             K*ENNReal.ofReal r :=
   collision_offset_tube C
 
 -- Test the original three independent waves, with the fourth fixed by momentum.
-example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
+example {ν : ℝ} (p : 0< ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
     {ρ : FiniteMeasure FreeWaves} (t : Tendsto (finiteResonance ν p) L (𝓝 ρ)) :
     (ρ : Measure FreeWaves) {k | fderiv ℝ (fun u : WaveOffsets =>
       collisionPhase ν (k.1+torusAngles u.1,k.2.1+torusAngles u.2.1,
@@ -5579,7 +5580,7 @@ example {ν : ℝ} (p : 0<ν) {L : Filter ℝ} [L.NeBot] (l : L≤𝓝[>] 0)
 -- the nine Haar factors, the selected partial derivative and the zero slice.
 section
 open scoped ENNReal
-example {ν : ℝ} (p : 0<ν) (k : FreeWaves) (C : RegularCollisionChart ν k)
+example {ν : ℝ} (p : 0< ν) (k : FreeWaves) (C : RegularCollisionChart ν k)
     (K : Set FreeWaves) (b : IsCompact K) (s : K ⊆ graphWave k C.E '' C.e.source)
     (f : FreeWaves → ℝ) (c : Continuous f) (u : Function.support f ⊆ K)
     (v : ∀ w,f w ∈ Set.Icc (0:ℝ) 1) :
@@ -5592,20 +5593,20 @@ example {ν : ℝ} (p : 0<ν) (k : FreeWaves) (C : RegularCollisionChart ν k)
   (regular_resonance_coarea p).2 k C K b s f c u v
 end
 
-example {ν : ℝ} (p : 0<ν) :
+example {ν : ℝ} (p : 0< ν) :
     (∃! ρ : FiniteMeasure FreeWaves,IsRegularCoarea ν ρ) ∧
     Tendsto (finiteResonance ν p) (𝓝[>] 0) (𝓝 (regularResonance ν p)) :=
   ⟨⟨_,regular_resonance_coarea p,fun _ a =>
     regular_coarea_unique p a (regular_resonance_coarea p)⟩,tendsto_regular_resonance p⟩
 
 -- Both original impact slots are integrable as a product on the regular surface.
-example {ν : ℝ} (p : 0<ν) (ℓ l q X : ℝ) :
+example {ν : ℝ} (p : 0< ν) (ℓ l q X : ℝ) :
     Integrable (collisionAmplitude ν ℓ l q X) (regularResonance ν p : Measure FreeWaves) :=
   regular_amplitude_integrable p ℓ l q X
 
 -- Expand the position average, the momentum constraint, the two signed
 -- sums and the coefficient. The second sum has no complex conjugation.
-example {ν ℓ : ℝ} (p : 0<ν) (h : 0≤ℓ) (l q : ℝ) :
+example {ν ℓ : ℝ} (p : 0< ν) (h : 0≤ℓ) (l q : ℝ) :
     let w := fun k : FreeWaves => ![k.1,k.2.1,k.2.2,k.1+k.2.1-k.2.2]
     let D := fun X k s => ∑ i : Fin 4,(waveSign (collisionSigns i):ℂ)*
       bareFrequency ν (0,w k i)*faceImpactSymbol ν ℓ l q (X,w k i) s
@@ -5628,8 +5629,8 @@ example {ε : ℕ → ℝ} (t : Tendsto ε atTop (𝓝 0)) (C U : ℝ) :
         U/n*Real.log (2+n)))) atTop (𝓝 (C*U^(-(1/6):ℝ))) :=
   clock_window_error_limit t C U
 
-example {ν α δ b ℓ : ℝ} (p : 0<ν) (hα : 0<α) (hb : δ≤b) (hl : 0<ℓ)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν α δ b ℓ : ℝ} (p : 0< ν) (hα : 0< α) (hb : δ≤ b) (hl : 0<ℓ)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (hm : Tendsto m atTop atTop) (U : ℝ) :
     Tendsto (fun n =>
@@ -5642,41 +5643,41 @@ example {ν α δ b ℓ : ℝ} (p : 0<ν) (hα : 0<α) (hb : δ≤b) (hl : 0<ℓ
   board_clock_window_limit p hα hb hl ε m he scale hm U
 
 example {ν α δ b A ℓ : ℝ}
-    (p : 0<ν) (hα : 0<α) (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (p : 0< ν) (hα : 0< α) (hd : 0< δ) (hb : δ≤ b) (ha : 0≤ A) (hl : 0<ℓ)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) :
-    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n) :
+    ∀ η : ℝ,0< η → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
       let c := hartreeProfile n (m n) p oneSpring (he n) hs
       ‖((ε n:ℂ)^2)*middleReading (α*ε n^2) (δ*n) (b*n) (referenceSimplex W c)-
         (ℓ:ℂ)*(∫ y in (α*δ*ℓ)..(α*b*ℓ),((y*Real.exp (-y):ℝ):ℂ)*
           (∫ l,-(∫ X in (0:ℝ)..1,regularCollisionForm ν p
             (fun w => faceImpactSymbol ν ℓ l (y/α) (X,w) true)
-            (fun w => faceImpactSymbol ν ℓ l (y/α) (X,w) false)) ∂recordFrequency 1))‖<η :=
+            (fun w => faceImpactSymbol ν ℓ l (y/α) (X,w) false)) ∂recordFrequency 1))‖< η :=
   reference_clock_average p hα hd hb ha hl ε m he scale aspect
 
 end
 
 -- R6 (45) and §5, including the closed overlap at coincident endpoints.
-example {t d e : ℝ} (ht : 0<t) (hd : 0≤d) (he : 0≤e) :
+example {t d e : ℝ} (ht : 0< t) (hd : 0≤ d) (he : 0≤ e) :
     (∫ l,portPhase (l/t) d*portPhase (l/t) e ∂recordFrequency 1)=
-      (t:ℂ)⁻¹*(∫ r in Set.Icc 0 t,(if d≤t-r then (1:ℂ) else 0)*(if e≤r then 1 else 0)) :=
+      (t:ℂ)⁻¹*(∫ r in Set.Icc 0 t,(if d≤ t-r then (1:ℂ) else 0)*(if e≤ r then 1 else 0)) :=
   impact_overlap ht hd he
 
 -- The R1 trace starts at zero and reads the bath sign with probability
 -- 1-R. Only the normal mode is reflected in the returning term.
-example {ν ℓ x : ℝ} (p : 0<ν) (h : x ∈ Set.Ioo (0:ℝ) ℓ) (w : SlabWave) :
+example {ν ℓ x : ℝ} (p : 0< ν) (h : x ∈ Set.Ioo (0:ℝ) ℓ) (w : SlabWave) :
     zeroCollisionStep ν ℓ x 0 w=0 :=
   zero_collision_initial p h w
 
-example {ν ℓ k : ℝ} (p : 0<ν) (hl : 0<ℓ) (hk : Real.sin k≠0)
+example {ν ℓ k : ℝ} (p : 0< ν) (hl : 0<ℓ) (hk : Real.sin k≠0)
     (x r : ℝ) (y z : WaveCircle) :
     let d := limitingNormalMass ν y z
     let w := firstWall false k
     let D := ℓ*impactTime d (x/ℓ) false k 0
     zeroCollisionStep ν ℓ x r ((k:WaveCircle),y,z)=
-      if D≤r then (if w then (-1:ℂ) else 1)*((1-wallReflectivity d k)/2:ℝ)+
+      if D≤ r then (if w then (-1:ℂ) else 1)*((1-wallReflectivity d k)/2:ℝ)+
         (wallReflectivity d k:ℂ)*zeroCollisionStep ν ℓ (if w then ℓ else 0) (r-D)
           (-(k:WaveCircle),y,z)
       else 0 :=
@@ -5684,19 +5685,19 @@ example {ν ℓ k : ℝ} (p : 0<ν) (hl : 0<ℓ) (hk : Real.sin k≠0)
 
 example {ℓ : ℝ} (hl : 0<ℓ) (ν X r : ℝ) (w : SlabWave) :
     zeroCollisionStep ν ℓ (ℓ*X) r (-w.1,w.2)=
-      faceRead ν ℓ X w true (fun d => if d≤r then 1 else 0) ∧
+      faceRead ν ℓ X w true (fun d => if d≤ r then 1 else 0) ∧
     zeroCollisionStep ν ℓ (ℓ*X) r w=
-      faceRead ν ℓ X w false (fun d => if d≤r then 1 else 0) :=
+      faceRead ν ℓ X w false (fun d => if d≤ r then 1 else 0) :=
   step_slots hl ν X r w
 
-example {ν ℓ t : ℝ} (p : 0<ν) (hl : 0<ℓ) (ht : 0<t) :
+example {ν ℓ t : ℝ} (p : 0< ν) (hl : 0<ℓ) (ht : 0< t) :
     let Q := fun r x => regularCollisionForm ν p
       (fun w => zeroCollisionStep ν ℓ x (t-r) (-w.1,w.2)) (zeroCollisionStep ν ℓ x r)
     (∀ r,IntervalIntegrable (Q r) volume 0 ℓ) ∧
       IntervalIntegrable (fun r => ∫ x in (0:ℝ)..ℓ,Q r x) volume 0 t :=
   step_integrals p hl ht
 
-example {ν α a b : ℝ} (p : 0<ν) (hα : 0<α) (ha : 0<a) (hab : a≤b) (ℓ : ℝ) :
+example {ν α a b : ℝ} (p : 0< ν) (hα : 0< α) (ha : 0< a) (hab : a≤ b) (ℓ : ℝ) :
     IntervalIntegrable (fun y => ((y*Real.exp (-y):ℝ):ℂ)*singleCollisionReading ν p ℓ (y/α))
       volume a b :=
   single_collision_window_integrable p hα ha hab ℓ
@@ -5707,18 +5708,18 @@ section
 local notation "oneSpring" => (by norm_num : (0:ℝ)≤1)
 
 example {ν α δ b A ℓ : ℝ}
-    (p : 0<ν) (hα : 0<α) (hd : 0<δ) (hb : δ≤b) (ha : 0≤A) (hl : 0<ℓ)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+    (p : 0< ν) (hα : 0< α) (hd : 0< δ) (hb : δ≤ b) (ha : 0≤ A) (hl : 0<ℓ)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) :
-    ∀ η : ℝ,0<η → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n) :
+    ∀ η : ℝ,0< η → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p oneSpring (he n) hs
       let c := hartreeProfile n (m n) p oneSpring (he n) hs
       let L := fun t : ℝ => -((t:ℂ)⁻¹)*(∫ r in (0:ℝ)..t,∫ x in (0:ℝ)..ℓ,
         regularCollisionForm ν p (fun w => zeroCollisionStep ν ℓ x (t-r) (-w.1,w.2))
           (zeroCollisionStep ν ℓ x r))
       ‖((ε n:ℂ)^2)*middleReading (α*ε n^2) (δ*n) (b*n) (referenceSimplex W c)-
-        (∫ y in (α*δ*ℓ)..(α*b*ℓ),((y*Real.exp (-y):ℝ):ℂ)*L (y/α))‖<η :=
+        (∫ y in (α*δ*ℓ)..(α*b*ℓ),((y*Real.exp (-y):ℝ):ℂ)*L (y/α))‖< η :=
   reference_single_collision p hα hd hb ha hl ε m he scale aspect
 
 end
@@ -5732,7 +5733,7 @@ set_option maxHeartbeats 1000000
 -- R13 (111) with the original time scale, and (113) on both branches.
 example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
     (H : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
-    (hn : 0<n) {B : ℝ} (hb : 0≤B) (η : ℝ) (i j : SlabCoord (Site n M)) :
+    (hn : 0< n) {B : ℝ} (hb : 0≤ B) (η : ℝ) (i j : SlabCoord (Site n M)) :
     bulkHessian U H B (η/n) i j=
       ∫ a in Set.Ioc (0:ℝ) B,portPhase η a*transportedHessian U H (n*a) i j :=
   bulk_entry_rescale U H hn hb η i j
@@ -5745,11 +5746,11 @@ example (ν B η : ℝ) (F : PacketPoint → ℂ) (X k : ℝ) (y z : WaveCircle)
         ((wallReflectivity d k ^ j : ℝ):ℂ)*branchAmplitude F (rayEndpoint d X a s k j y z) s) :=
   reflected_bulk_branch ν B η F X k y z s
 
-example {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+example {ν ℓ : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (hm : Tendsto m atTop atTop)
-    (H : ScalarPolynomialData) {B : ℝ} (hb : 0≤B) (η : ℝ)
+    (H : ScalarPolynomialData) {B : ℝ} (hb : 0≤ B) (η : ℝ)
     {ι : Type*} [Fintype ι] (P : ι → SlabMode) :
     let f := reflectedBulkSymbol ν B η (oddSymbol (scalarPolynomial H.terms))
     let D := fun x i j => branchMatrix f x i j-slabSymbol P x i j
@@ -5760,8 +5761,8 @@ example {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
         atTop (𝓝 (∫ q,∑ i,∑ j,‖D (framePoint q) i j‖^2 ∂frameLaw)) :=
   reflected_translation_hs hν he hs scale hm H hb η P
 
-variable {ν ℓ X T : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+variable {ν ℓ X T : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (p : ∀ n,Face (m n)) {y z : WaveCircle}
     (hy : Tendsto (fun n => gridAngle (p n).1) atTop (𝓝 y))
@@ -5773,7 +5774,7 @@ local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
 local notation "U" => (fun n => hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
 local notation "D" => limitingNormalMass ν y z
 variable {t : ℕ → ℝ} (ht : Tendsto (fun n => t n/n) atTop (𝓝 T))
-    (hf : ∀ᶠ n in atTop,0≤t n) (j : ℕ)
+    (hf : ∀ᶠ n in atTop,0≤ t n) (j : ℕ)
     (gap : rayGap (limitingNormalMass ν y z) X T s k j ∈ Set.Ioo (0:ℝ) 1)
 local notation "R" => (wallReflectivity D k)^j
 include scale hy hz ht hf gap hx hg hk
@@ -5797,7 +5798,7 @@ set_option maxHeartbeats 1200000
 local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
 
 -- Check (111) on the original harmonic transition, including the Wick factor.
-example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
     (u : Fin (n+1) → ℂ) (f : C(PacketPoint,ℂ)) (B η : ℝ) (x : Phase n M) :
     let W := hartreeEnergyRoot n M hν unitSpring he hs
     (n:ℂ)⁻¹*(∫ t in Ioc (0:ℝ) (B*n),
@@ -5807,11 +5808,11 @@ example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*
   (packet_bulk_input hν unitSpring he hs u f B η x).2
 
 -- Fixed comparison in (113), with both matrix indices, actual volume and time.
-example {ν ℓ B : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+example {ν ℓ B : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (hm : Tendsto m atTop atTop) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (hb : 0≤B) (η : ℝ)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (hb : 0≤ B) (η : ℝ)
     {ι : Type*} [Fintype ι] (P : ι → SlabMode) :
     Tendsto (fun n : ℕ =>
       let W := hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n)
@@ -5823,11 +5824,11 @@ example {ν ℓ B : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   (smooth_bulk_hs hν he hs scale hm g hg f hf hb η P).2
 
 -- The two limits in (51) are ordered, with the original input held fixed.
-example {ν ℓ B : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+example {ν ℓ B : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (hm : Tendsto m atTop atTop) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (hb : 0≤B) (η : ℝ) :
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (hb : 0≤ B) (η : ℝ) :
     Tendsto (fun j => limsup (fun n =>
       hsDistance (bulkHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) (hs n))
         (packetHessian (wrappedWindow g n) f) B (η/n))
@@ -5836,19 +5837,19 @@ example {ν ℓ B : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
 
 -- No all-board Hartree smallness assumption, and no frequency or
 -- order dependence in the operator bound.
-example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0≤L) (hb : 0≤B)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ L B : ℝ} (hν : 0< ν) (hl : 0≤ L) (hb : 0≤ B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ L*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
-    ∃ K : ℝ,(∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ K : ℝ,(∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,∀ η : ℝ,
       ‖energyOp (bulkHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) hs)
-        (packetHessian (wrappedWindow g n) f) B (η/n))‖≤K) ∧
+        (packetHessian (wrappedWindow g n) f) B (η/n))‖≤ K) ∧
       ∀ η : ℝ,(∀ j,∀ᶠ n in atTop,
-        ‖energyOp (slabQuantize (n:=n) (M:=m n) (bulkFejer ν B η f j))‖≤K) ∧
-        ∀ δ : ℝ,0<δ → ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+        ‖energyOp (slabQuantize (n:=n) (M:=m n) (bulkFejer ν B η f j))‖≤ K) ∧
+        ∀ δ : ℝ,0< δ → ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
           hsDistance (bulkHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) hs)
-            (packetHessian (wrappedWindow g n) f) B (η/n)) (slabQuantize (bulkFejer ν B η f j))<δ := by
+            (packetHessian (wrappedWindow g n) f) B (η/n)) (slabQuantize (bulkFejer ν B η f j))< δ := by
   obtain ⟨K,_,a,b⟩ := smooth_bulk_tail hν hl hb ε m he scale aspect g hg f hf
   exact ⟨K,a,fun η => ⟨(b η).2.1,(b η).2.2.2⟩⟩
 
@@ -5863,8 +5864,8 @@ local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
 
 -- R13 after (113). Check the signed bilinear trace, volume and branch
 -- against the original packet test at the physical frequency η/n.
-example {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n) (hs : ∀ n,3*ε n<ν^4)
+example {ν ℓ : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n) (hs : ∀ n,3*ε n< ν^4)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (hl : 0<ℓ) (hm : Tendsto m atTop atTop)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
@@ -5880,21 +5881,21 @@ example {ν ℓ : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact source_trace_limit hν he hs scale hl hm g hg c η
 
 -- Keep the Fourier weight explicit until it is constructed from ψ.
-example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ L B : ℝ} (hν : 0< ν) (hl : 0<ℓ) (hL : 0≤ L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ L*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
     {β ψ : ℝ → ℂ} (ib : Integrable β) (ip : IntegrableOn ψ (Ioc 0 (ℓ*B)))
-    (fourierWeight : ∀ a : ℝ,0≤a → (∫ η,β η*portPhase η a)=
-      ∫ r in Ioc 0 (ℓ*B),ψ r*(if ℓ*a≤r then 1 else 0))
-    (δ : ℝ) (hd : 0<δ) :
-    ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    (fourierWeight : ∀ a : ℝ,0≤ a → (∫ η,β η*portPhase η a)=
+      ∫ r in Ioc 0 (ℓ*B),ψ r*(if ℓ*a≤ r then 1 else 0))
+    (δ : ℝ) (hd : 0< δ) :
+    ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       dist (∫ η,β η*reversedQuadraticTrace
         (faceHessian (hartreeEnergyRoot n (m n) hν unitSpring (he n) hs) (η/n))
         (packetHessian (wrappedWindow g n) f))
         (∫ r in Ioc 0 (ℓ*B),ψ r*(∫ q,f (framePoint q)*
-          zeroCollisionStep ν ℓ (ℓ*(framePoint q).1) r (framePoint q).2 ∂frameLaw))<δ :=
+          zeroCollisionStep ν ℓ (ℓ*(framePoint q).1) r (framePoint q).2 ∂frameLaw))< δ :=
   source_cumulative_tail hν hl hL ε m he scale aspect g hg c ib ip fourierWeight δ hd
 
 end
@@ -5909,27 +5910,27 @@ local notation "unitSpring" => (by norm_num : (0:ℝ)≤1)
 -- The density uses angular frequency and works beyond the cutoff as well.
 example {ℓ B : ℝ} (hl : 0<ℓ) {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ)
     (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
-    ∃ β : 𝓢(ℝ,ℂ),∀ a : ℝ,0≤a →
+    ∃ β : 𝓢(ℝ,ℂ),∀ a : ℝ,0≤ a →
       (∫ η,β η*Complex.exp (((η*a:ℝ):ℂ)*Complex.I))=∫ r in (ℓ*a)..(ℓ*B),ψ r := by
   obtain ⟨β,w⟩ := source_weight_exists hl cp sp
   exact ⟨β,fun a ha => (w a ha).1⟩
 
 -- R13 after (113), with the Gibbs law, physical volume and dX dk shown.
-example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ L B : ℝ} (hν : 0< ν) (hl : 0<ℓ) (hL : 0≤ L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ L*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B))
-    (δ : ℝ) (hd : 0<δ) :
-    ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    (δ : ℝ) (hd : 0< δ) :
+    ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let V := hartreeEnergyRoot n (m n) hν unitSpring (he n) hs
       let Q := packetTest V (wrappedWindow g n) f
       dist (∫ t in Ioi 0,(∫ r in (ℓ*(t/n))..(ℓ*B),ψ r)*
         (((1:ℝ)/(((n:ℝ)+1)*(m n:ℝ)^2)) •
           (∫ x,harmonicTransition V t Q x*(sigma x.2:ℂ) ∂gibbs n (m n) ν 1 (ε n))))
         (∫ r in Ioc 0 (ℓ*B),ψ r*(∫ X in Ico (0:ℝ) 1,∫ k,f (X,k)*
-          zeroCollisionStep ν ℓ (ℓ*X) r k ∂waveLaw))<δ := by
+          zeroCollisionStep ν ℓ (ℓ*X) r k ∂waveLaw))< δ := by
   have v := (harmonic_source_tail hν hl hL ε m he scale aspect g hg c cp sp).2 δ hd
   filter_upwards [v] with n h
   obtain ⟨hs,_,e⟩ := h
@@ -5938,14 +5939,14 @@ example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
 
 -- R13 (112) on the left, with the actual path and the cumulative
 -- source in R12 (106) at the microscopic endpoint n r / ℓ.
-example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ L B : ℝ} (hν : 0< ν) (hl : 0<ℓ) (hL : 0≤ L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ L*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B))
-    (δ : ℝ) (hd : 0<δ) :
-    ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    (δ : ℝ) (hd : 0< δ) :
+    ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let V := hartreeEnergyRoot n (m n) hν unitSpring (he n) hs
       let Q := packetTest V (wrappedWindow g n) f
       let vol := (slabVolume n (m n):ℂ)
@@ -5955,7 +5956,7 @@ example {ν ℓ L B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L)
         Q (momentumReverse x) ∂gibbs n (m n) ν 1 (ε n))/vol
       dist (∫ t in Ioi 0,sourceTimeTest ℓ B ψ (t/n)*
         (A t-harmonicSourcePair ν (ε n) V Q t))
-        (∫ r in Ioc 0 (ℓ*B),ψ r*(D r-zeroCollisionPair ν ℓ r f))<δ := by
+        (∫ r in Ioc 0 (ℓ*B),ψ r*(D r-zeroCollisionPair ν ℓ r f))< δ := by
   have v := weak_source_left_tail hν hl hL ε m he scale aspect g hg c cp sp δ hd
   simp only [responseAtTest,sourceRead,oscillatorySource,portPhase,zero_mul,
     Complex.ofReal_zero,Complex.exp_zero,mul_one] at v
@@ -5968,8 +5969,8 @@ open Filter SlabHeat3D.PacketTopology
 open scoped Real Topology Interval
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 1000000
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
-  (hs : 3*ε<ν^4) (hn : 0<n)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε)
+  (hs : 3*ε< ν^4) (hn : 0< n)
 local notation "V" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "H" => harmonicTransition V
@@ -5986,7 +5987,7 @@ example {d : ℕ} (a : Fin d → SlabCoord (Site n M)) (x : Ph) :
     (congrArg (fun z => z+_) (wick_leg_action hν he hs a x))
 
 -- Expand the two source reads and the final Gibbs bracket in both cases.
-example {t : ℝ} (ht : 0≤t) :
+example {t : ℝ} (ht : 0≤ t) :
     let Q := (fun x : Ph => (sigma x.2:ℂ))
     let R := fun (f : Ph → ℂ) (r : ℝ) =>
       ∫ x,(trueSource ν 1 ε r x:ℂ)*f (momentumReverse x) ∂gibbs n M ν 1 ε
@@ -5999,7 +6000,7 @@ example {t : ℝ} (ht : 0≤t) :
       (slabVolume n M:ℂ) := by
   exact physical_source_duhamel hν he hs hn (Q:=(fun x : Ph => (sigma x.2:ℂ))) (.inl rfl) ht
 
-example (w : Fin (n+1) → ℂ) (g : PacketPoint → ℂ) {t : ℝ} (ht : 0≤t) :
+example (w : Fin (n+1) → ℂ) (g : PacketPoint → ℂ) {t : ℝ} (ht : 0≤ t) :
     let Q := packetTest V w g
     let R := fun (f : Ph → ℂ) (r : ℝ) =>
       ∫ x,(trueSource ν 1 ε r x:ℂ)*f (momentumReverse x) ∂gibbs n M ν 1 ε
@@ -6018,8 +6019,8 @@ open Filter SlabHeat3D.PacketTopology
 open scoped Real Topology Interval ContDiff SchwartzMap
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 1500000
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
-  (hs : 3*ε<ν^4) (hn : 0<n)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε)
+  (hs : 3*ε< ν^4) (hn : 0< n)
 local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "H" => harmonicTransition W
@@ -6027,10 +6028,10 @@ local notation "B" => hartreePerturbation C
 local notation "Ph" => Phase n M
 
 -- R13 (110)–(112). Expand F, D_F and S_eta on their original time domains.
-example {ℓ L : ℝ} (hl : 0<ℓ) (hL : 0≤L) {ψ : ℝ → ℂ}
+example {ℓ L : ℝ} (hl : 0<ℓ) (hL : 0≤ L) {ψ : ℝ → ℂ}
     (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*L))
     (u : Fin (n+1) → ℂ) (g : PacketPoint → ℂ) :
-    ∃ b : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,b η*portPhase η a)=sourceTimeTest ℓ L ψ a) ∧
+    ∃ b : 𝓢(ℝ,ℂ),(∀ a,0≤ a → (∫ η,b η*portPhase η a)=sourceTimeTest ℓ L ψ a) ∧
     let Q := packetTest W u g
     let F := fun (η : ℝ) (x : Ph) => (n:ℂ)⁻¹*∫ s in Ioc 0 (L*n),portPhase (η/n) s*H s Q x
     let D := fun (η : ℝ) (x : Ph) =>
@@ -6052,8 +6053,8 @@ example {ℓ L : ℝ} (hl : 0<ℓ) (hL : 0≤L) {ψ : ℝ → ℂ}
   rw [e]
   exact packet_source_frequency hν he hs hn hl hL cp sp b a u g
 
-example (z : ℝ) {δ L : ℝ} (hd : 0<δ) (h : δ≤L) {b : ℝ → ℂ} (ib : Integrable b)
-    (inv : ∀ a,0≤a → (∫ η,b η*portPhase η a)=
+example (z : ℝ) {δ L : ℝ} (hd : 0< δ) (h : δ≤ L) {b : ℝ → ℂ} (ib : Integrable b)
+    (inv : ∀ a,0≤ a → (∫ η,b η*portPhase η a)=
       ∫ r in δ..L,(((z*n)^2*r*Real.exp (-(z*n)*r)*max 0 (1-a/r):ℝ):ℂ)) :
     let Q := fun x : Ph => (sigma x.2:ℂ)
     let F := fun (η : ℝ) (x : Ph) => ∫ s in Ioi 0,portPhase (η/n) s*H s Q x
@@ -6066,7 +6067,7 @@ example (z : ℝ) {δ L : ℝ} (hd : 0<δ) (h : δ≤L) {b : ℝ → ℂ} (ib : 
         ((∫ x,S η x*D η (momentumReverse x) ∂gibbs n M ν 1 ε)/(slabVolume n M:ℂ)))
     Integrable r ∧ (∫ t in Ioi 0,faceRecordClock n z δ L (t/n)*
       (preparedSourcePair ν ε Q t-harmonicSourcePair ν ε W Q t))=∫ η,r η := by
-  have a (t : ℝ) (p : 0≤t) : (∫ η,b η*portPhase η t)=faceRecordClock n z δ L t := by
+  have a (t : ℝ) (p : 0≤ t) : (∫ η,b η*portPhase η t)=faceRecordClock n z δ L t := by
     rw [inv t p,face_record_clock_tent n z hd h]
     rfl
   intro Q F
@@ -6084,14 +6085,14 @@ set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 1500000
 
 -- R11 (88). The choice of C precedes the slab and the frequency.
-example {α δ L ℓ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L)
+example {α δ L ℓ : ℝ} (ha : 0< α) (hd : 0< δ) (hl : δ≤ L)
     (ε : ℕ → ℝ) (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
-    ∃ C : ℝ,0≤C ∧ ∀ n : ℕ,
+    ∃ C : ℝ,0≤ C ∧ ∀ n : ℕ,
       let z := α*ε n^2
       let b := faceAngularDensity n z δ L
-      Integrable b ∧ (∀ x,0≤x → (∫ η,b η*portPhase η x)=
+      Integrable b ∧ (∀ x,0≤ x → (∫ η,b η*portPhase η x)=
         ∫ h in δ..L,(((z*n)^2*h*Real.exp (-(z*n)*h)*max 0 (1-x/h):ℝ):ℂ)) ∧
-        ∀ η,‖b η‖≤C/(1+|η|)^3 := by
+        ∀ η,‖b η‖≤ C/(1+|η|)^3 := by
   obtain ⟨C,p,q⟩ := face_density_sequence ha hd hl ε scale
   refine ⟨C,p,fun n => ⟨(q n).1,?_,(q n).2.2⟩⟩
   intro x hx
@@ -6102,8 +6103,8 @@ example (n : ℕ) (z δ L η : ℝ) :
       (∫ x,portPhase (-η) x*((Real.smoothTransition (x+2):ℂ)*faceRecordClock n z δ L x)) :=
   face_angular_formula n z δ L η
 
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
-  (hs : 3*ε<ν^4) (hn : 0<n)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε)
+  (hs : 3*ε< ν^4) (hn : 0< n)
 local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "cH" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "H" => harmonicTransition W
@@ -6112,7 +6113,7 @@ local notation "Ph" => Phase n M
 
 -- R1 and R13 after (112). Check both laws, M², N, the original
 -- middle window in y, and the full face half-line without inversion premises.
-example {z δ L : ℝ} (hz : 0<z) (hd : 0<δ) (hl : δ≤L) :
+example {z δ L : ℝ} (hz : 0< z) (hd : 0< δ) (hl : δ≤ L) :
     let Q := fun x : Ph => (sigma x.2:ℂ)
     let gap := fun t => ((sourceCorrelation n M ν 1 ε t:ℂ)-
       ∫ x,Q x*H t Q x ∂referenceGibbs W)/(((M:ℝ)^2:ℝ):ℂ)
@@ -6144,8 +6145,8 @@ open scoped Topology SchwartzMap
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 1500000
 
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
-  (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε)
+  (hs : 3*ε< ν^4)
 local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "Ph" => Phase n M
 
@@ -6162,10 +6163,10 @@ example (η : ℝ) (i : Site n M) :
   exact force_face_bound hν he hs η i
 
 -- The packet constant is chosen before the slab, coupling, site and frequency.
-example {ν L : ℝ} (hv : 0<ν) (hl : 0≤L) (g : PacketPoint → ℂ) (cg : Continuous g)
+example {ν L : ℝ} (hv : 0< ν) (hl : 0≤ L) (g : PacketPoint → ℂ) (cg : Continuous g)
     (w : 𝓢(ℝ,ℂ)) (hw : (∫ x,‖w x‖^2)=1) :
-    ∃ D : ℝ,0≤D ∧ ∀ᶠ k : ℕ in atTop,∀ (m : ℕ) [NeZero m] (e : ℝ)
-      (pe : 0≤e) (se : 3*e<ν^4) (i : Site k m) (η : ℝ),
+    ∃ D : ℝ,0≤ D ∧ ∀ᶠ k : ℕ in atTop,∀ (m : ℕ) [NeZero m] (e : ℝ)
+      (pe : 0≤ e) (se : 3*e< ν^4) (i : Site k m) (η : ℝ),
       let U := hartreeEnergyRoot k m hv (zero_le_one : (0:ℝ)≤1) pe se
       let F := fun x => (k:ℂ)⁻¹*(∫ s in Ioc 0 (L*k),portPhase (η/k) s*
         harmonicTransition U s (packetTest U (wrappedWindow w k) g) x)
@@ -6193,8 +6194,8 @@ example (L : ℝ) :
   exact (force_port_normalized hν he hs _).2
 
 -- These limits concern the right side of (114) only.
-example {α δ L ℓ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L)
-    (e : ℕ → ℝ) (p : ∀ k,0≤e k)
+example {α δ L ℓ : ℝ} (ha : 0< α) (hd : 0< δ) (hl : δ≤ L)
+    (e : ℕ → ℝ) (p : ∀ k,0≤ e k)
     (s : Tendsto (fun k : ℕ => (k:ℝ)*e k^2) atTop (𝓝 ℓ)) (β : 𝓢(ℝ,ℂ)) :
     Tendsto (fun k : ℕ => ((k:ℝ)+1)*e k*(∫ η,‖faceAngularDensity k (α*e k^2) δ L η‖*
       (min 1 (|η|/k)+e k^2))) atTop (𝓝 0) ∧
@@ -6210,8 +6211,8 @@ open scoped Real Topology Interval SchwartzMap ContDiff
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 2000000
 
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε)
-  (hs : 3*ε<ν^4) (hn : 0<n)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε)
+  (hs : 3*ε< ν^4) (hn : 0< n)
 local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "cH" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "H" => harmonicTransition W
@@ -6243,9 +6244,9 @@ example (L η : ℝ) :
   rw [e]
   exact force_face_integral hν he hs hn L η
 
-example {L K : ℝ} (hl : 0≤L) (hk : 0≤K)
+example {L K : ℝ} (hl : 0≤ L) (hk : 0≤ K)
     {u : Fin (n+1) → ℂ} (hu : cMass u=1) {g : PacketPoint → ℂ} (cg : Continuous g)
-    (bg : ∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → ‖g x‖≤K) (η : ℝ) :
+    (bg : ∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → ‖g x‖≤ K) (η : ℝ) :
     let F := fun x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (L*n),portPhase (η/n) s*H s (packetTest W u g) x)
     (∫ t in Ioc 0 (L*n),‖((1/(((n:ℝ)+1)*M^2)):ℝ) •
       (∫ x,H t (B F) x*(sigma (momentumReverse x).2:ℂ) ∂gibbs n M ν 1 ε)‖)≤
@@ -6267,10 +6268,10 @@ set_option maxHeartbeats 2000000
 
 -- Expand the complete second return in both limits. In particular
 -- there is no projection, no harmonic replacement of S, and no conjugation.
-example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ α δ L : ℝ} (hν : 0< ν) (hl : 0<ℓ) (ha : 0< α) (hd : 0< δ) (hL : δ≤ L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
-    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
       let B := hartreePerturbation (hartreeProfile n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs)
       let H := harmonicTransition U
@@ -6282,7 +6283,7 @@ example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ)
       let d := fun η => faceAngularDensity n z δ L η*
         ((∫ x,S η x*D η (momentumReverse x) ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ))
       Integrable d ∧ dist (middleReading z (δ*n) (L*n) (faceCorrelationGap U ν (ε n)))
-        ((ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,d η))<r := by
+        ((ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,d η))< r := by
   intro r hr
   filter_upwards [face_second_return_tail hν hl ha hd hL ε m he scale r hr] with n h
   obtain ⟨hs,h⟩ := h
@@ -6293,14 +6294,14 @@ example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ)
   rw [e]
   exact h
 
-example {ν ℓ L T : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L) (ht : 0≤T)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ L T : ℝ} (hν : 0< ν) (hl : 0<ℓ) (hL : 0≤ L) (ht : 0≤ T)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤L*m n)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ L*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*T)) :
-    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ T ψ a) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤ a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ T ψ a) ∧
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
         let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
         let B := hartreePerturbation (hartreeProfile n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs)
         let H := harmonicTransition U
@@ -6311,7 +6312,7 @@ example {ν ℓ L T : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hL : 0≤L) (ht : 0≤T)
         let d := fun η => β η*((∫ x,S η x*D η (momentumReverse x)
           ∂gibbs n (m n) ν 1 (ε n))/(slabVolume n (m n):ℂ))
         Integrable d ∧ dist ((ε n:ℂ)^2*n*∫ η,d η)
-          (∫ t in Ioc 0 (ℓ*T),ψ t*(responseAtTest ν (ε n) ℓ Q t-zeroCollisionPair ν ℓ t f))<r := by
+          (∫ t in Ioc 0 (ℓ*T),ψ t*(responseAtTest ν (ε n) ℓ Q t-zeroCollisionPair ν ℓ t f))< r := by
   obtain ⟨β,inv,b⟩ := packet_second_return_tail hν hl hL ht ε m he scale aspect g hg c cp sp
   refine ⟨β,inv,?_⟩
   intro r hr
@@ -6331,7 +6332,7 @@ open Filter
 open scoped Real Topology Interval SchwartzMap ContDiff
 set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "ρ" => referenceGibbs W
@@ -6364,13 +6365,13 @@ example {A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ}
   exact b
 
 -- The covariance starts in column l of the inverse physical stiffness.
-example (d : Site n M → ℂ) {m T : ℝ} (hm : 0≤m) (hd : ∀ i,‖d i‖≤m)
-    (ht : 0≤T) (ξ : ℝ) (l : Site n M) :
+example (d : Site n M → ℂ) {m T : ℝ} (hm : 0≤ m) (hd : ∀ i,‖d i‖≤ m)
+    (ht : 0≤ T) (ξ : ℝ) (l : Site n M) :
     let K := physicalHartree n M hν (zero_le_one : (0:ℝ)≤1) he hs
     let H := fun i t => (hartreeState W W⁻¹ t (K⁻¹.col l,0)).1 i
     returnDiagonal W d T ξ l=(∫ t in Ioc 0 T,portPhase ξ t*
       (-9*∑ i,d i*((deriv (fun s => H i s^2) t:ℝ):ℂ))) ∧
-      ‖returnDiagonal W d T ξ l‖≤returnTimeCost ν*m*min T (1+|ξ| *T) := by
+      ‖returnDiagonal W d T ξ l‖≤ returnTimeCost ν*m*min T (1+|ξ| *T) := by
   refine ⟨?_,return_diagonal_bound hν he hs hm hd ht ξ l⟩
   simp only [returnDiagonal,return_rate_deriv hν he hs,returnPosition,
     physical_native_position_covariance hν zero_le_one he hs]
@@ -6390,16 +6391,16 @@ end
 section
 open Filter
 open scoped Real Topology Interval SchwartzMap ContDiff
-example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ α δ L : ℝ} (hν : 0< ν) (hl : 0<ℓ) (ha : 0< α) (hd : 0< δ) (hL : δ≤ L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
-    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
       let F := fun η x => ∫ s in Ioi 0,portPhase (η/n) s*
         harmonicTransition U s (fun y => (sigma y.2:ℂ)) x
       let a := fun η => faceAngularDensity n (α*ε n^2) δ L η*
         returnRead U ν (ε n) (L*n) (η/n) (forceDiagonal U (F η))
-      Integrable a ∧ (∫ η,‖a η‖)<r := by
+      Integrable a ∧ (∫ η,‖a η‖)< r := by
   intro r hr
   filter_upwards [face_quadratic_return_tail hν hl ha hd hL ε m he scale r hr] with n h
   obtain ⟨hs,h⟩ := h
@@ -6410,18 +6411,18 @@ example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ)
   rw [eq]
   exact h
 
-example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ B : ℝ} (hν : 0< ν) (hl : 0<ℓ) (hb : 0≤ B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
     (β : 𝓢(ℝ,ℂ)) :
-    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
       let Q := packetHessian (M:=m n) (wrappedWindow g n) f
       let F := fun η x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (B*n),portPhase (η/n) s*
         harmonicTransition U s (fun y => wickTwo Q (energyChart U y)) x)
       let a := fun η => β η*returnRead U ν (ε n) (B*n) (η/n) (forceDiagonal U (F η))
-      Integrable a ∧ (∫ η,‖a η‖)<r := by
+      Integrable a ∧ (∫ η,‖a η‖)< r := by
   intro r hr
   filter_upwards [packet_quadratic_return_tail hν hl hb ε m he scale g hg c β r hr] with n h
   obtain ⟨hs,h⟩ := h
@@ -6438,7 +6439,7 @@ open Filter
 open scoped Real Topology Interval SchwartzMap ContDiff Matrix
 set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "W" => hartreeEnergyRoot n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "C" => hartreeProfile n M hν (zero_le_one : (0:ℝ)≤1) he hs
 local notation "ρ" => referenceGibbs W
@@ -6489,10 +6490,10 @@ section
 open Filter
 open scoped Real Topology Interval SchwartzMap ContDiff
 set_option backward.isDefEq.respectTransparency false
-example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ α δ L : ℝ} (hν : 0< ν) (hl : 0<ℓ) (ha : 0< α) (hd : 0< δ) (hL : δ≤ L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
-    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
       let F := fun η x => ∫ s in Ioi 0,portPhase (η/n) s*
         harmonicTransition U s (fun y => (sigma y.2:ℂ)) x
@@ -6501,7 +6502,7 @@ example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ)
       (∀ η,IsHarmonicTwo U
         (duhamelForce U (hartreeProfile n (m n) hν zero_le_one (he n) hs) (L*n) (η/n) (F η))
         (fourthWick U (fullReturnHessian U (A η) (L*n) (η/n)))) ∧
-      Integrable a ∧ (∫ η,‖a η‖)<r := by
+      Integrable a ∧ (∫ η,‖a η‖)< r := by
   intro r hr
   filter_upwards [face_fourth_reduction hν hl ha hd hL ε m he scale r hr] with n h
   obtain ⟨hs,h⟩ := h
@@ -6512,12 +6513,12 @@ example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ)
   rw [eq]
   exact h
 
-example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
+example {ν ℓ B : ℝ} (hν : 0< ν) (hl : 0<ℓ) (hb : 0≤ B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
     (β : 𝓢(ℝ,ℂ)) :
-    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
       let Q := packetHessian (M:=m n) (wrappedWindow g n) f
       let F := fun η x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (B*n),portPhase (η/n) s*
@@ -6527,7 +6528,7 @@ example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
       (∀ η,IsHarmonicTwo U
         (duhamelForce U (hartreeProfile n (m n) hν zero_le_one (he n) hs) (B*n) (η/n) (F η))
         (fourthWick U (fullReturnHessian U (A η) (B*n) (η/n)))) ∧
-      Integrable a ∧ (∫ η,‖a η‖)<r := by
+      Integrable a ∧ (∫ η,‖a η‖)< r := by
   intro r hr
   filter_upwards [packet_fourth_reduction hν hl hb ε m he scale g hg c β r hr] with n h
   obtain ⟨hs,h⟩ := h
@@ -6547,16 +6548,16 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
 -- Uniformity in both sizes, both complex tests, cutoff and phase.
-example {ν B R K : ℝ} (hν : 0<ν) (hb : 0≤B) (hr : 0≤R) (k : 0≤K) :
-    ∃ E D : ℝ,0<E ∧ 3*E<ν^4 ∧ 0≤D ∧
-      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤R*M →
-      ∀ (ε : ℝ) (he : 0≤ε),ε≤E → ∀ (hs : 3*ε<ν^4)
+example {ν B R K : ℝ} (hν : 0< ν) (hb : 0≤ B) (hr : 0≤ R) (k : 0≤ K) :
+    ∃ E D : ℝ,0< E ∧ 3*E< ν^4 ∧ 0≤ D ∧
+      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ R*M →
+      ∀ (ε : ℝ) (he : 0≤ ε),ε≤ E → ∀ (hs : 3*ε< ν^4)
         (A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ),PairBound A K →
         let U := hartreeEnergyRoot n M hν zero_le_one he hs
         let F := fourthOutput U A
         (∀ t ∈ Icc (0:ℝ) (B*n),∀ x y,
-          ‖cPair (F t) x y‖≤D*(1+t)^(-((14:ℝ)/13))*cLength x*cLength y) ∧
-        ∀ L : ℝ,0≤L → ∀ ξ : ℝ,∀ x y,
+          ‖cPair (F t) x y‖≤ D*(1+t)^(-((14:ℝ)/13))*cLength x*cLength y) ∧
+        ∀ L : ℝ,0≤ L → ∀ ξ : ℝ,∀ x y,
           ‖cPair (fun i j => ∫ t in Ioc L (B*n),portPhase ξ t*F t i j) x y‖≤
             13*D*(1+L)^(-((1:ℝ)/13))*cLength x*cLength y :=
   return_crossing_window hν hb hr k
@@ -6575,14 +6576,14 @@ example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
       let short := fun η => read η (energyAppellTensor U (referenceGibbs U)
         (halfSlots (fun i j => ∫ t in Ioc 0 (min L (B*n)),
           portPhase (η/n) t*fourthOutput U (A η) t i j)))
-      Integrable full ∧ Integrable short ∧ (∫ η,‖full η-short η‖)<r ∧
-        ‖(∫ η,full η)-(∫ η,short η)‖<r := Iff.rfl
+      Integrable full ∧ Integrable short ∧ (∫ η,‖full η-short η‖)< r ∧
+        ‖(∫ η,full η)-(∫ η,short η)‖< r := Iff.rfl
 
-example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hL : δ≤L)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
-    {R : ℝ} (rp : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+example {ν ℓ α δ L : ℝ} (hν : 0< ν) (hl : 0<ℓ) (ha : 0< α) (hd : 0< δ) (hL : δ≤ L)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
+    {R : ℝ} (rp : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) :
-    ∀ r : ℝ,0<r → ∀ᶠ L₀ : ℝ in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ r : ℝ,0< r → ∀ᶠ L₀ : ℝ in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
       let F := fun η x => ∫ s in Ioi 0,portPhase (η/n) s*
         harmonicTransition U s (fun y => (sigma y.2:ℂ)) x
@@ -6602,13 +6603,13 @@ example {ν ℓ α δ L : ℝ} (hν : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ)
   rw [eq]
   exact h
 
-example {ν ℓ B : ℝ} (hν : 0<ν) (hl : 0<ℓ) (hb : 0≤B)
-    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ε n)
-    {R : ℝ} (rp : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+example {ν ℓ B : ℝ} (hν : 0< ν) (hl : 0<ℓ) (hb : 0≤ B)
+    (ε : ℕ → ℝ) (m : ℕ → ℕ) [∀ n,NeZero (m n)] (he : ∀ n,0≤ ε n)
+    {R : ℝ} (rp : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) {f : PacketPoint → ℂ} (c : Continuous f)
     (β : 𝓢(ℝ,ℂ)) :
-    ∀ r : ℝ,0<r → ∀ᶠ L₀ : ℝ in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n<ν^4,
+    ∀ r : ℝ,0< r → ∀ᶠ L₀ : ℝ in atTop,∀ᶠ n in atTop,∃ hs : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) hν (zero_le_one : (0:ℝ)≤1) (he n) hs
       let Q := packetHessian (M:=m n) (wrappedWindow g n) f
       let F := fun η x => (n:ℂ)⁻¹*(∫ s in Ioc 0 (B*n),portPhase (η/n) s*
@@ -6637,7 +6638,7 @@ open scoped Real Topology Interval SchwartzMap
 set_option maxHeartbeats 800000
 
 -- R9 §3, in the native chart before any periodic approximation.
-example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (s : 3*ε<ν^4)
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (s : 3*ε< ν^4)
     (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) (t : ℝ) :
     let H := hartreeEnergyRoot n M hν zero_le_one he s
     let D := complexChart H
@@ -6648,12 +6649,12 @@ example {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (s : 3*�
 
 -- R13 (115). Check the two errors separately with the full physical clock,
 -- the volume in each norm, the native Wick map and the original time reversal.
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ)
-    (r : ℝ) (rp : 0<r) :
-    ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤ B) (p : 0≤ L) (η : ℝ)
+    (r : ℝ) (rp : 0< r) :
+    ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let H := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
       let A := faceHessian H (η/n)
       let D : Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ :=
@@ -6663,21 +6664,21 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
       let V := ((n:ℝ)+1)*area (m n)
       let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
       let μ := gibbs n (m n) ν 1 (ε n)
-      Real.sqrt ((∑ a,∑ b,‖X a b-Y a b‖^2)/V)<r ∧
+      Real.sqrt ((∑ a,∑ b,‖X a b-Y a b‖^2)/V)< r ∧
       ‖(∫ x,S x*cutReturn H A (min L (B*n)) 0 (η/n) (momentumReverse x) ∂μ)/(V:ℂ)-
-        (∫ x,S x*fourthWick H Y (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+        (∫ x,S x*fourthWick H Y (momentumReverse x) ∂μ)/(V:ℂ)‖< r := by
   filter_upwards [face_periodic_return hν he scale hm hl hb p η r rp] with j q
   filter_upwards [q] with n h
   obtain ⟨s,u⟩ := h
   exact ⟨s,max_lt_iff.mp u⟩
 
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (hm : Tendsto m atTop atTop) (hb : 0≤ B) (p : 0≤ L) (η : ℝ)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
-    (r : ℝ) (rp : 0<r) :
-    ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    (r : ℝ) (rp : 0< r) :
+    ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let H := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
       let A := bulkHessian H (packetHessian (wrappedWindow g n) f) B (η/n)
       let D : Matrix (SlabCoord (Site n (m n))) (SlabCoord (Site n (m n))) ℂ :=
@@ -6687,9 +6688,9 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
       let V := ((n:ℝ)+1)*area (m n)
       let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
       let μ := gibbs n (m n) ν 1 (ε n)
-      Real.sqrt ((∑ a,∑ b,‖X a b-Y a b‖^2)/V)<r ∧
+      Real.sqrt ((∑ a,∑ b,‖X a b-Y a b‖^2)/V)< r ∧
       ‖(∫ x,S x*cutReturn H A (min L (B*n)) 0 (η/n) (momentumReverse x) ∂μ)/(V:ℂ)-
-        (∫ x,S x*fourthWick H Y (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+        (∫ x,S x*fourthWick H Y (momentumReverse x) ∂μ)/(V:ℂ)‖< r := by
   filter_upwards [packet_periodic_return hν he scale hm hb p η g hg f hf r rp] with j q
   filter_upwards [q] with n h
   obtain ⟨s,u⟩ := h
@@ -6704,7 +6705,7 @@ set_option maxHeartbeats 800000
 
 -- The quantified approximations exist at every positive accuracy,
 -- even when the physical time window has zero length.
-example {ν B L δ : ℝ} (hν : 0<ν) (hb : 0≤B) (hl : 0≤L) (d : 0<δ) :
+example {ν B L δ : ℝ} (hν : 0< ν) (hb : 0≤ B) (hl : 0≤ L) (d : 0< δ) :
     ∃ (ι : Type) (_ : Fintype ι) (D Z : SpatialPolynomial)
       (X : ι → SpatialPolynomial) (w : ι → ℝ → ℝ),
       ShiftRule ν (if B=0 then 0 else L) δ D Z X w :=
@@ -6725,11 +6726,11 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] (hm : Tendsto m atTop atTop)
   matched_symbol_term hm s t (X,k)
 
 -- R13 (115), face input. The polynomial is fixed before the size limit.
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ)
-    (r : ℝ) (rp : 0<r) :
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤ B) (p : 0≤ L) (η : ℝ)
+    (r : ℝ) (rp : 0< r) :
     ∀ᶠ j in atTop,∀ᶠ δ in 𝓝[>] (0:ℝ),
       ∀ {ι : Type} [Fintype ι] {D Z : SpatialPolynomial}
         {X : ι → SpatialPolynomial} {w : ι → ℝ → ℝ},
@@ -6739,16 +6740,16 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
             ∑ i,(∫ t in Ioc 0 (if B=0 then 0 else L),(w i t:ℂ))*
               shiftOutputSymbol D (X i) Z
                 (fun z => slabSymbol (faceFejer ν ℓ η ℓ j) z) x a b) ∧
-          ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+          ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
             let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
             let A := faceHessian U (η/n)
             let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
             let V := ((n:ℝ)+1)*area (m n)
             let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
             let μ := gibbs n (m n) ν 1 (ε n)
-            Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+            Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)< r ∧
             ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
-              (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+              (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖< r := by
   have h := face_frozen_return hν he scale hm hl hb p η
   unfold FrozenReturn at h
   filter_upwards [h r rp] with j a
@@ -6758,12 +6759,12 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact ⟨κ,fk,Q,s,g₀⟩
 
 -- R13 (115), reflected smooth input. The polynomial is fixed before the size limit.
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (hm : Tendsto m atTop atTop) (hb : 0≤ B) (p : 0≤ L) (η : ℝ)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
-    (r : ℝ) (rp : 0<r) :
+    (r : ℝ) (rp : 0< r) :
     ∀ᶠ j in atTop,∀ᶠ δ in 𝓝[>] (0:ℝ),
       ∀ {ι : Type} [Fintype ι] {D Z : SpatialPolynomial}
         {X : ι → SpatialPolynomial} {w : ι → ℝ → ℝ},
@@ -6773,16 +6774,16 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
             ∑ i,(∫ t in Ioc 0 (if B=0 then 0 else L),(w i t:ℂ))*
               shiftOutputSymbol D (X i) Z
                 (fun z => slabSymbol (bulkFejer ν B η f j) z) x a b) ∧
-          ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+          ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
             let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
             let A := bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n)
             let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
             let V := ((n:ℝ)+1)*area (m n)
             let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
             let μ := gibbs n (m n) ν 1 (ε n)
-            Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+            Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)< r ∧
             ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
-              (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+              (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖< r := by
   have h := packet_frozen_return hν he scale hm hb p η g hg f hf
   unfold FrozenReturn at h
   filter_upwards [h r rp] with j a
@@ -6810,7 +6811,7 @@ example (ν : ℝ) (f : PacketPoint → Matrix Bool Bool ℂ) (t : ℝ) (x : Pac
       bareDiagonal ν f t (x.1,-x.2.1,-x.2.2.1,-x.2.2.2) :=
   bare_diagonal_negative ν f t x
 
-example {ν : ℝ} (hν : 0<ν) {f : PacketPoint → Matrix Bool Bool ℂ}
+example {ν : ℝ} (hν : 0< ν) {f : PacketPoint → Matrix Bool Bool ℂ}
     (hf : ∀ i j,Continuous (fun x => f x i j)) (t X : ℝ)
     {h : PacketPoint → ℂ} (c : Continuous h) :
     (1/2:ℂ)*(∫ k : SlabWave,(∑ i,∑ j,branchMatrix h (X,k) i j*
@@ -6819,16 +6820,16 @@ example {ν : ℝ} (hν : 0<ν) {f : PacketPoint → Matrix Bool Bool ℂ}
   bare_diagonal_trace hν hf t X c
 
 -- R13 (115), face input. The polynomial is fixed before the size limit.
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ)
-    (r : ℝ) (rp : 0<r) :
-    ∀ᶠ j in atTop,∀ τ : ℝ,0<τ →
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤ B) (p : 0≤ L) (η : ℝ)
+    (r : ℝ) (rp : 0< r) :
+    ∀ᶠ j in atTop,∀ τ : ℝ,0< τ →
       ∃ (κ : Type) (_ : Fintype κ) (Q : κ → SlabMode),
         (∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → ∀ i k,
           ‖bareIntegralSymbol ν (if B=0 then 0 else L) (fun z => slabSymbol (faceFejer ν ℓ η ℓ j) z) x i k-
-            slabSymbol Q x i k‖<τ) ∧
+            slabSymbol Q x i k‖< τ) ∧
         (∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode) (X : ℝ),X ∈ Icc (0:ℝ) 1 →
           ∀ᶠ n in atTop,
             ‖normalWickPair (n:=n) (M:=m n) (fixedBoard (branchPolynomial T) X) (fixedBoard Q X)-
@@ -6836,16 +6837,16 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
                 (∫ t in Ioc 0 (if B=0 then 0 else L),
                   bareDiagonal ν (fun z => slabSymbol (faceFejer ν ℓ η ℓ j) z) t (X,k)) ∂waveLaw)‖<
               τ+(∫ k : SlabWave,‖scalarPolynomial T (X,k)‖ ∂waveLaw)*(4*τ)) ∧
-        ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
           let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
           let A := faceHessian U (η/n)
           let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
           let V := ((n:ℝ)+1)*area (m n)
           let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
           let μ := gibbs n (m n) ν 1 (ε n)
-          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)< r ∧
           ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
-            (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+            (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖< r := by
   have h := face_bare_return hν he scale hm hl hb p η
   unfold BareReturn at h
   filter_upwards [h r rp] with j u
@@ -6854,17 +6855,17 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact ⟨κ,fk,Q,gap,read,actual⟩
 
 -- R13 (115), reflected smooth input. The polynomial is fixed before the size limit.
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (hm : Tendsto m atTop atTop) (hb : 0≤ B) (p : 0≤ L) (η : ℝ)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
-    (r : ℝ) (rp : 0<r) :
-    ∀ᶠ j in atTop,∀ τ : ℝ,0<τ →
+    (r : ℝ) (rp : 0< r) :
+    ∀ᶠ j in atTop,∀ τ : ℝ,0< τ →
       ∃ (κ : Type) (_ : Fintype κ) (Q : κ → SlabMode),
         (∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → ∀ i k,
           ‖bareIntegralSymbol ν (if B=0 then 0 else L) (fun z => slabSymbol (bulkFejer ν B η f j) z) x i k-
-            slabSymbol Q x i k‖<τ) ∧
+            slabSymbol Q x i k‖< τ) ∧
         (∀ {ι : Type} [Fintype ι] (T : ι → ScalarMode) (X : ℝ),X ∈ Icc (0:ℝ) 1 →
           ∀ᶠ n in atTop,
             ‖normalWickPair (n:=n) (M:=m n) (fixedBoard (branchPolynomial T) X) (fixedBoard Q X)-
@@ -6872,16 +6873,16 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
                 (∫ t in Ioc 0 (if B=0 then 0 else L),
                   bareDiagonal ν (fun z => slabSymbol (bulkFejer ν B η f j) z) t (X,k)) ∂waveLaw)‖<
               τ+(∫ k : SlabWave,‖scalarPolynomial T (X,k)‖ ∂waveLaw)*(4*τ)) ∧
-        ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+        ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
           let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
           let A := bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n)
           let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
           let V := ((n:ℝ)+1)*area (m n)
           let S := oscillatorySource ν 1 (ε n) (B*n) (η/n)
           let μ := gibbs n (m n) ν 1 (ε n)
-          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)<r ∧
+          Real.sqrt ((∑ a,∑ b,‖H a b-slabQuantize Q a b‖^2)/V)< r ∧
           ‖(∫ x,S x*fourthWick U H (momentumReverse x) ∂μ)/(V:ℂ)-
-            (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖<r := by
+            (∫ x,S x*fourthWick U (slabQuantize Q) (momentumReverse x) ∂μ)/(V:ℂ)‖< r := by
   have h := packet_bare_return hν he scale hm hb p η g hg f hf
   unfold BareReturn at h
   filter_upwards [h r rp] with j u
@@ -6917,10 +6918,10 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)]
           Tendsto v atTop (𝓝 (∫ k : SlabWave,scalarPolynomial T (X,k)*d (X,k) ∂waveLaw)) := h
 
 -- R13 (115), original face ray.
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (p : 0≤L) (η : ℝ) :
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤ B) (p : 0≤ L) (η : ℝ) :
     let a := fun x => faceImpactSymbol ν ℓ η ℓ x true
     let l := if B=0 then 0 else L
     let d := fun x => ∫ t in Ioc 0 l,bareDiagonal ν (branchMatrix a) t x
@@ -6933,7 +6934,7 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
       Tendsto (fun j => ∫ q,‖barePolarRead (slabSymbol (Q j)) true (framePoint q)-d (framePoint q)‖^2
         ∂frameLaw) atTop (𝓝 0) ∧
       RayWickRead m Q d ∧
-      ∀ j,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∀ j,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
           let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
           let A := faceHessian U (η/n)
           let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
@@ -6949,10 +6950,10 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
   exact ⟨z,κ,fk,Q,e,v,w,u⟩
 
 -- R13 (115), original reflected packet.
-example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-    {ε : ℕ → ℝ} (he : ∀ n,0≤ε n)
+example {ν ℓ B L : ℝ} (hν : 0< ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
+    {ε : ℕ → ℝ} (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hb : 0≤B) (p : 0≤L) (η : ℝ)
+    (hm : Tendsto m atTop atTop) (hb : 0≤ B) (p : 0≤ L) (η : ℝ)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     let a := reflectedBulkSymbol ν B η f
     let l := if B=0 then 0 else L
@@ -6966,7 +6967,7 @@ example {ν ℓ B L : ℝ} (hν : 0<ν) {m : ℕ → ℕ} [∀ n,NeZero (m n)]
       Tendsto (fun j => ∫ q,‖barePolarRead (slabSymbol (Q j)) true (framePoint q)-d (framePoint q)‖^2
         ∂frameLaw) atTop (𝓝 0) ∧
       RayWickRead m Q d ∧
-      ∀ j,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∀ j,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
           let U := hartreeEnergyRoot n (m n) hν zero_le_one (he n) s
           let A := bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n)
           let H := fun a b => ∫ t in Ioc 0 (min L (B*n)),portPhase (η/n) t*fourthOutput U A t a b
@@ -6994,13 +6995,13 @@ local notation "Z₀" => EuclideanSpace ℝ J₀
 local notation "a₀" => (fun i : Site n M => energyTestRow U₀ (siteTestRow i))
 
 -- R9 §3, internal contraction before any size limit.
-example (hν : 0<ν) (f : PacketPoint → ℂ) (X : ℝ) (i : Site n M) :
+example (hν : 0< ν) (f : PacketPoint → ℂ) (X : ℝ) (i : Site n M) :
     (∑ b : J₀,bareBranchBoard f X (.inr i) b*(a₀ i b:ℂ))=0 ∧
     a₀ i ⬝ᵥ a₀ i=(barePeriodic ν n M)⁻¹ i i :=
   ⟨bare_internal_zero hν f X i,bare_position_variance hν i⟩
 
 -- Physical derivative, sign, single-site variance and the pure degree-four tensor.
-example (hν : 0<ν) (f : PacketPoint → ℂ) (X : ℝ) (x : Phase n M) :
+example (hν : 0< ν) (f : PacketPoint → ℂ) (X : ℝ) (x : Phase n M) :
     (∑ i : Site n M,((3*(barePeriodic ν n M)⁻¹ i i*x.1 i-x.1 i^3:ℝ):ℂ)*
       fderiv ℝ (fun y => wickTwo (bareBranchBoard f X) (energyChart U₀ y)) x (momentumDirection i))=
       normalTensorRead (energyChart U₀ x) (-symSlots (∑ i,attachThree (a₀ i)
@@ -7008,7 +7009,7 @@ example (hν : 0<ν) (f : PacketPoint → ℂ) (X : ℝ) (x : Phase n M) :
   bare_force_pure_fourth hν f X x
 
 -- Each of the four rows propagates under the transpose of the same rotation.
-example (hν : 0<ν) (f : PacketPoint → ℂ) (X t : ℝ) (x : Phase n M) :
+example (hν : 0< ν) (f : PacketPoint → ℂ) (X t : ℝ) (x : Phase n M) :
     bareForce ν f X (decodeEnergy 1
       (shortProp (shortDrift (barePeriodic ν n M) 0) t *ᵥ energyChart 1 x))=
     normalTensorRead (energyChart U₀ x) (bareForceTensor (bareBranchBoard f X)
@@ -7018,7 +7019,7 @@ example (hν : 0<ν) (f : PacketPoint → ℂ) (X t : ℝ) (x : Phase n M) :
 
 -- Both physical force applications, the same Gaussian sample, no reversal,
 -- per-site normalization and both finite traces in the bilinear pairing.
-example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+example (hν : 0< ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
     let B := fun (F : Phase n M → ℂ) (x : Phase n M) =>
       ∑ i : Site n M,((3*(barePeriodic ν n M)⁻¹ i i*x.1 i-x.1 i^3:ℝ):ℂ)*
         fderiv ℝ F x (momentumDirection i)
@@ -7035,7 +7036,7 @@ example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
   exact ⟨v.1,v.2.trans (normal_wick_trace H A)⟩
 
 -- R13 (115) uses exactly these frozen polynomial matrices and the same short interval.
-example (hν : 0<ν) {ι κ : Type} [Fintype ι] [Fintype κ]
+example (hν : 0< ν) {ι κ : Type} [Fintype ι] [Fintype κ]
     (T : ι → ScalarMode) (P : κ → ScalarMode) (X L : ℝ) :
     (∫ t in Ioc 0 L,(∫ z : Z₀,bareForceIntegrand ν (scalarPolynomial T) (scalarPolynomial P)
       X t z ∂energyNormal J₀)/((((n:ℝ)+1)*area M:ℝ):ℂ))=
@@ -7053,8 +7054,8 @@ variable {ν L : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)]
 
 -- R9 (77). The two physical forces use one bare Gaussian sample. The
 -- single positive branch on the right already includes the trace half.
-example (hν : 0<ν) (hm : Tendsto m atTop atTop) {X t : ℝ}
-    (hx : X ∈ Icc (0:ℝ) 1) (ht : 0≤t)
+example (hν : 0< ν) (hm : Tendsto m atTop atTop) {X t : ℝ}
+    (hx : X ∈ Icc (0:ℝ) 1) (ht : 0≤ t)
     {ι κ : Type} [Fintype ι] [Fintype κ] (T : ι → ScalarMode) (P : κ → ScalarMode) :
     let h := scalarPolynomial T
     let f := scalarPolynomial P
@@ -7089,17 +7090,17 @@ private theorem checkBareRead_of {F : Bool → Bool → PacketPoint → ℂ} {f 
   intro ι fi T
   exact ⟨_,fun j => (b.2.2.2 T j).2,b.2.2.1.2 T⟩
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
     checkBareRead m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
   checkBareRead_of (bare_face_limit hν p hm ℓ η)
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
-    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤ B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
     checkBareRead m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
   checkBareRead_of (bare_packet_limit hν p hm hb η g)
 
 -- R9 (78). Invariance is pointwise in the initial physical state.
-example {n M : ℕ} [NeZero M] (hν : 0<ν) (X t : ℝ) (h : PacketPoint → ℂ) (x : Phase n M) :
+example {n M : ℕ} [NeZero M] (hν : 0< ν) (X t : ℝ) (h : PacketPoint → ℂ) (x : Phase n M) :
     HasDerivAt (fun s => bareQuadratic ν h X (bareState ν s x)) 0 t ∧
     bareQuadratic ν h X (bareState ν t x)=bareQuadratic ν h X x :=
   ⟨bare_test_deriv hν h X x t,bare_test_invariant hν h X x t⟩
@@ -7129,7 +7130,7 @@ example (ν t : ℝ) (x : Phase n M) :
   push_cast
   ring
 
-example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+example (hν : 0< ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
     let V := ((((n:ℝ)+1)*area M:ℝ):ℂ)
     HasDerivAt (fun s => (∫ x : Phase n M,bareQuartic ν x*
       (bareQuadratic ν h X x*bareForce ν f X (bareState ν s x)) ∂bareLaw ν)/V)
@@ -7139,7 +7140,7 @@ example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
   rw [bare_force_sample] at d
   exact d
 
-example (hν : 0<ν) (h f : PacketPoint → ℂ) (X : ℝ) (p : 0≤L) :
+example (hν : 0< ν) (h f : PacketPoint → ℂ) (X : ℝ) (p : 0≤ L) :
     bareEndpointPair ν h f X 0 n M=0 ∧
     (∫ t in Ioc 0 L,(∫ z,bareForceIntegrand ν h f X t z
       ∂energyNormal (SlabCoord (Site n M)))/((((n:ℝ)+1)*area M:ℝ):ℂ))=
@@ -7169,12 +7170,12 @@ private theorem checkBareParts_of {F : Bool → Bool → PacketPoint → ℂ} {f
   intro ι fi T
   exact ⟨_,(b T).1,(b T).2⟩
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
     checkBareParts m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
   checkBareParts_of (bare_face_parts_limit hν p hm ℓ η)
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
-    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤ B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
     checkBareParts m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
   checkBareParts_of (bare_packet_parts_limit hν p hm hb η g)
 
@@ -7190,7 +7191,7 @@ variable {ν L : ℝ} {n M : ℕ} [NeZero M]
 local notation "Sites₀" => Site n M
 local notation "Legs₀" => SlabCoord Sites₀
 
-example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+example (hν : 0< ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
     let U := bareRoot ν n M
     let a := fun i => energyTestRow U (siteTestRow i)
     let H : Matrix Legs₀ Legs₀ ℂ := bareBranchBoard h X
@@ -7215,7 +7216,7 @@ private noncomputable def checkSpatial (n M : ℕ) [NeZero M] (ν X t : ℝ) (f 
         ((((n:ℝ)+1)*area M:ℝ):ℂ)
   ∑ d : Site n M,(6*line d P R^3*line d V S+18*line d P R^2*line d V R*line d P S)
 
-example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
+example (hν : 0< ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
     bareWorkPair ν h f X t n M=
       checkSpatial n M ν X t f (fun z j => -branchMatrix h z true j) ∧
     bareEndpointPair ν h f X t n M=
@@ -7223,7 +7224,7 @@ example (hν : 0<ν) (h f : PacketPoint → ℂ) (X t : ℝ) :
         ∑ b,barePositionSymbol ν 0 z false b*branchMatrix h z b j) :=
   ⟨bare_work_spatial hν h f X t,bare_end_spatial hν h f X t⟩
 
-example (hν : 0<ν) (p : 0≤L) (h f : PacketPoint → ℂ) (X : ℝ) :
+example (hν : 0< ν) (p : 0≤ L) (h f : PacketPoint → ℂ) (X : ℝ) :
     (∫ t in Ioc 0 L,(∫ z,bareForceIntegrand ν h f X t z ∂energyNormal Legs₀)/
       ((((n:ℝ)+1)*area M:ℝ):ℂ))=
     -(∫ t in Ioc 0 L,checkSpatial n M ν X t f (bareInitialSide h))+
@@ -7243,7 +7244,7 @@ private def checkSpatialLimit (m : ℕ → ℕ) [∀ n,NeZero (m n)] (ν L : ℝ
       Tendsto v atTop (𝓝 (∫ k : SlabWave,h (X,k)*
         (∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t (X,k)) ∂waveLaw))
 
-private theorem checkSpatialLimit_of (hν : 0<ν)
+private theorem checkSpatialLimit_of (hν : 0< ν)
     {F : Bool → Bool → PacketPoint → ℂ} {f : PacketPoint → ℂ}
     (a : BarePartsLimit m ν L F f) : checkSpatialLimit m ν L F f := by
   unfold checkSpatialLimit
@@ -7251,12 +7252,12 @@ private theorem checkSpatialLimit_of (hν : 0<ν)
   intro ι fi T
   exact ⟨_,(b T).1,(b T).2⟩
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
     checkSpatialLimit m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
   checkSpatialLimit_of hν (bare_face_parts_limit hν p hm ℓ η)
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
-    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤ B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
     checkSpatialLimit m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
   checkSpatialLimit_of hν (bare_packet_parts_limit hν p hm hb η g)
 
@@ -7317,12 +7318,12 @@ private theorem checkVolume_of {F : Bool → Bool → PacketPoint → ℂ} {f : 
   obtain ⟨u,_,t⟩ := bare_time_integral w
   exact ⟨w.size,e.size,w.input,e.input,fun j => (u j).2,t,i,z,eq⟩
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop) (ℓ η : ℝ) :
     checkVolume m ν L (faceMatrixEntry ν ℓ η ℓ) (fun x => faceImpactSymbol ν ℓ η ℓ x true) :=
   checkVolume_of (bare_face_volume hν p hm ℓ η)
 
-example (hν : 0<ν) (p : 0≤L) (hm : Tendsto m atTop atTop)
-    {B : ℝ} (hb : 0≤B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
+example (hν : 0< ν) (p : 0≤ L) (hm : Tendsto m atTop atTop)
+    {B : ℝ} (hb : 0≤ B) (η : ℝ) (g : C(PacketPoint,ℂ)) :
     checkVolume m ν L (bulkEntry ν B η g) (reflectedBulkSymbol ν B η g) :=
   checkVolume_of (bare_packet_volume hν p hm hb η g)
 
@@ -7334,29 +7335,29 @@ set_option maxHeartbeats 1400000
 variable {ν : ℝ}
 
 -- The physical position line carries both inverse frequency factors.
-example (hν : 0<ν) (X t : ℝ) (k : SlabWave) :
+example (hν : 0< ν) (X t : ℝ) (k : SlabWave) :
     shiftLink (barePositionSide ν 0) (barePositionSide ν t) (X,k)=
       (legPhase ν t true k+legPhase ν t false k)/(2*(bareFrequency ν (0,k):ℂ)^2) := by
   rw [bare_position_link hν]
   unfold bareWeightedLeg
   ring
 
-example (hν : 0<ν) :
-    ∃ C : ℝ,0<C ∧ ∀ t : ℝ,0≤t → ∀ X z,
+example (hν : 0< ν) :
+    ∃ C : ℝ,0< C ∧ ∀ t : ℝ,0≤ t → ∀ X z,
       (1+t)^((7:ℝ)/6)*‖∫ k : SlabWave,
         shiftLink (barePositionSide ν 0) (barePositionSide ν t) (X,k)*conj (stepWave z k)
-        ∂waveLaw‖≤C :=
+        ∂waveLaw‖≤ C :=
   bare_position_decay hν
 
 -- Both inequalities of R9 (79) with normalized Haar norms and a
 -- single constant before the time, the position and both L² inputs.
-example (hν : 0<ν) :
-    ∃ C : ℝ,0<C ∧ ∀ t : ℝ,0≤t → ∀ (X : ℝ) (h f : PacketPoint → ℂ),
+example (hν : 0< ν) :
+    ∃ C : ℝ,0< C ∧ ∀ t : ℝ,0≤ t → ∀ (X : ℝ) (h f : PacketPoint → ℂ),
       MemLp (fun k => h (X,k)) 2 waveLaw → MemLp (fun k => f (X,k)) 2 waveLaw →
       let B := C*(1+t)^(-(7:ℝ)/6)*√(∫ k : SlabWave,‖h (X,k)‖^2 ∂waveLaw)*
         √(∫ k : SlabWave,‖f (X,k)‖^2 ∂waveLaw)
-      ‖bareInfinitePair ν f X t (bareInitialSide h)‖≤B ∧
-        ‖bareInfinitePair ν f X t (bareEndSide ν h)‖≤B := by
+      ‖bareInfinitePair ν f X t (bareInitialSide h)‖≤ B ∧
+        ‖bareInfinitePair ν f X t (bareEndSide ν h)‖≤ B := by
   obtain ⟨C,p,b⟩ := bare_pair_decay hν
   refine ⟨C,p,?_⟩
   intro t ht X h f u v
@@ -7375,10 +7376,10 @@ private def checkHalfLine (ν C L : ℝ) (f : PacketPoint → ℂ) : Prop :=
         C*(1+L)^(-(1:ℝ)/6)*√(∫ k : SlabWave,‖h (X,k)‖^2 ∂waveLaw)*
           √(∫ k : SlabWave,‖f (X,k)‖^2 ∂waveLaw)
 
-example (hν : 0<ν) :
-    ∃ C : ℝ,0<C ∧ ∀ L : ℝ,0≤L →
+example (hν : 0< ν) :
+    ∃ C : ℝ,0< C ∧ ∀ L : ℝ,0≤ L →
       (∀ ℓ η : ℝ,checkHalfLine ν C L (fun x => faceImpactSymbol ν ℓ η ℓ x true)) ∧
-      (∀ B : ℝ,0≤B → ∀ (η : ℝ) (g : C(PacketPoint,ℂ)),
+      (∀ B : ℝ,0≤ B → ∀ (η : ℝ) (g : C(PacketPoint,ℂ)),
         checkHalfLine ν C L (reflectedBulkSymbol ν B η g)) :=
   bare_physical_tail hν
 
@@ -7392,7 +7393,7 @@ local notation "WaveH" => Lp ℂ 2 waveLaw
 
 -- Check the sign before the outer minus in (78), with the four
 -- denominators, both signed slots and all three free Haar waves.
-example (p : 0<ν) (h f : PacketPoint → ℂ)
+example (p : 0< ν) (h f : PacketPoint → ℂ)
     (u : Continuous (fun k : SlabWave => h (X,k)))
     (v : Continuous (fun k : SlabWave => f (X,k))) (t : ℝ) :
     let D := fun (g : PacketPoint → ℂ) (s : FourSigns) (k : FreeWaves) =>
@@ -7403,13 +7404,13 @@ example (p : 0<ν) (h f : PacketPoint → ℂ)
         (∏ i,(bareFrequency ν (X,closedWaves k i):ℂ)^2)) ∂freeLaw :=
   bare_cos_integral p u v t
 
-private noncomputable def checkQ3 (ν : ℝ) (p : 0<ν) (h f : SlabWave → ℂ) :=
+private noncomputable def checkQ3 (ν : ℝ) (p : 0< ν) (h f : SlabWave → ℂ) :=
   let D := fun (g : SlabWave → ℂ) (k : FreeWaves) =>
     ∑ i,(waveSign (collisionSigns i):ℂ)*bareFrequency ν (0,collisionWaves k i)*g (collisionWaves k i)
   (9*(π:ℂ)/16)*(∫ k,D h k*D f k/(∏ i,(bareFrequency ν (0,collisionWaves k i):ℂ)^2)
     ∂(regularResonance ν p : Measure FreeWaves))
 
-example (p : 0<ν) (h f : PacketPoint → ℂ)
+example (p : 0< ν) (h f : PacketPoint → ℂ)
     (u : Continuous (fun k : SlabWave => h (X,k)))
     (v : Continuous (fun k : SlabWave => f (X,k))) :
     IntegrableOn (bareInfiniteWork ν h f X) (Ioi 0) ∧
@@ -7420,17 +7421,17 @@ example (p : 0<ν) (h f : PacketPoint → ℂ)
 private def checkStrong80 (A : WaveH →L[ℂ] WaveH) (ν C L : ℝ) (f : PacketPoint → ℂ) : Prop :=
   ∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => f (X,k)) 2 waveLaw,
     ∃ d : MemLp (fun k => ∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t (X,k)) 2 waveLaw,
-      ‖d.toLp _+A (u.toLp _)‖≤C*(1+L)^(-(1:ℝ)/6)*‖u.toLp _‖
+      ‖d.toLp _+A (u.toLp _)‖≤ C*(1+L)^(-(1:ℝ)/6)*‖u.toLp _‖
 
 -- One bounded operator is fixed by the prescribed regular measure
 -- on every L² test. The same operator acts on both original rays.
-example (p : 0<ν) :
+example (p : 0< ν) :
     ∃ A : WaveH →L[ℂ] WaveH,
       (∀ (h f : SlabWave → ℂ),MemLp h 2 waveLaw → ∀ u : MemLp f 2 waveLaw,
         (∫ k,h k*A (u.toLp _) k ∂waveLaw)=checkQ3 ν p h f) ∧
-      ∃ C : ℝ,0<C ∧ ∀ L : ℝ,0≤L →
+      ∃ C : ℝ,0< C ∧ ∀ L : ℝ,0≤ L →
         (∀ ℓ η : ℝ,checkStrong80 A ν C L (fun x => faceImpactSymbol ν ℓ η ℓ x true)) ∧
-        (∀ B : ℝ,0≤B → ∀ (η : ℝ) (g : C(PacketPoint,ℂ)),
+        (∀ B : ℝ,0≤ B → ∀ (η : ℝ) (g : C(PacketPoint,ℂ)),
           checkStrong80 A ν C L (reflectedBulkSymbol ν B η g)) :=
   ⟨bareCollisionOperator ν p,fun _ _ u v => bare_operator_form p u v,bare_physical_strong p⟩
 
@@ -7445,32 +7446,32 @@ local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 local notation "S₀" => (fun n => Site n (m n))
 local notation "E₀" => (fun n => SlabCoord (S₀ n))
 
-private def checkJoint80 (p : 0<ν) (C : ℝ) (f : PacketPoint → ℂ) : Prop :=
+private def checkJoint80 (p : 0< ν) (C : ℝ) (f : PacketPoint → ℂ) : Prop :=
   ∃ u : MemLp f 2 (cellLaw.prod waveLaw),∃ z : JointH,
     (∀ᵐ X ∂cellLaw,∃ v : MemLp (fun k => f (X,k)) 2 waveLaw,
       (fun k => z (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (v.toLp _))) ∧
-    ∀ L : ℝ,0≤L → ∃ d : MemLp (fun x => ∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t x)
-      2 (cellLaw.prod waveLaw),‖d.toLp _+z‖≤C*(1+L)^(-(1:ℝ)/6)*‖u.toLp _‖
+    ∀ L : ℝ,0≤ L → ∃ d : MemLp (fun x => ∫ t in Ioc 0 L,bareDiagonal ν (branchMatrix f) t x)
+      2 (cellLaw.prod waveLaw),‖d.toLp _+z‖≤ C*(1+L)^(-(1:ℝ)/6)*‖u.toLp _‖
 
-example (p : 0<ν) :
-    ∃ C : ℝ,0<C ∧
+example (p : 0< ν) :
+    ∃ C : ℝ,0< C ∧
       (∀ ℓ η : ℝ,checkJoint80 p C (fun x => faceImpactSymbol ν ℓ η ℓ x true)) ∧
-      (∀ b : ℝ,0≤b → ∀ (η : ℝ) (f : C(PacketPoint,ℂ)),
+      (∀ b : ℝ,0≤ b → ∀ (η : ℝ) (f : C(PacketPoint,ℂ)),
         checkJoint80 p C (reflectedBulkSymbol ν b η f)) :=
   bare_physical_position p
 
 -- Expand the actual bracket difference. The source lasts Bn even when
 -- the fourth output is cut at L. The last term has not been discarded.
-private def checkCut115 (p : 0<ν) (he : ∀ n,0≤ε n) (B η : ℝ)
+private def checkCut115 (p : 0< ν) (he : ∀ n,0≤ ε n) (B η : ℝ)
     (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → Matrix (E₀ n) (E₀ n) ℂ)
     (f : PacketPoint → ℂ) (g : 𝓢(ℝ,ℂ)) : Prop :=
-  ∃ z : JointH,BarePositionAction ν p f z ∧ ∀ δ : ℝ,0<δ → ∀ᶠ L in atTop,
+  ∃ z : JointH,BarePositionAction ν p f z ∧ ∀ δ : ℝ,0< δ → ∀ᶠ L in atTop,
     ∃ (κ : ℕ → Type) (_ : ∀ j,Fintype (κ j)) (Q : ∀ j,κ j → SlabMode),
       (∀ j a,∃ b : ℤ,∃ c : ℂ,∀ y,(Q j a).coeff y=c*fourier b (unitAngle y)) ∧
       (∀ j x i k,slabSymbol (Q j) (reverseWave x) k i=slabSymbol (Q j) x i k) ∧
       RayFrozenRead m ν (shiftSpan B L) (branchMatrix f) Q ∧
       (∀ j,RaySourceError p he B L η F (Q j) (1/((j:ℝ)+1))) ∧
-      ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∀ᶠ j in atTop,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
         let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
         let u := wrappedWindow g n
         let r := sourceRead (n:=n) (M:=m n) ν 1 (ε n) (B*n) (η/n)
@@ -7478,11 +7479,11 @@ private def checkCut115 (p : 0<ν) (he : ∀ n,0≤ε n) (B η : ℝ)
         let w := Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law z
         ‖r (cutReturn U (F n U) (min L (B*n)) 0 (η/n))+
           r (fourthWick U (packetHessianL2 u w))-
-          r (fourthWick U (slabQuantize (Q j)-packetHessian u (oddSymbol d)))‖<δ
+          r (fourthWick U (slabQuantize (Q j)-packetHessian u (oddSymbol d)))‖< δ
 
-example (p : 0<ν) (he : ∀ n,0≤ε n)
+example (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (η : ℝ)
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤ B) (η : ℝ)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     checkCut115 (m:=m) p he B η (fun n U => faceHessian U (η/n))
@@ -7493,7 +7494,7 @@ example (p : 0<ν) (he : ∀ n,0≤ε n)
   ⟨face_diagonal_return p he scale hm hl hb η g hg,
     packet_diagonal_return p he scale hm hb η g hg f hf⟩
 
-example (p : 0<ν) {κ : Type} [Fintype κ] (Q : κ → SlabMode)
+example (p : 0< ν) {κ : Type} [Fintype κ] (Q : κ → SlabMode)
     (s : ∀ x i j,slabSymbol Q (reverseWave x) j i=slabSymbol Q x i j) :
     let A := bareOddMatrix (slabSymbol Q)
     let D := fun x => 2*(Complex.I*bareFrequency ν x)
@@ -7518,8 +7519,8 @@ local notation "E₀" => (fun n => SlabCoord (S₀ n))
 
 -- The true temperature source is normalized by the whole volume.
 -- In particular the endpoint difference has no extra coupling factor.
-example {n M : ℕ} [NeZero M] {e T : ℝ} (p : 0<ν) (v : 0≤e) (s : 3*e<ν^4)
-    (hn : 0<n) (ht : 0≤T) (ξ : ℝ)
+example {n M : ℕ} [NeZero M] {e T : ℝ} (p : 0< ν) (v : 0≤ e) (s : 3*e< ν^4)
+    (hn : 0< n) (ht : 0≤ T) (ξ : ℝ)
     (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) :
     let U := hartreeEnergyRoot n M p zero_le_one v s
     let C := complexStiffness (energyDriftMatrix U)
@@ -7531,33 +7532,33 @@ example {n M : ℕ} [NeZero M] {e T : ℝ} (p : 0<ν) (v : 0≤e) (s : 3*e<ν^4)
       (e:ℂ)*r (hartreePerturbation (hartreeProfile n M p zero_le_one v s) f) :=
   polar_wick_balance p v s hn ht ξ A
 
-private def checkPolar115 (p : 0<ν) (he : ∀ n,0≤ε n) (B η : ℝ)
+private def checkPolar115 (p : 0< ν) (he : ∀ n,0≤ ε n) (B η : ℝ)
     (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → Matrix (E₀ n) (E₀ n) ℂ)
     (f : PacketPoint → ℂ) (g : 𝓢(ℝ,ℂ)) : Prop :=
-  ∃ z : JointH,BarePositionAction ν p f z ∧ ∀ δ : ℝ,0<δ → ∀ᶠ L in atTop,
+  ∃ z : JointH,BarePositionAction ν p f z ∧ ∀ δ : ℝ,0< δ → ∀ᶠ L in atTop,
     ∃ (κ : Type) (_ : Fintype κ) (T : κ → SlabMode) (K : ℝ),
-      (∀ a,∃ b : ℤ,∃ c : ℂ,∀ y,(T a).coeff y=c*fourier b (unitAngle y)) ∧ 0≤K ∧
+      (∀ a,∃ b : ℤ,∃ c : ℂ,∀ y,(T a).coeff y=c*fourier b (unitAngle y)) ∧ 0≤ K ∧
       (∀ n,PairBound (Matrix.of (packetOdd (slabQuantize (n:=n) (M:=m n) T))) K) ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
         let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
         let b := hartreePerturbation (hartreeProfile n (m n) p zero_le_one (he n) s)
         let r := sourceRead (n:=n) (M:=m n) ν 1 (ε n) (B*n) (η/n)
         let w := Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law z
         ‖r (cutReturn U (F n U) (min L (B*n)) 0 (η/n))+
           r (fourthWick U (packetHessianL2 (wrappedWindow g n) w))+
-          (ε n:ℂ)*r (b (fourthWick U (packetOdd (slabQuantize T))))‖<δ
+          (ε n:ℂ)*r (b (fourthWick U (packetOdd (slabQuantize T))))‖< δ
 
-example (p : 0<ν) (he : ∀ n,0≤ε n)
+example (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤B) (η : ℝ)
+    (hm : Tendsto m atTop atTop) (hl : 0<ℓ) (hb : 0≤ B) (η : ℝ)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
     checkPolar115 (m:=m) p he B η (fun n U => faceHessian U (η/n))
       (fun x => faceImpactSymbol ν ℓ η ℓ x true) g :=
   face_polar_balance p he scale hm hl hb η g hg
 
-example (p : 0<ν) (he : ∀ n,0≤ε n)
+example (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hm : Tendsto m atTop atTop) (hb : 0≤B) (η : ℝ)
+    (hm : Tendsto m atTop atTop) (hb : 0≤ B) (η : ℝ)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     checkPolar115 (m:=m) p he B η
@@ -7578,43 +7579,43 @@ local notation "E₀" => (fun n => SlabCoord (S₀ n))
 
 -- R8 (65) in the actual normalization, with no variance, symmetry
 -- of the law, or gradient estimate left as an assumption.
-example {n M : ℕ} [NeZero M] {e K : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
+example {n M : ℕ} [NeZero M] {e K : ℝ} (p : 0< ν) (he : 0≤ e) (s : 3*e< ν^4)
     (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ)
-    (kp : 0≤K) (h : PairBound A K) (sym : ∀ i j,A i j=A j i)
+    (kp : 0≤ K) (h : PairBound A K) (sym : ∀ i j,A i j=A j i)
     (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j) :
     let U := hartreeEnergyRoot n M p zero_le_one he s
     let f := energyAppellTensor U (referenceGibbs U) (halfSlots A)
     (∫ x,‖hartreePerturbation (hartreeProfile n M p zero_le_one he s) f x‖^2
-      ∂gibbs n M ν 1 e)/slabVolume n M≤trueForceCost ν K :=
+      ∂gibbs n M ν 1 e)/slabVolume n M≤ trueForceCost ν K :=
   true_force_power p he s kp h sym odd
 
 -- Expand the two full clocks and the wave operator on almost every
 -- slice. Neither a polynomial trial nor a nonlinear correction remains.
-private def checkFourth115 (p : 0<ν) (he : ∀ n,0≤ε n) (B η : ℝ)
+private def checkFourth115 (p : 0< ν) (he : ∀ n,0≤ ε n) (B η : ℝ)
     (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → Matrix (E₀ n) (E₀ n) ℂ)
     (f : PacketPoint → ℂ) (g : 𝓢(ℝ,ℂ)) : Prop :=
   ∃ z : JointH,
     (∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => f (X,k)) 2 waveLaw,
       (fun k => z (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (u.toLp _))) ∧
-    ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
       let r := sourceRead (n:=n) (M:=m n) ν 1 (ε n) (B*n) (η/n)
       let w := Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law z
       ‖r (fourthWick U (integratedHessian (Ioc 0 (B*n)) (fourthOutput U (F n U)) (η/n)))+
-        r (fourthWick U (packetHessianL2 (wrappedWindow g n) w))‖<δ
+        r (fourthWick U (packetHessianL2 (wrappedWindow g n) w))‖< δ
 
-example (p : 0<ν) (he : ∀ n,0≤ε n)
+example (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    (hl : 0<ℓ) (hb : 0≤B) (η : ℝ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
+    {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    (hl : 0<ℓ) (hb : 0≤ B) (η : ℝ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
     checkFourth115 (m:=m) p he B η (fun n U => faceHessian U (η/n))
       (fun x => faceImpactSymbol ν ℓ η ℓ x true) g :=
   face_true_fourth_limit p he scale hr aspect hl hb η g hg
 
-example (p : 0<ν) (he : ∀ n,0≤ε n)
+example (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    (hb : 0≤B) (η : ℝ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    (hb : 0≤ B) (η : ℝ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     checkFourth115 (m:=m) p he B η
       (fun n U => bulkHessian U (packetHessian (wrappedWindow g n) f) B (η/n))
@@ -7634,10 +7635,10 @@ local notation "E₀" => (fun n => SlabCoord (S₀ n))
 
 -- R13 (115). Specify the original pairing, time, momentum reversal,
 -- volume, projection, slice action, sign and frequency integrals.
-private def checkReturn115 (p : 0<ν) (he : ∀ n,0≤ε n) (B : ℝ)
+private def checkReturn115 (p : 0< ν) (he : ∀ n,0≤ ε n) (B : ℝ)
     (F : ∀ n,Matrix (S₀ n) (S₀ n) ℝ → ℝ → Matrix (E₀ n) (E₀ n) ℂ)
     (g : 𝓢(ℝ,ℂ)) (z : ℝ → JointH) (b : ℕ → ℝ → ℂ) : Prop :=
-  ∀ d : ℝ,0<d → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+  ∀ d : ℝ,0< d → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
     let U := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
     let c := hartreeProfile n (m n) p zero_le_one (he n) s
     let h := fun η => fourthWick U (fullReturnHessian U (F n U η) (B*n) (η/n))
@@ -7648,17 +7649,17 @@ private def checkReturn115 (p : 0<ν) (he : ∀ n,0≤ε n) (B : ℝ)
     let v := fun η => b n η*r η (fourthWick U (packetHessianL2 (wrappedWindow g n)
       (Lp.compMeasurePreservingₗᵢ ℂ framePoint frame_point_law (z η))))
     (∀ η,IsHarmonicTwo U (duhamelForce U c (B*n) (η/n) (fourthWick U (F n U η))) (h η)) ∧
-      Integrable l ∧ Integrable v ∧ (∫ η,‖l η+v η‖)<d ∧ ‖(∫ η,l η)+(∫ η,v η)‖<d
+      Integrable l ∧ Integrable v ∧ (∫ η,‖l η+v η‖)< d ∧ ‖(∫ η,l η)+(∫ η,v η)‖< d
 
-private def checkAction115 (p : 0<ν) (f : ℝ → PacketPoint → ℂ) (z : ℝ → JointH) : Prop :=
-  Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+private def checkAction115 (p : 0< ν) (f : ℝ → PacketPoint → ℂ) (z : ℝ → JointH) : Prop :=
+  Continuous z ∧ (∃ K : ℝ,0≤ K ∧ ∀ η,‖z η‖≤ K) ∧
     ∀ η,∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => f η (X,k)) 2 waveLaw,
       (fun k => z η (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (u.toLp _))
 
-example (p : 0<ν) (he : ∀ n,0≤ε n)
+example (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hb : δ≤B)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    {α δ : ℝ} (ha : 0< α) (hd : 0< δ) (hb : δ≤ B)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
     ∃ z,checkAction115 p (fun η x => faceImpactSymbol ν ℓ η ℓ x true) z ∧
       checkReturn115 (m:=m) p he B (fun n U η => faceHessian U (η/n)) g z
@@ -7666,10 +7667,10 @@ example (p : 0<ν) (he : ∀ n,0≤ε n)
   obtain ⟨z,c,k,a,h⟩ := face_frequency_projection p he scale hl hr aspect ha hd hb g hg
   exact ⟨z,⟨c,k,a⟩,h⟩
 
-example (p : 0<ν) (he : ∀ n,0≤ε n)
+example (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    (hb : 0≤ B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     ∃ z,checkAction115 p (fun η => reflectedBulkSymbol ν B η f) z ∧
       ∀ β : 𝓢(ℝ,ℂ),checkReturn115 (m:=m) p he B
@@ -7689,7 +7690,7 @@ variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → �
 local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 
 -- R13 (110). Check the full tensor and all fourth normal equations.
-example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
+example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0< ν) (he : 0≤ e) (s : 3*e< ν^4)
     (A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
     (sym : ∀ i j,A i j=A j i)
     (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j) (T ξ : ℝ) :
@@ -7719,33 +7720,33 @@ private def checkWeighted110 {n M : ℕ} [NeZero M] (W : Matrix (Site n M) (Site
       fourthWick W (fullReturnHessian W (A η) (B*n) (η/n)))
   let v := fun η => b η*read η (fourthWick W (packetHessianL2 u (bareFrameClass (z η))))
   (∀ η,ReturnProjection W c (A η) (B*n) (η/n)) ∧ Integrable h ∧ Integrable v ∧
-    dist y (a*((∫ η,h η)-(∫ η,v η)))<r
+    dist y (a*((∫ η,h η)-(∫ η,v η)))< r
 
-variable (p : 0<ν) (he : ∀ n,0≤ε n)
+variable (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
 include scale hl hr aspect
-local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
-local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+local notation "U₀" => (fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n< ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
 
-example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hb : δ≤B)
+example {α δ : ℝ} (ha : 0< α) (hd : 0< δ) (hb : δ≤ B)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
-    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤ K ∧ ∀ η,‖z η‖≤ K) ∧
       (∀ η,BarePositionAction ν p (fun x => faceImpactSymbol ν ℓ η ℓ x true) (z η)) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
         checkWeighted110 (U₀ n s) (c₀ n s) ν (ε n) B
           (fun η => faceHessian (U₀ n s) (η/n)) (faceAngularDensity n (α*ε n^2) δ B)
           (wrappedWindow g n) z ((ε n:ℂ)^2*((n:ℂ)+1))
           (middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (U₀ n s) ν (ε n))) r :=
   face_weighted_return p he scale hl hr aspect ha hd hb g hg
 
-example (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+example (hb : 0≤ B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
-    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤ K ∧ ∀ η,‖z η‖≤ K) ∧
       (∀ η,BarePositionAction ν p (reflectedBulkSymbol ν B η f) (z η)) ∧
-      ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤ a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
         let u := wrappedWindow g n
         checkWeighted110 (U₀ n s) (c₀ n s) ν (ε n) B
           (fun η => bulkHessian (U₀ n s) (packetHessian u f) B (η/n)) β u z ((ε n:ℂ)^2*n)
@@ -7764,17 +7765,17 @@ variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → �
 local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 
 -- R12 (106)–(107), with the original reversal, volume and both clocks.
-example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
-    (hn : 0<n) (hl : 0<ℓ) {u : Fin (n+1) → ℂ} (hu : cMass u=1) :
+example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0< ν) (he : 0≤ e) (s : 3*e< ν^4)
+    (hn : 0< n) (hl : 0<ℓ) {u : Fin (n+1) → ℂ} (hu : cMass u=1) :
     let W := hartreeEnergyRoot n M p zero_le_one he s
     let Q := fun f => fourthWick W (packetHessianL2 u (bareFrameClass f))
     let h := responseVector (M:=M) p he s hn hl hu
     let v := responseVelocity (M:=M) (ℓ:=ℓ) p he s u
     h 0=0 ∧ ContinuousOn h (Ici 0) ∧ Continuous v ∧
-    (∀ t,0≤t → HasDerivWithinAt h (v t) (Ici 0) t) ∧
-    (∀ a b : ℝ,0≤a → 0≤b → ‖h b-h a‖≤
+    (∀ t,0≤ t → HasDerivWithinAt h (v t) (Ici 0) t) ∧
+    (∀ a b : ℝ,0≤ a → 0≤ b → ‖h b-h a‖≤
       shortSourceCost ν (1/ℓ)*Real.sqrt 2*Real.sqrt |b-a|) ∧
-    (∀ b : ℝ,0≤b → ∀ f : JointH,(∫ x,f x*h b x ∂cellLaw.prod waveLaw)=
+    (∀ b : ℝ,0≤ b → ∀ f : JointH,(∫ x,f x*h b x ∂cellLaw.prod waveLaw)=
       (∫ x,oscillatorySource ν 1 e (n*b/ℓ) 0 x*Q f (momentumReverse x)
         ∂gibbs n M ν 1 e)/(slabVolume n M:ℂ)) ∧
     (∀ b : ℝ,∀ f : JointH,(∫ x,f x*v b x ∂cellLaw.prod waveLaw)=
@@ -7783,10 +7784,10 @@ example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
   slab_response p he s hn hl hu
 
 -- R13 (116), before substituting the propagated collision symbol.
-example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0<ν) (he : 0≤e) (s : 3*e<ν^4)
-    (hn : 0<n) (hl : 0<ℓ) (hb : 0≤B) {u : Fin (n+1) → ℂ} (hu : cMass u=1)
+example {n M : ℕ} [NeZero M] {e : ℝ} (p : 0< ν) (he : 0≤ e) (s : 3*e< ν^4)
+    (hn : 0< n) (hl : 0<ℓ) (hb : 0≤ B) {u : Fin (n+1) → ℂ} (hu : cMass u=1)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B))
-    {β : 𝓢(ℝ,ℂ)} (inv : ∀ t,0≤t → (∫ η,β η*portPhase η t)=sourceTimeTest ℓ B ψ t)
+    {β : 𝓢(ℝ,ℂ)} (inv : ∀ t,0≤ t → (∫ η,β η*portPhase η t)=sourceTimeTest ℓ B ψ t)
     {Y : ℝ → JointH} (iY : IntegrableOn Y (Ioc 0 B)) :
     let v := responseVelocity (M:=M) (ℓ:=ℓ) p he s u
     let h := responseVector (M:=M) p he s hn hl hu
@@ -7810,21 +7811,21 @@ private def checkResponse116 {n M : ℕ} [NeZero M] (W : Matrix (Site n M) (Site
   let v := fun η => b η*(∫ t in Ioc 0 (ℓ*B),portPhase (η/ℓ) t*
     (∫ x,z η x*v₀ t x ∂cellLaw.prod waveLaw))
   IsSlabResponse W ν e ℓ u h₀ v₀ ∧ (∀ η,ReturnProjection W c (A η) (B*n) (η/n)) ∧ Integrable h ∧ Integrable v ∧
-    dist y (a*((∫ η,h η)-(∫ η,v η)))<r
+    dist y (a*((∫ η,h η)-(∫ η,v η)))< r
 
-variable (p : 0<ν) (he : ∀ n,0≤ε n)
+variable (p : 0< ν) (he : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
 include scale hl hr aspect
-local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
-local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+local notation "U₀" => (fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n< ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
 
-example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hb : δ≤B)
+example {α δ : ℝ} (ha : 0< α) (hd : 0< δ) (hb : δ≤ B)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
-    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤ K ∧ ∀ η,‖z η‖≤ K) ∧
       (∀ η,BarePositionAction ν p (fun x => faceImpactSymbol ν ℓ η ℓ x true) (z η)) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
-        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
+        ∃ hn : 0< n,∃ hu : cMass (wrappedWindow g n)=1,
         let h := responseVector (M:=m n) p (he n) s hn hl hu
         let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s (wrappedWindow g n)
         checkResponse116 (U₀ n s) (c₀ n s) ν (ε n) ℓ B
@@ -7833,14 +7834,14 @@ example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hb : δ≤B)
           (middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (U₀ n s) ν (ε n))) r :=
   face_response_return p he scale hl hr aspect ha hd hb g hg
 
-example (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+example (hb : 0≤ B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
-    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤K ∧ ∀ η,‖z η‖≤K) ∧
+    ∃ z : ℝ → JointH,Continuous z ∧ (∃ K : ℝ,0≤ K ∧ ∀ η,‖z η‖≤ K) ∧
       (∀ η,BarePositionAction ν p (reflectedBulkSymbol ν B η f) (z η)) ∧
-      ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
-        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+      ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤ a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
+        ∃ hn : 0< n,∃ hu : cMass (wrappedWindow g n)=1,
         let h := responseVector (M:=m n) p (he n) s hn hl hu
         let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s (wrappedWindow g n)
         let u := wrappedWindow g n
@@ -7861,7 +7862,7 @@ variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → �
 local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 
 -- (113) and the original wave operator, including all reflected legs.
-example (p : 0<ν) (f : C(PacketPoint,ℂ)) {a : ℝ} (ha : 0≤a) :
+example (p : 0< ν) (f : C(PacketPoint,ℂ)) {a : ℝ} (ha : 0≤ a) :
     let ray := fun x : PacketPoint =>
       let k := normalAngle x.2.1
       let d := limitingNormalMass ν x.2.2.1 x.2.2.2
@@ -7874,31 +7875,31 @@ example (p : 0<ν) (f : C(PacketPoint,ℂ)) {a : ℝ} (ha : 0≤a) :
           ⇑(bareCollisionOperator ν p (u.toLp _)) :=
   ⟨forward_class_ae p f ha,forward_collision_slice p f ha⟩
 
-example (p : 0<ν) (hb : 0≤B) (η : ℝ) (f : C(PacketPoint,ℂ)) (z : JointH)
+example (p : 0< ν) (hb : 0≤ B) (η : ℝ) (f : C(PacketPoint,ℂ)) (z : JointH)
     (hz : ∀ᵐ X ∂cellLaw,∃ u : MemLp (fun k => reflectedBulkSymbol ν B η f (X,k)) 2 waveLaw,
       (fun k => z (X,k)) =ᵐ[waveLaw] ⇑(bareCollisionOperator ν p (u.toLp _))) :
     z=∫ a in Ioc 0 B,portPhase η a • jointCollision p (forwardClass ν f a) :=
   forward_collision_fourier p hb η f hz
 
 -- The exchange is bilinear, including for complex symbols.
-example (p : 0<ν) (g h : JointH) :
+example (p : 0< ν) (g h : JointH) :
     (∫ x,jointCollision p g x*h x ∂cellLaw.prod waveLaw)=
       (∫ x,g x*jointCollision p h x ∂cellLaw.prod waveLaw) :=
   joint_collision_exchange p g h
 
 -- Check the full weak test up to the transport adjoint in (116).
-variable (p : 0<ν) (he : ∀ n,0≤ε n)
-local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
-local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+variable (p : 0< ν) (he : ∀ n,0≤ ε n)
+local notation "U₀" => (fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n< ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
 
 example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    (hb : 0≤ B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
-    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
-        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤ a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
+        ∃ hn : 0< n,∃ hu : cMass (wrappedWindow g n)=1,
         let u := wrappedWindow g n
         let h := responseVector (M:=m n) p (he n) s hn hl hu
         let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s u
@@ -7914,7 +7915,7 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
         IsSlabResponse W ν (ε n) ℓ u h v ∧
         (∀ η,ReturnProjection W (c₀ n s) (A η) (B*n) (η/n)) ∧ Integrable high ∧
         IntegrableOn left (Ioc 0 (ℓ*B)) ∧
-        dist (∫ t in Ioc 0 (ℓ*B),left t) ((ε n:ℂ)^2*n*(∫ η,high η))<r :=
+        dist (∫ t in Ioc 0 (ℓ*B),left t) ((ε n:ℂ)^2*n*(∫ η,high η))< r :=
   packet_forward_return p he scale hl hr aspect hb g hg f hf cp sp
 
 end
@@ -7928,7 +7929,7 @@ variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → �
 local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 
 -- R13 (113), (116). Check the weights and both directions on the original measure.
-example (p : 0<ν) {a : ℝ} (ha : 0≤a) (s : Bool) (f : JointH) :
+example (p : 0< ν) {a : ℝ} (ha : 0≤ a) (s : Bool) (f : JointH) :
     MeasurePreserving (slabRay ν s a) (cellLaw.prod waveLaw) (cellLaw.prod waveLaw) ∧
     ‖rayTransport p s a‖≤1 ∧ Continuous (fun t => rayTransport p s t f) ∧
     (⇑(rayTransport p s a f) =ᵐ[cellLaw.prod waveLaw] fun x =>
@@ -7936,18 +7937,18 @@ example (p : 0<ν) {a : ℝ} (ha : 0≤a) (s : Bool) (f : JointH) :
         rayCount ν s a x : ℝ):ℂ)*f (rayLegMap ν s a (rayCount ν s a x) x)) :=
   ⟨slab_ray_law p ha s,ray_transport_norm p s a,ray_transport_cont p s f,ray_transport_ae p s ha f⟩
 
-example (p : 0<ν) {a : ℝ} (ha : 0≤a) (f g : JointH) :
+example (p : 0< ν) {a : ℝ} (ha : 0≤ a) (f g : JointH) :
     (rayTransport p false a).adjoint=rayTransport p true a ∧
     (∫ x,rayTransport p true a f x*g x ∂cellLaw.prod waveLaw)=
       (∫ x,f x*rayTransport p false a g x ∂cellLaw.prod waveLaw) :=
   ⟨ray_transport_adjoint p ha,ray_transport_exchange p ha f g⟩
 
-example (p : 0<ν) (t : ℝ) :
+example (p : 0< ν) (t : ℝ) :
     ⇑(zeroCollisionVector ν ℓ t) =ᵐ[cellLaw.prod waveLaw] fun x =>
       zeroCollisionStep ν ℓ (ℓ*x.1) t x.2 :=
   zero_collision_vector_ae p ℓ t
 
-example (p : 0<ν) (hl : 0<ℓ) (f : C(PacketPoint,ℂ))
+example (p : 0< ν) (hl : 0<ℓ) (f : C(PacketPoint,ℂ))
     {h : ℝ → JointH} (c : ContinuousOn h (Ici 0)) (t : ℝ) :
     (∫ w in Ioc 0 t,responsePair (forwardClass ν f (w/ℓ)) (jointCollision p (h (t-w))))=
       responsePair ((response_test_mem f).toLp _)
@@ -7955,18 +7956,18 @@ example (p : 0<ν) (hl : 0<ℓ) (f : C(PacketPoint,ℂ))
   slab_volterra_pair p hl f c t
 
 -- Ambient space-time pairing with the original fourth and sixth returns.
-variable (p : 0<ν) (he : ∀ n,0≤ε n)
-local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
-local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+variable (p : 0< ν) (he : ∀ n,0≤ ε n)
+local notation "U₀" => (fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n< ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
 
 example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    (hb : 0≤ B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
-    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
-        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤ a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
+        ∃ hn : 0< n,∃ hu : cMass (wrappedWindow g n)=1,
         let u := wrappedWindow g n
         let h := responseVector (M:=m n) p (he n) s hn hl hu
         let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s u
@@ -7982,7 +7983,7 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
         IsSlabResponse W ν (ε n) ℓ u h v ∧
         (∀ η,ReturnProjection W (c₀ n s) (A η) (B*n) (η/n)) ∧ Integrable high ∧
         dist (∫ t in Ioc 0 (ℓ*B),∫ x,φ t x*y t x ∂cellLaw.prod waveLaw)
-          ((ε n:ℂ)^2*n*(∫ η,high η))<r :=
+          ((ε n:ℂ)^2*n*(∫ η,high η))< r :=
   packet_weak_return p he scale hl hr aspect hb g hg f hf cp sp
 
 end
@@ -7996,8 +7997,8 @@ variable {ν ℓ B : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → �
 local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 
 -- R12 §5 and R13 §1. Test the actual limiting measure and the full operators.
-example (p : 0<ν) (i : Option Bool) (f : JointH) (hl : 0<ℓ) (t : ℝ)
-    (s : Bool) {a : ℝ} (ha : 0≤a) :
+example (p : 0< ν) (i : Option Bool) (f : JointH) (hl : 0<ℓ) (t : ℝ)
+    (s : Bool) {a : ℝ} (ha : 0≤ a) :
     MeasurePreserving (fun k : FreeWaves =>
       (axisWave i k.1,axisWave i k.2.1,axisWave i k.2.2))
       (regularResonance ν p : Measure FreeWaves) (regularResonance ν p : Measure FreeWaves) ∧
@@ -8013,26 +8014,26 @@ example : closure {f : JointH | ∃ g : C(PacketPoint,ℂ),SlabTestParity g ∧
 
 example {n M : ℕ} [NeZero M] {U : Matrix (Site n M) (Site n M) ℝ}
     {e : ℝ} {u : Fin (n+1) → ℂ} {h v : ℝ → JointH} (a : IsSlabResponse U ν e ℓ u h v) :
-    ∀ b c : ℝ,0≤b → 0≤c →
+    ∀ b c : ℝ,0≤ b → 0≤ c →
       ‖slabParity.orthogonalProjection (h c)-slabParity.orthogonalProjection (h b)‖≤
         responseCost ν ℓ*Real.sqrt |c-b| :=
   (parity_response a).2.2.2.2.1
 
 -- Check (116) in the closed space with the projected response inside the time integral.
-variable (p : 0<ν) (he : ∀ n,0≤ε n)
-local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
-local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+variable (p : 0< ν) (he : ∀ n,0≤ ε n)
+local notation "U₀" => (fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n< ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
 
 example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    (hb : 0≤B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    (hb : 0≤ B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hm : MirrorOddSymbol f)
     (hy : ∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → f (x.1,x.2.1,-x.2.2.1,x.2.2.2)=f x)
     (hz : ∀ x : PacketPoint,x.1 ∈ Icc (0:ℝ) 1 → f (x.1,x.2.1,x.2.2.1,-x.2.2.2)=f x)
     {ψ : ℝ → ℂ} (cp : ContDiff ℝ ∞ ψ) (sp : tsupport ψ ⊆ Ioo 0 (ℓ*B)) :
-    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
-      ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
-        ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+    ∃ β : 𝓢(ℝ,ℂ),(∀ a,0≤ a → (∫ η,β η*portPhase η a)=sourceTimeTest ℓ B ψ a) ∧
+      ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
+        ∃ hn : 0< n,∃ hu : cMass (wrappedWindow g n)=1,
         let u := wrappedWindow g n
         let h := responseVector (M:=m n) p (he n) s hn hl hu
         let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s u
@@ -8051,7 +8052,7 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
           h' t+(∫ w in Ioc 0 t,rayTransport p false (w/ℓ) (jointCollision p (h' (t-w))))-
             zeroCollisionVector ν ℓ t) ∧
         dist (∫ t in Ioc 0 (ℓ*B),∫ x,(φ t : JointH) x*(y t : JointH) x ∂cellLaw.prod waveLaw)
-          ((ε n:ℂ)^2*n*(∫ η,high η))<r := by
+          ((ε n:ℂ)^2*n*(∫ η,high η))< r := by
   have hf : SlabTestParity f := by
     rintro (_|(_|_)) x hx
     · exact (hm x hx).trans (neg_one_mul _).symm
@@ -8073,11 +8074,11 @@ local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 variable {δ α z : ℝ}
 
 -- R12 §6 item 3, in the original variables and with the entire dX dk pairing.
-example (p : 0<ν) (hl : 0<ℓ) (n : ℕ) (hz : 0≤z) (hd : 0<δ) (hB : δ≤B)
-    {Z y v : ℝ → JointH} (c : Continuous Z) (k : ∃ C : ℝ,0≤C ∧ ∀ η,‖Z η‖≤C)
+example (p : 0< ν) (hl : 0<ℓ) (n : ℕ) (hz : 0≤ z) (hd : 0< δ) (hB : δ≤ B)
+    {Z y v : ℝ → JointH} (c : Continuous Z) (k : ∃ C : ℝ,0≤ C ∧ ∀ η,‖Z η‖≤ C)
     (action : ∀ η,BarePositionAction ν p (fun x => faceImpactSymbol ν ℓ η ℓ x true) (Z η))
     (o : y 0=0) (cy : Continuous y) (d : Continuous v)
-    (g : ∀ b,0≤b → HasDerivWithinAt y (v b) (Ici 0) b) :
+    (g : ∀ b,0≤ b → HasDerivWithinAt y (v b) (Ici 0) b) :
     (∫ η,faceAngularDensity n z δ B η*responseTransform ℓ B η v (Z η))=
       ∫ h in Ioc δ B,(((z*n)^2*h*Real.exp (-(z*n)*h)/(ℓ*h):ℝ):ℂ)*
         (∫ b in Ioc 0 (ℓ*h),responsePair (forwardCumulative ν ℓ (ℓ*h-b)) (jointCollision p (y b))) := by
@@ -8087,14 +8088,14 @@ example (p : 0<ν) (hl : 0<ℓ) (n : ℕ) (hz : 0≤z) (hd : 0<δ) (hB : δ≤B)
   rw [tent_slope_weight _ _ (hd.trans hh.1)]
   simp only [recordWeight,faceTimeRead,faceDrive,joint_collision_exchange]
 
-example (p : 0<ν) (hl : 0<ℓ) (t : ℝ) :
+example (p : 0< ν) (hl : 0<ℓ) (t : ℝ) :
     ⇑(forwardCumulative ν ℓ t) =ᵐ[cellLaw.prod waveLaw] fun x =>
       zeroCollisionStep ν ℓ (ℓ*x.1) t (-x.2.1,x.2.2) :=
   forward_cumulative_reverse p hl t
 
 -- R13 (117), including the minus sign, the Jacobian and the actual time space.
-example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B) :
-    let W := fun b y : ℝ => if b≤y/α then
+example (p : 0< ν) (hl : 0<ℓ) (ha : 0< α) (hd : 0< δ) (hB : δ≤ B) :
+    let W := fun b y : ℝ => if b≤ y/α then
       ((y*Real.exp (-y)/(y/α):ℝ):ℂ) • jointCollision p (forwardCumulative ν ℓ (y/α-b)) else 0
     (∀ b,IntegrableOn (W b) (Ioc (α*δ*ℓ) (α*B*ℓ))) ∧
     ((fun b => (faceWeightVector p ℓ α δ B b : JointH)) =ᵐ[volume.restrict (Ioc 0 (ℓ*B))]
@@ -8102,16 +8103,16 @@ example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B) :
   ⟨face_weight_integrable p hl ha hd hB,(face_weight_ae p ℓ α δ B).trans
     (ae_of_all _ (face_weight_formula p hl ha hd hB))⟩
 
-variable (p : 0<ν) (he : ∀ n,0≤ε n)
-local notation "U₀" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
-local notation "c₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+variable (p : 0< ν) (he : ∀ n,0≤ ε n)
+local notation "U₀" => (fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "c₀" => (fun n (s : 3*ε n< ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
 
 example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-    (ha : 0<α) (hd : 0<δ) (hB : δ≤B)
+    (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+    (ha : 0< α) (hd : 0< δ) (hB : δ≤ B)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) :
-    ∀ r : ℝ,0<r → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
-      ∃ hn : 0<n,∃ hu : cMass (wrappedWindow g n)=1,
+    ∀ r : ℝ,0< r → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
+      ∃ hn : 0< n,∃ hu : cMass (wrappedWindow g n)=1,
       let u := wrappedWindow g n
       let h := responseVector (M:=m n) p (he n) s hn hl hu
       let v := responseVelocity (M:=m n) (ℓ:=ℓ) p (he n) s u
@@ -8127,7 +8128,7 @@ example (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
       (∀ η,ReturnProjection W (c₀ n s) (A η) (B*n) (η/n)) ∧ Integrable high ∧
       dist (middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap W ν (ε n)))
         ((∫ b in Ioc 0 (ℓ*B),∫ x,(faceWeightVector p ℓ α δ B b : JointH) x*
-          (y b : JointH) x ∂cellLaw.prod waveLaw)+(ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,high η))<r :=
+          (y b : JointH) x ∂cellLaw.prod waveLaw)+(ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,high η))< r :=
   face_weak_return p he scale hl hr aspect ha hd hB g hg
 
 end
@@ -8143,33 +8144,33 @@ variable {ν ℓ B : ℝ}
 local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 
 -- R13 (118), with the physical time variable in both directions.
-example (p : 0<ν) (hl : 0<ℓ) (f : ParityTimeSpace (ℓ*B)) :
+example (p : 0< ν) (hl : 0<ℓ) (f : ParityTimeSpace (ℓ*B)) :
     ∀ᵐ t ∂volume.restrict (Ioc 0 (ℓ*B)), (timeVolterra p ℓ (ℓ*B) true f t : JointH)=
       ∫ w in Ioc 0 (ℓ*B-t),jointCollision p (rayTransport p true (w/ℓ) (f (t+w))) :=
   time_volterra_backward p hl f
 
-example (p : 0<ν) (hl : 0<ℓ) (f : ParityTimeSpace (ℓ*B)) :
+example (p : 0< ν) (hl : 0<ℓ) (f : ParityTimeSpace (ℓ*B)) :
     ∀ᵐ t ∂volume.restrict (Ioc 0 (ℓ*B)), (timeVolterra p ℓ (ℓ*B) false f t : JointH)=
       ∫ w in Ioc 0 t,rayTransport p false (w/ℓ) (jointCollision p (f (t-w))) :=
   time_volterra_forward p hl f (y:=fun t => (f t : JointH)) (Filter.EventuallyEq.refl _ _)
 
-example (p : 0<ν) (hl : 0<ℓ) (f g : ParityTimeSpace (ℓ*B)) :
+example (p : 0< ν) (hl : 0<ℓ) (f g : ParityTimeSpace (ℓ*B)) :
     (∫ t in Ioc 0 (ℓ*B),responsePair (timeVolterra p ℓ (ℓ*B) true f t) (g t))=
       ∫ t in Ioc 0 (ℓ*B),responsePair (f t) (timeVolterra p ℓ (ℓ*B) false g t) :=
   time_volterra_pair p hl f g
 
-example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) (s : Bool) (j : ℕ) :
+example (p : 0< ν) (hl : 0<ℓ) (hb : 0≤ B) (s : Bool) (j : ℕ) :
     ‖timeVolterra p ℓ (ℓ*B) s ^ j‖ ≤ (ℓ*B*‖jointCollision p‖)^j / (j.factorial:ℝ) :=
   time_volterra_power p ℓ (mul_nonneg hl.le hb) s j
 
-example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) (s : Bool) :
+example (p : 0< ν) (hl : 0<ℓ) (hb : 0≤ B) (s : Bool) :
     let K := timeVolterra p ℓ (ℓ*B) s
     Summable (fun j : ℕ => (-K)^j) ∧
     (1+K)*(∑' j : ℕ,(-K)^j)=1 ∧ (∑' j : ℕ,(-K)^j)*(1+K)=1 :=
   ⟨time_neumann p ℓ (mul_nonneg hl.le hb) s,time_resolvent_right p ℓ (mul_nonneg hl.le hb) s,
     time_resolvent_left p ℓ (mul_nonneg hl.le hb) s⟩
 
-example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) (α δ : ℝ) {y : ℝ → JointH}
+example (p : 0< ν) (hl : 0<ℓ) (hb : 0≤ B) (α δ : ℝ) {y : ℝ → JointH}
     (c : ContinuousOn y (Ici 0)) :
     let P := faceWeightVector p ℓ α δ B
     let φ := (∑' j : ℕ,(-timeVolterra p ℓ (ℓ*B) true)^j) P
@@ -8196,7 +8197,7 @@ local notation "src" => drivenSourceField
 local notation "jointLaw" => Measure.prod cellLaw waveLaw
 
 -- R1 Green identity on both outgoing half-spaces, with the original ray weight.
-example (p : 0<ν) (hl : 0<ℓ) (f : JointH) :
+example (p : 0< ν) (hl : 0<ℓ) (f : JointH) :
     (∫ r in Ioc 0 τ,∫ w,impactSign (exitSide w)*
       ((exitSpeed ν w*(1-exitReflection ν w)/2:ℝ):ℂ)*
       ((rayEnergy ν false (max (r/ℓ) 0) (exitPoint w):ℂ)*
@@ -8204,14 +8205,14 @@ example (p : 0<ν) (hl : 0<ℓ) (f : JointH) :
     (ℓ:ℂ)*(∫ x,zeroCollisionStep ν ℓ (ℓ*x.1) τ (reflectNormal x.2)*f x ∂jointLaw) :=
   reflected_green_step p hl τ f
 
-example (p : 0<ν) :
+example (p : 0< ν) :
     Measurable (src p ℓ B) ∧
     Integrable (src p ℓ B) ((volume.restrict (Ioc 0 (ℓ*B))).prod jointLaw) ∧
     ∀ᵐ b ∂volume.restrict (Ioc 0 (ℓ*B)),
       (fun x => src p ℓ B (b,x)) =ᵐ[jointLaw] ⇑(jointCollision p (drivenTime p ℓ B b)) :=
   driven_source_represents p ℓ B
 
-example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) :
+example (p : 0< ν) (hl : 0<ℓ) (hb : 0≤ B) :
     ∀ᵐ t ∂volume.restrict (Ioc 0 (ℓ*B)), ∀ᵐ x ∂jointLaw,
       Integrable (fun b => collisionRay ν ℓ (src p ℓ B) t (b,x)) (volume.restrict (Ioc 0 t)) ∧
       (drivenTime p ℓ B t : JointH) x=zeroCollisionStep ν ℓ (ℓ*x.1) t x.2-
@@ -8219,7 +8220,7 @@ example (p : 0<ν) (hl : 0<ℓ) (hb : 0≤B) :
           src p ℓ B (b,slabRay ν false (max ((t-b)/ℓ) 0) x) :=
   characteristic_bulk p hl hb (driven_source_represents p ℓ B)
 
-example (p : 0<ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
+example (p : 0< ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
     ∀ᵐ q ∂(volume.restrict (Ioc 0 τ)).prod waveLaw,
       IntegrableOn (exitSource ν ℓ (src p ℓ B) q) (Ioo 0 q.1) ∧
       drivenCharacteristic ν ℓ (src p ℓ B) q.1 (exitPoint q.2)=
@@ -8228,7 +8229,7 @@ example (p : 0<ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
   exact ⟨i,characteristic_exit ..⟩
 
 -- Expand both R1 readings, including the common injected bath term.
-example (p : 0<ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
+example (p : 0< ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
     let J := fun g : ℝ × SlabWave → ℂ =>
       (∫ t in Ioc 0 τ,∫ w,impactSign (exitSide w)*
         ((exitSpeed ν w*(1-exitReflection ν w)/2:ℝ):ℂ)*
@@ -8238,13 +8239,13 @@ example (p : 0<ν) (hl : 0<ℓ) (ht : τ≤ℓ*B) :
         (reflectNormal x.2)*(jointCollision p (drivenTime p ℓ B b)) x ∂jointLaw) :=
   driven_bath_formula p hl ht (driven_source_represents p ℓ B)
 
-example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B) :
+example (p : 0< ν) (hl : 0<ℓ) (ha : 0< α) (hd : 0< δ) (hB : δ≤ B) :
     parityTimePair (faceWeightVector p ℓ α δ B) (drivenTime p ℓ B)=
       ∫ y in Ioc (α*δ*ℓ) (α*B*ℓ),((y*Real.exp (-y):ℝ):ℂ)*
         (bathAverage ν (freeExit ν ℓ) (y/α)-bathAverage ν (drivenExit ν ℓ (src p ℓ B)) (y/α)) :=
   prescribed_bath_target p hl ha hd hB
 
-example (p : 0<ν) (hl : 0<ℓ) (ha : 0<α) (hd : 0<δ) (hB : δ≤B)
+example (p : 0< ν) (hl : 0<ℓ) (ha : 0< α) (hd : 0< δ) (hB : δ≤ B)
     {y : ℝ → JointH} (c : ContinuousOn y (Ici 0)) :
     parityTimePair (prescribedTest p ℓ α δ B) (parityWeakVector p ℓ B c)=
       parityTimePair (faceWeightVector p ℓ α δ B) (parityTimeResponse (ℓ*B) c)-
@@ -8264,7 +8265,7 @@ variable {ν ℓ α δ B : ℝ}
 local notation "JointH" => Lp ℂ 2 (cellLaw.prod waveLaw)
 
 -- The list is chosen before the microscopic sequence, in the original symmetry space.
-example (p : 0<ν) :
+example (p : 0< ν) :
     Tendsto (fun j => ((prescribedLists p ℓ α δ B j).map fun a =>
       parityProduct (ℓ*B) a.smooth.continuous (parityPolynomial a.poly)).sum)
       atTop (𝓝 (prescribedTest p ℓ α δ B)) :=
@@ -8276,7 +8277,7 @@ example (a : FixedProduct (ℓ*B)) :
   ⟨a.smooth,a.inside,parity_polynomial_smooth _⟩
 
 -- The same cost works on every board, for every pair of time tests.
-example (p : 0<ν) (hl : 0<ℓ) {n M : ℕ} [NeZero M] {e : ℝ}
+example (p : 0< ν) (hl : 0<ℓ) {n M : ℕ} [NeZero M] {e : ℝ}
     {V : Matrix (Site n M) (Site n M) ℝ} {u : Fin (n+1) → ℂ} {y v : ℝ → JointH}
     (h : IsSlabResponse V ν e ℓ u y v) (φ ψ : ParityTimeSpace (ℓ*B)) :
     dist (parityTimePair φ (parityWeakVector p ℓ B h.2.1))
@@ -8293,13 +8294,13 @@ example {n M : ℕ} [NeZero M] (V : Matrix (Site n M) (Site n M) ℝ)
           bulkHessian V (packetHessian u (parityPolynomial a.poly)) B (η/n)).sum := rfl
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ}
-  (p : 0<ν) (he : ∀ n,0≤ε n)
+  (p : 0< ν) (he : ∀ n,0≤ ε n)
   (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-  (hl : 0<ℓ) {R : ℝ} (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
-  (ha : 0<α) (hd : 0<δ) (hB : δ≤B)
+  (hl : 0<ℓ) {R : ℝ} (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
+  (ha : 0< α) (hd : 0< δ) (hB : δ≤ B)
   (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-local notation "V" => (fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
-local notation "C₀" => (fun n (s : 3*ε n<ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
+local notation "V" => (fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (he n) s)
+local notation "C₀" => (fun n (s : 3*ε n< ν^4) => hartreeProfile n (m n) p zero_le_one (he n) s)
 local notation "F" => (fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) j η =>
   totalInput (V n s) (wrappedWindow g n) (α*ε n^2) δ B η β (prescribedLists p ℓ α δ B j))
 local notation "r" => (fun n s β j η => sourceRead ν 1 (ε n) (B*n) (η/n)
@@ -8310,11 +8311,11 @@ local notation "r" => (fun n s β j η => sourceRead ν 1 (ε n) (B*n) (η/n)
 include scale hl hr aspect ha hd hB hg in
 example :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ),
-      (∀ a t,0≤t → (∫ η,β a η*portPhase η t)=sourceTimeTest ℓ B a.ψ t) ∧
-      (∀ j,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,0<n ∧ cMass (wrappedWindow g n)=1 ∧
+      (∀ a t,0≤ t → (∫ η,β a η*portPhase η t)=sourceTimeTest ℓ B a.ψ t) ∧
+      (∀ j,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,0< n ∧ cMass (wrappedWindow g n)=1 ∧
         (∀ η,ReturnProjection (V n s) (C₀ n s) (F n s β j η) (B*n) (η/n)) ∧
         Integrable (r n s β j)) ∧
-      Tendsto (fun j => limsup (fun n => if s : 3*ε n<ν^4 then
+      Tendsto (fun j => limsup (fun n => if s : 3*ε n< ν^4 then
         ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (V n s) ν (ε n))-
           prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,r n s β j η)‖
         else 0) atTop) atTop (𝓝 0) :=
@@ -8336,7 +8337,7 @@ example (a b : E → V)
     (even : ∀ v,Even (∑ e,((if a e=v then 1 else 0)+(if b e=v then 1 else 0) : ℕ)))
     (conn : ∀ t : Finset V,t.Nonempty → (∀ e,a e ∈ t ↔ b e ∈ t) → ∀ v,v ∈ t)
     (A : E → SiteI → SiteI → ℂ) (w : V → SiteI → ℂ) (C : E → ℝ) (D : V → ℝ)
-    (c : ∀ e,‖energyOp (A e)‖≤C e) (d : ∀ v i,‖w v i‖≤D v) :
+    (c : ∀ e,‖energyOp (A e)‖≤ C e) (d : ∀ v i,‖w v i‖≤ D v) :
     ‖(∑ f : V → SiteI,(∏ v,w v (f v)) * ∏ e,A e (f (a e)) (f (b e))) /
       (slabVolume n M : ℂ)‖ ≤ (∏ v,D v)*∏ e,C e :=
   slab_graph_bound (a:=a) (b:=b) even conn c d
@@ -8357,15 +8358,15 @@ example {L : Type*} [Fintype L] [DecidableEq L] (μ : Measure (Phase n M))
 
 -- Expand the original graph with unshifted occurrence labels. Both endpoint laws
 -- and the precise hypotheses still required of the edges are visible here.
-example {ν g ε : ℝ} (p : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
+example {ν g ε : ℝ} (p : 0< ν) (hg : 0≤ g) (he : 0≤ ε) (hs : 3*ε< ν^4)
     {K : V → Type*} [∀ v,Fintype (K v)] [∀ v,DecidableEq (K v)]
     (a b : E → V) (leg : ∀ e,Option (K (a e)))
     (even : AllEven a b univ) (conn : Connected a b)
     (component : ∀ v,Option (K v) → Bool)
-    (w : V → SiteI → ℂ) (D : V → ℝ) (d : ∀ v i,‖w v i‖≤D v)
+    (w : V → SiteI → ℂ) (D : V → ℝ) (d : ∀ v i,‖w v i‖≤ D v)
     (A A' : E → SiteI → SiteI → ℂ) (C : E → ℝ)
-    (c : ∀ e,‖energyOp (A e)‖≤C e) (c' : ∀ e,‖energyOp (A' e)‖≤C e)
-    (dc : ∀ e,‖energyOp (A' e-A e)‖≤ε*C e) :
+    (c : ∀ e,‖energyOp (A e)‖≤ C e) (c' : ∀ e,‖energyOp (A' e)‖≤ C e)
+    (dc : ∀ e,‖energyOp (A' e-A e)‖≤ ε*C e) :
     let Q := fun (μ : Measure (Phase n M)) (P : E → SiteI → SiteI → ℂ) =>
       ∑ f : V → SiteI,∑ z : ∀ v,K v → SiteI,
         (∏ v,physicalVertex μ (component v) (w v) (f v) (z v)) *
@@ -8373,7 +8374,7 @@ example {ν g ε : ℝ} (p : 0<ν) (hg : 0≤g) (he : 0≤ε) (hs : 3*ε<ν^4)
     let realSum := Q (gibbs n M ν g ε) A'
     let harmonicSum := Q (referenceGibbs (hartreeEnergyRoot n M p hg he hs)) A
     let bound := (∏ v,D v*vertexCost ν g (Fintype.card (K v)))*(∏ e,C e)
-    ‖realSum/(slabVolume n M:ℂ)‖≤bound ∧
+    ‖realSum/(slabVolume n M:ℂ)‖≤ bound ∧
     ‖(realSum-harmonicSum)/(slabVolume n M:ℂ)‖≤
       ((Fintype.card V:ℝ)+Fintype.card E)*(ε*bound) :=
   physical_graph_comparison p hg he hs leg even conn component d c c' dc
@@ -8393,7 +8394,7 @@ example (A s : Finset α) (p : Finpartition s) :
       (∃ b ∈ p.parts,(b ∩ A).Nonempty ∧ (b\A).Nonempty) ∧ ∀ b ∈ p.parts,Even b.card := by
   simp only [joinedEven,mem_filter,mem_joined,MeetsBoth]
 
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "ref" => referenceGibbs (hartreeEnergyRoot n M hν zero_le_one he hs)
 local notation "law" => gibbs n M ν 1 ε
 
@@ -8445,8 +8446,8 @@ set_option backward.isDefEq.respectTransparency false
 -- The constants precede the slab, coupling and both tests. There is
 -- no hypothesis on a generated edge, a partition, or an output norm.
 example (V E W D : Type*) [Fintype V] [DecidableEq V] [Fintype E]
-    [Fintype W] [DecidableEq W] [Fintype D] (k l : ℕ) (ν L : ℝ) (hν : 0<ν) :
-    ∃ C D' : ℝ,∀ (n M : ℕ) [NeZero M] (ε : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+    [Fintype W] [DecidableEq W] [Fintype D] (k l : ℕ) (ν L : ℝ) (hν : 0< ν) :
+    ∃ C D' : ℝ,∀ (n M : ℕ) [NeZero M] (ε : ℝ) (he : 0≤ ε) (hs : 3*ε< ν^4)
       (X : WickDiagram n M (Fin k) V E) (Y : WickDiagram n M (Fin l) W D),
       X.admissible → Y.admissible → X.Bounded L → Y.Bounded L →
       let H := referenceGibbs (hartreeEnergyRoot n M hν zero_le_one he hs)
@@ -8455,8 +8456,8 @@ example (V E W D : Type*) [Fintype V] [DecidableEq V] [Fintype E]
       let g := energyAppellTensor 1 H Y.tensor
       let cov := fun μ : Measure (Phase n M) =>
         (∫ x,conj (f x)*g x ∂μ)-conj (∫ x,f x ∂μ)*(∫ x,g x ∂μ)
-      ‖cov G/(slabVolume n M:ℂ)‖≤C ∧
-      ‖(cov G-cov H)/(slabVolume n M:ℂ)‖≤ε*D' := by
+      ‖cov G/(slabVolume n M:ℂ)‖≤ C ∧
+      ‖(cov G-cov H)/(slabVolume n M:ℂ)‖≤ ε*D' := by
   let P := joinedEven (leftLabels (Fin k) (Fin l)) univ
   let c := fun p : Finpartition (univ : Finset (Fin k ⊕ Fin l)) =>
     diagramCost p ν 1 (fun _ : DiagramVertex p (V ⊕ W) => L)
@@ -8476,8 +8477,8 @@ set_option backward.isDefEq.respectTransparency false
 
 -- Check the actual bath average and physical basis columns, including
 -- the order of the two indices on E(t).
-example (n M k : ℕ) [NeZero M] {ν ε t : ℝ} (hν : 0<ν) (he : 0≤ε)
-    (hs : 3*ε<ν^4) (ht : 0≤t) (V E : Type*) [Fintype V] [DecidableEq V] [Fintype E]
+example (n M k : ℕ) [NeZero M] {ν ε t : ℝ} (hν : 0< ν) (he : 0≤ ε)
+    (hs : 3*ε< ν^4) (ht : 0≤ t) (V E : Type*) [Fintype V] [DecidableEq V] [Fintype E]
     (X : WickDiagram n M (Fin k) V E) (x : Phase n M) :
     let U := hartreeEnergyRoot n M hν zero_le_one he hs
     let H := referenceGibbs U
@@ -8492,17 +8493,17 @@ example (n M k : ℕ) [NeZero M] {ν ε t : ℝ} (hν : 0<ν) (he : 0≤ε)
 -- Each law uses its own means. Both times and all coefficients are
 -- chosen after the constant, and neither sum needs a parity hypothesis.
 example {ι κ : Type*} [Fintype ι] [Fintype κ] (a : ι → DiagramShape)
-    (b : κ → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
-    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t u : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+    (b : κ → DiagramShape) (ν L : ℝ) (hν : 0< ν) :
+    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t u : ℝ) (he : 0≤ ε) (hs : 3*ε< ν^4)
       (X : ∀ i,(a i).Input n M) (Y : ∀ j,(b j).Input n M),
-      0≤t → 0≤u → (∀ i,(X i).admissible) → (∀ j,(Y j).admissible) →
+      0≤ t → 0≤ u → (∀ i,(X i).admissible) → (∀ j,(Y j).admissible) →
       (∀ i,(X i).Bounded L) → (∀ j,(Y j).Bounded L) →
       let U := hartreeEnergyRoot n M hν zero_le_one he hs
       let f := harmonicTransition U t (fun z => ∑ i,(X i).test U z)
       let g := harmonicTransition U u (fun z => ∑ j,(Y j).test U z)
       let cov := fun μ : Measure (Phase n M) =>
         (∫ x,conj (f x)*g x ∂μ)-conj (∫ x,f x ∂μ)*(∫ x,g x ∂μ)
-      ‖(cov (gibbs n M ν 1 ε)-cov (referenceGibbs U))/(slabVolume n M:ℂ)‖≤C*ε := by
+      ‖(cov (gibbs n M ν 1 ε)-cov (referenceGibbs U))/(slabVolume n M:ℂ)‖≤ C*ε := by
   refine ⟨∑ i,∑ j,differenceBound (a i) (b j) ν L,?_⟩
   intro n M _ ε t u he hs X Y ht hu hx hy x y
   dsimp only
@@ -8511,17 +8512,17 @@ example {ι κ : Type*} [Fintype ι] [Fintype κ] (a : ι → DiagramShape)
 
 -- Only the full input is odd. Recover the unsquared norm with one
 -- volume divisor under the square root. Check force parity separately.
-example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
-    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0< ν) :
+    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t : ℝ) (he : 0≤ ε) (hs : 3*ε< ν^4)
       (X : ∀ i,(a i).Input n M),
-      0≤t → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
+      0≤ t → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
       let U := hartreeEnergyRoot n M hν zero_le_one he hs
       let Z := fun z => ∑ i,(X i).test U z
       let f := harmonicTransition U t Z
       let B := hartreePerturbation (hartreeProfile n M hν zero_le_one he hs)
       (∀ z,Z (slabReflection z)= -Z z) →
       MemLp f 2 (gibbs n M ν 1 ε) ∧
-      Real.sqrt ((∫ z,‖f z‖^2 ∂gibbs n M ν 1 ε)/slabVolume n M)≤C ∧
+      Real.sqrt ((∫ z,‖f z‖^2 ∂gibbs n M ν 1 ε)/slabVolume n M)≤ C ∧
       (∀ z,B f (slabReflection z)= -B f z) := by
   refine ⟨Real.sqrt (∑ i,∑ j,covarianceBound (a i) (a j) ν L),?_⟩
   intro n M _ ε t he hs X ht hx x U Z f B odd
@@ -8539,7 +8540,7 @@ set_option backward.isDefEq.respectTransparency false
 -- joins its old vertex to the new site, even if the degree is zero.
 example {n M k : ℕ} [NeZero M] {V E : Type*}
     [Fintype V] [DecidableEq V] [Fintype E]
-    {ν ε L : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    {ν ε L : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
     (X : WickDiagram n M (Fin (k+4)) V E)
     (r : Fin (k+4)) (j : Fin (k+3)) (b : Fin (k+2)) (d : Fin (k+1))
     (ok : X.admissible) (bd : X.Bounded L) :
@@ -8563,7 +8564,7 @@ example {n M k : ℕ} [NeZero M] {V E : Type*}
 -- norms, retaining each occurrence and all four multiplicities.
 example {n M k : ℕ} [NeZero M] {V E : Type*}
     [Fintype V] [DecidableEq V] [Fintype E]
-    {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+    {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
     (X : WickDiagram n M (Fin (k+1)) V E) (x : Phase n M) :
     let U := hartreeEnergyRoot n M hν zero_le_one he hs
     let c := hartreeProfile n M hν zero_le_one he hs
@@ -8578,10 +8579,10 @@ example {n M k : ℕ} [NeZero M] {V E : Type*}
 -- R14 (120) in the original measure and physical variables. Only
 -- the total input is odd. Both norms and the covariance difference
 -- share one constant fixed before any varying input.
-example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
-    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t u : ℝ) (he : 0≤ε) (hs : 3*ε<ν^4)
+example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0< ν) :
+    ∃ C : ℝ,∀ (n M : ℕ) [NeZero M] (ε t u : ℝ) (he : 0≤ ε) (hs : 3*ε< ν^4)
       (X : ∀ i,(a i).Input n M),
-      0≤t → 0≤u → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
+      0≤ t → 0≤ u → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
       let U := hartreeEnergyRoot n M hν zero_le_one he hs
       let c := hartreeProfile n M hν zero_le_one he hs
       let H := referenceGibbs U
@@ -8595,8 +8596,8 @@ example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 
       (∀ x,Z (slabReflection x)= -Z x) →
       MemLp (P t) 2 G ∧ MemLp B 2 G ∧
       Real.sqrt ((∫ x,‖P t x‖^2 ∂G)/slabVolume n M)+
-        Real.sqrt ((∫ x,‖B x‖^2 ∂G)/slabVolume n M)≤C ∧
-      ‖(cov G-cov H)/(slabVolume n M:ℂ)‖≤C*ε := by
+        Real.sqrt ((∫ x,‖B x‖^2 ∂G)/slabVolume n M)≤ C ∧
+      ‖(cov G-cov H)/(slabVolume n M:ℂ)‖≤ C*ε := by
   exact r14_120 a ν L hν
 end
 
@@ -8618,30 +8619,30 @@ example {n M k : ℕ} [NeZero M] {V E : Type*}
 
 -- Read the actual average and the two uncentered squares before
 -- imposing any condition on the three rows.
-example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0<ν) :
-    ∃ C : ℝ,0≤C ∧ ∀ (n M : ℕ) [NeZero M] (ε T ξ R : ℝ)
-      (he : 0≤ε) (hs : 3*ε<ν^4) (X : ∀ i,(a i).Input n M),
-      0<n → 0<R → R≤T → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
+example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L : ℝ) (hν : 0< ν) :
+    ∃ C : ℝ,0≤ C ∧ ∀ (n M : ℕ) [NeZero M] (ε T ξ R : ℝ)
+      (he : 0≤ ε) (hs : 3*ε< ν^4) (X : ∀ i,(a i).Input n M),
+      0< n → 0< R → R≤ T → (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
       let W := hartreeEnergyRoot n M hν zero_le_one he hs
       let Z := diagramSum a X W
       let Y := fun x => (∫ t in (0:ℝ)..R,harmonicTransition W t Z x)/(R:ℂ)
       let r := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
       (∀ x,Z (slabReflection x)= -Z x) →
       MemLp Y 2 (gibbs n M ν 1 ε) ∧
-      ‖r Z-r Y‖≤R*((2*Real.sqrt (1/((n:ℝ)+1))+
+      ‖r Z-r Y‖≤ R*((2*Real.sqrt (1/((n:ℝ)+1))+
         (|ξ|+ε)*Real.sqrt (T/((n:ℝ)+1)))*C) ∧
       |(∫ x,‖Y x‖^2 ∂gibbs n M ν 1 ε)/slabVolume n M-
-        (∫ x,‖Y x‖^2 ∂referenceGibbs W)/slabVolume n M|≤C*ε :=
+        (∫ x,‖Y x‖^2 ∂referenceGibbs W)/slabVolume n M|≤ C*ε :=
   r14_short_average a ν L hν
 
 -- In (121) the smallness threshold supplies the Hartree inequality.
 -- Expand both the source and the momentum-reversed volume pairing.
 example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L β A : ℝ)
-    (hν : 0<ν) (hb : 0≤β) (ha : 0≤A) :
-    ∃ E K : ℝ,0<E ∧ 0≤K ∧
-    ∀ (n M : ℕ) [NeZero M] (ε ξ R : ℝ) (he : 0≤ε), ε≤E →
-    ∃ hs : 3*ε<ν^4, ∀ X : ∀ i,(a i).withThree.Input n M,
-      0<n → (n:ℝ)≤A*M → 1≤R → R≤β*n →
+    (hν : 0< ν) (hb : 0≤ β) (ha : 0≤ A) :
+    ∃ E K : ℝ,0< E ∧ 0≤ K ∧
+    ∀ (n M : ℕ) [NeZero M] (ε ξ R : ℝ) (he : 0≤ ε), ε≤ E →
+    ∃ hs : 3*ε< ν^4, ∀ X : ∀ i,(a i).withThree.Input n M,
+      0< n → (n:ℝ)≤ A*M → 1≤ R → R≤ β*n →
       (∀ i,∃ v,(X i).threePositions v) →
       (∀ i,(X i).admissible) → (∀ i,(X i).Bounded L) →
       let W := hartreeEnergyRoot n M hν zero_le_one he hs
@@ -8653,7 +8654,7 @@ example {ι : Type*} [Fintype ι] (a : ι → DiagramShape) (ν L β A : ℝ)
   obtain ⟨E,K,ep,es,kp,b⟩ := r14_121_positions a ν L β A hν hb ha
   refine ⟨E,K,ep,kp,?_⟩
   intro n M _ ε ξ R he small
-  have hs : 3*ε<ν^4 := by linarith
+  have hs : 3*ε< ν^4 := by linarith
   exact ⟨hs,b n M ε ξ R he small hs⟩
 
 end
@@ -8676,8 +8677,8 @@ example {n M : ℕ} [NeZero M] (d : Site n M → ℂ)
 
 -- Expand the change in the original (119) scalar to the (122) time
 -- integral, subtracting just the second projection of the fourth input.
-example {n M : ℕ} [NeZero M] {ν ε T : ℝ} (p : 0<ν) (he : 0≤ε) (s : 3*ε<ν^4)
-    (hn : 0<n) (ht : 0≤T) (ξ : ℝ)
+example {n M : ℕ} [NeZero M] {ν ε T : ℝ} (p : 0< ν) (he : 0≤ ε) (s : 3*ε< ν^4)
+    (hn : 0< n) (ht : 0≤ T) (ξ : ℝ)
     (A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ) (sym : ∀ i j,A i j=A j i) :
     let W := hartreeEnergyRoot n M p zero_le_one he s
     let c := hartreeProfile n M p zero_le_one he s
@@ -8693,16 +8694,16 @@ example {n M : ℕ} [NeZero M] {ν ε T : ℝ} (p : 0<ν) (he : 0≤ε) (s : 3*�
     projected_remove42 p he s sym hn ht ξ⟩
 
 variable {ν ℓ L R : ℝ} {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ}
-  (p : 0<ν) (he : ∀ n,0≤e n)
+  (p : 0< ν) (he : ∀ n,0≤ e n)
   (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
-  (hr : 0≤R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤R*m n)
+  (hr : 0≤ R) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ R*m n)
 include p he scale hr aspect
 
 -- Check both physical statements without assuming a decay estimate,
 -- an averaging window, any matrix bound, or frequency domination.
-example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L) :
+example {α δ : ℝ} (ha : 0< α) (hd : 0< δ) (hl : δ≤ L) :
     let F := fun (n : ℕ) (η : ℝ) =>
-      if s : 3*e n<ν^4 then
+      if s : 3*e n< ν^4 then
         let W := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
         let d := forceDiagonal W (fourthWick W (faceHessian W (η/n)))
         ∫ t in Ioc 0 (L*n),portPhase (η/n) t*
@@ -8710,15 +8711,15 @@ example {α δ : ℝ} (ha : 0<α) (hd : 0<δ) (hl : δ≤L) :
       else 0
     let b := fun n => faceAngularDensity n (α*e n^2) δ L
     (∀ η,Tendsto (fun n => F n η) atTop (𝓝 0)) ∧
-      (∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ η,‖F n η‖≤D*(1+|η|)) ∧
+      (∃ D : ℝ,0≤ D ∧ ∀ᶠ n in atTop,∀ η,‖F n η‖≤ D*(1+|η|)) ∧
       (∀ᶠ n in atTop,Integrable (fun η => b n η*F n η)) ∧
       Tendsto (fun n => ∫ η,‖b n η*F n η‖) atTop (𝓝 0) :=
   r14_122_face p he scale hr aspect ha hd hl
 
-example (hl : 0≤L) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+example (hl : 0≤ L) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     {f : PacketPoint → ℂ} (c : Continuous f) (β : 𝓢(ℝ,ℂ)) :
     let F := fun (n : ℕ) (η : ℝ) =>
-      if s : 3*e n<ν^4 then
+      if s : 3*e n< ν^4 then
         let W := hartreeEnergyRoot n (m n) p zero_le_one (he n) s
         let Q := packetHessian (M:=m n) (wrappedWindow g n) f
         let d := forceDiagonal W (fourthWick W (bulkHessian W Q L (η/n)))
@@ -8726,7 +8727,7 @@ example (hl : 0≤L) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
           sourceRead ν 1 (e n) (L*n) (η/n) (output42 W d t)
       else 0
     (∀ η,Tendsto (fun n => F n η) atTop (𝓝 0)) ∧
-      (∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ η,‖F n η‖≤D*(1+|η|)) ∧
+      (∃ D : ℝ,0≤ D ∧ ∀ᶠ n in atTop,∀ η,‖F n η‖≤ D*(1+|η|)) ∧
       (∀ᶠ n in atTop,Integrable (fun η => β η*F n η)) ∧
       Tendsto (fun n => ∫ η,‖β η*F n η‖) atTop (𝓝 0) :=
   r14_122_packet p he scale hr aspect hl g hg c β
@@ -8738,7 +8739,7 @@ open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset
 open scoped Matrix
 set_option maxHeartbeats 3200000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord S
 local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
@@ -8761,7 +8762,7 @@ example (A : J → J → ℂ) (t : ℝ) (b : Fin 4 → J) :
   simp only [slots44,Pi.smul_apply,smul_eq_mul,sum_apply,graph44_tensor hν he hs,
     contraction44,native44_rows hν he hs,Matrix.vecMul_one,Matrix.one_apply]
 
-example (A : J → J → ℂ) {t : ℝ} (ht : 0≤t) (L : ComplexSlots J 4) :
+example (A : J → J → ℂ) {t : ℝ} (ht : 0≤ t) (L : ComplexSlots J 4) :
     hartreePerturbation C₀ (harmonicTransition U t (fourthInput U A))-
       energyAppellTensor 1 H (slots44 U A t 1) ∈ orthogonalTests H (energyAppellTensor U H L) :=
   output44_normal hν he hs A ht L
@@ -8776,7 +8777,7 @@ example {A : J → J → ℂ} (sym : ∀ i j,A i j=A j i)
 
 example {A : J → J → ℂ} (sym : ∀ i j,A i j=A j i)
     (odd : ∀ i j,A (packetMirror i) (packetMirror j)= -A i j)
-    (hn : 0<n) {T : ℝ} (ht : 0≤T) (ξ : ℝ) :
+    (hn : 0< n) {T : ℝ} (ht : 0≤ T) (ξ : ℝ) :
     projectedSourceRead U C₀ ν ε T ξ A=
       read42 U ν ε T ξ (forceDiagonal U (fourthWick U A))+
       (∫ t in Ioc 0 T,portPhase ξ t*sourceRead ν 1 ε T ξ
@@ -8790,7 +8791,7 @@ open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
 open scoped Matrix Topology SchwartzMap
 set_option maxHeartbeats 3200000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord S
 local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
@@ -8820,21 +8821,21 @@ example {A : J → J → ℂ} (odd : ∀ i j,A (packetMirror i) (packetMirror j)
   simpa only [trueError44,harmonicError44,show (Nat.factorial 4:ℝ)=24 by norm_num [Nat.factorial]]
     using approximation44_power hν he hs odd t a b
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤ e n)
     {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
 local notation "Iₙ" => fun n => Site n (m n)
 local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
-local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+local notation "W" => fun n (s : 3*e n< ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
 
 -- In the face read the shifts precede the size threshold and the
 -- source still runs to Bn. Each physical column has a finite expansion.
-example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η t : ℝ) (ht : 0≤t)
-    (r : ℝ) (hr : 0<r) :
+example (hb : 0≤ B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η t : ℝ) (ht : 0≤ t)
+    (r : ℝ) (hr : 0< r) :
     ∃ (R : ∀ n,Fin 4 → Iₙ n → Jₙ n → ℂ) (Q : ∀ n,Iₙ n → Jₙ n → ℂ),
       (∀ j,∃ f,HasShortRows (m:=m) (fun n => R n j) f) ∧ (∃ f,HasShortRows Q f) ∧
-      ∀ᶠ n in atTop,∃ s : 3*e n<ν^4,
+      ∀ᶠ n in atTop,∃ s : 3*e n< ν^4,
         ‖sourceRead ν 1 (e n) (B*n) (η/n) (output44 (W n s) (faceHessian (W n s) (η/n)) t)-
-          sourceRead ν 1 (e n) (B*n) (η/n) (approximation44 (W n s) (R n) (Q n))‖<r := by
+          sourceRead ν 1 (e n) (B*n) (η/n) (approximation44 (W n s) (R n) (Q n))‖< r := by
   obtain ⟨_,_,_,h⟩ := fixed44_face hν a scale hb hl hm η
   obtain ⟨R,Q,g,v⟩ := h t ht r hr
   refine ⟨R,Q,g.1,g.2,?_⟩
@@ -8842,18 +8843,18 @@ example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η t : ℝ) (ht 
   obtain ⟨s,u⟩ := b
   exact ⟨s,u.2.2.2.2⟩
 
-example (hb : 0≤B) {D : ℝ} (hd : 0≤D)
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+example (hb : 0≤ B) {D : ℝ} (hd : 0≤ D)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
     (η : ℝ) :
     FixedApprox44 (m:=m) hν a B η (fun n W' => Matrix.of
       (bulkHessian W' (packetHessian (wrappedWindow g n) f) B (η/n))) :=
   fixed44_packet hν a scale hb hd aspect g hg f hf η
 
-example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η : ℝ) :
-    ∃ C : ℝ,∀ᶠ n in atTop,∃ s : 3*e n<ν^4,∀ t,0≤t →
+example (hb : 0≤ B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η : ℝ) :
+    ∃ C : ℝ,∀ᶠ n in atTop,∃ s : 3*e n< ν^4,∀ t,0≤ t →
       ‖sourceRead ν 1 (e n) (B*n) (η/n)
-        (output44 (W n s) (faceHessian (W n s) (η/n)) t)‖≤C := by
+        (output44 (W n s) (faceHessian (W n s) (η/n)) t)‖≤ C := by
   obtain ⟨K,_,h,_⟩ := fixed44_face hν a scale hb hl hm η
   exact ⟨domination44 ν B K,h⟩
 end
@@ -8863,7 +8864,7 @@ open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
 open scoped Matrix Topology SchwartzMap
 set_option maxHeartbeats 3200000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord S
 local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
@@ -8872,41 +8873,41 @@ local notation "V" => slabVolume n M
 
 
 -- The seam is charged in the normalized rectangular HS norm.
-example (r : ℕ) {K : ℝ} (hk : 0≤K) {A : S → J → ℂ} (h : ReturnFrame A K) :
+example (r : ℕ) {K : ℝ} (hk : 0≤ K) {A : S → J → ℂ} (h : ReturnFrame A K) :
     (Real.sqrt V)⁻¹*rowHS (A-cut44 r A)≤
       Real.sqrt (2*r*(1/((n:ℝ)+1)+2/(M:ℝ))*K^2) :=
   cut44_gap hk h r
 
-example (d : Pattern44) {r : ℕ} (u : ∀ j,radius44 (d.step j)≤r)
+example (d : Pattern44) {r : ℕ} (u : ∀ j,radius44 (d.step j)≤ r)
     (s : Bool) (i : S) (h : (d.graph r s).weight () i≠0) (j : Fin 4) :
     lift44 (i+wrapStep n M (d.step j))=lift44 i+d.step j :=
   d.actual u s i h j
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤ e n)
     {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
 local notation "Iₙ" => fun n => Site n (m n)
 local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
-local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+local notation "W" => fun n (s : 3*e n< ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
 
 
 -- The diagram list, shifts and bound precede the size threshold. The
 -- whole real-source read uses Bn while the test is evaluated at t.
-example (hb : 0≤B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η t : ℝ) (ht : 0≤t)
-    (δ : ℝ) (hd : 0<δ) :
+example (hb : 0≤ B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (η t : ℝ) (ht : 0≤ t)
+    (δ : ℝ) (hd : 0< δ) :
     ∃ (ι : Type) (_ : Fintype ι) (u : ι → Pattern44) (r : ℕ) (K : ℝ),
-      PatternFamily44 u r K ∧ ∀ᶠ n in atTop,∃ s : 3*e n<ν^4,
+      PatternFamily44 u r K ∧ ∀ᶠ n in atTop,∃ s : 3*e n< ν^4,
         let Z := localSum44 u r (W n s)
         (∀ x,Z (slabReflection x)= -Z x) ∧
         ‖sourceRead ν 1 (e n) (B*n) (η/n) (output44 (W n s) (faceHessian (W n s) (η/n)) t)-
-          sourceRead ν 1 (e n) (B*n) (η/n) Z‖<δ := by
+          sourceRead ν 1 (e n) (B*n) (η/n) Z‖< δ := by
   obtain ⟨ι,k,u,r,K,b,w⟩ := local44_face hν a scale hb hl hm η t ht δ hd
   refine ⟨ι,k,u,r,K,b,?_⟩
   filter_upwards [w] with n g
   obtain ⟨s,o,_,_,h⟩ := g
   exact ⟨s,o,h⟩
 
-example (hb : 0≤B) {D : ℝ} (hd : 0≤D)
-    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+example (hb : 0≤ B) {D : ℝ} (hd : 0≤ D)
+    (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f)
     (η : ℝ) :
     LocalApprox44 (m:=m) hν a B η (fun n rootMatrix => Matrix.of
@@ -8915,13 +8916,13 @@ example (hb : 0≤B) {D : ℝ} (hd : 0≤D)
 
 -- Conditional on the remaining square estimate, the outer cutoff L
 -- is fixed independently of the original terminal time Bn.
-example (hb : 0<B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop)
+example (hb : 0< B) (hl : 0<ℓ) (hm : Tendsto m atTop atTop)
     (mean : ∀ {ι : Type} [Fintype ι] (u : ι → Pattern44) (r : ℕ) (K : ℝ),
-      PatternFamily44 u r K → ∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ (s : 3*e n<ν^4) (R : ℝ),
-        1≤R → R≤B*n → slabPower (referenceGibbs (W n s))
-          (harmonicMean (W n s) R (localSum44 u r (W n s)))≤D/R)
+      PatternFamily44 u r K → ∃ D : ℝ,0≤ D ∧ ∀ᶠ n in atTop,∀ (s : 3*e n< ν^4) (R : ℝ),
+        1≤ R → R≤ B*n → slabPower (referenceGibbs (W n s))
+          (harmonicMean (W n s) R (localSum44 u r (W n s)))≤ D/R)
     (η L : ℝ) :
-    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n<ν^4 then
+    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n< ν^4 then
       portPhase (η/n) t*sourceRead ν 1 (e n) (B*n) (η/n)
         (output44 (W n s) (faceHessian (W n s) (η/n)) t) else 0) atTop (𝓝 0) :=
   face44_window_of_mean hν a scale hb hl hm mean η L
@@ -8932,7 +8933,7 @@ open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
 open scoped Matrix Topology SchwartzMap
 set_option maxHeartbeats 3200000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord S
 local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
@@ -8942,8 +8943,8 @@ local notation "V" => slabVolume n M
 
 
 -- Actual momentum covariance on the original lag interval.
-example {C t : ℝ} (hc : 0≤C) (ht : 0≤t)
-    (decay : ∀ u ∈ Icc (0:ℝ) t,positionMaximum U U⁻¹ u≤C*(1+u)^(-((7:ℝ)/6)))
+example {C t : ℝ} (hc : 0≤ C) (ht : 0≤ t)
+    (decay : ∀ u ∈ Icc (0:ℝ) t,positionMaximum U U⁻¹ u≤ C*(1+u)^(-((7:ℝ)/6)))
     (i j : S) :
     |siteReadingRow U⁻¹ true i ⬝ᵥ oneCoefficientFlow U t (siteReadingRow U⁻¹ true j)|≤
       momentumCost44 ν C*(1+t)^(-((175:ℝ)/162)) :=
@@ -8958,43 +8959,43 @@ example (t : ℝ) (i j : S) :
     forward44 U t true true i j= -iteratedDeriv 2 f 0 :=
   mixed_derivatives44 hν he hs t i j
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤ e n)
     {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
 local notation "Iₙ" => fun n => Site n (m n)
 local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
-local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+local notation "W" => fun n (s : 3*e n< ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
 
 
 
-variable {A : ℝ} (ha : 0≤A) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n)
+variable {A : ℝ} (ha : 0≤ A) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n)
 include hν a scale ha aspect
 
 -- The mixed mean is now a conclusion, including the uniform range of R.
-example (hb : 0≤B) {ι : Type} [Fintype ι] (u : ι → Pattern44) (r : ℕ) (K : ℝ)
+example (hb : 0≤ B) {ι : Type} [Fintype ι] (u : ι → Pattern44) (r : ℕ) (K : ℝ)
     (b : PatternFamily44 u r K) :
-    ∃ D : ℝ,0≤D ∧ ∀ᶠ n in atTop,∀ (s : 3*e n<ν^4) (R : ℝ),
-      1≤R → R≤B*n → slabPower (referenceGibbs (W n s))
-        (harmonicMean (W n s) R (localSum44 u r (W n s)))≤D/R :=
+    ∃ D : ℝ,0≤ D ∧ ∀ᶠ n in atTop,∀ (s : 3*e n< ν^4) (R : ℝ),
+      1≤ R → R≤ B*n → slabPower (referenceGibbs (W n s))
+        (harmonicMean (W n s) R (localSum44 u r (W n s)))≤ D/R :=
   r14_mean44 hν a scale ha aspect hb u r K b
 
 -- Both original versions of (124) at fixed η,L. The source retains Bn.
-example (hb : 0<B) (hl : 0<ℓ) (η L : ℝ) :
-    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n<ν^4 then
+example (hb : 0< B) (hl : 0<ℓ) (η L : ℝ) :
+    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n< ν^4 then
       portPhase (η/n) t*sourceRead ν 1 (e n) (B*n) (η/n)
         (output44 (W n s) (faceHessian (W n s) (η/n)) t) else 0) atTop (𝓝 0) :=
   (r14_124_face hν a scale ha aspect hb hl η L).1
 
-example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+example (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (η L : ℝ) :
-    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n<ν^4 then
+    Tendsto (fun n => ∫ t in Ioc 0 L,if s : 3*e n< ν^4 then
       portPhase (η/n) t*sourceRead ν 1 (e n) (B*n) (η/n)
         (output44 (W n s) (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n)) t)
       else 0) atTop (𝓝 0) :=
   (r14_124_packet hν a scale ha aspect hb g hg f hf η L).1
 
 -- The same cutoff inside the projected Wick tensor.
-example (hb : 0<B) (hl : 0<ℓ) (η L : ℝ) :
-    Tendsto (fun n => if s : 3*e n<ν^4 then
+example (hb : 0< B) (hl : 0<ℓ) (η L : ℝ) :
+    Tendsto (fun n => if s : 3*e n< ν^4 then
       sourceRead ν 1 (e n) (B*n) (η/n)
         (energyAppellTensor (W n s) (referenceGibbs (W n s))
           (integrated44 (W n s) (faceHessian (W n s) (η/n)) L (η/n))) else 0) atTop (𝓝 0) :=
@@ -9006,7 +9007,7 @@ open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
 open scoped Matrix Topology SchwartzMap
 set_option maxHeartbeats 3200000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord S
 local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
@@ -9022,7 +9023,7 @@ example (x y : J) :
 
 -- The long tensor is exactly the difference of the two original projections
 -- after applying the inverse chart to each of the four ordered slots.
-example (F : Quad) {L T : ℝ} (l : 0≤L) (t : L≤T) (ξ : ℝ) (a : Fin 4 → J) :
+example (F : Quad) {L T : ℝ} (l : 0≤ L) (t : L≤ T) (ξ : ℝ) (a : Fin 4 → J) :
     integrated44 U F T ξ a-integrated44 U F L ξ a=
       ∑ b,(∏ i : Fin 4,(chartEntry U⁻¹ (b i) (a i):ℂ))*
         (∫ s in Ioc L T,portPhase ξ s*slots44 U F s 1 b) := by
@@ -9057,7 +9058,7 @@ example (F : Quad) (j k : Fin 4) (i : S) (t : ℝ) :
         (native44 U F t j) (native44 U F t k) i) t :=
   innerPair44_deriv hν he hs (Matrix.of D) F j k i t
 
-example (F : Quad) (x y : J) {L T : ℝ} (h : L≤T) (ξ : ℝ) :
+example (F : Quad) (x y : J) {L T : ℝ} (h : L≤ T) (ξ : ℝ) :
     let b := fun j k y z l =>
       let p := primitive44 U D F j k y z l
       portPhase ξ L*p L-portPhase ξ T*p T+
@@ -9068,18 +9069,18 @@ example (F : Quad) (x y : J) {L T : ℝ} (h : L≤T) (ξ : ℝ) :
       9*((∑ l,pos44 l x*pos44 l y*b 0 0 0 3 l)+∑ l,pos44 l x*pos44 l y*b 0 3 0 0 l) :=
   r14_126_parts hν he hs F x y h ξ
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤e n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {e : ℕ → ℝ} (a : ∀ n,0≤ e n)
     {ℓ B : ℝ} (scale : Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ))
 local notation "Iₙ" => fun n => Site n (m n)
 local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
-local notation "W" => fun n (s : 3*e n<ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
+local notation "W" => fun n (s : 3*e n< ν^4) => hartreeEnergyRoot n (m n) hν zero_le_one (a n) s
 
-variable {A : ℝ} (ha : 0≤A) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n)
+variable {A : ℝ} (ha : 0≤ A) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n)
 include hν a scale ha aspect
 
 -- All four ordered cross pairs vanish at the original clock and volume.
-example (hb : 0<B) (η L : ℝ) (l : 0≤L) (u v : Bool) :
-    Tendsto (fun n => if s : 3*e n<ν^4 then
+example (hb : 0< B) (η L : ℝ) (l : 0≤ L) (u v : Bool) :
+    Tendsto (fun n => if s : 3*e n< ν^4 then
       let X := long44 (W n s) (faceHessian (W n s) (η/n)) L (B*n) (η/n)
       (Real.sqrt (slabVolume n (m n)))⁻¹*cLength (fun p : Jₙ n × Jₙ n =>
         ∑ x,∑ y,delta44 (W n s) ν (e n) x y*
@@ -9087,9 +9088,9 @@ example (hb : 0<B) (η L : ℝ) (l : 0≤L) (u v : Bool) :
       else 0) atTop (𝓝 0) :=
   (r14_125_cross_face hν a scale ha aspect hb).2 η L l u v
 
-example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (η L : ℝ) (l : 0≤L) (u v : Bool) :
-    Tendsto (fun n => if s : 3*e n<ν^4 then
+example (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) (η L : ℝ) (l : 0≤ L) (u v : Bool) :
+    Tendsto (fun n => if s : 3*e n< ν^4 then
       let F := bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n)
       (Real.sqrt (slabVolume n (m n)))⁻¹*cLength (crossTrace44 (delta44 (W n s) ν (e n))
         u v (long44 (W n s) F L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
@@ -9101,7 +9102,7 @@ open SlabHeat3D.EulerSum SlabHeat3D.PacketTopology Finset Filter
 open scoped Matrix Topology SchwartzMap
 set_option maxHeartbeats 3200000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0<ν) (he : 0≤ε) (hs : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (hν : 0< ν) (he : 0≤ ε) (hs : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord S
 local notation "U" => hartreeEnergyRoot n M hν zero_le_one he hs
@@ -9116,8 +9117,8 @@ local notation "D" => (fun a b : J =>
     ∫ x,energyLeg 1 a x*energyLeg 1 b x ∂H : ℝ))
 
 -- R11 (95) with the physical force moment, entrywise cube and signed coefficient.
-example (hp : 0<ε) :
-    ‖energyOp (fun (i j : S) => ((F i j/ε+6*(B*K⁻¹) i j:ℝ):ℂ))‖≤ε*staticCost44 ν :=
+example (hp : 0< ε) :
+    ‖energyOp (fun (i j : S) => ((F i j/ε+6*(B*K⁻¹) i j:ℝ):ℂ))‖≤ ε*staticCost44 ν :=
   r11_95 (n:=n) (M:=M) hν he hs hp
 
 -- R10 (84) in the four physical blocks, before scaling.
@@ -9128,7 +9129,7 @@ example (i j : S) :
   static44_blocks hν he hs i j
 
 -- R14 (125), position block of the actual two-point difference divided by ε².
-example (hp : 0<ε) :
+example (hp : 0< ε) :
     ‖energyOp (fun (i j : S) => (D (.inl i) (.inl j):ℂ)/(ε:ℂ)^2-
       ((6*(K⁻¹*(B*K⁻¹)) i j:ℝ):ℂ))‖≤(1/ν^2)*(ε*staticCost44 ν) :=
   r14_scaled_gap (n:=n) (M:=M) hν he hs hp
@@ -9139,14 +9140,14 @@ open SlabHeat3D.EulerSum Finset Filter
 open scoped Topology
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "W" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "P" => barePeriodic ν n M
 local notation "Vol" => slabVolume n M
 
 -- The periodic inverse belongs only on the comparison side.
-example (hp : 0<ε) :
+example (hp : 0< ε) :
     rowGap Vol (fun i j => delta44 W ν ε (.inl i) (.inl j)/(ε:ℂ)^2)
       (fun i j => ((6*(P⁻¹*((Matrix.of fun x y => P⁻¹ x y^3)*P⁻¹)) i j:ℝ):ℂ))≤
       (1/ν^2)*(ε*staticCost44 ν)+30*(1+1/ν^2)^4*
@@ -9154,36 +9155,36 @@ example (hp : 0<ε) :
   period44_position (n:=n) (M:=M) p a s hp
 
 -- The finite displacement cutoff is independent of both periods.
-example (hp : 0<ε) (k : ℕ) :
+example (hp : 0< ε) (k : ℕ) :
     rowGap Vol (fun i j => delta44 W ν ε (.inl i) (.inl j)/(ε:ℂ)^2)
-      (positionLead44 (paths44 ν k))≤periodError44 ν ε n+
+      (positionLead44 (paths44 ν k))≤ periodError44 ν ε n+
         30*(2*(1+1/ν^2))^4*((6*(1/(ν^2+6)))^k*(1+1/ν^2)) :=
   period44_paths (n:=n) (M:=M) p a s hp k
 
 -- The real scalar precedes the aspect ratio, coupling sequence and optical length.
 example :
-    ∃ d : ℝ,∀ (m : ℕ → ℕ) [∀ n,NeZero (m n)] (e : ℕ → ℝ) (h : ∀ n,0≤e n)
-      (ℓ A : ℝ),0<ℓ → 0≤A → (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
+    ∃ d : ℝ,∀ (m : ℕ → ℕ) [∀ n,NeZero (m n)] (e : ℕ → ℝ) (h : ∀ n,0≤ e n)
+      (ℓ A : ℝ),0<ℓ → 0≤ A → (∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n) →
       Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
-      ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ t : 3*e n<ν^4,
+      ∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ t : 3*e n< ν^4,
         (Real.sqrt (slabVolume n (m n)))⁻¹*cLength (fun i =>
           (((∫ x,energyLeg 1 (.inl i) x*energyLeg 1 (.inl i) x ∂gibbs n (m n) ν 1 (e n))-
             ∫ x,energyLeg 1 (.inl i) x*energyLeg 1 (.inl i) x
               ∂referenceGibbs (hartreeEnergyRoot n (m n) p zero_le_one (h n) t):ℝ):ℂ)/
-            (e n:ℂ)^2-(d:ℂ))<δ :=
+            (e n:ℂ)^2-(d:ℂ))< δ :=
   r14_diagonal p
 
 -- The replacement acts on the ordered tensor and is uniform in time and bounded input.
 example :
-    ∃ d : ℝ,∀ (m : ℕ → ℕ) [∀ n,NeZero (m n)] (e : ℕ → ℝ) (h : ∀ n,0≤e n)
-      (ℓ A b : ℝ),0<ℓ → 0≤A → 0≤b → (∀ᶠ n : ℕ in atTop,(n:ℝ)≤A*m n) →
+    ∃ d : ℝ,∀ (m : ℕ → ℕ) [∀ n,NeZero (m n)] (e : ℕ → ℝ) (h : ∀ n,0≤ e n)
+      (ℓ A b : ℝ),0<ℓ → 0≤ A → 0≤ b → (∀ᶠ n : ℕ in atTop,(n:ℝ)≤ A*m n) →
       Tendsto (fun n : ℕ => (n:ℝ)*e n^2) atTop (𝓝 ℓ) →
-      ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ t : 3*e n<ν^4,
+      ∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ t : 3*e n< ν^4,
         let R := hartreeEnergyRoot n (m n) p zero_le_one (h n) t
-        ∀ X u,PairBound X b → 0≤u →
+        ∀ X u,PairBound X b → 0≤ u →
           rowGap (slabVolume n (m n))
             (sameTrace44 (fun i j => delta44 R ν (e n) i j/(e n:ℂ)^2) false (slots44 R X u 1))
-            (sameTrace44 (scalarPosition44 d) false (slots44 R X u 1))<δ :=
+            (sameTrace44 (scalarPosition44 d) false (slots44 R X u 1))< δ :=
   r14_position_replacement p
 end
 
@@ -9213,20 +9214,20 @@ example (U : Matrix (Site n M) (Site n M) ℝ) (t : ℝ) (L R F : Matrix J J ℂ
 variable {ι κ τ : Type} [Fintype ι] [Fintype κ] [Fintype τ]
     (L : ι → SlabMode) (R : κ → SlabMode) (F : τ → SlabMode)
 
-example {ν ℓ A : ℝ} (p : 0<ν) {m : ℕ → ℕ} [∀ k,NeZero (m k)]
-    {e : ℕ → ℝ} (a : ∀ k,0≤e k) (ha : 0≤A)
-    (aspect : ∀ᶠ k : ℕ in atTop,(k:ℝ)≤A*m k)
+example {ν ℓ A : ℝ} (p : 0< ν) {m : ℕ → ℕ} [∀ k,NeZero (m k)]
+    {e : ℕ → ℝ} (a : ∀ k,0≤ e k) (ha : 0≤ A)
+    (aspect : ∀ᶠ k : ℕ in atTop,(k:ℝ)≤ A*m k)
     (scale : Tendsto (fun k : ℕ => (k:ℝ)*e k^2) atTop (𝓝 ℓ))
     (flip : ∀ x,slabSymbol F x false false=0 ∧ slabSymbol F x true true=0 ∧
       slabSymbol F x true false=slabSymbol F x false true) (B : ℝ) :
-    ∀ᵐ t ∂volume.restrict (Ioc (0:ℝ) B),∀ δ : ℝ,0<δ → ∀ᶠ k in atTop,∃ h : 3*e k<ν^4,
+    ∀ᵐ t ∂volume.restrict (Ioc (0:ℝ) B),∀ δ : ℝ,0< δ → ∀ᶠ k in atTop,∃ h : 3*e k< ν^4,
       let E := evolutionMatrix (hartreeEnergyRoot k (m k) p zero_le_one (a k) h) (k*t)
       let X : Matrix (SlabCoord (Site k (m k))) (SlabCoord (Site k (m k))) ℂ := slabQuantize L
       let Y : Matrix (SlabCoord (Site k (m k))) (SlabCoord (Site k (m k))) ℂ := slabQuantize R
       let Z : Matrix (SlabCoord (Site k (m k))) (SlabCoord (Site k (m k))) ℂ := slabQuantize F
-      (∑ i,‖(X*E*Z*(Y*E)ᵀ) i i‖)/slabVolume k (m k)<δ ∧
+      (∑ i,‖(X*E*Z*(Y*E)ᵀ) i i‖)/slabVolume k (m k)< δ ∧
       ∀ w : SlabCoord (Site k (m k)) → ℂ,(∀ i,‖w i‖≤1) →
-        ‖Matrix.trace (Eᴴ*Yᵀ*Matrix.diagonal w*X*E*Z)/(slabVolume k (m k):ℂ)‖<δ :=
+        ‖Matrix.trace (Eᴴ*Yᵀ*Matrix.diagonal w*X*E*Z)/(slabVolume k (m k):ℂ)‖< δ :=
   r14_opposite_translations L R F p a ha aspect scale flip B
 end
 
@@ -9235,7 +9236,7 @@ open SlabHeat3D.EulerSum Finset Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
@@ -9257,7 +9258,7 @@ example (A : Mat) (L T ξ : ℝ) (i j : J) :
     same44_integral p a s (delta44 U ν ε) A false i j L T ξ
 
 -- The upper time is B n. Changing variables restores n ε².
-example (A : Mat) (hp : 0<ε) {B L : ℝ} (l : 0≤L) (b : 0≤B) (η : ℝ) :
+example (A : Mat) (hp : 0< ε) {B L : ℝ} (l : 0≤ L) (b : 0≤ B) (η : ℝ) :
     (Real.sqrt (slabVolume n M))⁻¹*rowHS
       (sameTrace44 (delta44 U ν ε) false (long44 U A L (B*n) (η/n)))≤
       ((n:ℝ)*ε^2)*(∫ t in Ioc (0:ℝ) B,scaledRead44 U ν ε A (n*t)) :=
@@ -9268,28 +9269,28 @@ section
 open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B) (hl : 0<ℓ)
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n) (hb : 0< B) (hl : 0<ℓ)
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 include scale hd aspect hb hl
 
 -- Both original inputs. Choose the domination threshold before η and L.
 example :
     let X := fun n s (η : ℝ) => Matrix.of (faceHessian (W n s) (η/n))
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
-      positionLong44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)≤C) ∧
-    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η L : ℝ,0≤ L →
+      positionLong44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)≤ C) ∧
+    ∀ η L : ℝ,0≤ L → Tendsto (fun n => if s : 3*ε n< ν^4 then
       (Real.sqrt (slabVolume n (m n)))⁻¹*rowHS (sameTrace44 (delta44 (W n s) ν (ε n))
         false (long44 (W n s) (X n s η) L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
   r14_125_position_face p a scale hd aspect hb hl
 
 example (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     let X := fun n s (η : ℝ) => Matrix.of (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n))
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
-      positionLong44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)≤C) ∧
-    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η L : ℝ,0≤ L →
+      positionLong44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)≤ C) ∧
+    ∀ η L : ℝ,0≤ L → Tendsto (fun n => if s : 3*ε n< ν^4 then
       (Real.sqrt (slabVolume n (m n)))⁻¹*rowHS (sameTrace44 (delta44 (W n s) ν (ε n))
         false (long44 (W n s) (X n s η) L (B*n) (η/n))) else 0) atTop (𝓝 0) :=
   r14_125_position_packet p a scale hd aspect hb hl g hg f hf
@@ -9300,7 +9301,7 @@ open SlabHeat3D.EulerSum Finset Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
@@ -9308,14 +9309,14 @@ local notation "Mat" => Matrix J J ℂ
 
 
 -- Check the original ordering and the unscaled physical difference.
-example (A : Mat) {K L T : ℝ} (k : 0≤K) (h : PairBound A K) (l : 0≤L) (b : 0≤T) (ξ : ℝ) :
+example (A : Mat) {K L T : ℝ} (k : 0≤ K) (h : PairBound A K) (l : 0≤ L) (b : 0≤ T) (ξ : ℝ) :
     (Real.sqrt (slabVolume n M))⁻¹*rowHS (fun x y => ∑ i,∑ j,
       delta44 U ν ε i j*long44 U A L T ξ ![x,y,i,j])≤18*T*ε^2*rateCost44 ν K :=
   remaining44_uniform p a s k h l b ξ
 
-example (A : Mat) {K L T : ℝ} (k : 0≤K) (h : PairBound A K) (l : 0≤L) (b : L≤T) (ξ : ℝ) :
+example (A : Mat) {K L T : ℝ} (k : 0≤ K) (h : PairBound A K) (l : 0≤ L) (b : L≤ T) (ξ : ℝ) :
     rowGap (slabVolume n M) (sameTrace44 (delta44 U ν ε) true (long44 U A L T ξ))
-      (driftTrace44 U ν ε A L T ξ)≤ε^2*(18*primitiveCost44 ν K*(2+|ξ| * T)) :=
+      (driftTrace44 U ν ε A L T ξ)≤ ε^2*(18*primitiveCost44 ν K*(2+|ξ| * T)) :=
   remaining44_gap p a s k h l b ξ
 
 -- Keep the two matrix orders on the open slab.
@@ -9326,7 +9327,7 @@ example :
       Matrix.fromBlocks 0 (-(H*V)) (-(V*H)) 0 :=
   energyPair44_blocks p a s
 
-example (hp : 0<ε) (X Y : Mat) (i : S) :
+example (hp : 0< ε) (X Y : Mat) (i : S) :
     innerPair44 (driftPair44 U (Matrix.of (delta44 U ν ε))) (chartRows44 U X) (chartRows44 U Y) i=
       (ε:ℂ)^2*(X*energyPair44 U ν ε*Yᵀ) (.inl i) (.inl i) :=
   parts44_diagonal p a s hp X Y i
@@ -9336,19 +9337,19 @@ section
 open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B)
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n) (hb : 0< B)
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 include scale hb
 
 example :
     let X := fun n s (η : ℝ) => Matrix.of (faceHessian (W n s) (η/n))
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η L : ℝ,0≤ L →
       size44 (sameTrace44 (delta44 (W n s) ν (ε n)) true
-        (long44 (W n s) (X n s η) L (B*n) (η/n)))≤C) ∧
-    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+        (long44 (W n s) (X n s η) L (B*n) (η/n)))≤ C) ∧
+    ∀ η L : ℝ,0≤ L → Tendsto (fun n => if s : 3*ε n< ν^4 then
       rowGap (slabVolume n (m n))
         (sameTrace44 (delta44 (W n s) ν (ε n)) true (long44 (W n s) (X n s η) L (B*n) (η/n)))
         (driftTrace44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)) else 0) atTop (𝓝 0) :=
@@ -9357,10 +9358,10 @@ example :
 include hd aspect
 example (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     let X := fun n s (η : ℝ) => Matrix.of (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n))
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L →
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η L : ℝ,0≤ L →
       size44 (sameTrace44 (delta44 (W n s) ν (ε n)) true
-        (long44 (W n s) (X n s η) L (B*n) (η/n)))≤C) ∧
-    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then
+        (long44 (W n s) (X n s η) L (B*n) (η/n)))≤ C) ∧
+    ∀ η L : ℝ,0≤ L → Tendsto (fun n => if s : 3*ε n< ν^4 then
       rowGap (slabVolume n (m n))
         (sameTrace44 (delta44 (W n s) ν (ε n)) true (long44 (W n s) (X n s η) L (B*n) (η/n)))
         (driftTrace44 (W n s) ν (ε n) (X n s η) L (B*n) (η/n)) else 0) atTop (𝓝 0) :=
@@ -9372,7 +9373,7 @@ open SlabHeat3D.EulerSum Finset Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
@@ -9391,8 +9392,8 @@ example (D : J → J → ℂ) (T : ComplexSlots J 4) :
       r (fun a b x y => ![a,b,x,y])+r (fun a b x y => ![x,y,a,b]) := by
   rfl
 
-example (hp : 0<ε) {A : Mat} {B L K : ℝ} (k : 0≤K) (h : PairBound A K)
-    (b : 0≤B) (l : 0≤L) (ξ : ℝ) :
+example (hp : 0< ε) {A : Mat} {B L K : ℝ} (k : 0≤ K) (h : PairBound A K)
+    (b : 0≤ B) (l : 0≤ L) (ξ : ℝ) :
     size44 (driftTrace44 U ν ε A L (B*n) ξ)≤
       9*(((n:ℝ)*ε^2)*longRows44 ν K^4)*
         (mixedAverage44 U ν ε B (moveRows44 A)+mixedAverage44 U ν ε B (complexChart U⁻¹)) :=
@@ -9403,17 +9404,17 @@ section
 open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B)
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n) (hb : 0< B)
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 
 include scale
 
 -- The common symbol must exchange polarizations at every tolerance.
-example (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (s : ∀ n,3*ε n<ν^4) :
-    ∃ K,0≤K ∧ ∀ d : ℝ,0<d → ∃ (ι : Type) (_ : Fintype ι) (P : ι → SlabMode),
+example (hl : 0<ℓ) (hm : Tendsto m atTop atTop) (s : ∀ n,3*ε n< ν^4) :
+    ∃ K,0≤ K ∧ ∀ d : ℝ,0< d → ∃ (ι : Type) (_ : Fintype ι) (P : ι → SlabMode),
       swaps44 P ∧ ∀ᶠ n in atTop,RowHSApprox (slabVolume n (m n))
         (complexChart (W n (s n))*driftPair44 (W n (s n)) (scaledGap44 (W n (s n)) ν (ε n))*
           (complexChart (W n (s n)))ᵀ) (board44 P) K d :=
@@ -9424,16 +9425,16 @@ example (hl : 0<ℓ) :
     let X := fun n s (η : ℝ) => Matrix.of (faceHessian (W n s) (η/n))
     let r := fun n s (η L : ℝ) => sixTraces44 (delta44 (W n s) ν (ε n))
       (long44 (W n s) (X n s η) L (B*n) (η/n))
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L → r n s η L≤C) ∧
-    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then r n s η L else 0) atTop (𝓝 0) :=
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η L : ℝ,0≤ L → r n s η L≤ C) ∧
+    ∀ η L : ℝ,0≤ L → Tendsto (fun n => if s : 3*ε n< ν^4 then r n s η L else 0) atTop (𝓝 0) :=
   r14_125_face p a scale hd aspect hb hl
 
 example (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     let X := fun n s (η : ℝ) => Matrix.of (bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n))
     let r := fun n s (η L : ℝ) => sixTraces44 (delta44 (W n s) ν (ε n))
       (long44 (W n s) (X n s η) L (B*n) (η/n))
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η L : ℝ,0≤L → r n s η L≤C) ∧
-    ∀ η L : ℝ,0≤L → Tendsto (fun n => if s : 3*ε n<ν^4 then r n s η L else 0) atTop (𝓝 0) :=
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η L : ℝ,0≤ L → r n s η L≤ C) ∧
+    ∀ η L : ℝ,0≤ L → Tendsto (fun n => if s : 3*ε n< ν^4 then r n s η L else 0) atTop (𝓝 0) :=
   r14_125_packet p a scale hd aspect hb hl g hg f hf
 end
 
@@ -9442,7 +9443,7 @@ open SlabHeat3D.EulerSum Finset Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
@@ -9463,34 +9464,34 @@ section
 open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option maxHeartbeats 2400000
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n) (hb : 0<B)
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n) (hb : 0< B)
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 
 include scale hd aspect hb
 
 example (hl : 0<ℓ) :
     let X := fun n s (η : ℝ) => faceHessian (W n s) (η/n)
-    let r := fun (η L : ℝ) n => if s : 3*ε n<ν^4 then
+    let r := fun (η L : ℝ) n => if s : 3*ε n< ν^4 then
       Real.sqrt (testPower ν 1 (ε n) (tailTest44 (W n s) (X n s η) L (B*n) (η/n))) else 0
-    let q := fun (η : ℝ) n => if s : 3*ε n<ν^4 then
+    let q := fun (η : ℝ) n => if s : 3*ε n< ν^4 then
       read44 (W n s) ν (ε n) (B*n) (η/n) (X n s η) else 0
-    (∃ D : ℝ,0≤D ∧ ∀ η L : ℝ,0≤L → limsup (r η L) atTop≤D*(1+L)^(-((1:ℝ)/13))) ∧
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ η,‖q η n‖≤C) ∧
+    (∃ D : ℝ,0≤ D ∧ ∀ η L : ℝ,0≤ L → limsup (r η L) atTop≤ D*(1+L)^(-((1:ℝ)/13))) ∧
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∀ η,‖q η n‖≤ C) ∧
     ∀ η,Tendsto (q η) atTop (𝓝 0) :=
   ⟨(r14_127_face p a scale hd aspect hb hl).2,
     r14_read44_face p a scale hd aspect hb hl⟩
 
 example (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     let X := fun n s (η : ℝ) => bulkHessian (W n s) (packetHessian (wrappedWindow g n) f) B (η/n)
-    let r := fun (η L : ℝ) n => if s : 3*ε n<ν^4 then
+    let r := fun (η L : ℝ) n => if s : 3*ε n< ν^4 then
       Real.sqrt (testPower ν 1 (ε n) (tailTest44 (W n s) (X n s η) L (B*n) (η/n))) else 0
-    let q := fun (η : ℝ) n => if s : 3*ε n<ν^4 then
+    let q := fun (η : ℝ) n => if s : 3*ε n< ν^4 then
       read44 (W n s) ν (ε n) (B*n) (η/n) (X n s η) else 0
-    (∃ D : ℝ,0≤D ∧ ∀ η L : ℝ,0≤L → limsup (r η L) atTop≤D*(1+L)^(-((1:ℝ)/13))) ∧
-    (∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ η,‖q η n‖≤C) ∧
+    (∃ D : ℝ,0≤ D ∧ ∀ η L : ℝ,0≤ L → limsup (r η L) atTop≤ D*(1+L)^(-((1:ℝ)/13))) ∧
+    (∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∀ η,‖q η n‖≤ C) ∧
     ∀ η,Tendsto (q η) atTop (𝓝 0) :=
   ⟨(r14_127_packet p a scale hd aspect hb hl g hg f hf).2,
     r14_read44_packet p a scale hd aspect hb hl g hg f hf⟩
@@ -9501,7 +9502,7 @@ open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3000000
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "H" => referenceGibbs U
@@ -9521,18 +9522,18 @@ open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-    (ha : 0<α) (d : 0<δ) (hB : δ≤B)
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 include scale hd aspect hl hg ha d hB
 
 -- Expand both weights, the sign, n/N and the outside area conversion in (128).
 example (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
-    let q := fun (n : ℕ) (η : ℝ) => if s : 3*ε n<ν^4 then
+    let q := fun (n : ℕ) (η : ℝ) => if s : 3*ε n< ν^4 then
       let V := W n s
       let F := faceAngularDensity n (α*ε n^2) δ B η • faceHessian V (η/n) +
         ((n:ℂ)/(n+1)) • (l.map fun u => β u η • bulkHessian V
@@ -9548,14 +9549,14 @@ example (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (�
 -- The surviving read uses the full time on the original combined input.
 example :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
-      let q := fun j (n : ℕ) (η : ℝ) => if s : 3*ε n<ν^4 then
+      let q := fun j (n : ℕ) (η : ℝ) => if s : 3*ε n< ν^4 then
         let V := W n s
         let F := totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β (prescribedLists p ℓ α δ B j)
         sourceRead ν 1 (ε n) (B*n) (η/n)
           (energyAppellTensor V (referenceGibbs V) (returnSixSlots V F (B*n) (η/n)))
         else 0
       (∀ j,∀ᶠ n in atTop,Integrable (q j n)) ∧
-      Tendsto (fun j => limsup (fun n => if s : 3*ε n<ν^4 then
+      Tendsto (fun j => limsup (fun n => if s : 3*ε n< ν^4 then
         ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (W n s) ν (ε n))-
           prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*(∫ η,q j n η)‖ else 0)
           atTop) atTop (𝓝 0) :=
@@ -9567,7 +9568,7 @@ open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3000000
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "H" => referenceGibbs U
@@ -9596,15 +9597,15 @@ example (u : Fin 6 → J) :
   exact congrArg (_ + ·) (add_assoc _ _ _).symm
 
 -- R17 (146) and (148) before the estimate in (154).
-example {A : J → J → ℂ} (h : ReturnInput A) {L : ℝ} (l : 0≤L) (T ξ : ℝ) :
+example {A : J → J → ℂ} (h : ReturnInput A) {L : ℝ} (l : 0≤ L) (T ξ : ℝ) :
     let K := ∫ t in Icc L T,portPhase ξ t • symSlots (labelledSixth U A t)
     energyAppellTensor U H K=energyAppellTensor U G K+
       energyAppellTensor U G (collect148 K (inside148 U G H) 4)+
       energyAppellTensor U G (collect148 K (inside148 U G H) 2) :=
   r17_148 p a s h l T ξ
 
-example {A : J → J → ℂ} (h : ReturnInput A) (hn : 0<n)
-    {L T : ℝ} (l : 0≤L) (t : 0≤T) (ξ : ℝ) :
+example {A : J → J → ℂ} (h : ReturnInput A) (hn : 0< n)
+    {L T : ℝ} (l : 0≤ L) (t : 0≤ T) (ξ : ℝ) :
     let K := cut148 U A L T ξ
     let R := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
     R (energyAppellTensor U H K)=R (energyAppellTensor U G K)+
@@ -9618,20 +9619,20 @@ open SlabHeat3D.EulerSum Filter PacketTopology
 open scoped Topology SchwartzMap
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-    (ha : 0<α) (d : 0<δ) (hB : δ≤B)
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 include scale hd aspect hl hg ha d hB
 
 
 -- Keep the signed correction in the original iterated limit.
 example :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
-      Tendsto (fun j => limsup (fun n => if s : 3*ε n<ν^4 then
+      Tendsto (fun j => limsup (fun n => if s : 3*ε n< ν^4 then
         let V := W n s
         let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
           (prescribedLists p ℓ α δ B j)
@@ -9650,7 +9651,7 @@ section
 open SlabHeat3D.EulerSum Finset Matrix
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "S" => Site n M
 local notation "J" => SlabCoord S
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
@@ -9661,7 +9662,7 @@ local notation "B" => sym149 K Δ ε
 local notation "R" => rem149 Δ
 
 -- All four sites can agree. The three pairings still contribute separately.
-example (hp : 0<ε) (l : S) :
+example (hp : 0< ε) (l : S) :
     jointCumulant G (fun _ : Fin 4 => fun x => x.1 l) univ=
       (B*K⁻¹) l l-3*Δ l l*Δ l l := by
   have h := r17_149_cumulant p a s hp (b:=univ) (by decide)
@@ -9672,7 +9673,7 @@ example (hp : 0<ε) (l : S) :
   rw [h]
   ring
 
-example (hp : 0<ε) (l j : S) :
+example (hp : 0< ε) (l j : S) :
     jointCumulant G (fun r : Fin 4 => fun x => if r=0 then x.2 j else x.1 l) univ=0 := by
   let F := fun r : Fin 4 => if r=0 then energyLeg (1 : Matrix S S ℝ) (.inr j) else siteLeg l
   have h := r17_149_cumulant p a s hp (b:=univ) (by decide)
@@ -9685,14 +9686,14 @@ example (hp : 0<ε) (l j : S) :
   simp_rw [e] at h
   exact h
 
-example (hp : 0<ε) :
-    Bᵀ=B ∧ ‖energyOp (fun i j => (B i j:ℂ))‖≤symCost149 ν*ε ∧
+example (hp : 0< ε) :
+    Bᵀ=B ∧ ‖energyOp (fun i j => (B i j:ℂ))‖≤ symCost149 ν*ε ∧
     ‖energyOp (fun i j => (R i j:ℂ))‖≤3*gapCost149 ν^2*ε^4 :=
   ⟨sym149_transpose p a s,r17_149_norm p a s hp⟩
 
 -- Read the two surviving rows on the same energy vector. Exchanging
 -- the contracted labels preserves this weight, even when rows coincide.
-example (hp : 0<ε) (A : J → J → ℂ) (t : ℝ) (i : S) (x : J → ℂ) :
+example (hp : 0< ε) (A : J → J → ℂ) (t : ℝ) (i : S) (x : J → ℂ) :
     let f := fun v w : Fin 4 =>
       ∏ y ∈ (univ.erase v).erase w,fourLabelRows U A t i y ⬝ᵥ x
     (∑ v,∑ w ∈ univ.erase v,f v w*ordered150 U G A t i v w)=
@@ -9710,11 +9711,11 @@ example (hp : 0<ε) (A : J → J → ℂ) (t : ℝ) (i : S) (x : J → ℂ) :
   unfold f
   rw [e]
 
-example (hp : 0<ε) {A : J → J → ℂ} {d t : ℝ} (k : 0≤d) (h : PairBound A d)
-    (ht : 0≤t) (v w : Fin 4) (i : S) :
+example (hp : 0< ε) {A : J → J → ℂ} {d t : ℝ} (k : 0≤ d) (h : PairBound A d)
+    (ht : 0≤ t) (v w : Fin 4) (i : S) :
     let L := longRows44 ν d
     let f := primitive150 U K Δ ε A v w i
-    ‖f t‖+‖deriv f t‖≤symCost149 ν*(L^4+2*L^3)*ε ∧
+    ‖f t‖+‖deriv f t‖≤ symCost149 ν*(L^4+2*L^3)*ε ∧
     ‖error150 Δ (native44 U A t v) (native44 U A t w) i‖≤3*gapCost149 ν^2*L^2*ε^4 :=
   r17_150_bounds p a s hp k h ht v w i
 end
@@ -9726,33 +9727,33 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 8192
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
-local notation "Kₙ" => fun n (s : 3*ε n<ν^4) => physicalHartree n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "Kₙ" => fun n (s : 3*ε n< ν^4) => physicalHartree n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 variable {α δ : ℝ}
 local notation "wₙ" => wrappedWindow g
 
 
-example (hb : 0≤B) :
+example (hb : 0≤ B) :
     Result151 (m:=m) p a B (fun n _ V η => Matrix.of (faceHessian V (η/n))) :=
   r17_151_face p a scale hd aspect hl hb
 
-example (hb : 0≤B) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+example (hb : 0≤ B) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     Result151 (m:=m) p a B (fun n _ V η => Matrix.of
       (bulkHessian V (packetHessian (wₙ n) f) B (η/n))) :=
   r17_151_packet p a scale hd aspect hl g hg hb f hf
 
-variable (ha : 0<α) (d : 0<δ) (hb : δ≤B)
+variable (ha : 0< α) (d : 0< δ) (hb : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
 
 example (η : ℝ) :
-    ∀ᵐ t ∂volume.restrict (Ioo (0:ℝ) B),∀ v w : Fin 4,v<w →
+    ∀ᵐ t ∂volume.restrict (Ioo (0:ℝ) B),∀ v w : Fin 4,v< w →
       Tendsto (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := W n s
           let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
           (∑ i,‖deriv (primitive150 V (Kₙ n s) (gap149 V ν (ε n)) (ε n)
@@ -9761,19 +9762,19 @@ example (η : ℝ) :
   (r17_151 p a scale hd aspect hl g hg ha d hb β l).1 η
 
 example :
-    ∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ η v w y z L,0≤L →
-      (if s : 3*ε n<ν^4 then
+    ∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∀ η v w y z L,0≤ L →
+      (if s : 3*ε n< ν^4 then
         let V := W n s
         let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
         size44 (main151 V (Kₙ n s) (gap149 V ν (ε n)) (ε n)
           A v w y z L (B*n) (η/n))
-      else 0)≤C*(ε n*n) :=
+      else 0)≤ C*(ε n*n) :=
   (r17_151 p a scale hd aspect hl g hg ha d hb β l).2.1
 
-example (η : ℝ) (v w : Fin 4) (lt : v<w) (y z : Fin 4)
-    (L : ℕ → ℝ) (hL : ∀ n,0≤L n) :
+example (η : ℝ) (v w : Fin 4) (lt : v< w) (y z : Fin 4)
+    (L : ℕ → ℝ) (hL : ∀ n,0≤ L n) :
     Tendsto (fun n =>
-      (if s : 3*ε n<ν^4 then
+      (if s : 3*ε n< ν^4 then
         let V := W n s
         let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
         size44 (fun b c => ∫ t in Icc (L n) (B*n),portPhase (η/n) t*
@@ -9795,11 +9796,11 @@ variable {n M : ℕ} [NeZero M]
 local notation "S" => Site n M
 local notation "J" => SlabCoord (Site n M)
 local notation "Mat" => Matrix J J ℂ
-variable {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "K" => physicalHartree n M p zero_le_one a s
 local notation "Δ" => gap149 U ν ε
-variable (hp : 0<ε) (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) {L T : ℝ} (l : 0≤L) (u : L≤T) (ξ : ℝ)
+variable (hp : 0< ε) (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ) {L T : ℝ} (l : 0≤ L) (u : L≤ T) (ξ : ℝ)
 local notation "Q" => odd152 (collect152 fun v w y z => q152 U K Δ ε A v w y z L T ξ)
 local notation "E" => odd152 (collect152 fun v w y z => error152 U K Δ ε A v w y z L T ξ)
 
@@ -9825,14 +9826,14 @@ example (X : Mat) :
   center152 p a s X
 
 include hp l u in
-example {d : ℝ} (k : 0≤d) (h : PairBound A d) :
+example {d : ℝ} (k : 0≤ d) (h : PairBound A d) :
     let b := 6*(2*(cost152 ν d*ε)+(T-L)*(remCost152 ν d*ε^4))
-    PairBound Q (6*((T-L)*(cost152 ν d*ε))) ∧ size44 E≤Real.sqrt 2*b ∧
-    Real.sqrt (testPower ν 1 ε (wick152 U E))≤polarSize ν (((1+1/ν)*(b+b))*(1+1/ν)) :=
+    PairBound Q (6*((T-L)*(cost152 ν d*ε))) ∧ size44 E≤ Real.sqrt 2*b ∧
+    Real.sqrt (testPower ν 1 ε (wick152 U E))≤ polarSize ν (((1+1/ν)*(b+b))*(1+1/ν)) :=
   r17_152_bounds p a s hp (A:=A) (L:=L) (T:=T) k h l u ξ
 
 include hp l u in
-example (hn : 0<n) :
+example (hn : 0< n) :
     let R := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
     let F := wick152 U Q
     let Z := wick152 U E
@@ -9845,32 +9846,32 @@ example (hn : 0<n) :
 end
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
-local notation "Kₙ" => fun n (s : 3*ε n<ν^4) => physicalHartree n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "Kₙ" => fun n (s : 3*ε n< ν^4) => physicalHartree n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (hl : 0<ℓ) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 variable {α δ : ℝ}
 local notation "wₙ" => wrappedWindow g
 
 
 
-example (hb : 0≤B) :
+example (hb : 0≤ B) :
     Result152 (m:=m) p a B (fun n _ V η => Matrix.of (faceHessian V (η/n))) :=
   r17_152_generator_face p a scale hd aspect hl hb
 
-example (hb : 0≤B) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
+example (hb : 0≤ B) (f : C(PacketPoint,ℂ)) (hf : MirrorOddSymbol f) :
     Result152 (m:=m) p a B (fun n _ V η => Matrix.of
       (bulkHessian V (packetHessian (wₙ n) f) B (η/n))) :=
   r17_152_generator_packet p a scale hd aspect hl g hg hb f hf
 
-example (ha : 0<α) (d : 0<δ) (hb : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hb : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
-    (η : ℝ) (L : ℕ → ℝ) (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n) :
+    (η : ℝ) (L : ℕ → ℝ) (lo : ∀ n,0≤ L n) (hi : ∀ᶠ n in atTop,L n≤ B*n) :
     Tendsto (fun n =>
-      (if s : 3*ε n<ν^4 then
+      (if s : 3*ε n< ν^4 then
         let V := W n s
         let A := Matrix.of (totalInput V (wₙ n) (α*ε n^2) δ B η β l)
         let X := odd152 (collect152 fun v w y z =>
@@ -9885,7 +9886,7 @@ open SlabHeat3D.EulerSum Filter PacketTopology Finset
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 3000000
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "G" => gibbs n M ν 1 ε
 local notation "H" => referenceGibbs U
@@ -9917,7 +9918,7 @@ example (h : ReturnInput A) :
         if hb : b.Nonempty then double148 (pair148 U G H u) b (b.min' hb) else 0) :=
   quadratic148_exact p a s h L T ξ
 
-example (hp : 0<ε) (hn : 0<n) (h : ReturnInput A) (l : 0≤L) (u : L≤T) :
+example (hp : 0< ε) (hn : 0< n) (h : ReturnInput A) (l : 0≤ L) (u : L≤ T) :
     let X := raw148 U A L T ξ
     let Z := cut148 U A L T ξ
     let B := sourceRead (n:=n) (M:=M) ν 1 ε T ξ
@@ -9953,20 +9954,20 @@ example (b : Kept148) (t : First148 b) :
   ⟨connectedDouble148 _,evenDouble148 _ (place148_count _)⟩
 
 section
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "G" => gibbs n M ν 1 ε
 local notation "H" => referenceGibbs U
 
 example {A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ} {d L T : ℝ}
-    (k : 0≤d) (h : PairBound A d) (l : 0≤L) (u : L≤T) (ξ : ℝ) :
+    (k : 0≤ d) (h : PairBound A d) (l : 0≤ L) (u : L≤ T) (ξ : ℝ) :
     let X := collect148 (raw148 U A L T ξ) (paired148 U G H) 2
     let C := doubleCost148 ν d*((T-L)*ε^4)
-    cLength X/Real.sqrt (slabVolume n M)≤C ∧
-      Real.sqrt (testPower ν 1 ε (energyAppellTensor U G X))≤Real.sqrt (returnGramCost ν*2)*C :=
+    cLength X/Real.sqrt (slabVolume n M)≤ C ∧
+      Real.sqrt (testPower ν 1 ε (energyAppellTensor U G X))≤ Real.sqrt (returnGramCost ν*2)*C :=
   r17_double148 p a s (A:=A) k h l u ξ
 
-example (hn : 0<n) {T : ℝ} (ht : 0≤T)
+example (hn : 0< n) {T : ℝ} (ht : 0≤ T)
     (A : ℝ → SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ)
     (η : ℝ) (h : ReturnInput (A η)) :
     correction148 U ν ε T (η/n) (returnSixSlots U (A η) T (η/n))=
@@ -9976,15 +9977,15 @@ example (hn : 0<n) {T : ℝ} (ht : 0≤T)
   lowerDouble148 p a s hn ht A η h
 end
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
-    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤ L n) (hi : ∀ᶠ n in atTop,L n≤ B*n)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
     let q := boardDouble148 (m:=m) p a L B (fun n V η =>
       totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
@@ -9993,10 +9994,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
   have v := r17_double_total p a scale lo hi hd aspect g hg ha d hB β l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10018,44 +10019,44 @@ set_option synthInstance.maxSize 8192
 
 /- R17 §3. The supremum over the center precedes the displacement sum. -/
 section
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 include p a s in
 example (b : Fin 3 → Bool) :
     ∃ w : (Fin 3 → Offset n M) → ℝ,
-      (∀ d l,‖blockWeight (anchored148 (gibbs n M ν 1 ε) b) d l‖≤w d) ∧
-      (∑ d,w d)≤ε*weightCost148 ν :=
+      (∀ d l,‖blockWeight (anchored148 (gibbs n M ν 1 ε) b) d l‖≤ w d) ∧
+      (∑ d,w d)≤ ε*weightCost148 ν :=
   anchored148_bound p a s b
 end
 
 /- Quantify the constants before choosing the slab, time cut, labels,
 input and frequency. Use the original normalized coefficient and law. -/
-example {ν B R D : ℝ} (p : 0<ν) (hb : 0≤B) (hr : 0≤R) (k : 0≤D) :
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤R*M →
-      ∀ (ε : ℝ) (a : 0≤ε),ε≤E → ∀ (s : 3*ε<ν^4)
+example {ν B R D : ℝ} (p : 0< ν) (hb : 0≤ B) (hr : 0≤ R) (k : 0≤ D) :
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ R*M →
+      ∀ (ε : ℝ) (a : 0≤ ε),ε≤ E → ∀ (s : 3*ε< ν^4)
         (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ),
-        PairBound A D → ∀ L T ξ : ℝ,0≤L → T≤B*n → ∀ r : ℕ,r=2 ∨ r=3 →
+        PairBound A D → ∀ L T ξ : ℝ,0≤ L → T≤ B*n → ∀ r : ℕ,r=2 ∨ r=3 →
         let U := hartreeEnergyRoot n M p zero_le_one a s
         let μ := gibbs n M ν 1 ε
         let X := collect148 (raw148 U A L T ξ) (connected148 U μ r) 2
         let b := ε*fourCost148 ν C D r*13
-        cLength X/Real.sqrt (slabVolume n M)≤b ∧
-          Real.sqrt (testPower ν 1 ε (energyAppellTensor U μ X))≤Real.sqrt (returnGramCost ν*2)*b := by
+        cLength X/Real.sqrt (slabVolume n M)≤ b ∧
+          Real.sqrt (testPower ν 1 ε (energyAppellTensor U μ X))≤ Real.sqrt (returnGramCost ν*2)*b := by
   obtain ⟨E,C,e,w,c,h⟩ := slab_position_decay p hb hr
   refine ⟨E,C,e,w,c,?_⟩
   intro n M _ ar ε a u s A g L T ξ l t r j
   exact r17_mixed148 p a s (A:=A) k g l c
     (fun x hx => h n M ar ε a u s x hx.1 (hx.2.trans t)) j ξ
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example {r : ℕ} (hr : r=2 ∨ r=3) (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
-    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+example {r : ℕ} (hr : r=2 ∨ r=3) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤ L n) (hi : ∀ᶠ n in atTop,L n≤ B*n)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
     let q := boardMixed148 (m:=m) p a r L B (fun n V η =>
       totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
@@ -10064,10 +10065,10 @@ example {r : ℕ} (hr : r=2 ∨ r=3) (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : �
   have v := r17_mixed_total p a scale lo hi hd aspect g hg hr ha d hB β l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10097,33 +10098,33 @@ example {n M : ℕ} [NeZero M] (V : Matrix (Site n M) (Site n M) ℝ)
 
 /- Quantify the constants before choosing the slab, time cut, labels,
 input and frequency. Use the original normalized coefficient and law. -/
-example {ν B R D : ℝ} (p : 0<ν) (hb : 0≤B) (hr : 0≤R) (k : 0≤D) :
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤R*M →
-      ∀ (ε : ℝ) (a : 0≤ε),ε≤E → ∀ (s : 3*ε<ν^4)
+example {ν B R D : ℝ} (p : 0< ν) (hb : 0≤ B) (hr : 0≤ R) (k : 0≤ D) :
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ R*M →
+      ∀ (ε : ℝ) (a : 0≤ ε),ε≤ E → ∀ (s : 3*ε< ν^4)
         (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ),
-        PairBound A D → ∀ L T ξ : ℝ,0≤L → 0<T → T≤B*n →
+        PairBound A D → ∀ L T ξ : ℝ,0≤ L → 0< T → T≤ B*n →
         let U := hartreeEnergyRoot n M p zero_le_one a s
         let μ := gibbs n M ν 1 ε
         let X := quarticClass148 (diff148 U μ (referenceGibbs U)) (raw148 U A L T ξ) 0
         let b := leftCost148 ν C D*ε^2*Real.sqrt T
-        cLength X/Real.sqrt (slabVolume n M)≤b ∧
-          Real.sqrt (testPower ν 1 ε (energyAppellTensor U μ X))≤Real.sqrt (slotGram148 ν 4*24)*b := by
+        cLength X/Real.sqrt (slabVolume n M)≤ b ∧
+          Real.sqrt (testPower ν 1 ε (energyAppellTensor U μ X))≤ Real.sqrt (slotGram148 ν 4*24)*b := by
   obtain ⟨E,C,e,w,c,h⟩ := slab_position_decay p hb hr
   refine ⟨E,C,e,w,c,?_⟩
   intro n M _ ar ε a u s A g L T ξ l ht t
   exact r17_left148 p a s (A:=A) k g l ht c.le
     (fun x hx => h n M ar ε a u s x hx.1 (hx.2.trans t)) ξ
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
-    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤ L n) (hi : ∀ᶠ n in atTop,L n≤ B*n)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
     let q := boardQuartic148 (m:=m) p a 0 L B (fun n V η =>
       totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
@@ -10133,10 +10134,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
   have v := quarticTotal148 p a scale hd aspect g hg w ha d hB β l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10159,45 +10160,45 @@ set_option synthInstance.maxSize 8192
 /- R17 §2. The physical position row and column are absolutely
 summable with the two powers of ε, including ε = 0. -/
 section
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 include p a s in
 example (l : Site n M) :
     let U := hartreeEnergyRoot n M p zero_le_one a s
     let Δ := delta44 U ν ε
-    (∑ b,‖Δ (.inl l) b‖)≤crossGap148 ν*ε^2 ∧
-      (∑ b,‖Δ b (.inl l)‖)≤crossGap148 ν*ε^2 :=
+    (∑ b,‖Δ (.inl l) b‖)≤ crossGap148 ν*ε^2 ∧
+      (∑ b,‖Δ b (.inl l)‖)≤ crossGap148 ν*ε^2 :=
   ⟨cross148_row p a s l,cross148_column p a s l⟩
 end
 
 /- Quantify the constants before choosing the slab, time cut, labels,
 input and frequency. Use the original normalized coefficient and law. -/
-example {ν B R D : ℝ} (p : 0<ν) (hb : 0≤B) (hr : 0≤R) (k : 0≤D) :
-    ∃ E C : ℝ,0<E ∧ 3*E<ν^4 ∧ 0<C ∧
-      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤R*M →
-      ∀ (ε : ℝ) (a : 0≤ε),ε≤E → ∀ (s : 3*ε<ν^4)
+example {ν B R D : ℝ} (p : 0< ν) (hb : 0≤ B) (hr : 0≤ R) (k : 0≤ D) :
+    ∃ E C : ℝ,0< E ∧ 3*E< ν^4 ∧ 0< C ∧
+      ∀ (n M : ℕ) [NeZero M],(n:ℝ)≤ R*M →
+      ∀ (ε : ℝ) (a : 0≤ ε),ε≤ E → ∀ (s : 3*ε< ν^4)
         (A : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℂ),
-        PairBound A D → ∀ L T ξ : ℝ,0≤L → T≤B*n →
+        PairBound A D → ∀ L T ξ : ℝ,0≤ L → T≤ B*n →
         let U := hartreeEnergyRoot n M p zero_le_one a s
         let μ := gibbs n M ν 1 ε
         let X := quarticClass148 (diff148 U μ (referenceGibbs U)) (raw148 U A L T ξ) 1
         let b := crossCost148 ν C D*ε^2
-        cLength X/Real.sqrt (slabVolume n M)≤b ∧
-          Real.sqrt (testPower ν 1 ε (energyAppellTensor U μ X))≤Real.sqrt (slotGram148 ν 4*24)*b := by
+        cLength X/Real.sqrt (slabVolume n M)≤ b ∧
+          Real.sqrt (testPower ν 1 ε (energyAppellTensor U μ X))≤ Real.sqrt (slotGram148 ν 4*24)*b := by
   obtain ⟨E,C,e,w,c,h⟩ := slab_position_decay p hb hr
   refine ⟨E,C,e,w,c,?_⟩
   intro n M _ ar ε a u s A g L T ξ l t
   exact r17_cross148 p a s (A:=A) k g l c
     (fun x hx => h n M ar ε a u s x hx.1 (hx.2.trans t)) ξ
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
-    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤ L n) (hi : ∀ᶠ n in atTop,L n≤ B*n)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
     let q := boardQuartic148 (m:=m) p a 1 L B (fun n V η =>
       totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
@@ -10207,10 +10208,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
   have v := quarticTotal148 p a scale hd aspect g hg w ha d hB β l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10233,13 +10234,13 @@ set_option synthInstance.maxSize 8192
 
 /- R17 §2, contract two i legs, retain the original row and its reflection sign. -/
 section
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "G" => gibbs n M ν 1 ε
 
-example (A : Matrix J J ℂ) {d L T : ℝ} (k : 0≤d) (h : PairBound A d) (o : ReturnInput A)
-    (l : 0≤L) (u : L≤T) (ξ : ℝ) :
+example (A : Matrix J J ℂ) {d L T : ℝ} (k : 0≤ d) (h : PairBound A d) (o : ReturnInput A)
+    (l : 0≤ L) (u : L≤ T) (ξ : ℝ) :
     let D := diff148 V G (referenceGibbs V)
     let Y := innerMatrix148 V D A L T ξ
     quarticClass148 D (raw148 V A L T ξ) 2=triple148 V Y ∧
@@ -10248,7 +10249,7 @@ example (A : Matrix J J ℂ) {d L T : ℝ} (k : 0≤d) (h : PairBound A d) (o : 
   ⟨innerClass148 _ _ _ _ _ _,innerMatrix148_frame p a s k h l u ξ,
     innerMatrix148_mirror p a s o L T ξ⟩
 
-example (hn : 0<n) {B K : ℝ} (hb : 0≤B) (k : 0≤K)
+example (hn : 0< n) {B K : ℝ} (hb : 0≤ B) (k : 0≤ K)
     (Y : Site n M → J → ℂ) (h : ReturnFrame Y K) (ξ : ℝ) :
     ‖sourceRead ν 1 ε (B*n) ξ (energyAppellTensor V G (triple148 V Y))-
       sourceRead ν 1 ε (B*n) ξ (energyAppellTensor V (referenceGibbs V) (triple148 V Y))‖≤
@@ -10256,25 +10257,25 @@ example (hn : 0<n) {B K : ℝ} (hb : 0≤B) (k : 0≤K)
   innerRead148_error p a s hn hb k h ξ
 end
 
-example {ν B R d D : ℝ} (p : 0<ν) (hb : 0<B) (hd : 0≤R) (k : 0≤d) (m : 0≤D) :
-    ∃ E C : ℝ,0<E ∧ 0≤C ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (a : 0≤ε),ε≤E →
-      ∀ (s : 3*ε<ν^4),0<n → (n:ℝ)≤R*M → (n:ℝ)*ε^2≤D →
+example {ν B R d D : ℝ} (p : 0< ν) (hb : 0< B) (hd : 0≤ R) (k : 0≤ d) (m : 0≤ D) :
+    ∃ E C : ℝ,0< E ∧ 0≤ C ∧ ∀ (n M : ℕ) [NeZero M] (ε : ℝ) (a : 0≤ ε),ε≤ E →
+      ∀ (s : 3*ε< ν^4),0< n → (n:ℝ)≤ R*M → (n:ℝ)*ε^2≤ D →
       ∀ A : SlabCoord (Site n M) → SlabCoord (Site n M) → ℂ, ReturnInput A → PairBound A d →
-      ∀ L ξ,0≤L → L≤B*n →
+      ∀ L ξ,0≤ L → L≤ B*n →
         let V := hartreeEnergyRoot n M p zero_le_one a s
         let z := quarticRead148 2 V ν ε L (B*n) ξ A
-        ‖z‖≤C ∧ ∀ r,1≤r → r≤B*n → ‖z‖≤C*rate42 n ε ξ r :=
+        ‖z‖≤ C ∧ ∀ r,1≤ r → r≤ B*n → ‖z‖≤ C*rate42 n ε ξ r :=
   r17_inner148 p hb hd k m
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
-    (lo : ∀ n,0≤L n) (hi : ∀ᶠ n in atTop,L n≤B*n)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B) (L : ℕ → ℝ)
+    (lo : ∀ n,0≤ L n) (hi : ∀ᶠ n in atTop,L n≤ B*n)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
     let q := boardQuartic148 (m:=m) p a 2 L B (fun n V η =>
       totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
@@ -10283,10 +10284,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B) (L : ℕ → ℝ)
   have v := r17_inner_total (m:=m) p a scale lo hi hd aspect g hg ha d hB β l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10311,12 +10312,12 @@ set_option synthInstance.maxSize 8192
 /- R17 (152) to (154), with the original momentum reversal and both
 normalizations. Only the late endpoint vanishes on each finite board. -/
 section
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
 
-example (hn : 0<n) {ℓ z δ B : ℝ} (hl : 0<ℓ) (hz : 0≤z)
-    (d : 0<δ) (hb : δ≤B) (w : Fin (n+1) → ℂ)
+example (hn : 0< n) {ℓ z δ B : ℝ} (hl : 0<ℓ) (hz : 0≤ z)
+    (d : 0< δ) (hb : δ≤ B) (w : Fin (n+1) → ℂ)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
     let f := fun η => portPhase (η/n) (B*n)*
@@ -10328,10 +10329,10 @@ example (hn : 0<n) {ℓ z δ B : ℝ} (hl : 0<ℓ) (hz : 0≤z)
 example (X : Matrix J J ℂ) {d : ℝ} (h : PairBound (hessian152 V X) d) :
     truePair ν 1 ε (wick152 V X) 0=
       (1/2:ℂ)*∑ o : BathPort M,faceSign o*hessian152 V X (portLeg n o) (portLeg n o) ∧
-    ‖truePair ν 1 ε (wick152 V X) 0/(slabVolume n M:ℂ)‖≤d/((n:ℝ)+1) :=
+    ‖truePair ν 1 ε (wick152 V X) 0/(slabVolume n M:ℂ)‖≤ d/((n:ℝ)+1) :=
   ⟨initial152_trace p a s X,initial152_rank p a s h⟩
 
-example (hp : 0<ε) (hn : 0<n) {T : ℝ} (ht : 0≤T) (A : ℝ → J → J → ℂ) (η : ℝ) :
+example (hp : 0< ε) (hn : 0< n) {T : ℝ} (ht : 0≤ T) (A : ℝ → J → J → ℂ) (η : ℝ) :
     let Q := testQ152 p a s (Matrix.of (A η)) T (η/n)
     let E := testE152 p a s (Matrix.of (A η)) T (η/n)
     let H := hartreePerturbation (hartreeProfile n M p zero_le_one a s)
@@ -10342,14 +10343,14 @@ example (hp : 0<ε) (hn : 0<n) {T : ℝ} (ht : 0≤T) (A : ℝ → J → J → �
   endpoint152_balance p a s hp hn ht A η
 end
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
     let q := boardInitial152 (m:=m) p a g α δ B β l
@@ -10358,10 +10359,10 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   have v := r17_initial152 (m:=m) p a scale hd aspect g hg hl ha d hB β inv l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10385,19 +10386,19 @@ set_option synthInstance.maxSize 8192
 /- R17 (152) and (154), including both ordered errors, the actual source,
 and the sign of the surviving quadratic after the list limit. -/
 section
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
 
-example (hp : 0<ε) (hn : 0<n) {B d : ℝ} (hb : 0≤B)
-    (A : Matrix J J ℂ) (k : 0≤d) (h : PairBound A d) (ξ : ℝ) :
+example (hp : 0< ε) (hn : 0< n) {B d : ℝ} (hb : 0≤ B)
+    (A : Matrix J J ℂ) (k : 0≤ d) (h : PairBound A d) (ξ : ℝ) :
     let b := 6*budget152 ν d ε 0 (B*n)
     ‖sourceRead ν 1 ε (B*n) ξ (testE152 p a s A (B*n) ξ)‖≤
       Real.sqrt B*polarSize ν (((1+1/ν)*(b+b))*(1+1/ν)) :=
   errorRead152_bound p a s hp hn hb k h ξ
 
-example (hp : 0<ε) {B d D : ℝ} (hb : 0≤B)
-    (A : Matrix J J ℂ) (k : 0≤d) (h : PairBound A d) (m : (n:ℝ)*ε^2≤D) (ξ : ℝ) :
+example (hp : 0< ε) {B d D : ℝ} (hb : 0≤ B)
+    (A : Matrix J J ℂ) (k : 0≤ d) (h : PairBound A d) (m : (n:ℝ)*ε^2≤ D) (ξ : ℝ) :
     let X := forceHessian152 p a s A (B*n) ξ
     let Y := forceRows152 ε X
     (ε:ℂ) • fourthInput V X=energyAppellTensor V (referenceGibbs V) (triple148 V Y) ∧
@@ -10405,7 +10406,7 @@ example (hp : 0<ε) {B d D : ℝ} (hb : 0≤B)
       ∀ l j,Y (mirrorSite l) (packetMirror j)= -Y l j :=
   ⟨forceTensor152 p a s _,forceRows152_board p a s hp hb k h m ξ⟩
 
-example (hn : 0<n) {T : ℝ} (ht : 0≤T) (A : ℝ → J → J → ℂ) (η : ℝ) :
+example (hn : 0< n) {T : ℝ} (ht : 0≤ T) (A : ℝ → J → J → ℂ) (η : ℝ) :
     let R := sourceRead (n:=n) (M:=M) ν 1 ε T (η/n)
     let Q := testQ152 p a s (Matrix.of (A η)) T (η/n)
     let L := fourthWick V (returnInputMatrix V (forceDiagonal V Q))
@@ -10415,14 +10416,14 @@ example (hn : 0<n) {T : ℝ} (ht : 0≤T) (A : ℝ → J → J → ℂ) (η : �
   interior152_split p a s hn ht A η
 end
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
     let q := boardRead152 (m:=m) p a (errorFamily152 p a B) (fun n V η =>
       totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
@@ -10432,7 +10433,7 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
     (weightedError152 p a scale hl (d.trans_le hB)) hd aspect g hg ha d hB β l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
     let q := boardRead152 (m:=m) p a (highFamily152 p a B) (fun n V η =>
       totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l)
@@ -10442,10 +10443,10 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
     (weightedHigh152 p a scale hl hd aspect (d.trans_le hB)) hd aspect g hg ha d hB β l
   exact ⟨v.1,by simpa only [mul_zero] using (prefactor128 a scale).mul v.2⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10469,7 +10470,7 @@ set_option synthInstance.maxSize 8192
 
 /- R17 (154) with the original sign, site volume and order of limits. -/
 section
-variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "V" => hartreeEnergyRoot n M p zero_le_one a s
 
@@ -10490,7 +10491,7 @@ example (d : Site n M → ℂ) :
       ((Real.sqrt (slabVolume n M))⁻¹*cLength d)^2*returnStaticCost ν :=
   diagonal152_power p a s d
 
-example (hn : 0<n) {B : ℝ} (hb : 0≤B) (ξ : ℝ) (A : J → J → ℂ) :
+example (hn : 0< n) {B : ℝ} (hb : 0≤ B) (ξ : ℝ) (A : J → J → ℂ) :
     ‖-(ε:ℂ)*sourceRead ν 1 ε (B*n) ξ
       (forceLow152 p a s (Matrix.of A) (B*n) ξ)‖≤
         Real.sqrt B*(3*Real.sqrt (returnStaticCost ν))*(1+1/ν)^4*
@@ -10498,17 +10499,17 @@ example (hn : 0<n) {B : ℝ} (hb : 0≤B) (ξ : ℝ) (A : J → J → ℂ) :
   lowValue152_small p a s hn hb ξ A
 end
 
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 include scale hd aspect hg
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (η : ℝ) :
     Tendsto (fun n =>
-    if s : 3*ε n<ν^4 then
+    if s : 3*ε n< ν^4 then
       let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       let A := totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
       (-(ε n:ℂ))*sourceRead ν 1 (ε n) (B*n) (η/n)
@@ -10516,17 +10517,17 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
     else 0) atTop (𝓝 0) :=
   low152_fixed p a scale hd aspect g hg hl ha d hB β l η
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       (∀ j,Tendsto (fun n => ∫ η : ℝ,
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
           correction148 V ν (ε n) (B*n) (η/n) (returnSixSlots V A (B*n) (η/n))
         else 0) atTop (𝓝 0)) ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           let V := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
           let A := fun η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β
             (prescribedLists p ℓ α δ B j)
@@ -10547,51 +10548,51 @@ set_option synthInstance.maxSize 8192
 
 /- R21 (188) and (190) on the exact input of (119), and the first
 pairing of R22 (200). Keep the signs, volume factors and order of limits. -/
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-local notation "V" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "V" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 local notation "A₀" => fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η =>
   faceAngularDensity n (α*ε n^2) δ B η • faceHessian (V n s) (η/n)+
     ((n:ℂ)/(n+1)) • bulkSumInput (V n s) (wrappedWindow g n) B η β l
 local notation "J₀" => fun β l (n : ℕ) =>
-  dite (3*ε n<ν^4) (fun s => time148 p (a n) s (B*n) (A₀ n s β l)) (fun _ => 0)
+  dite (3*ε n< ν^4) (fun s => time148 p (a n) s (B*n) (A₀ n s β l)) (fun _ => 0)
 local notation "G₀" => fun β l (n : ℕ) (x : ℝ) =>
   (n:ℂ)*Set.indicator (Ici ((n:ℝ)^((9:ℝ)/10))) (J₀ β l n) ((n:ℝ)*x)
 
 include scale hd aspect hg
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
-    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
-      (∫ t in Icc 0 ((n:ℝ)^((9:ℝ)/10)),‖J₀ β l n t‖)≤e n ∧
-      (∫ t in Icc ((n:ℝ)^((9:ℝ)/10)) (B*n),‖J₀ β l n t‖^2)≤C^2/n := by
+    ∃ C : ℝ,0≤ C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+      (∫ t in Icc 0 ((n:ℝ)^((9:ℝ)/10)),‖J₀ β l n t‖)≤ e n ∧
+      (∫ t in Icc ((n:ℝ)^((9:ℝ)/10)) (B*n),‖J₀ β l n t‖^2)≤ C^2/n := by
   obtain ⟨C,k,e,z,r⟩ := total190 p a scale hd aspect g hg hl ha d hB β inv l
   refine ⟨C,k,e,z,?_⟩
   filter_upwards [r,fourth_boards p a scale] with n h t
   simp only [dif_pos t.1]
   exact ⟨(h.2 t.1).time.short,(h.2 t.1).time.long⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
-    ∃ C : ℝ,0≤C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
+    ∃ C : ℝ,0≤ C ∧ ∃ e : ℕ → ℝ,Tendsto e atTop (𝓝 0) ∧ ∀ᶠ n : ℕ in atTop,
       MemLp (G₀ β l n) 2 (volume.restrict (Icc 0 B)) ∧
-      (∫ x in Icc 0 B,‖G₀ β l n x‖^2)≤C^2 ∧
+      (∫ x in Icc 0 B,‖G₀ β l n x‖^2)≤ C^2 ∧
       IntegrableOn (fun x : ℝ => (n:ℂ)*J₀ β l n ((n:ℝ)*x)-G₀ β l n x) (Icc 0 B) ∧
-      (∫ x in Icc 0 B,‖(n:ℂ)*J₀ β l n ((n:ℝ)*x)-G₀ β l n x‖)≤e n ∧
-      ‖(∫ t in Icc 0 (B*n),J₀ β l n t)-(∫ x in Icc 0 B,G₀ β l n x)‖≤e n :=
+      (∫ x in Icc 0 B,‖(n:ℂ)*J₀ β l n ((n:ℝ)*x)-G₀ β l n x‖)≤ e n ∧
+      ‖(∫ t in Icc 0 (B*n),J₀ β l n t)-(∫ x in Icc 0 B,G₀ β l n x)‖≤ e n :=
   r21_188 p a scale hd aspect g hg hl ha d hB β inv l
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     ∃ β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ), MatchesTime ℓ B β ∧
       (∀ j,IsBoundedUnder (· ≤ ·) atTop
         (middle190Error (m:=m) p a g α δ B β (prescribedLists p ℓ α δ B j))) ∧
       Tendsto (fun j => limsup (fun n =>
-        if s : 3*ε n<ν^4 then
+        if s : 3*ε n< ν^4 then
           ‖middleReading (α*ε n^2) (δ*n) (B*n) (faceCorrelationGap (V n s) ν (ε n))-
             prescribedBathGap p ℓ α δ B-(ε n:ℂ)^2*((n:ℂ)+1)*
               (∫ x in Icc 0 B,G₀ β (prescribedLists p ℓ α δ B j) n x)‖
@@ -10600,10 +10601,10 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
   exact ⟨β,inv,fun j => isBoundedUnder_of_eventually_le
     ((h j 1 one_pos).mono fun _ u => u.le),t⟩
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
-    let f := fun n (η : ℝ) => if s : 3*ε n<ν^4 then
+    let f := fun n (η : ℝ) => if s : 3*ε n< ν^4 then
       sourceRead ν 1 (ε n) (B*n) (η/n)
         (energyAppellTensor (V n s) (gibbs n (m n) ν 1 (ε n))
           (nextLayerX (V n s) (growingWindows B n)
@@ -10624,29 +10625,29 @@ set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 8192
 
 /- R22 §6 before the fixed-layer substitutions, and §1 on labelled tensors. -/
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-local notation "V" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "V" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 local notation "A₀" => fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η =>
   faceAngularDensity n (α*ε n^2) δ B η • faceHessian (V n s) (η/n)+
     ((n:ℂ)/(n+1)) • bulkSumInput (V n s) (wrappedWindow g n) B η β l
 local notation "J₀" => fun β l (n : ℕ) =>
-  dite (3*ε n<ν^4) (fun s => time148 p (a n) s (B*n) (A₀ n s β l)) (fun _ => 0)
+  dite (3*ε n< ν^4) (fun s => time148 p (a n) s (B*n) (A₀ n s β l)) (fun _ => 0)
 local notation "G₀" => fun β l (n : ℕ) (x : ℝ) =>
   (n:ℂ)*Set.indicator (Ici ((n:ℝ)^((9:ℝ)/10))) (J₀ β l n) ((n:ℝ)*x)
 
 
 local notation "X₀" => fun β l n s η => halfSlots (A₀ n s β l η)
 local notation "T₀" => fun β l (n : ℕ) (η : ℝ) =>
-  dite (3*ε n<ν^4) (fun s =>
+  dite (3*ε n< ν^4) (fun s =>
     appellStart p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1)
       (X₀ β l n s η) (B*n)
   ) (fun _ => 0)
 local notation "P₀" => fun β l (L n : ℕ) (η : ℝ) =>
-  dite (3*ε n<ν^4) (fun s =>
+  dite (3*ε n< ν^4) (fun s =>
     appellStart p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1) (X₀ β l n s η) (B*n)-
       incomingRead p zero_le_one (a n) (η/n) s (growingWindows B n) (fun _ => 1) (X₀ β l n s η) (B*n) 1+
       ∑ i ∈ range (L-1),(ε n:ℂ)^i*(
@@ -10666,15 +10667,15 @@ example {n M : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
 
 include scale hd aspect hg
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ ∀ᶠ n in atTop,∀ s : 3*ε n<ν^4,
+    ∃ b : ℝ → ℝ,Integrable b ∧ ∀ᶠ n in atTop,∀ s : 3*ε n< ν^4,
       ∀ η : ℝ,∀ t : Path191 (j+1),
         layerSize (u191 (V n s) B (η/n) (X₀ β l n s η) j t)+
-          layerSize (v191 (V n s) B (η/n) (X₀ β l n s η) (j+1) t)≤b η :=
+          layerSize (v191 (V n s) B (η/n) (X₀ β l n s η) (j+1) t)≤ b η :=
   r22_191_size p a scale hd aspect g hg ha d hB β l j
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
     (∀ᶠ L in atTop,∀ᶠ n in atTop,Integrable (T₀ β l n) ∧ Integrable (P₀ β l L n)) ∧
@@ -10684,7 +10685,7 @@ example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
       atTop (𝓝 0) :=
   r22_truncate_200 p a scale hd aspect g hg hl ha d hB β inv l
 
-example (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
     (∀ᶠ L in atTop,IsBoundedUnder (· ≤ ·) atTop
@@ -10702,12 +10703,12 @@ set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 8192
 
 /- R22 (193) and the two-old and late-time parts of (192). -/
-variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ α δ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
     (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-local notation "V" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "V" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 local notation "A₀" => fun n s (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η =>
   faceAngularDensity n (α*ε n^2) δ B η • faceHessian (V n s) (η/n)+
     ((n:ℂ)/(n+1)) • bulkSumInput (V n s) (wrappedWindow g n) B η β l
@@ -10733,78 +10734,78 @@ example :
 
 include scale hd aspect hg
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,∀ t : Path191 (j+1),
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,∀ t : Path191 (j+1),
         ∀ e : MarkLayout (layerPred j+3) (layerPred j+1),∀ c : Fin 2 → Bool,∀ u : RelativeStep,
         let x := X₀ β l n s η
         let y := v191 (V n s) B (η/n) x (j+1) t
         let read := fun h z => Real.sqrt n*
           (cLength (offset193 u (V n s) h e c z)/Real.sqrt (slabVolume n (m n)))
-        (∀ h : ℝ,0≤h → (∑ i ∈ range (j+1),growingWindows B n i)+h≤(B+1)*n →
-          read h y≤b η*(1+h)^(-((1:ℝ)/13))) ∧
-        (¬(∃ r : Fin 2,(e (.inl r)).val<3) → read 0 y≤b η*oldFactor193 n) ∧
-        ((∃ r : Fin 2,(e (.inl r)).val<3) → ∀ T : ℝ,0≤T →
-          read 0 (late193 (V n s) B (η/n) x j t T)≤b η*(1+T)^(-((1:ℝ)/13))) :=
+        (∀ h : ℝ,0≤ h → (∑ i ∈ range (j+1),growingWindows B n i)+h≤(B+1)*n →
+          read h y≤ b η*(1+h)^(-((1:ℝ)/13))) ∧
+        (¬(∃ r : Fin 2,(e (.inl r)).val<3) → read 0 y≤ b η*oldFactor193 n) ∧
+        ((∃ r : Fin 2,(e (.inl r)).val<3) → ∀ T : ℝ,0≤ T →
+          read 0 (late193 (V n s) B (η/n) x j t T)≤ b η*(1+T)^(-((1:ℝ)/13))) :=
   r22_193 p a scale hd aspect g hg ha d hB β l j
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
     (η : ℝ) (t : Path191 (j+1)) (e : MarkLayout (layerPred j+3) (layerPred j+1))
     (old : ∀ r : Fin 2,3≤(e (.inl r)).val) (c : Fin 2 → Bool) (u : RelativeStep) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       Real.sqrt n*(cLength (offset193 u (V n s) 0 e c
         (v191 (V n s) B (η/n) (X₀ β l n s η) (j+1) t))/Real.sqrt (slabVolume n (m n)))
       else 0) atTop (𝓝 0) :=
   r22_192_old p a scale hd aspect g hg ha d hB β l j η t e
     (fun hit => let ⟨r,h⟩ := hit; (not_lt_of_ge (old r)) h) c u
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (η : ℝ) {r : ℝ} (hr : 0<r) :
-    ∃ N : ℕ,∀ᶠ T in atTop,∀ n≥N,∃ s : 3*ε n<ν^4,
+    (η : ℝ) {r : ℝ} (hr : 0< r) :
+    ∃ N : ℕ,∀ᶠ T in atTop,∀ n≥N,∃ s : 3*ε n< ν^4,
       ∀ t : Path191 (j+1),∀ e : MarkLayout (layerPred j+3) (layerPred j+1),
       (∃ v : Fin 2,(e (.inl v)).val<3) → ∀ c : Fin 2 → Bool,∀ u : RelativeStep,
         let x := X₀ β l n s η
         let w := paperWeights (growingWindows B n) (fun _ => 1) (η/n) j
         let y := (Real.sqrt n : ℂ)⁻¹ • layerIntegral (V n s) (growingWindows B n j)
           ((Set.Ioi T).indicator w) (u191 (V n s) B (η/n) x j t)
-        Real.sqrt n*(cLength (offset193 u (V n s) 0 e c y)/Real.sqrt (slabVolume n (m n)))<r :=
+        Real.sqrt n*(cLength (offset193 u (V n s) 0 e c y)/Real.sqrt (slabVolume n (m n)))< r :=
   r22_192_late p a scale hd aspect g hg ha d hB β l j η hr
 end
 
 section
 open SlabHeat3D.EulerSum
 open scoped Matrix.Norms.L2Operator
-variable {ν δ : ℝ} (p : 0<ν)
+variable {ν δ : ℝ} (p : 0< ν)
 
-example (hd : 0<δ) : ∃ P Q : Polynomial ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+example (hd : 0< δ) : ∃ P Q : Polynomial ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4),
     let H := physicalHartree n M p zero_le_one a s
     let B := hartreeEnergyRoot n M p zero_le_one a s
-    (∀ i j,P.natDegree<slabSteps i j → Polynomial.aeval H P i j=0) ∧
-    (∀ i j,Q.natDegree<slabSteps i j → Polynomial.aeval H Q i j=0) ∧
-    ‖B-Polynomial.aeval H P‖≤δ ∧ ‖B⁻¹-Polynomial.aeval H Q‖≤δ :=
+    (∀ i j,P.natDegree< slabSteps i j → Polynomial.aeval H P i j=0) ∧
+    (∀ i j,Q.natDegree< slabSteps i j → Polynomial.aeval H Q i j=0) ∧
+    ‖B-Polynomial.aeval H P‖≤ δ ∧ ‖B⁻¹-Polynomial.aeval H Q‖≤ δ :=
   roots192 p hd
 
-example (hd : 0<δ) : ∃ P : Polynomial ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+example (hd : 0< δ) : ∃ P : Polynomial ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4),
     let H := physicalHartree n M p zero_le_one a s
-    (∀ i j,P.natDegree<slabSteps i j → Polynomial.aeval H P i j=0) ∧
-    ‖H⁻¹-Polynomial.aeval H P‖≤δ :=
+    (∀ i j,P.natDegree< slabSteps i j → Polynomial.aeval H P i j=0) ∧
+    ‖H⁻¹-Polynomial.aeval H P‖≤ δ :=
   green192 p hd
 
-example (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4) (c : Bool) (i j : Site n M) :
+example (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4) (c : Bool) (i j : Site n M) :
     newLegEntry (hartreeEnergyRoot n M p zero_le_one a s) 0 c i j =
       if c then 0 else (physicalHartree n M p zero_le_one a s)⁻¹ i j :=
   new_zero192 p a s c i j
 
-example (hd : 0<δ) : ∃ r : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4) (c : Bool),
+example (hd : 0< δ) : ∃ r : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4) (c : Bool),
     let B := hartreeEnergyRoot n M p zero_le_one a s
     ∃ (F : Matrix (Site n M) (Site n M) ℝ) (L : Site n M → SlabCoord (Site n M) → ℝ),
-      (∀ i j,r<slabSteps i j → F i j=0) ∧
-      (∀ i x,r<slabSteps i (Sum.elim id id x) → L i x=0) ∧
-      (∀ v : Site n M → ℝ, (∑ i,(∑ j,(newLegEntry B 0 c i j-F i j)*v j)^2)≤δ^2*∑ j,v j^2) ∧
-      (∀ v : SlabCoord (Site n M) → ℝ, (∑ i,(∑ x,(readingRowAt B 0 c i x-L i x)*v x)^2)≤δ^2*∑ x,v x^2) :=
+      (∀ i j,r< slabSteps i j → F i j=0) ∧
+      (∀ i x,r< slabSteps i (Sum.elim id id x) → L i x=0) ∧
+      (∀ v : Site n M → ℝ, (∑ i,(∑ j,(newLegEntry B 0 c i j-F i j)*v j)^2)≤ δ^2*∑ j,v j^2) ∧
+      (∀ v : SlabCoord (Site n M) → ℝ, (∑ i,(∑ x,(readingRowAt B 0 c i x-L i x)*v x)^2)≤ δ^2*∑ x,v x^2) :=
   birth_rows192 p hd
 end
 
@@ -10813,7 +10814,7 @@ open SlabHeat3D.EulerSum
 open scoped Matrix.Norms.L2Operator
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
-variable {ν δ t : ℝ} (p : 0<ν)
+variable {ν δ t : ℝ} (p : 0< ν)
 
 example (n M : ℕ) [NeZero M] (B : Matrix (Site n M) (Site n M) ℝ)
     (x y : SlabCoord (Site n M)) :
@@ -10821,13 +10822,13 @@ example (n M : ℕ) [NeZero M] (B : Matrix (Site n M) (Site n M) ℝ)
       NormedSpace.exp (t • (energyDriftMatrix B)ᵀ) x y :=
   congrArg (fun A => A x y) (coefficient_exp192 B t)
 
-example (hd : 0<δ) :
-    ∃ r : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+example (hd : 0< δ) :
+    ∃ r : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4),
       let B := hartreeEnergyRoot n M p zero_le_one a s
       ∃ F : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ,
-        (∀ x y,r<slabSteps (Sum.elim id id x) (Sum.elim id id y) → F x y=0) ∧
+        (∀ x y,r< slabSteps (Sum.elim id id x) (Sum.elim id id y) → F x y=0) ∧
         ∀ v : SlabCoord (Site n M) → ℝ,
-          (∑ x,(∑ y,(coefficientEntry B t x y-F x y)*v y)^2)≤δ^2*∑ y,v y^2 := by
+          (∑ x,(∑ y,(coefficientEntry B t x y-F x y)*v y)^2)≤ δ^2*∑ y,v y^2 := by
   obtain ⟨r,h⟩ := flow192 p t hd
   refine ⟨r,?_⟩
   intro n M _ ε a s
@@ -10841,15 +10842,15 @@ example (n M : ℕ) [NeZero M] (B : Matrix (Site n M) (Site n M) ℝ)
       ∑ i,L j (.inr i)*siteReadingRow B⁻¹ true i x := by
   simpa only [reading_row_zero] using old_row_expand192 B L j x
 
-example (ht : 0≤t) (hd : 0<δ) :
-    ∃ R : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4)
+example (ht : 0≤ t) (hd : 0< δ) :
+    ∃ R : ℕ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4)
       {k : ℕ} (e : MarkLayout (k+3) (k+1)) (r : Fin 2) (c : Fin 2 → Bool),
       let B := hartreeEnergyRoot n M p zero_le_one a s
       ∃ (F : Matrix (Site n M) (Site n M) ℝ)
         (L : Matrix (Site n M) (SlabCoord (Site n M)) ℝ),
-        (∀ i j,R<slabSteps i j → F i j=0) ∧
-        (∀ i x,R<slabSteps i (Sum.elim id id x) → L i x=0) ∧
-        ‖F‖≤readingScale ν ^ 2+1 ∧ ‖L‖≤readingScale ν*forwardCost ν 1+1 ∧
+        (∀ i j,R< slabSteps i j → F i j=0) ∧
+        (∀ i x,R< slabSteps i (Sum.elim id id x) → L i x=0) ∧
+        ‖F‖≤ readingScale ν ^ 2+1 ∧ ‖L‖≤ readingScale ν*forwardCost ν 1+1 ∧
         ∀ (u : RelativeStep) (X : ComplexSlots (SlabCoord (Site n M)) (k+1))
           (f : Fin (k+1)) (z : Fin (k+3)),
           (e (.inl r)).val<3 → (e (.inr f)).val<3 → z.val<3 →
@@ -10881,25 +10882,25 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
 
-example {t ρ : ℝ} (ht : 0≤t) (hr : 0<ρ) :
-    ∃ K : ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4)
+example {t ρ : ℝ} (ht : 0≤ t) (hr : 0< ρ) :
+    ∃ K : ℝ,∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4)
       {k : ℕ} (e : MarkLayout (k+3) (k+1)) (r : Fin 2),
       (e (.inl r)).val<3 → 3≤(e (.inl (r.succAbove 0))).val →
       ∀ (u : RelativeStep) (c : Fin 2 → Bool) (X : ComplexSlots (SlabCoord (Site n M)) (k+1))
-        (H : ℝ),0≤H →
+        (H : ℝ),0≤ H →
         let V := hartreeEnergyRoot n M p zero_le_one a s
-        (∀ d (f : MarkLayout (k+1) d) sh b,size193 sh V 0 f b X≤H) →
+        (∀ d (f : MarkLayout (k+1) d) sh b,size193 sh V 0 f b X≤ H) →
         cLength (offset193 u V 0 e c (propagateSlots V t (rawRise V⁻¹ X))) /
-          Real.sqrt (slabVolume n M)≤K*H+ρ*layerSize X := by
+          Real.sqrt (slabVolume n M)≤ K*H+ρ*layerSize X := by
   obtain ⟨K,_,v⟩ := reduce192 p ht hr
   refine ⟨K,?_⟩
   intro n M _ ε a s k e r hn ho u c X H hp V b
@@ -10907,11 +10908,11 @@ example {t ρ : ℝ} (ht : 0≤t) (hr : 0<ρ) :
     (v n M a s e ⟨r,hn,ho⟩ (rows193 n M u) c X H hp b)
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
     (η : ℝ) (t : Path191 (j+1)) (e : MarkLayout (layerPred j+3) (layerPred j+1))
-    (hj : 0<j) (old : ∃ r : Fin 2,3≤(e (.inl r)).val) (c : Fin 2 → Bool) (u : RelativeStep) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    (hj : 0< j) (old : ∃ r : Fin 2,3≤(e (.inl r)).val) (c : Fin 2 → Bool) (u : RelativeStep) :
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let x := halfSlots (totalInput (W n s) (wrappedWindow g n) (α*ε n^2) δ B η β l)
       let y := v191 (W n s) B (η/n) x (j+1) t
       Real.sqrt n*(cLength (fun z : (Fin (layerPred j+1) → SlabCoord (Site n (m n))) × Site n (m n) =>
@@ -10930,11 +10931,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -10966,10 +10967,10 @@ example (V : Matrix S S ℝ) (X : ComplexSlots J 6) (v : Fin 4 → J) :
   rfl
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (η : ℝ) (hj : 0<j) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    (η : ℝ) (hj : 0< j) :
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let V := W n s
       let x := halfSlots (F n V β l η)
       let Y := layerY V (R₀ n) (w n η) x (j+1)
@@ -10981,10 +10982,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   exact r22_197_keep p a scale hd aspect g hg ha d hB β l j η hj
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
     (η : ℝ) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let V := W n s
       let x := halfSlots (F n V β l η)
       let X := nextLayerX V (R₀ n) (w n η) x 1
@@ -11003,10 +11004,10 @@ example (V : Matrix S S ℝ) (b : Bool) (X : ComplexSlots J (k+3)) :
     (kept_six197 V b (fun _ : Unit => X))
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (η : ℝ) (hj : 0<j) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    (η : ℝ) (hj : 0< j) :
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let V := W n s
       let x := halfSlots (F n V β l η)
       let Y := layerY V (R₀ n) (w n η) x (j+1)
@@ -11018,10 +11019,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   exact r22_197_six p a scale hd aspect g hg ha d hB β l j η hj
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
     (η : ℝ) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let V := W n s
       let x := halfSlots (F n V β l η)
       let X := nextLayerX V (R₀ n) (w n η) x 1
@@ -11041,11 +11042,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11084,10 +11085,10 @@ example (V : Matrix S S ℝ) (h : Fin (k+1)) (v u : Fin (k+1) → J) :
   simp only [entry197,coefficient_entry_zero]
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (η : ℝ) (hj : 0<j) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    (η : ℝ) (hj : 0< j) :
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let V := W n s
       let x := halfSlots (F n V β l η)
       let Y := layerY V (R₀ n) (w n η) x
@@ -11098,10 +11099,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   exact r22_197 p a scale hd aspect g hg ha d hB β l j η hj
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B)))
     (η : ℝ) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let V := W n s
       let x := halfSlots (F n V β l η)
       let X := nextLayerX V (R₀ n) (w n η) x 1
@@ -11114,11 +11115,11 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
 open scoped Matrix.Norms.L2Operator
 
 include scale hd aspect in
-example (hb : 0≤B+1) :
-    ∃ C : ℝ,0≤C ∧ IntegrableOn (fun t : ℝ => C*(1+t)^(-((7:ℝ)/6))) (Ioi 0) ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
-        ‖kernel197 (W n s) 0 false‖≤C ∧
-        ∀ t ∈ Icc (0:ℝ) ((B+1)*n),‖kernel197 (W n s) t true‖≤C*(1+t)^(-((7:ℝ)/6)) := by
+example (hb : 0≤ B+1) :
+    ∃ C : ℝ,0≤ C ∧ IntegrableOn (fun t : ℝ => C*(1+t)^(-((7:ℝ)/6))) (Ioi 0) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
+        ‖kernel197 (W n s) 0 false‖≤ C ∧
+        ∀ t ∈ Icc (0:ℝ) ((B+1)*n),‖kernel197 (W n s) t true‖≤ C*(1+t)^(-((7:ℝ)/6)) := by
   exact r22_kernel_decay p a scale hd aspect hb
 
 end
@@ -11132,11 +11133,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11147,7 +11148,7 @@ local notation "w" => fun n η => paperWeights (R₀ n) (fun _ => 1) (η/n)
 
 
 section
-variable {n M : ℕ} [NeZero M] {g₀ e : ℝ} (hg₀ : 0≤g₀) (he : 0≤e) (hs : 3*e<ν^4)
+variable {n M : ℕ} [NeZero M] {g₀ e : ℝ} (hg₀ : 0≤ g₀) (he : 0≤ e) (hs : 3*e< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p hg₀ he hs
 local notation "μ" => staticLaw ν g₀ e (hartreeProfile n M p hg₀ he hs)
@@ -11176,9 +11177,9 @@ example (h : e*E 5≤1/2) (K : ComplexSlots J 6) (hk : ∀ σ u,K (slotPerm σ u
 end
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (η : ℝ) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let V := W n s
       let x := halfSlots (F n V β l η)
       let K := nextLayerX V (R₀ n) (w n η) x 1
@@ -11192,9 +11193,9 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   exact r22_198 p a scale hd aspect g hg ha d hB β l η
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ ∀ᶠ n in atTop,∀ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ ∀ᶠ n in atTop,∀ s : 3*ε n< ν^4,∀ η : ℝ,
       let V := W n s
       let x := halfSlots (F n V β l η)
       let K := nextLayerX V (R₀ n) (w n η) x 1
@@ -11203,7 +11204,7 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
       let f := energyAppellTensor V (gibbs n (m n) ν 1 (ε n)) K-
           physicalGrade p zero_le_one (a n) V K-
           (6*(ε n:ℂ)) • physicalGrade p zero_le_one (a n) V H
-      Real.sqrt ((∫ z,‖f z‖^2 ∂gibbs n (m n) ν 1 (ε n))/slabVolume n (m n))≤b η := by
+      Real.sqrt ((∫ z,‖f z‖^2 ∂gibbs n (m n) ν 1 (ε n))/slabVolume n (m n))≤ b η := by
   exact r22_198_dom p a scale hd aspect g hg ha d hB β l
 
 end
@@ -11217,11 +11218,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11232,7 +11233,7 @@ local notation "w" => fun n η => paperWeights (R₀ n) (fun _ => 1) (η/n)
 
 
 section
-variable {n M k : ℕ} [NeZero M] {g₀ e : ℝ} (hg₀ : 0≤g₀) (he : 0≤e) (hs : 3*e<ν^4)
+variable {n M k : ℕ} [NeZero M] {g₀ e : ℝ} (hg₀ : 0≤ g₀) (he : 0≤ e) (hs : 3*e< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p hg₀ he hs
 local notation "T" => symmetricTensors J (k+3)
@@ -11244,7 +11245,7 @@ example (A : Matrix (Site n M) (Site n M) ℝ) (K : T) :
         symSlots (send197 A true (triple197 A (Equiv.refl _) K.val)) :=
   leading195 A K
 
-example (hn : 0<n)
+example (hn : 0< n)
     (small : e*Real.exp (diagonalExponent ν g₀*(((k+3:ℕ):ℝ)+1)^4)≤1/10) (K : T) :
     ∃ Y : symmetricTensors J (k+1),
       (∃ H : T,
@@ -11263,11 +11264,11 @@ example (hn : 0<n)
 end
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
     Tendsto (fun n : ℕ => (Real.sqrt n)⁻¹+ε n) atTop (𝓝 0) ∧
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let V := W n s
         let x := halfSlots (F n V β l η)
         let K := slabV195 V B (η/n) x j
@@ -11276,7 +11277,7 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
           IsDescent195 p zero_le_one (a n) s K Y ∧
           cLength (Y.val-(ε n:ℂ) •
             (mult197 (layerPred j) • return197 V true (Equiv.refl _) H))/
-              Real.sqrt (slabVolume n (m n))≤ε n^2*(((Real.sqrt n)⁻¹+ε n)*b η) :=
+              Real.sqrt (slabVolume n (m n))≤ ε n^2*(((Real.sqrt n)⁻¹+ε n)*b η) :=
   r22_195 p a scale hd aspect g hg ha d hB β l j
 
 end
@@ -11290,11 +11291,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11312,17 +11313,17 @@ example : Local194 (fun n s => shortChart (W n s)) ∧
   ⟨chart194 p a,inverse194 p a,drift194 p a⟩
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
       ∀ h : Fin (layerPred j+3),∀ e : MarkLayout (layerPred j+3) (layerPred j+1),
       ∀ z : RelativeStep,∀ c : Fin 2 → Bool,
         let V := W n s
         let x := halfSlots (F n V β l η)
         let K := ((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerY V (R₀ n) (w n η) x (j+1)
         let read := fun X => cLength (offset193 z V 0 e c X)/Real.sqrt (slabVolume n (m n))
-        read K≤t*b η ∧ read (driftLeg (k:=layerPred j+2) V h K)≤t*b η := by
+        read K≤ t*b η ∧ read (driftLeg (k:=layerPred j+2) V h K)≤ t*b η := by
   obtain ⟨b,ib,bp,h⟩ := offsets194 p a scale hd aspect g hg ha d hB β l j _ (drift194 p a)
   refine ⟨b,ib,bp,?_⟩
   intro t ht
@@ -11333,10 +11334,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   simpa only [slabV195,leg194,driftLeg,Matrix.transpose_apply] using u η i e y c
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let V := W n s
       let T := symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3)
       ∃ (O : T →ₗ[ℂ] (Phase n (m n) → ℂ)) (E : T ≃ₗ[ℂ] T) (Q : T →ₗ[ℂ] T),
@@ -11346,7 +11347,7 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
           let K := ((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerY V (R₀ n) (w n η) x (j+1)
           Z.val=(fun y => ∑ q : LegPair (layerPred j+3),twoLegAction V⁻¹ q
             (fun z => ∑ h ∈ q.val,driftLeg V h K z) y) ∧
-          layerSize Z.val≤t*b η ∧
+          layerSize Z.val≤ t*b η ∧
           cLength ((3*(ε n:ℂ)) • ((E Z).val-Z.val))/Real.sqrt (slabVolume n (m n))≤
             ε n^2*(t*b η) :=
   gram_product194 p a scale hd aspect g hg ha d hB β l j
@@ -11355,14 +11356,14 @@ open Classical
 variable {n M k l : ℕ} [NeZero M]
 local notation "J" => SlabCoord (Site n M)
 
-example (le : k≤l) (q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l)))
+example (le : k≤ l) (q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l)))
     (h : q ∈ crossingPartitions (leftLabels (Fin k) (Fin l)) Finset.univ) :
     (¬∃ b ∈ q.parts,∃ i j : Fin l,i≠j ∧ Sum.inr i ∈ b ∧ Sum.inr j ∈ b) ↔
       k=l ∧ ∀ b ∈ q.parts,b.card=2 :=
   blocks194 h le
 
 include p in
-example {e : ℝ} (he : 0≤e) (hs : 3*e<ν^4) (le : k≤l) (x : Fin k → J) (y : Fin l → J) :
+example {e : ℝ} (he : 0≤ e) (hs : 3*e< ν^4) (le : k≤ l) (x : Fin k → J) (y : Fin l → J) :
     let μ := gibbs n M ν 1 e
     let S := crossingPartitions (leftLabels (Fin k) (Fin l)) Finset.univ
     let f := fun q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l)) =>
@@ -11383,11 +11384,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11395,21 +11396,21 @@ local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η
 
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let V := W n s
         let μ := gibbs n (m n) ν 1 (ε n)
         let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
         let Z := ((ε n)^2)⁻¹ • (cov194 V μ-1)
-        layerSize (pairAction194 V μ K-K-(ε n:ℂ)^2 • (∑ h,leg194 Z h K))≤ε n^4*b η ∧
+        layerSize (pairAction194 V μ K-K-(ε n:ℂ)^2 • (∑ h,leg194 Z h K))≤ ε n^4*b η ∧
         layerSize ((∑ h,slicedPair194 V μ h K)-pairAction194 V μ (harmonicAction V K)-
-          (ε n:ℂ)^2 • (-(∑ h,leg194 (Z*(energyDriftMatrix V)ᵀ) h K)))≤ε n^4*b η :=
+          (ε n:ℂ)^2 • (-(∑ h,leg194 (Z*(energyDriftMatrix V)ᵀ) h K)))≤ ε n^4*b η :=
   physical_pair194 p a scale hd aspect g hg ha d hB β l j
 
 open Classical
-variable {n M k : ℕ} [NeZero M] {e : ℝ} (he : 0≤e) (hs : 3*e<ν^4)
+variable {n M k : ℕ} [NeZero M] {e : ℝ} (he : 0≤ e) (hs : 3*e< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one he hs
 local notation "μ₀" => gibbs n M ν 1 e
@@ -11434,7 +11435,7 @@ example {K : ComplexSlots J k} (hk : ∀ σ y,K (slotPerm σ y)=K y) (x : Fin k 
       ∑ y,((∏ i,∫ z,energyChart U z (x i)*energyChart U z (y i) ∂μ₀ : ℝ):ℂ)*K y :=
   normalized194 p he U hk x
 
-example : e^2 • star194 U ν e=cov194 U μ₀-1 ∧ ‖star194 U ν e‖≤forceGapCost ν :=
+example : e^2 • star194 U ν e=cov194 U μ₀-1 ∧ ‖star194 U ν e‖≤ forceGapCost ν :=
   ⟨scale194 p he hs,star_norm194 p he hs⟩
 
 example (h : Fin (k+1)) {K : ComplexSlots J (k+1)} (hk : ∀ σ y,K (slotPerm σ y)=K y)
@@ -11455,11 +11456,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11468,10 +11469,10 @@ local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η
 
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let V := W n s
         let μ := gibbs n (m n) ν 1 (ε n)
         let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
@@ -11479,18 +11480,18 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
           (∫ z,energyAppell V μ x z*energyAppell V μ y z ∂μ)/((layerPred j+3).factorial:ℝ)
         layerSize ((fun x => ∑ y,(G x y:ℂ)*K y)-K-
           ((-3:ℂ)*ε n) • (fun x => ∑ t : LegPair (layerPred j+3),twoLegAction V⁻¹ t K x)-
-          (ε n:ℂ)^2 • (∑ h,leg194 (star194 V ν (ε n)) h K))≤ε n^2*(t*b η) := by
+          (ε n:ℂ)^2 • (∑ h,leg194 (star194 V ν (ε n)) h K))≤ ε n^2*(t*b η) := by
   have w := pure194 p a scale hd aspect g hg ha d hB β l j
   unfold act194 normalizedGram at w
   simp only [diagonal_gram_scale] at w
   exact w
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (k : ℕ) (lt : k<layerPred j+3) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    (k : ℕ) (lt : k< layerPred j+3) :
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
       ∀ h : Fin (layerPred j+3),
         let V := W n s
         let μ := gibbs n (m n) ν 1 (ε n)
@@ -11498,11 +11499,11 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
         let G := fun (x : Fin k → SlabCoord (Site n (m n)))
           (y : Fin (layerPred j+3) → SlabCoord (Site n (m n))) =>
             ∫ z,energyAppell V μ x z*energyAppell V μ y z ∂μ
-        layerSize (fun x => ∑ y,(G x y:ℂ)*K y)≤ε n*(t*b η) ∧
-        layerSize (fun x => ∑ y,(G x y:ℂ)*driftLeg V h K y)≤ε n*(t*b η) :=
+        layerSize (fun x => ∑ y,(G x y:ℂ)*K y)≤ ε n*(t*b η) ∧
+        layerSize (fun x => ∑ y,(G x y:ℂ)*driftLeg V h K y)≤ ε n*(t*b η) :=
   lower194 p a scale hd aspect g hg ha d hB β l j k lt
 
-variable {n M k l : ℕ} [NeZero M] {e : ℝ} (he : 0≤e) (hs : 3*e<ν^4)
+variable {n M k l : ℕ} [NeZero M] {e : ℝ} (he : 0≤ e) (hs : 3*e< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "U" => hartreeEnergyRoot n M p zero_le_one he hs
 local notation "μ₀" => gibbs n M ν 1 e
@@ -11513,7 +11514,7 @@ example {K : ComplexSlots J k} (hk : ∀ σ y,K (slotPerm σ y)=K y) :
         (k.factorial:ℂ)⁻¹ • multi194 p he hs k true K :=
   same_action194 p he hs hk
 
-example (lt : k<l) (K : ComplexSlots J l) :
+example (lt : k< l) (K : ComplexSlots J l) :
     multi194 p he hs k false K=act194 (energyAppellGram U μ₀) K :=
   lower_action194 p he hs lt K
 
@@ -11523,7 +11524,7 @@ example {q : Finpartition (Finset.univ : Finset (Fin k ⊕ Fin l))}
     {b : Finset (Fin k ⊕ Fin l)} (hb : b ∈ q.parts)
     {i j : Fin l} (hi : Sum.inr i ∈ b) (hj : Sum.inr j ∈ b) (R : ℝ) :
     ArrayOperatorBound (fun (x : Fin k → J) (y : Fin l → J) =>
-      if R≤slabDistance (componentSite (y i)) (componentSite (y j)) then
+      if R≤ slabDistance (componentSite (y i)) (componentSite (y j)) then
         let f := rawPart194 p he hs q (Sum.elim x y)
         f 1-f 0-derivWithin f (Set.Icc (0:ℝ) 1) 0
       else 0) (e^2*(Real.exp (-rate194 ν (k+l)*R)*tailBudget194 ν q)) := by
@@ -11542,21 +11543,21 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
 local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let V := W n s
         let μ := gibbs n (m n) ν 1 (ε n)
         let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
@@ -11573,17 +11574,17 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
           ∀ r o E q,DiagonalGradeEstimate V ν 1 (ε n) r o E q →
             layerSize ((E Y).val-(fun x => ∑ y,
               (((∫ z,energyAppell V μ x z*energyAppell V μ y z ∂μ)/
-                ((layerPred j+3).factorial:ℝ):ℝ):ℂ)*Y.val y))≤ε n^2*(t*b η) := by
+                ((layerPred j+3).factorial:ℝ):ℝ):ℂ)*Y.val y))≤ ε n^2*(t*b η) := by
   have w := physical_projection194 p a scale hd aspect g hg ha d hB β l j
   unfold act194 normalizedGram at w
   simp only [diagonal_gram_scale] at w
   exact w
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let V := W n s
       let μ := gibbs n (m n) ν 1 (ε n)
       let T := symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3)
@@ -11591,11 +11592,11 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
         DiagonalGradeEstimate V ν 1 (ε n) (radius195 ν 1 (layerPred j)) O E Q ∧
         ∀ η : ℝ,let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
         ∃ Y Z : T,Y.val=harmonicAction V K ∧ Z.val=selectedDrift V V⁻¹ K ∧
-          layerSize Z.val≤t*b η ∧
-          layerSize ((3*(ε n:ℂ)) • ((E Z).val-Z.val))≤ε n^2*(t*b η) ∧
+          layerSize Z.val≤ t*b η ∧
+          layerSize ((3*(ε n:ℂ)) • ((E Z).val-Z.val))≤ ε n^2*(t*b η) ∧
           layerSize ((∑ h,slicedPair194 V μ h K)+((-3:ℂ)*ε n) • allPairs V⁻¹ Y.val-
             (E Y).val-(ε n:ℂ)^2 •
-              (-∑ h,leg194 (star194 V ν (ε n)*(energyDriftMatrix V)ᵀ) h K))≤ε n^2*(t*b η) :=
+              (-∑ h,leg194 (star194 V ν (ε n)*(energyDriftMatrix V)ᵀ) h K))≤ ε n^2*(t*b η) :=
   physical_return194 p a scale hd aspect g hg ha d hB β l j
 
 end
@@ -11609,21 +11610,21 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
 local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η => totalInput V (wrappedWindow g n) (α*ε n^2) δ B η β l
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let V := W n s
         let μ := gibbs n (m n) ν 1 (ε n)
         let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
@@ -11634,10 +11635,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   physical_slice_projection194 p a scale hd aspect g hg ha d hB β l j
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let V := W n s
         let μ := gibbs n (m n) ν 1 (ε n)
         let K := (slabV195 V B (η/n) (halfSlots (F n V β l η)) j).val
@@ -11651,10 +11652,10 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
   physical_cross194 p a scale hd aspect g hg ha d hB β l j
 
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-      ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+      ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let V := W n s
       let μ := gibbs n (m n) ν 1 (ε n)
       let T := symmetricTensors (SlabCoord (Site n (m n))) (layerPred j+3)
@@ -11677,7 +11678,7 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
             (fun w => ∑ h ∈ z.val,driftLeg V h X w) y
           let M := -∑ h,leg194 (Dstar*(energyDriftMatrix V)ᵀ) h X
           let err := (Q K).val-harmonicAction V X-(3*(ε n:ℂ)) • P-(ε n:ℂ)^2 • M
-          Real.sqrt (∑ y,‖err y‖^2)/Real.sqrt (slabVolume n (m n))≤ε n^2*(t*b η) := by
+          Real.sqrt (∑ y,‖err y‖^2)/Real.sqrt (slabVolume n (m n))≤ ε n^2*(t*b η) := by
   obtain ⟨b,ib,bp,w⟩ := physical_diagonal194 p a scale hd aspect g hg ha d hB β l j
   refine ⟨b,ib,bp,fun t ht => ?_⟩
   filter_upwards [w t ht] with n h
@@ -11694,11 +11695,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
 
 -- R22 (196), one fixed averaging interval on the real source.
-example {n M k : ℕ} [NeZero M] {ν ε B R L : ℝ} (p : 0<ν) (a : 0≤ε)
-    (s : 3*ε<ν^4) (hn : 0<n) (ξ : ℝ) (hb : 0≤B) (hr : 0<R) (hk : 2≤k)
+example {n M k : ℕ} [NeZero M] {ν ε B R L : ℝ} (p : 0< ν) (a : 0≤ ε)
+    (s : 3*ε< ν^4) (hn : 0< n) (ξ : ℝ) (hb : 0≤ B) (hr : 0< R) (hk : 2≤ k)
     (sm : ε*Real.exp (fullGradeExponent ν 1*(((k+3:ℕ):ℝ)+1)^4)≤1/10)
     (x : symmetricTensors (SlabCoord (Site n M)) (k+1))
-    (h : layerSize x.val≤L) :
+    (h : layerSize x.val≤ L) :
     let U := hartreeEnergyRoot n M p zero_le_one a s
     let F := fun X => sourceRead ν 1 ε (B*n) ξ (physicalGrade p zero_le_one a U X)
     ‖F x.val-F ((R:ℂ)⁻¹ • layerIntegral U R (portPhase ξ) x.val)‖≤
@@ -11712,17 +11713,17 @@ example {n M k : ℕ} [NeZero M] {ν ε B R L : ℝ} (p : 0<ν) (a : 0≤ε)
 -- Keep the two returned positions, either shifted component, the
 -- original physical volume and an arbitrary square-summable tail.
 example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {k : ℕ} {ν ℓ B D C L : ℝ}
-    (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+    (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0≤B) (η : ℝ)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0≤ B) (η : ℝ)
     (y : ∀ n,Site n (m n) → Site n (m n)) (c : ℕ → Bool)
-    (w : ∀ n,3*ε n<ν^4 → Site n (m n) → ℂ)
-    (H : ∀ n,3*ε n<ν^4 → Site n (m n) → ComplexSlots (SlabCoord (Site n (m n))) k)
-    (hp : 0≤C)
-    (b : ∀ᶠ n in atTop,∀ s,(∀ i,‖w n s i‖≤C) ∧
-      (∑ i,∑ v,‖H n s i v‖^2)/slabVolume n (m n)≤L) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    (w : ∀ n,3*ε n< ν^4 → Site n (m n) → ℂ)
+    (H : ∀ n,3*ε n< ν^4 → Site n (m n) → ComplexSlots (SlabCoord (Site n (m n))) k)
+    (hp : 0≤ C)
+    (b : ∀ᶠ n in atTop,∀ s,(∀ i,‖w n s i‖≤ C) ∧
+      (∑ i,∑ v,‖H n s i v‖^2)/slabVolume n (m n)≤ L) :
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let U := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       let Q := siteReadingRow U⁻¹ false
       let X := symSlots (∑ i,attachLeg (Q i) (attachLeg (Q i)
@@ -11742,11 +11743,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11757,9 +11758,9 @@ local notation "x₀" => fun n s β l η => halfSlots (F n (W n s) β l η)
 
 -- R22 (196), including the original layer power and the common frequency majorant.
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
-    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) (hj : 0<j) :
-    let r := fun n η => if s : 3*ε n<ν^4 then
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) (hj : 0< j) :
+    let r := fun n η => if s : 3*ε n< ν^4 then
       let U := W n s
       let R := growingWindows B n
       let y := layerY U R (paperWeights R (fun _ => 1) (η/n)) (x₀ n s β l η) (j+1)
@@ -11767,16 +11768,16 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
         ((3*(Real.sqrt n:ℂ)) • selectedDrift U U⁻¹ (((Real.sqrt n:ℂ)⁻¹)^(j+1) • y)))
       else 0
     (∀ η,Tendsto (fun n => r n η) atTop (𝓝 0)) ∧
-      ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧
-        ∀ᶠ n in atTop,∀ η,‖r n η‖≤b η :=
+      ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧
+        ∀ᶠ n in atTop,∀ η,‖r n η‖≤ b η :=
   r22_196 p a scale hd aspect g hg ha d hB β l j hj
 
 -- The same contribution in the signed integral before (199).
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
-    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) (hj : 0<j)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
+    (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) (hj : 0< j)
     (hl : 0<ℓ) (inv : MatchesTime ℓ B β) :
-    let r := fun n η => if s : 3*ε n<ν^4 then
+    let r := fun n η => if s : 3*ε n< ν^4 then
       let U := W n s
       let R := growingWindows B n
       let y := layerY U R (paperWeights R (fun _ => 1) (η/n)) (x₀ n s β l η) (j+1)
@@ -11798,7 +11799,7 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 -- Expand the retained pairing on one board, including the last descent.
-example {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+example {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
     (B η : ℝ) (L : ℕ) (x : ComplexSlots (SlabCoord (Site n M)) 2) :
     let U := hartreeEnergyRoot n M p zero_le_one a s
     let R := growingWindows B n
@@ -11819,26 +11820,26 @@ example {n M : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<�
   by intros; rfl
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-variable {B D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {B D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1) (hl : 0<ℓ) {α δ : ℝ}
 
 -- R22 (200) on the full weighted input, including the genuine Appell start.
 include scale hd aspect hg hl in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
-    let U := fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+    let U := fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
     let x := fun n s η => halfSlots
       (totalInput (U n s) (wrappedWindow g n) (α*ε n^2) δ B η β l)
-    let A := fun n η => if s : 3*ε n<ν^4 then
+    let A := fun n η => if s : 3*ε n< ν^4 then
       let R := growingWindows B n
       let K := nextLayerX (U n s) R (paperWeights R (fun _ => 1) (η/n)) (x n s η) 1
       sourceRead ν 1 (ε n) (B*n) (η/n)
         (energyAppellTensor (U n s) (gibbs n (m n) ν 1 (ε n)) K)
       else 0
-    let V := fun L n η => if s : 3*ε n<ν^4 then
+    let V := fun L n η => if s : 3*ε n< ν^4 then
       paper199 p (a n) s B L η (x n s η) else 0
     (∀ᶠ L in atTop,∀ᶠ n in atTop,Integrable (A n) ∧ Integrable (V L n)) ∧
     (∀ᶠ L in atTop,IsBoundedUnder (· ≤ ·) atTop
@@ -11858,11 +11859,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11874,9 +11875,9 @@ local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
 include scale hd aspect hg
 
 -- R23 (201) on the two unweighted inputs. Test the dual on ordered tensors.
-example (hb : 0<B) (u : FixedProduct (ℓ*B)) (j : ℕ) :
-    ∃ C L : ℝ,0≤C ∧ 0≤L ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+example (hb : 0< B) (u : FixedProduct (ℓ*B)) (j : ℕ) :
+    ∃ C L : ℝ,0≤ C ∧ 0≤ L ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let A := W n s
         let V := fun f => ((Real.sqrt n:ℂ)⁻¹)^(j+1) • layerY A (growingWindows B n)
           (paperWeights (growingWindows B n) (fun _ => 1) (η/n)) (halfSlots f) (j+1)
@@ -11884,28 +11885,28 @@ example (hb : 0<B) (u : FixedProduct (ℓ*B)) (j : ℕ) :
         let v := V (productInput A (wrappedWindow g n) B η u)
         (∀ x : ComplexSlots (Jₙ n) (layerPred j+3),
           ‖sourceRead ν 1 (ε n) (B*n) (η/n)
-            (physicalGrade p zero_le_one (a n) A (symSlots x))‖≤L*layerSize x ∧
+            (physicalGrade p zero_le_one (a n) A (symSlots x))‖≤ L*layerSize x ∧
           ‖sourceRead ν 1 (ε n) (B*n) (η/n)
             (physicalGrade p zero_le_one (a n) A (symSlots (harmonicAction A x)))‖≤
               ((Real.sqrt n)⁻¹+|η/n|)*(L*layerSize x)) ∧
-        (layerSize y≤C ∧ layerSize (harmonicAction A y)≤((Real.sqrt n)⁻¹+|η/n|)*C) ∧
-        (layerSize v≤C ∧ layerSize (harmonicAction A v)≤((Real.sqrt n)⁻¹+|η/n|)*C) :=
+        (layerSize y≤ C ∧ layerSize (harmonicAction A y)≤((Real.sqrt n)⁻¹+|η/n|)*C) ∧
+        (layerSize v≤ C ∧ layerSize (harmonicAction A v)≤((Real.sqrt n)⁻¹+|η/n|)*C) :=
   r23_201 p a scale hd aspect g hg hb u j
 
 -- Recombine the clocks. The integrable majorant scales the tensor alone.
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤b η) ∧ ∃ L : ℝ,0≤L ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∃ b : ℝ → ℝ,Integrable b ∧ (∀ η,0≤ b η) ∧ ∃ L : ℝ,0≤ L ∧
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
         let A := W n s
         let v := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
         (∀ x : ComplexSlots (Jₙ n) (layerPred j+3),
           ‖sourceRead ν 1 (ε n) (B*n) (η/n)
-            (physicalGrade p zero_le_one (a n) A (symSlots x))‖≤L*layerSize x ∧
+            (physicalGrade p zero_le_one (a n) A (symSlots x))‖≤ L*layerSize x ∧
           ‖sourceRead ν 1 (ε n) (B*n) (η/n)
             (physicalGrade p zero_le_one (a n) A (symSlots (harmonicAction A x)))‖≤
               ((Real.sqrt n)⁻¹+|η/n|)*(L*layerSize x)) ∧
-        layerSize v≤b η ∧ layerSize (harmonicAction A v)≤((Real.sqrt n)⁻¹+|η/n|)*b η :=
+        layerSize v≤ b η ∧ layerSize (harmonicAction A v)≤((Real.sqrt n)⁻¹+|η/n|)*b η :=
   r23_201_total p a scale hd aspect g hg ha d hB β l j
 
 end
@@ -11919,11 +11920,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -11935,25 +11936,25 @@ local notation "Jₙ" => fun n => SlabCoord (Iₙ n)
 include scale hd aspect hg
 
 -- R23 (202) with the untouched index inserted at its original position.
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (η R : ℝ) {r : ℝ} (hr : 0<r) :
-    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ t ∈ Icc (0:ℝ) R,∀ h : Fin (layerPred j+3),
+    (η R : ℝ) {r : ℝ} (hr : 0< r) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ t ∈ Icc (0:ℝ) R,∀ h : Fin (layerPred j+3),
       let A := W n s
       let x := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
       layerSize ((fun v => propagateSlots A t
         (fun w => x (h.insertNth (v h) w)) (h.removeNth v))-
-        (fun v => ∑ i,(coefficientEntry A t i (v h):ℂ)*x (Function.update v h i)))<r :=
+        (fun v => ∑ i,(coefficientEntry A t i (v h):ℂ)*x (Function.update v h i)))< r :=
   r23_202_total p a scale hd aspect g hg ha d hB β l j η R hr
 
 -- R23 (203) applied in (199). Expand the actual static, return and
 -- local matrix terms, with the next window, the right adjoint and ε^l.
 variable (hl : 0<ℓ)
 include hl in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    let f := fun n η => if s : 3*ε n<ν^4 then
+    let f := fun n η => if s : 3*ε n< ν^4 then
       let A := W n s
       let R := growingWindows B n
       let w := paperWeights R (fun _ => 1) (η/n)
@@ -11987,11 +11988,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -12001,28 +12002,28 @@ include scale hd aspect hg
 
 -- R23 (204). Expand the projection as a restriction on the normal
 -- distance of the marked site. The other slots remain unrestricted.
-example (hb : 0<B) (u : FixedProduct (ℓ*B)) (j d : ℕ) (η : ℝ) {r : ℝ} (hr : 0<r) :
-    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ h : Fin (layerPred j+3),
+example (hb : 0< B) (u : FixedProduct (ℓ*B)) (j d : ℕ) (η : ℝ) {r : ℝ} (hr : 0< r) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ h : Fin (layerPred j+3),
       let A := W n s
       let V := fun f => (slabV195 A B (η/n) (halfSlots f) j).val
       let e := fun x : ComplexSlots (SlabCoord (Site n (m n))) (layerPred j+3) =>
-        layerSize (fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤d then x v else 0)
-      e (V (faceHessian A (η/n)))<r ∧
-      e (V (productInput A (wrappedWindow g n) B η u))<r := by
+        layerSize (fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤ d then x v else 0)
+      e (V (faceHessian A (η/n)))< r ∧
+      e (V (productInput A (wrappedWindow g n) B η u))< r := by
   filter_upwards [r23_204 p a scale hd aspect g hg hb u j d η hr] with n q
   obtain ⟨s,w⟩ := q
   refine ⟨s,fun h => ?_⟩
   have t := w h
   simpa only [show ∀ x : ComplexSlots (SlabCoord (Site n (m n))) (layerPred j+3),
-    leg194 (band204 d) h x=(fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤d then x v else 0) from fun x => funext (band_entry204 d h x)] using t
+    leg194 (band204 d) h x=(fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤ d then x v else 0) from fun x => funext (band_entry204 d h x)] using t
 
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j width : ℕ)
-    (η : ℝ) {r : ℝ} (hr : 0<r) :
-    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ h : Fin (layerPred j+3),
+    (η : ℝ) {r : ℝ} (hr : 0< r) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ h : Fin (layerPred j+3),
       let A := W n s
       let x := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
-      layerSize (fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤width then x v else 0)<r := by
+      layerSize (fun v => if endDepth (Sum.elim Prod.fst Prod.fst (v h))≤ width then x v else 0)< r := by
   filter_upwards [r23_204_total p a scale hd aspect g hg ha d hB β l j width η hr] with n q
   obtain ⟨s,w⟩ := q
   refine ⟨s,fun h => ?_⟩
@@ -12041,11 +12042,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -12054,17 +12055,17 @@ local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η
 
 -- R23 (205), open to periodic. Keep both time endpoints and the adjoint.
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (η : ℝ) {r : ℝ} (hr : 0<r) :
-    ∀ᶠ T : ℝ in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ h : Fin (layerPred j+3),
+    (η : ℝ) {r : ℝ} (hr : 0< r) :
+    ∀ᶠ T : ℝ in atTop,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ h : Fin (layerPred j+3),
       let A := W n s
       let x := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
       let O := (6:ℝ) • kernel197 A 0 false-
         (6:ℝ) • (∫ t in Icc (0:ℝ) ((B+1)*n),kernel197 A t true*(propMatrix192 A t)ᵀ)
       let P := (6:ℝ) • (periodicKernel205 (n:=n) (M:=m n) ν 0 false)-
         (6:ℝ) • (∫ t in Icc (0:ℝ) T,periodicKernel205 ν t true*bareRotation ν t)
-      layerSize (leg194 (O-P) h x)<r :=
+      layerSize (leg194 (O-P) h x)< r :=
   r23_205_periodic_total p a scale hd aspect g hg ha d hB β l j η hr
 
 -- The finite Fourier coefficient has one volume denominator inside
@@ -12096,11 +12097,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -12110,15 +12111,15 @@ local notation "F" => fun n V (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) l η
 -- R23 (205). The actual open board still runs to (B+1)n.
 -- Its replacement has no remaining time cutoff.
 include scale hd aspect hg in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (l : List (FixedProduct (ℓ*B))) (j : ℕ)
-    (η : ℝ) {r : ℝ} (hr : 0<r) :
-    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ h : Fin (layerPred j+3),
+    (η : ℝ) {r : ℝ} (hr : 0< r) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ h : Fin (layerPred j+3),
       let A := W n s
       let x := (slabV195 A B (η/n) (halfSlots (F n A β l η)) j).val
       let O := (6:ℝ) • kernel197 A 0 false-
         (6:ℝ) • (∫ t in Icc (0:ℝ) ((B+1)*n),kernel197 A t true*(propMatrix192 A t)ᵀ)
-      layerSize (leg194 (O-sampled205 (infiniteSymbol205 ν)) h x)<r :=
+      layerSize (leg194 (O-sampled205 (infiniteSymbol205 ν)) h x)< r :=
   r23_205_total p a scale hd aspect g hg ha d hB β l j η hr
 
 -- Check both rows on arbitrary data, with the original Haar signs,
@@ -12148,11 +12149,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -12174,10 +12175,10 @@ example (k : SlabWave) (s : Bool) :
 -- and the initial fourth-order term. Keep the signed frequency integral.
 variable (hl : 0<ℓ)
 include scale hd aspect hg hl in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) (j : ℕ) :
-    Tendsto (fun n => ∫ η,if s : 3*ε n<ν^4 then
+    Tendsto (fun n => ∫ η,if s : 3*ε n< ν^4 then
       let A := W n s
       let x := halfSlots (F n A β l η)
       let y := layerY A (growingWindows B n)
@@ -12202,11 +12203,11 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 variable (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
 
 variable {α δ : ℝ}
@@ -12217,11 +12218,11 @@ variable (hl : 0<ℓ)
 
 -- At L₀=L+1 the original mean and the static term disappear together.
 include scale hd aspect hg hl in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
-    (l : List (FixedProduct (ℓ*B))) {r : ℝ} (hr : 0<r) :
+    (l : List (FixedProduct (ℓ*B))) {r : ℝ} (hr : 0< r) :
     ∀ᶠ i in atTop,∀ᶠ n in atTop,
-      ‖∫ η,if s : 3*ε n<ν^4 then
+      ‖∫ η,if s : 3*ε n< ν^4 then
         let A := W n s
         let x := halfSlots (F n A β l η)
         let R := growingWindows B n
@@ -12231,19 +12232,19 @@ example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
         let v := shiftMap199 (star194 A ν (ε n)) A y
         (ε n:ℂ)^i*sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) A u)+
           (ε n:ℂ)^(i+2)*sourceRead ν 1 (ε n) (B*n) (η/n) (physicalGrade p zero_le_one (a n) A v)
-        else 0‖<r :=
+        else 0‖< r :=
   (top_small210 p a scale hd aspect g hg hl ha d hB β inv l hr).mono fun _ t =>
     t.mono fun _ z => z.2
 
 -- R23 (210) with both ranges, the unmodified board evolution and source,
 -- the sampled single-leg sum and the order of the two limits exposed.
 include scale hd aspect hg hl in
-example (ha : 0<α) (d : 0<δ) (hB : δ≤B)
+example (ha : 0< α) (d : 0< δ) (hB : δ≤ B)
     (β : FixedProduct (ℓ*B) → 𝓢(ℝ,ℂ)) (inv : MatchesTime ℓ B β)
     (l : List (FixedProduct (ℓ*B))) :
     Tendsto (fun L : ℕ => limsup (fun n : ℕ => ‖∫ η,
       source190 (m:=m) p a g α δ B β l n η-
-      (if s : 3*ε n<ν^4 then
+      (if s : 3*ε n< ν^4 then
         let A := W n s
         let x := halfSlots (F n A β l η)
         let R := growingWindows B n
@@ -12266,7 +12267,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
-variable {ν : ℝ} (p : 0<ν)
+variable {ν : ℝ} (p : 0< ν)
 
 -- The measure in (208) with the outer polarization, coefficient,
 -- momentum constraint and regular coarea law exposed.
@@ -12299,7 +12300,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
-variable {ν : ℝ} (p : 0<ν)
+variable {ν : ℝ} (p : 0< ν)
 
 -- At every outer momentum the exchange resonance is regular in
 -- an internal coordinate, with the other three legs constrained.
@@ -12312,7 +12313,7 @@ example (x : SlabWave) :
 -- Both polarizations attain the same strictly positive minimum of
 -- the negative real part, uniformly in the outer momentum.
 include p in
-example : ∃ (x : SlabWave) (m : ℝ),0<m ∧
+example : ∃ (x : SlabWave) (m : ℝ),0< m ∧
     ∀ s : Bool,-(d206 ν x s).re=m ∧ ∀ y,m≤-(d206 ν y s).re := by
   obtain ⟨x,t,h⟩ := minimum_loss208 p
   refine ⟨x,loss208 ν x,t,fun s => ⟨loss_both208 p x s,fun y => ?_⟩⟩
@@ -12328,30 +12329,30 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 
 -- Expose the same real coefficients on all boards, the negative
 -- square, the two transverse averages and the final transposed spin.
 include p in
-example {δ : ℝ} (h : 0<δ) :
+example {δ : ℝ} (h : 0< δ) :
     ∃ P Q : RealPoly211,∀ (n M : ℕ) [NeZero M],
       let A := (bareSpin (n:=n) (M:=M) ν)ᵀ
       let E := fun T : RealPoly211 => T.eval (fun r => r • (1:Matrix
         (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ))
         (-(A*A)) (shift211 false) (shift211 true)
-      ‖D206 ν-(E P+E Q*A)‖≤δ :=
+      ‖D206 ν-(E P+E Q*A)‖≤ δ :=
   periodic_approx211 p h
 
 -- Both inputs of (111), both final weights and the actual pairing,
 -- with the polynomial chosen before η and the board limit.
 include scale hd aspect in
-example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-    (u : FixedProduct (ℓ*B)) (j : ℕ) {δ : ℝ} (h : 0<δ) :
-    ∃ P Q : RealPoly211,∀ η : ℝ,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+example (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (j : ℕ) {δ : ℝ} (h : 0< δ) :
+    ∃ P Q : RealPoly211,∀ η : ℝ,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       ∀ f,f=faceHessian (W n s) (η/n) ∨
         f=productInput (W n s) (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 (W n s) B (η/n) (halfSlots f) j).val ∨
@@ -12360,8 +12361,8 @@ example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
             (paperWeights (growingWindows B n) (fun _ => 1) (η/n)) (halfSlots f) j) →
       let Y := ∑ i,leg194 (D206 ν) i x
       let Z := ∑ i,leg194 (board211 P Q (energyDriftMatrix (W n s))ᵀ) i x
-      layerSize (Y-Z)<δ ∧
-      ‖bracket196 p (a n) s B η Y-bracket196 p (a n) s B η Z‖<δ := by
+      layerSize (Y-Z)< δ ∧
+      ‖bracket196 p (a n) s B η Y-bracket196 p (a n) s B η Z‖< δ := by
   obtain ⟨P,Q,_,_,v⟩ := physical_approx211 p a scale hd aspect hb g hg u j h
   exact ⟨P,Q,v⟩
 
@@ -12375,15 +12376,15 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 variable {B : ℝ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 
 -- Expose the time reversal, clock, volume and finite-board coefficient in (102).
 include p in
-example {n M : ℕ} [NeZero M] {e : ℝ} (he : 0≤e) (hn : 0<n) (hb : 0≤B)
+example {n M : ℕ} [NeZero M] {e : ℝ} (he : 0≤ e) (hn : 0< n) (hb : 0≤ B)
     (η : ℝ) {f : Phase n M → ℂ} (hf : MemLp f 2 (gibbs n M ν 1 e))
     {g : ℝ → ℂ} (hg : Continuous g) :
     ‖sourceRead ν 1 e (B*n) (η/n) f -
@@ -12395,13 +12396,13 @@ example {n M : ℕ} [NeZero M] {e : ℝ} (he : 0≤e) (hn : 0<n) (hb : 0≤B)
 
 -- One fixed smooth weight handles both final segments and both sums over legs.
 include scale hd aspect in
-example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
-    (u : FixedProduct (ℓ*B)) (j : ℕ) {δ : ℝ} (h : 0<δ) :
+example (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (u : FixedProduct (ℓ*B)) (j : ℕ) {δ : ℝ} (h : 0< δ) :
     ∃ P Q : RealPoly211,
       (∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
-        ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) ∧
+        ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤ δ) ∧
       ∀ η : ℝ,∃ w : ℝ → ℂ,ContDiff ℝ ∞ w ∧ HasCompactSupport w ∧ tsupport w ⊆ Ioo 0 B ∧
-      ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+      ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
         ∀ f,f=faceHessian (W n s) (η/n) ∨
           f=productInput (W n s) (wrappedWindow g n) B η u →
         ∀ x,x=(slabV195 (W n s) B (η/n) (halfSlots f) j).val ∨
@@ -12412,8 +12413,8 @@ example (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
         let Z := ∑ i,leg194 (board211 P Q (energyDriftMatrix (W n s))ᵀ) i x
         let F := fun z => slabRead ν 1 (ε n) B (fun r =>
           complexObservable p zero_le_one (a n) (W n s) (d:=layerPred j+1) (w r • z))
-        ‖bracket196 p (a n) s B η x-F x‖<δ ∧
-        ‖bracket196 p (a n) s B η Y-F Z‖<δ :=
+        ‖bracket196 p (a n) s B η x-F x‖< δ ∧
+        ‖bracket196 p (a n) s B η Y-F Z‖< δ :=
   physical_clock211 p a scale hd aspect hb g hg u j h
 
 end
@@ -12425,8 +12426,8 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
 -- The corrected (212) divided by n. Both boundary values remain.
-example {ν ε B : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
-    {n M k : ℕ} [NeZero M] (hn : 0<n) (hb : 0≤B)
+example {ν ε B : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
+    {n M k : ℕ} [NeZero M] (hn : 0< n) (hb : 0≤ B)
     {x d : ℝ → ComplexSlots (SlabCoord (Site n M)) (k+2)} (h : Time213 B x d) :
     let Z := gradeMap213 (M:=M) (k:=k) p a s
     let P := unitRead (M:=M) p zero_le_one a hn B
@@ -12435,16 +12436,16 @@ example {ν ε B : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
   parts213 p a s hn hb h
 
 -- Expand the H¹ hypotheses and the sum over all legs in (213).
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B R : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
-    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) (hb : 0<B) {k : ℕ}
-    (x d : ∀ n,3*ε n<ν^4 → ℝ → ComplexSlots (SlabCoord (Site n (m n))) (k+2))
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B R : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
+    (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ)) (hb : 0< B) {k : ℕ}
+    (x d : ∀ n,3*ε n< ν^4 → ℝ → ComplexSlots (SlabCoord (Site n (m n))) (k+2))
     (h : ∀ᶠ n in atTop,∀ s,ContinuousOn (x n s) (Icc 0 B) ∧
       MemLp (d n s) 2 (volume.restrict (Ioc 0 B)) ∧
-      (∀ u v,0≤u → u≤v → v≤B → (∫ r in u..v,d n s r)=x n s v-x n s u) ∧
-      (∫ t in (0:ℝ)..B,(cLength (x n s t)/Real.sqrt (slabVolume n (m n)))^2)≤R ∧
-      (∫ t in (0:ℝ)..B,(cLength (d n s t)/Real.sqrt (slabVolume n (m n)))^2)≤R) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+      (∀ u v,0≤ u → u≤ v → v≤ B → (∫ r in u..v,d n s r)=x n s v-x n s u) ∧
+      (∫ t in (0:ℝ)..B,(cLength (x n s t)/Real.sqrt (slabVolume n (m n)))^2)≤ R ∧
+      (∫ t in (0:ℝ)..B,(cLength (d n s t)/Real.sqrt (slabVolume n (m n)))^2)≤ R) :
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let U := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       slabRead ν 1 (ε n) B (fun t => complexObservable p zero_le_one (a n) U
         (fun v => ∑ i,driftLeg U i (x n s t) v)) else 0) atTop (𝓝 0) := by
@@ -12461,25 +12462,25 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 variable {m : ℕ → ℕ} [∀ n,NeZero (m n)]
-variable {ν ℓ : ℝ} (p : 0<ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+variable {ν ℓ : ℝ} (p : 0< ν) {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-local notation "W" => fun n (s : 3*ε n<ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
+local notation "W" => fun n (s : 3*ε n< ν^4) => hartreeEnergyRoot n (m n) p zero_le_one (a n) s
 local notation "J" => fun n => SlabCoord (Site n (m n))
 variable {B : ℝ}
 variable {k : ℕ}
-variable {D : ℝ} (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
+variable {D : ℝ} (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
 local notation "Iₙ" => fun n => Site n (m n)
 local notation "E" => fun n => (Iₙ n → ComplexSlots (J n) k)
 
 -- Expand the marked legs and the volume-normalized tail energies.
 include scale hd aspect in
-example (hb : 0<B) {L δ : ℝ} (lp : 0≤L) (hp : 0<δ) :
-    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,0<n ∧
+example (hb : 0< B) {L δ : ℝ} (lp : 0≤ L) (hp : 0< δ) :
+    ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,0< n ∧
       ∀ (y : Iₙ n → Iₙ n) (c : Bool) (x d : ℝ → E n),Time213 B x d →
-        (∫ t in (0:ℝ)..B,(∑ i,cMass (x t i))/slabVolume n (m n))≤L →
-        (∫ t in (0:ℝ)..B,(∑ i,cMass (d t i))/slabVolume n (m n))≤L →
+        (∫ t in (0:ℝ)..B,(∑ i,cMass (x t i))/slabVolume n (m n))≤ L →
+        (∫ t in (0:ℝ)..B,(∑ i,cMass (d t i))/slabVolume n (m n))≤ L →
         ‖slabRead ν 1 (ε n) B (fun r => complexObservable p zero_le_one (a n) (W n s)
-          (symSlots (∑ i,attachLeg (lagRow44 (W n s) false i) (attachLeg (lagRow44 (W n s) false i) (attachLeg (lagRow44 (W n s) c (y i)) (x r i))))))‖<δ := by
+          (symSlots (∑ i,attachLeg (lagRow44 (W n s) false i) (attachLeg (lagRow44 (W n s) false i) (attachLeg (lagRow44 (W n s) c (y i)) (x r i))))))‖< δ := by
   filter_upwards [marked_small213 (m:=m) (k:=k) p a scale hd aspect hb lp hp] with n q
   obtain ⟨s,hn,u⟩ := q
   refine ⟨s,hn,fun y c x d h r v => u y c x d ⟨h,?_,?_⟩⟩
@@ -12488,10 +12489,10 @@ example (hb : 0<B) {L δ : ℝ} (lp : 0≤L) (hp : 0<δ) :
 
 -- Both fresh reads and the original propagated third row after removing the spatial cutoffs.
 include scale hd aspect in
-example (hb : 0<B) {t : ℝ} (ht : 0≤t) (b c : Bool)
-    (x d : ∀ n,3*ε n<ν^4 → ℝ → E n) {L₀ : ℝ} (lp : 0≤L₀)
+example (hb : 0< B) {t : ℝ} (ht : 0≤ t) (b c : Bool)
+    (x d : ∀ n,3*ε n< ν^4 → ℝ → E n) {L₀ : ℝ} (lp : 0≤ L₀)
     (h : ∀ᶠ n in atTop,∀ s,tails213 B L₀ (x n s) (d n s)) :
-    Tendsto (fun n => if s : 3*ε n<ν^4 then
+    Tendsto (fun n => if s : 3*ε n< ν^4 then
       let U := W n s
       slabRead ν 1 (ε n) B (fun r => complexObservable p zero_le_one (a n) U
         (symSlots (∑ j,∑ i,((freshMatrix192 U t b i j:ℂ)*freshMatrix192 U t c i j) •
@@ -12506,7 +12507,7 @@ open scoped Matrix Matrix.Norms.L2Operator Topology Interval ContDiff
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
-variable {n M l : ℕ} [NeZero M] {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {n M l : ℕ} [NeZero M] {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "J" => SlabCoord (Site n M)
 local notation "W" => hartreeEnergyRoot n M p zero_le_one a s
 local notation "C" => (energyDriftMatrix W)ᵀ
@@ -12517,7 +12518,7 @@ example {B : ℝ} (P Q : RealPoly211) (K : ℕ) (x : ComplexSlots J (layerPred l
     let H := start214 (l:=l) x
     let V := fun i => iteratedDeriv m (state214 W ε P Q K H g i)
     let A := C+ε^2 • board211 P Q C
-    let d := fun i : ℕ => if i≤K then (0:ℝ) else
+    let d := fun i : ℕ => if i≤ K then (0:ℝ) else
       ((2*(l+i)+4:ℕ):ℝ)*Real.exp (2*(7/5:ℝ)^(i-K-1))
     (∀ i,V i 0=0) ∧
     (∀ r,HasDerivAt (V 0) ((n:ℝ) • slots203 (V 0 r) A + iteratedDeriv m g r • H) r) ∧
@@ -12533,7 +12534,7 @@ example {B : ℝ} (P Q : RealPoly211) (K : ℕ) (x : ComplexSlots J (layerPred l
     input214 W ε P Q K (start214 (l:=l) x) t r
 
 -- Both exponential factors, all slots, and the retarded time in (216).
-example (hn : 0<n) (P Q : RealPoly211) (K : ℕ) (H : SlotLevel n M l 0)
+example (hn : 0< n) (P Q : RealPoly211) (K : ℕ) (H : SlotLevel n M l 0)
     (g : ℝ → ℂ) (i : ℕ) (r : ℝ) :
     state214 W ε P Q K H g (i+1) r=ε • ∫ t in (0:ℝ)..(n:ℝ)*r,
       Real.exp (-damping214 l K (i+1)*t/n) •
@@ -12551,16 +12552,16 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
 -- R24 §4. Both directions, with the rate chosen before the board polynomials.
-example {ν : ℝ} (p : 0<ν) :
+example {ν : ℝ} (p : 0< ν) :
     ∃ r>0,∃ H : ℝ,∀ P Q : RealPoly211,∃ L : ℝ,
-      ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+      ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4),
         let U := hartreeEnergyRoot n M p zero_le_one a s
         let F := board211 P Q (energyDriftMatrix U)ᵀ
-        (∀ i,(∑ j,|U i j| * Real.exp (r*slabDistance i j))≤H ∧
-          (∑ j,|U⁻¹ j i| * Real.exp (r*slabDistance i j))≤H) ∧
+        (∀ i,(∑ j,|U i j| * Real.exp (r*slabDistance i j))≤ H ∧
+          (∑ j,|U⁻¹ j i| * Real.exp (r*slabDistance i j))≤ H) ∧
         ∀ v : ℝ,∀ i,
-          (∑ j,|NormedSpace.exp (v • F) i j| * Real.exp (r*distance215 i j))≤Real.exp (|v| * L) ∧
-          (∑ j,|NormedSpace.exp (v • F) j i| * Real.exp (r*distance215 i j))≤Real.exp (|v| * L) := by
+          (∑ j,|NormedSpace.exp (v • F) i j| * Real.exp (r*distance215 i j))≤ Real.exp (|v| * L) ∧
+          (∑ j,|NormedSpace.exp (v • F) j i| * Real.exp (r*distance215 i j))≤ Real.exp (|v| * L) := by
   obtain ⟨r,rp,H,_,f⟩ := local_matrices215 p
   refine ⟨r,rp,H,fun P Q => ?_⟩
   obtain ⟨L,_,g⟩ := f P Q
@@ -12570,17 +12571,17 @@ example {ν : ℝ} (p : 0<ν) :
   exact ⟨fun i => ⟨u.2.1 i,w.2.2 i⟩,fun v i => ⟨(b v).2.1 i,(b v).2.2 i⟩⟩
 
 -- R24 (216). Both marks, arbitrary remaining degree, same square-root volume on both sides.
-example {ν : ℝ} (p : 0<ν) (P Q : RealPoly211) (B : ℝ) :
-    ∃ R : ℝ,0≤R ∧ ∃ w : RelativeStep → ℝ,(∀ u,0≤w u) ∧ Summable w ∧
-      ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ε) (s : 3*ε<ν^4),
+example {ν : ℝ} (p : 0< ν) (P Q : RealPoly211) (B : ℝ) :
+    ∃ R : ℝ,0≤ R ∧ ∃ w : RelativeStep → ℝ,(∀ u,0≤ w u) ∧ Summable w ∧
+      ∀ (n M : ℕ) [NeZero M] {ε : ℝ} (a : 0≤ ε) (s : 3*ε< ν^4),
         let U := hartreeEnergyRoot n M p zero_le_one a s
-        ∀ t : ℝ,0≤t → ε^2*t≤B →
+        ∀ t : ℝ,0≤ t → ε^2*t≤ B →
           ∀ {k d : ℕ} (e : MarkLayout k d) (x : ComplexSlots (SlabCoord (Site n M)) k)
-            (h D : ℝ),0≤D →
-            (∀ τ b,cLength (read193 τ U (t+h) e b x)/Real.sqrt (slabVolume n M)≤D) →
+            (h D : ℝ),0≤ D →
+            (∀ τ b,cLength (read193 τ U (t+h) e b x)/Real.sqrt (slabVolume n M)≤ D) →
             ∀ σ c,cLength (read193 σ U h e c
               (tensor214 (NormedSpace.exp (t • drift214 U ε P Q)) x))/Real.sqrt (slabVolume n M)
-              ≤R^d*((2*(∑' u,w u))^2*D) := by
+              ≤ R^d*((2*(∑' u,w u))^2*D) := by
   obtain ⟨R,r,w,g,m,b⟩ := physical215 p P Q B
   refine ⟨R,r,w,g,m,?_⟩
   intro n M _ ε a s U t ht bt k d e x h D dp q σ c
@@ -12595,14 +12596,14 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
 -- R24 §4, (167) after propagation on the three new position legs.
-example {n M : ℕ} [NeZero M] {ν ε R B C : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
-    (P Q : RealPoly211) (hr : 0<R) (hc : 0≤C) (bp : 0≤B) (scale : ε^2*R≤B)
+example {n M : ℕ} [NeZero M] {ν ε R B C : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
+    (P Q : RealPoly211) (hr : 0< R) (hc : 0≤ C) (bp : 0≤ B) (scale : ε^2*R≤ B)
     {X : Type} [Fintype X] (b : X → Site n M → ℝ → ℂ)
     (h : ∀ v i,MemLp (b v i) 2 (volume.restrict (Icc (0:ℝ) R))) :
     let W := hartreeEnergyRoot n M p zero_le_one a s
     let F := board211 P Q (energyDriftMatrix W)ᵀ
     let d := fun t i => NormedSpace.exp (t • drift214 W ε P Q) *ᵥ energyPositionRow W⁻¹ i
-    (∀ t ∈ Icc (0:ℝ) R,positionMaximum W W⁻¹ t≤C*(1+t)^(-((7:ℝ)/6))) →
+    (∀ t ∈ Icc (0:ℝ) R,positionMaximum W W⁻¹ t≤ C*(1+t)^(-((7:ℝ)/6))) →
     cLength (fun y : X × SlabCoord (Site n M) × SlabCoord (Site n M) × SlabCoord (Site n M) =>
       ∫ t in Icc (0:ℝ) R,∑ i,((d t i y.2.1:ℂ)*d t i y.2.2.1*d t i y.2.2.2)*b y.1 i t)≤
       Real.exp (B*‖F‖)^3 * Real.sqrt (12*(C*(1/ν^2)^2)*
@@ -12611,14 +12612,14 @@ example {n M : ℕ} [NeZero M] {ν ε R B C : ℝ} (p : 0<ν) (a : 0≤ε) (s : 
   exact (birth215 p a s P Q hr hc bp scale decay h).plain
 
 -- The first bound of (215) with the original volume and every damping factor visible.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : Continuous w) :
-    ∃ c : ℝ,0≤c ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∃ c : ℝ,0≤ c ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
@@ -12660,7 +12661,7 @@ local notation "V" => slabVolume n M
 local notation "C₂" => Fin 2 → Bool
 variable {R : ℝ}
 local notation "μ" => volume.restrict (Icc (0:ℝ) R)
-variable {ν ε : ℝ} (p : 0<ν) (a : 0≤ε) (s : 3*ε<ν^4)
+variable {ν ε : ℝ} (p : 0< ν) (a : 0≤ ε) (s : 3*ε< ν^4)
 local notation "W" => hartreeEnergyRoot n M p zero_le_one a s
 variable (P Q : RealPoly211)
 local notation "F" => board211 P Q (energyDriftMatrix W)ᵀ
@@ -12676,34 +12677,34 @@ local notation "N" => (n:ℝ)
 local notation "E" => Real.exp
 
 -- (216) when both marks are old. Keep the variable bound inside the time square.
-example {h B C Z : ℝ} (hr : 0<R) (hc : 0≤C) (bp : 0≤B)
-    (zp : 0≤Z) (scale : ε^2*R≤B)
-    (decay : ∀ t ∈ Icc (0:ℝ) R,positionMaximum W W⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)))
+example {h B C Z : ℝ} (hr : 0< R) (hc : 0≤ C) (bp : 0≤ B)
+    (zp : 0≤ Z) (scale : ε^2*R≤ B)
+    (decay : ∀ t ∈ Icc (0:ℝ) R,positionMaximum W W⁻¹ t≤ C*(1+t)^(-((7:ℝ)/6)))
     (outer : ∀ t ∈ Icc (0:ℝ) R,outer215 W (U t) h (t+h) Z)
     (σ : Sh) (c : C₂) (e : MarkLayout k d)
     {w : ℝ → ℝ} (cw : Continuous w) {x : ℝ → T} (cx : Continuous x)
-    {H : ℝ → ℝ} (hp : ∀ t ∈ Icc (0:ℝ) R,0≤H t)
+    {H : ℝ → ℝ} (hp : ∀ t ∈ Icc (0:ℝ) R,0≤ H t)
     (hi : Integrable (fun t => (w t*H t)^2) μ)
-    (q : ∀ t ∈ Icc (0:ℝ) R,∀ τ b,size193 τ W (t+h) (skipMark e) b (x t)≤H t) :
+    (q : ∀ t ∈ Icc (0:ℝ) R,∀ τ b,size193 τ W (t+h) (skipMark e) b (x t)≤ H t) :
     size193 σ W h (skipMark (skipMark (skipMark e))) c
       (∫ t,w t • tensor214 (U t) (rawRise W⁻¹ (x t)) ∂μ)≤
         Real.exp (B*‖F‖)^(d+3)*Z*threeCost ν C*Real.sqrt (∫ t,(w t*H t)^2 ∂μ) := by
   exact old_time215 p a s P Q hr hc bp zp scale decay outer σ c e cw cx hp hi q
 
 -- (215) on a board with explicit input hypotheses. Check every layout and delay.
-example (hn : 0<n) {B b C Z L₀ D D₀ G₀ c : ℝ}
-    (scale : N*ε^2≤b) (hc : 0<C) (zp : 0≤Z) (dp : 0≤D) (op : ‖F‖≤L₀)
-    (decay : ∀ t ∈ Icc (0:ℝ) (B*n),positionMaximum W W⁻¹ t≤C*(1+t)^(-((7:ℝ)/6)))
+example (hn : 0< n) {B b C Z L₀ D D₀ G₀ c : ℝ}
+    (scale : N*ε^2≤ b) (hc : 0< C) (zp : 0≤ Z) (dp : 0≤ D) (op : ‖F‖≤ L₀)
+    (decay : ∀ t ∈ Icc (0:ℝ) (B*n),positionMaximum W W⁻¹ t≤ C*(1+t)^(-((7:ℝ)/6)))
     (outer : ∀ t ∈ Icc (0:ℝ) (B*n),∀ h,outer215 W (O t) h h Z ∧ outer215 W (U t) h (t+h) Z)
-    (cg : Continuous g) (bound : ∀ r ∈ Icc (0:ℝ) B,‖g r‖≤G₀)
-    (size : layerSize H≤D₀)
-    (seed : ∀ h : ℝ,0≤h → h≤B*n → reads215 W h H (D*delay193 h))
+    (cg : Continuous g) (bound : ∀ r ∈ Icc (0:ℝ) B,‖g r‖≤ G₀)
+    (size : layerSize H≤ D₀)
+    (seed : ∀ h : ℝ,0≤ h → h≤ B*n → reads215 W h H (D*delay193 h))
     (base : max (B*(E (b*B*L₀)^(2*l+4)*(G₀*D₀)))
-      (B*(E (b*B*L₀)^(2*l+4)*(Z*(G₀*D))))≤E c)
+      (B*(E (b*B*L₀)^(2*l+4)*(Z*(G₀*D))))≤ E c)
     (step : ∀ i : ℕ,stepCost215 l i (b*B*L₀)
       (max (threeCost ν C*Real.sqrt (b*(B+1))) (markCost215 ν C B b Z))*
-      E (c*((i:ℝ)+1)^6)≤E (c*((i+1:ℕ)+1:ℝ)^6)) :
-    ∀ i : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤h → h≤(B-r)*n →
+      E (c*((i:ℝ)+1)^6)≤ E (c*((i+1:ℕ)+1:ℝ)^6)) :
+    ∀ i : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤ h → h≤(B-r)*n →
       ∀ j : ℕ,∀ e : MarkLayout (2*(l+i)+4) j,∀ σ : Sh,∀ u : C₂,
         Real.sqrt n * size193 σ W h e u (Z₀ i r) ≤
           E (c*((i:ℝ)+1)^6)*(product215 l K i/q215 l K i)*(1+h)^(-((1:ℝ)/13)) := by
@@ -12720,19 +12721,19 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 8192
 
 -- (215) with the physical offset restriction, the entire product and the current divisor.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : Continuous w) :
-    ∃ c : ℝ,0≤c ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∃ c : ℝ,0≤ c ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
       ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
-      ∀ K i : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤h → h≤(B-r)*n →
+      ∀ K i : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤ h → h≤(B-r)*n →
       ∀ d : ℕ,∀ e : MarkLayout (2*(l+i)+4) d,∀ v : RelativeStep,∀ b : Fin 2 → Bool,
         Real.sqrt n*(cLength (offset193 v W h e b
           (state214 W (ε n) P Q K (start214 (l:=l) y) w i r))/Real.sqrt (slabVolume n (m n)))≤
@@ -12750,22 +12751,22 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
     (((f η x hx y hy z hz K r hr h hp win).2 i).2 e (rows193 n (m n) v) b)
 
 -- (217) with the tolerance chosen before all the physical input and reading parameters.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : Continuous w) :
-    ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
       ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix W)ᵀ) →
-      ∀ K : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤h → h≤(B-r)*n →
+      ∀ K : ℕ,∀ r ∈ Icc (0:ℝ) B,∀ h : ℝ,0≤ h → h≤(B-r)*n →
       ∀ d : ℕ,∀ e : MarkLayout (2*(l+0)+4) d,∀ σ : Fin 2 → Equiv.Perm (Site n (m n)),
       ∀ b : Fin 2 → Bool,Real.sqrt n*size193 σ W h e b
-        (state214 W (ε n) P Q K (start214 (l:=l) y) w 0 r)<δ := by
+        (state214 W (ε n) P Q K (start214 (l:=l) y) w 0 r)< δ := by
   obtain ⟨_,_,err,zero,t⟩ := physical217 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw
   intro δ hp
   filter_upwards [t,zero.eventually (gt_mem_nhds hp)] with n q small
@@ -12786,14 +12787,14 @@ open scoped ContDiff
 
 -- (218) on the symmetric physical input, using the same positive leadingReturn
 -- as (195) and the actual derivative of its output in the factorial norm.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (lp : 0<ℓ) :
-    ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
@@ -12803,7 +12804,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
         let Y := fun r => (leadingReturn W⁻¹ (Z r)).val
         Real.sqrt ((((2*l+2:ℕ).factorial):ℝ)*(∫ r in Icc (0:ℝ) B,
           (cLength (Y r)/Real.sqrt (slabVolume n (m n)))^2+
-          (cLength (deriv Y r)/Real.sqrt (slabVolume n (m n)))^2))≤δ*ε n := by
+          (cLength (deriv Y r)/Real.sqrt (slabVolume n (m n)))^2))≤ δ*ε n := by
   intro δ dp
   filter_upwards [first218 p a scale hd aspect lp hb g hg u l P₀ Q₀ P Q w cw sw δ dp] with n q
   obtain ⟨s,q⟩ := q
@@ -12819,14 +12820,14 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   exact q η f hf x hx y hy K
 
 -- (219) in the original all-leg harmonic action with both the integral and pointwise bounds.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K i : ℕ) :
-    ∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,∀ f,f=faceHessian W (η/n) ∨ f=productInput W (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 W B (η/n) (halfSlots f) l).val ∨ x=phaseV211 W B (η/n) (halfSlots f) l →
@@ -12834,8 +12835,8 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       let X := fun r => harmonicAction W (state214 W (ε n) P Q K (start214 (l:=l) y) w i r)
       Real.sqrt ((((2*(l+i)+4:ℕ).factorial):ℝ)*(∫ r in Icc (0:ℝ) B,
         (cLength (X r)/Real.sqrt (slabVolume n (m n)))^2+
-        (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤C/Real.sqrt n ∧
-      ∀ r ∈ Icc (0:ℝ) B,layerSize (X r)≤C/Real.sqrt n ∧ layerSize (deriv X r)≤C/Real.sqrt n :=
+        (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤ C/Real.sqrt n ∧
+      ∀ r ∈ Icc (0:ℝ) B,layerSize (X r)≤ C/Real.sqrt n ∧ layerSize (deriv X r)≤ C/Real.sqrt n :=
   physical219 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K i
 
 end
@@ -12851,7 +12852,7 @@ open scoped ContDiff
 -- Restore the signed incoming degree and ε after the ordered integral.
 example {n M l : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
     (ε : ℝ) (P Q : RealPoly211) (K : ℕ) (H : SlotLevel n M l 0)
-    (g : ℝ → ℂ) (hn : 0<n) (cg : Continuous g) (i : ℕ) {r : ℝ} (hr : 0≤r) :
+    (g : ℝ → ℂ) (hn : 0< n) (cg : Continuous g) (i : ℕ) {r : ℝ} (hr : 0≤ r) :
     state214 U ε P Q K H g (i+1) r=
       ε • ((-((2*(l+i)+4:ℕ):ℂ)) • symSlots
         (∫ t in Icc (0:ℝ) ((n:ℝ)*r),Real.exp (-damping214 l K (i+1)*t/n) •
@@ -12861,14 +12862,14 @@ example {n M l : ℕ} [NeZero M] (U : Matrix (Site n M) (Site n M) ℝ)
   rw [show ((-(((2*(l+i)+3:ℕ):ℝ)+1):ℝ):ℂ) = -((2*(l+i)+4:ℕ):ℂ) by push_cast; ring]
 
 -- The same size threshold controls both actual readings, uniformly in the shifts.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -12879,7 +12880,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       ∀ r ∈ Icc (0:ℝ) B,∀ e : MarkLayout (2*(l+i)+3+3) (2*(l+i)+3+1),
       (∃ j : Fin 2,3≤(e (.inl j)).val) → ∀ σ c,
         let Y := piece218 W (ε n) P Q K (start214 (l:=l) y) w i
-        size193 σ W 0 e c (Y r)≤δ ∧ size193 σ W 0 e c (deriv Y r)≤δ :=
+        size193 σ W 0 e c (Y r)≤ δ ∧ size193 σ W 0 e c (deriv Y r)≤ δ :=
   old_time_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 end
@@ -12894,14 +12895,14 @@ open scoped ContDiff
 
 -- R24 (218), after discarding the old triples. Check the sign, coefficient,
 -- moving upper limit, full matrix, incoming level and output factorial norm.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -12916,19 +12917,19 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
           newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (Z i (r-t/n)))
       Real.sqrt ((((2*(l+i)+4:ℕ).factorial):ℝ)*(∫ r in Icc (0:ℝ) B,
         (cLength (X r)/Real.sqrt (slabVolume n (m n)))^2+
-        (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤δ*ε n :=
+        (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤ δ*ε n :=
   triple_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 -- The cutoff precedes the board limit. Check both frozen inputs, with
 -- the actual derivative on the full integral and on the incoming curve.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K i : ℕ) :
-    ∀ δ : ℝ,0<δ → ∀ᶠ T : ℝ in atTop,∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ δ : ℝ,0< δ → ∀ᶠ T : ℝ in atTop,∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -12941,9 +12942,9 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       let R := newIntegral218 W (ε n) P Q K H w i
       ∀ r ∈ Icc (0:ℝ) B,
         layerSize (R r-(∫ t in Icc (0:ℝ) T,
-          newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (Z r)))≤δ ∧
+          newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (Z r)))≤ δ ∧
         layerSize (deriv R r-(∫ t in Icc (0:ℝ) T,
-          newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (deriv Z r)))≤δ :=
+          newAction218 W (NormedSpace.exp (t • drift214 W (ε n) P Q)) (deriv Z r)))≤ δ :=
   freeze_physical218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K i
 
 end
@@ -12959,14 +12960,14 @@ open scoped ContDiff
 -- R24 (218), second line, with the positive descent from (195) on the
 -- actual symmetric next level. Expand the cutoff, transpose, factor six,
 -- incoming degree factorial, volume normalization and actual derivative.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -12983,7 +12984,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
         let X := fun r => (leadingReturn W⁻¹ (Y r)).val+ε n • slots203 (Z i r) R
         Real.sqrt ((((2*(l+i)+4:ℕ).factorial):ℝ)*(∫ r in Icc (0:ℝ) B,
           (cLength (X r)/Real.sqrt (slabVolume n (m n)))^2+
-          (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤δ*ε n := by
+          (cLength (deriv X r)/Real.sqrt (slabVolume n (m n)))^2))≤ δ*ε n := by
   intro K i δ dp
   filter_upwards [second218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K i δ dp] with n q
   obtain ⟨s,q⟩ := q
@@ -12999,15 +13000,15 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   exact q η f hf x hx y hy
 
 -- Uniform open-board operator norm just before (218).
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) :
-    ∃ C : ℝ,0≤C ∧ ∀ᶠ n in atTop,∀ s : 3*ε n<ν^4,
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) :
+    ∃ C : ℝ,0≤ C ∧ ∀ᶠ n in atTop,∀ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ‖(6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),
-        kernel197 W t true*(propMatrix192 W t)ᵀ)‖≤C :=
+        kernel197 W t true*(propMatrix192 W t)ᵀ)‖≤ C :=
   return_norm218 p a scale hd aspect hb
 
 end
@@ -13023,14 +13024,14 @@ open scoped ContDiff
 open Classical
 
 -- R24 (218) at zero, in the actual clock and with the full selected drift.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13042,21 +13043,21 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       let Z := state214 W (ε n) P Q K (start214 (l:=l) y) w
       ‖((n:ℝ)*ε n) • slabRead ν 1 (ε n) B (fun r =>
         complexObservable p zero_le_one (a n) W
-          (symSlots ((3:ℂ) • selectedDrift W W⁻¹ (Z 0 r))))‖≤δ := by
+          (symSlots ((3:ℂ) • selectedDrift W W⁻¹ (Z 0 r))))‖≤ δ := by
   have q := third_zero218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
   simp only [read_eq218,Function.comp_apply,same_eq218] at q
   exact q
 
 -- Positive layers. Expand the surviving permutation sum, sign, factorial,
 -- raising multiplicity and both powers of the coupling in the original clock.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13075,7 +13076,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
           complexObservable p zero_le_one (a n) W (symSlots
             (((3:ℂ)*(((k:ℂ)+1)*((((k+3).factorial:ℝ)⁻¹:ℝ):ℂ))) •
               ∑ e : LegPair (k+3),∑ σ ∈ univ.filter (fun σ => latest196 σ e),
-                markMap196 W e (permMap196 σ (Y r)))))‖≤δ := by
+                markMap196 W e (permMap196 σ (Y r)))))‖≤ δ := by
   have q := third_old218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
   simp only [read_eq218,Function.comp_apply,same_eq218,part_apply218,pairFactor218,permWeight197] at q
   exact q
@@ -13093,14 +13094,14 @@ open scoped ContDiff
 open Classical
 
 -- R24 (218), third line for all fixed layers in the actual Gibbs clock.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13111,20 +13112,20 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       let Z := state214 W (ε n) P Q K (start214 (l:=l) y) w
       ‖((n:ℝ)*ε n) • slabRead ν 1 (ε n) B (fun r =>
         complexObservable p zero_le_one (a n) W
-          (symSlots ((3:ℂ) • selectedDrift W W⁻¹ (Z i r))))‖≤δ := by
+          (symSlots ((3:ℂ) • selectedDrift W W⁻¹ (Z i r))))‖≤ δ := by
   have q := third218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
   simp only [read_eq218,Function.comp_apply,same_eq218] at q
   exact q
 
 -- The remaining two-new-leg sum itself vanishes with the full n ε² factor.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13139,7 +13140,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
           complexObservable p zero_le_one (a n) W (symSlots
             (((3:ℂ)*(((k:ℂ)+1)*((((k+3).factorial:ℝ)⁻¹:ℝ):ℂ))) •
               ∑ e : LegPair (k+3),∑ σ ∈ univ.filter (fun σ => latest196 σ e),
-                markMap196 W e (permMap196 σ (Y r)))))‖≤δ := by
+                markMap196 W e (permMap196 σ (Y r)))))‖≤ δ := by
   have q := third_new218 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
   simp only [read_eq218,Function.comp_apply,part_apply218,pairFactor218,permWeight197] at q
   exact q
@@ -13157,15 +13158,15 @@ open scoped ContDiff
 open Classical
 
 -- R24 (220), first line on the tower of (221).
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (lp : 0<ℓ) (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (lp : 0<ℓ) (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
 
-    ∀ K : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13177,19 +13178,19 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       let z := slotTower p zero_le_one (a n) B W W⁻¹
         (fun j => generator214 l K j (drift214 W (ε n) P Q))
         (fun t => w t • H) (cw.continuous.smul continuous_const)
-      ‖(n:ℝ) • slabRead ν 1 (ε n) B (layerDown p zero_le_one (a n) (z 0))‖≤δ :=
+      ‖(n:ℝ) • slabRead ν 1 (ε n) B (layerDown p zero_le_one (a n) (z 0))‖≤ δ :=
   first220 p a scale hd aspect lp hb g hg u l P₀ Q₀ P Q w cw sw
 
 -- The adjacent descent in the second line, with the signed full return.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
 
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13205,7 +13206,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       ‖(n:ℝ) • slabRead ν 1 (ε n) B (layerDown p zero_le_one (a n) (z (i+1)))+
         ((n:ℝ)*ε n^2) • slabRead ν 1 (ε n) B (fun r =>
           complexObservable p zero_le_one (a n) W (slots203 (Z i r)
-            ((6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),returnMatrix203 W t))))‖≤δ :=
+            ((6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),returnMatrix203 W t))))‖≤ δ :=
   adjacent220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 end
@@ -13221,14 +13222,14 @@ open scoped ContDiff
 open Classical
 
 -- R24 (220), the actual same-degree generator after replacing the mass shift.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13243,18 +13244,18 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
         gradeMap213 p (a n) s
           (slots203 (Z i r) (energyDriftMatrix W)ᵀ+
             ε n • same218 W (2*(l+i)+1) (Z i r)+
-            ε n^2 • slots203 (Z i r) ((6:ℝ) • kernel197 W 0 false)))‖≤δ :=
+            ε n^2 • slots203 (Z i r) ((6:ℝ) • kernel197 W 0 false)))‖≤ δ :=
   same_error220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 -- The original E_k of (220), up to the open-board operator in (205).
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13275,18 +13276,18 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
         (n:ℝ) • layerDown p zero_le_one (a n) (z (i+1)) r
       ‖F E-((n:ℝ)*ε n^2) • F (fun r => O (slots203 (Z i r)
         (board211 P Q (energyDriftMatrix U)ᵀ-((6:ℝ) • kernel197 U 0 false-
-          (6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),returnMatrix203 U t)))))‖≤δ :=
+          (6:ℝ) • (∫ t in Icc (0:ℝ) ((2*B+1)*n),returnMatrix203 U t)))))‖≤ δ :=
   open_pair220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 -- R24 (220), full second line with the prescribed limit and bare periodic multiplier.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ δ : ℝ,0<δ → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ K i : ℕ,∀ δ : ℝ,0< δ → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let W := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ η : ℝ,
       ∀ f,f=faceHessian W (η/n) ∨
@@ -13306,7 +13307,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
         layerSame p zero_le_one (a n) (z i) r)-
         (n:ℝ) • layerDown p zero_le_one (a n) (z (i+1)) r
       ‖F E-ℓ • F (fun r => O (slots203 (Z i r)
-        (board211 P Q (bareSpin ν)ᵀ-D206 ν)))‖≤δ :=
+        (board211 P Q (bareSpin ν)ᵀ-D206 ν)))‖≤ δ :=
   second220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 end
@@ -13322,14 +13323,14 @@ open scoped ContDiff
 open Classical
 
 -- R24 (220), third line for the state and its time derivative.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K i : ℕ,∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∀ K i : ℕ,∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
       ∀ f,f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
         f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
@@ -13339,20 +13340,20 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       let Z := state214 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (ε n) P Q K H w
       ∀ r ∈ Icc (0:ℝ) B,∀ v,v=Z i r ∨ v=deriv (Z i) r →
         |(((2*(l+i)+4).factorial:ℝ)*(inner ℂ (pack204 v) (pack204 (slots203 v (ret218 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B)))).re)-
-          (((2*(l+i)+4).factorial:ℝ)*(inner ℂ (pack204 v) (pack204 (slots203 v (lossBoard220 ν)))).re)|≤t := by
+          (((2*(l+i)+4).factorial:ℝ)*(inner ℂ (pack204 v) (pack204 (slots203 v (lossBoard220 ν)))).re)|≤ t := by
   simpa only [energy_re220] using third220 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 -- R24 (220), fourth line for the state and its time derivative.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) {δ : ℝ}
     (approx : ∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
-      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) :
-    ∀ K i : ℕ,∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤ δ) :
+    ∀ K i : ℕ,∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
       ∀ f,f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
         f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
@@ -13379,14 +13380,14 @@ open scoped ContDiff
 open Classical
 
 -- R24 (221), last raise at the least geometric cutoff after K undamped levels.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K : ℕ,∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∀ K : ℕ,∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
       ∀ f,f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
         f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
@@ -13396,25 +13397,25 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       let Z := state214 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (ε n) P Q K H w
       let O := complexObservable p zero_le_one (a n) (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (d:=2*(l+(K+windowCount n))+4)
       ‖((n:ℝ)*ε n) • slabRead ν 1 (ε n) B
-        (fun r => O (complexRaise (hartreeEnergyRoot n (m n) p zero_le_one (a n) s)⁻¹ (Z ((K+windowCount n)) r)))‖≤t :=
+        (fun r => O (complexRaise (hartreeEnergyRoot n (m n) p zero_le_one (a n) s)⁻¹ (Z ((K+windowCount n)) r)))‖≤ t :=
   terminal221 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 -- One summable bound for both projected contributions, by input index.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K : ℕ,∃ d : ℕ → ℝ,(∀ i,0≤d i) ∧ Summable d ∧
-    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∀ K : ℕ,∃ d : ℕ → ℝ,(∀ i,0≤ d i) ∧ Summable d ∧
+    ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
       ∀ f,f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
         f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
         x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l →
       ∀ y,y=x ∨ y=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ) →
-      ∀ i≤K+windowCount n,
+      ∀ i≤ K+windowCount n,
       let U := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       let H := start214 (l:=l) y
       let Z := state214 U (ε n) P Q K H w
@@ -13424,20 +13425,20 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
         ((n:ℝ) • slots203 (Z i r) (drift214 U (ε n) P Q)-damping214 l K i • Z i r))-
           (n:ℝ) • layerSame p zero_le_one (a n) (z i)
       let Dn := fun i => (n:ℝ) • layerDown p zero_le_one (a n) (z i)
-      ‖F (S i)‖≤d i ∧ ‖F (Dn i)‖≤d i :=
+      ‖F (S i)‖≤ d i ∧ ‖F (Dn i)‖≤ d i :=
   bounds221 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw
 
 -- Fixed auxiliary parameters, large truncation, then large board.
 -- The highest retained layer still receives the next descent.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (lp : 0<ℓ) (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (lp : 0<ℓ) (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∀ K : ℕ,∀ t : ℝ,0<t → ∀ᶠ J : ℕ in atTop,
-    ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∀ η : ℝ,
+    ∀ K : ℕ,∀ t : ℝ,0< t → ∀ᶠ J : ℕ in atTop,
+    ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∀ η : ℝ,
       ∀ f,f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
         f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
@@ -13453,7 +13454,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
           (n:ℝ) • layerSame p zero_le_one (a n) (z i)
       let Dn := fun i => (n:ℝ) • layerDown p zero_le_one (a n) (z i)
       ‖F (fun r => complexObservable p zero_le_one (a n) U (w r • y))+
-        ∑ i ∈ Finset.range J,F (S i-Dn (i+1))‖≤t :=
+        ∑ i ∈ Finset.range J,F (S i-Dn (i+1))‖≤ t :=
   physical221 p a scale hd aspect lp hb g hg u l P₀ Q₀ P Q w cw sw
 
 end
@@ -13469,50 +13470,50 @@ open scoped ContDiff
 open Classical
 
 -- R24 §6, board limit after choosing the finite truncation.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-(hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+(hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K : ℕ)
-    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∃ η : ℝ,∃ f,
     (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
       f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
     ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
       x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
     (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ)))
-    (lp : 0<ℓ) (ap : 0≤α) (dp : 0≤δ)
+    (lp : 0<ℓ) (ap : 0≤ α) (dp : 0≤ δ)
     (approx : ∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
-      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) :
-    ∀ t : ℝ,0<t → ∀ᶠ J : ℕ in atTop,∀ᶠ n in atTop,
-      target222 p a B l y w n≤t+gradeCost220 B*Real.exp (α*B)*
+      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤ δ) :
+    ∀ t : ℝ,0< t → ∀ᶠ J : ℕ in atTop,∀ᶠ n in atTop,
+      target222 p a B l y w n≤ t+gradeCost220 B*Real.exp (α*B)*
         (∑ i ∈ range J,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*norm222 B α (path222 p a l P Q K y w n i)) :=
   cut222 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K y hy lp ap dp approx
 
 -- R24 (222), the same subsequence for both integrals, with the original readout.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-(hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+(hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K : ℕ)
-    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∃ η : ℝ,∃ f,
     (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
       f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
     ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
       x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
     (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ)))
-    (lp : 0<ℓ) (ap : 0≤α) (dp : 0≤δ)
+    (lp : 0<ℓ) (ap : 0≤ α) (dp : 0≤ δ)
     (approx : ∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
-      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) :
+      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤ δ) :
     let z := fun n => ‖slabRead ν 1 (ε n) B (fun r =>
       complexObservable p zero_le_one (a n) (root222 (m:=m) p a n) (w r • y n))‖
     let Z := fun n i => state214 (root222 (m:=m) p a n) (ε n) P Q K
       (start214 (l:=l) (y n)) w i
     ∃ φ : ℕ → ℕ,StrictMono φ ∧ Tendsto (z ∘ φ) atTop (𝓝 (limsup z atTop)) ∧
-      ∃ N L : ℕ → ℝ,(∀ i,0≤N i ∧
+      ∃ N L : ℕ → ℝ,(∀ i,0≤ N i ∧
         Tendsto (fun n => norm222 B α (Z (φ n) i)) atTop (𝓝 (N i)) ∧
         Tendsto (fun n => ∫ r in Icc (0:ℝ) B,Real.exp (-2*α*r)*
           (energy220 (Z (φ n) i r) (Z (φ n) i r)+
@@ -13522,7 +13523,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<�
            energy220 (deriv (Z (φ n) i) r)
              (slots203 (deriv (Z (φ n) i) r) (lossBoard220 ν)))) atTop (𝓝 (L i))) ∧
       Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) ∧
-      limsup z atTop≤gradeCost220 B*Real.exp (α*B)*(∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) :=
+      limsup z atTop≤ gradeCost220 B*Real.exp (α*B)*(∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) :=
   physical222 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K y hy lp ap dp approx
 
 end
@@ -13538,20 +13539,20 @@ open scoped ContDiff
 open Classical
 
 -- R24 (223), with b still equal to n ε² in both comparisons.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K : ℕ)
-    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∃ η : ℝ,∃ f,
     (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
       f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
     ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
       x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
     (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ)))
-    (lp : 0<ℓ) (i : ℕ) {t : ℝ} (tp : 0<t) :
+    (lp : 0<ℓ) (i : ℕ) {t : ℝ} (tp : 0< t) :
     ∀ᶠ n in atTop,∀ r ∈ Icc (0:ℝ) B,
       let U := root222 (m:=m) p a n
       let Z := path222 p a l P Q K y w n
@@ -13559,36 +13560,36 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
       (let v := (n:ℝ)*ε n*energy220 (Z (i+1) r) (complexRaise U⁻¹ (Z i r))
        let a₁ := energy220 (Z i r) (slots203 (Z i r) (ret218 U B))
        let a₂ := energy220 (Z i r) (slots203 (Z i r) (lossBoard220 ν))
-       |v-b*a₁|≤t ∧ |v-b*a₂|≤t ∧ |v-ℓ*a₂|≤t) ∧
+       |v-b*a₁|≤ t ∧ |v-b*a₂|≤ t ∧ |v-ℓ*a₂|≤ t) ∧
       (let v := (n:ℝ)*ε n*energy220 (deriv (Z (i+1)) r) (complexRaise U⁻¹ (deriv (Z i) r))
        let a₁ := energy220 (deriv (Z i) r) (slots203 (deriv (Z i) r) (ret218 U B))
        let a₂ := energy220 (deriv (Z i) r) (slots203 (deriv (Z i) r) (lossBoard220 ν))
-       |v-b*a₁|≤t ∧ |v-b*a₂|≤t ∧ |v-ℓ*a₂|≤t) :=
+       |v-b*a₁|≤ t ∧ |v-b*a₂|≤ t ∧ |v-ℓ*a₂|≤ t) :=
   time223 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K y hy lp i tp
 
 -- The weighted source for (224) tends to the very same L i as in (222).
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ P Q : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) (K : ℕ)
-    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+    (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)) (hy : ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∃ η : ℝ,∃ f,
     (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
       f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
     ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
       x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
     (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ)))
-    (lp : 0<ℓ) (ap : 0≤α) (dp : 0≤δ)
+    (lp : 0<ℓ) (ap : 0≤ α) (dp : 0≤ δ)
     (approx : ∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
-      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) :
+      ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤ δ) :
     let z := fun n => ‖slabRead ν 1 (ε n) B (fun r =>
       complexObservable p zero_le_one (a n) (root222 (m:=m) p a n) (w r • y n))‖
     let Z := fun n i => state214 (root222 (m:=m) p a n) (ε n) P Q K
       (start214 (l:=l) (y n)) w i
     ∃ φ : ℕ → ℕ,StrictMono φ ∧ Tendsto (z ∘ φ) atTop (𝓝 (limsup z atTop)) ∧
-      ∃ N L : ℕ → ℝ,(∀ i,0≤N i ∧
+      ∃ N L : ℕ → ℝ,(∀ i,0≤ N i ∧
         Tendsto (fun n => norm222 B α (Z (φ n) i)) atTop (𝓝 (N i)) ∧
         Tendsto (fun n => ∫ r in Icc (0:ℝ) B,Real.exp (-2*α*r)*
           (energy220 (Z (φ n) i r) (Z (φ n) i r)+
@@ -13606,7 +13607,7 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α δ : ℝ} (p : 0<�
              (φ n:ℝ)*ε (φ n)*energy220 (deriv v r) (complexRaise U⁻¹ (deriv x r))))
           atTop (𝓝 (L i))) ∧
       Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) ∧
-      limsup z atTop≤gradeCost220 B*Real.exp (α*B)*(∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) :=
+      limsup z atTop≤ gradeCost220 B*Real.exp (α*B)*(∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) :=
   physical223 p a scale hd aspect hb g hg u l P₀ Q₀ P Q w cw sw K y hy lp ap dp approx
 
 end
@@ -13623,27 +13624,27 @@ open Classical
 
 -- R24 (224), separate the seed and successor branches. The same C works
 -- before choosing the auxiliary polynomial, K, the time weight or the tolerance.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-(lp : 0<ℓ) (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+(lp : 0<ℓ) (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B) :
-    ∃ C : ℝ,0≤C ∧ ∀ (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)),(∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+    ∃ C : ℝ,0≤ C ∧ ∀ (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)),(∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∃ η : ℝ,∃ f,
     (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
       f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
     ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
       x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
     (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ))) →
-      ∀ (α δ : ℝ),0≤α → 0≤δ → ∀ (K : ℕ) (P Q : RealPoly211),
+      ∀ (α δ : ℝ),0≤ α → 0≤ δ → ∀ (K : ℕ) (P Q : RealPoly211),
       (∀ (n M : ℕ) [NeZero M],‖D206 ν-board211 P Q
-        ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤δ) →
+        ((bareSpin ν : Matrix (SlabCoord (Site n M)) (SlabCoord (Site n M)) ℝ)ᵀ)‖≤ δ) →
       ∃ N L : ℕ → ℝ,
-        ((α+damping214 l K 0-ℓ*δ*((2*(l+0)+4:ℕ):ℝ))*N 0^2+L 0≤C*N 0) ∧
+        ((α+damping214 l K 0-ℓ*δ*((2*(l+0)+4:ℕ):ℝ))*N 0^2+L 0≤ C*N 0) ∧
         (∀ i,(α+damping214 l K (i+1)-ℓ*δ*((2*(l+(i+1))+4:ℕ):ℝ))*N (i+1)^2+
-          L (i+1)≤L i) ∧
-        (∀ i,0≤N i ∧ 0≤L i ∧ L i≤ℓ*‖(⟨loss208 ν,loss_cont208 p⟩ : C(SlabWave,ℝ))‖*((2*(l+i)+4:ℕ):ℝ)*N i^2) ∧
+          L (i+1)≤ L i) ∧
+        (∀ i,0≤ N i ∧ 0≤ L i ∧ L i≤ℓ*‖(⟨loss208 ν,loss_cont208 p⟩ : C(SlabWave,ℝ))‖*((2*(l+i)+4:ℕ):ℝ)*N i^2) ∧
         Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) ∧
         limsup (fun n => ‖slabRead ν 1 (ε n) B (fun r => complexObservable p zero_le_one (a n)
           (root222 (m:=m) p a n) (w r • y n))‖) atTop≤
@@ -13655,28 +13656,28 @@ example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
   exact ⟨N,L,(r 0).2.1,fun i => (r (i+1)).2.1,fun i => ⟨(r i).1,(r i).2.2⟩,sm,b⟩
 
 -- R24 (225), retaining the original readout, both recursions and the cutoff order.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D α : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-(lp : 0<ℓ) (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+(lp : 0<ℓ) (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (P₀ Q₀ : RealPoly211)
     (w : ℝ → ℂ) (cw : ContDiff ℝ ∞ w) (sw : tsupport w ⊆ Ioo 0 B)
-    (ap : 0<α) :
+    (ap : 0< α) :
     let c := ℓ*‖(⟨loss208 ν,loss_cont208 p⟩ : C(SlabWave,ℝ))‖
-    ∃ C : ℝ,0≤C ∧ ∀ K : ℕ,∃ δ : ℝ,0<δ ∧ δ≤1/((K:ℝ)+1)^2 ∧
+    ∃ C : ℝ,0≤ C ∧ ∀ K : ℕ,∃ δ : ℝ,0< δ ∧ δ≤1/((K:ℝ)+1)^2 ∧
       (∀ i,ℓ*δ*((2*(l+i)+4:ℕ):ℝ)≤(α+damping214 l K i)/2) ∧
-      ∀ (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)),(∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,∃ η : ℝ,∃ f,
+      ∀ (y : ∀ n,ComplexSlots (SlabCoord (Site n (m n))) (layerPred l+3)),(∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,∃ η : ℝ,∃ f,
     (f=faceHessian (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (η/n) ∨
       f=productInput (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) (wrappedWindow g n) B η u) ∧
     ∃ x,(x=(slabV195 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l).val ∨
       x=phaseV211 (hartreeEnergyRoot n (m n) p zero_le_one (a n) s) B (η/n) (halfSlots f) l) ∧
     (y n=x ∨ y n=slots203 x (board211 P₀ Q₀ (energyDriftMatrix (hartreeEnergyRoot n (m n) p zero_le_one (a n) s))ᵀ))) →
-      ∃ N L : ℕ → ℝ,(∀ i,0≤N i ∧ 0≤L i) ∧
-        (N 0≤2*C/α ∧ L 0≤C*(2*C/α)) ∧
+      ∃ N L : ℕ → ℝ,(∀ i,0≤ N i ∧ 0≤ L i) ∧
+        (N 0≤2*C/α ∧ L 0≤ C*(2*C/α)) ∧
         (∀ i,let d := α+damping214 l K (i+1)
              let j := ((2*(l+(i+1))+4:ℕ):ℝ)
-             L (i+1)≤L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d) ∧
+             L (i+1)≤ L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d) ∧
         Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) ∧
         limsup (fun n => ‖slabRead ν 1 (ε n) B (fun r => complexObservable p zero_le_one (a n)
           (root222 (m:=m) p a n) (w r • y n))‖) atTop≤
@@ -13696,43 +13697,43 @@ open scoped ContDiff
 open Classical
 
 -- R24 (226), first omitted layer K+1, retaining L K in the estimate.
-example {a c ℓ δ : ℝ} {l K : ℕ} (ap : 0<a) (cp : 0<c) (lp : 0≤ℓ) (dp : δ≤1)
-    {N L : ℕ → ℝ} (np : ∀ i,0≤N i) (pos : ∀ i,0≤L i)
+example {a c ℓ δ : ℝ} {l K : ℕ} (ap : 0< a) (cp : 0< c) (lp : 0≤ℓ) (dp : δ≤1)
+    {N L : ℕ → ℝ} (np : ∀ i,0≤ N i) (pos : ∀ i,0≤ L i)
     (step : (∀ i,let d := a+damping214 l K (i+1)
            let j := ((2*(l+(i+1))+4:ℕ):ℝ)
-           L (i+1)≤L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d)) (sm : Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)) :
+           L (i+1)≤ L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d)) (sm : Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)) :
     (∑' h,let i := h+(K+1)
           (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)≤
       tailCost226 l ℓ c*Real.sqrt (((K:ℝ)+1)*L K) :=
   tail226 ap cp lp dp np pos step sm
 
 -- One bound on the complete (222) cost before choosing K or the subsequence.
-example {a c ℓ U V : ℝ} (l : ℕ) (lp : 0≤ℓ) (cp : 0<c) (large : 40*c+1<a)
-    (up : 0≤U) (vp : 0≤V) :
-    ∃ C : ℝ,0≤C ∧ ∀ (K : ℕ) (δ : ℝ),0≤δ → δ≤1/((K:ℝ)+1)^2 →
-      ∀ N L : ℕ → ℝ,(∀ i,0≤N i ∧ 0≤L i) → (N 0≤U ∧ L 0≤V) →
+example {a c ℓ U V : ℝ} (l : ℕ) (lp : 0≤ℓ) (cp : 0< c) (large : 40*c+1< a)
+    (up : 0≤ U) (vp : 0≤ V) :
+    ∃ C : ℝ,0≤ C ∧ ∀ (K : ℕ) (δ : ℝ),0≤ δ → δ≤1/((K:ℝ)+1)^2 →
+      ∀ N L : ℕ → ℝ,(∀ i,0≤ N i ∧ 0≤ L i) → (N 0≤ U ∧ L 0≤ V) →
         (∀ i,let d := a+damping214 l K (i+1)
            let j := ((2*(l+(i+1))+4:ℕ):ℝ)
-           L (i+1)≤L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d) → Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) →
-        (∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)≤C*(1/((K:ℝ)+1)^2) :=
+           L (i+1)≤ L i/(1+d/(2*(c*j))) ∧ N (i+1)^2≤2*L i/d) → Summable (fun i => (damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i) →
+        (∑' i,(damping214 l K i+ℓ*δ*((2*(l+i)+4:ℕ):ℝ))*N i)≤ C*(1/((K:ℝ)+1)^2) :=
   cost226 l lp cp large up vp
 
 -- R24 (211) with the actual source, time B*n, frequency η/n and full D action.
-example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0<ν)
-    {ε : ℕ → ℝ} (a : ∀ n,0≤ε n)
+example {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ν ℓ B D : ℝ} (p : 0< ν)
+    {ε : ℕ → ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (lp : 0<ℓ) (hb : 0<B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (lp : 0<ℓ) (hb : 0< B) (g : 𝓢(ℝ,ℂ)) (hg : (∫ x,‖g x‖^2)=1)
     (u : FixedProduct (ℓ*B)) (l : ℕ) (η : ℝ) :
-    ∀ t : ℝ,0<t → ∀ᶠ n in atTop,∃ s : 3*ε n<ν^4,
+    ∀ t : ℝ,0< t → ∀ᶠ n in atTop,∃ s : 3*ε n< ν^4,
       let U := hartreeEnergyRoot n (m n) p zero_le_one (a n) s
       ∀ f,f=faceHessian U (η/n) ∨ f=productInput U (wrappedWindow g n) B η u →
       ∀ x,x=(slabV195 U B (η/n) (halfSlots f) l).val ∨
         x=phaseV211 U B (η/n) (halfSlots f) l →
         ‖sourceRead ν 1 (ε n) (B*n) (η/n)
-          (physicalGrade p zero_le_one (a n) U (symSlots x))‖<t ∧
+          (physicalGrade p zero_le_one (a n) U (symSlots x))‖< t ∧
         ‖sourceRead ν 1 (ε n) (B*n) (η/n)
-          (physicalGrade p zero_le_one (a n) U (symSlots (slots203 x (D206 ν))))‖<t :=
+          (physicalGrade p zero_le_one (a n) U (symSlots (slots203 x (D206 ν))))‖< t :=
   physical211 p a scale hd aspect lp hb g hg u l η
 
 end
@@ -13744,9 +13745,9 @@ variable {m : ℕ → ℕ} [∀ n, NeZero (m n)] {ε : ℕ → ℝ} {D ℓ α δ
 
 /-- R24 (227). No test list, width limit, or assumed harmonic-to-kinetic
 matching. The observation is free minus interacting, in area units. -/
-example (a : ∀ n,0≤ε n) (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hl : 0<ℓ) (ha : 0<α) (d : 0<δ) (hB : δ≤B) :
+example (a : ∀ n,0≤ ε n) (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hl : 0<ℓ) (ha : 0< α) (d : 0< δ) (hB : δ≤ B) :
     Tendsto (fun n => if s : 3*ε n<(1:ℝ)^4 then
       middleReading (α*ε n^2) (δ*n) (B*n)
         (faceCorrelationGap (hartreeEnergyRoot n (m n) zero_lt_one zero_le_one (a n) s) 1 (ε n))
@@ -13754,19 +13755,19 @@ example (a : ∀ n,0≤ε n) (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) at
   r24_227 zero_lt_one a scale hd aspect hl ha d hB
 
 /-- R25 immediately before (233) for the unmodified biased heat law. -/
-example {n M : ℕ} [NeZero M] (hn : 0<n) {e : ℝ} (he : 0<e)
-    {s t : ℝ} (hs : 0<s) (ht : 0<t) :
+example {n M : ℕ} [NeZero M] (hn : 0< n) {e : ℝ} (he : 0< e)
+    {s t : ℝ} (hs : 0< s) (ht : 0< t) :
     let J := fun u : ℝ =>
       deriv (meanPhysicalHeat n M 1 1 e u.toNNReal) 0/((M:ℝ)^2*u)
-    |Real.sqrt (t*J ((1/e^2)*t))-Real.sqrt (s*J ((1/e^2)*s))|≤Real.sqrt (|t-s|/2) :=
+    |Real.sqrt (t*J ((1/e^2)*t))-Real.sqrt (s*J ((1/e^2)*s))|≤ Real.sqrt (|t-s|/2) :=
   flux233_modulus (M:=M) zero_lt_one he.le hn (c:=1/e^2) (by positivity) hs ht
 
 /-- M5, R25 §3. The difference limit uses the original heat,
 with the fixed positive kinetic endpoints. No (232) premise. -/
-example {u : ℝ} (a : ∀ n,0≤ε n)
+example {u : ℝ} (a : ∀ n,0≤ ε n)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤D*m n)
-    (hl : 0<ℓ) (hu : 0<u) (hB : u≤ℓ*B) :
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop,(n:ℝ)≤ D*m n)
+    (hl : 0<ℓ) (hu : 0< u) (hB : u≤ℓ*B) :
     let V := fun (n : ℕ) (t : ℝ) =>
       let T := t/ε n^2
       deriv (fun d => ∫ z,recordQ 1 1 (ε n) T.toNNReal (microPath 1 1 (ε n) d z)
@@ -13795,8 +13796,8 @@ end
 
 /-- R25 (229) in the original area normalization, with both Hessians
 evaluated on the same finite-time bracket. -/
-example {n M : ℕ} [NeZero M] (hn : 0<n) {ε T : ℝ} (a : 0≤ε)
-    (s : 3*ε<(1:ℝ)^4) (ht : 0<T) :
+example {n M : ℕ} [NeZero M] (hn : 0< n) {ε T : ℝ} (a : 0≤ ε)
+    (s : 3*ε<(1:ℝ)^4) (ht : 0< T) :
     let V := hartreeEnergyRoot n M zero_lt_one zero_le_one a s
     let E := fun t => reversedQuadraticTrace (bracket230 V t) (storageMat229 V)
     let I := fun t => reversedQuadraticTrace (bracket230 V t) (currentMat229 V)
@@ -13811,10 +13812,10 @@ open scoped Topology
 zero bias of the heat of the original slab started in preparedLaw.
 The prescribed outgoing field is taken on the observation interval. -/
 example {m : ℕ → ℕ} [∀ n, NeZero (m n)] {ε : ℕ → ℝ}
-    {ℓ D u v : ℝ} (a : ∀ n, 0≤ε n) (hl : 0<ℓ)
+    {ℓ D u v : ℝ} (a : ∀ n, 0≤ ε n) (hl : 0<ℓ)
     (scale : Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) atTop (𝓝 ℓ))
-    (hd : 0≤D) (aspect : ∀ᶠ n : ℕ in atTop, (n:ℝ)≤D*m n)
-    (hu : 0<u) (hv : u<v) :
+    (hd : 0≤ D) (aspect : ∀ᶠ n : ℕ in atTop, (n:ℝ)≤ D*m n)
+    (hu : 0< u) (hv : u< v) :
     TendstoUniformlyOn (fun n t =>
       let T := t/ε n^2
       let Q := fun d => ∫ z,recordQ 1 1 (ε n) T.toNNReal
@@ -13829,8 +13830,8 @@ end
 
 /-! M2, paper §4.2: (record) for the original bath heat with any smooth
 temperate trial `p`, `z=B-𝒦p`, `g=1/2-⟨B,p⟩`, and the time `T=ns`. -/
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hn : 0<n)
-    {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) {s : ℝ≥0} (hs : 0<s) :
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε) (hn : 0< n)
+    {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) {s : ℝ≥0} (hs : 0< s) :
     let T : ℝ≥0 := n*s
     let G := gibbs n M ν g ε
     let B := fun x : Phase n M => Real.sqrt ((n:ℝ)/(M:ℝ)^2)*sigma x.2
@@ -13845,25 +13846,25 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
   simp only [area] at h
   rw [hz]; exact h
 
-/-- M2, paper (budget), for the bath and every section in the window `1≤a≤s≤b`. -/
-example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 0≤ε) (hε1 : ε≤1) (hn : 0<n)
-    {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) {C δ : ℝ} (hδ : 0≤δ)
-    (hNp : gibbsNorm ν g ε p≤C) (hNz : gibbsNorm ν g ε (transitTrialResidual ν g ε p)≤C*δ)
-    (𝒢 : ℝ) {a b : ℝ} (ha : 1≤a) (s : ℝ≥0) (has : a≤(s:ℝ)) (hsb : (s:ℝ)≤b) (j : Fin n) :
+/-- M2, paper (budget), for the bath and every section in the window `1≤ a≤ s≤ b`. -/
+example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε : 0≤ ε) (hε1 : ε≤1) (hn : 0< n)
+    {p : Phase n M → ℝ} (hp : Function.HasTemperateGrowth p) {C δ : ℝ} (hδ : 0≤ δ)
+    (hNp : gibbsNorm ν g ε p≤ C) (hNz : gibbsNorm ν g ε (transitTrialResidual ν g ε p)≤ C*δ)
+    (𝒢 : ℝ) {a b : ℝ} (ha : 1≤ a) (s : ℝ≥0) (has : a≤(s:ℝ)) (hsb : (s:ℝ)≤ b) (j : Fin n) :
     let T : ℝ≥0 := n*s
     let μ := preparedLaw n M ν g ε
     let E := (transitStorageConstant ν g+6*C^2)*(1/Real.sqrt a+δ+b*δ^2)+2*|trialIntercept ν g ε p-𝒢|
     |deriv (fun d => ∫ w,planeHeat g j T (microPath ν g ε d w) ∂μ) 0/((M:ℝ)^2*(T:ℝ))-𝒢|+
-      |(∫ w,(planeHeat g j T (microPath ν g ε 0 w))^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ))-𝒢|≤E :=
+      |(∫ w,(planeHeat g j T (microPath ν g ε 0 w))^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ))-𝒢|≤ E :=
   (physical_two_slot_budget hν hg hε hε1 hn hp hδ hNp hNz 𝒢 ha s has hsb).2 j
 
 /-! Theorem 2.1 (`th:main`) in the notation of the paper: `D=M²`, `t=ns`,
 `J_t(Y)=∂_dE_dY(t)|_{d=0}/(Dt)` and `F_t(Y)=E_0Y(t)²/(2Dt)` for the bath heat `Q` and every
-section `Y_j`, along any sequence with `a≤M/n≤b`, `ε≥0`, `nε²→ℓ>0`. No hypothesis from
+section `Y_j`, along any sequence with `a≤ M/n≤ b`, `ε≥0`, `nε²→ℓ>0`. No hypothesis from
 Estimate 4.1 remains (`main_theorem`, MainTheorem.lean). -/
-example {ℓ β : ℝ} (hl : 0<ℓ) (hβ0 : 0<β) (hβ : β<1/11)
-    {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ} {a b : ℝ} (ha : 0<a)
-    (hab : ∀ n : ℕ,0<n → a*(n:ℝ) ≤ m n ∧ (m n:ℝ) ≤ b*n) (hε : ∀ n,0 ≤ ε n)
+example {ℓ β : ℝ} (hl : 0<ℓ) (hβ0 : 0< β) (hβ : β<1/11)
+    {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ} {a b : ℝ} (ha : 0< a)
+    (hab : ∀ n : ℕ,0< n → a*(n:ℝ) ≤ m n ∧ (m n:ℝ) ≤ b*n) (hε : ∀ n,0 ≤ ε n)
     (scale : Filter.Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) Filter.atTop (nhds ℓ))
     {lo : ℕ → ℝ} (hlo : Filter.Tendsto lo Filter.atTop Filter.atTop) :
     let 𝒢 := zeroWidth (one_pos : (0:ℝ)<1) ℓ
