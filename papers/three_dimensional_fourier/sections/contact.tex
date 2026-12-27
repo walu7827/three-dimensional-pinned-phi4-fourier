@@ -99,6 +99,36 @@ $(1-\mathcal R)^2\sum_{m\ge0}\mathcal R^{2m}=(1-\mathcal R)/(1+\mathcal R)$,
 so the ballistic flux at unit bias is
 $\int_{v>0}|v|\frac{1-\mathcal R}{1+\mathcal R}\,dk=\half\int w\,dk=C_f$.
 In particular $\G\le(C_f^{-1}+\ell/K)^{-1}$ at every thickness.
+The integrand of $C_f$ is real-analytic and periodic, so the midpoint
+rule converges faster than any power of the mesh size; on $64^3$ points
+it gives $C_f=0.0633981$ and $C_f^{-1}=15.7733$ to the digits shown.
+
+The face law can be compared with the harmonic crystal itself. At
+$\eps=0$ the transverse Fourier modes decouple, and the stationary
+conductance per unit area $G^{\mathrm h}_n$ of the crystal of
+Section~\ref{sec:model} is the transverse average of the classical
+transmission integrals $(2\pi)^{-1}\int_0^\infty T_n(\omega)\,d\omega$
+of chains with $n+1$ sites \cite{CasherLebowitz1971,Dhar2008}. In each
+mode the coherent transmission $T_n$ oscillates in $\theta$ about
+$(1-\mathcal R)/(1+\mathcal R)$, and its average over the round-trip
+phase is the incoherent sum above. Figure~\ref{fig:harmonic} shows
+that $G^{\mathrm h}_n-C_f$ decreases geometrically, to about $10^{-11}$
+at $n=18$. This checks the face law \eqref{eq:wall} and the
+normalization of $C_f$ at $\eps=0$. It gives no information on the
+anharmonic crystal or on $K$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/harmonic.pdf}
+\caption{The harmonic crystal ($\eps=0$) with the Langevin faces.
+(a) Transmission of one transverse mode through $n=16$ bonds (grey) and the
+incoherent factor $(1-\mathcal R)/(1+\mathcal R)$. (b) The exact stationary
+conductance per unit area $G^{\mathrm h}_n$, with $M=n$, minus $C_f$; all
+differences are positive. Computed by \texttt{figures/harmonic.py}, which also
+checks the mode reduction against the stationary covariance of the full
+lattice for small $n$ and $M$.}
+\label{fig:harmonic}
+\end{figure}
 
 \paragraph{Remark.}
 For a fixed pair of currents the deviation $u$ has zero flux against

@@ -13,6 +13,8 @@ OUT = ROOT / "Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.
 CACHE = Path.home() / ".cache/codex-tex/tectonic-0.15.0/tectonic"
 FILES = [ROOT / x for x in ("main.tex", "preamble.tex", "references.bib")]
 FILES += sorted((ROOT / "sections").glob("*.tex"))
+FILES += sorted((ROOT / "figures").glob("*.pdf"))
+SCRIPTS = sorted((ROOT / "figures").glob("*.py"))
 
 
 def sha(path):
@@ -34,6 +36,7 @@ def run():
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp)
         (work / "sections").mkdir()
+        (work / "figures").mkdir()
         for f in FILES:
             shutil.copyfile(f, work / f.relative_to(ROOT))
         env = dict(os.environ, SOURCE_DATE_EPOCH="1797076800")
@@ -61,7 +64,7 @@ def run():
         os.replace(work / "main.pdf", OUT)
         version = subprocess.check_output([cmd[0], "--version" if tex else "-v"],
                                           text=True).strip().splitlines()[0]
-        docs = FILES + [OUT, ROOT / "build.py", ROOT / "supplement.py",
+        docs = FILES + SCRIPTS + [OUT, ROOT / "build.py", ROOT / "supplement.py",
                         ROOT / "Slab_Technical_Derivations.zip", ROOT / "check_contact.py"]
         manifest = dict(engine=version, citations=len(cited),
                         sha256={str(f.relative_to(ROOT)): sha(f) for f in docs})
