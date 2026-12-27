@@ -2,7 +2,7 @@
 
 This repository contains a paper and its Lean 4 proof. The paper derives Fourier's law, in linear response and in a weak-coupling limit, for a three-dimensional crystal whose bulk dynamics is Hamiltonian. The proofs of the main theorem and of its corollary have been checked in Lean 4, with no axioms beyond the three standard ones of Lean's logic.
 
-- **Paper:** [Fourier's law on growing time intervals in a three-dimensional anharmonic crystal](papers/three_dimensional_fourier/Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf) (PDF, 81 pages; [LaTeX source](papers/three_dimensional_fourier/))
+- **Paper:** [Fourier's law on growing time intervals in a three-dimensional anharmonic crystal](papers/three_dimensional_fourier/Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf) (PDF, 84 pages; [LaTeX source](papers/three_dimensional_fourier/))
 - **Archive:** release v1.0.0 (paper and Lean proof) on Zenodo, [doi:10.5281/zenodo.25676577](https://doi.org/10.5281/zenodo.25676577)
 - **Lean proof:** [`lean/`](lean/), endpoints `main_theorem` and `measurement_corollary` in [`lean/SlabHeat3D/MainTheorem.lean`](lean/SlabHeat3D/MainTheorem.lean)
 
