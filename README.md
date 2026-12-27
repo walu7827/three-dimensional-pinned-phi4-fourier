@@ -78,7 +78,7 @@ lake env lean PhysicalStatementChecks.lean
 ## Repository layout
 
 ```text
-papers/three_dimensional_fourier/   the paper: LaTeX source, PDF, build script, numerical check of Section 6
+papers/three_dimensional_fourier/   the paper: LaTeX source, PDF, build script, figure scripts (figures/), numerical check of Section 6
 lean/                               the Lean 4 proof
   SlabHeat3D/MainTheorem.lean       Theorem 2.1 and Corollary 2.3
   SlabHeat3D/                       about 4,000 modules (see lean/README.md for where each step lives)

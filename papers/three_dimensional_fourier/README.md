@@ -33,8 +33,10 @@ The results are limited to weak anharmonicity, comparable normal and transverse 
 
 ## Evidence and checks
 
-The paper is self-contained: all lattice estimates are proved in its appendices. The proofs of Theorem 2.1 and Corollary 2.3 have been verified in Lean 4; Section 8 of the paper states exactly what is covered, and the [Lean README](../../lean/README.md) gives the commands. Of Theorem 2.2, only the two-sided bound on the resistance used in Theorem 2.1 is formalized; its monotonicity, the contact lower bound and the expansions are proved on paper. The paper cites commit `8ff6fa4ceecf041d6130a0e306e51d9468b46adb` of this repository for the Lean development and `check_contact.py`; neither has changed since. `Slab_Technical_Derivations.zip` is an archive of earlier working notes; the paper does not rely on it.
+The paper is self-contained: all lattice estimates are proved in its appendices. The proofs of Theorem 2.1 and Corollary 2.3 have been verified in Lean 4; Section 8 of the paper states exactly what is covered, and the [Lean README](../../lean/README.md) gives the commands. Of Theorem 2.2, only the two-sided bound on the resistance used in Theorem 2.1 is formalized; its monotonicity, the contact lower bound and the expansions are proved on paper. The paper cites commit `3d7718b46b2ac4d6f0b7133fb6e897740604a941` of this repository for the Lean development, `check_contact.py` and the figure scripts. `Slab_Technical_Derivations.zip` is an archive of earlier working notes; the paper does not rely on it.
 
 Run **python3 build.py** in this directory to compile the paper and update the [build manifest](BUILD_MANIFEST.json). Tectonic, or latexmk with pdfLaTeX and BibTeX, can be used. The build checks cross-references, citations, missing glyphs and overfull boxes.
 
 Run **python3 check_contact.py** (NumPy) to compare two independent finite-dimensional computations of the contact formula. Six synthetic spaces with 39 thicknesses each give a largest absolute difference of $2.94\times10^{-13}$ in the excess resistance. The check uses no data of the actual lattice and is not part of any proof.
+
+The scripts in [`figures/`](figures/) draw Figures 4–6 of the paper (Python 3, NumPy, Matplotlib); [`figures/README.md`](figures/README.md) says what each computes.
