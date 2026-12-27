@@ -28,7 +28,12 @@ heat crossing plane $j$. Then
    =\ip{v}{\A_-^{-1}v}\in(0,\infty),\qquad t=n\log n ,
 \]
 where the inner limit is taken with $n\eps^2\to\ell$ and $M\asymp n$,
-and the plane may move with the sample. The collision operator $\A$ and
+and the plane may move with the sample. In words: over such a time, and
+to leading order for thick slabs, the heat crossing any plane per unit
+area and unit temperature difference is inversely proportional to the
+thickness $n$, with conductivity $K/\eps^2$. The same value is obtained
+from the heat exchanged with the baths and from the equilibrium
+fluctuations of either record. The collision operator $\A$ and
 the reflection coefficient of the faces are determined by the
 Hamiltonian and the bath friction. The statement is unconditional: it
 assumes neither kinetic convergence, nor decorrelation of the
@@ -36,7 +41,10 @@ microscopic current, nor relaxation to a steady state uniformly in the
 size. All lattice estimates are proved in
 Appendices~\ref{app:crossing}--\ref{app:prop}, and the proofs of
 Theorem~\ref{th:main} and Corollary~\ref{cor:measurement} have been
-verified in Lean~4 (Section~\ref{sec:formal}).
+verified in Lean~4 (Section~\ref{sec:formal}). To our knowledge this is
+the first derivation of a finite positive conductivity, in this scaling,
+for a crystal whose bulk dynamics is Hamiltonian; the comparison with
+earlier work is made at the end of this section.
 
 Two obstacles have to be overcome. A kinetic limit at fixed $\eps^2t$
 says nothing by itself at $\eps^2t\sim\ell\log n$; on the other hand,
@@ -162,14 +170,13 @@ To our knowledge Theorem~\ref{th:main} gives the first derivation from
 the microscopic equations of a finite, strictly positive limit of the
 rescaled linear-response conductivity $\eps^2nJ_t$ for an anharmonic
 crystal with Hamiltonian bulk dynamics and reservoirs only at the faces.
-The claim is made within the following limits. The conductivity $nJ_t$
-itself is of order $\eps^{-2}$ and is not bounded as $\eps\to0$. The
-weak-coupling limit $n\eps^2\to\ell$ is taken first, at fixed kinetic
-thickness, and the thick-slab limit $\ell\to\infty$ afterwards. The
-record spans a diverging number of transits, at most
-$\exp((\log n)^\beta)$. No closure of the correlation hierarchy and no
-uniform approach to a stationary state is assumed. We do not obtain a
-local constitutive law or a temperature profile. For gases,
+The scope of this claim is that of the theorem. The conductivity $nJ_t$
+itself is of order $\eps^{-2}$; the limit $n\eps^2\to\ell$ is taken
+first and $\ell\to\infty$ afterwards; the record spans a diverging
+number of transits, at most $\exp((\log n)^\beta)$; and neither a
+closure of the correlation hierarchy nor a uniform approach to a
+stationary state is assumed. A local constitutive law or a temperature
+profile is not obtained. For gases,
 the deterministic precedent is \cite{BGSR2016,BGSR2017}.
 Scattering at a Langevin thermostat is studied in
 \cite{KomorowskiOllaRyzhikSpohn2020}.
