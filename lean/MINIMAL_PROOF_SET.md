@@ -6,6 +6,11 @@
 
 对固定 $\ell>0$ 与 $0<\beta<1/11$，沿任意满足 $n\to\infty$、$c\le M/n\le C$、$n\varepsilon^2\to\ell$ 的序列，取 $t=ns$，$s\to\infty$ 且 $s\le\exp((\log n)^\beta)$，则浴热与全部截面的 $J_t$、$F_t$ 一致收敛到 $G_\ell$（论文式 (main)）；再有 $\ell G_\ell\to K=\langle v,A_-^{-1}v\rangle\in(0,\infty)$。Lean 中须对 `preparedLaw`、`microPath`、`recordQ` 和截面流陈述，归一化按 `PhysicalStatementChecks.lean` 现有写法。$G_\ell$ 以论文 (form)、(wall)、(primal) 的变分式定义。
 
+**陈述范围的两点说明（2026-12-26，对照外部评审）。**
+
+- `zeroWidth` 是 (primal) 零宽二次型在 `GraphState` 上的下确界，主定理只用到这个值。`m7_zero_unique_minimizer` 给出的唯一极小元属于 `graphClosure`，即嵌入像在 $L^2\times L^2\times L^2(w)^2$ 中的闭包，其值等于上述下确界。`graphRange` 是否闭（等价于带端面范数的图空间完备，论文 §5、§6 的纸面论证）没有形式化。这是“唯一极小元”在闭包表述与函数空间表述之间的差别，不影响定理 2.1 与推论 2.3 的观测极限。
+- `PhysicalStatementChecks.lean` 末尾按论文记号完整重述定理 2.1（含 $\ell G_\ell\to K>0$）和推论 2.3，并给出 $K=\langle v,A_-^{-1}v\rangle$ 的展开式。`Audit.lean` 列入论文第 8 节点名的全部定理与定义。
+
 ## 当前优先项
 
 M2 已验证，见下方 [M2 一节](#m2论文-42-已验证)。M3（估计 4.1 的 (stable)）已验证，见 [M3 一节](#m3论文附录-b二次矩阵稳定性已验证)。下一步按依赖表处理 M4，即估计 4.1 的试探与残差估计；它与 M3 一起交付 M2 的 `PoissonApproximation` 接口。M6 的正宽识别另行证明，M5 已提供它调用的 (cross)。

@@ -1,6 +1,6 @@
 # 三维板的 Lean 形式化
 
-**当前按[最小证明集合](MINIMAL_PROOF_SET.md)的 M0–M7 推进。** 目标为论文定理 2.1 与推论 2.3。**M0–M7 全部已验证，定理 2.1 与推论 2.3 已无条件组装**：见 [MainTheorem.lean](SlabHeat3D/MainTheorem.lean) 的 `main_theorem`、`measurement_corollary`（模型 ν=g=1；只用纸面假设 $a\le M/n\le b$、$\varepsilon\ge0$、$n\varepsilon^2\to\ell>0$）。M2（[论文 §4.2](../papers/three_dimensional_fourier/sections/microscopic.tex#L45-L99) 的 (twoslot)、(record)、(budget)）见 [TwoSlotRecord.lean](SlabHeat3D/TwoSlotRecord.lean)，(main) 的观测极限只以估计 4.1 接口为前提。M3（估计 4.1 的稳定性 (stable)，对每个 $\ell>0$）见 [StableFinal.lean](SlabHeat3D/StableFinal.lean) 的 `stable_estimate`。M4（估计 4.1 的 (weak) 与 (p)，对每个 $\ell>0$）见 [M4WeakFinal.lean](SlabHeat3D/M4WeakFinal.lean) 的 `weakEstimate_of_pos` 与 `estimate_p`。
+**当前状态（2026-12-26）。** 按[最小证明集合](MINIMAL_PROOF_SET.md)的 M0–M7，目标为论文定理 2.1 与推论 2.3。**M0–M7 全部已验证，定理 2.1 与推论 2.3 已无条件组装**：见 [MainTheorem.lean](SlabHeat3D/MainTheorem.lean) 的 `main_theorem`、`measurement_corollary`（模型 ν=g=1；只用纸面假设 $a\le M/n\le b$、$\varepsilon\ge0$、$n\varepsilon^2\to\ell>0$）。M2（[论文 §4.2](../papers/three_dimensional_fourier/sections/microscopic.tex#L45-L99) 的 (twoslot)、(record)、(budget)）见 [TwoSlotRecord.lean](SlabHeat3D/TwoSlotRecord.lean)，(main) 的观测极限由它们和命题 4.1 的结论推出，后者已由 M3、M4 验证，不再是前提。M3（估计 4.1 的稳定性 (stable)，对每个 $\ell>0$）见 [StableFinal.lean](SlabHeat3D/StableFinal.lean) 的 `stable_estimate`。M4（估计 4.1 的 (weak) 与 (p)，对每个 $\ell>0$）见 [M4WeakFinal.lean](SlabHeat3D/M4WeakFinal.lean) 的 `weakEstimate_of_pos` 与 `estimate_p`。
 
 [完整六阶段路线图](PROOF_MAP.md)及其[稳态进度](PROOF_MAP.md#本轮按六阶段核对)保留。两条路线共用①②④⑤。③、⑥不计入论文最小集合，⑥.7 累计漂移仍开放。
 
@@ -42,16 +42,18 @@ lake env lean FaceTemperatureChecks.lean
 
 证明范围和原文见[逐项对照](PROOF_MAP.md)。逐板 DC、逐时穿越响应及随后厚板极限是不同的命题。
 
-[有限板热记录](FINITE_SLAB_RECORD.md)列出了从加权重启到原浴热线性响应和二阶矩误差界的 Lean 证明。[任意截面的时窗定理](SlabHeat3D/TrialPlaneWindow.lean)给出对时间和截面一致的有限板估计。跨尺寸的格点试探构造和静态配对极限仍待验证。[单端口温度核对](FaceTemperatureChecks.lean)用原浴增量直接计算极端温差下左右端口动量平方的扩散贡献。
+[有限板热记录](FINITE_SLAB_RECORD.md)列出了从加权重启到原浴热线性响应和二阶矩误差界的 Lean 证明。[任意截面的时窗定理](SlabHeat3D/TrialPlaneWindow.lean)给出对时间和截面一致的有限板估计。跨尺寸的格点试探构造和静态配对极限已由 M3、M4 与 `intercept_tendsto` 验证。[单端口温度核对](FaceTemperatureChecks.lean)用原浴增量直接计算极端温差下左右端口动量平方的扩散贡献。
 
 **固定板上的现有定理**
+
+以下各段按完成先后记录固定板与穿越时间尺度上的中间结果，写于主定理组装之前。其中提到的开放项以本页开头的当前状态为准：仍开放的只有固定板先取无限时间的 DC 问题（⑥.7）。
 
 - [原轨道](SlabHeat3D/GlobalTrajectory.lean) 从真实 Gibbs 初态和两面独立布朗驱动构造全时连续、渐进可测、逐路径唯一的原积分方程解。
 - [条件增量](SlabHeat3D/BathIncrements.lean) 和[网格热和](SlabHeat3D/GridHeat.lean) 给出全部端口对的条件矩，以及任意确定网格上局部化净浴热随机项的鞅性与等距式。
 - [初态归一化](SlabHeat3D/InitialHeat.lean) 给出等温准备时，使用未经截断的初始动量保持一个时步 $h$ 所得随机项的二阶矩 $hM^2$。
 - [网格误差](SlabHeat3D/HeatMesh.lean)、[均方极限](SlabHeat3D/HeatRefinement.lean) 和[固定终点等距式](SlabHeat3D/HeatIsometry.lean) 构造每个 $R,T$ 下的局部化随机热，并算出均值与二阶矩。半径 $R$ 只限制积分权重，轨道始终遵守原动力学。
 
-[物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 已将终点条件期望识别为 Gibbs 空间中的唯一弱伴随积分，范数至多为 $\sqrt{M^2T}$。真实温差响应已在下方有限记录定理接合。固定板 DC 与阶段①的穿越时间极限仍开放。
+[物理浴热](SlabHeat3D/SymmetricHeat.lean) 由原端口冲量的对称和识别。[连续路径反演](SlabHeat3D/PathReversal.lean) 证明在任意正时窗上，倒序并翻转动量后整段平衡记录同分布。[原浴热涨落](SlabHeat3D/HeatFluctuation.lean) 给出 $\mathbb E_0[Q_TS_T]=0$ 和 $\mathbb E_0 Q_T^2+\mathbb E_0 S_T^2=M^2T$，以及 $0\le V_T\le1/2$ 和终点条件源的均方界。[时间相关函数](SlabHeat3D/SourceCorrelation.lean) 给出带三角权的完整涨落公式，其中转移期望由原浴与真实轨道定义。[终点伴随源](SlabHeat3D/EndpointAdjoint.lean) 已将终点条件期望识别为 Gibbs 空间中的唯一弱伴随积分，范数至多为 $\sqrt{M^2T}$。真实温差响应已在下方有限记录定理接合。固定板 DC 仍开放；阶段①的穿越时间极限已由 `r25_233` 完成。
 
 [非零温差的平均浴热](SlabHeat3D/BiasedHeat.lean)满足 $\mathbb E_d Q_T=M^2dT/2-\mathbb E_d S_T$。[轨道温差导数](SlabHeat3D/TemperatureFlow.lean)在固定板、固定时窗上一致成立。[积分热源的导数](SlabHeat3D/TemperatureSource.lean)等于两端面动量乘以动量变分的左右差在时间上的积分。上述随机量的温差导数已接入[真实 Gibbs 准备下的平均热响应](SlabHeat3D/PhysicalHeatResponse.lean)。
 
@@ -69,7 +71,7 @@ lake env lean FaceTemperatureChecks.lean
 
 [真实传播热源](SlabHeat3D/PropagatedSource.lean)满足上述纯浴密度的平方可积配对条件。[四条原轨道的增量估计](SlabHeat3D/FlowIncrements.lean)给出比较后续热源在偏置和零偏置短窗上的漂移校正所需的路径控制。
 
-**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。任意截面的温差响应及涨落误差见下文。固定板直流及穿越时间极限仍开放。
+**原净热的有限记录定理。** [PhysicalHeatResponse.lean](SlabHeat3D/PhysicalHeatResponse.lean) 已将双侧温差导数、带三角权的平衡两时相关和同一原净热的平衡二阶矩接合。对任意固定有限板和 $T>0$，归一化响应等于 $\mathbb E_0 Q_T^2/(2M^2T)$，属于 $[0,1/2]$。任意截面的温差响应及涨落误差见下文。固定板直流仍开放；穿越时间极限已由 `r25_233` 完成。
 
 [截面储能恒等式](SlabHeat3D/PlaneHeatBalance.lean)在原轨道上逐条成立。[所有实际截面的平均](SlabHeat3D/MeanSectionCurrent.lean)恢复 R25 式 (228) 的线性层权重和完整法向体流。[平衡涨落比较](SlabHeat3D/PlaneFluctuation.lean)给出带中心化储能的路径比较。[尺寸一致方差定理](SlabHeat3D/UniformPlaneStorage.lean)已将它化为只依赖 $\nu,g,n,T$ 的上界。
 

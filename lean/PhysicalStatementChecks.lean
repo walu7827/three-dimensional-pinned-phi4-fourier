@@ -13860,15 +13860,17 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0< ν) (hg : 0≤ g) (hε 
 
 /-! Theorem 2.1 (`th:main`) in the notation of the paper: `D=M²`, `t=ns`,
 `J_t(Y)=∂_dE_dY(t)|_{d=0}/(Dt)` and `F_t(Y)=E_0Y(t)²/(2Dt)` for the bath heat `Q` and every
-section `Y_j`, along any sequence with `a≤ M/n≤ b`, `ε≥0`, `nε²→ℓ>0`. No hypothesis from
-Estimate 4.1 remains (`main_theorem`, MainTheorem.lean). -/
+section `Y_j`, along any sequence with `a≤ M/n≤ b`, `ε≥0`, `nε²→ℓ>0`, uniformly over
+`lo_n≤ s≤ exp((log n)^β)` with `lo_n→∞`; and `ℓG_ℓ→K>0` as `ℓ→∞`. No hypothesis from
+Proposition 4.1 remains (`main_theorem`, MainTheorem.lean). -/
 example {ℓ β : ℝ} (hl : 0<ℓ) (hβ0 : 0< β) (hβ : β<1/11)
     {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ} {a b : ℝ} (ha : 0< a)
     (hab : ∀ n : ℕ,0< n → a*(n:ℝ) ≤ m n ∧ (m n:ℝ) ≤ b*n) (hε : ∀ n,0 ≤ ε n)
     (scale : Filter.Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) Filter.atTop (nhds ℓ))
     {lo : ℕ → ℝ} (hlo : Filter.Tendsto lo Filter.atTop Filter.atTop) :
     let 𝒢 := zeroWidth (one_pos : (0:ℝ)<1) ℓ
-    0<𝒢 ∧ ∀ η>0,∀ᶠ n in Filter.atTop,∀ s : ℝ≥0,lo n ≤ (s:ℝ) → (s:ℝ) ≤ Real.exp (Real.log n^β) →
+    let K := oddConductivity (one_pos : (0:ℝ)<1)
+    0<𝒢 ∧ (∀ η>0,∀ᶠ n in Filter.atTop,∀ s : ℝ≥0,lo n ≤ (s:ℝ) → (s:ℝ) ≤ Real.exp (Real.log n^β) →
       let t : ℝ≥0 := n*s
       let μ := preparedLaw n (m n) 1 1 (ε n)
       let D := (m n:ℝ)^2
@@ -13876,7 +13878,36 @@ example {ℓ β : ℝ} (hl : 0<ℓ) (hβ0 : 0< β) (hβ : β<1/11)
         |(∫ z,(recordQ 1 1 (ε n) t (microPath 1 1 (ε n) 0 z))^2 ∂μ)/(2*D*t)-𝒢| ≤ η) ∧
       ∀ j : Fin n,
         |deriv (fun d => ∫ z,planeHeat 1 j t (microPath 1 1 (ε n) d z) ∂μ) 0/(D*t)-𝒢|+
-          |(∫ z,(planeHeat 1 j t (microPath 1 1 (ε n) 0 z))^2 ∂μ)/(2*D*t)-𝒢| ≤ η := by
-  intro 𝒢
-  obtain ⟨h0,h,-⟩ := main_theorem hl hβ0 hβ ha hab hε scale hlo
-  exact ⟨h0,h⟩
+          |(∫ z,(planeHeat 1 j t (microPath 1 1 (ε n) 0 z))^2 ∂μ)/(2*D*t)-𝒢| ≤ η) ∧
+    Filter.Tendsto (fun ℓ' => ℓ'*zeroWidth (one_pos : (0:ℝ)<1) ℓ') Filter.atTop (nhds K) ∧ 0<K := by
+  intro 𝒢 K
+  exact main_theorem hl hβ0 hβ ha hab hε scale hlo
+
+/-! Corollary 2.3 (`cor:measurement`) in the notation of the paper: at `t_n=n log n`, with `D=M²`,
+the response conductivity `ε²n·∂_dE_dY(t_n)|_{d=0}/(Dt_n)` and the fluctuation conductivity
+`ε²n·E_0Y(t_n)²/(2Dt_n)` of the bath heat and of every section converge to `ℓG_ℓ(0)`, uniformly
+over the section, and `ℓG_ℓ(0)→K>0` as `ℓ→∞` (`measurement_corollary`, MainTheorem.lean). -/
+example {ℓ : ℝ} (hl : 0<ℓ)
+    {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ} {a b : ℝ} (ha : 0< a)
+    (hab : ∀ n : ℕ,0< n → a*(n:ℝ) ≤ m n ∧ (m n:ℝ) ≤ b*n) (hε : ∀ n,0 ≤ ε n)
+    (scale : Filter.Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) Filter.atTop (nhds ℓ)) :
+    let L := ℓ*zeroWidth (one_pos : (0:ℝ)<1) ℓ
+    let K := oddConductivity (one_pos : (0:ℝ)<1)
+    (∀ η>0,∀ᶠ n : ℕ in Filter.atTop,
+      let t : ℝ≥0 := n*(Real.log n).toNNReal
+      let μ := preparedLaw n (m n) 1 1 (ε n)
+      let D := (m n:ℝ)^2
+      (|(n:ℝ)*ε n^2*(deriv (fun d => ∫ z,recordQ 1 1 (ε n) t (microPath 1 1 (ε n) d z) ∂μ) 0/(D*t))-L| ≤ η ∧
+        |(n:ℝ)*ε n^2*((∫ z,(recordQ 1 1 (ε n) t (microPath 1 1 (ε n) 0 z))^2 ∂μ)/(2*D*t))-L| ≤ η) ∧
+      ∀ j : Fin n,
+        |(n:ℝ)*ε n^2*(deriv (fun d => ∫ z,planeHeat 1 j t (microPath 1 1 (ε n) d z) ∂μ) 0/(D*t))-L| ≤ η ∧
+          |(n:ℝ)*ε n^2*((∫ z,(planeHeat 1 j t (microPath 1 1 (ε n) 0 z))^2 ∂μ)/(2*D*t))-L| ≤ η) ∧
+    Filter.Tendsto (fun ℓ' => ℓ'*zeroWidth (one_pos : (0:ℝ)<1) ℓ') Filter.atTop (nhds K) ∧ 0<K := by
+  intro L K
+  exact measurement_corollary hl ha hab hε scale
+
+/-- `K=⟨v,A_-^{-1}v⟩` (R27 (254)): the normal velocity paired with the inverse of the odd part of
+the collision operator applied to it. -/
+example : oddConductivity (one_pos : (0:ℝ)<1)=
+    inner ℝ (liftR (velW one_pos)) (oddResolvent one_pos 0 (liftR (velW one_pos))) :=
+  odd_conductivity_lift one_pos
