@@ -1,0 +1,11 @@
+{
+  "title": "Fourier's law on growing time intervals in a three-dimensional anharmonic crystal: paper and Lean 4 proof",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Lu, Wenyi", "affiliation": "Brown University"}
+  ],
+  "description": "<p>Paper and Lean 4 formalization. The paper derives Fourier's law, in linear response and in a weak-coupling limit, for a three-dimensional pinned lattice with a quartic on-site potential, Hamiltonian bulk dynamics and Langevin reservoirs only at the two end faces. Along every sequence with n&epsilon;<sup>2</sup> &rarr; &ell;, the conductance per unit area converges to the same limit G<sub>&ell;</sub> at every cross-section and at the baths, uniformly over observation times ns with s &le; exp((log n)<sup>&beta;</sup>), and &ell;G<sub>&ell;</sub> tends to a finite positive constant K determined by the four-phonon collision operator.</p><p>The proofs of Theorem 2.1 and Corollary 2.3 are verified in Lean 4 (directory <code>lean/</code>, endpoints <code>main_theorem</code> and <code>measurement_corollary</code> in <code>lean/SlabHeat3D/MainTheorem.lean</code>), using only the axioms propext, Classical.choice and Quot.sound. The PDF is <code>papers/three_dimensional_fourier/Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf</code>.</p>",
+  "license": "Apache-2.0",
+  "notes": "The Lean code and scripts are licensed under Apache-2.0. The paper (text, figures and LaTeX source in papers/three_dimensional_fourier) is licensed under CC BY 4.0. The research/ working notes of the GitHub repository are not included in this archive.",
+  "keywords": ["Fourier's law", "heat conduction", "anharmonic crystal", "kinetic limit", "phonon Boltzmann equation", "Lean 4", "formal verification", "mathlib"]
+}

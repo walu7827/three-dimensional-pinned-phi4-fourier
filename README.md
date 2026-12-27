@@ -85,10 +85,15 @@ lean/                               the Lean 4 proof
   PhysicalStatementChecks.lean      restatement of the results in the paper's notation
   Audit.lean, AuditUnion.lean       axiom audit of every declaration named in the paper
 docs/figures/                       figures in this README and the script that draws them
-research/                           archived working notes (in Chinese), not needed to read the paper or check the proof
+research/                           archived working notes (in Chinese), not needed to read the paper or check the proof;
+                                    left out of release archives
 ```
 
 The figures are regenerated with `python3 docs/figures/make_figures.py` (standard library only).
+
+## License and citation
+
+The Lean code and the scripts are licensed under the [Apache License 2.0](LICENSE). The paper (text, figures and LaTeX source) is licensed under [CC BY 4.0](papers/three_dimensional_fourier/LICENSE.md). Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## Author
 
