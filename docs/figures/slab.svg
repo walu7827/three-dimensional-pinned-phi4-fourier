@@ -1,0 +1,130 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 455' width='1000' height='455' font-family='Helvetica, Arial, sans-serif'>
+<rect width='1000' height='455' fill='white'/>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#57606a'/></marker></defs>
+<line x1='175.0' y1='345.0' x2='279.0' y2='266.0' stroke='#57606a' stroke-width='1' stroke-dasharray='4 4'/>
+<line x1='279.0' y1='266.0' x2='799.0' y2='266.0' stroke='#57606a' stroke-width='1' stroke-dasharray='4 4'/>
+<line x1='279.0' y1='266.0' x2='279.0' y2='58.0' stroke='#57606a' stroke-width='1' stroke-dasharray='4 4'/>
+<polygon points='175.0,345.0 175.0,137.0 279.0,58.0 279.0,266.0' fill='#d1495b' fill-opacity='0.3' stroke='#d1495b' stroke-width='1.2'/>
+<polygon points='695.0,345.0 695.0,137.0 799.0,58.0 799.0,266.0' fill='#2e86ab' fill-opacity='0.3' stroke='#2e86ab' stroke-width='1.2'/>
+<line x1='175.0' y1='345.0' x2='175.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='227.0' y1='345.0' x2='227.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='279.0' y1='345.0' x2='279.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='331.0' y1='345.0' x2='331.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='383.0' y1='345.0' x2='383.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='435.0' y1='345.0' x2='435.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='487.0' y1='345.0' x2='487.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='539.0' y1='345.0' x2='539.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='591.0' y1='345.0' x2='591.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='643.0' y1='345.0' x2='643.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='345.0' x2='695.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='175.0' y1='345.0' x2='695.0' y2='345.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='175.0' y1='293.0' x2='695.0' y2='293.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='175.0' y1='241.0' x2='695.0' y2='241.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='175.0' y1='189.0' x2='695.0' y2='189.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='175.0' y1='137.0' x2='695.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='175.0' y1='137.0' x2='279.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='227.0' y1='137.0' x2='331.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='279.0' y1='137.0' x2='383.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='331.0' y1='137.0' x2='435.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='383.0' y1='137.0' x2='487.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='435.0' y1='137.0' x2='539.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='487.0' y1='137.0' x2='591.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='539.0' y1='137.0' x2='643.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='591.0' y1='137.0' x2='695.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='643.0' y1='137.0' x2='747.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='137.0' x2='799.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='175.0' y1='137.0' x2='695.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='201.0' y1='117.2' x2='721.0' y2='117.2' stroke='#d0d7de' stroke-width='1'/>
+<line x1='227.0' y1='97.5' x2='747.0' y2='97.5' stroke='#d0d7de' stroke-width='1'/>
+<line x1='253.0' y1='77.7' x2='773.0' y2='77.7' stroke='#d0d7de' stroke-width='1'/>
+<line x1='279.0' y1='58.0' x2='799.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='345.0' x2='799.0' y2='266.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='293.0' x2='799.0' y2='214.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='241.0' x2='799.0' y2='162.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='189.0' x2='799.0' y2='110.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='137.0' x2='799.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='695.0' y1='345.0' x2='695.0' y2='137.0' stroke='#d0d7de' stroke-width='1'/>
+<line x1='721.0' y1='325.2' x2='721.0' y2='117.2' stroke='#d0d7de' stroke-width='1'/>
+<line x1='747.0' y1='305.5' x2='747.0' y2='97.5' stroke='#d0d7de' stroke-width='1'/>
+<line x1='773.0' y1='285.7' x2='773.0' y2='77.7' stroke='#d0d7de' stroke-width='1'/>
+<line x1='799.0' y1='266.0' x2='799.0' y2='58.0' stroke='#d0d7de' stroke-width='1'/>
+<circle cx='175.0' cy='345.0' r='3.2' fill='#d1495b'/>
+<circle cx='175.0' cy='293.0' r='3.2' fill='#d1495b'/>
+<circle cx='175.0' cy='241.0' r='3.2' fill='#d1495b'/>
+<circle cx='175.0' cy='189.0' r='3.2' fill='#d1495b'/>
+<circle cx='175.0' cy='137.0' r='3.2' fill='#d1495b'/>
+<circle cx='227.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='227.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='227.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='227.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='227.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='279.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='279.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='279.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='279.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='279.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='331.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='331.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='331.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='331.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='331.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='383.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='383.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='383.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='383.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='383.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='435.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='435.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='435.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='435.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='435.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='487.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='487.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='487.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='487.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='487.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='539.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='539.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='539.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='539.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='539.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='591.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='591.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='591.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='591.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='591.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='643.0' cy='345.0' r='3.2' fill='#1f2328'/>
+<circle cx='643.0' cy='293.0' r='3.2' fill='#1f2328'/>
+<circle cx='643.0' cy='241.0' r='3.2' fill='#1f2328'/>
+<circle cx='643.0' cy='189.0' r='3.2' fill='#1f2328'/>
+<circle cx='643.0' cy='137.0' r='3.2' fill='#1f2328'/>
+<circle cx='695.0' cy='345.0' r='3.2' fill='#2e86ab'/>
+<circle cx='695.0' cy='293.0' r='3.2' fill='#2e86ab'/>
+<circle cx='695.0' cy='241.0' r='3.2' fill='#2e86ab'/>
+<circle cx='695.0' cy='189.0' r='3.2' fill='#2e86ab'/>
+<circle cx='695.0' cy='137.0' r='3.2' fill='#2e86ab'/>
+<polygon points='513.0,345.0 513.0,137.0 617.0,58.0 617.0,266.0' fill='#3a7d44' fill-opacity='0.22' stroke='#3a7d44' stroke-width='1.2' stroke-dasharray='5 3'/>
+<line x1='175.0' y1='345.0' x2='695.0' y2='345.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='175.0' y1='137.0' x2='695.0' y2='137.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='175.0' y1='345.0' x2='175.0' y2='137.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='695.0' y1='345.0' x2='695.0' y2='137.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='175.0' y1='137.0' x2='279.0' y2='58.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='695.0' y1='137.0' x2='799.0' y2='58.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='695.0' y1='345.0' x2='799.0' y2='266.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='279.0' y1='58.0' x2='799.0' y2='58.0' stroke='#1f2328' stroke-width='1.4'/>
+<line x1='799.0' y1='266.0' x2='799.0' y2='58.0' stroke='#1f2328' stroke-width='1.4'/>
+<text x='157.0' y='231.0' font-size='14' text-anchor='end' fill='#d1495b' font-weight='bold' >bath</text>
+<text x='157.0' y='250.0' font-size='13' text-anchor='end' fill='#d1495b' font-weight='normal' >temperature 1 + d/2</text>
+<text x='157.0' y='268.0' font-size='12' text-anchor='end' fill='#57606a' font-weight='normal' >(Langevin, left face)</text>
+<text x='815.0' y='152.0' font-size='14' text-anchor='start' fill='#2e86ab' font-weight='bold' >bath</text>
+<text x='815.0' y='171.0' font-size='13' text-anchor='start' fill='#2e86ab' font-weight='normal' >temperature 1 − d/2</text>
+<text x='815.0' y='189.0' font-size='12' text-anchor='start' fill='#57606a' font-weight='normal' >(Langevin, right face)</text>
+<line x1='175.0' y1='373.6' x2='695.0' y2='373.6' stroke='#57606a' stroke-width='1.2' marker-start='url(#ah)' marker-end='url(#ah)'/>
+<text x='435.0' y='393.6' font-size='13' text-anchor='middle' fill='#57606a' font-weight='normal' >n bonds in the normal direction</text>
+<line x1='713.1999999999999' y1='345.0' x2='817.1999999999999' y2='265.96' stroke='#57606a' stroke-width='1.2' marker-start='url(#ah)' marker-end='url(#ah)'/>
+<text x='825.2' y='296.0' font-size='12' text-anchor='start' fill='#57606a' font-weight='normal' >M × M sites per layer,</text>
+<text x='825.2' y='312.0' font-size='12' text-anchor='start' fill='#57606a' font-weight='normal' >periodic, M of order n</text>
+<text x='617.0' y='38.0' font-size='13' text-anchor='middle' fill='#3a7d44' font-weight='bold' >section Y<tspan baseline-shift='sub' font-size='75%'>j</tspan>: heat that crossed this plane</text>
+<line x1='617.0' y1='44.0' x2='617.0' y2='55.0' stroke='#3a7d44' stroke-width='1.2'/>
+<text x='480.0' y='438.0' font-size='14' text-anchor='middle' fill='#1f2328' font-weight='normal' >Bulk: Hamilton's equations, on-site potential q²/2 + εq⁴/4, unit springs; no noise inside</text>
+</svg>

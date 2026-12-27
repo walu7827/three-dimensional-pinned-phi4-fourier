@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 340' width='900' height='340' font-family='Helvetica, Arial, sans-serif'>
+<rect width='900' height='340' fill='white'/>
+<text x='450.0' y='30.0' font-size='15' text-anchor='middle' fill='#1f2328' font-weight='bold' >Size of the Lean proof behind each step</text>
+<text x='450.0' y='50.0' font-size='12' text-anchor='middle' fill='#57606a' font-weight='normal' >files imported, directly or indirectly, by the step's final theorem (lines include comments)</text>
+<text x='318.0' y='88.0' font-size='13' text-anchor='end' fill='#1f2328' font-weight='bold' >Model, bath heat, section storage</text>
+<text x='318.0' y='104.0' font-size='12' text-anchor='end' fill='#57606a' font-weight='normal' >Lemma 3.1, Prop. 3.2</text>
+<rect x='330' y='76' width='14.2' height='26' fill='#2e86ab' fill-opacity='0.85'/>
+<text x='352.2' y='94.0' font-size='12' text-anchor='start' fill='#1f2328' font-weight='normal' >13k lines, 101 files</text>
+<text x='318.0' y='134.0' font-size='13' text-anchor='end' fill='#1f2328' font-weight='bold' >Crossing response</text>
+<text x='318.0' y='150.0' font-size='12' text-anchor='end' fill='#57606a' font-weight='normal' >Appendix A, r25_233</text>
+<rect x='330' y='122' width='243.5' height='26' fill='#2e86ab' fill-opacity='0.85'/>
+<text x='581.5' y='140.0' font-size='12' text-anchor='start' fill='#1f2328' font-weight='normal' >223k lines, 3,122 files</text>
+<text x='318.0' y='180.0' font-size='13' text-anchor='end' fill='#1f2328' font-weight='bold' >Kinetic limit and slab coefficient</text>
+<text x='318.0' y='196.0' font-size='12' text-anchor='end' fill='#57606a' font-weight='normal' >Prop. 4.2, Sections 5–6</text>
+<rect x='330' y='168' width='260.0' height='26' fill='#2e86ab' fill-opacity='0.85'/>
+<text x='598.0' y='186.0' font-size='12' text-anchor='start' fill='#1f2328' font-weight='normal' >238k lines, 3,207 files</text>
+<text x='318.0' y='226.0' font-size='13' text-anchor='end' fill='#1f2328' font-weight='bold' >Growing-degree estimate</text>
+<text x='318.0' y='242.0' font-size='12' text-anchor='end' fill='#57606a' font-weight='normal' >Prop. 4.1, Appendices B–J</text>
+<rect x='330' y='214' width='399.3' height='26' fill='#2e86ab' fill-opacity='0.85'/>
+<text x='737.3' y='232.0' font-size='12' text-anchor='start' fill='#1f2328' font-weight='normal' >365k lines, 3,795 files</text>
+<text x='318.0' y='272.0' font-size='13' text-anchor='end' fill='#1f2328' font-weight='bold' >Theorem 2.1 and Corollary 2.3</text>
+<text x='318.0' y='288.0' font-size='12' text-anchor='end' fill='#57606a' font-weight='normal' >MainTheorem.lean</text>
+<rect x='330' y='260' width='420.0' height='26' fill='#3a7d44' fill-opacity='0.85'/>
+<text x='758.0' y='278.0' font-size='12' text-anchor='start' fill='#1f2328' font-weight='normal' >384k lines, 3,996 files</text>
+<text x='450.0' y='322.0' font-size='12' text-anchor='middle' fill='#57606a' font-weight='normal' >The steps share most of their foundations, so the bars overlap rather than add up.</text>
+</svg>

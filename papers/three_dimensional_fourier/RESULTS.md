@@ -1,6 +1,6 @@
 # Reusable results and citation guide
 
-For the status of the microscopic Fourier law, see the [six-stage project overview](../../README.md). This index lists reusable results within those stages.
+For an overview of the result and the repository, see the [top-level README](../../README.md). This index lists reusable results of the paper.
 
 These locators refer to LaTeX labels so they survive renumbering.
 All limits involving the physical crystal retain the order in Theorem 2.1.

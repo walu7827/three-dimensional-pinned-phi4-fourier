@@ -12,7 +12,7 @@ Since `G` is odd (`GraphState.grad_odd`), `A_-^{-1}G=C_0^{-1}G`
 bracket is at most `α‖G‖²/m²`. Near minimizers have `‖G‖²` bounded
 uniformly in `α`, because `𝒟_α≥ℓ⟨G,C_α^{-1}G⟩≥ℓ‖G‖²/(‖𝔄‖+α+1)`. Hence
 `G_ℓ(0)≤G_ℓ(α)+Cα` and `limsup G_ℓ(α)≤G_ℓ(0)`: `G_ℓ` is continuous at `0`
-(R27 §3: "变分方程相减").
+(R27 §3: subtract the two variational equations).
 -/
 
 namespace SlabHeat3D

@@ -6,7 +6,7 @@ import SlabHeat3D.NullSpan
 Proposition pr:gap (M3, `collision_gap`) gives `δ‖f‖²≤Re⟨Af,f⟩` on the
 complement of `𝒩=span{1,Ω⁻¹}` in `L²(dk)`. Both invariants are even under
 the normal reflection `ϑ`, so a normal-odd function is orthogonal to `𝒩`
-(R27 §2: "核全偶"). Applied in every position cell, this gives
+(R27 §2: the kernel is even). Applied in every position cell, this gives
 `δ‖f‖²≤⟨f,𝔄f⟩` for every normal-odd `f∈L²(dX dk;ℝ)`.
 -/
 

@@ -3,8 +3,8 @@ import SlabHeat3D.M4DirLevels
 /-!
 # M4, pr:dir-energy: changing the weight on the tensor
 
-The energy uses the corrected weight `S+\frac1n\mathrm{sym}K` of le:dir-transport (MPS: "须把修正 `H/n`
-并入权，差 `O(1/n)`，对 pr:dir-energy 无害"), while the two lines of le:dir-return are read with the
+The energy uses the corrected weight `S+\frac1n\mathrm{sym}K` of le:dir-transport (the proof notes: the correction `H/n` is absorbed into the
+weight, which changes it by `O(1/n)` and does not affect pr:dir-energy), while the two lines of le:dir-return are read with the
 weight of eq:dir-S. With all one-leg factors bounded by `c≥1`,
 `‖⊗_hT_h-⊗_hT'_h‖≤(\sum_h‖T_h-T'_h‖)c^{j-1}` (`prodOp_sub_norm`), so
 `|W_h^{S_1}(X)-W_h^{S_2}(X)|≤j\,c^{j-1}‖S_1-S_2‖‖X‖‖Z‖^2` (`wLeg_sub_norm`).
