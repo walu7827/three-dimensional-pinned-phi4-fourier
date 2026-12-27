@@ -486,17 +486,63 @@ and $\mathsf P_j$ the two-leg action of Lemma~\ref{le:graded}.
 \end{lemma}
 
 \begin{proof}
-Each two-leg reading at any offset, after an additional harmonic time
-$h$, costs $\sqrt n$ times a coarse factor times
-$(1+h)^{-1/20}+n^{-1/20}$. With a new leg this is the integrable
-maximal entry of Lemma~\ref{le:gr-read} with an unread new leg kept as
-label; with two old legs it is the time-square average of
-Lemma~\ref{le:threeleg} over the previous level, which costs
-$[n^{-1}\int_0^{B_*n}(1+t+h)^{-1/10}dt]^{1/2}\le C\sqrt{1+B_*}\,n^{-1/20}$.
+Put $B_n(h)=(1+h)^{-1/20}+n^{-1/20}$, which decreases in $h$. We first
+show that every two-leg reading of $Z_{i,l}$, at any offsets and after
+an additional harmonic time $h$, is at most
+\begin{equation}\label{eq:gr-twoA}
+ A_{i,l}\,B_n(h),\qquad\text{with }\sqrt n\,A_{i,l}\text{ a coarse
+ factor, uniformly in }i\le m,\ l\le P_* .
+\end{equation}
+The factor $n^{-1/2}$ survives all levels for the following reason. In
+microscopic time $t=nr$ the Duhamel integral of one level of the
+recursion is $n^{-1}\int_0^{nr}e^{-s_it/n}e^{t\mathsf C_{j_i}}(\cdots)\,dt$,
+so a rise source $n\eps\mathsf R$ enters with the factor $\eps$ and an
+insertion source $b_0\mathcal P$ with $b_0/n$. The propagation
+$e^{t\mathsf C}$ under a reading adds $t$ to the reading times and does
+not increase the reading. There are three cases.
 
-At each outermost reading cut at $U_*=n^{1/10000}$. Beyond $U_*$ the
-cost above, multiplied by $\sqrt n$, is negligible when a new leg is
-read, and the time average covers two old legs. Below $U_*$, a term
+\emph{First level.} $Z_{0,0}$ is a rise of the two-leg input, so every
+pair of its legs contains a new leg. Such a reading is the integrable
+maximal entry of Lemma~\ref{le:gr-read}, with an unread new leg kept as
+label, and $A_{0,0}\le C\eps\|F\|$.
+
+\emph{Insertion.} $\mathcal P_j$ is a sum over the $j$ legs of one-leg
+factors whose coefficients have absolute sum $S_a\le\exp(Ck^2u_*)$ (Lemma~\ref{le:gr-cost} with $\log T_*=ku_*$);
+they commute with the propagation and only shift and translate a
+reading. The time integral has length at most $nB_*$ and carries
+$b_0/n$, so an insertion multiplies the constant by at most
+$G_q=b_0B_*j_mS_a$, with no power of $n$.
+
+\emph{Rise.} If the pair contains a new leg, the reading is again the
+integrable maximal entry and costs $C\eps j_i\sup_r\|Z_{i-1,l}(r)\|$,
+which is $\eps$ times a coarse factor by Lemma~\ref{le:gr-coarse}. If
+both legs are old, the time-square estimate of
+Lemma~\ref{le:threeleg}(ii) for the three new legs bounds the reading by
+$C\eps j_i$ times the square root of the integral over $t\in[0,nB_*]$ of
+the squared readings of the previous level at the times $t+h$. By
+\eqref{eq:gr-twoA} at the previous level and the monotonicity of $B_n$
+this is at most $C\eps j_i\sqrt{nB_*}\,A_{i-1,l}B_n(h)$.
+
+Since $\eps\sqrt{nB_*}=\sqrt{b_0B_*}$, the three cases give, with
+$A_{i,-1}=A_{-1,l}=0$,
+\[
+ A_{i,l}\le\eps G+G_rA_{i-1,l}+G_qA_{i,l-1},\qquad
+ G_r=Cj_m\sqrt{b_0B_*},
+\]
+with $G$ a coarse factor, and hence
+$A_{i,l}\le\eps G(3G_r)^i(3G_q)^l$ after increasing $G_r,G_q$ to be at
+least one. Here $(3G_r)^m\le e^{Ck\log k}$ and
+$(3G_q)^{P_*}\le e^{CP_*k^2u_*}\le e^{Ck^{10}u_*^3}$ are coarse factors, and
+$\eps=\sqrt{b_0/n}$. This proves \eqref{eq:gr-twoA}. The old legs never
+cost a factor $n\eps$: a rise is paid by $\eps\sqrt{nB_*}$, not by
+$\eps nB_*$.
+
+In the identities of the lemma a two-leg reading is multiplied by
+$n\eps=\sqrt{b_0n}$. At each outermost reading cut the harmonic time at
+$U_*=n^{1/10000}$. Beyond $U_*$, by \eqref{eq:gr-twoA} the product is at
+most $\sqrt{b_0}$ times a coarse factor times
+$B_n(U_*)\le2n^{-1/200000}$, which is negligible; this covers a new
+leg and two old legs alike. Below $U_*$, a term
 with $l'\ge1$ insertions in the current interval gains $U_*/n$; removing
 the scalar damping costs $s_mU_*/n$ and removing the time shift of the
 previous level costs $U_*/n$ times the coarse bound on the derivative.

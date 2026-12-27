@@ -29,10 +29,10 @@
 \maketitle
 \begin{abstract}
 We study the linear response of a three-dimensional pinned lattice with
-a weak quartic on-site force. The bulk dynamics is Hamiltonian, with no
-noise inside the crystal; the only randomness is the Gibbs initial state
-and the Langevin reservoirs on the two end faces, so all scattering
-comes from the quartic interaction. Let $n$ be the number of bonds
+a weak quartic on-site potential. The bulk dynamics is Hamiltonian, with
+no noise inside the crystal; the only randomness is the Gibbs initial
+state and the Langevin reservoirs on the two end faces, so all bulk
+phonon scattering comes from the quartic interaction. Let $n$ be the number of bonds
 between the faces and $\eps$ the anharmonicity, and observe the heat
 current for a time $ns$. Along every sequence with bounded aspect ratio
 and $n\eps^2\to\ell\in(0,\infty)$, the conductance per unit area
@@ -43,14 +43,14 @@ limit. In particular, at time $n\log n$ the conductivity multiplied by
 $\eps^2$ converges, in the subsequent limit $\ell\to\infty$, to a finite
 positive constant $K$.
 
-The result is unconditional in this regime. Previous proofs of
-Fourier's law for lattice models perturb the bulk by a conservative
-noise or by an external chaotic forcing; here the noise is confined to
-the boundary. To our knowledge this is the first proof of Fourier's law
-with a finite conductivity, in this iterated weak-coupling limit, for an
-anharmonic crystal with deterministic bulk dynamics. (For gases, the
-deterministic precedent is the hard-sphere work of Bodineau, Gallagher
-and Saint-Raymond.) We derive the transport response, including the
+The result is unconditional in this regime: no closure of the
+correlation hierarchy and no uniform approach to a stationary state is
+assumed. To our knowledge it is the first derivation of a finite,
+strictly positive limit of the rescaled conductivity, in this iterated
+weak-coupling limit, for an anharmonic crystal with deterministic bulk
+dynamics. The proofs of the limit theorem and of the measurement at time
+$n\log n$ have been verified in Lean~4; the contact expansion below is
+proved on paper. We derive the transport response, including the
 four-phonon gain terms and the reflection at the faces, from the
 interacting dynamics. The proof constructs a polynomial approximation to
 the boundary source in the Gibbs norm; by momentum reversal, the error

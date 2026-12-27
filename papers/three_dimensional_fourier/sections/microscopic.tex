@@ -46,6 +46,34 @@ Appendix~\ref{app:construction} gives the construction; the estimates on
 which it rests are proved in Appendices~\ref{app:packets}--\ref{app:prop}. The proof of the
 observation law uses no bound on the inverse of the full $\K$.
 
+\paragraph{Guide to the proof.}
+The proof of Theorem~\ref{th:main} has four steps, and each estimate
+enters in one of them.
+\begin{enumerate}
+\item \emph{Low degrees.} On quadratic polynomials the equation
+$B-\K p=z$ is replaced by a finite matrix $K_e$, which contains the
+first return from degree four. The stability bound \eqref{eq:stable}
+inverts it with constants uniform in the size. The gap of the collision
+operator (Proposition~\ref{pr:gap}) enters here.
+\item \emph{High degrees.} What the quadratic solution leaves over lies
+in higher degrees. The growing-degree estimate \eqref{eq:weak} pays for
+it up to degree $d_*=O(k)$, with the loss $\delta_n=e^{-bk}$. A finite
+minimization then gives \eqref{eq:p}.
+\item \emph{The scalar.} The number $g_n$ in \eqref{eq:gn} is not
+computed from the construction. It is identified by a second
+experiment: the crossing response \eqref{eq:cross} at positive width
+and the comparison \eqref{eq:bridge} give $g_n\to\G$.
+\item \emph{The record.} The identity \eqref{eq:twoslot} turns
+\eqref{eq:p} into the window estimate \eqref{eq:budget}, which with
+\eqref{eq:gn} gives \eqref{eq:main}.
+\end{enumerate}
+The difficulty is that steps 2 and 3 must hold for the same
+original model. Two limitations follow from this structure. The residual
+$\delta_n$ decays only like $\exp(-b(\log n)^{1/11}/\log\log n)$, which
+is slower than any power of $n$. The identification in step 3 is
+qualitative: no rate is asserted for $|g_n-\G|$. The theorem therefore
+gives no error bound at a given finite size.
+
 \subsection{From the approximate solution to the response}
 For $s>0$ set $U_r=e^{-r\K}$ and
 $\mathcal T_s=\int_0^s(1-r/s)U_r\,dr$. By \eqref{eq:V},

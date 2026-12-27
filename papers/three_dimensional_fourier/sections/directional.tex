@@ -168,30 +168,71 @@ B_1^{h_b}$, the high face derivatives are absorbed, and $-H_b$ cancels
 the total derivative exactly.
 
 \begin{lemma}\label{le:dir-transport}
-With $S_{\ne i}=\prod_{h\ne i}S_h$ and
+Fix a level $i$ and write $Z=Z_i$, $j=j_i$; the legs are indexed by
+$h=1,\dots,j$. With $S_{\ne h}=\prod_{h'\ne h}S_{h'}$ and
 $\langle H\rangle_Z=\Re\ip{Z}{HZ}$,
 \[
- \sum_i\big\langle S_{\ne i}\{nD_BS-\partial_tS\}_i\big\rangle_{Z_i}
- \le\sum_i\big\langle S_{\ne i}[v_s\partial_xa_s-\partial_ta_s]_i
- \big\rangle_{Z_i}-n\sum_i\langle S_{\ne i}\Gamma_i\rangle_{Z_i}
- +\eta_* .
+ \sum_h\big\langle S_{\ne h}\{nD_BS-\partial_tS\}_h\big\rangle_{Z}
+ \le\sum_h\big\langle S_{\ne h}[v_s\partial_xa_s-\partial_ta_s]_h
+ \big\rangle_{Z}-(1-\rho_n)\,n\sum_h\langle S_{\ne h}\Gamma_h\rangle_{Z}
+ +\eta_* ,
 \]
+where $0\le\rho_n\le C^{j_m}\eps=o(1)$ does not depend on the level.
 \end{lemma}
 
 \begin{proof}
 Differentiate the realization with $B_1$; all matrices have finite
-range. Terms confined to a fixed face band, coming from the cut bonds,
-the free ends and the friction, are bounded above by
-$nC\|E_{d_0}(m_1,p)\|^2$ and paid by Lemma~\ref{le:dir-boundary} and
-\eqref{eq:dir-S}, leaving the term $-n\Gamma$ on each leg; replacing
-$S_{\ne i}$ by $\prod S_h^{1/2}$ on both sides costs only the factor
-$2^{j}$ in the band, and the remaining at least half of the face
-friction pays it. The tail $v_l$ of the self-consistent potential costs
-$C^jn\eps\|(D_\kappa)_iZ\|^2$ per leg, which is at most
-$C^j\eps n\mathfrak d_j(Z)+\eta_*$ by Lemma~\ref{le:dir-face}; since
-$\sum_i\langle S_{\ne i}\Gamma_i\rangle_Z\ge2^{1-j}\mathfrak d_j(Z)$
-and $C^j2^j\eps=o(1)$, this is also absorbed. The fixed-band part of
-Lemma~\ref{le:dir-face} is never used for this tail.
+range. We first work on one leg, with $y$ the one-leg variable. In
+$n\tau D_BA_b$ the terms confined to a fixed face band, coming from the
+cut bonds, the free ends and the friction, are bounded above as
+quadratic forms by $\tau nC\|E_{d_0}(m_1,p)\|^2$, hence by
+Lemma~\ref{le:dir-boundary} by
+\[
+ \tau n\big(C_b\|P_0(y)\|^2+\delta_b\|P_{h_b}(y)\|^2
+ +\ip{y}{D_BH_by}\big).
+\]
+The other terms of \eqref{eq:dir-S} pay these three on the same leg.
+Since $\|P_0(y)\|^2=\ip{y}{\Gamma y}$ and $\tau C_b\le\frac12$, the
+first is at most a quarter of the friction $-nD_BI=2n\Gamma$; the
+second is paid by
+$n\tau\delta_bD_B((B_1^{h_b})^*B_1^{h_b})
+=-2n\tau\delta_b(B_1^{h_b})^*\Gamma B_1^{h_b}$; and the third is
+cancelled by $-n\tau D_BH_b$.
+This leaves a one-leg inequality between quadratic forms,
+\begin{equation}\label{eq:dir-oneleg}
+ nD_BS-\partial_tS\le X-n\Gamma ,
+\end{equation}
+in which $X$ collects the interior terms and the potential tail treated
+below.
+
+The inequality \eqref{eq:dir-oneleg} is now lifted to the tensor $Z$
+with the weight on the other legs, and this step loses nothing. Indeed
+$S_{\ne h}$ is a product of commuting positive operators acting on the
+legs other than $h$, so $T=S_{\ne h}^{1/2}$ exists and commutes with
+every operator on leg $h$. If $X\le Y$ as one-leg forms, then, with the
+other legs as Hilbert labels,
+\[
+ \langle S_{\ne h}X_h\rangle_Z=\langle X_h\rangle_{TZ}
+ \le\langle Y_h\rangle_{TZ}=\langle S_{\ne h}Y_h\rangle_Z .
+\]
+Applied to \eqref{eq:dir-oneleg} and summed over $h$, this gives the
+friction term $-n\sum_h\langle S_{\ne h}\Gamma_h\rangle_Z$ with
+coefficient one. No power of $2$ or of $\frac32$ multiplies the face
+band, although $j$ grows with $n$; a fixed margin of friction could not
+pay such a power. Factors exponential in $j$ occur below only on terms
+that carry a factor $\eps$ or are additive and negligible.
+
+The tail $v_l$ of the self-consistent potential is not confined to a
+fixed band. There we bound $S_{\ne h}\le(\frac32)^{j-1}$, and the tail
+costs $C^jn\eps\|(D_\kappa)_hZ\|^2$ per leg, which is at most
+$C^j\eps n\mathfrak d_j(Z)+\eta_*$ by the third line of
+Lemma~\ref{le:dir-face}. Since $S\ge\frac12$ and $\Gamma_h\ge0$,
+$\sum_h\langle S_{\ne h}\Gamma_h\rangle_Z\ge2^{1-j}\mathfrak d_j(Z)$,
+so the tail is at most
+$\rho_nn\sum_h\langle S_{\ne h}\Gamma_h\rangle_Z+\eta_*$ with
+$\rho_n=(2C)^{j_m}\eps$, and $\rho_n=o(1)$ because $j_m=O(k)$ and
+$\eps=O(n^{-1/2})$. The fixed-band part of Lemma~\ref{le:dir-face} is
+never used for this tail.
 
 In the interior expand the midpoint coefficients to first order in
 $1/n$; the second-order remainder times $n$ is negligible. The zeroth
@@ -203,8 +244,8 @@ $n$, plus a translation-invariant matrix divided by $n$. The commutator
 of the latter with $J$ vanishes on the polarization diagonal, and
 $[X,is\Omega]=-s\partial_1\Omega$ gives the diagonal value
 $v_s\partial_xa_s$. The remaining off-diagonal terms no longer carry the
-factor $n$ and are removed with precision (P2), carrying $S_{\ne i}$ on
-the other legs, since $\|[\mathsf C_j,S_{\ne i}]Z\|$ is negligible. The
+factor $n$ and are removed with precision (P2), carrying $S_{\ne h}$ on
+the other legs, since $\|[\mathsf C_j,S_{\ne h}]Z\|$ is negligible. The
 symbol of $(B_1^{h_b})^*B_1^{h_b}$ is $\Omega^{2h_b}$. Changing the
 whole open-slab operator to the periodic one before multiplying by $n$
 would not be controlled by this argument.
