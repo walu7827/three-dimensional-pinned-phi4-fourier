@@ -1,11 +1,13 @@
 \section{Formal verification}\label{sec:formal}
 
-The proof is being verified in Lean~4 (toolchain v4.29.0) on top of
+The proofs of Theorem~\ref{th:main} and Corollary~\ref{cor:measurement} have been verified in Lean~4 (toolchain v4.29.0) on top of
 mathlib and a formal construction of Brownian motion with continuous
 paths. The Lean development lives in the directory \texttt{lean/} of the
 three-dimensional research repository. It does not import the
 one-dimensional project. Its endpoint is Theorem~\ref{th:main}, and it
-covers only the steps of the present proof. These are the crossing
+covers only the steps of the present proof. It consists of about four
+thousand files and $3.8\times10^5$ lines, with about $1.7\times10^4$
+theorems; most of them serve Estimate~\ref{est:p}. These are the crossing
 response (Appendix~\ref{app:crossing}), its positive-width
 identification (Proposition~\ref{pr:cross}), the growing-record
 argument of Section~\ref{sec:micro} with
@@ -46,8 +48,8 @@ estimate \eqref{eq:budget} & Verified on the original finite slab:
 \texttt{physical\_two\_slot\_record},
 \texttt{physical\_two\_slot\_budget}. The observation limit
 \eqref{eq:main} is derived in \texttt{physical\_observation\_limit}
-from these and the conclusions of Estimate~\ref{est:p}, which enter as
-an explicit hypothesis.\\[3pt]
+from these and the conclusions of Estimate~\ref{est:p}; the latter are
+now themselves verified (last rows).\\[3pt]
 The stability bound \eqref{eq:stable} in Estimate~\ref{est:p}
 & Verified for every $\ell>0$ on the symmetry sector of the original
 model: \texttt{stable\_estimate}. Along every sequence with
@@ -60,7 +62,9 @@ Positive widths in Proposition~\ref{pr:cross} and the identification
 $\alpha_n\to\alpha>0$, $G_n(\alpha_n\eps^2)$ converges to
 $\int_0^\infty ye^{-y}\bar J(y/\alpha)\,dy$, with $\bar J$ the limit in
 \eqref{eq:cross}; with Estimate~\ref{est:p} this limit tends to $\G$ as
-$\alpha\downarrow0$. For the variational value \eqref{eq:primal}, an even
+$\alpha\downarrow0$. The intercept limit \eqref{eq:gn} itself is
+proved, not assumed, from \eqref{eq:bridge}, the positive-width limit and
+continuity at $\alpha=0$ (\texttt{intercept\_tendsto}). For the variational value \eqref{eq:primal}, an even
 state solving the stationary problem minimizes $\mathcal D_\alpha$ with
 minimum $J(H)$ (\texttt{primal\_minimum}). The equality of the two values
 in Proposition~\ref{pr:cross}, so that the positive-width limit equals
@@ -75,20 +79,52 @@ The slab coefficient of Section~\ref{sec:kin} and the first limit in
 (\texttt{m7\_zero\_unique\_minimizer}); continuity of $G_\ell$ at
 $\alpha=0$ (\texttt{slab\_width\_continuous},
 \texttt{m7\_kinetic\_zero\_width}); $\G=G_\ell(0)>0$
-(\texttt{m7\_intercept\_eq}), with Estimate~\ref{est:p} entering as the
-same explicit hypothesis as above; the two-sided bound
+(\texttt{m7\_intercept\_eq}); the two-sided bound
 $K^2/(\ell K+2B)\le G_\ell(0)\le K/\ell$ with a face constant $B\ge0$
 (\texttt{m7\_r27\_261}); and $\ell G_\ell(0)\to K$
 (\texttt{m7\_r27\_262}). Continuity of $G_\ell$ at zero is proved
 directly; continuous dependence of the minimizer on $\alpha$ is not
 formalized separately.\\[3pt]
-The trial and residual bounds of Estimate~\ref{est:p}
-& The Lean proofs remain incomplete.\\
+The growing-degree estimate \eqref{eq:weak} and the trial and residual
+bounds of Estimate~\ref{est:p}
+& Verified for every $\ell>0$: \texttt{weakEstimate\_of\_pos} gives
+\eqref{eq:weak} with $\delta_n=e^{-bk}$ along every admissible
+sequence, assembled from the test $Z_{\rm pol}$ of
+Appendices~\ref{app:growing} and~\ref{app:directional} (norms, read-back
+residual and the diagonal grade estimates of Lemma~\ref{le:budget} for the
+finitely many degrees used); the finite minimization then gives
+$\|p_n\|\le C_\ell$ and $\|z_n\|\le C_\ell\delta_n$
+(\texttt{estimate\_p}). The bounds on $Xp_n$ and $\Pi_2z_n=0$ are not
+used in Section~\ref{sec:micro} and are not formalized.\\[3pt]
+Theorem~\ref{th:main} and Corollary~\ref{cor:measurement}
+& Verified without hypotheses beyond those of the paper:
+\texttt{main\_theorem}, \texttt{measurement\_corollary}
+(\texttt{MainTheorem.lean}), restated in the notation of
+Section~\ref{sec:model} in \texttt{PhysicalStatementChecks.lean}.\\
 \bottomrule
 \end{tabular}
 \end{center}
-% TODO(submission): update this table and the sentence below when the
-% formal proof of Theorem~\ref{th:main} is complete; quote its Lean statement.
+
+The Lean statement of Theorem~\ref{th:main} quantifies over sequences
+$M=m(n)$ and $\eps=\eps(n)$ with $a n\le m(n)\le bn$ for $n\ge1$,
+$\eps\ge0$ and $n\eps^2\to\ell>0$. It asserts $0<\G$ for
+$\G=G_\ell(0)$ (\texttt{zeroWidth}), and that for every $\eta>0$,
+eventually in $n$, for all $s$ with $\mathrm{lo}(n)\le s\le
+\exp((\log n)^\beta)$ and $t=ns$, both readings $J_t,F_t$ of the bath
+heat and of every section $Y_j$ lie within $\eta$ of $\G$; and
+$\ell G_\ell(0)\to K=\ip{v}{\A_-^{-1}v}>0$ as $\ell\to\infty$.
+
+The formalization made three details of the written proof explicit; they
+are now stated in the appendices. The first level of the recursion is
+bounded through the time-square estimate of its rise, not by contraction
+alone (proof of Lemma~\ref{le:gr-coarse}). The weight change inside the
+cubed return kernel is paid by its maximal entry, so its cost does not
+grow with the cutoff $T_*$ (proof of Lemma~\ref{le:dir-return}). The
+Gram correction $M_j$ of Lemma~\ref{le:graded} in the selected
+first-order reading costs one more factor $\eps$ (proof of
+Lemma~\ref{le:gr-identities}). The diagonal grade estimates of
+Lemma~\ref{le:budget} are needed only through degree $j_m+4$, where their
+smallness condition holds.
 
 Every verified declaration depends only on the three standard axioms of
 Lean and mathlib (\texttt{propext}, \texttt{Classical.choice},

@@ -289,6 +289,20 @@ $S_{\ne h}$ only multiplying the output, the completed kernel is the
 one-leg matrix $T_{\rm ret}$ in which the entrywise cube is replaced by
 $(a_l^*SU(t')a_p)^3$, with $U(t')^*$ kept on the right. All three
 position kernels change, so a linear variation does not suffice.
+Replacing the weight in these kernels by its frozen form is paid by the
+maximal entry. For two weighted one-leg matrices $L,L'$,
+$L^{\circ3}-L'^{\circ3}=(L-L')\circ(L\circ L+L\circ L'+L'\circ L')$, and
+since the row and column square sums of $L$ are at most $\|L\|^2$, the
+Schur test gives
+\[
+ \|L^{\circ3}-L'^{\circ3}\|\le\tfrac32\,m\,(\|L\|^2+\|L'\|^2),
+\]
+with $m$ the largest entry of $L-L'$. This entry carries the integrable
+time factor of Lemma~\ref{le:gr-read}, so the comparison costs a fixed
+multiple of the weight difference, independently of $T_*$. Estimating
+the kernel difference in operator norm at each time instead would cost a
+factor $T_*$, which the order $h_b,\delta_b,\tau$ before $T_*$ cannot
+absorb.
 
 Each one-leg comparison is made on $Y_h=S_{\ne h}^{1/2}Z_i$, for which
 $\frac12\|Y_h\|^2\le N^S_i\le\frac32\|Y_h\|^2$. The square root acts on

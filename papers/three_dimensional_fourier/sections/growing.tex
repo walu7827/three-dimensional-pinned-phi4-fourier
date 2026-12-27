@@ -426,6 +426,15 @@ are summed at the end with Lemma~\ref{le:gr-cost}. Insertions are never
 moved across a rise. The scalar $(\eps^2t)^{l'}/l'!$ enters the time
 input of Lemma~\ref{le:threeleg}.
 
+This includes the first level. Its source $n\eps\chi\,\mathsf R_2O_2^{-1}F$
+has norm of order $\sqrt n\,\|F\|$, so contraction and the time integral
+alone would only give $\|Z_{0,0}\|\le C\sqrt n\,\|F\|$, and every
+negligible error multiplied by it would lose a factor $n$ against the
+energy terms of order $\|F\|^2$. The source is itself a rise, and the
+time-square estimate of Lemma~\ref{le:threeleg}(ii) gives
+$\|Z_{0,0}(r)\|\le C\sqrt{b_0r}\,\|F\|$ times a coarse factor, of the same
+form as at the later levels.
+
 The open-slab propagation up to time $(2B_*+2)n$ costs $e^{C(1+B_*)}$:
 in the reflection expansion of Lemma~\ref{le:decay} take
 $\lceil C(1+B_*)\rceil$ round trips and the end potential cut at
@@ -516,6 +525,15 @@ the other legs' propagation is replaced at cost $(1+t)n^{-1/4}$ times a
 coarse factor for $t\le U_*$ and the kernel is completed from $U_*$ to
 $n$ at cost $U_*^{-c}$. The factors $n\eps$ and $\eps$ of the rise
 combine to $b_0$.
+
+In the selected first-order term $n\eps\ip{x}{O_j\mathsf P_jZ}$, the Gram
+identity of Lemma~\ref{le:graded} replaces the pairing by
+$j!\ip{x_j}{M_j\mathsf P_jZ}$. The term $-3\eps\sum_{r<l}\mathsf D_{rl}$ of
+$M_j$ gives a reading of the same type, with test $\sum\mathsf D\,x_j$ and
+one more factor $\eps$, and the $O(\eps^2)$ remainder is bounded by the
+constants of Lemma~\ref{le:budget}. Both readings are paid as above, the
+first-level one included: there a remaining new leg sits at a fixed
+offset from the base point.
 \end{proof}
 
 \subsection{Removing the last insertion}

@@ -13856,3 +13856,26 @@ example {n M : ℕ} [NeZero M] {ν g ε : ℝ} (hν : 0<ν) (hg : 0≤g) (hε : 
     |deriv (fun d => ∫ w,planeHeat g j T (microPath ν g ε d w) ∂μ) 0/((M:ℝ)^2*(T:ℝ))-𝒢|+
       |(∫ w,(planeHeat g j T (microPath ν g ε 0 w))^2 ∂μ)/(2*(M:ℝ)^2*(T:ℝ))-𝒢|≤E :=
   (physical_two_slot_budget hν hg hε hε1 hn hp hδ hNp hNz 𝒢 ha s has hsb).2 j
+
+/-! Theorem 2.1 (`th:main`) in the notation of the paper: `D=M²`, `t=ns`,
+`J_t(Y)=∂_dE_dY(t)|_{d=0}/(Dt)` and `F_t(Y)=E_0Y(t)²/(2Dt)` for the bath heat `Q` and every
+section `Y_j`, along any sequence with `a≤M/n≤b`, `ε≥0`, `nε²→ℓ>0`. No hypothesis from
+Estimate 4.1 remains (`main_theorem`, MainTheorem.lean). -/
+example {ℓ β : ℝ} (hl : 0<ℓ) (hβ0 : 0<β) (hβ : β<1/11)
+    {m : ℕ → ℕ} [∀ n,NeZero (m n)] {ε : ℕ → ℝ} {a b : ℝ} (ha : 0<a)
+    (hab : ∀ n : ℕ,0<n → a*(n:ℝ) ≤ m n ∧ (m n:ℝ) ≤ b*n) (hε : ∀ n,0 ≤ ε n)
+    (scale : Filter.Tendsto (fun n : ℕ => (n:ℝ)*ε n^2) Filter.atTop (nhds ℓ))
+    {lo : ℕ → ℝ} (hlo : Filter.Tendsto lo Filter.atTop Filter.atTop) :
+    let 𝒢 := zeroWidth (one_pos : (0:ℝ)<1) ℓ
+    0<𝒢 ∧ ∀ η>0,∀ᶠ n in Filter.atTop,∀ s : ℝ≥0,lo n ≤ (s:ℝ) → (s:ℝ) ≤ Real.exp (Real.log n^β) →
+      let t : ℝ≥0 := n*s
+      let μ := preparedLaw n (m n) 1 1 (ε n)
+      let D := (m n:ℝ)^2
+      (|deriv (fun d => ∫ z,recordQ 1 1 (ε n) t (microPath 1 1 (ε n) d z) ∂μ) 0/(D*t)-𝒢|+
+        |(∫ z,(recordQ 1 1 (ε n) t (microPath 1 1 (ε n) 0 z))^2 ∂μ)/(2*D*t)-𝒢| ≤ η) ∧
+      ∀ j : Fin n,
+        |deriv (fun d => ∫ z,planeHeat 1 j t (microPath 1 1 (ε n) d z) ∂μ) 0/(D*t)-𝒢|+
+          |(∫ z,(planeHeat 1 j t (microPath 1 1 (ε n) 0 z))^2 ∂μ)/(2*D*t)-𝒢| ≤ η := by
+  intro 𝒢
+  obtain ⟨h0,h,-⟩ := main_theorem hl hβ0 hβ ha hab hε scale hlo
+  exact ⟨h0,h⟩
