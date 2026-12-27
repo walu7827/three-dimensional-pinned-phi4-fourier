@@ -22,10 +22,59 @@ With independent standard Brownian motions on $F$, the equations are
  dp_i=-\partial_{q_i}H\,dt+
  {\bf1}_{i\in F}\big(-p_i\,dt+\sqrt{2T_i}\,dW_i\big).
 \]
-Write $X_u=(q(u),p(u))$ for the microscopic state. The initial distribution $\mu=Z^{-1}e^{-H}\,dq\,dp$ stays fixed when
+Figure~\ref{fig:slab} shows the geometry. Write $X_u=(q(u),p(u))$ for the microscopic state. The initial distribution $\mu=Z^{-1}e^{-H}\,dq\,dp$ stays fixed when
 we differentiate in $d$. At reference temperature $T_0$ the rescaling
 of $p,q$ by $\sqrt{T_0}$ gives $\eps$ equal to the physical quartic
 coupling times $T_0$. The rescaling cancels in current divided by bias.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,
+ site/.style={circle,fill=deep,inner sep=0pt,minimum size=2.6pt},
+ bond/.style={deep!45,line width=0.45pt}]
+% oblique projection: transverse coordinates (a,b) go to (0.42a, 0.55b + 0.26a)
+\newcommand{\slablayer}[2]{% #1 = x position, #2 = fill
+  \fill[#2] (#1-0.12,-0.12) -- (#1+1.38,0.66) -- (#1+1.38,2.48) -- (#1-0.12,1.70) -- cycle;
+  \foreach \a in {0,1,2,3}{\draw[bond] (#1+0.42*\a,0.26*\a) -- (#1+0.42*\a,1.65+0.26*\a);}
+  \foreach \b in {0,1,2,3}{\draw[bond] (#1,0.55*\b) -- (#1+1.26,0.55*\b+0.78);}
+  \foreach \a in {0,1,2,3}{\foreach \b in {0,1,2,3}{\node[site] at (#1+0.42*\a,0.55*\b+0.26*\a){};}}}
+\slablayer{0}{rust!14}
+\slablayer{1.8}{deep!4}
+\slablayer{4.3}{deep!4}
+\slablayer{6.1}{deep!4}
+\slablayer{8.6}{sea!14}
+% normal bonds between consecutive drawn layers
+\foreach \a in {0,1,2,3}{\foreach \b in {0,1,2,3}{
+  \draw[bond] (0.42*\a,0.55*\b+0.26*\a) -- (1.8+0.42*\a,0.55*\b+0.26*\a);
+  \draw[bond] (4.3+0.42*\a,0.55*\b+0.26*\a) -- (6.1+0.42*\a,0.55*\b+0.26*\a);}}
+\node at (3.6,1.2) {$\cdots$};
+\node at (7.95,1.2) {$\cdots$};
+% measuring plane between layers j and j+1
+\fill[rust,opacity=0.16] (5.2,-0.35) -- (6.8,0.48) -- (6.8,2.75) -- (5.2,1.92) -- cycle;
+\draw[rust,thick] (5.2,-0.35) -- (6.8,0.48) -- (6.8,2.75) -- (5.2,1.92) -- cycle;
+\node[rust,align=center] at (6.0,3.25) {plane $j$: heat record $Y_j(t)$};
+% layer labels
+\foreach \x/\l in {0/0,1.8/1,4.3/j,6.1/j+1,8.6/n}{\node[below] at (\x+0.55,-0.25) {$\l$};}
+% baths
+\node[draw=rust,fill=rust!8,rounded corners=2pt,align=center,font=\footnotesize] (L) at (-2.0,1.2)
+ {Langevin bath\\$T=1+d/2$};
+\node[draw=sea,fill=sea!8,rounded corners=2pt,align=center,font=\footnotesize] (R) at (11.95,1.2)
+ {Langevin bath\\$T=1-d/2$};
+\draw[<->,rust,thick] (L.east) -- (-0.2,1.2);
+\draw[<->,sea,thick] (R.west) -- (10.1,1.2);
+% normal direction and transverse period
+\draw[->,deep] (0,-1.05) -- (9.9,-1.05) node[right]{$e_1$};
+\node[deep,fill=white,inner sep=1.5pt] at (4.9,-1.05) {$n$ bonds; no noise in the bulk};
+\node[deep,align=left,font=\footnotesize,anchor=west] at (8.45,3.15)
+ {transverse $(\mathbb Z/M\mathbb Z)^2$,\\periodic};
+\end{tikzpicture}
+\caption{The slab $\Lambda=\{0,\dots,n\}\times(\mathbb Z/M\mathbb Z)^2$, drawn with
+$M=4$. Each site carries one displacement with the quartic on-site potential of
+\eqref{eq:H}. Only the sites of the two end faces are coupled to Langevin
+reservoirs. The heat $Y_j$ is the energy carried through the bonds between layers
+$j$ and $j+1$.}
+\label{fig:slab}
+\end{figure}
 
 \subsection{Heat records}
 Let $Q_L,Q_R$ denote inward heats, each defined by summing

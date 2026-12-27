@@ -67,6 +67,49 @@ and the comparison \eqref{eq:bridge} give $g_n\to\G$.
 \eqref{eq:p} into the window estimate \eqref{eq:budget}, which with
 \eqref{eq:gn} gives \eqref{eq:main}.
 \end{enumerate}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+ inp/.style={draw=black!35,fill=black!3,rounded corners=2pt,align=center,
+  minimum width=3.3cm,font=\footnotesize,inner sep=3pt},
+ stp/.style={draw=deep!65,fill=deep!5,rounded corners=2pt,align=center,
+  minimum width=4.3cm,font=\footnotesize,inner sep=3pt},
+ res/.style={draw=sea,fill=sea!7,rounded corners=2pt,align=center,
+  minimum width=4.7cm,font=\footnotesize,inner sep=3pt},
+ arr/.style={->,thick,deep!80}]
+\node[inp] (gap) at (0,0) {gap of $\A$\\Proposition~\ref{pr:gap}};
+\node[inp] (stab) at (3.75,0) {stability \eqref{eq:stable}\\Appendix~\ref{app:stability}};
+\node[inp] (grow) at (7.5,0) {growing-degree test \eqref{eq:weak}\\Appendices~\ref{app:growing} and~\ref{app:directional}};
+\node[inp] (cross) at (11.25,0) {crossing limit \eqref{eq:cross}\\Appendices~\ref{app:crossing}, \ref{app:packets}--\ref{app:dressed}};
+\node[stp] (s1) at (1.9,-1.75) {\textbf{1} low degrees: invert the\\quadratic matrix $K_e$};
+\node[stp] (s2) at (7.0,-1.75) {\textbf{2} high degrees up to $d_*=O(k)$\\with loss $\delta_n=e^{-bk}$};
+\node[res] (p) at (4.45,-3.45) {Proposition~\ref{est:p}: $B-\K p_n=z_n$,\\
+ $\|p_n\|+\|Xp_n\|\le C_\ell$, $\|z_n\|\le C_\ell\delta_n$};
+\node[stp] (s3) at (11.25,-3.45) {\textbf{3} the scalar: $g_n\to\G$\\via width $\alpha>0$ and \eqref{eq:bridge}};
+\node[stp] (s4) at (4.45,-5.15) {\textbf{4} the record \eqref{eq:twoslot}:\\
+ $|V_{ns}-g_n|\le C_\ell(s^{-1}+\delta_n+s\delta_n^2)$};
+\node[inp] (store) at (0,-5.15) {storage at each plane\\Proposition~\ref{pr:store}};
+\node[res,minimum width=6.2cm] (th) at (6.6,-6.85) {Theorem~\ref{th:main}: all readings tend to $\G$\\
+ for $a_n\le s\le\exp((\log n)^\beta)$};
+\draw[arr] (gap) -- (s1);
+\draw[arr] (stab) -- (s1);
+\draw[arr] (grow) -- (s2);
+\draw[arr] (s1) -- (p);
+\draw[arr] (s2) -- (p);
+\draw[arr] (cross) -- (s3);
+\draw[arr] (p) -- (s3);
+\draw[arr] (p) -- (s4);
+\draw[arr] (s4.south) -- (s4.south|-th.north);
+\draw[arr] (store.south) |- (th.west);
+\draw[arr] (s3.south) |- (th.east);
+\end{tikzpicture}
+\caption{Structure of the proof of Theorem~\ref{th:main}. Grey boxes are estimates
+proved elsewhere in the paper; the numbered boxes are the four steps of the guide
+in the text. Steps 2 and 3 concern the same polynomial $p_n$, and no rate is asserted in
+step 3.}
+\label{fig:proof}
+\end{figure}
+Figure~\ref{fig:proof} shows how the estimates enter.
 The difficulty is that steps 2 and 3 must hold for the same
 original model. Two limitations follow from this structure. The residual
 $\delta_n$ decays only like $\exp(-b(\log n)^{1/11}/\log\log n)$, which

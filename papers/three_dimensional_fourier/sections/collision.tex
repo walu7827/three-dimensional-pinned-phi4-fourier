@@ -102,8 +102,23 @@ The energy reflectivity and the weight of a face are
  \qquad w=|v|\frac{1-\mathcal R}{1+\mathcal R}
  =v^2\frac{2\Omega^2}{a^2+\Omega^2+\sin^2\theta}.
 \end{equation}
-The ratio $w/v^2$ is bounded above and below by positive constants. Equilibrium
-fixes the complementary emission factor. For outward normals
+Since $a^2+\sin^2\theta=2a$ and $\Omega^2\ge1+2a$, the ratio
+$w/v^2=2\Omega^2/(\Omega^2+2a)$ lies in $[10/9,2]$. Equilibrium
+fixes the complementary emission factor. Grazing modes, with $\theta$ near
+$0$ or $\pi$, have small normal velocity and are almost totally
+reflected (Figure~\ref{fig:kinetic}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/kinetic.pdf}
+\caption{(a) Dispersion and (b) normal group velocity along $k_1$, and
+(c) the face reflectivity \eqref{eq:wall}, for three transverse momenta
+$k_\perp=(k_2,k_3)$. The curves are the closed formulas of this section,
+drawn by \texttt{figures/kinetic.py}.}
+\label{fig:kinetic}
+\end{figure}
+
+For outward normals
 $n_L=-1,n_R=1$ the slab problem at width $\alpha\ge0$ is
 \begin{equation}\label{eq:incoming}
  (v\partial_x+\A+\alpha)H=0,\quad 0<x<\ell,\qquad

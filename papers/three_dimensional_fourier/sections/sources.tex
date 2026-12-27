@@ -19,6 +19,24 @@ commit given in Section~\ref{sec:formal}) compares these constructions at
 39 thicknesses in each of six examples. Three examples have $b=0$ by
 construction. The two excess resistances agree to within $3\times10^{-12}$
 in absolute units in the reference run. The script also checks the
-three-thickness combination against the half-line pairing. These examples
-check normalization and elimination of the second current. The value
+three-thickness combination against the half-line pairing. These examples check normalization and elimination of the second current. The value
 of that pairing for the infinite crystal remains to be computed.
+
+Figure~\ref{fig:contact} shows the three examples with $b\ne0$. In
+each, $R(\ell)$ increases from the analogue $2/\sum w$ of $C_f^{-1}$, with the sum
+over the finite velocity set, to $R_\infty$, as in Theorem~\ref{th:contact}. In the three examples with
+$b=0$ the computed excess resistance equals $2/\sum w$ at every
+thickness, to within $10^{-9}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/contact.pdf}
+\caption{Synthetic finite-dimensional examples, not the lattice.
+(a) Excess resistance $R(\ell)$ in the three examples with $b\ne0$: lines from
+the odd-flux formula \eqref{eq:schur}, markers from the even-field minimum;
+dotted lines mark $R_\infty$. (b) For the example drawn with circles, the two
+estimators of $\Xi$ from Section~\ref{sec:contacts}: the gap to $R_\infty$ and
+the three-thickness combination \eqref{eq:three}. Computed by
+\texttt{figures/contact.py} with the construction of \texttt{check\_contact.py}.}
+\label{fig:contact}
+\end{figure}
