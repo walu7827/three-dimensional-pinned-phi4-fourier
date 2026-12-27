@@ -95,6 +95,25 @@ kinetic limit, phonon scattering, thermal boundary resistance.
 \input{sections/propagator}
 \input{sections/sources}
 \clearpage
+\section*{Code availability}
+The Lean development and the scripts are in the public repository
+\begin{center}
+\url{https://github.com/walu7827/three-dimensional-pinned-phi4-fourier}\\
+commit \texttt{8ff6fa4ceecf041d6130a0e306e51d9468b46adb}
+\end{center}
+The Lean proof is in the directory
+\href{https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/tree/8ff6fa4ceecf041d6130a0e306e51d9468b46adb/lean}{\texttt{lean/}}.
+Its two endpoints are in the file \texttt{MainTheorem.lean} of
+\texttt{lean/SlabHeat3D/}: \texttt{main\_theorem} for
+Theorem~\ref{th:main} and \texttt{measurement\_corollary} for
+Corollary~\ref{cor:measurement}. Section~\ref{sec:formal} lists the
+commands that check them. The numerical check of
+Appendix~\ref{app:sources} is the script
+\begin{center}
+\href{https://github.com/walu7827/three-dimensional-pinned-phi4-fourier/blob/8ff6fa4ceecf041d6130a0e306e51d9468b46adb/papers/three_dimensional_fourier/check_contact.py}{\texttt{papers/three\_dimensional\_fourier/check\_contact.py}}
+\end{center}
+and the paper is built by \texttt{build.py} in the same directory.
+
 \section*{Acknowledgements}
 Claude Opus 5.5 and GPT Astra (versions 5.6 through 6.3) assisted with
 the research, with the Lean development and with the preparation of the

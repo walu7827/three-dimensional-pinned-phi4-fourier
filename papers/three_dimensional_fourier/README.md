@@ -33,7 +33,7 @@ The results are limited to weak anharmonicity, comparable normal and transverse 
 
 ## Evidence and checks
 
-The paper is self-contained: all lattice estimates are proved in its appendices. The proofs of Theorem 2.1 and Corollary 2.3 have been verified in Lean 4; Section 8 of the paper states exactly what is covered, and the [Lean README](../../lean/README.md) gives the commands. Of Theorem 2.2, only the two-sided bound on the resistance used in Theorem 2.1 is formalized; its monotonicity, the contact lower bound and the expansions are proved on paper. `Slab_Technical_Derivations.zip` is an archive of earlier working notes; the paper does not rely on it.
+The paper is self-contained: all lattice estimates are proved in its appendices. The proofs of Theorem 2.1 and Corollary 2.3 have been verified in Lean 4; Section 8 of the paper states exactly what is covered, and the [Lean README](../../lean/README.md) gives the commands. Of Theorem 2.2, only the two-sided bound on the resistance used in Theorem 2.1 is formalized; its monotonicity, the contact lower bound and the expansions are proved on paper. The paper cites commit `8ff6fa4ceecf041d6130a0e306e51d9468b46adb` of this repository for the Lean development and `check_contact.py`; neither has changed since. `Slab_Technical_Derivations.zip` is an archive of earlier working notes; the paper does not rely on it.
 
 Run **python3 build.py** in this directory to compile the paper and update the [build manifest](BUILD_MANIFEST.json). Tectonic, or latexmk with pdfLaTeX and BibTeX, can be used. The build checks cross-references, citations, missing glyphs and overfull boxes.
 
