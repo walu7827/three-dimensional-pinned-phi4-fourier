@@ -1,8 +1,9 @@
 \section{Setting and main results}\label{sec:model}
 
 Let $\Lambda=\{0,\ldots,n\}\times(\mathbb Z/M\mathbb Z)^2$, $D=M^2$.
-The normal ends are free. Sum each nearest-neighbour bond once, with
-periodic multiplicity in the transverse directions. In units of mass,
+The normal ends are free. The second sum in \eqref{eq:H} runs over
+unordered nearest-neighbour pairs of $\Lambda$, with transverse
+coordinates taken mod $M$. In units of mass,
 pinning, spring stiffness, friction and reference temperature all equal to
 one, the Hamiltonian is
 \begin{equation}\label{eq:H}
@@ -37,7 +38,8 @@ Positive current goes to the right. For a heat record $Y$ set
  J_t(Y)=\frac{\partial_d\E_d Y(t)|_{d=0}}{Dt},
  \qquad F_t(Y)=\frac{\E_0 Y(t)^2}{2Dt},\qquad V_t=F_t(Q).
 \end{equation}
-There is one factor of face area. All the equilibrium heats have zero mean.
+We divide by the area $D$ of one face, although $Q$ averages the two
+faces. All the equilibrium heats have zero mean.
 We consider three readings: the response of the bath heat, the response
 of a section current, and the equilibrium fluctuations of either.
 
@@ -50,40 +52,47 @@ Write $\limn$ for the limit along any sequence with
 In all formulas below $n$ in a microscopic subscript includes $M,\eps$.
 A transit is a time of order $n$ in lattice units. Different velocities
 give different crossing times, including arbitrarily slow grazing rays.
+The lower bound $M\ge cn$ ensures that on times $t\le An$ only finitely
+many transverse periodic images contribute (Appendix~\ref{app:prop});
+the limit $\G$ below does not depend on $c,C$.
 
 \begin{theorem}[Microscopic Fourier law on growing records]\label{th:main}
-Fix $\ell>0$ and $0<\beta<1/11$. For $t=ns$ with
-$s\to\infty$ and $s\le\exp((\log n)^\beta)$,
+Fix $\ell>0$, $0<\beta<1/11$ and a sequence $a_n\to\infty$. Then
 \begin{equation}\label{eq:main}
- \limn\ \max_{Y\in\{Q,Y_0,\ldots,Y_{n-1}\}}
- \big(|J_t(Y)-\G|+|F_t(Y)-\G|\big)=0.
+ \limn\ \sup_{a_n\le s\le\exp((\log n)^\beta)}\
+ \max_{Y\in\{Q,Y_0,\ldots,Y_{n-1}\}}
+ \big(|J_{ns}(Y)-\G|+|F_{ns}(Y)-\G|\big)=0.
 \end{equation}
-Here $\G$ is the unique slab conductance given by
-\eqref{eq:form}, \eqref{eq:wall} and \eqref{eq:primal} below. It is
-strictly positive. The convergence holds uniformly over such intervals
-of $s$ whose lower endpoint tends to infinity. For any choice of section
-$j=j(n)$,
+Here $\G=G_\ell(0)$ is the minimum value in \eqref{eq:primal} below,
+with $\A$ from \eqref{eq:form} and $w$ from \eqref{eq:wall}; the
+minimizer is unique and $\G>0$. Moreover
+$\ell\G\to K=\ip{v}{\A_-^{-1}v}\in(0,\infty)$ as $\ell\to\infty$.
+Hence, for $t=ns_n$ with $a_n\le s_n\le\exp((\log n)^\beta)$ and any
+choice of section $j=j(n)$,
 \[
- \lim_{\ell\to\infty}\limn\eps^2 n J_t(Y_j)
-   =K=\ip{v}{\A_-^{-1}v}\in(0,\infty).
+ \lim_{\ell\to\infty}\limn\eps^2 n J_t(Y_j)=K ,
 \]
-The same statement holds for all the readings in \eqref{eq:main}.
+and the same holds for all the readings in \eqref{eq:main}.
 \end{theorem}
 
 Here $v$ is the normal group velocity and $\A_-$ is the odd part of the
 four-phonon collision operator under normal reflection. In physical terms,
 $nJ_t$ is the conductivity inferred from the imposed temperature difference
 over the full sample. Its leading weak-coupling scale is $\eps^{-2}$.
-We do not claim that the exponent $1/11$ is optimal.
+We do not claim that the exponent $1/11$ is optimal. It comes from the
+coarse count of the growing-degree test in
+Appendix~\ref{app:construction}: the expansion costs at most
+$\exp(Ck^{11}u_*^3)$ with $k$ from \eqref{eq:cut} and
+$u_*=\log(2+k)$, and this must be $n^{o(1)}$.
 
 \begin{theorem}[Resistance and the second current]\label{th:contact}
 Let $C_f=\half\int w\,dk$ with $w$ the face weight in \eqref{eq:wall}.
 The excess $R(\ell)=\G^{-1}-\ell/K$ is nondecreasing and satisfies
 \[
  0<C_f^{-1}\le R(\ell)\le
- \frac{2}{K^2}\int\frac{(v\A_-^{-1}v)^2}{w}\,dk<\infty .
+ \frac{2}{K^2}\int\frac{v^2(\A_-^{-1}v)^2}{w}\,dk<\infty .
 \]
-It tends to $C_f^{-1}$ at zero thickness. There are explicit variational
+Moreover $R(\ell)\to C_f^{-1}$ as $\ell\downarrow0$. There are explicit variational
 constants $R_\infty>0$ and $\Xi\ge0$ such that
 \begin{align}
  R(\ell)&=R_\infty-\Xi/\ell+O(\ell^{-2}),\label{eq:Rexp}\\
@@ -91,23 +100,24 @@ constants $R_\infty>0$ and $\Xi\ge0$ such that
        +\frac{K^3R_\infty^2+K^2\Xi}{\ell^3}
        +O(\ell^{-4}).\label{eq:Gexp}
 \end{align}
-Equation~\eqref{eq:schur} gives a formula with exponentially small
-remainder before expansion. It decides whether $\Xi$ vanishes from one
-off-diagonal contact pairing.
+Up to an exponentially small remainder, $R(\ell)$ is given in closed
+form by \eqref{eq:schur}; in particular $\Xi=4b^2/m$, which vanishes if
+and only if the off-diagonal contact pairing $b$ of
+Section~\ref{sec:contacts} vanishes.
 \end{theorem}
-We do not decide whether $\Xi>0$ for the original dispersion. That
-requires evaluating this pairing for the infinite crystal.
+We do not decide whether $\Xi>0$ for the original dispersion; that
+requires evaluating the pairing $b$ for the half-line kinetic problem.
 
-
-Thus $L_\infty=KR_\infty$ is an extrapolation length for the \emph{pair}
-of faces. In particular,
+By \eqref{eq:Gexp}, $L_\infty=KR_\infty$ is an extrapolation length for
+the \emph{pair} of faces. In particular, with $t=ns_n$ as in
+Theorem~\ref{th:main},
 $\lim_{\ell\to\infty}\ell^2(K/\ell-\limn J_t(Y_j))=K L_\infty$.
 This is an iterated limit; resolving the correction along a single joint
 sequence would require conductance errors $o(\ell^{-2})$.
 
 \begin{corollary}[A measurement at prescribed times]\label{cor:measurement}
-Take $t_n=n\log n$. For any sequence of cuts $j_n$ the two conductivities
-in linear response satisfy
+Take $t_n=n\log n$. For any sequence of cuts $j_n$ the response and
+fluctuation conductivities satisfy
 \[
  \lim_{\ell\to\infty}\limn
  \frac{\eps^2 n}{M^2 t_n}\,
@@ -119,9 +129,9 @@ in linear response satisfy
 Replacing $Y_{j_n}$ by the oriented bath heat gives the same limits.
 \end{corollary}
 \begin{proof}
-For every fixed $\beta>0$, $\log\log n=o((\log n)^\beta)$.
-Apply Theorem~\ref{th:main} at this time, then use
-$\ell G_\ell\to K$ from Theorem~\ref{th:contact}.
+For every fixed $\beta>0$, $\log\log n=o((\log n)^\beta)$, so
+$s_n=\log n$ lies in the window of Theorem~\ref{th:main} with
+$a_n=\log n$. Apply its last assertion.
 \end{proof}
 
 These results concern the conductance inferred from an imposed

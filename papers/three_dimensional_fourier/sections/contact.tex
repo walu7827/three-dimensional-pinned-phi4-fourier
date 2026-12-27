@@ -3,7 +3,12 @@
 We prove Theorem~\ref{th:contact}. The idea is to prescribe both
 currents first. The two faces then contribute independent quadratic
 costs up to an exponentially small error, and the number current is
-optimized at the end.
+optimized at the end. The half-line costs below are kinetic boundary-layer
+(Milne) problems with two collision invariants, energy and phonon number;
+for the classification of well-posed kinetic layer problems see
+\cite{CoronGolseSulem1988}. The resulting contact resistance is a
+kinetic counterpart of the thermal boundary (Kapitza) resistance
+\cite{SwartzPohl1989}.
 
 \subsection{A dual variational principle}
 Let $\A_+^\dagger$ invert $\A_+$ on $\mathcal N^\perp$ and vanish on
@@ -88,8 +93,11 @@ This proves the lower bound on $R$. The constant field $U_{a_*}$ gives
 the upper bound. At small thickness use instead the constant field
 $f=w/(v\int w)$, defined almost everywhere. Its two trace costs sum
 to $C_f^{-1}$ and its bulk cost is $O(\ell)$. This proves the short-slab
-limit. For comparison, setting the collision operator to zero and summing
-successive reflections gives exactly $C_f$ for the ballistic conductance.
+limit. For comparison, set the collision operator to zero. A mode
+crossing the slab is then transmitted with probability
+$(1-\mathcal R)^2\sum_{m\ge0}\mathcal R^{2m}=(1-\mathcal R)/(1+\mathcal R)$,
+so the ballistic flux at unit bias is
+$\int_{v>0}|v|\frac{1-\mathcal R}{1+\mathcal R}\,dk=\half\int w\,dk=C_f$.
 In particular $\G\le(C_f^{-1}+\ell/K)^{-1}$ at every thickness.
 
 \paragraph{Remark.}

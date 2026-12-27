@@ -34,7 +34,9 @@ Hamiltonian and the bath friction. The statement is unconditional: it
 assumes neither kinetic convergence, nor decorrelation of the
 microscopic current, nor relaxation to a steady state uniformly in the
 size. All lattice estimates are proved in
-Appendices~\ref{app:crossing}--\ref{app:prop}.
+Appendices~\ref{app:crossing}--\ref{app:prop}, and the proofs of
+Theorem~\ref{th:main} and Corollary~\ref{cor:measurement} have been
+verified in Lean~4 (Section~\ref{sec:formal}).
 
 Two obstacles have to be overcome. A kinetic limit at fixed $\eps^2t$
 says nothing by itself at $\eps^2t\sim\ell\log n$; on the other hand,
@@ -101,9 +103,9 @@ Aoki, Lukkarinen and Spohn \cite{AokiLukkarinenSpohn2006} compare the
 kinetic conductivity with simulations of quartic chains, Lukkarinen and
 Spohn \cite{LukkarinenSpohnFPU2008} obtain anomalous kinetic transport for
 the FPU-$\beta$ chain, and Bricmont and Kupiainen
-\cite{BKclosure,BricmontKupiainen2008} study closures and relaxation for
-the kinetic equation. In these works the kinetic equation is the starting
-point; here the collision operator, including the gain terms, is derived
+\cite{BricmontKupiainen2008} study the approach to equilibrium for the
+phonon Boltzmann equation. In these works the kinetic equation is the
+starting point; here the collision operator, including the gain terms, is derived
 from the Hamiltonian for the observable that defines the conductivity.
 
 Among rigorous kinetic limits for waves, Lukkarinen and Spohn
@@ -136,14 +138,25 @@ hydrodynamic limit is joint, we take $\ell\to\infty$ after the size limit.
 For lattice models, Fourier's law and its anomalous counterparts have
 been proved when the bulk dynamics is perturbed by a conservative noise
 \cite{BernardinOlla2005,BBO2006}. There the noise provides the scattering
-and sets the conductivity. Canestrari, Liverani and Olla \cite{CLO}
-obtain a diffusive heat equation for a deterministic bulk driven by an
-external chaotic forcing. In the present model the only noise is in the
+and sets the conductivity; for weakly interacting anharmonic oscillators
+with an energy-preserving noise, Liverani and Olla \cite{LiveraniOlla2012}
+derive an autonomous evolution of the energies in a weak-coupling limit.
+Canestrari, Liverani and Olla \cite{CLO} obtain a diffusive heat equation
+for a deterministic bulk driven by an external chaotic forcing, and
+Dolgopyat and Liverani \cite{DolgopyatLiverani2011} study energy transfer
+in weakly coupled deterministic Hamiltonian systems. Bricmont and
+Kupiainen \cite{BKclosure} consider, as here, weakly anharmonic
+oscillators on a three-dimensional lattice driven by heat baths at the
+boundary, and derive Fourier's law under a closure assumption on the
+stationary correlations. In the present model the only noise is in the
 face reservoirs, which drive the crystal and absorb heat but do not
 scatter phonons in the interior. To our knowledge
-Theorem~\ref{th:main} is the first derivation of a finite normal
-conductivity for an anharmonic crystal with deterministic bulk dynamics;
-for gases, the deterministic precedent is \cite{BGSR2016,BGSR2017}.
+Theorem~\ref{th:main} is the first proof of a finite normal
+conductivity for an anharmonic crystal with deterministic bulk dynamics.
+It holds in the iterated limit $n\eps^2\to\ell$, then $\ell\to\infty$,
+for conductances measured over windows of at most
+$\exp((\log n)^\beta)$ transits, and requires no closure. For gases,
+the deterministic precedent is \cite{BGSR2016,BGSR2017}.
 Scattering at a Langevin thermostat is studied in
 \cite{KomorowskiOllaRyzhikSpohn2020}.
 
@@ -165,9 +178,13 @@ Sections~\ref{sec:kin} and \ref{sec:contacts} treat the collision
 operator, the slab problem and the contact terms. Section~\ref{sec:dc}
 discusses the other order of limits, and Section~\ref{sec:formal}
 reports on the formal verification in Lean.
-Appendices~\ref{app:crossing} and \ref{app:construction} contain the
-microscopic arguments for the crossing limit and for the approximate
-solution. Appendix~\ref{app:sources} records a numerical check of the contact
-calculation, which plays no role in the proofs. The
-kinetic limit is established only for the heat observable, which is all
-that is needed.
+Appendix~\ref{app:crossing} proves the crossing limit \eqref{eq:cross},
+using the lattice estimates of
+Appendices~\ref{app:packets}--\ref{app:dressed}.
+Appendix~\ref{app:construction} constructs the approximate solution from
+the stability estimates of Appendix~\ref{app:stability} and the
+growing-degree test of Appendices~\ref{app:growing}
+and~\ref{app:directional}. Appendices~\ref{app:gibbs} and~\ref{app:prop}
+collect the Gibbs and propagator estimates used throughout.
+Appendix~\ref{app:sources} records a numerical check of the contact
+calculation, which plays no role in the proofs.

@@ -13,8 +13,9 @@ Integration by parts gives the latter equality first on smooth tests.
 Localization by $\chi(H/R)$ commutes with the Hamiltonian drift.
 Local mollification followed by $R\to\infty$ extends the identity to the
 generator domain, since derivatives of the cutoff in face momenta are
-$O(R^{-1/2})$. All quantities are real. Let $\Pi_j$ denote orthogonal
-polynomial degree $j$ in $\mu$.
+$O(R^{-1/2})$. All quantities are real. Let $\mathcal P_j$ be the polynomials in
+$(q,p)$ of degree at most $j$, and $\Pi_j$ the $L^2(\mu)$-orthogonal
+projection onto $\mathcal P_j\ominus\mathcal P_{j-1}$.
 
 \subsection{The approximate Poisson solution}
 
@@ -23,7 +24,8 @@ For sufficiently large $n$ at fixed kinetic thickness put
 \begin{equation}\label{eq:cut}
  k=\left\lfloor\frac{(\log n)^{1/11}}{\log(2+\log n)}\right\rfloor .
 \end{equation}
-For some $b>0$ write $\delta_n=e^{-bk}$. There are centred polynomials
+For some $b>0$, depending only on $\ell$ and the bounds for the aspect
+ratio, write $\delta_n=e^{-bk}$. There are centred polynomials
 $p_n,z_n$, constructed by finite matrix operations, such that
 \begin{align}
  B-\K p_n=z_n,\qquad &\Pi_2 z_n=0,\qquad
@@ -31,7 +33,9 @@ $p_n,z_n$, constructed by finite matrix operations, such that
  g_n:=\half-\ip{B}{p_n}&\longrightarrow\G .\label{eq:gn}
 \end{align}
 The constants can depend on bounds for the aspect ratio. The convergence in
-\eqref{eq:gn} is qualitative.
+\eqref{eq:gn} is qualitative. Appendix~\ref{app:construction} proves
+\eqref{eq:p}; \eqref{eq:gn} is proved in Section~\ref{ss:ident} from
+\eqref{eq:p} and Proposition~\ref{pr:cross}.
 \end{estimate}
 
 The scalar in \eqref{eq:gn} is computed on a finite quadratic space,
@@ -92,9 +96,13 @@ Indeed the same storage bound applies directly to section response.
 For $\beta<1/11$ one has $(\log n)^\beta=o(k)$, so
 $\delta_n^2\exp((\log n)^\beta)\to0$. Taking $a\to\infty$ now proves
 \eqref{eq:main}. The identification of $g_n$ below uses observations
-at strictly positive width only. The final conductivity assertion
-follows by multiplying by $n\eps^2\to\ell$ and applying
-Theorem~\ref{th:contact}.
+at strictly positive width only. The final assertions follow from
+$n\eps^2\to\ell$ and the two-sided bound
+$K^2/(\ell K+2B_w)\le\G\le K/\ell$ with
+$B_w=\int v^2(\A_-^{-1}v)^2w^{-1}\,dk$. This bound is proved in
+Section~\ref{sec:contacts} from Lemma~\ref{le:dual} alone: the bulk
+cost of a unit current is at least $\ell/K$, the face costs are
+nonnegative, and the constant field $U_{a_*}$ is admissible. No other part of Theorem~\ref{th:contact} is used.
 \end{proof}
 
 \paragraph{Remark on the time window.}
@@ -108,7 +116,9 @@ no longer determines the limit, which need not mean that the limit changes.
 \subsection{The crossing time scale}
 There is a complementary identification for $t=\tau/\eps^2$ with
 $\tau$ fixed. Write $G_\ell(\alpha)$ for the slab measurement at kinetic
-width $\alpha$, defined in \eqref{eq:primal}.
+width $\alpha$, defined in \eqref{eq:primal}, and for $z>0$ let
+$G_n(z)=\half-D^{-1}\ip{\sigma}{(z-L)^{-1}\sigma}$ be the physical
+admittance.
 
 \begin{proposition}[Crossing response and positive widths]\label{pr:cross}
 Locally uniformly for $\tau>0$,
@@ -124,6 +134,8 @@ For every sequence $\alpha_n\to\alpha>0$,
  G_n(\alpha_n\eps^2)\longrightarrow G_\ell(\alpha).
 \]
 \end{proposition}
+The kinetic limit is established only for the heat observable, which is
+all that is needed.
 
 \begin{proof}
 Appendix~\ref{app:crossing} proves \eqref{eq:cross}, with the lattice estimates proved in Appendices~\ref{app:packets}--\ref{app:dressed}.
@@ -152,7 +164,7 @@ time average in \eqref{eq:cross}, so no assertion on the growth of a
 pointwise trace at infinite time is required.
 \end{proof}
 
-\subsection{Identification of the limit}
+\subsection{Identification of the limit}\label{ss:ident}
 Let $\lambda>0$ be a width in transit units and
 $R_\lambda=(\K+\lambda)^{-1}$. Taking the real energy gives
 $\|XR_\lambda f\|^2\le\|R_\lambda f\|\|f\|\le\lambda^{-1}\|f\|^2$.

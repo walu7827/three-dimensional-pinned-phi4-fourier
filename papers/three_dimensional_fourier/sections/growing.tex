@@ -292,9 +292,11 @@ gives the second bound. Decompose $\mathsf C_j^0$ into free-end
 cosines, transverse Fourier modes and polarizations. The part where the
 total signed frequency exceeds $n^{-1/8}$ in absolute value has norm at
 most $n^{-1/8+o(1)}$. Fix all spectral indices of the other legs and the
-transverse wave number and sign of leg $i$. The remaining normal angles
-$\pi h/(n+1)$ then lie in an interval of length $Cn^{-1/8}$, so there
-are at most $C(1+n^{1-1/16})$ of them, and each normalized cosine is at
+transverse wave number and sign of leg $i$. The frequency of leg $i$ then
+lies in an interval of length $Cn^{-1/8}$. Since the frequency varies
+quadratically in the angle near the band edges, the remaining normal
+angles $\pi h/(n+1)$ lie in at most two intervals of length
+$Cn^{-1/16}$, so there are at most $C(1+n^{1-1/16})$ of them, and each normalized cosine is at
 most $\sqrt{2/(n+1)}$ on the given layer. Cauchy--Schwarz over these
 normal indices and orthogonality in the unrestricted ones give the
 third bound. No independence of the leg frequencies and no many-body
@@ -479,7 +481,7 @@ multiplication by the coarse factors,
  \qquad n\eps\,\ip{x}{O_j\mathsf P_jZ}=0,\\
  n\eps\,\ip{Z_{0,l}}{\mathsf R_2F}&=\mathbf1_{l=0}\,b_0\chi\ip{D_nF}{F},
 \end{align*}
-where $D_n$ is the quadratic operator of Lemma~\ref{le:return-positive}
+where $D_n$ is the quadratic operator of Appendix~\ref{app:construction}
 and $\mathsf P_j$ the two-leg action of Lemma~\ref{le:graded}.
 \end{lemma}
 
@@ -514,11 +516,13 @@ Lemmas~\ref{le:second-order} and~\ref{le:newest} are paid by the
 two-leg readings above, summed over all relative offsets with the
 cross-slot absolute bounds of Lemmas~\ref{le:cross-slot}
 and~\ref{le:budget}; this gives the third and fourth lines, with the
-remaining equal-time term from $-D_{\rm stat}C^T=6K_q+O(\eps)$. The
+remaining equal-time term from $-D_*C^T=6K_q+O(\eps)$ of
+Appendix~\ref{app:dressed}. The
 first descent keeps both complete pairings, as in
 Lemma~\ref{le:four-leg}, after the insertions and time shift are removed
 as above; this gives the first and last lines with
-$\|D_n\|\le C$ (Lemma~\ref{le:return-positive}). For $i>0$, a descent
+$\|D_n\|\le C$ (Lemma~\ref{le:return-tail} with $H=1$, since
+$\|\mathsf R_2\|\le C$ and $e^{t\mathsf C_4}$ is a contraction). For $i>0$, a descent
 containing an old leg is read first through that pair; a descent of
 three new legs has symmetry factor six and gives $T_{\rm ret}$, where
 the other legs' propagation is replaced at cost $(1+t)n^{-1/4}$ times a

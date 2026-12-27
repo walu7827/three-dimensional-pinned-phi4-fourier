@@ -1,19 +1,27 @@
 \section{Formal verification}\label{sec:formal}
 
-The proofs of Theorem~\ref{th:main} and Corollary~\ref{cor:measurement} have been verified in Lean~4 (toolchain v4.29.0) on top of
-mathlib and a formal construction of Brownian motion with continuous
-paths. The Lean development lives in the directory \texttt{lean/} of the
-three-dimensional research repository. It does not import the
-one-dimensional project. Its endpoint is Theorem~\ref{th:main}, and it
-covers only the steps of the present proof. It consists of about four
-thousand files and $3.8\times10^5$ lines, with about $1.7\times10^4$
-theorems; most of them serve Estimate~\ref{est:p}. These are the crossing
+The proofs of Theorem~\ref{th:main} and Corollary~\ref{cor:measurement}
+have been verified in Lean~4 \cite{Lean4} (toolchain v4.29.0), on top of
+mathlib \cite{mathlib} (commit \texttt{8a17838}) and the Brownian-motion
+library \cite{DegenneBM} (commit \texttt{d21d932}), which provides
+Brownian motion with continuous paths. The Lean development lives in the
+directory \texttt{lean/} of the three-dimensional research repository.
+It does not import the one-dimensional project. Its endpoints are
+Theorem~\ref{th:main} and Corollary~\ref{cor:measurement}, and it
+covers only the steps of the present proof. These are the crossing
 response (Appendix~\ref{app:crossing}), its positive-width
 identification (Proposition~\ref{pr:cross}), the growing-record
 argument of Section~\ref{sec:micro} with
-Estimate~\ref{est:p}, and the slab coefficient of
-Section~\ref{sec:kin}. The stationary question of Section~\ref{sec:dc}
-is not part of it.
+Proposition~\ref{est:p}, and the slab coefficient of
+Section~\ref{sec:kin}. The stationary question of Section~\ref{sec:dc} is not part of it,
+and of Theorem~\ref{th:contact} only the upper bound on $R(\ell)$ and
+$R(\ell)\ge0$ are verified (\texttt{m7\_r27\_261\_resistance}); its lower
+bound $C_f^{-1}$, the monotonicity and the expansions
+\eqref{eq:Rexp}--\eqref{eq:Gexp} are not. The import closure
+of \texttt{MainTheorem.lean} consists of about four thousand files and
+$3.8\times10^5$ lines, blank and comment lines included, with about
+$1.7\times10^4$ declarations introduced by \texttt{theorem} or
+\texttt{lemma}; most of them serve Proposition~\ref{est:p}.
 
 \paragraph{The model in Lean.}
 The formal statements are about the original dynamics, not about an
@@ -24,15 +32,31 @@ equations in Section~\ref{sec:model} at bias $d$, and \texttt{recordQ}
 is the oriented Stratonovich bath heat $Q$. Section currents and the
 normalization by $M^2t$ are spelled out in the checking file
 \texttt{PhysicalStatementChecks.lean}, which restates each verified
-result in the notation of this paper.
+result in the notation of this paper. To check that
+\texttt{main\_theorem} expresses Theorem~\ref{th:main}, a reader needs
+only the following definitions: \texttt{preparedLaw}
+(\texttt{BathNoise.lean}); \texttt{microPath} and \texttt{recordQ}
+(\texttt{FaceHeat.lean}); \texttt{planeHeat}, \texttt{meanPhysicalHeat},
+\texttt{meanPlaneHeat} and \texttt{area} for the section records and the
+normalization; and, on the kinetic side, \texttt{realCollision} for the
+collision operator of \eqref{eq:form}, \texttt{slabWeight} for $w$ in
+\eqref{eq:wall}, \texttt{zeroWidth} for $\G$ (the infimum of the
+zero-width form of \eqref{eq:primal} over its graph space) and
+\texttt{oddConductivity} for $K$.
 
 \paragraph{What is verified.}
-\begin{center}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
 \toprule
 Result in this paper & Status of the Lean proof\\
 \midrule
+\endfirsthead
+\toprule
+Result in this paper & Status of the Lean proof (continued)\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 Lemma~\ref{le:heat} & Verified: \texttt{physical\_net\_heat\_response},
 \texttt{physical\_heat\_correlation\_derivative}.\\[3pt]
 Proposition~\ref{pr:store} & Verified, with one constant for all sizes,
@@ -48,11 +72,13 @@ estimate \eqref{eq:budget} & Verified on the original finite slab:
 \texttt{physical\_two\_slot\_record},
 \texttt{physical\_two\_slot\_budget}. The observation limit
 \eqref{eq:main} is derived in \texttt{physical\_observation\_limit}
-from these and the conclusions of Estimate~\ref{est:p}; the latter are
-now themselves verified (last rows).\\[3pt]
-The stability bound \eqref{eq:stable} in Estimate~\ref{est:p}
+from these and the conclusions of Proposition~\ref{est:p} used in
+Section~\ref{sec:micro} ($\|p_n\|\le C_\ell$, $\|z_n\|\le C_\ell\delta_n$);
+these are themselves verified (last rows).\\[3pt]
+The stability bound \eqref{eq:stable} for the quadratic matrix $K_e$ of
+Appendix~\ref{app:construction}
 & Verified for every $\ell>0$ on the symmetry sector of the original
-model: \texttt{stable\_estimate}. Along every sequence with
+model: \texttt{EulerSum.stable\_estimate}. Along every sequence with
 $n\to\infty$, $c\le M/n\le C$ and $n\eps^2\to\ell$, eventually
 $K_e$ is invertible and $\|K_e^{-1}\|+\|K_e^{-1}B\|\le C_\ell$.\\[3pt]
 Positive widths in Proposition~\ref{pr:cross} and the identification
@@ -61,12 +87,15 @@ Positive widths in Proposition~\ref{pr:cross} and the identification
 \texttt{intercept\_kinetic\_identification}. For every sequence
 $\alpha_n\to\alpha>0$, $G_n(\alpha_n\eps^2)$ converges to
 $\int_0^\infty ye^{-y}\bar J(y/\alpha)\,dy$, with $\bar J$ the limit in
-\eqref{eq:cross}; with Estimate~\ref{est:p} this limit tends to $\G$ as
-$\alpha\downarrow0$. The intercept limit \eqref{eq:gn} itself is
+\eqref{eq:cross}; this limit equals $G_\ell(\alpha)$ (\texttt{m6\_r27\_259},
+below) and tends to $\G$ as $\alpha\downarrow0$
+(\texttt{slab\_width\_continuous}). The intercept limit \eqref{eq:gn} itself is
 proved, not assumed, from \eqref{eq:bridge}, the positive-width limit and
 continuity at $\alpha=0$ (\texttt{intercept\_tendsto}). For the variational value \eqref{eq:primal}, an even
-state solving the stationary problem minimizes $\mathcal D_\alpha$ with
-minimum $J(H)$ (\texttt{primal\_minimum}). The equality of the two values
+state solving the stationary problem minimizes the functional in
+\eqref{eq:primal}, with minimum equal to the boundary flux
+$\sum_bt_b\int_{\rm out}|v|(1-\mathcal R)(t_b-H_{\rm out})\,dk$
+(\texttt{primal\_minimum}). The equality of the two values
 in Proposition~\ref{pr:cross}, so that the positive-width limit equals
 $G_\ell(\alpha)$ of \eqref{eq:primal}, is verified for every $\alpha>0$
 in \texttt{m6\_r27\_259}.\\[3pt]
@@ -80,13 +109,14 @@ The slab coefficient of Section~\ref{sec:kin} and the first limit in
 $\alpha=0$ (\texttt{slab\_width\_continuous},
 \texttt{m7\_kinetic\_zero\_width}); $\G=G_\ell(0)>0$
 (\texttt{m7\_intercept\_eq}); the two-sided bound
-$K^2/(\ell K+2B)\le G_\ell(0)\le K/\ell$ with a face constant $B\ge0$
+$K^2/(\ell K+2B)\le G_\ell(0)\le K/\ell$ with
+$B=\int v^2(\A_-^{-1}v)^2/w\,dk$ the constant of Theorem~\ref{th:contact}
 (\texttt{m7\_r27\_261}); and $\ell G_\ell(0)\to K$
 (\texttt{m7\_r27\_262}). Continuity of $G_\ell$ at zero is proved
 directly; continuous dependence of the minimizer on $\alpha$ is not
 formalized separately.\\[3pt]
 The growing-degree estimate \eqref{eq:weak} and the trial and residual
-bounds of Estimate~\ref{est:p}
+bounds of Proposition~\ref{est:p}
 & Verified for every $\ell>0$: \texttt{weakEstimate\_of\_pos} gives
 \eqref{eq:weak} with $\delta_n=e^{-bk}$ along every admissible
 sequence, assembled from the test $Z_{\rm pol}$ of
@@ -101,21 +131,21 @@ Theorem~\ref{th:main} and Corollary~\ref{cor:measurement}
 \texttt{main\_theorem}, \texttt{measurement\_corollary}
 (\texttt{MainTheorem.lean}), restated in the notation of
 Section~\ref{sec:model} in \texttt{PhysicalStatementChecks.lean}.\\
-\bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
+}
 
 The Lean statement of Theorem~\ref{th:main} quantifies over sequences
-$M=m(n)$ and $\eps=\eps(n)$ with $a n\le m(n)\le bn$ for $n\ge1$,
+$M=m(n)$ and $\eps=\eps(n)$ with $cn\le m(n)\le Cn$ for $n\ge1$,
 $\eps\ge0$ and $n\eps^2\to\ell>0$. It asserts $0<\G$ for
-$\G=G_\ell(0)$ (\texttt{zeroWidth}), and that for every $\eta>0$,
-eventually in $n$, for all $s$ with $\mathrm{lo}(n)\le s\le
-\exp((\log n)^\beta)$ and $t=ns$, both readings $J_t,F_t$ of the bath
-heat and of every section $Y_j$ lie within $\eta$ of $\G$; and
+$\G=G_\ell(0)$ (\texttt{zeroWidth}), and that for every sequence
+$\mathrm{lo}(n)\to\infty$ and every $\eta>0$, eventually in $n$, for
+all $s$ with $\mathrm{lo}(n)\le s\le\exp((\log n)^\beta)$ and $t=ns$,
+the sum $|J_t-\G|+|F_t-\G|$ is at most $\eta$ for the bath heat and
+for every section $Y_j$, $0\le j<n$; and
 $\ell G_\ell(0)\to K=\ip{v}{\A_-^{-1}v}>0$ as $\ell\to\infty$.
 
-The formalization made three details of the written proof explicit; they
-are now stated in the appendices. The first level of the recursion is
+The formalization exposed four omissions in the earlier written proof;
+they are now repaired in the appendices. The first level of the recursion is
 bounded through the time-square estimate of its rise, not by contraction
 alone (proof of Lemma~\ref{le:gr-coarse}). The weight change inside the
 cubed return kernel is paid by its maximal entry, so its cost does not
@@ -123,10 +153,17 @@ grow with the cutoff $T_*$ (proof of Lemma~\ref{le:dir-return}). The
 Gram correction $M_j$ of Lemma~\ref{le:graded} in the selected
 first-order reading costs one more factor $\eps$ (proof of
 Lemma~\ref{le:gr-identities}). The diagonal grade estimates of
-Lemma~\ref{le:budget} are needed only through degree $j_m+4$, where their
-smallness condition holds.
+Lemma~\ref{le:budget} are needed in Lean only through degree $j_m+4$,
+with $j_m=4+2m$ the top level of the recursion in
+Appendix~\ref{app:construction}; the written proof uses them up to degree
+$d_*+3=O(k)$. In both ranges their smallness condition holds, since
+$k^4=o(\log n)$.
 
 Every verified declaration depends only on the three standard axioms of
 Lean and mathlib (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}). The audit files \texttt{Audit.lean} and
-\texttt{AuditUnion.lean} check this for the full list of declarations.
+\texttt{Quot.sound}). In particular \texttt{\#print axioms} reports only
+these three for \texttt{main\_theorem} and
+\texttt{measurement\_corollary}. The file \texttt{Audit.lean} lists
+about $1.3\times10^4$ declarations, including every declaration named in
+this section, and \texttt{AuditUnion.lean} checks the union of their
+axioms in one pass.
