@@ -2,7 +2,7 @@
   "engine": "tectonic 0.15.0Tectonic 0.15.0",
   "citations": 38,
   "sha256": {
-    "main.tex": "fae19a932dcfdb6f9f2ce4295a2a8d62ac761e0b5546493876b968deab19ba4b",
+    "main.tex": "df781aaed75b0652e8d99f8abac48a8d87e51c2307b15348a1b27c848682b833",
     "preamble.tex": "d8113cfa0346f8b77f946ebb3e483d1638c4f0b81543fb8faf942f673be17591",
     "references.bib": "3b25edfd4684a0adc1e560f67327b75a92c34634b838ba5e5a327b56c6e4198f",
     "sections/collision.tex": "5afdf0c89594233b4e199e7c229c2a10a7fa91f58bd78597aceb28e1047aa99e",
@@ -32,7 +32,7 @@
     "figures/harmonic.py": "2f3c718d718b990fcabb15b2a3084ecbe3bbb3666c3af1907a5ef381dfa1b747",
     "figures/kinetic.py": "a887d9f0958c8b3ecda40d6042842aafbe8136798075b0ce51362be6b62cc203",
     "figures/style.py": "c15d1467170b75d138e2384e2932d61de9dd0b83bd88ffba9dd5d2ecd73e35f1",
-    "Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf": "a2b2af810aeb8f2919a2046244e0f7784b7ee6c630661b320a81bf3d207edf8e",
+    "Fourier_Law_and_Contact_Resistance_in_a_Three_Dimensional_Crystal.pdf": "945bfff320332750e9b545aebdcc9f61b251cf2429985ee8e8ec539f1f93f138",
     "build.py": "bba45e7ba5b2c2a75b17b2a7a1cc7b8ae45be172f953a1f2769a36a94ca286b9",
     "supplement.py": "3df88f3312c4ee305f7adf1a1f0acb4e5b9b476b36e3e746c4bb0bb0d7557359",
     "Slab_Technical_Derivations.zip": "c705173b6bf732ce63ee40dc45552d492d29504ac1bdd8342e8fc43987e24dd1",
